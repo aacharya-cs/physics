@@ -1,0 +1,20 @@
+% wav_particle_velocity: particle velocity is not wave velocity (Vol V Ch 4, fig:wav-particlevel;
+% redrawn from the source's ch_wav_particlevel.pdf).  Snapshot y = A sin(kx), wave towards +x,
+% lambda = 12 cm, A = 0.9 cm, x from 0 to 13 cm.  Particles every lambda/12 = 1 cm.
+% v_p = -v dy/dx = -v k A cos(kx); arrows of length 0.75 cos(kx) cm downwards (scaled).
+% Zero at crest (x = 3) and trough (x = 9); largest at the zero crossings x = 0, 6, 12.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[guide] (-0.2,0) -- (13.3,0);
+  \draw[cPrim,curve,domain=0:13,samples=200,smooth] plot (\x,{0.9*sin(30*\x)});
+  \foreach \x in {0,...,13}{
+    \pgfmathsetmacro\yy{0.9*sin(30*\x)}
+    \pgfmathsetmacro\vy{-0.75*cos(30*\x)}
+    \pgfmathparse{abs(\vy)>0.05?1:0}
+    \ifnum\pgfmathresult=1 \draw[velocity] (\x,\yy) -- ++(0,\vy);\fi
+    \node[dot,cInk] at (\x,\yy) {};}
+  \draw[cSteel,-bookhead,construction] (9.8,1.35) -- (12.6,1.35) node[anchor=south,pos=0.5,font=\footnotesize] {wave velocity $v$, the same everywhere};
+  \node[anchor=south,font=\footnotesize] at (3,0.95) {crest: at rest};
+  \node[anchor=north,font=\footnotesize] at (9,-0.95) {trough: at rest};
+  \node[cFor,anchor=north west,font=\footnotesize,align=left] at (0.3,-0.82) {particle velocity $v_p=-v\,\partial y/\partial x$,\\always transverse};
+  \node[anchor=north] at (6.5,-1.55) {position $x$ (snapshot at one instant)};
+\end{tikzpicture}

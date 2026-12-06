@@ -1,0 +1,25 @@
+% sup_standing_cycle: snapshots of a standing wave over half a cycle (Vol V Ch 6, fig:sup-standing-cycle)
+% y = 2A sin kx cos wt with 2A = 0.9 cm, lambda = 6 cm, x from 0 to 2 lambda (12 cm).
+% Curves at wt = 0 (full ink), pi/4, pi/2, 3pi/4 (faint), pi (medium): heights 2A x (1, 0.707, 0,
+% -0.707, -1); the dashed
+% grey envelope is +-2A |sin kx|.  Nodes (crimson dots) at x = n lambda/2 = 0, 3, 6, 9, 12;
+% antinodes at (2n+1) lambda/4 = 1.5, 4.5, 7.5, 10.5.  Dimensions: node to node lambda/2,
+% node to antinode lambda/4, one wavelength lambda.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[guide,domain=0:12,samples=200] plot (\x,{0.9*abs(sin(60*\x))});
+  \draw[guide,domain=0:12,samples=200] plot (\x,{-0.9*abs(sin(60*\x))});
+  \foreach \wt/\op in {45/0.45,90/0.45,135/0.45,180/0.7}{
+    \draw[curve,opacity=\op,domain=0:12,samples=200] plot (\x,{0.9*sin(60*\x)*cos(\wt)});}
+  \draw[curve,domain=0:12,samples=200] plot (\x,{0.9*sin(60*\x)});
+  \foreach \n in {0,3,6,9,12} {\node[dot,cCrim] at (\n,0) {};}
+  \foreach \n in {0,3,6,9,12} {\node[anchor=north,text=cCrim] at (\n,-0.12-0.05) {N};}
+  \foreach \a in {1.5,4.5,7.5,10.5} {\node[anchor=south] at (\a,0.95) {A};}
+  % dimensions
+  \draw[dim] (3,-1.3) -- (6,-1.3) node[midway,knockout,text=cSteel] {$\lambda/2$};
+  \draw[dim] (6,-1.3) -- (7.5,-1.3) node[midway,anchor=north,text=cSteel] {$\lambda/4$};
+  \draw[dim] (0,1.65) -- (6,1.65) node[midway,knockout,text=cSteel] {$\lambda$};
+  \foreach \x in {3,6} \draw[dimtick] (\x,-0.5) -- (\x,-1.45);
+  \draw[dimtick] (7.5,-0.95) -- (7.5,-1.45);
+  \draw[dimtick] (0,0.2) -- (0,1.8);
+  \draw[dimtick] (6,0.2) -- (6,1.8);
+\end{tikzpicture}

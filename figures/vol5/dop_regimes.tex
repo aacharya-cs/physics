@@ -1,0 +1,25 @@
+% dop_regimes: wavefronts for four source speeds (fig:dop-regimes)
+% Computed from the emission points: the crest emitted n periods ago (n = 1..5) is a circle of
+% radius n v T centred n v_s T behind the source's present position (0,0).  Mach number
+% Ma = v_s/v = 0, 0.5, 1, 1.5.  At Ma = 1 every crest passes through the source; at Ma = 1.5 the
+% crests lie inside a cone of half-angle asin(1/1.5) = 41.8 deg.  Units: v T = 0.3 cm.
+\begin{tikzpicture}
+\def\lam{0.3}
+\foreach \col/\row/\M/\lab in {0/0/0/{(a) at rest},1/0/0.5/{(b) $v_s=0.5v$},0/1/1/{(c) $v_s=v$},1/1/1.5/{(d) $v_s=1.5v$}}{
+  \begin{scope}[xshift=\col*7.4cm,yshift=-\row*4.3cm]
+    \foreach \n in {1,...,5}{\draw[cPrim,construction] (-\n*\M*\lam,0) circle[radius=\n*\lam];}
+    \draw[guide] (-4.0,0) -- (2.0,0);
+    \pic at (0,0) {particle};
+    \node[anchor=north west] at (-3.9,1.95) {\lab};
+  \end{scope}}
+% velocity arrows (b)-(d)
+\draw[velocity] (7.4+0.15,0) -- (7.4+0.85,0);
+\draw[velocity] (0.15,-4.3) -- (0.85,-4.3);
+\draw[velocity] (7.4+0.15,-4.3) -- (7.4+0.85,-4.3);
+\node[anchor=south,cFor,knockout] at (8.45,0.08) {$v_s$};
+% Mach cone in (d): half-angle 41.8 deg
+\draw[cInk,thin line] (7.4,-4.3) -- ++(180-41.8:2.3);
+\draw[cInk,thin line] (7.4,-4.3) -- ++(180+41.8:2.3);
+\node[anchor=west,font=\footnotesize] at (7.4-0.75,-3.1) {shock cone};
+\node[anchor=west,font=\footnotesize,align=left] at (0.4,-3.3) {crests pile up\\into a wall};
+\end{tikzpicture}

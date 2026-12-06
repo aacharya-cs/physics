@@ -1,0 +1,22 @@
+% ef_ring_plot: axial field of a charged ring (Vol IV Ch 2, fig:ef-ring-plot)
+% E_z in units of Q/(4 pi eps0 R^2), against u = z/R:  E = u/(1+u^2)^(3/2).
+% Zero at the centre, maximum 2/(3 sqrt3) = 0.385 at u = 1/sqrt2 = 0.707, odd in u.
+% Dashed: the point-charge field 1/u^2 (for u > 0), which the ring approaches far away.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=5.2cm,
+    xmin=-3.3, xmax=3.6, ymin=-0.48, ymax=0.62,
+    axis x line=middle, axis y line=middle,
+    xtick={-0.7071,0.7071,2}, xticklabels={$-\frac{R}{\sqrt2}$,$\frac{R}{\sqrt2}$,$2R$},
+    ytick={0.3849}, yticklabels={$E_{\max}$},
+    xlabel={$z$}, ylabel={$E_z$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    x tick label style={yshift=-1pt}]
+  \addplot[guide,domain=1.29:3.4,samples=60] {1/x^2};
+  \addplot[cAcc,domain=-3.2:3.4,samples=200] {x/(1+x^2)^1.5};
+  \draw[dimtick] (axis cs:0.7071,0) -- (axis cs:0.7071,0.3849);
+  \draw[dimtick] (axis cs:0,0.3849) -- (axis cs:0.7071,0.3849);
+  \node[stable point,fill=cAcc] at (axis cs:0.7071,0.3849) {};
+  \node[anchor=west,font=\footnotesize,text=cGrey!60!cInk] at (axis cs:1.45,0.5) {point charge $Q$};
+  \node[cAcc,anchor=north east,font=\footnotesize] at (axis cs:-1.2,-0.32) {field reverses};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% ef_dipole_geom: the field of a dipole on its axis and on its equator (Vol IV Ch 2, fig:ef-dipole-geom)
+% -q at (-a,0), +q at (+a,0), a = 0.9 cm; p points from -q to +q (along +x).
+% Axial point P at z = 3.2 cm:  E+ ~ 1/(z-a)^2 = 0.189, E- ~ 1/(z+a)^2 = 0.0595 (ratio 3.18).
+%   Drawn E+ = 1.40 cm (right, away from +q), E- = 0.44 cm (left, towards -q); net 0.96 cm right.
+% Equatorial point Q at y = 2.2 cm: each ~ 1/(a^2+y^2) = 0.177, drawn 1.31 cm; E+ along
+%   (-a, y)/2.377 (away from +q), E- along (-a, -y)/2.377 (towards -q); the y parts cancel,
+%   net 2(1.31)(0.9/2.377) = 0.99 cm along -x, antiparallel to p.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\a{0.9}
+  \coordinate (M) at (-\a,0); \coordinate (Pl) at (\a,0);
+  \coordinate (P) at (3.2,0); \coordinate (Q) at (0,2.2);
+  \draw[guide] (-1.6,0) -- (4.9,0);
+  \draw[guide] (0,-0.6) -- (0,3.3);
+  \draw[guide] (M) -- (Q) -- (Pl);
+  \draw[moment] (-0.55,-0.5) -- (0.55,-0.5) node[anchor=west,inner sep=2pt] {$\vp$};
+  \pic at (M) {neg charge}; \pic at (Pl) {pos charge};
+  \node[anchor=south east,inner sep=4pt] at (M) {$-q$};
+  \node[anchor=south west,inner sep=4pt] at (Pl) {$+q$};
+  % axial point
+  \fill[cInk] (P) circle[radius=0.04];
+  \node[anchor=north,inner sep=4pt] at (P) {$P$};
+  \draw[efield] (P) -- ++(1.40,0) node[anchor=south,inner sep=2pt] {$\vE_+$};
+  \draw[efield] ($(P)+(0,0.3)$) -- ++(-0.44,0) node[anchor=south east,inner sep=1pt] {$\vE_-$};
+  \draw[efield,resultant] ($(P)+(0,-0.45)$) -- ++(0.96,0) node[anchor=west,inner sep=2pt] {$\vE$};
+  % equatorial point
+  \fill[cInk] (Q) circle[radius=0.04];
+  \node[anchor=south west,inner sep=3pt] at (Q) {$Q$};
+  \draw[efield] (Q) -- ++({-1.31*0.9/2.377},{1.31*2.2/2.377}) node[anchor=east,inner sep=2pt] {$\vE_+$};
+  \draw[efield] (Q) -- ++({-1.31*0.9/2.377},{-1.31*2.2/2.377}) node[anchor=east,inner sep=2pt] {$\vE_-$};
+  \draw[efield,resultant] (Q) -- ++(-0.99,0) node[anchor=east,inner sep=2pt] {$\vE$};
+  % distances
+  \draw[dim] (0,-1.0) -- node[below,text=cSteel] {$z$} (3.2,-1.0);
+  \draw[dim] (0.25,0) -- node[right,text=cSteel] {$y$} (0.25,2.2);
+\end{tikzpicture}

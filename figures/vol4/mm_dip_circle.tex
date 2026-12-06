@@ -1,0 +1,42 @@
+% mm_dip_circle: the dip circle and apparent dip (Vol IV Ch 10, fig:mm-dip-circle)
+% (a) A magnetised needle pivoted on a horizontal axle at the centre of a vertical
+%     graduated circle; the circle can be turned about a vertical axis (azimuth scale below).
+%     In the magnetic meridian the needle settles along B, at the true dip delta (35 deg drawn).
+% (b) Top view.  With the circle's plane at angle alpha (40 deg drawn) to the meridian, the
+%     needle feels only the components of B in that plane: B_H cos(alpha) horizontally and the
+%     whole of B_V vertically, so tan(delta') = B_V/(B_H cos alpha) = tan(delta)/cos(alpha).
+%     The component B_H sin(alpha), along the axle, can only press the needle on its pivot.
+\begin{tikzpicture}
+% (a) the instrument
+\begin{scope}
+  \draw[outline] (0,0) circle[radius=1.25];
+  \draw[thin line] (0,0) circle[radius=1.05];
+  \foreach \a in {0,10,...,350}{\draw[hair line] ({1.05*cos(\a)},{1.05*sin(\a)}) -- ({1.25*cos(\a)},{1.25*sin(\a)});}
+  \draw[guide] (-1.25,0) -- (1.25,0);
+  \begin{scope}[rotate=-35]
+    \fill[north pole] (0,-0.1) -- (0.95,0) -- (0,0.1) -- cycle;
+    \fill[south pole] (0,-0.1) -- (-0.95,0) -- (0,0.1) -- cycle;
+    \draw[thin line] (-0.95,0) -- (0,0.1) -- (0.95,0) -- (0,-0.1) -- cycle;
+  \end{scope}
+  \node[point mass] at (0,0) {};
+  \draw[angle arc] (0.6,0) arc[start angle=0,end angle=-35,radius=0.6];
+  \node at ({0.78*cos(-17)},{0.78*sin(-17)}) {$\delta$};
+  \draw[outline] (0,-1.25) -- (0,-1.55);
+  \draw[outline,fill=cMoon] (-1.2,-1.75) rectangle (1.2,-1.55);
+  \node[anchor=north,font=\footnotesize] at (0,-1.8) {horizontal azimuth scale};
+  \node[anchor=north] at (0,-2.2) {(a) dip circle};
+\end{scope}
+% (b) top view
+\begin{scope}[shift={(4.3,-0.7)}]
+  \draw[bfield] (0,0) -- (0,2.2) node[anchor=south] {$\B_H$ (meridian)};
+  \draw[guide] (0,0) -- ({2.4*sin(40)},{2.4*cos(40)});
+  \node[anchor=west,font=\footnotesize] at ({2.4*sin(40)},{2.4*cos(40)}) {plane of the circle};
+  \draw[bfield] (0,0) -- ({2.2*cos(40)*sin(40)},{2.2*cos(40)*cos(40)});
+  \node[anchor=north west,text=cTeal,inner sep=1pt] at ({1.55*cos(40)*sin(40)+0.05},{1.55*cos(40)*cos(40)-0.05}) {$B_H\cos\alpha$};
+  \draw[parallelogram] (0,2.2) -- ({2.2*cos(40)*sin(40)},{2.2*cos(40)*cos(40)});
+  \draw[angle arc] (0,0.8) arc[start angle=90,end angle=50,radius=0.8];
+  \node at ({1.0*sin(20)},{1.0*cos(20)}) {$\alpha$};
+  \node[point mass] at (0,0) {};
+  \node[anchor=north] at (0.6,-0.5) {(b) top view};
+\end{scope}
+\end{tikzpicture}

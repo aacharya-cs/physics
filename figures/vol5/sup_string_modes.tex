@@ -1,0 +1,25 @@
+% sup_string_modes: the first four normal modes of a string fixed at both ends
+% (Vol V Ch 6, fig:sup-string-modes).  Length l = 7 cm; mode n: y = A_n sin(n pi x/l),
+% envelope drawn at +- (ink and ghost).  n half-wavelengths fit: lambda_n = 2l/n,
+% f_n = n v/(2l) = n f_1; n - 1 nodes between the ends (crimson dots).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \n/\lab/\nm in {1/{fundamental, first harmonic}/{$\lambda_1=2\ell$, $f_1=v/2\ell$},
+                           2/{second harmonic}/{$\lambda_2=\ell$, $f_2=2f_1$},
+                           3/{third harmonic}/{$\lambda_3=2\ell/3$, $f_3=3f_1$},
+                           4/{fourth harmonic}/{$\lambda_4=\ell/2$, $f_4=4f_1$}}{
+    \begin{scope}[yshift=-(\n-1)*1.35cm]
+      \path[ground,draw=none] (-0.2,-0.45) rectangle (0,0.45);
+      \draw[outline] (0,-0.45) -- (0,0.45);
+      \path[ground,draw=none] (7,-0.45) rectangle (7.2,0.45);
+      \draw[outline] (7,-0.45) -- (7,0.45);
+      \draw[curve,ghost,domain=0:7,samples=150] plot (\x,{-0.4*sin(180*\n*\x/7)});
+      \draw[curve,domain=0:7,samples=150] plot (\x,{0.4*sin(180*\n*\x/7)});
+      \pgfmathtruncatemacro\m{\n-1}
+      \ifnum\m>0
+        \foreach \j in {1,...,\m} {\node[dot,cCrim] at ({7*\j/\n},0) {};}
+      \fi
+      \node[anchor=west] at (7.6,0.2) {$n=\n$: \lab};
+      \node[anchor=west] at (7.6,-0.25) {\nm};
+    \end{scope}}
+  \draw[dim] (0,-4.75) -- (7,-4.75) node[midway,knockout,text=cSteel] {$\ell$};
+\end{tikzpicture}

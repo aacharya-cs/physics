@@ -1,0 +1,20 @@
+% pot_uniform: potential in a uniform field (Vol IV Ch 4, fig:pot-uniform)
+% Field E along +x between two large plates 4.0 cm apart (field lines accent); equipotentials are planes
+% perpendicular to E (plum dashed), here every 1.0 cm, so V falls by E(1.0 cm) from each to the next.
+% A to B: along E by d, so V_B - V_A = -E d; A to C: perpendicular to E, no change.
+\begin{tikzpicture}
+\fill[cMoon] (-0.25,-1.4) rectangle (0,1.4); \draw[conductor,fill=none] (-0.25,-1.4) rectangle (0,1.4);
+\fill[cMoon] (4.0,-1.4) rectangle (4.25,1.4); \draw[conductor,fill=none] (4.0,-1.4) rectangle (4.25,1.4);
+\foreach \y in {-1.1,-0.55,0,0.55,1.1}{\draw[E line=0.12,thin line] (0,\y) -- (4.0,\y);}
+\foreach \x/\l in {1/{V_0-E\,(1\,\mathrm{cm})},2/{},3/{}}{\draw[equipotential] (\x,-1.4) -- (\x,1.4);}
+\node[cPlum,anchor=south,font=\footnotesize] at (1,1.4) {$V_1$};
+\node[cPlum,anchor=south,font=\footnotesize] at (2,1.4) {$V_2$};
+\node[cPlum,anchor=south,font=\footnotesize] at (3,1.4) {$V_3$};
+\node[anchor=south,font=\footnotesize] at (-0.12,1.4) {$V_0$};
+\node[dot] (A) at (1,-0.28) {}; \node[anchor=north east,inner sep=1pt] at (1,-0.28) {$A$};
+\node[dot] (B) at (3,-0.28) {}; \node[anchor=north west,inner sep=1pt] at (3,-0.28) {$B$};
+\node[dot] (C) at (1,0.82) {}; \node[anchor=south east,inner sep=1pt] at (1,0.82) {$C$};
+\draw[dim] (1,-0.85) -- (3,-0.85) node[midway,anchor=north,fill=white,inner sep=1pt] {$d$};
+\node[cAcc,anchor=west] at (4.3,0.55) {$\vE$};
+\node[anchor=north,font=\footnotesize,align=center] at (2,-1.45) {$V_B-V_A=-Ed$;\quad $V_C=V_A$};
+\end{tikzpicture}

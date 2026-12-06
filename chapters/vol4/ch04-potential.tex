@@ -1,0 +1,1050 @@
+\ncertchapter{4}{Electric Potential and Potential Energy}\chlabel{ch:potential}
+
+The electric field of \chref{ch:efield} is a vector at every point of space. Finding it means adding
+vectors, component by component, and even for a ring or a disc that took real work; \chref{ch:gauss}
+found a shortcut, but only for highly symmetric charges. Many questions, moreover, are not about forces
+at all. How fast is an electron moving after it has crossed a gap? How much energy does it take to
+push two protons together? How much charge flows when two charged spheres are joined by a wire? These
+are questions about \emph{energy}, and \chref{ch:energy} showed that energy questions are best answered
+with a potential energy, a single number for each configuration, with no directions to keep track of.
+
+This chapter builds that number for electric forces. It first shows that the electric force between
+charges at rest is conservative, so that a potential energy exists, and finds it for two point charges by
+integrating the work. Dividing by the charge that feels the force gives the \emph{electric potential}, a
+scalar field that, like the electric field, belongs to the point in space rather than to the charge placed
+there. Potentials of several charges simply add, as numbers. The chapter computes the potential of a point
+charge, a dipole, a ring, a disc, a shell and a solid sphere, draws the surfaces of equal potential, and
+shows how the field is recovered from the potential as its slope. It ends with the energy of a system of
+charges, a dipole turning in a field, and the behaviour of conductors, which are equipotentials: the reason
+charge crowds onto sharp points, lightning conductors work, and a Van de Graaff generator can reach millions
+of volts.
+
+Almost every idea here has a twin in gravitation (\chref{ch:gravitation}, Section~\ref{sec:gpe}), where the
+potential energy $-GMm/r$ and the potential $-GM/r$ were met. The mathematics used (line integrals and path
+independence, and the dot product) is in \chref{ch:toolkit}, Sections~\ref{sec:fields} and~\ref{sec:vecalg}.
+
+\scopebox{Electric potential and potential difference, the potential of a point charge, a dipole and a
+system of charges, equipotential surfaces, the relation between field and potential, the potential energy of
+a system of charges and of a dipole in a uniform field, and the electrostatics of conductors are in the NCERT
+syllabus and examined in JEE Main, JEE Advanced and NEET. The ring, disc and solid-sphere potentials, the
+gradient in one dimension, charge sharing and the Van de Graaff generator are standard JEE Advanced material.}
+
+\section{The Electric Force Is Conservative}\label{sec:pe-two}
+
+\chref{ch:energy} defined a potential energy only for a \emph{conservative} force: one whose work, as a body
+moves from $A$ to $B$, is the same along every path. The first task is to show that the electric force between
+charges at rest has this property.
+
+\subsection{Work done by the field of a point charge}
+
+A point charge $Q$ is fixed at the origin, and a test charge $q$ moves from a point $A$ at distance $r_A$ to a
+point $B$ at distance $r_B$ (Figure~\ref{fig:pot-workpath}). The force on $q$ is radial,
+$\vF=\dfrac{qQ}{4\pi\varepsilon_0r^2}\uhat{r}$. For a small step $d\vl$, only its radial component $dr$ does
+work, because $\vF\cdot d\vl=F\,dr$: a sideways step, along a circle centred on $Q$, is perpendicular to the
+force and costs nothing. Any path can be broken into tiny arcs and tiny radial steps, so
+\[
+W_{A\to B}=\int_A^B\vF\cdot d\vl=\int_{r_A}^{r_B}\frac{qQ}{4\pi\varepsilon_0r^2}\,dr
+=\frac{qQ}{4\pi\varepsilon_0}\left(\frac{1}{r_A}-\frac{1}{r_B}\right).
+\]
+The result depends only on where the path starts and ends, not on its shape. Round a closed path ($B=A$) the
+work is zero. The field of any collection of charges at rest is a sum of such point-charge fields, so its work
+is a sum of path-independent terms and is itself path-independent: the electrostatic force is conservative.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_work_path}
+\figcaption{fig:pot-workpath}{Two routes from $A$ to $B$ in the field of $Q$. Along an arc the force is
+perpendicular to the motion and does no work; along a radius it does it all. Any path, such as the curved
+path 1, is a staircase of arcs and radial steps, so every path gives the same work.}
+\end{figure}
+
+\begin{remarkbox}{Where ``conservative'' stops being true}
+The argument assumed charges at rest. When magnetic fields change, the electric field they induce does
+\emph{non-zero} work round a closed loop, and it has no potential: that is the principle of the electric
+generator (\chref{ch:induction}) and the transformer (\chref{ch:ac}). Everything in this chapter is electrostatics, where the
+charges producing the field are stationary.
+\end{remarkbox}
+
+\subsection{The potential energy of two charges}
+
+Because the force is conservative, \chref{ch:energy} supplies a potential energy $U$, defined so that the work
+done by the force equals the fall in $U$: $W_{A\to B}=U_A-U_B$. Comparing with the work above,
+\[
+U(r)=\frac{qQ}{4\pi\varepsilon_0r}+\text{constant}.
+\]
+Only differences of $U$ have physical meaning, and the natural choice, as for gravity, is to put $U=0$ when the
+charges are infinitely far apart, where they no longer interact.
+
+\begin{keybox}{Potential energy of two point charges}
+Two point charges $q_1$ and $q_2$ a distance $r$ apart have potential energy
+\[
+U=\frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2}{r},\qquad U=0\text{ at }r=\infty .
+\]
+$U$ is a scalar, in joules, and the signs of the charges are kept. It is the work an external agent must do to
+bring the two charges slowly (with no gain in kinetic energy) from infinite separation to $r$. It belongs to
+the \emph{pair}, not to either charge.
+\end{keybox}
+
+The sign carries the physics (Figure~\ref{fig:pot-Upair}). For like charges $U>0$: work had to be done to push
+them together, and if they are released that energy reappears as kinetic energy as they fly apart. For unlike
+charges $U<0$: the pair is bound, and energy must be supplied to pull them apart, just as for the
+gravitational $-GMm/r$. The electron and proton in a hydrogen atom, \SI{0.053}{nm} apart, have
+$U=-(9.0\times10^9)(1.6\times10^{-19})^2/(5.3\times10^{-11})=\SI{-4.3e-18}{J}$, about $-\SI{27}{eV}$ in the unit
+defined in the next section.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_U_pair}
+\figcaption{fig:pot-Upair}{Potential energy of two point charges against their separation. Like charges
+(solid): positive, falling towards zero as they separate, so the force pushes them apart. Unlike charges
+(dashed): negative, rising towards zero, so the force pulls them together and the pair is bound.}
+\end{figure}
+
+\begin{exbox}{How close does an alpha particle get to a gold nucleus?}
+An alpha particle (charge $2e$) with kinetic energy \SI{5.0}{MeV} is fired straight at a gold nucleus
+(charge $79e$), which stays put. How close does it get? (This is Rutherford's experiment,
+\chref{ch:nucleus}; $\SI{1}{MeV}=\SI{1.6e-13}{J}$.)
+
+\stepn{1} \textbf{Why energy?} The force changes with distance at every instant, so Newton's law would need an
+integration. Energy conservation needs only the two ends: far away, all kinetic, $U=0$; at closest approach the
+alpha particle is momentarily at rest, all potential.
+
+\stepn{2} \textbf{Equate.} $K=\dfrac{1}{4\pi\varepsilon_0}\dfrac{(2e)(79e)}{d}$, so
+\[
+d=\frac{(9.0\times10^9)(2)(79)(1.6\times10^{-19})^2}{5.0\times1.6\times10^{-13}}=\SI{4.6e-14}{m}=\SI{46}{fm}.
+\]
+\stepn{3} \textbf{Read it.} The gold nucleus has a radius of about \SI{7}{fm}, so the alpha particle turns back well
+outside it, and Coulomb's law holds all the way in. This is why Rutherford's scattering followed the
+Coulomb prediction so closely, and why faster particles were needed to probe the nucleus itself.
+\ans{\SI{46}{fm}}
+\end{exbox}
+
+\section{Electric Potential}\label{sec:potential-def}
+
+The potential energy $qQ/(4\pi\varepsilon_0r)$ depends on two things: the charge $Q$ producing the field, and
+the charge $q$ placed in it. Just as the electric field was defined as the force per unit charge, so that it
+described the source alone (Section~\ref{sec:field-def}), it pays to divide the potential energy by $q$.
+
+\begin{defbox}{Electric potential}
+The \textbf{electric potential} $V$ at a point is the potential energy per unit charge of a small test charge
+$q$ placed there:
+\[
+V=\frac{U}{q}.
+\]
+Equivalently, the potential difference between two points is minus the work done by the field per unit
+charge, as a test charge moves from one to the other:
+\[
+V_B-V_A=-\int_A^B\vE\cdot d\vl .
+\]
+$V$ is a \emph{scalar} field. Its unit is the \textbf{volt}: $\SI{1}{V}=\SI{1}{J/C}$. A charge $q$ at a point
+where the potential is $V$ has potential energy $U=qV$, and moving it from $A$ to $B$ changes its potential
+energy by $q(V_B-V_A)$.
+\end{defbox}
+
+The integral is path-independent (the field is conservative), so $V_B-V_A$ is well defined, and it gives a
+second unit for the field: \si{V/m}, which is the same as \si{N/C}. Only differences of potential are physical.
+For charges of limited extent the zero is put at infinity; in circuits it is usually put at the Earth
+(Section~\ref{sec:conductors-potential}).
+
+\inwords{The potential at a point is the work you would do per coulomb to bring a positive charge there slowly
+from far away. A positive charge left to itself moves from high potential to low, like a ball rolling downhill;
+a negative charge moves from low to high.}
+
+\subsection{The simplest case: a uniform field}
+
+In a uniform field $\vE$ along $+x$ (the field between two large parallel plates, \chref{ch:gauss}), the
+integral is immediate. Moving a distance $d$ along the field from $A$ to $B$ (Figure~\ref{fig:pot-uniform}),
+\[
+V_B-V_A=-Ed .
+\]
+The potential falls steadily in the direction of the field. Moving perpendicular to the field, from $A$ to $C$,
+$\vE\cdot d\vl=0$ and the potential does not change: the planes perpendicular to $\vE$ are surfaces of constant
+potential. This one example already contains the two main ideas of Section~\ref{sec:equipotential}: the field
+points ``downhill'' in potential, and its size is the rate at which the potential falls.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_uniform}
+\figcaption{fig:pot-uniform}{Potential in a uniform field. The planes of constant potential (dashed) are
+perpendicular to the field. Going along the field from $A$ to $B$ the potential falls by $Ed$; going across it,
+from $A$ to $C$, it does not change at all.}
+\end{figure}
+
+\subsection{The electron-volt}
+
+When a charge $q$ moves freely through a potential difference $\Delta V$, its kinetic energy changes by
+$-q\,\Delta V$. For electrons, protons and nuclei, whose charges are small multiples of $e$, joules are an awkward
+unit, and atomic and nuclear physics measure energy in the energy gained by one elementary charge.
+
+\begin{defbox}{Electron-volt}
+One \textbf{electron-volt} (\si{eV}) is the kinetic energy gained by a particle of charge $e$ falling through a
+potential difference of one volt:
+\[
+\SI{1}{eV}=(1.6\times10^{-19}\,\si{C})(1\,\si{V})=\SI{1.6e-19}{J}.
+\]
+It is a unit of energy, not of potential. Multiples: $\SI{1}{keV}=10^3$\,\si{eV}, $\SI{1}{MeV}=10^6$\,\si{eV}
+(the unit of nuclear physics, \chref{ch:nucleus}).
+\end{defbox}
+
+\begin{exbox}{An electron gun}
+In an old television tube or an electron microscope, electrons leave a hot filament almost at rest and are
+accelerated towards an anode held \SI{100}{V} above it. Find their final kinetic energy and speed. What would a
+proton gain crossing the same gap?
+
+\stepn{1} \textbf{Energy.} The electron's charge is $-e$ and it moves through $\Delta V=+\SI{100}{V}$, so its potential
+energy changes by $(-e)(+100\,\si{V})=-\SI{100}{eV}$ and its kinetic energy rises by \SI{100}{eV}
+$=\SI{1.6e-17}{J}$. (The negative charge gains energy moving \emph{up} in potential.)
+
+\stepn{2} \textbf{Speed.} $v=\sqrt{2K/m_e}=\sqrt{2(1.6\times10^{-17})/(9.1\times10^{-31})}=\SI{5.9e6}{m/s}$, about
+2\% of the speed of light, so Newtonian mechanics is adequate. (At \SI{100}{kV} it would not be.)
+
+\stepn{3} \textbf{A proton} gains the same \SI{100}{eV} crossing the gap the other way (it is pushed from high to low
+potential), because energy depends only on charge and potential difference, not on mass. Its speed is
+$\sqrt{m_e/m_p}$ times smaller.
+\ans{\SI{100}{eV}; \SI{5.9e6}{m/s}}
+\end{exbox}
+
+\begin{trapbox}{Potential, potential difference and potential energy}
+Three different quantities. $V$ (volts) belongs to a point and depends on where the zero is chosen; $\Delta V$
+(volts) between two points does not; $U=qV$ (joules) belongs to a charge at a point, and has the sign of $q$
+times the sign of $V$. A negative charge at a point of high positive potential has \emph{low} (negative)
+potential energy. And an electron-volt is a unit of energy, not a potential.
+\end{trapbox}
+
+\section{Potential of Point Charges and Continuous Distributions}\label{sec:potential-point}
+
+With the definition in hand, the potential of any arrangement of charges at rest can be computed. Because
+potentials are scalars, the potentials of separate charges simply add: no components, no angles.
+
+\subsection{A point charge, and several}
+
+Dividing the two-charge energy by the test charge $q$ gives the potential of a point charge $Q$:
+\[
+V(r)=\frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r},
+\]
+positive around a positive charge, negative around a negative one, zero at infinity
+(Figure~\ref{fig:pot-pointVE}). It falls as $1/r$, more slowly than the $1/r^2$ field. For several point
+charges $q_i$ at distances $r_i$ from the point,
+\[
+V=\frac{1}{4\pi\varepsilon_0}\sum_i\frac{q_i}{r_i},
+\]
+a sum of signed numbers: the superposition principle in its simplest form.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_point_VE}
+\figcaption{fig:pot-pointVE}{Potential (left) and field (right) of a positive point charge. The potential falls
+as $1/r$, the field as $1/r^2$. At every distance the field is minus the slope of the potential curve, as the
+tangent at $r_0$ shows; Section~\ref{sec:equipotential} explains why.}
+\end{figure}
+
+\begin{exbox}{Zero potential is not zero field}
+Charges $+q$, $+q$, $-q$, $-q$ sit at the corners of a square of side $a$, the two positive charges at adjacent
+corners. Find the potential and the field at the centre.
+
+\stepn{1} \textbf{Potential.} Each corner is $a/\sqrt2$ from the centre, so
+$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{\sqrt2}{a}(q+q-q-q)=0$. No vectors were needed.
+
+\stepn{2} \textbf{Field.} This is the square of Example~\ref{ex:ef-square-centre} in \chref{ch:efield}, which added the
+four fields as vectors: each diagonal pair contributes along its diagonal, and the resultant, pointing from the side joining the
+positive charges towards the side joining the negative ones, is
+\[
+E=\frac{4\sqrt2\,q}{4\pi\varepsilon_0a^2}\neq0 .
+\]
+\stepn{3} \textbf{Read it.} The potential can vanish at a point where the field does not, and (as midway between
+two equal positive charges) the field can vanish where the potential does not. Potential tells you the energy at a
+point; the field depends on how the potential changes \emph{around} it.
+\ans{$V=0$; $E=4\sqrt2\,q/(4\pi\varepsilon_0a^2)$}
+\end{exbox}
+
+\subsection{The potential of a dipole}
+
+An electric dipole is a pair of charges $+q$ and $-q$ a distance $2a$ apart, with dipole moment $\vp$ of size
+$p=2aq$ pointing from $-q$ to $+q$ (Section~\ref{sec:dipole-field}). Its potential is the sum of two point-charge
+potentials, and far away it takes a simple form.
+
+\begin{derivbox}{Potential of a dipole}
+Let $P$ be at distance $r$ from the dipole's centre, the line to it making angle $\theta$ with $\vp$, and at
+distances $r_1$ from $+q$ and $r_2$ from $-q$ (Figure~\ref{fig:pot-dipolegeom}).
+\stepn{1} \textbf{Exact.} $V=\dfrac{q}{4\pi\varepsilon_0}\left(\dfrac{1}{r_1}-\dfrac{1}{r_2}\right)=\dfrac{q}{4\pi\varepsilon_0}\,\dfrac{r_2-r_1}{r_1r_2}$.
+\stepn{2} \textbf{Far away} ($r\gg a$) the lines from the two charges to $P$ are nearly parallel, so $r_2-r_1\approx2a\cos\theta$
+(the projection of the separation on the line to $P$) and $r_1r_2\approx r^2$:
+\[
+V\approx\frac{1}{4\pi\varepsilon_0}\,\frac{2aq\cos\theta}{r^2}=\frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2}
+=\frac{1}{4\pi\varepsilon_0}\,\frac{\vp\cdot\uhat{r}}{r^2}.
+\]
+\stepn{3} \textbf{Special directions.} On the axis ($\theta=0$) the exact result is
+$V=\dfrac{q}{4\pi\varepsilon_0}\left(\dfrac{1}{r-a}-\dfrac{1}{r+a}\right)=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p}{r^2-a^2}$,
+which tends to $p/(4\pi\varepsilon_0r^2)$ for $r\gg a$. On the equatorial plane ($\theta=90^\circ$) every point is
+equidistant from the two charges, so $V=0$ exactly, at every distance.
+\stepn{4} \textbf{Check.} At $r=5a$, $\theta=50^\circ$, the exact sum gives $0.0504\,q/(4\pi\varepsilon_0a)$ and the far
+formula $0.0514\,q/(4\pi\varepsilon_0a)$: already within 2\%.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.45\textwidth}\centering
+\tikzfig{pot_dipole_geom}
+\figcaption{fig:pot-dipolegeom}{Geometry for the dipole's potential at $P$. Far away the lines from $\pm q$ are
+almost parallel, and $-q$ is farther by $2a\cos\theta$.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.51\textwidth}\centering
+\tikzfig{pot_dipole_polar}
+\figcaption{fig:pot-dipolepolar}{The far potential at a fixed distance, plotted against direction: two circles,
+$|V|\propto|\cos\theta|$. Positive on the side of $+q$, negative on the side of $-q$, zero all over the
+equatorial plane.}
+\end{minipage}
+\end{figure}
+
+\begin{keybox}{Potential of a dipole (far away)}
+\[
+V=\frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2},
+\]
+with $\theta$ measured from $\vp$. It falls as $1/r^2$, faster than a point charge's $1/r$, because the two
+charges' potentials nearly cancel; it is largest along the axis and zero on the equatorial plane
+(Figure~\ref{fig:pot-dipolepolar}). Valid for $r\gg a$.
+\end{keybox}
+
+\begin{exbox}{The potential near a water molecule}
+A water molecule has a permanent dipole moment $p=\SI{6.2e-30}{C.m}$ (its oxygen end slightly negative). Find
+the potential \SI{1.0}{nm} from it along its axis, on the positive side, and at the same distance on its
+equatorial plane.
+
+\stepn{1} \textbf{Is the far formula valid?} The charge separation is a few hundredths of a nanometre, much less
+than \SI{1.0}{nm}, so yes.
+
+\stepn{2} \textbf{Axis.} $V=\dfrac{(9.0\times10^9)(6.2\times10^{-30})}{(1.0\times10^{-9})^2}=\SI{0.056}{V}$, that is,
+\SI{56}{mV}.
+
+\stepn{3} \textbf{Equator.} $\cos90^\circ=0$, so $V=0$. A small but real \SI{56}{mV} on the axis is comparable to the
+voltages across nerve-cell membranes, which is one reason water's polarity matters so much in chemistry and biology.
+\ans{\SI{56}{mV}; $0$}
+\end{exbox}
+
+\subsection{Continuous distributions: ring and disc}
+
+For a continuous distribution, slice it into charges $dq$ (\chref{ch:toolkit}, Section~\ref{sec:fields}) and add
+their potentials: $V=\dfrac{1}{4\pi\varepsilon_0}\displaystyle\int\frac{dq}{r}$. Compared with the field integrals of
+Section~\ref{sec:continuous}, there are no components to resolve and no cancellations to argue.
+
+\begin{derivbox}{Potential on the axis of a ring and a disc}
+\stepn{1} \textbf{Ring.} A ring of radius $R$ carries charge $Q$. Every element $dq$ is the same distance
+$\sqrt{R^2+z^2}$ from a point $P$ on the axis at height $z$ (Figure~\ref{fig:pot-ring}), so
+\[
+V_{\text{ring}}(z)=\frac{1}{4\pi\varepsilon_0}\,\frac{Q}{\sqrt{R^2+z^2}}.
+\]
+\stepn{2} \textbf{Disc.} A disc of radius $R$ carries uniform surface density $\sigma$. Slice it into rings of radius
+$r$ and width $dr$, each with $dq=\sigma\,2\pi r\,dr$ (Figure~\ref{fig:pot-disc}), and add their potentials:
+\[
+V_{\text{disc}}(z)=\frac{1}{4\pi\varepsilon_0}\int_0^R\frac{\sigma\,2\pi r\,dr}{\sqrt{r^2+z^2}}
+=\frac{\sigma}{2\varepsilon_0}\Big[\sqrt{r^2+z^2}\Big]_0^R=\frac{\sigma}{2\varepsilon_0}\left(\sqrt{R^2+z^2}-z\right)\quad(z>0).
+\]
+\stepn{3} \textbf{Limits.} Far away ($z\gg R$), $\sqrt{R^2+z^2}-z\approx R^2/(2z)$ (binomial approximation,
+Section~\ref{sec:approx}), so $V_{\text{disc}}\approx\sigma\pi R^2/(4\pi\varepsilon_0z)=Q/(4\pi\varepsilon_0z)$: a point
+charge, as it must be. At the centre, $V_{\text{disc}}(0)=\sigma R/(2\varepsilon_0)$, finite.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.40\textwidth}\centering
+\tikzfig{pot_ring}
+\figcaption{fig:pot-ring}{Every charge on the ring is the same distance from $P$, so the potential is a one-line
+sum.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\textwidth}\centering
+\tikzfig{pot_disc}
+\figcaption{fig:pot-disc}{A disc sliced into rings; each ring's potential at $P$ is known, and the rings are
+added by integration.}
+\end{minipage}
+\end{figure}
+
+The ring shows how much simpler the potential is than the field, and also how the field can be recovered from
+it. Figure~\ref{fig:pot-ringgraph} plots $V(z)$ and the axial field found in \chref{ch:efield},
+$E_z=\dfrac{1}{4\pi\varepsilon_0}\dfrac{Qz}{(R^2+z^2)^{3/2}}$. Where $V$ is flattest (at the centre) the field is zero;
+where $V$ falls most steeply (at $z=R/\sqrt2$) the field is largest. In fact $E_z=-dV/dz$ exactly: differentiating
+$(R^2+z^2)^{-1/2}$ gives $-z(R^2+z^2)^{-3/2}$. The same differentiation applied to the disc gives
+$E_z=\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{R^2+z^2}}\right)$, the disc field of \chref{ch:efield} without a
+single component to resolve.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_ring_graph}
+\figcaption{fig:pot-ringgraph}{Potential (plum) and axial field (orange) on the axis of a charged ring. The field
+is minus the slope of the potential: zero at the centre, where $V$ peaks, and largest at $z=\pm R/\sqrt2$, where $V$
+is steepest.}
+\end{figure}
+
+\subsection{Spherical shells and spheres}
+
+For spherically symmetric charges, \chref{ch:gauss} has already found the field. The potential then follows from
+$V(r)=-\int_\infty^r E\,dr$, integrating inwards from infinity, where $V=0$.
+
+\begin{derivbox}{Potential of a shell and of a solid sphere}
+\stepn{1} \textbf{Outside either} ($r\ge R$): the field is $Q/(4\pi\varepsilon_0r^2)$, the same as a point charge's, so
+$V=Q/(4\pi\varepsilon_0r)$.
+\stepn{2} \textbf{Inside a thin shell} ($r<R$): the field is zero, so no work is done moving inside, and $V$ keeps its
+surface value:
+\[
+V_{\text{shell}}=\frac{1}{4\pi\varepsilon_0}\,\frac{Q}{R}\quad\text{everywhere inside.}
+\]
+\stepn{3} \textbf{Inside a uniform solid sphere} ($r<R$): the field is $Qr/(4\pi\varepsilon_0R^3)$, so
+\[
+V(r)=V(R)-\int_R^r\frac{Qr'}{4\pi\varepsilon_0R^3}\,dr'=\frac{Q}{4\pi\varepsilon_0R}+\frac{Q}{4\pi\varepsilon_0R^3}\cdot\frac{R^2-r^2}{2}
+=\frac{Q\,(3R^2-r^2)}{8\pi\varepsilon_0R^3}.
+\]
+At the centre this is $\tfrac32$ of the surface value.
+\stepn{4} \textbf{Check.} A direct sum over thin shells (each contributing its own inside or outside value) at
+$r=0.4R$ gives $1.420\,Q/(4\pi\varepsilon_0R)$, and the formula gives $(3-0.16)/2=1.420$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{pot_shell_VE}
+\figcaption{fig:pot-shellVE}{A thin shell: the potential is constant inside (equal to its surface value $V_R$),
+and the field there is zero. The kink in $V$ at the surface matches the jump in $E$.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{pot_sphere_VE}
+\figcaption{fig:pot-sphereVE}{A uniform solid sphere: the potential is a smooth hill, highest at the centre
+($\tfrac32V_R$), and the field, its negative slope, rises linearly inside and falls as $1/r^2$ outside.}
+\end{minipage}
+\end{figure}
+
+Figures~\ref{fig:pot-shellVE} and~\ref{fig:pot-sphereVE} set $V$ and $E$ side by side. Inside the shell the field is zero
+but the potential is not; it is constant. A charge moved about inside the shell has no work done on it, which is
+exactly what ``same potential everywhere'' means.
+
+\begin{trapbox}{Zero field does not mean zero potential}
+Inside a charged shell $E=0$ but $V=Q/(4\pi\varepsilon_0R)$. The field is the \emph{rate of change} of the potential,
+not the potential itself, so a region of constant (non-zero) potential has zero field. The reverse mistake is as
+common: at the centre of the square of the earlier example $V=0$ but $E\neq0$.
+\end{trapbox}
+
+\section{Equipotential Surfaces and the Field as a Slope}\label{sec:equipotential}
+
+The field and the potential describe the same physics, and it would be useful to see both at once and to pass
+from one to the other. Surfaces of constant potential provide the picture, and the slope of the potential
+provides the calculation.
+
+\begin{defbox}{Equipotential surface}
+An \textbf{equipotential surface} is a surface on which the potential has the same value everywhere. Moving a
+charge along it takes no work.
+\end{defbox}
+
+Two properties follow at once. First, \emph{the field is perpendicular to every equipotential}: a small step $d\vl$
+along the surface has $dV=-\vE\cdot d\vl=0$, so $\vE\perp d\vl$ for every such step. Second, \emph{the field points
+from higher to lower potential}, and it is strongest where equipotentials drawn at equal steps of $V$ are closest
+together. For a point charge the equipotentials are spheres (Figure~\ref{fig:pot-equipoint}); at equal steps of
+$V$ they crowd towards the charge, where the field is strong. For the uniform field they were parallel planes,
+equally spaced (Figure~\ref{fig:pot-uniform}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_equi_point}
+\figcaption{fig:pot-equipoint}{Equipotentials of a point charge drawn at equal steps of potential ($V_0$, $2V_0$,
+$3V_0$, $4V_0$ inwards). They are spheres, crossed at right angles by the radial field lines, and they crowd
+together near the charge, where the field is strongest.}
+\end{figure}
+
+Figures~\ref{fig:pot-equidipole} and~\ref{fig:pot-equilike} show computed maps for a dipole and for two equal positive
+charges, with the field lines on the same drawing. In both, every field line crosses every equipotential at a right
+angle. Near each charge the equipotentials are small near-spheres, because there the nearest charge dominates. Far
+away, the like charges look like a single charge $2q$ and the equipotentials become spheres round both, while for
+the dipole the plane midway between the charges is the equipotential $V=0$.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{pot_equi_dipole}
+\figcaption{fig:pot-equidipole}{Computed equipotentials (dashed) and field lines of a dipole. The mid-plane is the
+equipotential $V=0$; field lines leave $+q$ and end on $-q$, crossing every equipotential at right angles.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{pot_equi_like}
+\figcaption{fig:pot-equilike}{The same for two equal positive charges. Close in, each has its own equipotentials;
+farther out, one surface encloses both. Midway the field is zero (the dot), a point the equipotentials skirt.}
+\end{minipage}
+\end{figure}
+
+\subsection{The field as the slope of the potential}
+
+The defining integral $V_B-V_A=-\int\vE\cdot d\vl$ can be run backwards. For a small step $dx$ along the $x$-axis,
+$dV=-E_x\,dx$, so
+\[
+E_x=-\frac{dV}{dx}.
+\]
+In words: the component of the field in any direction is minus the rate at which the potential changes in that
+direction. For a spherically symmetric potential the same reasoning along a radius gives $E_r=-dV/dr$, which for
+$V=Q/(4\pi\varepsilon_0r)$ returns $E_r=Q/(4\pi\varepsilon_0r^2)$.
+
+\begin{keybox}{Field from potential}
+\[
+E_x=-\frac{dV}{dx}\quad\text{(field along a line)},\qquad E_r=-\frac{dV}{dr}\quad\text{(spherical symmetry)}.
+\]
+The field points in the direction in which $V$ falls fastest, perpendicular to the equipotentials, and its size is
+that fastest rate of fall. When $V$ depends on $x$, $y$ and $z$, each component is found the same way, holding the other
+two coordinates fixed: $E_x=-\partial V/\partial x$, $E_y=-\partial V/\partial y$, $E_z=-\partial V/\partial z$. Together these
+make the vector $-\nabla V$, the \emph{gradient}; its one-dimensional form is almost always enough in this book.
+\end{keybox}
+
+\why{This relation is the reason potential is worth computing. Finding $V$ needs only a scalar sum; finding $\vE$
+from $V$ needs only a derivative. For the ring and disc this route avoided resolving components altogether. The
+same idea (a force as minus the slope of a potential energy, $F=-dU/dx$) was met for springs and gravity in
+\chref{ch:energy}.}
+
+\begin{exbox}{Reading the field from a graph of potential}
+Figure~\ref{fig:pot-vgraph} shows how the potential varies along the $x$-axis in some region. Find the field in each
+interval, and say where a proton released at rest at $x=\SI{1}{cm}$ would go.
+
+\stepn{1} \textbf{Slopes.} $E_x$ is minus the slope of each straight segment, converted to \si{V/m}:
+\begin{itemize}[itemsep=0pt]
+\item $0$ to \SI{2}{cm}: $V$ rises \SI{10}{V} in \SI{0.02}{m}, slope $+\SI{500}{V/m}$, so $E_x=-\SI{500}{V/m}$ (pointing along $-x$);
+\item $2$ to \SI{4}{cm}: flat, $E_x=0$;
+\item $4$ to \SI{6}{cm}: $V$ falls \SI{20}{V} in \SI{0.02}{m}, so $E_x=+\SI{1000}{V/m}$;
+\item $6$ to \SI{8}{cm}: flat, $E_x=0$.
+\end{itemize}
+\stepn{2} \textbf{Read the graph like a hill.} A positive charge rolls downhill in potential. At $x=\SI{1}{cm}$ the proton
+feels a force along $-x$ (since $E_x<0$) and accelerates back towards $x=0$, gaining $e\times\SI{5}{V}=\SI{5}{eV}$ by the time it
+reaches $x=0$, where $V=0$. An electron released at the same point goes the other way: up the slope (a negative charge
+gains kinetic energy moving to higher potential), across the plateau with \SI{5}{eV} of kinetic energy, and onto the far
+slope, where it is slowed. It stops where $V$ is back to \SI{5}{V}, at $x=\SI{4.5}{cm}$, and returns: it oscillates between
+$x=1$ and \SI{4.5}{cm}.
+\ans{$-500$, $0$, $+1000$, $0$ \si{V/m}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_vgraph}
+\figcaption{fig:pot-vgraph}{A potential that changes in straight segments (top) and the field it implies (bottom).
+Each segment's field is minus its slope; flat stretches have no field, and the steepest segment has the strongest
+field. The field jumps where the slope changes; the potential never jumps.}
+\end{figure}
+
+\begin{exbox}{Field from a formula}
+In a region the potential is $V=(5x^2-3x)$\,\si{V}, with $x$ in metres. Find the field at $x=\SI{1.0}{m}$, and the point
+where it vanishes.
+
+\stepn{1} \textbf{Differentiate.} $E_x=-dV/dx=-(10x-3)$\,\si{V/m}.
+\stepn{2} \textbf{Evaluate.} At $x=\SI{1.0}{m}$, $E_x=\SI{-7.0}{V/m}$: \SI{7.0}{V/m} along $-x$.
+\stepn{3} \textbf{Zero.} $E_x=0$ where $10x-3=0$, $x=\SI{0.30}{m}$. There $V$ has its minimum, $V=\SI{-0.45}{V}$; a
+minimum of $V$ is a point a positive charge would settle at, if nothing else acted along $x$.
+\ans{\SI{-7.0}{V/m}; $x=\SI{0.30}{m}$}
+\end{exbox}
+
+\begin{trapbox}{Strong field means steep potential, not high potential}
+The field depends on how fast $V$ changes, not on how large it is. A bird perched on a single high-voltage line, at
+hundreds of kilovolts, is safe because its whole body is at that potential; there is no potential difference across it
+and no field to drive current through it. Touching the line and the ground at once is a different matter.
+\end{trapbox}
+
+\section{Potential Energy of a System of Charges}\label{sec:pe-systems}
+
+A single pair has the energy $q_1q_2/(4\pi\varepsilon_0r)$. Many questions involve three or more charges, or a continuous
+charge, and ask how much energy is stored in the arrangement: the work needed to assemble it from charges scattered
+infinitely far apart, which is also the energy released if it flies apart.
+
+\begin{derivbox}{Energy of assembling three charges}
+Bring the charges in one at a time from infinity (Figure~\ref{fig:pot-assembly}), slowly, so that the work done
+equals the gain in potential energy.
+\stepn{1} The first charge $q_1$ costs nothing: there is no field yet.
+\stepn{2} The second charge $q_2$ is brought to distance $r_{12}$ from $q_1$, against its field: $W_2=\dfrac{q_1q_2}{4\pi\varepsilon_0r_{12}}$.
+\stepn{3} The third charge is brought against both: $W_3=\dfrac{q_1q_3}{4\pi\varepsilon_0r_{13}}+\dfrac{q_2q_3}{4\pi\varepsilon_0r_{23}}$.
+\stepn{4} The total is a sum over the three pairs:
+\[
+U=\frac{1}{4\pi\varepsilon_0}\left(\frac{q_1q_2}{r_{12}}+\frac{q_1q_3}{r_{13}}+\frac{q_2q_3}{r_{23}}\right).
+\]
+The order of assembly does not matter, as it must not for a conservative force: each pair appears once whichever is
+brought first.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_assembly}
+\figcaption{fig:pot-assembly}{Assembling three charges. The first is free; each later charge is pushed in against the
+field of all those already in place. The total work counts every pair exactly once.}
+\end{figure}
+
+\begin{keybox}{Potential energy of a system of point charges}
+\[
+U=\frac{1}{4\pi\varepsilon_0}\sum_{\text{pairs}}\frac{q_iq_j}{r_{ij}}=\frac12\sum_iq_iV_i,
+\]
+where the first sum is over each pair once, and in the second $V_i$ is the potential at charge $i$ due to all the
+\emph{other} charges. $U$ is the work needed to assemble the charges from infinite separation.
+\end{keybox}
+
+\begin{trapbox}{Count each pair once: the factor of one half}
+Writing $\sum_iq_iV_i$ counts every pair twice: the pair $(1,2)$ appears as $q_1V_1$ (which contains $q_2$) and again as
+$q_2V_2$ (which contains $q_1$). Hence the $\tfrac12$. With pairs written out explicitly there is no $\tfrac12$. For $n$
+charges there are $n(n-1)/2$ pairs: three for a triangle, six for a square (four sides and two diagonals; the diagonals are
+the pairs most often forgotten).
+\end{trapbox}
+
+\begin{exbox}{Four charges on a square}
+Four equal charges of \SI{1.0}{\micro C} sit at the corners of a square of side \SI{10}{cm}. How much work was needed to
+assemble them? How much energy would be released if one corner charge were let go and allowed to move off to infinity,
+the others held fixed?
+
+\stepn{1} \textbf{Count pairs.} Four sides of length $a$ and two diagonals of length $\sqrt2\,a$:
+\[
+U=\frac{q^2}{4\pi\varepsilon_0a}\left(4+\frac{2}{\sqrt2}\right)=\frac{(9.0\times10^9)(1.0\times10^{-6})^2}{0.10}(4+1.414)=\SI{0.49}{J}.
+\]
+\stepn{2} \textbf{One charge leaves.} Only the pairs involving that charge disappear: two sides and one diagonal,
+$\dfrac{q^2}{4\pi\varepsilon_0a}\left(2+\dfrac{1}{\sqrt2}\right)=0.090\times2.707=\SI{0.24}{J}$, which becomes the escaping
+charge's kinetic energy.
+\ans{\SI{0.49}{J}; \SI{0.24}{J}}
+\end{exbox}
+
+\begin{exbox}{The energy of a charged conducting sphere}
+How much work does it take to charge an isolated metal sphere of radius $R$ to a total charge $Q$?
+
+\stepn{1} \textbf{Build it up gradually.} Suppose the sphere already holds $q$. Its potential is $q/(4\pi\varepsilon_0R)$ (charge on
+a conducting sphere spreads uniformly over its surface). Bringing a further $dq$ from infinity costs
+$V\,dq=\dfrac{q\,dq}{4\pi\varepsilon_0R}$.
+\stepn{2} \textbf{Add up.} $U=\displaystyle\int_0^Q\frac{q\,dq}{4\pi\varepsilon_0R}=\frac{Q^2}{8\pi\varepsilon_0R}=\frac12QV$, where $V$ is the final potential.
+\stepn{3} \textbf{Why the half?} The early charge was brought in against a weak field, the late charge against a strong one;
+on average, against half the final potential. The same $\tfrac12QV$ will reappear as the energy of a capacitor
+(\chref{ch:capacitance}), where it is also shown that this energy can be thought of as stored in the field itself.
+\ans{$Q^2/(8\pi\varepsilon_0R)$}
+\end{exbox}
+
+\section{Energy of a Dipole in a Uniform Field}\label{sec:dipole-energy}
+
+Section~\ref{sec:dipole-uniform} found that a dipole in a uniform field $\vE$ feels no net force but a torque
+$\vtau=\vp\times\vE$, of size $pE\sin\theta$, turning $\vp$ towards $\vE$. A torque that depends only on angle is the
+rotational analogue of a force that depends only on position, and it has a potential energy.
+
+\begin{derivbox}{Potential energy of a dipole in a uniform field}
+\stepn{1} \textbf{Work to turn it.} An external agent turns the dipole slowly from angle $\theta_1$ to $\theta_2$ against the
+field's torque. Turning through $d\theta$ against a torque $pE\sin\theta$ takes work $pE\sin\theta\,d\theta$, so
+\[
+W=\int_{\theta_1}^{\theta_2}pE\sin\theta\,d\theta=pE\,(\cos\theta_1-\cos\theta_2).
+\]
+\stepn{2} \textbf{Potential energy.} This work is stored as potential energy, $U(\theta_2)-U(\theta_1)$. Choosing $U=0$ at
+$\theta=90^\circ$ (the dipole perpendicular to the field) gives
+\[
+U(\theta)=-pE\cos\theta=-\vp\cdot\vE .
+\]
+\stepn{3} \textbf{Check from the charges.} Put $-q$ at a point where the potential is $V$, and $+q$ a distance $2a$ away. In a
+uniform field the potential at $+q$ is lower by $E\,(2a\cos\theta)$, so $U=q(V-2aE\cos\theta)-qV=-pE\cos\theta$. The same
+answer, with the same zero.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_dipole_U}
+\figcaption{fig:pot-dipoleU}{Potential energy of a dipole against the angle between $\vp$ and $\vE$. The minimum,
+$-pE$, is at $\theta=0$ (aligned: stable equilibrium); the maximum, $+pE$, at $180^\circ$ (opposed: unstable). The
+torque, minus the slope, is zero at both and largest at $90^\circ$.}
+\end{figure}
+
+\begin{keybox}{Dipole in a uniform field}
+\[
+U=-\vp\cdot\vE=-pE\cos\theta,\qquad W_{\theta_1\to\theta_2}=pE(\cos\theta_1-\cos\theta_2).
+\]
+Stable equilibrium with $\vp$ along $\vE$ ($U=-pE$), unstable with $\vp$ against $\vE$ ($U=+pE$). The torque is
+$\tau=-dU/d\theta=-pE\sin\theta$, which turns the dipole towards lower $U$.
+\end{keybox}
+
+Figure~\ref{fig:pot-dipoleU} is the rotational version of a ball in a bowl: the dipole oscillates about the bottom of
+the curve if disturbed, like a pendulum, and the zero chosen at $90^\circ$ is a convention (only changes of $U$ matter).
+In a \emph{non-uniform} field the energy $-\vp\cdot\vE$ also changes from place to place, and the dipole feels a net
+force towards stronger field when aligned; that is how a charged comb picks up uncharged scraps of paper, whose atoms
+become small aligned dipoles (\chref{ch:charge}; Section~\ref{sec:dipole-uniform}).
+
+\begin{exbox}{Turning a dipole}
+A dipole of moment $p=\SI{1.0e-10}{C.m}$ (charges of \SI{10}{nC} a centimetre apart) sits aligned with a uniform field of
+\SI{2.0e5}{N/C}. How much work is needed to turn it through $90^\circ$? Through $180^\circ$? Starting from $180^\circ$ and released,
+with what kinetic energy does it swing through $\theta=0$?
+
+\stepn{1} $pE=(1.0\times10^{-10})(2.0\times10^{5})=\SI{2.0e-5}{J}$.
+
+\stepn{2} $0\to90^\circ$: $W=pE(\cos0-\cos90^\circ)=pE=\SI{2.0e-5}{J}$. $0\to180^\circ$: $W=pE(1-(-1))=2pE=\SI{4.0e-5}{J}$.
+
+\stepn{3} Released from $180^\circ$, it falls from $U=+pE$ to $U=-pE$ and swings through the aligned position with
+rotational kinetic energy $2pE=\SI{4.0e-5}{J}$ (no losses assumed). Then it overshoots and swings back: a rotational
+pendulum.
+\ans{\SI{2.0e-5}{J}; \SI{4.0e-5}{J}; \SI{4.0e-5}{J}}
+\end{exbox}
+
+\section{Conductors and Potential}\label{sec:conductors-potential}
+
+\chref{ch:gauss} showed that in electrostatic equilibrium the field inside a conductor is zero and the field just outside
+is $\sigma/\varepsilon_0$, perpendicular to the surface (Section~\ref{sec:conductors-field}). In the language of potential the
+first fact becomes a single statement with wide consequences.
+
+\subsection{A conductor is an equipotential}
+
+Between any two points inside or on the surface of a conductor, $V_B-V_A=-\int\vE\cdot d\vl$ along a path through the
+metal, where $\vE=0$. So $V_B=V_A$: \emph{the whole conductor, inside and surface, is at one potential}. Its surface is an
+equipotential, which is another way of seeing why the field outside meets it at right angles. Inside a hollow conductor
+with no charge in the cavity the potential is also the same constant, since the cavity has no field.
+
+\subsection{Charge sharing and the effect of curvature}
+
+Join two conductors by a wire and charge flows until they are at the same potential (the wire makes them one conductor).
+This settles how charge divides between them.
+
+\begin{derivbox}{Two spheres joined by a long wire}
+Spheres of radii $R_1$ and $R_2$, far apart compared with their sizes (so each one's charge spreads uniformly, undisturbed
+by the other), are joined by a thin wire whose own charge is negligible (Figure~\ref{fig:pot-spheres}).
+\stepn{1} \textbf{Same potential.} $\dfrac{Q_1}{4\pi\varepsilon_0R_1}=\dfrac{Q_2}{4\pi\varepsilon_0R_2}$, so $\dfrac{Q_1}{Q_2}=\dfrac{R_1}{R_2}$: the
+larger sphere takes the larger share of the charge.
+\stepn{2} \textbf{Surface densities.} $\sigma=Q/(4\pi R^2)$, so $\dfrac{\sigma_1}{\sigma_2}=\dfrac{Q_1}{Q_2}\cdot\dfrac{R_2^2}{R_1^2}=\dfrac{R_2}{R_1}$:
+the \emph{smaller} sphere has the larger surface density, and with it the stronger field $\sigma/\varepsilon_0$ at its surface.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_spheres}
+\figcaption{fig:pot-spheres}{Two spheres joined by a long wire share one potential. The large sphere holds more
+charge, but the small one has the higher surface density, so the field at its surface (arrows) is stronger.}
+\end{figure}
+
+\begin{exbox}{Sharing charge}
+A metal sphere of radius \SI{10}{cm} carries \SI{6.0}{nC}. It is joined by a long thin wire to an uncharged sphere of radius
+\SI{5.0}{cm}, far away. Find the final charges, the common potential, the ratio of surface densities, and the energy before
+and after.
+
+\stepn{1} \textbf{Charges.} $Q_1:Q_2=10:5$ with $Q_1+Q_2=\SI{6.0}{nC}$: $Q_1=\SI{4.0}{nC}$, $Q_2=\SI{2.0}{nC}$.
+
+\stepn{2} \textbf{Potential.} $V=(9.0\times10^9)(4.0\times10^{-9})/0.10=\SI{360}{V}$ (the small sphere gives the same:
+$9.0\times10^9\times2.0\times10^{-9}/0.050=\SI{360}{V}$).
+
+\stepn{3} \textbf{Densities.} $\sigma_2/\sigma_1=R_1/R_2=2$: $\SI{6.4e-8}{C/m^2}$ against $\SI{3.2e-8}{C/m^2}$.
+
+\stepn{4} \textbf{Energy.} Before: $Q^2/(8\pi\varepsilon_0R_1)=(9.0\times10^9)(6.0\times10^{-9})^2/(2\times0.10)=\SI{1.62e-6}{J}$. After:
+$\tfrac12(Q_1+Q_2)V=\tfrac12(6.0\times10^{-9})(360)=\SI{1.08e-6}{J}$. A third of the energy is lost, as heat in the wire and
+as a brief burst of radio waves while the charge surges across, whatever the wire's resistance. Charge is conserved; energy
+of the charges alone is not.
+\ans{\SI{4.0}{nC}, \SI{2.0}{nC}; \SI{360}{V}; $2:1$; \SI{1.62}{\micro J}$\to$\SI{1.08}{\micro J}}
+\end{exbox}
+
+The two-sphere result is a model of a single conductor with parts of different curvature: a blunt end and a sharp
+point behave roughly like a large and a small sphere joined together. On a real conductor the charge is \emph{not}
+uniform; it crowds where the surface curves most sharply, and the field just outside, $\sigma/\varepsilon_0$, is strongest
+there (Figure~\ref{fig:pot-sharp}). The scaling $\sigma\propto1/R$ is only a guide for a connected body, but the trend is
+always the same.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_sharp}
+\figcaption{fig:pot-sharp}{Schematic, not computed: charge crowds towards the sharp end of a conductor (dots), and the field just outside
+($\sigma/\varepsilon_0$, arrows) is strongest there. A sharp point is where the air breaks down first.}
+\end{figure}
+
+\begin{remarkbox}{Corona, lightning conductors and why high-voltage hardware is round}
+Air breaks down when the field in it exceeds about \SI{3e6}{V/m}: the few free electrons always present are accelerated enough between
+collisions to knock further electrons off molecules, and an avalanche of ionisation follows. Near a sharp point the field reaches this value
+at a modest potential, and the air there glows faintly and conducts, leaking charge away: \emph{corona discharge}, the
+St Elmo's fire seen on masts and aircraft in stormy weather.
+
+\smallskip
+A lightning conductor is a pointed metal rod on a roof, joined by a thick strip to a plate buried in the ground. Under a
+charged thundercloud the ground and the rod acquire induced charge, which crowds onto the point; the strong field there
+ionises the air, and if a strike comes, the rod offers the easiest path for its current, which the strip carries harmlessly
+into the Earth rather than through the building. Conversely, equipment meant to \emph{hold} high voltage (the dome of a Van de
+Graaff generator, the fittings on power lines) is made large and smooth, with no points or sharp edges, so that the field at
+its surface stays below breakdown.
+\end{remarkbox}
+
+\subsection{Earthing}
+
+The Earth is a conductor so large that adding or removing a laboratory-sized charge changes its potential negligibly:
+treating it as a conducting sphere of radius \SI{6.37e6}{m}, a microcoulomb (a large laboratory charge) changes its
+potential by only $(9.0\times10^9)(10^{-6})/(6.37\times10^6)\approx\SI{1.4}{mV}$, whereas the same charge on a \SI{10}{cm} sphere
+would raise it to \SI{90}{kV}. So
+the Earth serves as the reference of zero potential, and \emph{earthing} (grounding) a conductor means connecting it to the
+Earth, which fixes its potential at zero. Charge then flows to or from the Earth as needed: an isolated charged conductor,
+once earthed, loses its charge; an earthed conductor near a charged body keeps the induced charge of opposite sign and lets
+the like charge escape, the method of charging by induction (\chref{ch:charge}). The earth wire of a mains appliance uses the
+same idea for safety: a fault that connects the live wire to the metal case drives a large current to earth and blows the
+fuse, instead of leaving the case at a dangerous potential.
+
+\begin{trapbox}{Earthed means zero potential, not zero charge}
+An earthed conductor is at $V=0$, but it can carry charge, and usually does if other charges are nearby: the earthed outer
+shell of a pair of concentric spheres carries exactly the charge needed to make its potential zero. Find that charge by
+setting the potential of the earthed body to zero, not by setting its charge to zero.
+\end{trapbox}
+
+\subsection{The Van de Graaff generator}
+
+Robert Van de Graaff built the first working model in 1929, at Princeton, of a machine that uses two facts of
+electrostatics to reach millions of volts
+(Figure~\ref{fig:pot-vdg}). A motor drives an insulating belt over two rollers. At the bottom, a row of sharp points held at a
+few kilovolts sprays charge onto the belt by corona discharge. The belt carries the charge up into a large hollow metal
+dome, where a second comb, connected to the dome's \emph{inside}, takes it off.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_vdg}
+\figcaption{fig:pot-vdg}{The Van de Graaff generator (schematic). Corona from the lower comb puts charge on the moving
+belt; the upper comb, inside the dome, removes it. Charge delivered to the inside of a hollow conductor moves to its outer
+surface, so the dome keeps accepting charge however high its potential.}
+\end{figure}
+
+The key is the second fact from \chref{ch:gauss}: charge delivered to the inside of a hollow conductor moves entirely to its
+outer surface (Figure~\ref{fig:gauss-cavity}), whatever the dome's potential. Inside the dome there is no field to push back,
+so the belt can keep delivering charge however highly the dome is already charged. What finally limits the dome is the air
+outside: its surface field $V/R$ (for a sphere, $E=Q/(4\pi\varepsilon_0R^2)=V/R$) must stay below about \SI{3e6}{V/m}. A dome of
+radius \SI{1.0}{m} can therefore reach about $V=E_{\text{max}}R=\SI{3e6}{V}$, holding $Q=4\pi\varepsilon_0RV=\SI{3.3e-4}{C}$. Larger
+machines, enclosed in tanks of pressurised insulating gas, reach more than \SI{10}{MV} and were among the first particle accelerators,
+driving protons and ions into nuclei.
+
+\begin{remarkbox}{Why the potential hill does not stop the belt}
+The belt does work: each charge is carried up against the repulsion of the charge already on the dome, and the motor
+supplies that energy. Inside the dome the field is zero, so the charge is pulled off by the comb without any opposing
+field. The machine is a mechanical pump for charge, raising it to high potential much as a water pump lifts water to a
+high tank. A battery (\chref{ch:current}) does the same job chemically.
+\end{remarkbox}
+
+\section{Summary}\label{sec:summary-potential}
+
+The electrostatic force is conservative, so it has a potential energy; for two point charges it is
+$U=q_1q_2/(4\pi\varepsilon_0r)$, zero at infinite separation. The electric potential $V=U/q$ is a scalar field, and the
+potential difference between two points is minus the line integral of the field between them. Potentials of separate charges add as numbers. The field is perpendicular to the
+equipotential surfaces and is minus the slope of the potential. A system of charges stores the sum of its pair energies,
+and a dipole in a uniform field has $U=-\vp\cdot\vE$. A conductor in equilibrium is an equipotential, so charge shared between
+connected conductors crowds onto the smaller, more sharply curved parts. \chref{ch:capacitance} puts two conductors side
+by side as a store of charge and energy.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.45}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Result\\
+\midrule
+Two charges                  & $U=\dfrac{q_1q_2}{4\pi\varepsilon_0r}$\\[5pt]
+Potential                    & $V=U/q$; $V_B-V_A=-\int_A^B\vE\cdot d\vl$; uniform field: $\Delta V=-Ed$\\[3pt]
+Point charge                 & $V=\dfrac{Q}{4\pi\varepsilon_0r}$\\[5pt]
+Dipole (far)                 & $V=\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$; zero on the equator\\[5pt]
+Ring, on axis                & $V=\dfrac{Q}{4\pi\varepsilon_0\sqrt{R^2+z^2}}$\\[5pt]
+Disc, on axis                & $V=\dfrac{\sigma}{2\varepsilon_0}\left(\sqrt{R^2+z^2}-z\right)$\\[5pt]
+Shell                        & $\dfrac{Q}{4\pi\varepsilon_0R}$ inside (constant), $\dfrac{Q}{4\pi\varepsilon_0r}$ outside\\[5pt]
+Solid sphere                 & $\dfrac{Q(3R^2-r^2)}{8\pi\varepsilon_0R^3}$ inside; $\tfrac32V_R$ at the centre\\[5pt]
+Field from potential         & $E_x=-dV/dx$; $\vE\perp$ equipotentials, pointing to lower $V$\\[3pt]
+System of charges            & $U=\sum_{\text{pairs}}\dfrac{q_iq_j}{4\pi\varepsilon_0r_{ij}}=\tfrac12\sum q_iV_i$\\[5pt]
+Dipole in uniform $\vE$      & $U=-\vp\cdot\vE$; $W_{\theta_1\to\theta_2}=pE(\cos\theta_1-\cos\theta_2)$\\[3pt]
+Connected spheres            & $Q\propto R$, $\sigma\propto1/R$\\[3pt]
+Electron-volt                & $\SI{1}{eV}=\SI{1.6e-19}{J}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+\medskip
+\textbf{Three questions that settle most problems.}
+\emph{(1)} Is the question about energy or speed (use $U$ and $V$, scalars) or about force and direction (use $\vE$)?
+\emph{(2)} Where is the zero of potential: infinity, or the Earth?
+\emph{(3)} For a system of charges, have all the pairs been counted, once each?
+
+\section{Problem Types}\label{sec:types-potential}
+
+Nine problem types cover the potential questions examiners set: work and speed from potential differences, potentials of
+point charges and dipoles, potentials of shells and spheres, field from potential, energies of systems and dipoles, and
+connected conductors.
+
+\archq{Work done by the field, and path independence}
+{``A charge is moved from $A$ to $B$ near another charge, by some path; find the work.''}
+{The work done by the field is $q(V_A-V_B)$, whatever the path. Moving along an equipotential (such as a circle centred on
+a point charge) costs nothing.}
+{Computing the path length, or thinking a longer path needs more work.}
+{A charge $q$ is carried once round a circle of radius $r$ centred on a fixed point charge $Q$. The work done by the
+electric force is:}
+{zero}{$\dfrac{qQ}{4\pi\varepsilon_0r}$}{$\dfrac{qQ}{2\varepsilon_0r}$}{$-\dfrac{qQ}{4\pi\varepsilon_0r}$\archans{A}{The circle is an
+equipotential and the path is closed, so the work is zero. (B) is the potential energy at radius $r$, not a work; (C)
+multiplies the force $qQ/(4\pi\varepsilon_0r^2)$ by the circumference $2\pi r$, as if the force pointed along the path;
+(D) is the work the field does when $q$ is brought in from infinity, not round a closed loop.}}
+
+\archq{Speed after crossing a potential difference}
+{``A particle of charge $q$ and mass $m$ is accelerated from rest through $V$; find its kinetic energy or speed.''}
+{$K=|q|V$ (in \si{eV} it is just $V$ times the charge number), $v=\sqrt{2|q|V/m}$.}
+{Using the particle's mass in the energy, or forgetting that the kinetic energy depends only on charge and voltage.}
+{A proton and an alpha particle (charge $2e$, mass $4m_p$) are accelerated from rest through the same potential difference.
+The ratio of their speeds $v_p/v_\alpha$ is:}
+{$1/\sqrt2$}{$\sqrt2$}{$2$}{$1/2$\archans{B}{$v=\sqrt{2qV/m}\propto\sqrt{q/m}$, so $v_p/v_\alpha=\sqrt{(1/1)/(2/4)}=\sqrt2$. (C) and (D) forget
+the square root; (A) inverts the ratio.}}
+
+\archq{Potential of several point charges}
+{``Charges sit at the corners of a polygon; find the potential (and perhaps the field) at the centre.''}
+{Add $q_i/(4\pi\varepsilon_0r_i)$ as signed numbers. The field needs a vector sum and can be non-zero where $V=0$ (or zero where
+$V\neq0$).}
+{Adding potentials as vectors, or concluding $E=0$ from $V=0$.}
+{Charges $q$, $-q$, $q$, $-q$ sit in order at the corners of a square. At its centre:}
+{$V\neq0$, $E=0$}{$V\neq0$, $E\neq0$}{$V=0$, $E=0$}{$V=0$, $E\neq0$\archans{C}{The four distances are equal and the charges sum to zero, so
+$V=0$. Opposite corners carry equal charges, whose fields at the centre cancel in pairs, so $E=0$ too. (D) is the answer when
+the two positive charges are adjacent, as in the worked example; check the arrangement.}}
+
+\archq{Dipole potential on the axis and the equator}
+{``Find the potential of a dipole at a point on its axis or its equatorial line.''}
+{Far away, $V=p\cos\theta/(4\pi\varepsilon_0r^2)$: $p/(4\pi\varepsilon_0r^2)$ on the axis, $0$ on the equator. Exactly, on the axis,
+$p/[4\pi\varepsilon_0(r^2-a^2)]$.}
+{Confusing the potential (zero on the equator) with the field (not zero there), or using the field's $1/r^3$.}
+{At a distance $r$ (much larger than the dipole's length) on the equatorial line of a dipole of moment $p$, the potential
+$V$ and the field $E$ are:}
+{$V=\dfrac{p}{4\pi\varepsilon_0r^2}$, $E=0$}{$V=0$, $E=0$}{$V=\dfrac{p}{4\pi\varepsilon_0r^2}$, $E=\dfrac{p}{4\pi\varepsilon_0r^3}$}{$V=0$,
+$E=\dfrac{p}{4\pi\varepsilon_0r^3}$\archans{D}{Every equatorial point is equidistant from $\pm q$, so $V=0$; the field there is
+$p/(4\pi\varepsilon_0r^3)$, antiparallel to $\vp$ (Section~\ref{sec:dipole-field}). (A) and (C) give the axial potential;
+(B) confuses zero potential with zero field.}}
+
+\archq{Potential inside a shell or a conductor}
+{``Find the potential at the centre of, or anywhere inside, a charged shell or conducting sphere.''}
+{Inside a thin shell or conductor, $V$ equals its surface value $Q/(4\pi\varepsilon_0R)$. Inside a uniform solid sphere, $V$
+rises to $\tfrac32$ of the surface value at the centre.}
+{Setting $V=0$ inside because $E=0$ there.}
+{A hollow metal sphere of radius \SI{10}{cm} carries \SI{2.0}{nC}. The potential at a point \SI{4}{cm} from its centre is:}
+{\SI{180}{V}}{zero}{\SI{450}{V}}{\SI{1800}{V}\archans{A}{Inside, $V$ keeps the surface value: $(9.0\times10^9)(2.0\times10^{-9})/0.10=\SI{180}{V}$.
+(B) confuses $E=0$ with $V=0$; (C) uses $r=\SI{4}{cm}$ in $Q/r$; (D) is $Q/(4\pi\varepsilon_0R^2)$, the field just outside the surface in \si{V/m}, not a potential.}}
+
+\archq{Field from a potential}
+{``The potential is given as a formula or graph; find the field.''}
+{$E_x=-dV/dx$: minus the slope. Flat $V$ means $E=0$; the field points downhill.}
+{Dropping the minus sign, or equating $E$ to $V/x$.}
+{The potential along the $x$-axis is $V=4x^2$ volts ($x$ in metres). The field at $x=\SI{0.5}{m}$ is:}
+{\SI{4}{V/m} along $+x$}{\SI{4}{V/m} along $-x$}{\SI{2}{V/m} along $-x$}{\SI{1}{V/m} along $-x$\archans{B}{$E_x=-dV/dx=-8x=\SI{-4}{V/m}$, so
+\SI{4}{V/m} along $-x$. (A) drops the minus sign; (C) is $V/x$ at that point; (D) is the potential itself.}}
+
+\archq{Energy of a system of charges}
+{``Find the work needed to assemble (or the energy released by dispersing) a set of charges.''}
+{Sum $q_iq_j/(4\pi\varepsilon_0r_{ij})$ over every pair once; for $n$ charges there are $n(n-1)/2$ pairs.}
+{Forgetting the diagonals of a square, or summing $q_iV_i$ without the $\tfrac12$.}
+{Three equal charges $q$ sit at the corners of an equilateral triangle of side $a$. The work needed to assemble them from
+infinity is:}
+{$\dfrac{q^2}{4\pi\varepsilon_0a}$}{$\dfrac{2q^2}{4\pi\varepsilon_0a}$}{$\dfrac{3q^2}{4\pi\varepsilon_0a}$}{$\dfrac{6q^2}{4\pi\varepsilon_0a}$\archans{C}{There are three
+pairs, each at distance $a$. (D) counts each pair twice (the missing $\tfrac12$); (B) misses one of the three pairs, usually the
+one between the first and last charges placed; (A) counts one pair.}}
+
+\archq{Rotating a dipole}
+{``Find the work to turn a dipole in a uniform field from one angle to another.''}
+{$W=pE(\cos\theta_1-\cos\theta_2)$, from $U=-pE\cos\theta$.}
+{Using $\sin$ instead of $\cos$ (confusing the energy with the torque).}
+{A dipole of moment $p$ is aligned with a uniform field $E$. The work needed to turn it through $60^\circ$ is:}
+{$pE\sin60^\circ$}{$pE$}{$2pE$}{$\tfrac12pE$\archans{D}{$W=pE(\cos0-\cos60^\circ)=pE(1-\tfrac12)=\tfrac12pE$. (A) uses the torque at $60^\circ$
+as if it were the work; (B) is the work to $90^\circ$; (C) is the work to $180^\circ$.}}
+
+\archq{Charge sharing between connected spheres}
+{``Two charged spheres are joined by a wire; find the final charges, potentials or surface densities.''}
+{Common potential: $Q_1/R_1=Q_2/R_2$, total charge conserved. Then $\sigma\propto1/R$ and the surface field
+$\sigma/\varepsilon_0\propto1/R$.}
+{Sharing the charge equally, or thinking the larger sphere has the larger surface density.}
+{Two conducting spheres of radii $R$ and $3R$, far apart, are joined by a thin wire and given a total charge. The ratio of
+the field at the surface of the small sphere to that at the large one is:}
+{$1/3$}{$1$}{$3$}{$9$\archans{C}{$Q\propto R$ so $\sigma=Q/4\pi R^2\propto1/R$, and $E=\sigma/\varepsilon_0$, so the small sphere's field is $3$ times
+the large one's. (A) inverts the ratio; (D) uses $Q$ equal on both; (B) assumes equal densities.}}
+
+\section{Practice Problems}\label{sec:practice-potential}
+
+The problems run from routine to JEE Advanced standard. Use $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$,
+$e=\SI{1.6e-19}{C}$ and $m_e=\SI{9.1e-31}{kg}$. Answers, with brief working, follow the list.
+
+\begin{enumerate}[itemsep=3pt]
+\item Find the potential \SI{30}{cm} from a point charge of \SI{-5.0}{nC}, and the work needed to bring a \SI{2.0}{nC} charge there
+      from infinity.
+\item Two charges, \SI{+3.0}{\micro C} at $x=0$ and \SI{-1.0}{\micro C} at $x=\SI{40}{cm}$, lie on the $x$-axis. Find the points on the axis
+      (at finite distance) where the potential is zero.
+\item How much work does the field do on an electron moving from a point at \SI{200}{V} to one at \SI{-50}{V}? Give the answer in
+      \si{eV} and in joules.
+\item An electron is accelerated from rest through \SI{2.0}{kV}. Find its speed.
+\item In a uniform field of \SI{500}{V/m} along $+x$, find $V_B-V_A$ for $A=(0,0)$ and $B=(\SI{3.0}{cm},\SI{4.0}{cm})$.
+\item A dipole consists of \SI{\pm2.0}{nC} charges \SI{2.0}{mm} apart. Find the potential \SI{10}{cm} from its centre (a) on the axis, on
+      the positive side, (b) at $60^\circ$ to the axis, (c) on the equator.
+\item A ring of radius \SI{3.0}{cm} carries \SI{5.0}{nC}. Find the potential at its centre and at \SI{4.0}{cm} along its axis. How much
+      kinetic energy does a \SI{1.0}{nC} charge gain moving from the centre to far away along the axis?
+\item A disc of radius $R$ carries uniform surface density $\sigma$. Find the potential at its centre and at height $z=R$ on
+      its axis, and the work needed to carry a charge $q$ from the second point to the first.
+\item A uniformly charged insulating sphere of radius \SI{5.0}{cm} carries \SI{10}{nC}. Find the potential at its centre, at
+      $r=\SI{2.5}{cm}$, and at its surface.
+\item The potential in a region is $V=(2x^3-6x)$\,\si{V} ($x$ in metres). Find the field at $x=\SI{2}{m}$ and the points where the field
+      is zero. Which of them is a point of stable equilibrium for a positive charge (for motion along $x$)?
+\item The potential is $V=3x^2y-y^3$ (in volts, coordinates in metres). Find the components of the field at $(1,2)$.
+\item Find the work needed to assemble charges $q$, $-2q$ and $q$ at the corners of an equilateral triangle of side $a$. Interpret
+      the sign.
+\item An electric dipole of moment \SI{4.0e-9}{C.m} lies at $30^\circ$ to a uniform field of \SI{5.0e4}{N/C}. Find its potential energy
+      and the work needed to turn it to $150^\circ$.
+\item Two conducting spheres of radii \SI{2.0}{cm} and \SI{6.0}{cm} carry \SI{8.0}{nC} each. They are joined by a long wire. Find the
+      charge that flows, and its direction.
+\item A conducting sphere of radius $a$ carrying $Q$ is surrounded by a concentric thin conducting shell of radius $b$, which is
+      earthed. Find the charge on the shell and the potential of the inner sphere.
+\item Find the largest potential to which a sphere of radius \SI{0.50}{m} can be raised in air (breakdown at \SI{3e6}{V/m}). How
+      does the answer scale with radius, and what does that say about sharp points?
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $V=(9.0\times10^9)(-5.0\times10^{-9})/0.30=\SI{-150}{V}$. $W=qV=(2.0\times10^{-9})(-150)=\SI{-3.0e-7}{J}$: the field pulls the
+      positive charge in, so the agent does negative work.
+\item Between: $3/x=1/(0.40-x)$, so $x=\SI{30}{cm}$. Beyond the negative charge: $3/x=1/(x-0.40)$, so $x=\SI{60}{cm}$. (To the
+      left of $x=0$ the larger positive charge is always nearer, so $V>0$.)
+\item $W=q(V_A-V_B)=(-e)(200-(-50))=\SI{-250}{eV}=\SI{-4.0e-17}{J}$: the field does negative work, as the electron moves to lower
+      potential.
+\item $v=\sqrt{2eV/m_e}=\sqrt{2(1.6\times10^{-19})(2000)/9.1\times10^{-31}}=\SI{2.7e7}{m/s}$ (9\% of $c$; Newtonian is just acceptable).
+\item Only the displacement along $\vE$ counts: $V_B-V_A=-(500)(0.030)=\SI{-15}{V}$.
+\item $p=(2.0\times10^{-9})(2.0\times10^{-3})=\SI{4.0e-12}{C.m}$. (a) $(9.0\times10^9)(4.0\times10^{-12})/0.010=\SI{3.6}{V}$. (b) $\SI{1.8}{V}$. (c) $0$.
+\item Centre: $(9.0\times10^9)(5.0\times10^{-9})/0.030=\SI{1500}{V}$. At \SI{4.0}{cm}: $/0.050$, \SI{900}{V}. $K=qV_{\text{centre}}=\SI{1.5e-6}{J}$.
+\item $V(0)=\sigma R/(2\varepsilon_0)$; $V(R)=\dfrac{\sigma}{2\varepsilon_0}(\sqrt2-1)R=0.414\,V(0)$. Work by the agent
+      $=q[V(0)-V(R)]=0.586\,q\sigma R/(2\varepsilon_0)=0.293\,q\sigma R/\varepsilon_0$.
+\item $V_R=(9.0\times10^9)(10\times10^{-9})/0.050=\SI{1800}{V}$; centre $\tfrac32V_R=\SI{2700}{V}$; at $r=R/2$, $V_R(3-\tfrac14)/2=\SI{2475}{V}$.
+\item $E_x=-(6x^2-6)$; at $x=2$, $E_x=\SI{-18}{V/m}$. $E=0$ at $x=\pm1$. Stable equilibrium for a positive charge is a minimum of $V$:
+      $d^2V/dx^2=12x>0$ at $x=+1$, so $x=+\SI{1}{m}$ ($V=\SI{-4}{V}$); $x=-1$ is a maximum, unstable.
+\item $E_x=-\partial V/\partial x=-6xy=\SI{-12}{V/m}$; $E_y=-\partial V/\partial y=-(3x^2-3y^2)=\SI{9}{V/m}$.
+\item $U=\dfrac{1}{4\pi\varepsilon_0a}[q(-2q)+q(q)+(-2q)q]=-\dfrac{3q^2}{4\pi\varepsilon_0a}$. Negative: the arrangement is bound, and energy must be
+      supplied to pull it apart.
+\item $U=-pE\cos30^\circ=-(4.0\times10^{-9})(5.0\times10^4)(0.866)=\SI{-1.7e-4}{J}$. $W=pE(\cos30^\circ-\cos150^\circ)=2.0\times10^{-4}\times1.732=\SI{3.5e-4}{J}$.
+\item Total \SI{16}{nC}, shared $1:3$: \SI{4.0}{nC} and \SI{12}{nC}. So \SI{4.0}{nC} flows from the small sphere to the large one (the small
+      sphere started at the higher potential, $9.0\times10^9\times8.0\times10^{-9}/0.020=\SI{3600}{V}$ against \SI{1200}{V}).
+\item The shell's potential, from both charges, is $\dfrac{Q+Q_s}{4\pi\varepsilon_0b}=0$, so $Q_s=-Q$. The inner sphere's potential is
+      $\dfrac{Q}{4\pi\varepsilon_0a}+\dfrac{-Q}{4\pi\varepsilon_0b}=\dfrac{Q}{4\pi\varepsilon_0}\left(\dfrac1a-\dfrac1b\right)$. (This is a spherical capacitor,
+      \chref{ch:capacitance}.)
+\item $V_{\max}=E_{\max}R=(3\times10^6)(0.50)=\SI{1.5e6}{V}$. It scales as $R$: a point of radius \SI{1}{mm} breaks down at only
+      about \SI{3}{kV}, which is why corona appears at points long before it appears on smooth surfaces.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-potential}
+
+\begin{challengebox}{Two protons released}
+This problem needs momentum conservation (\chref{ch:collisions}) as well as energy. Two protons are held \SI{1.0}{pm} apart and released. (a) Find their speeds when far apart. (b) A proton and an alpha particle
+(charge $2e$, mass $4m_p$) are released from the same separation; find each one's final speed. ($m_p=\SI{1.67e-27}{kg}$.)
+\challengeans{(a) $U=(9.0\times10^9)(1.6\times10^{-19})^2/(1.0\times10^{-12})=\SI{2.30e-16}{J}$ ($\SI{1.44}{keV}$). By symmetry (momentum
+conservation, \chref{ch:collisions}) each gets half: $\tfrac12m_pv^2=1.15\times10^{-16}$, so $v=\sqrt{2(1.15\times10^{-16})/1.67\times10^{-27}}
+=\SI{3.7e5}{m/s}$. (b) Now $U=\SI{4.61e-16}{J}$. Momentum: $m_pv_p=4m_pv_\alpha$, so $v_p=4v_\alpha$. Energy:
+$\tfrac12m_pv_p^2+\tfrac12(4m_p)v_\alpha^2=\tfrac12m_pv_\alpha^2(16+4)=10m_pv_\alpha^2=U$, so
+$v_\alpha=\sqrt{4.61\times10^{-16}/(10\times1.67\times10^{-27})}=\SI{1.66e5}{m/s}$ and $v_p=\SI{6.6e5}{m/s}$. The lighter particle takes four fifths
+of the energy.}
+\end{challengebox}
+
+\begin{challengebox}{Energy of a uniformly charged sphere}
+Outside a uniform ball the potential is that of a point charge at its centre (\chref{ch:gauss}). Build a uniform ball of charge $Q$ and radius $R$ layer by layer, like an onion. (a) When the ball has reached radius $r$ (density
+$\rho$ throughout), find the work to add a shell of thickness $dr$ from infinity. (b) Integrate to show that the total energy is
+$U=\dfrac35\,\dfrac{Q^2}{4\pi\varepsilon_0R}$. (c) Apply this to a nucleus: estimate the electrostatic energy of the $92$ protons of
+uranium, spread through a sphere of radius \SI{7.4}{fm}, in \si{MeV}. Compare with the roughly \SI{200}{MeV} released when it splits
+(\chref{ch:reactions}).
+\challengeans{(a) The ball of radius $r$ holds $q=\tfrac43\pi r^3\rho$ and its surface potential is $q/(4\pi\varepsilon_0r)$. The shell holds
+$dq=4\pi r^2\rho\,dr$, so $dW=\dfrac{q\,dq}{4\pi\varepsilon_0r}=\dfrac{1}{4\pi\varepsilon_0}\dfrac{(4\pi\rho)^2r^4}{3}dr$. (b)
+$U=\dfrac{(4\pi\rho)^2}{3\cdot4\pi\varepsilon_0}\dfrac{R^5}{5}$; with $\rho=3Q/(4\pi R^3)$, $(4\pi\rho)^2=9Q^2/R^6$, so
+$U=\dfrac{9Q^2}{15\cdot4\pi\varepsilon_0R}=\dfrac35\dfrac{Q^2}{4\pi\varepsilon_0R}$. (Compare $\tfrac12Q^2/(4\pi\varepsilon_0R)$ for the same charge on a conducting
+sphere's surface: the ball's charge is packed closer together.) (c)
+$U=0.6\times(9.0\times10^9)(92\times1.6\times10^{-19})^2/(7.4\times10^{-15})=\SI{1.6e-10}{J}=\SI{1.0e3}{MeV}$. The electrostatic energy is
+about a thousand MeV; splitting into two smaller nuclei reduces it (each fragment has $Q/2$ and radius $R/2^{1/3}$, so the total falls to
+$2\times\tfrac14\times2^{1/3}=0.63$ of the original), releasing about \SI{370}{MeV}, partly paid back as extra surface energy of the
+strong force, leaving the observed \SI{200}{MeV} or so. Fission is driven by the electrostatic energy of the protons.}
+\end{challengebox}
+
+\begin{challengebox}{An electron through the axis of a ring}
+The axial field of a ring was found in \chref{ch:efield}. A fixed ring of radius $R$ carries charge $+Q$. An electron starts from rest on the axis at height $z_0=R$ above the centre. (a)
+Find its speed as it passes through the centre. (b) For $z_0\ll R$ the motion is simple harmonic, with the period found in the Challenge Problems of \chref{ch:efield}.
+Use energy alone to find the speed at the centre in this case, and check that it equals $\omega z_0$.
+(c) Explain why the electron, if displaced slightly sideways in the plane of the ring instead of along the axis, does not
+oscillate stably.
+\challengeans{(a) Energy: $\tfrac12m_ev^2=e\,[V(0)-V(R)]=\dfrac{eQ}{4\pi\varepsilon_0R}\left(1-\dfrac{1}{\sqrt2}\right)$, so
+$v=\sqrt{\dfrac{2eQ(1-1/\sqrt2)}{4\pi\varepsilon_0Rm_e}}=\sqrt{\dfrac{0.586\,eQ}{4\pi\varepsilon_0Rm_e}}$. (b) With $V(z)=Q/[4\pi\varepsilon_0(R^2+z^2)^{1/2}]$ and the binomial approximation,
+$V(0)-V(z_0)\approx Qz_0^2/(8\pi\varepsilon_0R^3)$, so $\tfrac12m_ev^2=eQz_0^2/(8\pi\varepsilon_0R^3)$ and
+$v=z_0\sqrt{eQ/(4\pi\varepsilon_0m_eR^3)}$. This is $\omega z_0$ with $\omega^2=eQ/(4\pi\varepsilon_0m_eR^3)$, the angular frequency of
+\chref{ch:efield}'s oscillation, as simple harmonic motion requires; the period is $T_{\text{per}}=2\pi\sqrt{4\pi\varepsilon_0R^3m_e/(eQ)}$. (c) On the axis the centre is a minimum of the electron's potential energy
+$-eV$ along $z$ (because $V$ is a maximum there along the axis). In the plane of the ring, $V$ \emph{increases} towards the ring (the
+charge is nearer), so $-eV$ decreases sideways: the centre is a saddle point, and a sideways displacement grows. No arrangement
+of fixed charges can trap a charge in stable equilibrium in all directions at once (Earnshaw's theorem, \chref{ch:charge}, which
+\chref{ch:gauss} proves from Gauss's law); particle traps use changing or magnetic fields instead.}
+\end{challengebox}

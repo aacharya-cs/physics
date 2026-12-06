@@ -1,0 +1,24 @@
+% damp_flutter: resonance builds up to a limit; flutter does not (fig:damp-flutter)
+% Left: driven exactly at w0 from rest, Q = 10 (beta = b/2m = 0.05, w0 = 1):
+%   x = A[ sin t - (w0/w') e^{-beta t} sin w't ],  A = F0/(b w0)  (exact),
+%   envelope approx A(1 - e^{-beta t}): the amplitude saturates where the energy fed in
+%   per cycle equals the energy lost per cycle.
+% Right: negative damping (beta = -0.035), the model of flutter: the motion itself draws
+%   energy from a steady wind, x = e^{+0.035 t} sin t, growing until something breaks.
+\begin{tikzpicture}
+\pgfmathsetmacro\wp{sqrt(1-0.05^2)}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.9cm},
+    bookplot, width=6.6cm, height=2.9cm, scale only axis,
+    xmin=0, xmax=88, ymin=-1.35, ymax=1.6, domain=0:84, samples=600,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis description cs:1,0.46)},anchor=north east}]
+  \nextgroupplot[title={\small resonance: positive damping}, ytick={1,-1}, yticklabels={$A$,$-A$}]
+    \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {1-exp(-0.05*x)};
+    \addplot[cInk] {sin(deg(x))-1/\wp*exp(-0.05*x)*sin(deg(\wp*x))};
+    \node[anchor=north east,text=cSteel,font=\footnotesize] at (axis cs:84,-1.08) {levels off at $A=F_0/b\omega_0$};
+  \nextgroupplot[title={\small flutter: negative damping}]
+    \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {0.06*exp(0.035*x)};
+    \addplot[cInk,domain=0:84] {0.06*exp(0.035*x)*sin(deg(x))};
+    \node[anchor=north west,text=cSteel,font=\footnotesize,align=left] at (axis cs:2,1.5) {grows until\\ something breaks};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% gauss_flux_tilt: flux of a uniform field through a flat surface at three tilts (Vol IV Ch 3, fig:gauss-fluxtilt)
+% Edge-on view.  Field lines are horizontal, 0.3 cm apart; the surface is 2.4 cm long, its normal
+% (area vector) at angle theta to E.  The number of lines crossing is proportional to the projected
+% height 2.4 cos(theta): 8 lines at theta = 0, 4 at theta = 60 deg (cos 60 = 1/2), none at 90 deg.
+\begin{tikzpicture}
+\foreach \th/\xo/\lab/\nm in {0/0/{$\theta=0$}/{$\Phi_E=EA$}, 60/4.2/{$\theta=60^\circ$}/{$\Phi_E=EA\cos\theta=\tfrac12EA$}, 90/8.4/{$\theta=90^\circ$}/{$\Phi_E=0$}}{
+  \begin{scope}[xshift=\xo cm]
+    \foreach \y in {-1.35,-1.05,...,1.40}{\draw[E line=0.22,thin line] (-1.6,\y) -- (1.6,\y);}
+    % surface, edge on
+    \draw[outline,line cap=round,very thick] ({1.2*sin(\th)},{-1.2*cos(\th)}) -- ({-1.2*sin(\th)},{1.2*cos(\th)});
+    % crossing points
+    \foreach \y in {-1.35,-1.05,...,1.40}{
+      \pgfmathsetmacro{\c}{1.2*cos(\th)}
+      \pgfmathparse{abs(\y)<\c ? 1 : 0}
+      \ifnum\pgfmathresult=1 \node[dot,cAcc] at ({-\y*tan(\th)},\y) {};\fi}
+    % area vector
+    \draw[moment] (0,0) -- ({0.95*cos(\th)},{0.95*sin(\th)}) node[anchor=south west,inner sep=1pt,fill=white] {$\A$};
+    \node[anchor=north] at (0,-1.6) {\lab};
+    \node[anchor=north] at (0,-2.1) {\nm};
+  \end{scope}}
+\node[cAcc,anchor=south west] at (-1.6,1.55) {$\vE$};
+\draw[guide] (4.2,0) -- (5.25,0);
+\draw[angle arc] (4.75,0) arc[start angle=0,end angle=60,radius=0.55];
+\node[fill=white,inner sep=0.5pt] at (5.0,0.22) {$\theta$};
+\end{tikzpicture}

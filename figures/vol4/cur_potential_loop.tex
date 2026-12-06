@@ -1,0 +1,30 @@
+% cur_potential_loop: potential around a simple circuit (Vol IV Ch 6, fig:cur-potential-loop).
+% Cell emf 1.5 V, internal resistance r = 0.5 ohm, external R = 2.5 ohm, so
+% I = 1.5/3.0 = 0.50 A, drop in the cell Ir = 0.25 V, terminal voltage IR = 1.25 V.
+% Going round from the - terminal B: the chemical "escalator" lifts each coulomb by
+% emf (a rise of 1.5 V, drawn as a step), the internal resistance takes 0.25 V,
+% the connecting wire (resistance neglected) takes nothing, R takes 1.25 V, and we
+% are back at B.  Scale: 2 cm per volt.  Potential is plum (book legend).
+\begin{tikzpicture}
+  \draw[-bookhead,thin line] (0,0) -- (7.4,0);
+  \node[anchor=north] at (3.7,-0.62) {position round the circuit};
+  \draw[-bookhead,thin line] (0,0) -- (0,3.6) node[anchor=south] {potential $V$};
+  % segments
+  \draw[curve,cPlum] (0,0) -- (0.7,0) -- (0.7,3.0) -- (1.7,2.5) -- (3.2,2.5) -- (5.6,0) -- (7.0,0);
+  % ticks and region labels
+  \foreach \x in {0.7,1.7,3.2,5.6} \draw[guide] (\x,0) -- (\x,3.25);
+  \node[anchor=north,font=\footnotesize] at (0.35,-0.05) {wire};
+  \node[anchor=north,font=\footnotesize,align=center] at (1.2,-0.05) {in the\\cell};
+  \node[anchor=north,font=\footnotesize] at (2.45,-0.05) {wire};
+  \node[anchor=north,font=\footnotesize] at (4.4,-0.05) {through $R$};
+  \node[anchor=north,font=\footnotesize] at (6.3,-0.05) {wire};
+  \node[anchor=north east,inner sep=1pt] at (0,0) {B};
+  % annotations
+  \draw[dim] (0.45,0) -- (0.45,3.0); \node[anchor=east,cSteel] at (0.42,1.5) {$\emf$};
+  \draw[dimtick] (0.7,3.0) -- (2.0,3.0);
+  \draw[dim] (1.95,2.5) -- (1.95,3.0); \node[anchor=west,cSteel] at (1.97,2.78) {$Ir$};
+  \draw[dimtick] (3.2,2.5) -- (6.1,2.5);
+  \draw[dim] (6.0,0) -- (6.0,2.5); \node[anchor=west,cSteel] at (6.05,1.25) {$IR$};
+  \draw[leader] (0.7,1.5) -- (1.0,1.15) node[anchor=west,align=left,font=\footnotesize] {rise: the chemical\\``escalator''};
+  \node[anchor=north,font=\footnotesize,align=center] at (2.45,2.42) {terminal\\voltage};
+\end{tikzpicture}

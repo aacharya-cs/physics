@@ -1,0 +1,17 @@
+% circ_ladder: an infinite ladder of equal resistors (Vol IV Ch 7, fig:circ-ladder).
+% Each rung: a series R on the top rail and a shunt R down to the bottom rail.
+% Removing the first rung leaves a network identical to the whole, so the part in
+% the dashed box has the same resistance x as the whole: x = R + R x/(R + x),
+% giving x = R(1 + sqrt 5)/2 = 1.618 R.
+\begin{tikzpicture}
+  \draw[circuit] (0,1.8) to[R,l=$R$] (1.8,1.8) to[R,l=$R$] (3.6,1.8) to[R,l=$R$] (5.4,1.8) -- (5.9,1.8);
+  \draw[circuit] (0,0) -- (5.9,0);
+  \draw[circuit] (1.8,1.8) to[R,l=$R$] (1.8,0);
+  \draw[circuit] (3.6,1.8) to[R,l=$R$] (3.6,0);
+  \draw[circuit] (5.4,1.8) to[R,l=$R$] (5.4,0);
+  \node at (6.35,1.8) {$\cdots$}; \node at (6.35,0) {$\cdots$};
+  \node[dot] at (0,1.8) {}; \node[anchor=east] at (0,1.8) {A};
+  \node[dot] at (0,0) {}; \node[anchor=east] at (0,0) {B};
+  \draw[gaussian] (2.0,-0.4) rectangle (6.9,2.35);
+  \node[cSteel,anchor=south] at (4.45,2.35) {again an infinite ladder: resistance $x$};
+\end{tikzpicture}

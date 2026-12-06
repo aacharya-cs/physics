@@ -1,0 +1,21 @@
+% ac_resonance: current amplitude against frequency in a series LCR circuit (fig:ac-resonance)
+% I0 = V0 / sqrt(R^2 + (omega L - 1/(omega C))^2) with L = C = 1 (so omega0 = 1) and V0 = 1,
+% for R = 0.1, 0.2, 0.4.  Peaks V0/R = 10, 5, 2.5 at omega = omega0; quality factors
+% Q = omega0 L/R = 10, 5, 2.5.  Far from resonance the three curves merge: there the
+% reactance, not R, limits the current.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.6cm, height=4.2cm, scale only axis,
+    xmin=0, xmax=2.6, ymin=0, ymax=11.5, domain=0.05:2.5, samples=400,
+    xlabel={$\omega$}, ylabel={current amplitude $I_0$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt},
+    xtick={1}, xticklabels={$\omega_0$}, ytick={2.5,5,10}, yticklabels={$V_0/4R_1$,$V_0/2R_1$,$V_0/R_1$}]
+  \addplot[cPrim] {1/sqrt(0.01+(x-1/x)^2)};
+  \addplot[cTeal] {1/sqrt(0.04+(x-1/x)^2)};
+  \addplot[cAcc] {1/sqrt(0.16+(x-1/x)^2)};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,10);
+  \node[cPrim,anchor=west] at (axis cs:1.05,9.6) {$R=R_1$};
+  \node[cTeal,anchor=west] at (axis cs:1.12,4.8) {$R=2R_1$};
+  \node[cAcc,anchor=west] at (axis cs:1.32,2.3) {$R=4R_1$};
+\end{axis}
+\end{tikzpicture}

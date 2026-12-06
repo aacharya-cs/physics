@@ -1,0 +1,22 @@
+% cur_current_density: the current through a small tilted area
+% (Vol IV Ch 6, fig:cur-current-density).
+% A uniform current density J (current per unit area, along the flow) crosses a
+% small flat patch of area dA whose normal (the area vector dA) makes an angle theta
+% with J.  Only the patch's projection perpendicular to the flow, dA cos(theta),
+% intercepts the flow, so dI = J dA cos(theta) = J . dA.
+\begin{tikzpicture}
+  \foreach \y in {-0.9,-0.45,0,0.45,0.9} \draw[current] (-1.7,\y) -- (1.9,\y);
+  \node[cPrim,anchor=west] at (1.95,0.9) {$\vJ$};
+  % the patch, a tilted rectangle seen edge-on as a slab
+  \begin{scope}[rotate=-35]
+    \draw[slice] (-0.09,-0.75) rectangle (0.09,0.75);
+    \draw[moment] (0,0) -- (1.35,0) node[anchor=north west,inner sep=1pt] {$d\A$};
+  \end{scope}
+  \draw[angle arc] (0.7,0) arc[start angle=0,end angle=-35,radius=0.7];
+  \node at (0.95,-0.24) {$\theta$};
+  \draw[leader] (-0.38,0.56) -- (-1.0,1.35) node[anchor=south,inner sep=1pt] {patch of area $dA$};
+  % projection
+  \draw[dimtick] (0.43,0.61) -- (2.6,0.61) (-0.43,-0.61) -- (2.6,-0.61);
+  \draw[dim] (2.5,-0.61) -- (2.5,0.61);
+  \node[anchor=west,cSteel] at (2.55,0) {$dA\cos\theta$};
+\end{tikzpicture}

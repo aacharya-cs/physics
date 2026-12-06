@@ -1,0 +1,36 @@
+% sup_melde: Melde's experiment, two arrangements (Vol V Ch 6, fig:sup-melde)
+% A string tied to one prong of a tuning fork (frequency f) runs over a pulley to a pan.
+% (a) Transverse: the prong moves perpendicular to the string; the string vibrates at f.
+%     Drawn with p = 4 loops.
+% (b) Longitudinal: the prong moves along the string; the string vibrates at f/2, so with the
+%     same tension and length it shows half as many loops (p = 2).
+% Vibrating length 7 cm from prong (x = 0.6) to pulley top (x = 7.6).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \lab/\yo/\p/\kind in {{(a) transverse: string at $f$}/0/4/a, {(b) longitudinal: string at $f/2$}/-3.1/2/b}{
+    \begin{scope}[yshift=\yo cm]
+      \node[anchor=west] at (-1.4,1.05) {\lab};
+      % string and loops
+      \draw[curve,domain=0.6:7.6,samples=160] plot (\x,{0.32*sin(180*\p*(\x-0.6)/7)});
+      \draw[curve,ghost,domain=0.6:7.6,samples=160] plot (\x,{-0.32*sin(180*\p*(\x-0.6)/7)});
+      % pulley and pan
+      \draw[outline,fill=cMoon] (7.6,-0.28) circle[radius=0.28];
+      \node[point mass] at (7.6,-0.28) {};
+      \draw[outline] (7.6,-0.28) -- (7.9,-0.9);
+      \path[ground,draw=none] (7.75,-1.05) rectangle (8.35,-0.9);
+      \draw[cInk,thin line] (7.88,-0.28) -- (7.88,-1.3);
+      \draw[body] (7.58,-1.3) rectangle (8.18,-1.75);
+      \node[anchor=west] at (8.3,-1.5) {$F_T$};
+    \end{scope}}
+  % (a) fork lying along the string, prongs one above the other: prong moves up and down
+  \begin{scope}[shift={(0.6,0)}]
+    \draw[outline] (0,0) -- (-1.1,0) arc[start angle=90,end angle=270,radius=0.17] -- (0,-0.34);
+    \draw[outline,fill=cGrey] (-1.62,-0.22) rectangle (-1.27,-0.12);
+    \draw[{smallhead}-{smallhead},thin line] (0.25,-0.45) -- (0.25,0.45);
+  \end{scope}
+  % (b) fork standing upright, prongs side by side: the right prong moves along the string
+  \begin{scope}[shift={(0.6,-3.1)}]
+    \draw[outline] (0,0.35) -- (0,-0.9) arc[start angle=0,end angle=-180,radius=0.17] -- (-0.34,0.35);
+    \draw[outline,fill=cGrey] (-0.22,-1.07) rectangle (-0.12,-1.45);
+    \draw[{smallhead}-{smallhead},thin line] (-0.45,0.55) -- (0.45,0.55);
+  \end{scope}
+\end{tikzpicture}

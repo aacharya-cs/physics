@@ -1,0 +1,13 @@
+% circ_series: three resistors in series (Vol IV Ch 7, fig:circ-series).
+% One path, so the same current I in each (charge conservation); the drops
+% V1 = IR1, V2 = IR2, V3 = IR3 add to the applied V (energy per unit charge).
+% Battery: battery1 with invert, drawn from - to +.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert,l=$V$] (0,2) -- (0.4,2)
+     to[R,l=$R_1$,a=$V_1$] (2.2,2) to[R,l=$R_2$,a=$V_2$] (4.0,2) to[R,l=$R_3$,a=$V_3$] (5.8,2)
+     -- (6.2,2) -- (6.2,0) -- (0,0);
+  \draw[current arrow] (6.2,1.6) -- (6.2,0.4);
+  \node[cPrim,anchor=west] at (6.25,1.0) {$I$};
+  \draw[current arrow] (1.5,0) -- (0.6,0);
+  \node[cPrim,anchor=north] at (1.05,-0.02) {$I$};
+\end{tikzpicture}

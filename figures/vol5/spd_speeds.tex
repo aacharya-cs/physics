@@ -1,0 +1,17 @@
+% spd_speeds: speeds of sound in some media, to scale (Vol V Ch 5, fig:spd-speeds)
+% Values from Table tab:spd-media (m/s).  Bar length 0.0019 cm per m/s (6000 m/s = 11.4 cm).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \v/\lab [count=\i] in {267/carbon dioxide, 343/air (\SI{20}{\celsius}), 1007/helium, 1306/hydrogen,
+                                   1482/water, 1522/sea water, 3700/copper rod, 5050/steel rod, 5900/steel (bulk)}{
+    \pgfmathsetmacro\yy{-0.42*\i}
+    \fill[cPrim!35] (0,\yy-0.15) rectangle (0.0019*\v,\yy+0.15);
+    \draw[cPrim,thin line] (0,\yy-0.15) rectangle (0.0019*\v,\yy+0.15);
+    \node[anchor=east,font=\footnotesize] at (-0.1,\yy) {\lab};
+    \node[anchor=west,font=\footnotesize] at (0.0019*\v+0.08,\yy) {\v};}
+  \draw[thin line] (0,-0.1) -- (0,-4.0);
+  \foreach \v in {0,2000,4000,6000}{
+    \draw[thin line] (0.0019*\v,-4.0) -- (0.0019*\v,-4.1);
+    \node[anchor=north,font=\footnotesize] at (0.0019*\v,-4.1) {\v};}
+  \draw[thin line] (0,-4.0) -- (11.6,-4.0);
+  \node[anchor=west,font=\footnotesize] at (11.75,-4.0) {\si{m/s}};
+\end{tikzpicture}

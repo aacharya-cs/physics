@@ -1,0 +1,39 @@
+% ef_rod_general: field of a straight charged rod at a point off its line (Vol IV Ch 2, fig:ef-rod-general)
+% Rod along the x axis from x = -1.6 to x = 3.6 cm (uniform lambda > 0); P at (0, r),
+% r = 2.2 cm, so O (the foot of the perpendicular) is at the origin.  The element dx at
+% x = 2.0 is at angle theta = atan(2.0/2.2) = 42.3 deg from OP, distance s = 2.973 cm.
+% Its field dE at P points away from the element, along (-2.0, 2.2)/2.973; drawn 1.2 cm.
+% Components: dE cos(theta) perpendicular to the rod, dE sin(theta) parallel to it.
+% End angles: theta1 = atan(1.6/2.2) = 36.0 deg (left), theta2 = atan(3.6/2.2) = 58.6 deg (right).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (O) at (0,0); \coordinate (P) at (0,2.2); \coordinate (X) at (2.0,0);
+  \draw[guide] (-2.2,0) -- (4.2,0);
+  \fill[cAcc!25] (-1.6,-0.07) rectangle (3.6,0.07);
+  \draw[cAcc,thin line] (-1.6,-0.07) rectangle (3.6,0.07);
+  \fill[cAcc] (1.85,-0.11) rectangle (2.15,0.11);
+  \draw[guide] (O) -- (P);
+  \draw[guide] (P) -- (X);
+  \draw[guide] (P) -- (-1.6,0);
+  \draw[guide] (P) -- (3.6,0);
+  % angles at P
+  \draw[angle arc] ($(P)+(-90:0.75)$) arc[start angle=-90,end angle={-90+42.3},radius=0.75];
+  \node at ($(P)+({-90+21}:1.0)$) {$\theta$};
+  \draw[angle arc] ($(P)+(-90:1.35)$) arc[start angle=-90,end angle={-90-36.0},radius=1.35];
+  \node at ($(P)+({-90-18}:1.6)$) {$\theta_1$};
+  \draw[angle arc] ($(P)+(-90:1.6)$) arc[start angle=-90,end angle={-90+58.6},radius=1.6];
+  \node[anchor=west,inner sep=1pt] at ($(P)+({-90+50}:1.62)$) {$\theta_2$};
+  % dE and its components
+  \coordinate (D) at ($(P)+({-1.2*2.0/2.973},{1.2*2.2/2.973})$);
+  \draw[component,cAcc] (P) -- (P|-D) node[anchor=west,inner sep=2pt] {$dE\cos\theta$};
+  \draw[component,cAcc] (P) -- (D-|P) ;
+  \draw[component,cAcc] (P) -- (D|-P) node[anchor=north,inner sep=2pt] {$dE\sin\theta$};
+  \draw[efield] (P) -- (D) node[anchor=south east,inner sep=1pt] {$d\vE$};
+  \fill[cInk] (P) circle[radius=0.04];
+  \node[anchor=south west,inner sep=2pt] at (P) {$P$};
+  % labels
+  \node[anchor=north,inner sep=4pt] at (O) {$O$};
+  \node[cAcc,anchor=north,inner sep=4pt] at (X) {$dq=\lambda\,dx$};
+  \draw[dim] (0,-0.75) -- node[below,text=cSteel] {$x$} (2.0,-0.75);
+  \node[anchor=east,inner sep=2pt] at (0,1.1) {$r$};
+  \node[anchor=south west,inner sep=1pt] at ($(P)!0.78!(X)$) {$s$};
+\end{tikzpicture}

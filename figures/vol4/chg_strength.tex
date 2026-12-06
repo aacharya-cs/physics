@@ -1,0 +1,20 @@
+% chg_strength: electric and gravitational forces in a hydrogen atom on a logarithmic scale
+% (Vol IV Ch 1, fig:chg-strength).  Values (computed in the text, r = 5.3e-11 m):
+%   electric attraction  F_e = 9.0e9 (1.6e-19)^2 / r^2      = 8.2e-8 N   (log10 = -7.09)
+%   gravitational        F_g = 6.67e-11 (9.1e-31)(1.67e-27)/r^2 = 3.6e-47 N (log10 = -46.44)
+%   weight of the electron at the Earth's surface m_e g     = 8.9e-30 N  (log10 = -29.05)
+% Axis: log10(F/N) from -50 to 0, 0.24 cm per decade.
+\begin{tikzpicture}[x=0.24cm,y=1cm]
+  \draw[outline,-bookhead] (-50,0) -- (1.5,0);
+  \foreach \e in {-50,-40,...,0} {
+    \draw[thin line] (\e,0) -- (\e,-0.12);
+    \node[anchor=north] at (\e,-0.12) {$10^{\e}$};}
+  \node[anchor=north] at (-25,-0.6) {force in newtons (logarithmic scale: each tick is $10^{10}$ times the last)};
+  \foreach \x/\lab/\c/\h/\a in {-7.09/{electric pull, $\SI{8.2e-8}{N}$}/cCrim/1.5/south east,
+                             -46.44/{gravitational pull, $\SI{3.6e-47}{N}$}/cCrim/1.5/south west,
+                             -29.05/{electron's weight on Earth, $\SI{8.9e-30}{N}$}/cInk/0.45/south} {
+    \draw[thin line,\c] (\x,0) -- (\x,\h);
+    \node[dot,\c] at (\x,0) {};
+    \node[anchor=\a,text=\c,inner sep=2pt] at (\x,\h) {\lab};}
+  \draw[dim] (-46.44,1.15) -- node[fill=white,inner sep=1.5pt,text=cSteel] {factor $2.3\times10^{39}$} (-7.09,1.15);
+\end{tikzpicture}

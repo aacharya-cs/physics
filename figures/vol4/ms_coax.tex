@@ -1,0 +1,29 @@
+% ms_coax: a coaxial cable in cross-section (Ch 9, fig:ms-coax)
+% Inner conductor of radius a carries I out of the page; the outer conductor,
+% a shell from b to c, carries I back into the page.  Amperian circles: r < a
+% encloses I r^2/a^2; a < r < b encloses I; r > c encloses I - I = 0, so the
+% field outside the cable is zero.
+\begin{tikzpicture}
+  \def\a{0.5}
+  \def\b{1.25}
+  \def\c{1.55}
+  \fill[cPrim!12,even odd rule] (0,0) circle[radius=\c] (0,0) circle[radius=\b];
+  \draw[outline] (0,0) circle[radius=\c];
+  \draw[outline] (0,0) circle[radius=\b];
+  \fill[cPrim!12] (0,0) circle[radius=\a];
+  \draw[outline] (0,0) circle[radius=\a];
+  \pic[scale=0.8] at (0,0) {out of page};
+  \foreach \t in {20,110,200,290} \pic[scale=0.7] at (\t:1.4) {into page};
+  \draw[gaussian] (0,0) circle[radius=0.88];
+  \draw[gaussian] (0,0) circle[radius=2.05];
+  \draw[bfield] (0.88,0) -- ++(0,0.5);
+  \node[cTeal,anchor=west,inner sep=1pt] at (0.88,0.42) {$\B$};
+  \draw[dim] (0,0) -- (230:\a);
+  \node[cSteel,anchor=north,inner sep=1pt] at (240:0.5) {$a$};
+  \draw[dim] (0,0) -- (155:\b) node[pos=0.8,anchor=south,inner sep=1pt,cSteel] {$b$};
+  \draw[dim] (0,0) -- (65:\c) node[pos=0.88,anchor=west,inner sep=2pt,cSteel] {$c$};
+  \node[anchor=west,align=left,font=\footnotesize] at (2.3,0.7) {between: encloses $I$,\\ $B=\mu_0I/(2\pi r)$};
+  \node[anchor=west,align=left,font=\footnotesize] at (2.3,-0.9) {outside: encloses $I-I=0$,\\ $B=0$};
+  \draw[leader] (2.3,0.7) -- (0.82,0.3);
+  \draw[leader] (2.3,-0.9) -- (1.97,-0.6);
+\end{tikzpicture}

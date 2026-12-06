@@ -1,0 +1,863 @@
+\ncertchapter{5}{The Speed of Waves}\chlabel{ch:wavespeed}
+
+How fast does a wave go? The question is not idle. It is why you see lightning before you hear the thunder
+and can count the gap to judge the storm's distance; it is what a guitarist changes when tightening a
+string to tune it; it is what lets seismologists locate an earthquake from the delay between two kinds of
+wave, and what sets the pitch of every wind instrument. The speed is not fixed by the source that made the
+wave (shouting louder does not make sound arrive sooner) but by the \emph{medium} it travels through, and it
+always takes the same revealing form: a restoring, elastic property divided by an inertial property, under a
+square root,
+\[
+v=\sqrt{\frac{\text{elastic property}}{\text{inertial property}}} .
+\]
+\chref{ch:travelling} found the reason for both ingredients: a medium carries a wave only because it pulls a
+displaced piece back (elasticity) and because that piece overshoots (inertia). A stiffer medium hands the
+disturbance on faster; a heavier one responds more sluggishly.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+It derives the speed of a transverse wave on a stretched string, $\sqrt{F_T/\mu}$, three independent ways:
+from dimensions, from Newton's second law in a frame moving with a pulse (the centripetal force of \chref{ch:circdyn}), and from the wave equation of \chref{ch:travelling}. It then derives the speed of a
+longitudinal wave, $\sqrt{B/\rho}$ in a fluid and $\sqrt{Y/\rho}$ in a thin rod, using the elastic moduli of
+\chref{ch:solids} and the pressure of \chref{ch:fluids}. For a gas it retells the most instructive error
+in the history of acoustics, Newton's, and Laplace's correction, which needs the adiabatic process of
+\chref{ch:thermo}; the result explains why the speed of sound depends on temperature but not on pressure.
+It ends with what wave speeds are used for: echoes, sonar, echolocation and seismology. \chref{ch:standing}
+then uses these speeds to find the notes of strings and pipes.
+\end{motivbox}
+
+Two idealisations run through the chapter, as in \chref{ch:travelling}: small amplitudes (a string's slope
+much less than one, a gas compressed by a tiny fraction of its volume) and uniform, lossless media. Each
+formula below states where it stops working.
+
+\section{Transverse Waves on a Stretched String}\label{sec:string-speed}
+
+A string carries a transverse wave because the tension pulls any kinked piece back towards the straight
+line (elasticity) and because the string has mass (inertia). So the speed can depend only on the tension
+$F_T$, in newtons, and on the \textbf{linear mass density} $\mu$, the mass per unit length in \si{kg/m}. (For
+a uniform string of mass $m$ and length $\ell$, $\mu=m/\ell$; for a wire of density $\rho$ and radius $r$,
+$\mu=\rho\pi r^2$.)
+
+\begin{keybox}{Speed of a transverse wave on a string}
+\[
+\boxed{\;v=\sqrt{\frac{F_T}{\mu}}\;}
+\]
+$F_T$ is the tension (\si{N}) and $\mu$ the linear mass density (\si{kg/m}). The speed does not depend on the
+amplitude, the frequency or the shape of the wave.
+\end{keybox}
+
+This formula is not a definition to memorise. It can be reached by three independent roads, and seeing all
+three arrive at the same place is more convincing than any one of them. The first fixes the formula's
+\emph{shape} from units alone; the second builds it from Newton's second law on a moving pulse; the third
+reads it off the wave equation already derived.
+
+\begin{derivbox}{The string speed, three independent ways}
+\textbf{Road 1: from dimensions alone (fixes the form).} What can the speed depend on? Only how hard the
+string is pulled, $F_T$, and how heavy it is per unit length, $\mu$; nothing else is in the problem. So write
+$v=C\,F_T^{\,a}\mu^b$ for a pure number $C$ and unknown powers $a$, $b$, and demand that the dimensions match
+(the method of \chref{ch:measurement}). With $[v]=\mathsf{L\,T^{-1}}$,
+$[F_T]=\mathsf{M\,L\,T^{-2}}$ and $[\mu]=\mathsf{M\,L^{-1}}$, the powers of each base dimension must balance:
+\[
+\mathsf{M}:\ a+b=0,\qquad \mathsf{L}:\ a-b=1,\qquad \mathsf{T}:\ -2a=-1 .
+\]
+The last gives $a=\tfrac12$, the first then $b=-\tfrac12$, and the second checks. Without any dynamics,
+\[
+v\propto\sqrt{\frac{F_T}{\mu}} .
+\]
+Dimensional analysis cannot find the pure number $C$; Road~2 shows that $C=1$.
+
+\smallskip
+\textbf{Road 2: Newton's second law in the frame of the pulse (fixes the constant).} Ride alongside a pulse
+in a frame moving with it at speed $v$. In that frame the pulse stands still and the string streams
+\emph{backwards} through it at speed $v$, like water through a fixed, bent hosepipe
+(Figure~\ref{fig:spd-pulse}). The frame moves at constant velocity, so it is inertial and Newton's laws
+hold in it. Look at the short piece of string, of length $\Delta\ell$, at the top of the pulse. Near the top
+the string's shape is an arc of a circle of some radius $R$ (any smooth curve is, over a short enough
+stretch, \chref{ch:circkin}, Section~\ref{sec:curvature}); let the piece subtend an angle $2\theta$ at the centre of curvature,
+so $\Delta\ell=2R\theta$. The tension pulls on the piece at each end, along the string. The two pulls are
+symmetric; their horizontal parts cancel, and their parts towards the centre add up to
+\[
+F_{\text{in}}=2F_T\sin\theta\approx2F_T\theta=F_T\,\frac{\Delta\ell}{R},
+\]
+using $\sin\theta\approx\theta$ for a short piece (Foundations, Section~\ref{sec:approx}). But the piece, of
+mass $\mu\,\Delta\ell$, is moving at speed $v$ along a circle of radius $R$, and that \emph{requires} a
+centripetal force $(\mu\,\Delta\ell)v^2/R$ (\chref{ch:circdyn}). The tension is the only force available to
+supply it (gravity is negligible beside it), so
+\[
+F_T\,\frac{\Delta\ell}{R}=\frac{(\mu\,\Delta\ell)\,v^2}{R}
+\qquad\Longrightarrow\qquad
+\boxed{\;v=\sqrt{\frac{F_T}{\mu}}\;}
+\]
+Both $\Delta\ell$ and $R$ cancel: the speed depends on the \emph{string}, never on the size or sharpness of
+the pulse. And the constant has come out exactly $1$, as promised.
+
+\smallskip
+\textbf{Road 3: from the wave equation (already done).} In Section~\ref{sec:wave-equation} Newton's law was
+applied to a string element in the ground frame, giving
+$\partial^2y/\partial t^2=(F_T/\mu)\,\partial^2y/\partial x^2$. Comparing with the standard form
+$\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$, whose solutions travel at $v$, reads off
+$v^2=F_T/\mu$ directly.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_pulse_frame}
+\figcaption{fig:spd-pulse}{Road~2, in the frame that moves with the pulse. The string streams through the
+stationary hump at speed $v$ (forest arrows). The short piece $\Delta\ell$ at the top rides an arc of radius
+$R$. The two tension pulls $F_T$, symmetric about the vertical, leave a net component $F_T\Delta\ell/R$
+towards the centre of curvature (crimson), exactly the centripetal force needed to turn the streaming string
+round the arc.}
+\end{figure}
+
+Roads~2 and~3 both assumed a small slope: in Road~2, the tension along the string was taken to be $F_T$
+everywhere, and the piece at the top to move at $v$, which is true only if the pulse is gentle. The
+assumptions behind the formula are worth stating once. The string is \emph{perfectly flexible} (a stiff wire
+or a piano string resists bending as well, which adds a little to the restoring force at short wavelengths);
+it is \emph{uniform}, so $\mu$ and $F_T$ are the same everywhere (a hanging rope is not:
+Problem~type~\ref{arch:spd-rope}); and the amplitude is \emph{small}, so the wave does not change the tension.
+
+\inwords{Tighter string, faster wave; heavier string, slower wave. Both sit under a square root, so the
+tension must be \emph{quadrupled} to \emph{double} the speed. This is exactly how a guitarist tunes: turning
+the peg raises $F_T$, which raises $v$, which raises every note the string can play (\chref{ch:standing}).
+And it is why the bass strings of a guitar are thick and wound with wire: a large $\mu$ gives a low speed,
+and so a low note, without an impossibly long or slack string.}
+
+\begin{trapbox}{exam papers write $T$ for the tension}
+Most textbooks and exam papers write this formula as $v=\sqrt{T/\mu}$. In this volume $T$ is the period (and,
+in Section~\ref{sec:sound-speed}, the absolute temperature), so the tension is written $F_T$. \emph{If a
+paper writes $\sqrt{T/\mu}$, that $T$ is a tension in newtons.} Check the units: a period would give
+$\sqrt{\si{s}/(\si{kg/m})}$, which is not a speed.
+\end{trapbox}
+
+\begin{exbox}{Speed on a wire}\label{ex:spd-wire}
+A wire of mass \SI{5}{g} per metre is stretched to a tension of \SI{200}{N}. Find the speed of a transverse
+wave on it. What tension would double the speed?
+
+\emph{Linear density in SI units.} $\mu=\SI{5}{g/m}=\SI{5e-3}{kg/m}$.
+
+\emph{Substitute.} $v=\sqrt{F_T/\mu}=\sqrt{200/0.005}=\sqrt{40000}=\SI{200}{m/s}$.
+
+\emph{Doubling.} $v\propto\sqrt{F_T}$, so doubling $v$ needs four times the tension, \SI{800}{N}. The square
+root makes a string a stubborn thing to speed up.
+\ans{\SI{200}{m/s}; \SI{800}{N}}
+\end{exbox}
+
+\begin{exbox}{A wire tensioned by a hanging load}\label{ex:spd-sonometer}
+A steel wire of diameter \SI{0.80}{mm} passes over a pulley, and a \SI{5.0}{kg} block hangs from its end
+(Figure~\ref{fig:spd-sonometer}). Find the speed of transverse waves on the horizontal part. Steel has density
+\SI{7850}{kg/m^3}; take $g=\SI{9.8}{m/s^2}$.
+
+\emph{Tension.} The block, of mass $m_b$, hangs at rest, so the tension equals its weight: $F_T=m_bg=5.0\times9.8=\SI{49}{N}$.
+(An ideal pulley only turns the direction of the tension.)
+
+\emph{Linear density.} A metre of wire is a cylinder of volume $\pi r^2\times\SI{1}{m}$, so
+$\mu=\rho\pi r^2=7850\times\pi(0.40\times10^{-3})^2=\SI{3.95e-3}{kg/m}$.
+
+\emph{Speed.} $v=\sqrt{49/3.95\times10^{-3}}=\SI{111}{m/s}$.
+
+\emph{A useful scaling.} Since $\mu\propto r^2$, $v\propto1/r$ at fixed tension: a wire of twice the diameter
+under the same load carries waves at half the speed.
+\ans{\SI{111}{m/s}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_sonometer}
+\figcaption{fig:spd-sonometer}{The usual way to set the tension in a laboratory string: a block of mass $m_b$
+hangs from the end, over a pulley. In equilibrium the tension everywhere in the light wire is $m_bg$, and a
+transverse wave on the horizontal part travels at $\sqrt{m_bg/\mu}$.}
+\end{figure}
+
+\section{Longitudinal Waves: the Speed of Sound}\label{sec:sound-speed}
+
+For a longitudinal wave in a bulk medium the template fills in directly. The inertial property is the
+density $\rho$, the mass per unit \emph{volume}; the elastic property is the medium's stiffness against
+compression, its \textbf{bulk modulus} $B$. Since $B$ is about to do all the work, it deserves a proper
+reintroduction.
+
+\begin{defbox}{What the bulk modulus $B$ means}
+Squeeze a blob of any material from all sides and it resists. The \textbf{bulk modulus} measures how stiffly
+it resists: it is the extra pressure needed to produce a given \emph{fractional} decrease in volume. If a
+pressure increase $\Delta P$ changes a volume $V$ by $\Delta V$ (negative, a decrease), then
+\[
+B=-\frac{\Delta P}{\Delta V/V}=-V\,\frac{dP}{dV}\qquad(\si{Pa}).
+\]
+The fraction $\Delta V/V$ is dimensionless, so $B$ has the units of pressure.
+\begin{itemize}
+\item \textbf{The minus sign keeps $B$ positive.} More pressure always reduces the volume, so $dP/dV$ is
+      negative; the minus sign makes a stiffer material simply have a larger positive $B$.
+\item \textbf{Large $B$ means hard to compress.} Water ($B\approx\SI{2.2}{GPa}$) is about \num{15000} times
+      stiffer than air ($B\approx\SI{1.4e5}{Pa}$ for the fast compressions of sound, as shown below), a
+      first hint of why sound travels so much faster in water.
+\end{itemize}
+$B$ is the compression cousin of the stiffnesses of \chref{ch:solids}: Young's modulus $Y$ governs stretching
+a rod along its length, the bulk modulus $B$ governs squeezing a volume from every side. A fluid has
+\emph{only} a bulk modulus (it has no shape to stretch or shear), which is why it carries longitudinal waves
+but no transverse ones (Table~\ref{tab:wav-media}).
+\end{defbox}
+
+\subsection{The speed in a fluid}
+
+Dimensional analysis again gives the form: $[B]/[\rho]=\mathsf{M\,L^{-1}T^{-2}}/\mathsf{M\,L^{-3}}
+=\mathsf{L^2T^{-2}}$, the square of a speed, so $v\propto\sqrt{B/\rho}$, and no other combination of $B$ and
+$\rho$ will do. To find the constant, apply Newton's second law to a slab of fluid, exactly as
+Section~\ref{sec:wave-equation} did for a piece of string.
+
+\begin{derivbox}{The wave equation for sound, and $v=\sqrt{B/\rho}$}
+\stepn{1} \textbf{The slab.} Sound travels along a tube of cross-section $\mathcal{A}$ (or through open
+fluid; the tube only fixes the geometry). A slab of fluid between $x$ and $x+dx$ has mass
+$\rho\mathcal{A}\,dx$. In the wave, the layer at $x$ is displaced along the tube by $s(x,t)$
+(Figure~\ref{fig:spd-slab}).
+
+\stepn{2} \textbf{The excess pressure.} \chref{ch:travelling} (Section~\ref{sec:sound-pressure}) showed that the
+slab's fractional change of volume is $\partial s/\partial x$, so by the definition of $B$ the excess
+pressure in it (the $\Delta P$ of the definition, written $\Delta p$ for a sound wave as in \chref{ch:travelling}) is
+$\Delta p=-B\,\partial s/\partial x$.
+
+\stepn{3} \textbf{The net force.} The fluid on the left pushes the slab towards $+x$ with
+$(P_0+\Delta p)\mathcal{A}$ at $x$; the fluid on the right pushes it towards $-x$ with $(P_0+\Delta p)\mathcal{A}$
+evaluated at $x+dx$. The undisturbed (ambient) pressure $P_0$ cancels, leaving
+\[
+F_x=-\mathcal{A}\,\frac{\partial(\Delta p)}{\partial x}\,dx=B\mathcal{A}\,\frac{\partial^2s}{\partial x^2}\,dx .
+\]
+As for the string, a net force needs a \emph{change} of compression across the slab.
+
+\stepn{4} \textbf{Force $=$ mass $\times$ acceleration.}
+$\rho\mathcal{A}\,dx\,\dfrac{\partial^2s}{\partial t^2}=B\mathcal{A}\,\dfrac{\partial^2s}{\partial x^2}\,dx$,
+so
+\[
+\frac{\partial^2s}{\partial t^2}=\frac{B}{\rho}\,\frac{\partial^2s}{\partial x^2},
+\]
+the wave equation of \chref{ch:travelling} with $s$ in place of $y$. Its solutions travel at
+\[
+\boxed{\;v=\sqrt{\frac{B}{\rho}}\;}
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_slab}
+\figcaption{fig:spd-slab}{A slab of fluid in a sound wave. Its faces, at rest at $x$ and $x+dx$ (dashed), are
+displaced by different amounts $s(x)$ and $s(x+dx)$, so the slab is squeezed or stretched. The pressure on
+its two faces then differs, and that difference accelerates it.}
+\end{figure}
+
+The same result follows from momentum, without any calculus, which makes a good check.
+
+\begin{derivbox}{A compression pulse driven by a piston}
+A piston at the end of a long tube of fluid is suddenly pushed in at a small steady speed $u$
+(Figure~\ref{fig:spd-piston}). A compression front runs ahead of it at the wave speed $v$: fluid ahead of the
+front is still at rest; fluid behind it moves with the piston at $u$.
+
+\stepn{1} \textbf{Compression.} After a time $t$ the front has gone $vt$ and the piston $ut$, so fluid that
+filled a length $vt$ now fills $vt-ut$: $\Delta V/V=-u/v$, and the excess pressure behind the front is
+$\Delta p=-B\,\Delta V/V=Bu/v$.
+
+\stepn{2} \textbf{Momentum.} The fluid set moving in time $t$ has mass $\rho\mathcal{A}vt$ and has gained speed
+$u$. The force that did it is the excess pressure times the area, acting for time $t$. Impulse equals change
+of momentum (\chref{ch:collisions}):
+\[
+(\Delta p\,\mathcal{A})\,t=(\rho\mathcal{A}vt)\,u\qquad\Longrightarrow\qquad\frac{Bu}{v}=\rho vu
+\qquad\Longrightarrow\qquad v^2=\frac{B}{\rho}.
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_piston}
+\figcaption{fig:spd-piston}{A piston pushed in at speed $u$ launches a compression front that runs ahead at the
+much larger wave speed $v$. Behind the front the fluid is compressed and moves with the piston; ahead of it
+the fluid has not yet heard of the piston at all.}
+\end{figure}
+
+Notice from the piston argument that the fluid behind the front moves at $u$, far slower than the front: the
+particle velocity and the wave velocity are different things in a longitudinal wave too.
+
+\subsection{Solids: rods and bulk}
+
+In a thin rod (thin compared with the wavelength) the sides are free. When a compression passes, the rod
+bulges sideways a little (Poisson's effect, \chref{ch:solids}), so the only stiffness that resists is the
+lengthwise one, Young's modulus $Y$. The slab argument goes through with $Y$ in place of $B$:
+\[
+\boxed{\;v=\sqrt{\frac{Y}{\rho}}\;}\qquad\text{(longitudinal waves in a thin rod).}
+\]
+In a large block of solid the material round a compressed region stops it bulging, so the solid is stiffer
+than in a rod and the wave faster. The modulus that applies there is $B+\tfrac43G$, where $G$ is the shear
+modulus; this is stated without proof, because the derivation needs the full three-dimensional theory of
+elasticity. (It is why $\sqrt{B/\rho}$ alone, correct for a fluid, underestimates the speed in a bulk solid.)
+A solid also carries transverse waves, at $\sqrt{G/\rho}$, slower than the longitudinal ones because $G$ is
+less than $B+\frac43G$. These are the S-waves and P-waves of seismology (Figure~\ref{fig:spd-rod}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_rod}
+\figcaption{fig:spd-rod}{Why a thin rod and a bulk solid have different speeds. Left: in a thin rod, a
+compressed region (shaded) is free to bulge sideways, so only $Y$ resists. Right: deep inside a large solid,
+the surrounding material prevents the bulge, the region is stiffer, and the wave is faster.}
+\end{figure}
+
+\begin{exbox}{Sound in water and along a rail}\label{ex:spd-water-rail}
+(a) Find the speed of sound in water ($B=\SI{2.2}{GPa}$, $\rho=\SI{1000}{kg/m^3}$) and the wavelength of a
+\SI{50}{kHz} sonar pulse in it. (b) A hammer strikes one end of a steel rail \SI{1.0}{km} long
+($Y=\SI{200}{GPa}$, $\rho=\SI{7850}{kg/m^3}$). How much earlier does the sound arrive at the far end through
+the rail than through the air (\SI{343}{m/s})?
+
+(a) $v=\sqrt{2.2\times10^9/1000}=\SI{1.48e3}{m/s}$; $\lambda=v/f=1483/(5.0\times10^4)=\SI{3.0}{cm}$.
+
+(b) Treating the rail as a thin rod, $v=\sqrt{2.0\times10^{11}/7850}=\SI{5.0e3}{m/s}$. Times: $1000/5048=\SI{0.20}{s}$
+through the rail, $1000/343=\SI{2.9}{s}$ through the air. The rail's sound arrives \SI{2.7}{s} earlier, which is
+why a person with an ear to the rail hears a train long before it is audible through the air. (A rail is not
+thin compared with every wavelength; for wavelengths comparable with its thickness the simple rod formula no
+longer holds, but the estimate stands.)
+\ans{(a) \SI{1.48e3}{m/s}, \SI{3.0}{cm}; (b) \SI{2.7}{s}}
+\end{exbox}
+
+\subsection{Sound in a gas: Newton's error and Laplace's correction}
+
+For a gas, everything turns on \emph{how} the gas is compressed as the sound passes, because the bulk modulus
+of a gas depends on whether its temperature changes when it is squeezed. That one question produced the most
+instructive error in the history of acoustics. In this subsection and those that follow, $P$ is the
+undisturbed pressure of the gas (the $P_0$ of the slab derivation; the subscript is dropped because the gas laws
+below use $P$ for the pressure of a state), $\rho$ its density, $M$ its molar mass, $R$ the gas constant, and $T$ its
+absolute temperature in kelvin, as in \chref{ch:thermal}; no period appears.
+
+\begin{derivbox}{Newton's formula and Laplace's correction}
+\stepn{1} \textbf{Newton (1687)} assumed the compressions and rarefactions happen \emph{isothermally}, slowly
+enough for heat to flow and keep the temperature uniform. For an isothermal ideal gas, $PV=\text{constant}$, so
+$P=\text{constant}/V$ and $dP/dV=-P/V$. Then
+\[
+B_{\text{iso}}=-V\left(-\frac{P}{V}\right)=P\qquad\Longrightarrow\qquad v=\sqrt{\frac{P}{\rho}} .
+\]
+
+\stepn{2} \textbf{The problem.} For air at \SI{0}{\celsius} and atmospheric pressure, $P=\SI{1.013e5}{Pa}$ and
+$\rho=\SI{1.29}{kg/m^3}$, giving $v=\sqrt{1.013\times10^5/1.29}=\SI{280}{m/s}$. The measured value is
+\SI{331}{m/s}. Newton's answer is too small by $15.5\%$, far outside the experimental error even of his day.
+Newton blamed impurities and the size of air particles; the real cause took more than a century to find.
+
+\stepn{3} \textbf{Laplace (1816).} The compressions in a sound wave happen too quickly, over regions too
+large, for heat to flow between them, so the process is \textbf{adiabatic}, not isothermal (\chref{ch:thermo},
+Section~\ref{sec:adiabatic}). For an adiabatic ideal gas, $PV^\gamma=\text{constant}$, where
+$\gamma=C_p/C_v$. Differentiating, $V^\gamma\,dP+\gamma PV^{\gamma-1}\,dV=0$, so $dP/dV=-\gamma P/V$ and
+\[
+B_{\text{ad}}=-V\left(-\gamma\frac{P}{V}\right)=\gamma P\qquad\Longrightarrow\qquad
+\boxed{\;v=\sqrt{\frac{\gamma P}{\rho}}\;}
+\]
+
+\stepn{4} \textbf{The check.} With $\gamma=1.40$ for air:
+$v=\sqrt{1.40\times1.013\times10^5/1.29}=\SI{332}{m/s}$, in agreement with experiment. The ratio of the two
+answers is $\sqrt\gamma=1.18$, so Newton's value is $1-1/\sqrt{1.40}=15.5\%$ low.
+\end{derivbox}
+
+Figure~\ref{fig:spd-isoadia} shows the difference on a $P$--$V$ diagram: through any state the adiabat is
+steeper than the isotherm by the factor $\gamma$, and the bulk modulus is $-V$ times that slope. When air is
+squeezed without time for heat to escape, it warms, and the warmer air pushes back harder than it would at
+constant temperature: adiabatic air is stiffer.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_iso_adia}
+\figcaption{fig:spd-isoadia}{An isotherm (primary, $PV=\text{constant}$) and an adiabat (teal,
+$PV^\gamma=\text{constant}$) through the same state of air. The adiabat is steeper by the factor
+$\gamma=1.4$: the same small squeeze $\Delta V$ raises the pressure $\gamma$ times as much, so
+$B_{\text{ad}}=\gamma P$ while $B_{\text{iso}}=P$.}
+\end{figure}
+
+\textbf{Why adiabatic? It is not really the speed.} The usual reason given, that sound is ``too fast'' for heat
+to flow, is half right. Heat would have to flow from a compression (warmed) to the neighbouring rarefaction
+(cooled), half a wavelength away, within half a cycle (Figure~\ref{fig:spd-heat}). Lowering the frequency gives
+more time, but it also makes the wavelength longer, and the distance heat can diffuse grows only as the square
+root of the time while the wavelength grows in proportion to it. So the lower the frequency, the more nearly
+adiabatic the wave. At \SI{1}{kHz} heat diffuses about \SI{0.1}{mm} in half a cycle, against a half-wavelength
+of \SI{17}{cm}; the process is adiabatic to an excellent approximation at every audible frequency
+(Challenge~\ref{chal:spd-adiabatic}). Air is also a poor conductor of heat, which helps.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_heat}
+\figcaption{fig:spd-heat}{The warm compressions and cool rarefactions of a sound wave lie half a wavelength
+apart. For the process to be isothermal, heat (accent arrows) would have to cross that distance within half a
+cycle. At audible frequencies it can diffuse only a tiny fraction of the way, so each layer is compressed
+adiabatically.}
+\end{figure}
+
+\subsection{What the speed of sound depends on}
+
+Write $\rho$ in terms of the temperature using the ideal-gas equation (\chref{ch:thermal},
+Section~\ref{sec:gaslaw}). For $n$ moles of gas of molar mass $M$ in a volume $V$, $PV=nRT$ and the density
+is $\rho=nM/V$, so $P/\rho=RT/M$. Then:
+
+\begin{keybox}{Speed of sound in an ideal gas}
+\[
+\boxed{\;v=\sqrt{\frac{\gamma P}{\rho}}=\sqrt{\frac{\gamma RT}{M}}\;}
+\qquad\Longrightarrow\qquad v\propto\sqrt T,\quad v\propto\frac1{\sqrt M},
+\quad v\text{ independent of }P .
+\]
+\begin{itemize}
+\item \textbf{Pressure has no effect} at constant temperature: raising $P$ raises $\rho$ in exact proportion,
+      and $P/\rho=RT/M$ is unchanged (Figure~\ref{fig:spd-pressure}).
+\item \textbf{Temperature does:} $v\propto\sqrt T$ with $T$ in kelvin (Figure~\ref{fig:spd-temperature}). Near room temperature
+      $dv/dT=v/2T\approx\SI{0.6}{m/s}$ per kelvin (\SI{0.61}{m/s} per kelvin at \SI{0}{\celsius},
+      \SI{0.59}{m/s} at \SI{20}{\celsius}); air at \SI{20}{\celsius} carries sound at \SI{343}{m/s}.
+\item \textbf{Lighter gases are faster:} at the same temperature and $\gamma$, hydrogen ($M=\SI{2}{g/mol}$)
+      carries sound four times as fast as oxygen ($M=\SI{32}{g/mol}$).
+\item \textbf{Humid air is slightly faster:} water vapour ($M=\SI{18}{g/mol}$) is lighter than nitrogen and
+      oxygen (28 and 32), so moist air has a smaller mean $M$. The effect is small: saturated air at
+      \SI{20}{\celsius} carries sound only about $0.3$ to $0.4\%$ faster than dry air (about \SI{1}{m/s}),
+      partly offset by water vapour's smaller $\gamma$.
+\end{itemize}
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_pressure}
+\figcaption{fig:spd-pressure}{Why pressure does not matter. Two samples of the same gas at the same
+temperature, the second with twice as many molecules in the same volume. Its pressure is twice as large, but
+so is its density: the stiffness and the inertia rise together and $v=\sqrt{\gamma P/\rho}$ is unchanged.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_temperature}
+\figcaption{fig:spd-temperature}{The speed of sound in dry air against absolute temperature (forest),
+$v=\sqrt{\gamma RT/M}$, with Newton's isothermal prediction below it (grey dashed). The curve is a square
+root, gently bent; near room temperature it rises by about \SI{0.6}{m/s} per kelvin. The ratio of the two
+curves is $\sqrt\gamma$ at every temperature.}
+\end{figure}
+
+There is a deeper reason why the speed of sound is what it is. The kinetic theory of \chref{ch:kinetic} (Section~\ref{sec:kttemperature}) gives the root-mean-square molecular speed
+$v_{\text{rms}}=\sqrt{3RT/M}$, so
+\[
+\frac{v}{v_{\text{rms}}}=\sqrt{\frac{\gamma}{3}}=0.68\quad\text{for air.}
+\]
+Sound in a gas is a disturbance passed on by molecular collisions, so it cannot outrun the molecules that carry
+it, and it travels at a fair fraction of their speed. Both speeds rise as $\sqrt T$ and fall as $1/\sqrt M$ for
+the same reason.
+
+\begin{trapbox}{``sound travels faster at higher pressure''}
+It does not, at fixed temperature. This is one of the most reliable exam questions in the chapter, and the
+reasoning is one line: $P/\rho=RT/M$ depends on $T$ only. (Sound is faster in a hot gas, and squeezing a gas
+quickly does heat it; the speed then rises because of the temperature, not the pressure.)
+\end{trapbox}
+
+\begin{trapbox}{the temperature must be in kelvin}
+$v\propto\sqrt T$ holds for the absolute temperature only. From \SI{10}{\celsius} to \SI{40}{\celsius} the speed
+rises by the factor $\sqrt{313/283}=1.05$, not $\sqrt{40/10}=2$.
+\end{trapbox}
+
+\begin{exbox}{Winter and summer}\label{ex:spd-seasons}
+The speed of sound in air is \SI{331.3}{m/s} at \SI{0}{\celsius}. Find it on a winter morning at
+\SI{-10}{\celsius} and a summer afternoon at \SI{40}{\celsius}, and the wavelength of the note A
+(\SI{440}{Hz}) in each.
+
+\emph{Scale with $\sqrt T$.} $v=331.3\sqrt{263.15/273.15}=\SI{325}{m/s}$ in winter and
+$v=331.3\sqrt{313.15/273.15}=\SI{355}{m/s}$ in summer.
+
+\emph{Wavelengths.} The source fixes $f$ (\chref{ch:travelling}), so $\lambda=v/f$: \SI{0.739}{m} in winter and
+\SI{0.806}{m} in summer. A wind instrument, whose length fixes the wavelength of its notes, therefore plays
+about $9\%$ sharp in the summer heat compared with the winter cold, which is why players warm their
+instruments before tuning.
+
+\emph{Check with the linear rule.} $\SI{0.6}{m/s}$ per kelvin over \SI{50}{K} gives a \SI{30}{m/s} rise,
+matching $355-325$.
+\ans{\SI{325}{m/s}, \SI{355}{m/s}; \SI{0.739}{m}, \SI{0.806}{m}}
+\end{exbox}
+
+\begin{exbox}{A voice in helium}\label{ex:spd-helium}
+Find the speed of sound in helium at \SI{20}{\celsius} ($\gamma=\tfrac53$, $M=\SI{4.00}{g/mol}$) and compare it
+with air. Why does a person who has breathed helium sound strange?
+
+$v=\sqrt{\gamma RT/M}=\sqrt{(5/3)(8.314)(293)/0.00400}=\SI{1.01e3}{m/s}$, about $2.9$ times the speed in air.
+Both the larger $\gamma$ and, much more, the smaller $M$ contribute.
+
+The pitch of the voice, set by the vibrating vocal folds, hardly changes. What changes is the resonances of
+the throat and mouth: their lengths fix the wavelengths they reinforce, so their frequencies, $f=v/\lambda$,
+rise by the factor $2.9$. The voice keeps its note but its tone colour moves up, which is the familiar
+squeak. (Breathing helium is dangerous: it displaces oxygen.)
+\ans{\SI{1.01e3}{m/s}}
+\end{exbox}
+
+\subsection{Speeds in different media}
+
+Table~\ref{tab:spd-media} and Figure~\ref{fig:spd-speeds} collect typical values. The pattern of the opening
+formula is clear: solids, very stiff and only moderately dense, are fastest; liquids, nearly as stiff
+as some solids but dense, come next; gases, extremely compressible, are slowest, with light gases faster than
+heavy ones.
+
+\begin{tablebox}{Speed of sound in some media}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Medium & Condition & $v$ (\si{m/s})\\
+\midrule
+Carbon dioxide & \SI{20}{\celsius} & 267\\
+Air & \SI{0}{\celsius} & 331\\
+Air & \SI{20}{\celsius} & 343\\
+Helium & \SI{20}{\celsius} & 1007\\
+Hydrogen & \SI{20}{\celsius} & 1306\\
+Water & \SI{20}{\celsius} & 1482\\
+Sea water & \SI{20}{\celsius} & 1522\\
+Copper & thin rod & 3700\\
+Steel & thin rod & 5050\\
+Aluminium & thin rod & 5090\\
+Steel & bulk (P-wave) & 5900\\
+Granite & bulk (P-wave) & about 6000\\
+\bottomrule
+\end{tabular}\label{tab:spd-media}
+
+\smallskip
+Gas values from $\sqrt{\gamma RT/M}$; rods from $\sqrt{Y/\rho}$; liquids and bulk solids measured. Copper's
+Young's modulus varies with its treatment, so its value is approximate.
+\end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_speeds}
+\figcaption{fig:spd-speeds}{The speeds of Table~\ref{tab:spd-media} to scale. Sound in steel is fifteen times
+as fast as in air; the stiffness of a solid far outweighs its greater density.}
+\end{figure}
+
+\subsection{Using the speed of sound: echoes, sonar and seismology}
+
+A known wave speed turns a measured time into a distance. That is the basis of some of the most useful
+measuring techniques in science and engineering.
+
+\textbf{Echoes.} A sound reflected from a large surface returns as an \textbf{echo}
+(Figure~\ref{fig:spd-echo}). If the reflector is a distance $d$ away and the echo returns after a time $t$, the
+sound has travelled $2d$, so
+\[
+d=\frac{vt}{2}.
+\]
+The factor~2 is the commonest slip. The ear can separate two sounds only if they arrive at least about
+\SI{0.1}{s} apart (the persistence of hearing), so a distinct echo needs $2d\ge v\times\SI{0.1}{s}$, a
+reflector at least \SI{17}{m} away in air at \SI{20}{\celsius}. Closer walls give \emph{reverberation}, a
+prolonging of the sound rather than a separate echo. (An echo off a \emph{moving} reflector also changes
+frequency, the Doppler effect of \chref{ch:doppler}.)
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_echo}
+\figcaption{fig:spd-echo}{An echo. Wavefronts spread from the source (primary), reflect from the cliff, and
+return (teal). The echo has travelled $2d$, so it arrives a time $2d/v$ after the sound was made.}
+\end{figure}
+
+\textbf{Sonar and echolocation.} A ship's sonar sends a short pulse of sound (often ultrasound, above
+\SI{20}{kHz}) down through the water and times the echo from the seabed or a shoal of fish; bats and dolphins
+do the same with clicks (Figure~\ref{fig:spd-sonar}). High frequencies are used because the wavelength must be
+small compared with the target for a sharp echo: a bat's \SI{50}{kHz} call has $\lambda=343/50000\approx\SI{7}{mm}$,
+about the size of the insects it hunts. Medical ultrasound images the body in the same way, using megahertz
+frequencies for millimetre resolution.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_sonar}
+\figcaption{fig:spd-sonar}{Ranging by echo. Left: a ship's sonar times the return of a pulse from the
+seabed; the depth is $vt/2$ with $v\approx\SI{1500}{m/s}$ in sea water. Right: a bat emits short ultrasonic
+calls and judges the distance of an insect from the delay of the echo.}
+\end{figure}
+
+\textbf{Seismology.} An earthquake sends out P-waves (longitudinal) and S-waves (transverse) together. In the
+Earth's crust P-waves travel at about \SI{6}{km/s} and S-waves at about \SI{3.5}{km/s}, so at a distant station
+the S-waves arrive later (Figure~\ref{fig:spd-seismogram}). The lag grows with distance, and timing it at three
+stations locates the earthquake.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_seismogram}
+\figcaption{fig:spd-seismogram}{A seismogram. The faster P-waves arrive first; the larger, slower S-waves follow.
+The lag $\Delta t$ between the two arrivals grows in proportion to the distance from the earthquake.}
+\end{figure}
+
+\begin{exbox}{How far away?}\label{ex:spd-ranging}
+(a) A sonar pulse returns from the seabed \SI{1.2}{s} after it is sent. Take $v=\SI{1530}{m/s}$ in sea water.
+How deep is the sea? (b) A seismometer records the S-waves of an earthquake \SI{10}{s} after the P-waves. With
+the crustal speeds above, how far away was the earthquake? (c) Thunder is heard \SI{3.0}{s} after a lightning
+flash on a \SI{20}{\celsius} evening. How far away was the strike?
+
+(a) $d=vt/2=1530\times1.2/2=\SI{918}{m}$.
+
+(b) Over a distance $d$ the arrival times are $d/v_{\mathrm P}$ and $d/v_{\mathrm S}$, so
+$\Delta t=d(1/v_{\mathrm S}-1/v_{\mathrm P})$ and
+$d=10/(1/3.5-1/6.0)=10/0.119=\SI{84}{km}$.
+
+(c) The light arrives almost instantly (\SI{3.0e8}{m/s}, \chref{ch:emwaves}), so the delay is the sound's
+travel time: $d=343\times3.0=\SI{1.0}{km}$. Hence the rule of thumb: three seconds per kilometre. No factor of
+two here: the sound makes a one-way trip.
+\ans{(a) \SI{918}{m}; (b) \SI{84}{km}; (c) \SI{1.0}{km}}
+\end{exbox}
+
+\textbf{Where the formulas stop working.} $\sqrt{\gamma RT/M}$ is for an ideal gas and small amplitudes. Very
+loud sounds (an explosion, a sonic boom) compress the gas enough to heat it noticeably, so their peaks travel
+faster than their troughs and the wave steepens into a shock. At extremely high frequencies, around
+\SI{e9}{Hz}, the wavelength approaches the distance molecules travel between collisions and the gas no longer
+behaves as a continuous medium. And in a liquid or a solid, $B$, $Y$ and $\rho$ themselves change with
+temperature and pressure, so the speed of sound in water, for example, rises with temperature and with depth.
+
+\section{Summary}\label{sec:summary-wavespeed}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Pattern:} every wave speed is $\sqrt{\text{elastic property}/\text{inertial property}}$, fixed by
+      the medium, not the source.
+\item \textbf{String:} $v=\sqrt{F_T/\mu}$, derived from dimensions (form), from the centripetal force on the top
+      of a pulse in its own frame (constant $=1$), and from the wave equation. $\mu=m/\ell=\rho\pi r^2$. Exam papers
+      write the tension $T$.
+\item \textbf{Bulk modulus:} $B=-\Delta P/(\Delta V/V)$; fluids have only $B$.
+\item \textbf{Fluid:} $v=\sqrt{B/\rho}$, from Newton's law on a slab ($\Delta p=-B\,\partial s/\partial x$) or from
+      the momentum given by a piston. \textbf{Thin rod:} $v=\sqrt{Y/\rho}$. Bulk solid: modulus $B+\tfrac43G$
+      (stated); transverse waves in solids at $\sqrt{G/\rho}$.
+\item \textbf{Gas:} Newton's isothermal $\sqrt{P/\rho}=\SI{280}{m/s}$ is $15.5\%$ low; Laplace's adiabatic
+      $\sqrt{\gamma P/\rho}=\SI{332}{m/s}$ at \SI{0}{\celsius} is right. Adiabatic because heat cannot diffuse
+      half a wavelength in half a cycle.
+\item \textbf{Dependence:} $v=\sqrt{\gamma RT/M}\propto\sqrt T$ (kelvin), $\propto1/\sqrt M$, independent of
+      pressure; about \SI{0.6}{m/s} per kelvin; humid air slightly faster; \SI{343}{m/s} at \SI{20}{\celsius};
+      $v/v_{\text{rms}}=\sqrt{\gamma/3}$.
+\item \textbf{Applications:} echo $d=vt/2$ (distinct if $d\gtrsim\SI{17}{m}$), sonar and echolocation with short
+      wavelengths, seismic distance from the S--P lag, thunder about \SI{3}{s} per kilometre.
+\end{itemize}
+
+\smallskip\noindent\textbf{What to carry forward.} The speed belongs to the medium and the frequency to the
+source, so the wavelength is $v/f$. A string held at both ends or a pipe of air fixes the wavelengths that fit,
+and then $f=v/\lambda$ gives the notes it can play. That is the subject of \chref{ch:standing}, where
+$\sqrt{F_T/\mu}$ and $\sqrt{\gamma RT/M}$ become the frequencies of every stringed and wind instrument.
+
+\section{Problem Types}\label{sec:types-wavespeed}
+
+Each type gives the clue, the method and the trap, followed by an exam-style question with one correct
+option.
+
+\archq{Tension, mass and the string wave speed}
+{``The tension in a string is changed,'' or ``find the tension from a given wave on a string of known
+mass per unit length.''}
+{$v=\sqrt{F_T/\mu}$ with $\mu$ the mass per unit length; backwards, $F_T=\mu v^2$, with $v=\omega/k$ read off a
+given wave.}
+{Speed goes as $\sqrt{F_T}$, not $F_T$; and $\mu$ in grams per metre must be converted to \si{kg/m}.}
+{A string of linear mass density \SI{5}{g/m} carries a transverse wave $y=0.03\sin(450t-9x)$ in SI units. The
+tension in the string is:}
+{\SI{6.25}{N}}
+{\SI{12.5}{N}}
+{\SI{25}{N}}
+{\SI{1.25e4}{N}\archans{B}{$v=\omega/k=450/9=\SI{50}{m/s}$ and $F_T=\mu v^2=(5\times10^{-3})(50)^2=\SI{12.5}{N}$.
+Option (D) leaves $\mu$ in grams per metre; (A) takes $F_T=\tfrac12\mu v^2$; (C) uses $F_T=2\mu v^2$.}}
+
+\archq{Temperature and the speed of sound}
+{``The speed of sound at one temperature is given; find it at another, or find the temperature at which it
+takes a given value.''}
+{$v\propto\sqrt T$ with $T$ in kelvin: $v_2/v_1=\sqrt{T_2/T_1}$, so $T_2=T_1(v_2/v_1)^2$.}
+{Using Celsius temperatures, or taking $v\propto T$.}
+{At what temperature is the speed of sound in air twice its value at \SI{27}{\celsius}?}
+{\SI{54}{\celsius}}
+{\SI{108}{\celsius}}
+{\SI{1200}{\celsius}}
+{\SI{927}{\celsius}\archans{D}{$T_2=T_1(v_2/v_1)^2=300\times4=\SI{1200}{K}=\SI{927}{\celsius}$. Option (A) doubles the
+Celsius temperature ($v\propto t_C$); (B) quadruples the Celsius temperature; (C) gives the right number of
+kelvins labelled as Celsius.}}
+
+\archq{Molar mass and the speed of sound}
+{``Two gases at given temperatures; compare their speeds,'' or ``at what temperature does one gas carry sound as
+fast as another?''}
+{$v=\sqrt{\gamma RT/M}$: for equal speeds and equal $\gamma$, $T_1/M_1=T_2/M_2$.}
+{Forgetting the square root, or comparing densities without the temperature.}
+{The speed of sound in hydrogen at \SI{27}{\celsius} equals that in oxygen ($M=32$ against 2 for hydrogen; both
+diatomic) at a temperature of:}
+{\SI{4800}{K}}
+{\SI{1200}{K}}
+{\SI{300}{K}}
+{\SI{75}{K}\archans{A}{Equal speeds need $T/M$ equal: $T_{\mathrm{O_2}}=300\times32/2=\SI{4800}{K}$. Option (B) uses
+the ratio $\sqrt{32/2}=4$ in place of $32/2=16$; (C) assumes the speed depends on temperature only; (D) divides by the
+square-root ratio, $300/4$, instead of multiplying by $32/2$.}}
+
+\archq{Pressure does not change the speed}
+{``The pressure of a gas is changed at constant temperature,'' or ``sound on a mountain top compared with sea
+level at the same temperature.''}
+{$v=\sqrt{\gamma P/\rho}$ and $P/\rho=RT/M$: at fixed $T$, $P$ and $\rho$ change together.}
+{Seeing $P$ in the formula and forgetting that $\rho$ changes with it.}
+{The pressure of the air in a sealed hall is doubled while its temperature is kept constant. The speed of sound
+in the hall:}
+{doubles}
+{rises by the factor $\sqrt2$}
+{is unchanged}
+{halves\archans{C}{Doubling $P$ at fixed $T$ doubles $\rho$, so $\gamma P/\rho$ is unchanged. Option (A) takes
+$v\propto P$; (B) takes $v\propto\sqrt P$ with $\rho$ fixed; (D) takes $v\propto1/\rho$ with $P$ fixed.}}
+
+\archq{Newton and Laplace}
+{``What would Newton's (isothermal) formula give?'' or ``find $\gamma$ from the measured and isothermal
+speeds.''}
+{$v_{\text{Laplace}}/v_{\text{Newton}}=\sqrt\gamma$; $\gamma$ is $\tfrac53$ for a monatomic gas, $\tfrac75$ for a
+diatomic one.}
+{Using $\gamma$ instead of $\sqrt\gamma$, or multiplying when one should divide.}
+{The speed of sound in a monatomic gas is \SI{500}{m/s}. Newton's isothermal formula would predict:}
+{\SI{387}{m/s}}
+{\SI{300}{m/s}}
+{\SI{645}{m/s}}
+{\SI{500}{m/s}\archans{A}{$v_{\text{Newton}}=v/\sqrt\gamma=500/\sqrt{5/3}=\SI{387}{m/s}$. Option (B) divides by $\gamma$
+itself; (C) multiplies by $\sqrt\gamma$; (D) forgets that the two bulk moduli differ.}}
+
+\archq{Echoes between two cliffs}
+{``A person between two cliffs hears echoes after given times; find the distance between the cliffs,'' or
+``find the depth from a sonar delay.''}
+{Each echo travels there and back: $d_i=vt_i/2$. Add the distances to the two cliffs.}
+{Forgetting the factor $\tfrac12$ (there and back), or adding the times before halving only one of them.}
+{A person standing between two parallel cliffs fires a gun and hears two echoes, after \SI{1.0}{s} and
+\SI{2.0}{s}. With $v=\SI{340}{m/s}$, the distance between the cliffs is:}
+{\SI{1020}{m}}
+{\SI{340}{m}}
+{\SI{170}{m}}
+{\SI{510}{m}\archans{D}{The cliffs are $340\times1.0/2=\SI{170}{m}$ and $340\times2.0/2=\SI{340}{m}$ away, \SI{510}{m}
+apart. Option (A) forgets to halve; (B) gives only the farther cliff; (C) only the nearer one.}}
+
+\archq{A rope hanging under its own weight}
+{\label{arch:spd-rope}``A uniform rope hangs from a ceiling; a pulse starts at the bottom; find its speed at a height or the time to
+reach the top.''}
+{The tension at height $y$ above the free end supports the rope below: $F_T=\mu gy$, so $v=\sqrt{F_T/\mu}=\sqrt{gy}$.
+Then $dt=dy/\sqrt{gy}$ and $t=\int_0^\ell dy/\sqrt{gy}=2\sqrt{\ell/g}$.}
+{Using one speed for the whole rope, or the tension $mg$ of the whole rope everywhere.}
+{A uniform rope of length $\ell$ hangs from a ceiling. The time for a transverse pulse to travel from the bottom
+to the top is:}
+{$\sqrt{\ell/g}$}
+{$\sqrt{2\ell/g}$}
+{$2\sqrt{\ell/g}$}
+{$\tfrac32\sqrt{\ell/g}$\archans{C}{$v=\sqrt{gy}$ grows upwards, and $t=\int_0^\ell dy/\sqrt{gy}=2\sqrt{\ell/g}$. Option (A)
+uses the top speed $\sqrt{g\ell}$ throughout; (D) divides $\ell$ by the speed averaged over height, $\tfrac23\sqrt{g\ell}$, rather than adding up the time; (B) treats the pulse like a body
+falling freely the length of the rope, uniform acceleration from rest.}}
+
+\section{Practice Problems}\label{sec:practice-wavespeed}
+
+The problems follow the order of the chapter and rise from routine to demanding. Take
+$g=\SI{9.8}{m/s^2}$ and $R=\SI{8.314}{J.mol^{-1}.K^{-1}}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:spd-string} A string of mass \SI{20}{g} and length \SI{2}{m} is stretched to a tension of
+      \SI{50}{N}. Find the speed of transverse waves on it.
+\item\label{pp:spd-wire} A steel wire ($\rho=\SI{7850}{kg/m^3}$) of diameter \SI{1.0}{mm} is under a tension of
+      \SI{100}{N}. Find its linear mass density and the wave speed.
+\item\label{pp:spd-tension} What tension gives a wave speed of \SI{300}{m/s} on a wire of linear mass density
+      \SI{2.0}{g/m}?
+\item\label{pp:spd-radii} Two wires of the same material have radii $r$ and $2r$. (a) Under the same tension,
+      what is the ratio of their wave speeds? (b) What ratio of tensions gives them equal speeds?
+\item\label{pp:spd-dim} Use dimensional analysis to show that a longitudinal wave speed built from $B$ and
+      $\rho$ must be proportional to $\sqrt{B/\rho}$. Why can the method not decide whether $B$ or $\gamma P$ is
+      the right modulus for a gas?
+\item\label{pp:spd-rod} Find the speed of longitudinal waves in an aluminium rod ($Y=\SI{70}{GPa}$,
+      $\rho=\SI{2700}{kg/m^3}$) and the time a pulse takes to travel \SI{2.0}{m} along it.
+\item\label{pp:spd-sonarwave} Water has $B=\SI{2.2}{GPa}$. Find the wavelength of \SI{200}{kHz} sonar in it.
+\item\label{pp:spd-27} The speed of sound in air is \SI{331}{m/s} at \SI{0}{\celsius}. Find it at
+      \SI{27}{\celsius}.
+\item\label{pp:spd-h2o2} Find the ratio of the speed of sound in hydrogen ($M=\SI{2}{g/mol}$) to that in oxygen
+      ($M=\SI{32}{g/mol}$), assuming both have the same $\gamma$ and temperature.
+\item\label{pp:spd-pump} \emph{Conceptual.} A student claims that pumping more air into a room makes sound
+      travel faster because the pressure is higher. Refute this in two lines.
+\item\label{pp:spd-double} At what temperature is the speed of sound in air twice its value at
+      \SI{0}{\celsius}?
+\item\label{pp:spd-he} Find the speed of sound in argon at \SI{20}{\celsius} ($\gamma=\frac53$,
+      $M=\SI{4.0}{g/mol}$) and in carbon dioxide ($\gamma=1.29$, $M=\SI{44}{g/mol}$).
+\item\label{pp:spd-echo} (a) A person claps \SI{85}{m} from a cliff. When is the echo heard? (b) What is the
+      least distance from a wall for a distinct echo, if the ear separates sounds \SI{0.1}{s} apart? Take
+      \SI{343}{m/s}.
+\item\label{pp:spd-sonar} A sonar pulse returns from the seabed after \SI{0.80}{s}. Taking $v=\SI{1530}{m/s}$, how
+      deep is the water?
+\item\label{pp:spd-thunder} Thunder is heard \SI{4.0}{s} after the flash. How far away was the lightning, at
+      \SI{20}{\celsius}?
+\item\label{pp:spd-quake} At a seismic station the S-waves arrive \SI{20}{s} after the P-waves. Using
+      $v_{\mathrm P}=\SI{6.0}{km/s}$ and $v_{\mathrm S}=\SI{3.5}{km/s}$, find the distance to the earthquake.
+\item\label{pp:spd-gamma} A gas at \SI{0}{\celsius} and \SI{1.013e5}{Pa} has density \SI{1.78}{kg/m^3}, and sound travels
+      through it at \SI{308}{m/s}. Find $\gamma$, and say whether the gas is monatomic or diatomic. What would Newton's
+      formula have predicted?
+\item\label{pp:spd-stress} (a) Show that the speed of transverse waves on a stretched wire is $\sqrt{\sigma/\rho}$, where
+      $\sigma$ is the tensile stress in the wire and $\rho$ the density of its material, so that it does not depend on the
+      wire's diameter. (b) A steel wire ($\rho=\SI{7850}{kg/m^3}$, $Y=\SI{200}{GPa}$, linear expansion coefficient
+      $\alpha_\ell=\SI{1.2e-5}{K^{-1}}$) is clamped between rigid supports, just taut, at \SI{30}{\celsius}. Find the
+      wave speed on it when it has cooled to \SI{10}{\celsius} (thermal stress, \chref{ch:thermal}).
+\item\label{pp:spd-steel} Steel has $B=\SI{160}{GPa}$, $G=\SI{79}{GPa}$, $Y=\SI{200}{GPa}$ and $\rho=\SI{7850}{kg/m^3}$. Find
+      the speeds of longitudinal waves in a thin rod and in a large block, and of transverse waves in the block. Which
+      arrives first at a station \SI{100}{m} away inside the block, and by how long does it lead the other?
+\end{enumerate}
+
+\subsection*{Answers}
+
+\begin{enumerate}[itemsep=2pt]
+\item $\mu=0.020/2=\SI{0.010}{kg/m}$; $v=\sqrt{50/0.010}=\SI{70.7}{m/s}$.
+\item $\mu=\rho\pi r^2=7850\pi(5.0\times10^{-4})^2=\SI{6.17e-3}{kg/m}$; $v=\sqrt{100/6.17\times10^{-3}}=\SI{127}{m/s}$.
+\item $F_T=\mu v^2=(2.0\times10^{-3})(300)^2=\SI{180}{N}$.
+\item (a) $\mu\propto r^2$, so $v\propto1/r$: thin to thick $2:1$. (b) $F_T\propto\mu$ for equal speeds: $1:4$.
+\item $[B]=\mathsf{M\,L^{-1}T^{-2}}$, $[\rho]=\mathsf{M\,L^{-3}}$; $v=CB^a\rho^b$ needs $a+b=0$ (M), $-a-3b=1$ (L), $-2a=-1$ (T),
+      so $a=\frac12$, $b=-\frac12$. $P$ and $\gamma P$ have the same dimensions ($\gamma$ is a pure number), so
+      dimensions cannot tell them apart; only the physics of heat flow can.
+\item $v=\sqrt{7.0\times10^{10}/2700}=\SI{5.09e3}{m/s}$; $t=2.0/5092=\SI{0.39}{ms}$.
+\item $v=\sqrt{2.2\times10^9/1000}=\SI{1483}{m/s}$; $\lambda=1483/(2.0\times10^5)=\SI{7.4}{mm}$.
+\item $v\propto\sqrt T$ with $T$ in kelvin: $v=331\sqrt{300/273}=\SI{347}{m/s}$.
+\item $v\propto1/\sqrt M$: $v_{\mathrm{H_2}}/v_{\mathrm{O_2}}=\sqrt{32/2}=4$.
+\item Pumping in air (at the same temperature) raises $P$ and $\rho$ together. Since $v=\sqrt{\gamma P/\rho}$ and
+      $P/\rho=RT/M$, the speed depends on temperature only: no change.
+\item $T=4\times273=\SI{1092}{K}$, that is, \SI{819}{\celsius}.
+\item Argon: $\sqrt{(5/3)\times8.314\times293/0.040}=\SI{319}{m/s}$, slower than air because argon is heavier; carbon dioxide: $\sqrt{1.29\times8.314\times293/0.044}=\SI{267}{m/s}$.
+\item (a) $t=2\times85/343=\SI{0.50}{s}$. (b) $d=343\times0.1/2=\SI{17}{m}$.
+\item $d=vt/2=1530\times0.80/2=\SI{612}{m}$.
+\item $d=343\times4.0=\SI{1.4}{km}$ (one way, the light being effectively instantaneous).
+\item $d=20/(1/3.5-1/6.0)=\SI{168}{km}$.
+\item $\gamma=v^2\rho/P=(308)^2(1.78)/(1.013\times10^5)=1.67$: monatomic (it is argon). Newton:
+      $\sqrt{P/\rho}=\sqrt{1.013\times10^5/1.78}=\SI{239}{m/s}$, which is $308/\sqrt{1.67}$.
+\item (a) $F_T=\sigma\mathcal{A}$ and $\mu=\rho\mathcal{A}$ for a wire of cross-section $\mathcal{A}$, so
+      $v=\sqrt{F_T/\mu}=\sqrt{\sigma/\rho}$; the area cancels. (b) The wire is prevented from contracting, so
+      $\sigma=Y\alpha_\ell\,\Delta t_C=(2.0\times10^{11})(1.2\times10^{-5})(20)=\SI{4.8e7}{Pa}$, and
+      $v=\sqrt{4.8\times10^7/7850}=\SI{78}{m/s}$.
+\item Rod: $\sqrt{Y/\rho}=\SI{5.05e3}{m/s}$. Block, longitudinal: $\sqrt{(B+\frac43G)/\rho}=\sqrt{2.65\times10^{11}/7850}
+      =\SI{5.81e3}{m/s}$; transverse: $\sqrt{G/\rho}=\SI{3.17e3}{m/s}$. The longitudinal (P) wave arrives first, after
+      \SI{17.2}{ms}, and leads the transverse wave (\SI{31.5}{ms}) by \SI{14.3}{ms}.
+\end{enumerate}
+
+\section{Challenge Problems}\label{sec:challenge-wavespeed}
+
+These need several ideas from the chapter together; full solutions follow each.
+
+\begin{challengebox}{A hanging rope with a load}\label{chal:spd-loaded-rope}
+A uniform rope of mass $m$ and length $\ell$ hangs from a ceiling with a block of mass $m_b$ tied to its lower end.
+(a) Find the speed of a transverse pulse at height $y$ above the block. (b) Find the time the pulse takes to
+travel from the block to the ceiling. (c) Check the limits $m_b\to0$ and $m_b\gg m$.
+\challengeans{(a) At height $y$ the rope supports the block and the length $y$ of rope below:
+$F_T=(m_b+my/\ell)g$. With $\mu=m/\ell$, $v=\sqrt{F_T/\mu}=\sqrt{g(y+m_b\ell/m)}$. (b) Write $y_0=m_b\ell/m$. Then
+$t=\int_0^\ell\dfrac{dy}{\sqrt{g(y+y_0)}}=\dfrac{2}{\sqrt g}\left(\sqrt{\ell+y_0}-\sqrt{y_0}\right)$. (c) $m_b\to0$:
+$y_0\to0$ and $t\to2\sqrt{\ell/g}$, the result of Problem type~\ref{arch:spd-rope}. $m_b\gg m$: $y_0\gg\ell$, and
+$\sqrt{\ell+y_0}-\sqrt{y_0}\approx\ell/(2\sqrt{y_0})$ (binomial approximation), so $t\approx\ell/\sqrt{gy_0}
+=\ell/\sqrt{m_bg/\mu}$: the tension is then essentially $m_bg$ everywhere and the speed uniform, as for the wire of
+Example~\ref{ex:spd-sonometer}.}
+\end{challengebox}
+
+\begin{challengebox}{A pulse on a spinning loop}\label{chal:spd-loop}
+A loop of flexible string of linear mass density $\mu$ and radius $R$ spins about its centre with angular speed
+$\omega$ in free space (or on a smooth table). (a) Find the tension. (b) Find the speed of transverse waves
+relative to the string. (c) A small kink is made on the loop. Describe what an observer at rest sees.
+\challengeans{(a) A short arc subtending $\Delta\phi$ has mass $\mu R\,\Delta\phi$ and needs a centripetal force
+$\mu R\,\Delta\phi\,\omega^2R$. The tensions at its two ends, each at angle $\Delta\phi/2$ to the tangent at its
+middle, give an inward force $2F_T\sin(\Delta\phi/2)\approx F_T\Delta\phi$. So $F_T=\mu\omega^2R^2$. (b)
+$v=\sqrt{F_T/\mu}=\omega R$, exactly the speed of the string itself. (c) A kink splits into two pulses running
+round the string in opposite directions at $\omega R$ relative to it. In the ground frame one moves at
+$\omega R+\omega R=2\omega R$; the other, running against the spin, stands still. The observer sees one kink
+fixed in space while the string streams through it, the situation of Road~2 in Section~\ref{sec:string-speed}
+made real.}
+\end{challengebox}
+
+\begin{challengebox}{Sound in a mixture of gases}\label{chal:spd-mixture}
+A container holds 1 mol of oxygen and 2 mol of helium at \SI{300}{K}. (a) Find the molar mass and $\gamma$ of the
+mixture, given $C_v=\frac52R$ for oxygen and $\frac32R$ for helium (\chref{ch:kinetic}). (b) Find the speed of
+sound in it and compare it with each pure gas at the same temperature.
+\challengeans{(a) The mean molar mass is $(1\times32+2\times4)/3=\SI{13.3}{g/mol}$. Heat capacities add by moles:
+$C_v=(1\times\frac52+2\times\frac32)R/3=\frac{11}{6}R$, $C_p=C_v+R=\frac{17}{6}R$, so $\gamma=17/11=1.55$.
+(b) $v=\sqrt{\gamma RT/M}=\sqrt{1.545\times8.314\times300/0.01333}=\SI{538}{m/s}$. Pure oxygen gives
+$\sqrt{1.4\times8.314\times300/0.032}=\SI{330}{m/s}$ and pure helium $\sqrt{(5/3)\times8.314\times300/0.004}=\SI{1019}{m/s}$.
+The mixture lies between, closer to oxygen than the mole fractions suggest, because the speed depends on the
+mean \emph{mass}, and oxygen dominates the mass.}
+\end{challengebox}
+
+\begin{challengebox}{How adiabatic is sound?}\label{chal:spd-adiabatic}
+In a time $t$, heat diffuses through air over a distance of order $\sqrt{Dt}$, where $D\approx\SI{2.2e-5}{m^2/s}$ is
+the thermal diffusivity of air (stated without proof, because it comes from the theory of heat conduction). (a)
+Compare the diffusion distance in half a cycle with half a wavelength at \SI{1}{kHz}, at \SI{343}{m/s}.
+(b) Show that the ratio of the two distances grows as $\sqrt f$, and estimate the frequency at which they become
+equal. (c) What else goes wrong with the continuum picture of sound at that frequency? (The mean free path of
+air molecules is about \SI{70}{nm}.)
+\challengeans{(a) Half a cycle is $1/(2f)=\SI{0.5}{ms}$: $\sqrt{Dt}=\sqrt{2.2\times10^{-5}\times5\times10^{-4}}
+=\SI{1.0e-4}{m}$, a tenth of a millimetre, against $\lambda/2=v/(2f)=\SI{0.17}{m}$, a ratio of $6\times10^{-4}$.
+The compression is adiabatic to excellent accuracy. (b) The ratio is $\sqrt{D/2f}\big/(v/2f)=\sqrt{2Df}/v$,
+proportional to $\sqrt f$: lower frequencies are \emph{more} adiabatic, not less. It reaches 1 at
+$f=v^2/(2D)=343^2/(4.4\times10^{-5})\approx\SI{3e9}{Hz}$. (c) At that frequency the wavelength is
+$343/(2.7\times10^9)\approx\SI{130}{nm}$, comparable with the mean free path: the air no longer behaves as a
+continuous medium with a pressure and a bulk modulus, so the whole derivation fails at about the same point.
+For all audible and ultrasonic frequencies, Laplace's assumption is safe.}
+\end{challengebox}

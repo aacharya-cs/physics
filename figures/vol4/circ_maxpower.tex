@@ -1,0 +1,19 @@
+% circ_maxpower: power delivered to a load R by a source of emf E and internal
+% resistance r (Vol IV Ch 7, fig:circ-maxpower).
+% P = E^2 R/(R + r)^2.  With x = R/r and P_max = E^2/(4r):  P/P_max = 4x/(1 + x)^2,
+% peaking at x = 1.  Efficiency (fraction of the source's power reaching R):
+% eta = R/(R + r) = x/(1 + x), only 1/2 at the peak.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.4cm, height=5.6cm, xmin=0, xmax=8.6, ymin=0, ymax=1.15,
+    xlabel={load resistance $R$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt},
+    xtick={1,4}, xticklabels={$r$,$4r$},
+    ytick={0.5,1}, yticklabels={$0.5$,$1$}]
+  \addplot[cPrim,domain=0:8.3,samples=150] {4*x/(1+x)^2};
+  \addplot[cSteel,dash pattern=on 5pt off 2pt,domain=0:8.3,samples=100] {x/(1+x)};
+  \addplot[guide,samples=2] coordinates {(1,0) (1,1)};
+  \addplot[guide,samples=2] coordinates {(0,0.5) (1,0.5)};
+  \node[cPrim,anchor=south west] at (axis cs:1.1,1.0) {power to the load, $P/P_{\max}$};
+  \node[cSteel,anchor=south] at (axis cs:6.2,0.88) {efficiency $R/(R+r)$};
+\end{axis}
+\end{tikzpicture}

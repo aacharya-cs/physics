@@ -1,0 +1,32 @@
+% dop_two: why source motion and observer motion are not interchangeable (fig:dop-two)
+% Redrawn natively from the source's ch_wav_doppler_two.pdf.
+% Left: source moving right at v_s = 0.5 v; the crest emitted n periods ago is a circle of radius
+% n v T centred n v_s T behind the source (v T = 0.45 cm): crowded ahead, spread behind.
+% Right: source at rest, crests evenly spaced (radius n v T, dots where they cross the axis); the
+% observer moves left at v_o and meets them at the relative speed v + v_o.
+\begin{tikzpicture}
+\def\lam{0.45}
+\begin{scope}
+  \foreach \n in {1,...,5}{\draw[cPrim,construction] (-\n*0.5*\lam,0) circle[radius=\n*\lam];}
+  \pic at (0,0) {particle};
+  \draw[velocity] (0.15,0) -- (0.8,0);
+  \node[cFor,knockout,anchor=south west] at (0.75,0.05) {$v_s$};
+  \node[font=\bfseries] at (-0.55,2.7) {moving source};
+  \node[anchor=north east,align=right] at (-0.7,-2.4) {behind: crests\\spread (long $\lambda$)};
+  \node[anchor=north west,align=left] at (-0.4,-2.4) {ahead: crests\\crowded (short $\lambda$)};
+  \node[anchor=north,note] at (-0.55,-3.35) {the wavelength itself changes};
+\end{scope}
+\begin{scope}[xshift=8.2cm]
+  \foreach \n in {1,...,5}{\draw[cPrim,construction] (0,0) circle[radius=\n*\lam];
+    \fill[cCrim] (\n*\lam,0) circle[radius=1.6pt];}
+  \pic at (0,0) {particle};
+  \node[anchor=north,knockout] at (0,-0.2) {source};
+  \fill[cInk] (2.75,0) circle[radius=2.4pt];
+  \node[anchor=north] at (2.95,-0.15) {observer};
+  \draw[velocity] (3.45,0.35) -- (2.7,0.35);
+  \node[anchor=west,cFor] at (3.45,0.35) {$v_o$};
+  \node[font=\bfseries] at (0.4,2.7) {moving observer};
+  \node[anchor=north,align=center] at (0.4,-2.4) {crests stay evenly spaced;\\the observer meets them at $v+v_o$};
+  \node[anchor=north,note] at (0.4,-3.35) {same $\lambda$, swept through faster};
+\end{scope}
+\end{tikzpicture}

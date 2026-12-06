@@ -1,0 +1,17 @@
+% ef_point_vectors: the field of a positive point charge drawn as arrows (Vol IV Ch 2, fig:ef-point-vectors)
+% Arrows at r = 0.85 cm and r = 1.7 cm (twice as far), in 8 directions, starting at
+% the point where the field is evaluated.  Lengths follow E ~ 1/r^2: 1.0 cm at the
+% inner ring and 0.25 cm at the outer ring (a quarter).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[guide] (0,0) circle[radius=0.85];
+  \draw[guide] (0,0) circle[radius=1.7];
+  \foreach \t in {0,45,...,315} {
+    \fill[cInk] (\t:0.85) circle[radius=0.03];
+    \draw[-smallhead,construction,cAcc] (\t:0.85) -- (\t:1.85);
+    \fill[cInk] (\t+22.5:1.7) circle[radius=0.03];
+    \draw[-smallhead,construction,cAcc] (\t+22.5:1.7) -- (\t+22.5:1.95);}
+  \pic at (0,0) {pos charge};
+  \draw[dim] (0,-0.25) -- (0,-0.85) node[pos=0.5,anchor=west,text=cSteel,inner sep=1pt] {$r$};
+  \draw[leader] (-22.5:1.95) -- (-30:2.6) node[anchor=west,align=left] {at $2r$: $E$ is\\a quarter};
+  \draw[leader] (180:1.3) -- (200:2.5) node[anchor=east] {$E$ at $r$};
+\end{tikzpicture}

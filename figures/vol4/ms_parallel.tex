@@ -1,0 +1,47 @@
+% ms_parallel: the force between parallel currents (Ch 9, fig:ms-parallel)
+% (a) Perspective: two long vertical wires a distance d apart, both carrying
+% current up.  Wire 1's field circles it anticlockwise seen from above; at
+% wire 2 it points away from the reader (y x x = -z), drawn with the
+% `into page' marker beside wire 2 (an oblique arrow would be ambiguous).  The force on wire 2, I2 l x B1 = I2 l B1 (y x -z) = -I2 l B1 x, points
+% towards wire 1: attraction.  By the third law wire 1 is pulled towards wire 2.
+% (b) Seen from above: like currents attract; (c) opposite currents repel.
+\begin{tikzpicture}
+  % (a)
+  \begin{scope}
+    \def\d{2.2}
+    \draw[cInk,construction] (0,-1.7) -- (0,1.9);
+    \draw[cInk,construction] (\d,-1.7) -- (\d,1.9);
+    \draw[current] (-0.2,0.6) -- (-0.2,1.6) node[anchor=east,inner sep=2pt] {$I_1$};
+    \draw[current] (\d+0.2,0.6) -- (\d+0.2,1.6) node[anchor=west,inner sep=2pt] {$I_2$};
+    % field circle of wire 1 through wire 2
+    \draw[B line=0.15,thin line] (\d,-0.6) arc[start angle=0,end angle=360,x radius=\d,y radius=\persp*\d];
+    \node[cTeal,anchor=east,inner sep=2pt] at (-\d,-0.6) {field of $I_1$};
+    \pic at (\d+0.3,-0.6) {into page};
+    \node[anchor=west,inner sep=2pt,align=left] at (\d+0.4,-0.6) {$\B_1$, into\\the page};
+    % forces
+    \draw[force] (\d,0.25) -- ++(-0.8,0) node[anchor=south,inner sep=2pt] {$\vF$};
+    \draw[force] (0,0.85) -- ++(0.8,0) node[anchor=south,inner sep=2pt] {$-\vF$};
+    \draw[dim] (0,-1.55) -- (\d,-1.55) node[midway,anchor=north,inner sep=2pt,fill=white] {$d$};
+    \node[anchor=north] at (\d/2,-2.0) {(a) like currents attract};
+  \end{scope}
+  % (b) from above, like currents
+  \begin{scope}[shift={(5.6,0.2)}]
+    \pic at (0,0) {out of page};
+    \pic at (1.6,0) {out of page};
+    \draw[force] (0.15,0) -- (0.75,0);
+    \draw[force] (1.45,0) -- (0.85,0);
+    \node[anchor=north,align=center] at (0.8,-0.45) {(b) attract};
+    \node[anchor=south,inner sep=4pt] at (0,0) {$I_1$};
+    \node[anchor=south,inner sep=4pt] at (1.6,0) {$I_2$};
+  \end{scope}
+  % (c) opposite currents
+  \begin{scope}[shift={(5.6,-1.4)}]
+    \pic at (0,0) {out of page};
+    \pic at (1.6,0) {into page};
+    \draw[force] (-0.15,0) -- (-0.75,0);
+    \draw[force] (1.75,0) -- (2.35,0);
+    \node[anchor=north,align=center] at (0.8,-0.45) {(c) repel};
+    \node[anchor=south,inner sep=4pt] at (0,0) {$I_1$};
+    \node[anchor=south,inner sep=4pt] at (1.6,0) {$I_2$};
+  \end{scope}
+\end{tikzpicture}

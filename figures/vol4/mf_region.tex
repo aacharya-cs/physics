@@ -1,0 +1,43 @@
+% mf_region: a positive charge crossing a strip of uniform B (Ch 8, fig:mf-region)
+% The field fills 0 <= x <= d (into the page); outside B = 0.  The charge enters
+% at the origin moving along +x; F = q v x B starts along +y, so it curves up on
+% a circle of radius r centred at (0, r).  It leaves at x = d with its velocity
+% turned through theta, where sin(theta) = d/r (here r = 3.0, d = 1.8,
+% theta = 36.87 deg).  The angle turned by the velocity equals the angle swept at
+% the centre.  If d >= r the charge turns back after a half circle.
+\begin{tikzpicture}
+  \def\r{3.0}
+  \def\d{1.8}
+  \pgfmathsetmacro\th{asin(\d/\r)}
+  \pgfmathsetmacro\ye{\r-\r*cos(\th)}
+  % the field region
+  \fill[cTeal!6] (0,-0.8) rectangle (\d,3.2);
+  \draw[cTeal,thin line] (0,-0.8) -- (0,3.2) (\d,-0.8) -- (\d,3.2);
+  \foreach \x/\y in {0.45/-0.45,1.35/-0.45,0.9/0.5,1.45/1.0,0.55/1.4,1.35/2.0,0.9/2.75,1.5/2.8,1.45/0.1}
+    \pic at (\x,\y) {into page};
+  \node[cTeal,anchor=south,align=center] at (0.9,3.2) {$\B$ into page};
+  % centre of the circle and radii
+  \coordinate (C) at (0,\r);
+  \coordinate (E) at (\d,\ye);
+  \node[dot,cInk] at (C) {};
+  \node[anchor=east] at (C) {$C$};
+  \draw[cSteel,thin line] (C) -- (0,0) node[pos=0.5,anchor=east,inner sep=2pt] {$r$};
+  \draw[cSteel,thin line] (C) -- (E) node[pos=0.55,anchor=south west,inner sep=1pt] {$r$};
+  \draw[angle arc] (0,\r-0.7) arc[start angle=-90,end angle=-90+\th,radius=0.7];
+  \node at ($(C)+(-90+\th/2:0.95)$) {$\theta$};
+  % path: straight in, arc, straight out
+  \draw[cSteel,construction] (-1.6,0) -- (0,0);
+  \draw[cSteel,construction,mid arrow=0.55] (0,0) arc[start angle=-90,end angle=-90+\th,radius=\r];
+  \draw[cSteel,construction,mid arrow=0.6] (E) -- ++(\th:2.0);
+  % deflection angle at the exit
+  \draw[guide] (E) -- ++(1.6,0);
+  \draw[angle arc] ($(E)+(1.2,0)$) arc[start angle=0,end angle=\th,radius=1.2];
+  \node at ($(E)+(\th/2:1.5)$) {$\theta$};
+  % entry velocity and first force
+  \draw[velocity] (-1.4,0) -- (-0.5,0) node[anchor=south,inner sep=2pt] {$\vv$};
+  \pic[scale=0.8] at (-1.5,0) {pos charge};
+  \draw[force] (0,0) -- (0,0.75) node[anchor=west,inner sep=1pt,pos=0.6] {$\vF$};
+  % width of the region
+  \draw[dim] (0,-1.1) -- (\d,-1.1) node[midway,anchor=north,inner sep=2pt] {$d$};
+  \node[anchor=west,align=left,font=\footnotesize] at (2.4,-0.45) {$\sin\theta=d/r$};
+\end{tikzpicture}

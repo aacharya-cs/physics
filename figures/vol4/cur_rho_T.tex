@@ -1,0 +1,32 @@
+% cur_rho_T: resistivity against temperature (Vol IV Ch 6, fig:cur-rho-T).
+% Schematic shapes from closed forms (T in units of a material's characteristic
+% temperature Theta, roughly 300 K for copper):
+% (a) metal: rho = rho_res + c T^5/(Theta^4 + T^4), rho_res = 0.12, c = 1, Theta = 1:
+%     linear at high T (more lattice vibration, shorter tau), flattening to the
+%     residual value set by impurities and defects as T -> 0.
+% (b) semiconductor: rho = 0.3 exp(3(1/T - 1/3)): falls steeply as T rises, because
+%     the number of free carriers n grows exponentially.
+% (c) superconductor: the metal curve above T_c = 0.8, exactly zero below it.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.0cm},
+    bookplot, width=5.0cm, height=4.4cm,
+    xlabel={$T$}, ylabel={$\rho$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south east,rotate=-90,inner sep=2pt}]
+  \nextgroupplot[xmin=0,xmax=3.2,ymin=0,ymax=3.3]
+    \addplot[cPrim,domain=0:3,samples=120] {0.12 + x^5/(1+x^4)};
+    \addplot[guide,domain=0:1.2,samples=2] {0.12};
+    \draw[leader] (axis cs:0.35,0.13) -- (axis cs:1.5,0.5) node[anchor=west,font=\footnotesize,inner sep=1pt] {residual};
+    \node[anchor=east,font=\footnotesize,align=right] at (axis cs:2.0,2.4) {nearly\\linear};
+    \node[anchor=north] at (axis cs:1.6,-0.45) {(a) metal};
+  \nextgroupplot[xmin=0,xmax=3.2,ymin=0,ymax=5.3]
+    \addplot[cPrim,domain=0.78:3,samples=150] {0.3*exp(3*(1/x-1/3))};
+    \node[anchor=west,font=\footnotesize,align=left] at (axis cs:1.1,2.6) {more carriers\\when hotter};
+    \node[anchor=north] at (axis cs:1.6,-0.73) {(b) semiconductor};
+  \nextgroupplot[xmin=0,xmax=3.2,ymin=0,ymax=3.3,xtick={0.8},xticklabels={$T_c$}]
+    \addplot[cPrim,domain=0.8:3,samples=120] {0.12 + x^5/(1+x^4)};
+    \addplot[cPrim] coordinates {(0,0) (0.8,0) (0.8,{0.12+0.8^5/(1+0.8^4)})};
+    \node[anchor=west,font=\footnotesize] at (axis cs:0.95,0.3) {$\rho=0$ below $T_c$};
+    \node[anchor=north] at (axis cs:1.6,-0.45) {(c) superconductor};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% circ_parallel: three resistors in parallel (Vol IV Ch 7, fig:circ-parallel).
+% Each is connected directly across the same two rails, so each has the same
+% potential difference V; the currents I1, I2, I3 = V/R_k add to I at the junction.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert,l=$V$] (0,2.4) -- (5.6,2.4);
+  \draw[circuit] (0,0) -- (5.6,0);
+  \draw[circuit] (2.0,2.4) to[R,l=$R_1$] (2.0,0);
+  \draw[circuit] (3.8,2.4) to[R,l=$R_2$] (3.8,0);
+  \draw[circuit] (5.6,2.4) to[R,l=$R_3$] (5.6,0);
+  \foreach \x in {2.0,3.8} {\node[dot] at (\x,2.4) {}; \node[dot] at (\x,0) {};}
+  \draw[current arrow] (0.4,2.4) -- (1.6,2.4); \node[cPrim,anchor=south] at (1.0,2.45) {$I$};
+  \draw[current arrow=0.55] (2.0,2.4) -- (2.0,1.75); \node[cPrim,anchor=east] at (1.95,2.05) {$I_1$};
+  \draw[current arrow=0.55] (3.8,2.4) -- (3.8,1.75); \node[cPrim,anchor=east] at (3.75,2.05) {$I_2$};
+  \draw[current arrow=0.55] (5.6,2.4) -- (5.6,1.75); \node[cPrim,anchor=east] at (5.55,2.05) {$I_3$};
+  \node[anchor=south east] at (2.0,2.4) {P};
+  \node[anchor=north east] at (2.0,0) {Q};
+\end{tikzpicture}

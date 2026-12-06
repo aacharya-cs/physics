@@ -1,0 +1,32 @@
+% spd_pulse_frame: the string speed in the frame of the pulse (Vol V Ch 5, fig:spd-pulse;
+% redrawn from the source's inline figure).  Pulse drawn as y = 2.0 exp(-(x/2.97)^2) cm, whose radius of curvature at the top is
+% a^2/4 = 2.97^2/4 = 2.2 cm, matching the construction circle R = 2.2 cm tangent at the crest.
+% Piece of string at the top subtends 2 theta = 2*15 deg; tensions F_T along the tangents at its ends;
+% net F_in = 2 F_T sin(theta) downwards towards the centre of curvature.  String streams left at v.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{2.2}
+  \coordinate (O) at (0,{2.0-\R});
+  % the string: a wide hump whose top is the arc
+  \draw[cPrim,curve,domain=-7:7,samples=160,smooth] plot (\x,{2.0*exp(-(\x/2.97)^2)});
+  % the element at the top
+  \draw[cAcc,ultra thick] ($(O)+(75:\R)$) arc[start angle=75,end angle=105,radius=\R];
+  % radii and angle
+  \draw[guide] (O) -- ($(O)+(75:\R)$);
+  \draw[guide] (O) -- ($(O)+(105:\R)$);
+  \node[dot,cSteel] at (O) {};
+  \node[anchor=north,font=\footnotesize,cSteel] at (O) {centre of curvature};
+  \draw[angle arc] ($(O)+(75:0.6)$) arc[start angle=75,end angle=105,radius=0.6];
+  \node[anchor=south] at ($(O)+(0,0.6)$) {$2\theta$};
+  \node[anchor=east] at ($(O)+(-0.3,1.2)$) {$R$};
+  % tensions along the tangent at each end (tangent at angle 75 deg: direction (-sin75, cos75) etc.)
+  \draw[force] ($(O)+(105:\R)$) -- ++(195:1.3) node[anchor=east] {$F_T$};
+  \draw[force] ($(O)+(75:\R)$) -- ++(-15:1.3) node[anchor=west] {$F_T$};
+  % net inward force
+  \draw[force] (0,1.88) -- (0,1.05);
+  \node[cCrim,anchor=west] at (0.55,1.3) {$F_T\,\Delta\ell/R$};
+  \node[cAcc,anchor=south] at (0,2.08) {$\Delta\ell$};
+  % streaming string
+  \draw[velocity] (6.6,0.45) -- (5.6,0.45) node[anchor=south,pos=0.5,font=\footnotesize] {$v$};
+  \draw[velocity] (-5.6,0.45) -- (-6.6,0.45) node[anchor=south,pos=0.5,font=\footnotesize] {$v$};
+  \node[anchor=north,font=\footnotesize,align=center] at (0,-0.6) {frame moving with the pulse: the hump is still, the string streams through it};
+\end{tikzpicture}

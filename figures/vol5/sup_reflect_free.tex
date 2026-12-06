@@ -1,0 +1,31 @@
+% sup_reflect_free: a pulse reflected at a free end (Vol V Ch 6, fig:sup-reflect-free)
+% Free end at x = 8 (a light ring sliding on a smooth rod): the slope dy/dx = 0 there.  Image
+% method: an UPRIGHT copy approaches from behind the end, y = f(x - c) + f(x - (16 - c)), whose
+% slope vanishes at x = 8 for every c.  f(u) = 0.5 exp(-(u/0.6)^2); centres c = 4.2, 7.2, 8,
+% 8.8, 11.8.  At c = 8 the end rises to 2 x 0.5 = 1.0, twice the pulse height.  The reflected
+% pulse returns upright.
+% Incident part primary dashed, reflected part teal dashed, the string itself ink.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    declare function={g(\u)=exp(-(\u)*(\u));
+      fi(\x,\c)=0.5*g((\x-\c)/0.6);
+      fr(\x,\c)=1*0.5*g((\x-16+\c)/0.6);}]
+  \foreach \c/\r/\lab in {4.2/0/1, 7.2/1/2, 8/2/3, 8.8/3/4, 11.8/4/5}{
+    \begin{scope}[yshift=-\r*1.3cm]
+      \draw[outline] (8.06,-0.62) -- (8.06,1.1);
+      \draw[guide] (0,0) -- (8,0);
+      \draw[curve,domain=0:8,samples=200] plot (\x,{fi(\x,\c)+fr(\x,\c)});
+      \draw[thin line,cPrim,dash pattern=on 3pt off 1.5pt,domain=0:8,samples=140] plot (\x,{fi(\x,\c)});
+      \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:8,samples=140] plot (\x,{fr(\x,\c)});
+      \node[anchor=east] at (-0.15,0.2) {$t_{\lab}$};
+      \pgfmathsetmacro\ye{fi(8,\c)+fr(8,\c)}
+      \draw[outline,fill=white] (8.06,\ye) circle[radius=0.07];
+    \end{scope}}
+  \draw[velocity] (3.0,0.82) -- ++(1.0,0) node[anchor=west] {$v$};
+  \draw[velocity] (5.0,-4.38) -- ++(-1.0,0) node[anchor=east] {$v$};
+  % the image beyond the end, first row only
+  \draw[guide,domain=8.3:11.6,samples=80] plot (\x,{0.5*g((\x-11.8)/0.6)});
+  \node[anchor=west,font=\footnotesize,text=cSteel] at (10.3,0.6) {image};
+  \node[anchor=west,font=\footnotesize] at (8.45,-2.6+0.5) {end rises to twice the height};
+  \node[anchor=west,font=\footnotesize] at (8.45,-5.2) {returns upright};
+  \node[anchor=south,font=\footnotesize] at (8.06,1.1) {smooth rod};
+\end{tikzpicture}

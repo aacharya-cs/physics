@@ -1,0 +1,20 @@
+% pot_spheres: two conducting spheres joined by a long thin wire (Vol IV Ch 4, fig:pot-spheres)
+% Radii R1 = 1.0 cm and R2 = 0.35 cm.  Joined, they share one potential, so Q1/R1 = Q2/R2 and sigma1 R1 = sigma2 R2:
+% the small sphere has the larger surface density and the stronger field at its surface (arrows, lengths in the
+% ratio R1/R2 = 2.9:1 drawn as 1.0 : 0.35 cm reversed, that is 0.35 cm on the big sphere and 1.0 cm on the small).
+% The wire is drawn short; it must be long enough that each sphere's charge does not disturb the other.
+\begin{tikzpicture}
+\def\Ra{1.0}\def\Rb{0.35}
+\draw[conductor] (0,0) circle[radius=\Ra];
+\draw[conductor] (4.4,0) circle[radius=\Rb];
+\draw[outline] (\Ra,0) -- (4.4-\Rb,0);
+\draw[guide] (2.0,0.12) -- (2.0,-0.12) (2.12,0.12) -- (2.12,-0.12);
+\foreach \a in {30,90,...,330}{\draw[cCrim,thin line] ($(\a:{\Ra-0.12})+(-0.06,0)$) -- ++(0.12,0) ($(\a:{\Ra-0.12})+(0,-0.06)$) -- ++(0,0.12);}
+\foreach \a in {45,135,225,315}{\draw[efield] (\a:\Ra) -- (\a:{\Ra+0.35});}
+\foreach \a in {0,45,...,315}{\draw[cCrim,thin line] ($(4.4,0)+(\a:0.22)+(-0.05,0)$) -- ++(0.1,0) ($(4.4,0)+(\a:0.22)+(0,-0.05)$) -- ++(0,0.1);}
+\foreach \a in {60,120,240,300}{\draw[efield] ($(4.4,0)+(\a:\Rb)$) -- ($(4.4,0)+(\a:{\Rb+1.0})$);}
+\node[anchor=north] at (0,-\Ra-0.05) {$R_1$, $Q_1$};
+\node[anchor=north] at (4.4,-\Rb-1.0) {$R_2$, $Q_2$};
+\node[anchor=south,font=\footnotesize] at (2.06,0.15) {long wire};
+\node[anchor=north,font=\footnotesize,align=center] at (2.2,-1.55) {same $V$: $\dfrac{Q_1}{R_1}=\dfrac{Q_2}{R_2}$, so $\sigma_2>\sigma_1$};
+\end{tikzpicture}

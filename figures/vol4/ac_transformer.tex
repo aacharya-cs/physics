@@ -1,0 +1,26 @@
+% ac_transformer: an ideal transformer (Vol IV Ch 12, fig:ac-transformer)
+% Primary (N_p turns, left limb) and secondary (N_s turns, right limb) on one laminated
+% iron core.  The alternating flux Phi_B is confined to the core, so every turn of either
+% coil links the same flux, and each turn has the same emf -dPhi_B/dt.
+\begin{tikzpicture}
+  % core: a square frame
+  \fill[cRock!45,even odd rule] (0,0) rectangle (3.6,3.0) (0.7,0.7) rectangle (2.9,2.3);
+  \draw[thin line] (0,0) rectangle (3.6,3.0) (0.7,0.7) rectangle (2.9,2.3);
+  % flux path
+  \draw[B line=0.12,-] (0.35,0.35) rectangle (3.25,2.65);
+  \draw[cTeal,construction,-bookhead] (1.6,2.65) -- (2.0,2.65);
+  \draw[cTeal,construction,-bookhead] (2.0,0.35) -- (1.6,0.35);
+  \node[cTeal,anchor=south] at (1.8,2.68) {$\Phi_B$};
+  % primary winding (left limb), 7 turns
+  \foreach \k in {0,...,6}{\draw[cPrim!70!cInk,construction] (-0.08,0.75+0.24*\k) -- (0.78,0.87+0.24*\k);}
+  % secondary winding (right limb), 4 turns
+  \foreach \k in {0,...,3}{\draw[cAcc!80!cInk,construction] (2.82,0.95+0.36*\k) -- (3.68,1.07+0.36*\k);}
+  \node[anchor=north] at (0.35,-0.03) {$N_p$ turns};
+  \node[anchor=north] at (3.25,-0.03) {$N_s$ turns};
+  % primary circuit
+  \draw[circuit] (-0.08,0.75) -- (-1.2,0.75) to[sV,l=$v_p$] (-1.2,2.31) -- (-0.08,2.31);
+  % secondary circuit
+  \draw[circuit] (3.68,1.07) -- (4.8,1.07) to[R,l_=load] (4.8,2.15) -- (3.68,2.15);
+  \node[anchor=north] at (-1.2,0.6) {primary};
+  \node[anchor=north] at (4.8,0.9) {secondary};
+\end{tikzpicture}

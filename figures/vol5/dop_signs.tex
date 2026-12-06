@@ -1,0 +1,17 @@
+% dop_signs: the sign convention for f' = f (v + v_o)/(v - v_s) (fig:dop-signs)
+% Each speed is positive when that body moves towards the other one, negative when away.
+\begin{tikzpicture}
+\draw[guide] (0,0) -- (10,0);
+\pic at (0,0) {particle};
+\node[anchor=north] at (0,-0.2) {source S};
+\fill[cInk] (10,0) circle[radius=2.4pt];
+\node[anchor=north] at (10,-0.2) {observer O};
+\draw[velocity] (0.25,0.45) -- (1.6,0.45) node[anchor=west,cFor] {towards O: $v_s>0$};
+\draw[velocity] (9.75,0.45) -- (8.4,0.45) node[anchor=east,cFor] {towards S: $v_o>0$};
+\draw[velocity,opacity=0.45] (-0.25,-0.95) -- (-1.6,-0.95);
+\node[anchor=west,cFor] at (-0.15,-0.95) {away: $v_s<0$};
+\draw[velocity,opacity=0.45] (10.25,-0.95) -- (11.6,-0.95);
+\node[anchor=east,cFor] at (10.15,-0.95) {away: $v_o<0$};
+\draw[cPrim,construction,-bookhead] (3.6,0.0) -- (6.4,0.0);
+\node[anchor=north,cPrim] at (5,-0.05) {sound, speed $v$ in still air};
+\end{tikzpicture}

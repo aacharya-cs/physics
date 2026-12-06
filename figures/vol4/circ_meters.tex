@@ -1,0 +1,20 @@
+% circ_meters: two ways to measure a resistance R with an ammeter and a voltmeter
+% (Vol IV Ch 7, fig:circ-meters).
+% (a) voltmeter directly across R: V is right, but the ammeter also counts the
+%     voltmeter's current, so V/I = R R_V/(R + R_V) < R.  Good for small R.
+% (b) voltmeter across ammeter and R together: I is right, but V includes the drop
+%     across the ammeter, so V/I = R + R_A > R.  Good for large R.
+\begin{tikzpicture}
+  % (a)
+  \draw[circuit] (0,0) to[battery1,invert] (0,2.2) to[rmeter,t=A] (2.2,2.2) -- (3.0,2.2) to[R,l=$R$] (3.0,0) -- (0,0);
+  \draw[circuit] (3.0,2.2) -- (4.4,2.2) to[rmeter,t=V] (4.4,0) -- (3.0,0);
+  \node[dot] at (3.0,2.2) {}; \node[dot] at (3.0,0) {};
+  \node[anchor=north] at (2.2,-0.3) {(a) voltmeter across $R$ only};
+  % (b)
+  \begin{scope}[xshift=6.6cm]
+  \draw[circuit] (0,0) to[battery1,invert] (0,2.2) -- (0.6,2.2) to[rmeter,t=A] (2.4,2.2) -- (3.0,2.2) to[R,l=$R$] (3.0,0) -- (0,0);
+  \draw[circuit] (0.6,2.2) -- (0.6,3.1) -- (2.0,3.1) to[rmeter,t=V] (4.4,3.1) -- (4.4,0) -- (3.0,0);
+  \node[dot] at (0.6,2.2) {}; \node[dot] at (3.0,0) {};
+  \node[anchor=north] at (2.2,-0.3) {(b) voltmeter across ammeter and $R$};
+  \end{scope}
+\end{tikzpicture}

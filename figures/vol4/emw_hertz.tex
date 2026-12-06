@@ -1,0 +1,30 @@
+% emw_hertz: Hertz's 1887-88 experiment, schematic (Vol IV Ch 13, fig:emw-hertz)
+% An induction coil charges two rods ending in a small spark gap; each spark sets the rods
+% oscillating like an LC circuit at a few hundred megahertz, and they radiate.  A few metres
+% away a loop of wire with its own tiny gap (the receiver) shows sparks when the waves arrive.
+% Moving the receiver through the standing wave set up by a reflecting metal sheet, Hertz
+% measured the wavelength, and with the oscillator's frequency, the speed: close to c.
+\begin{tikzpicture}
+  % induction coil
+  \draw[outline,fill=cMoon] (-0.85,-1.95) rectangle (0.85,-1.2);
+  \node[font=\footnotesize] at (0,-1.55) {induction coil};
+  \draw[outline] (-0.3,-1.2) -- (-0.3,-0.6) -- (-0.08,-0.6);
+  \draw[outline] (0.3,-1.2) -- (0.3,-0.6) -- (0.08,-0.6);
+  % transmitter rods with end plates and spark gap
+  \draw[outline] (-0.08,-0.6) -- (-0.08,0) -- (-1.8,0);
+  \draw[outline] (0.08,-0.6) -- (0.08,0) -- (1.8,0);
+  \fill[conductor] (-2.2,-0.4) rectangle (-1.8,0.4);
+  \fill[conductor] (1.8,-0.4) rectangle (2.2,0.4);
+  \draw[cAcc,decorate,decoration={zigzag,amplitude=0.6pt,segment length=1.5pt}] (-0.06,0) -- (0.06,0);
+  \node[anchor=south,font=\footnotesize] at (0,0.1) {spark gap};
+  \node[anchor=north,font=\footnotesize] at (0,-2.05) {transmitter};
+  % waves
+  \draw[photon,-smallhead] (2.5,0.5) -- (4.6,0.5);
+  \draw[photon,-smallhead] (2.5,0) -- (4.6,0);
+  \draw[photon,-smallhead] (2.5,-0.5) -- (4.6,-0.5);
+  % receiver loop with a gap
+  \draw[outline] (5.6,0.08) arc[start angle=10,end angle=350,radius=0.55];
+  \draw[cAcc,decorate,decoration={zigzag,amplitude=0.6pt,segment length=1.5pt}] ({5.05+0.55*cos(10)},{0.55*sin(10)}) -- ({5.05+0.55*cos(-10)},{0.55*sin(-10)});
+  \node[anchor=north,font=\footnotesize] at (5.05,-2.05) {receiver: sparks across its gap};
+  \draw[leader] (5.6,0) -- (6.2,-0.6) node[anchor=north west,font=\footnotesize,inner sep=1pt] {gap};
+\end{tikzpicture}

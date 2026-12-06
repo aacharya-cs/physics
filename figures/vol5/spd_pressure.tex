@@ -1,0 +1,16 @@
+% spd_pressure: same temperature, twice the molecules (Vol V Ch 5, fig:spd-pressure)
+% Two equal boxes (2.6 cm square).  Left: 12 molecules; right: 24, at positions from the R2
+% low-discrepancy sequence (no randomness, so the figure is reproducible).  Same T: same molecular speeds.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \sh/\N/\lab in {0/12/{$P$, $\rho$}, 5.2/24/{$2P$, $2\rho$}}{
+    \begin{scope}[xshift=\sh cm]
+      \draw[outline] (0,0) rectangle (2.6,2.6);
+      \foreach \i in {1,...,\N}{
+        \pgfmathsetmacro\px{0.2+2.2*mod(0.5+\i*0.7548777,1)}
+        \pgfmathsetmacro\py{0.2+2.2*mod(0.5+\i*0.5698403,1)}
+        \node[circle,ball color=cBlock,draw=cSteel,hair line,inner sep=0pt,minimum size=2.6mm] at (\px,\py) {};}
+      \node[anchor=north,align=center] at (1.3,-0.1) {\lab\\same $T$};
+    \end{scope}}
+  \node[align=center] at (3.9,1.3) {$\dfrac{P}{\rho}=\dfrac{RT}{M}$\\[2pt]same};
+  \node[anchor=west,align=left] at (8.2,1.3) {$v=\sqrt{\gamma P/\rho}$\\unchanged};
+\end{tikzpicture}

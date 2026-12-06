@@ -1,0 +1,37 @@
+% damp_forced_setup: a driven damped oscillator (fig:damp-forced-setup)
+% The damped oscillator of fig:damp-fbd with an external driving force F0 cos(omega_d t)
+% applied to the block through a light rod (a piston worked by a crank on a motor:
+% omega_d is set by the motor, not by the oscillator).  Forces on the block: spring -kx
+% and damping -bv act as in fig:damp-fbd and are not redrawn; only the driving force
+% (crimson) is shown, at an instant when it pushes right.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % wall and floor
+  \fill[cRock] (-0.35,-0.25) rectangle (0,1.85);
+  \draw[outline] (0,-0.25) -- (0,1.85);
+  \fill[cSlope] (-0.35,-0.45) rectangle (9.9,-0.25);
+  \draw[outline] (0,-0.25) -- (9.9,-0.25);
+  % spring
+  \draw[cInk,thin line] (0,1.2) -- (0.35,1.2)
+    plot[domain=0:12*pi,samples=240,smooth,variable=\t]
+      ({0.35+2.55*\t/(12*pi)},{1.2+0.17*sin(\t r)}) -- (3.3,1.2);
+  \node[anchor=south] at (1.6,1.4) {$k$};
+  % dashpot
+  \draw[cInk,thin line] (0,0.35) -- (0.7,0.35);
+  \draw[outline,fill=cAmber!25] (2.0,0.63) -- (0.7,0.63) -- (0.7,0.07) -- (2.0,0.07);
+  \draw[cInk,curve] (1.55,0.12) -- (1.55,0.58);
+  \draw[cInk,thin line] (1.55,0.35) -- (3.3,0.35);
+  \node[anchor=south] at (2.5,0.35) {$b$};
+  % block
+  \draw[body] (3.3,-0.25) rectangle (4.5,1.55);
+  \node at (3.9,0.65) {$m$};
+  % driving rod and crank
+  \draw[cInk,curve] (4.5,0.65) -- (7.6,0.65);
+  \draw[outline,fill=cMoon] (8.4,0.65) circle[radius=0.55];
+  \draw[cInk,thin line] (7.6,0.65) -- (8.4,0.65);
+  \node[point mass] at (8.4,0.65) {};
+  \draw[rotation] (8.4,0.65) ++(40:0.75) arc[start angle=40,end angle=140,radius=0.75];
+  \node[anchor=south] at (8.4,1.42) {$\omega_d$};
+  \node[anchor=west,font=\footnotesize,text=cSteel] at (9.05,0.3) {motor};
+  % forces on the block
+  \draw[force] (4.5,1.05) -- ++(1.6,0) node[anchor=south,pos=0.55,text=cCrim] {$F_0\cos\omega_d t$};
+\end{tikzpicture}

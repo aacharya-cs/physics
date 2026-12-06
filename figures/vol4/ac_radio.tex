@@ -1,0 +1,23 @@
+% ac_radio: the tuning circuit of a radio receiver (Vol IV Ch 12, fig:ac-radio)
+% Every station's wave induces a small emf in the aerial coil, which is coupled (mutual
+% inductance) to a coil L in series with a variable capacitor C and the circuit's
+% resistance R.  Only the station whose frequency equals 1/(2 pi sqrt(LC)) drives a large
+% current, and so a large voltage across C, which goes on to the amplifier.
+\begin{tikzpicture}
+  % aerial
+  \draw[circuit] (0,2.6) -- (0,1.9);
+  \draw[circuit] (-0.3,2.9) -- (0,2.6) -- (0.3,2.9) (0,2.6) -- (0,3.0);
+  \draw[circuit] (0,1.9) to[L] (0,0.4) -- (0,0.15);
+  \draw[circuit] (-0.25,0.15) -- (0.25,0.15) (-0.16,0.06) -- (0.16,0.06) (-0.07,-0.03) -- (0.07,-0.03);
+  \node[anchor=east,align=right] at (-0.25,1.15) {aerial\\coil};
+  % tuned circuit
+  \draw[circuit] (0.75,0.4) to[L,l_=$L$] (0.75,1.9);
+  \draw[circuit] (0.75,1.9) -- (1.2,1.9) to[R,l=$R$] (2.6,1.9) to[vC,l=$C$] (2.6,0.4) -- (0.75,0.4);
+  \draw[circuit] (2.6,1.9) -- (3.6,1.9);
+  \draw[circuit] (2.6,0.4) -- (3.6,0.4);
+  \draw[outline,fill=white] (3.6,0.2) rectangle (5.4,2.1);
+  \node[align=center] at (4.5,1.15) {to the\\amplifier};
+  \draw[thin line,cGrey] (0.35,0.5) -- (0.35,1.8);
+  \draw[thin line,cGrey] (0.4,0.5) -- (0.4,1.8);
+  \node[cSteel,anchor=south] at (0.38,1.85) {$M$};
+\end{tikzpicture}

@@ -2,7 +2,8 @@
 
 This repository is a physics textbook in LaTeX (JEE/NEET level), published as one PDF in volumes:
 Foundations (the shared mathematical toolkit), Volume I Mechanics, Volume II Properties of Matter and
-Thermal Physics, Volume III Nuclei and Radioactivity. It was written for a student, so every change should serve a reader learning the material for the first time: say why
+Thermal Physics, Volume III Nuclei and Radioactivity, Volume IV Electricity and Magnetism (2026-12), Volume V Oscillations and Waves (2026-12, converted from a standalone
+source volume, since discarded). It was written for a student, so every change should serve a reader learning the material for the first time: say why
 before how, derive rather than quote, and be candid about where a model or method stops working.
 
 ## Build and check
@@ -13,9 +14,11 @@ grep -c "undefined" main.log               # expect 0 undefined references
 grep "Overfull" main.log                   # nothing over ~3pt is acceptable
 ```
 
-Baseline after adding Volumes II and III (2026-11-17): 478 pages (Foundations, Vol I to p. 232,
-Vol II pp. 233-368, Vol III pp. 369-476), 0 errors, 0 undefined references, no overfull boxes, 171
-figures (all native, all cited in the text), about 180,000 words. Every source label should appear in
+Baseline after adding Volumes IV and V (2026-12-06): 1006 pages (Foundations and Vol I to p. 250, Vol II
+pp. 251-386, Vol III pp. 387-486, Vol IV pp. 487-814, Vol V pp. 815-1006), 0 errors, 0 undefined references, no
+overfull boxes, 542 figures (all native, all cited in the text), about 400,000 words, 1794 labels. Building from an
+empty figures-cache through main.tex is very slow (each figure re-reads the whole book); fill the cache first
+with parallel single-chapter builds (`tools/chapter.sh`), which write the same cache files, then run latexmk. Every source label should appear in
 `main.aux` (a label at the very start of a box can be lost when the box starts at a page foot).
 Expected harmless warnings: about 25 tcolorbox "Discard zero height first box part" (a box starting
 at a page foot; checked, nothing visible is lost), font size substitutions for the sans-serif `\mathsf` dimension letters, and two hyperref
@@ -24,7 +27,7 @@ at a page foot; checked, nothing visible is lost), font size substitutions for t
 Layout (chosen by the owner from three test settings): Palatino 10.5pt via the `fontsize` package,
 line spread 1.0, A4 margins inner 25 / outer 22 / top 22 / bottom 25 mm. Ruled boxes keep 13pt above
 (their small-caps label needs it), other boxes 6-6.5pt; the label of a left-hairline box (Derivation, Example, Remark, Problem type, Challenge) is real text inside the box, never an overlay, because an overlay's clearance is dropped when a box starts a page and the body then overprints the label; sections 14pt above. Figure labels are \small
-(9.6pt, subscripts 6.7pt), so they stay in proportion to the body; preview.tex matches. A clean build with an empty figures-cache takes about 10 minutes.
+(9.6pt, subscripts 6.7pt), so they stay in proportion to the body; preview.tex matches. A clean build: fill the cache with parallel `tools/chapter.sh` runs (a few minutes), then latexmk.
 `python3 tools/census.py` prints the content census; `python3 tools/census.py OLD NEW` diffs two copies.
 CI: `.github/workflows/build.yml` builds every push (latexmk with shell-escape), fails on errors or
 undefined references, attaches `Physics.pdf` as the run's artifact, and on `main` replaces the PDF on the
@@ -54,7 +57,10 @@ duplicate labels); it should report 0 issues. Mark a deliberate exception with `
   Chapter 11" by hand.
 - Parts use `\partdivider{Letter}{Title}{thesis}{chapter list}`, the first thing in the first chapter
   file of its part. Volume I: Parts A to E (ch01, ch07, ch11, ch13, ch16). Volume II: A (ch01-ch02),
-  B (ch03), C (ch04-ch05). Volume III: A (ch01-ch03), B (ch04-ch05).
+  B (ch03), C (ch04-ch05). Volume III: A (ch01-ch03), B (ch04-ch05). Volume IV: A Electrostatics
+  (ch01-ch05), B Current Electricity (ch06-ch07), C Magnetism (ch08-ch10), D Electromagnetic Induction and
+  Waves (ch11-ch13); every Volume IV chapter has both Practice and Challenge Problems. Volume V: A Oscillations
+  (ch01-ch03), B Waves (ch04-ch07); both Practice and Challenge Problems in every chapter.
 - Every chapter ends in the same order: `\section{Summary}`, `\section{Problem Types}`, then
   `Practice Problems` (with `\subsection*{Answers}`) and/or `Challenge Problems`. Each part closes with
   `\section*{Looking Back on Part X}`, and the last chapter of each volume closes with
@@ -79,6 +85,39 @@ the number of undecayed nuclei `N(t)`); `\nuc{A}{Z}{X}`, `\iso{A}{X}`; decay con
 half-life `\Thalf`, mean life `\tau`, activity `\Act`, production rate `\Prod`, binding energy
 `\Eb`, `Q`-value `Q`, electron lepton number `L_e` (never plain `L`, which is angular momentum); units through siunitx (`\si{\MeV}`, `\si{\fm}`, `\si{\amu}`,
 `\si{\becquerel}`, `\si{\curie}`, `\si{\gray}`, `\si{\sievert}`, `\si{\year}`).
+Volume IV (macros in `preamble.tex`): charge `q, Q`, elementary charge `e`; Coulomb's law written with
+`1/(4\pi\varepsilon_0)` (never `k`); relative permittivity (dielectric constant) `\varepsilon_r` (never `K`,
+which is kinetic energy); field `\vE` with magnitude `E`, so energies are `U` (potential or stored), `K`, `W`,
+energy density `u`; potential `V`, a volume `\Vol`; charge densities `\lambda, \sigma, \rho`; electric dipole
+moment `\vp`; polarisation `\vP` (Ch 5 only); power `P`; flux `\Phi_E, \Phi_B`; area vector `\A`, `d\A`;
+length element `d\vl`; current `I`, current density `\vJ`, drift speed `v_d`, carrier density `n`, mobility
+`\mu_{\mathrm{d}}`; emf `\emf`, internal resistance `r`; magnetic field `\B`; `\mu_0`, relative permeability `\mu_r`
+(permeability is always written `\mu_0\mu_r`, never bare `\mu`); magnetic moment `\vmu` (magnitude `\mu`);
+magnetisation `\vM`, intensity `\vH`, susceptibility `\chi`; Earth's field `B_H, B_V`, declination `D`, dip
+`\delta`; turns `N`; self and mutual inductance `L, M`, coupling coefficient `\kappa`, torsion constant `k` (Ch 8), helix pitch `h`, surface current density `J_s`; Curie constant `\mathcal{C}`, moment of inertia `I_{\text{rot}}`, mass density `\rho_m`, pole strength `q_m`
+(scopebox only); refractive index `n` (Ch 13 only), radiation pressure `P_{\text{rad}}`, Poynting vector `\vc{S}`; in Ch 7 `n` cells in series and `m` rows in parallel
+(carrier density is not used there), potential gradient `k` (Ch 7); stretch factor `k` (Ch 6); also tension `T` (Ch 1), resistivity `\rho` in Ch 11, spring constant `k`
+(Volume I meaning) where a real spring appears (Ch 5, 12), Planck's `h` (Ch 13). The opening's notation tables are the full
+list; keep them in step with the chapters.
+Volume V: displacement `x` (oscillations), `y(x,t)` (waves); amplitude `A`; angular frequency `\omega`, frequency `f`
+(NCERT writes `\nu`; say so once), period `T` (the period only, except temperature `T` in Ch 5's sound section, where no
+period appears); phase constant `\phi`; spring constant `k` (Ch 1-3), angular wave number `k` (Ch 4-7); energies
+`K, U, E`; pendulum, string and pipe length `\ell` (never `L`); string tension `F_T` (never `T`: that is the period);
+linear mass density `\mu`; damping constant `b`, natural angular frequency `\omega_0`, driving `\omega_d`, damped
+`\omega'`, quality factor `\Qf`; wave speed `v` (Ch 4-7; `v` is the oscillator's velocity in Ch 1-3), particle velocity `v_p`; Mach number `\mathrm{Ma}`; wavelength `\lambda`; intensity `\Inten`;
+mode number `n`, mode frequency `f_n`; beat frequency `f_b`; Doppler observer and source speeds `v_o, v_s`
+(`v_o` is orbital speed in Volume I); bulk and Young's moduli `B, Y`, adiabatic index `\gamma`, density `\rho`
+(Volume II symbols); moment of inertia `I` (Volume I). Ch 3: damping rate `\beta=b/2m` (sound level `\beta` in Ch 4), roots `s_1, s_2` of the characteristic equation
+(`s(x,t)` is sound displacement in Ch 4-6), amplitude-resonance frequency `\omega_r`, damping time constant `\tau=m/b` (torque `\tau`
+only in Ch 2), phase lag `\delta`, critical damping constant `b_c`, driving amplitude `F_0`, average power `\bar P`. Ch 2: torsion constant `\kappa`, spring length `\ell_s`, liquid column `\ell_c`, Earth radius `R_E`, pivot-to-CM distance `d`. Ch 4-6: longitudinal (sound) displacement `s(x,t)`, cross-section area `\mathcal{A}` (Ch 2, 4-6; `A` is the amplitude), reduced mass `m_{\text{red}}` (Ch 2), sound displacement amplitude `s_0`, pressure change `\Delta p` with amplitude `\Delta p_0`, power `P` (Ch 4), ambient pressure `P_0` (Ch 5). AC instantaneous `v(t), i(t)`, amplitudes `V_0, I_0`,
+`V_{\text{rms}}, I_{\text{rms}}`, reactances `X_L, X_C`, impedance `Z`, phase `\phi`, resonance `\omega_0`, quality
+factor `\Qf`; wave intensity `\Inten`, wave number `k`, displacement current `I_d`; temperature `T`, Celsius
+`t_C`. Declared double uses (never two meanings in one chapter): `\rho` volume charge density (Ch 2-5),
+resistivity (Ch 6-7); `\sigma` surface charge density (Ch 2-5), conductivity (Ch 6); `\lambda` linear charge
+density (Ch 1-9), wavelength (Ch 13); `n` carrier density (Ch 6-8), turns per unit length (Ch 9, 11); `\tau`
+torque (Ch 2, 4, 8, 10), relaxation time (Ch 6), time constant (Ch 7, 11); `M` magnetisation (Ch 10),
+mutual inductance (Ch 11-12); `T` temperature (Ch 6, 10), period (Ch 8, 12, 13); `L` angular momentum (only
+the orbital moment of Ch 10), inductance (Ch 11-12); `\vp` dipole moment (Ch 2-5), momentum (Ch 13).
 
 ## Style conventions (keep these consistent)
 
@@ -150,7 +189,7 @@ The owner wants the book as close to native LaTeX as practical. Status and rules
   and the PGFPlots style `bookplot`. Colours carry the same meaning in every chapter (see the file's
   header). No raw HTML colours or hand-set line widths in figure files. (The prefix `c` avoids the text
   greys in `preamble.tex`, where `ink` is pure black.)
-- **One file per figure** in `figures/<part>/NAME.tex` (part = `foundations`, `vol1`, `vol2`, `vol3`:
+- **One file per figure** in `figures/<part>/NAME.tex` (part = `foundations`, `vol1`-`vol4`:
   the part whose chapter uses it), containing only the `tikzpicture`. `\tikzfig{NAME}` finds the folder. Include it
   with `\tikzfig{NAME}` inside the usual `figure` float, keeping the existing `\figcaption` label.
 - **Draw at printed size.** Never scale with `width=`/`scale=` afterwards. Figure text is `\small`
@@ -176,11 +215,24 @@ The owner wants the book as close to native LaTeX as practical. Status and rules
   hot reservoir `cAmber!55` fill, cold `cEarth`. Volume III: proton pale accent disc, neutron `cMoon`
   disc, alpha plum, electron and beta-minus primary, positron and beta-plus crimson, neutrino teal
   dashed, gamma and photon accent and always wavy (so never confused with a proton disc).
+  Volume IV: E field accent (`efield`, `E line`), B field teal (`bfield`, `B line`), forces crimson,
+  velocity forest, current primary (`current`, `current arrow`), potential and equipotentials plum
+  (`equipotential`), dipole moments and area vectors ink (`moment`); positive charge crimson disc,
+  negative primary disc (pics `pos charge`, `neg charge`); Gaussian surfaces and Amperian loops steel
+  dashed (`gaussian`); `conductor`, `dielectric`, `north pole` (pale crimson), `south pole` (pale
+  primary). Circuits use circuitikz (american symbols, `[circuit]` style, ink).
 - **Shared pieces** (use them, never re-implement): `component resultant parallelogram rotation axis
   hidden slice ghost stable point unstable point U bar K bar ground strip rotation right angle contact
   point construction dot angle arc strip area fill mid arrow proton neutron photon`, pics
   `cm particle out of page into page`, and `\persp` for horizontal circles in perspective. Wished-for
   but not yet shared: pulley, spring, bracket.
+- CI (`.github/workflows/build.yml`) restores `figures-cache` from the Actions cache (keyed on bookstyle,
+  preamble and the figure sources), draws missing figures with parallel `tools/chapter.sh` runs, then runs latexmk.
+- Volume IV chapters are checked with `python3 tools/qualitygate.py [files]` (structure, minimum
+  figures/examples/derivations/cautions/MCQs/problems, figure citations, MCQ letter spread, style, a
+  clean single-chapter build) and read against `tools/quality-rubric.md`; a chapter is done when both pass.
+- The book's `ground` style (hatched surface) hides circuitikz's `ground` symbol: in circuits use
+  `tlground` (or `rground`) for earth and `ocirc` for terminals. Field-line generators live in `tools/figgen/`.
 - `tikzphysics`, `physketch` and `memoize` are not in the installed TeX Live 2023; do not depend on them.
 
 ## Quality bar for every pass

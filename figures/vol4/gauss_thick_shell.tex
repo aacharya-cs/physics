@@ -1,0 +1,30 @@
+% gauss_thick_shell: field of a thick spherical shell, uniform density rho between r = a and r = b = 2a
+% (Vol IV Ch 3, fig:gauss-thickshell).  Units: r in a, E in rho a/(3 eps0).
+%   r < a:      E = 0
+%   a < r < b:  E = (r^3 - a^3)/r^2           (rises from 0 to 7/4 at r = 2a)
+%   r > b:      E = (b^3 - a^3)/r^2 = 7/r^2
+% The cross-section on the left shows the shell (shaded) and a Gaussian sphere inside the material.
+\begin{tikzpicture}
+\begin{scope}[xshift=-2.5cm,yshift=2.2cm]
+  \fill[cCrim!14,even odd rule] (0,0) circle[radius=1.2] (0,0) circle[radius=0.6];
+  \draw[outline,cCrim!70!cInk] (0,0) circle[radius=1.2] (0,0) circle[radius=0.6];
+  \draw[gaussian] (0,0) circle[radius=0.9];
+  \draw[dim] (0,0) -- (150:0.6) node[midway,anchor=south,inner sep=1pt] {$a$};
+  \draw[dim] (0,0) -- (-30:1.2) node[pos=0.8,anchor=north,inner sep=2pt] {$b$};
+  \draw[leader] (-110:0.9) -- (-0.3,-1.55) node[anchor=north,font=\footnotesize,align=center] {Gaussian sphere,\\ radius $r$};
+\end{scope}
+\begin{axis}[bookplot, width=8.4cm, height=4.8cm,
+    xmin=0, xmax=4.2, ymin=0, ymax=2.1,
+    xtick={1,2}, xticklabels={$a$,$b=2a$},
+    xlabel={$r$}, ylabel={$E$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north west},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+  \draw[guide] (axis cs:2,0) -- (axis cs:2,1.75);
+  \addplot[cAcc,domain=0:1,samples=2] {0};
+  \addplot[cAcc,domain=1:2] {(x^3-1)/x^2};
+  \addplot[cAcc,domain=2:4.1] {7/x^2};
+  \node[cAcc,anchor=south,font=\footnotesize] at (axis cs:0.5,0.03) {$E=0$};
+  \node[cAcc,anchor=east,font=\footnotesize] at (axis cs:1.5,1.1) {$\dfrac{\rho(r^3-a^3)}{3\varepsilon_0r^2}$};
+  \node[cAcc,anchor=west,font=\footnotesize] at (axis cs:2.5,1.25) {$\dfrac{Q}{4\pi\varepsilon_0r^2}$};
+\end{axis}
+\end{tikzpicture}

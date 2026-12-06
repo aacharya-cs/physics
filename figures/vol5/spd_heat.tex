@@ -1,0 +1,20 @@
+% spd_heat: why sound is adiabatic (Vol V Ch 5, fig:spd-heat)
+% Air layers of a sound wave (lambda = 5 cm, s0 = 0.3 cm exaggerated).  Compressions at x = 2.5, 7.5
+% (warmed, pale crimson band), rarefactions at 0, 5, 10 (cooled, pale primary band).  Heat would have
+% to flow lambda/2 from each compression to the neighbouring rarefactions (accent arrows) within half
+% a cycle; in fact it diffuses only ~1e-4 m at 1 kHz against lambda/2 = 0.17 m.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \c in {2.5,7.5}{\fill[cCrim!14] (\c-0.9,0) rectangle (\c+0.9,1.0);}
+  \foreach \c in {0,5,10}{\fill[cPrim!12] ({max(\c-0.9,0)},0) rectangle ({min(\c+0.9,10)},1.0);}
+  \foreach \i in {0,...,40}{
+    \pgfmathsetmacro\xh{0.25*\i}
+    \pgfmathsetmacro\xd{\xh+0.3*sin(72*\xh)}
+    \draw[cPrim!70,thin line] (\xd,0.08) -- (\xd,0.92);}
+  \foreach \c in {2.5,7.5}{\node[anchor=south,font=\footnotesize,cCrim] at (\c,1.0) {warm};}
+  \foreach \c in {5}{\node[anchor=south,font=\footnotesize,cPrim] at (\c,1.0) {cool};}
+  \foreach \a/\b in {2.7/4.8, 7.3/5.2}{\draw[cAcc,construction,-bookhead] (\a,-0.3) -- (\b,-0.3);}
+  \node[cAcc,anchor=north,font=\footnotesize] at (5,-0.4) {heat would have to flow $\lambda/2$ in half a cycle};
+  \draw[dim] (2.5,1.65) -- (7.5,1.65) node[midway,fill=white,inner sep=1.5pt] {$\lambda$};
+  \draw[dimtick] (2.5,1.3) -- (2.5,1.75);
+  \draw[dimtick] (7.5,1.3) -- (7.5,1.75);
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% mf_rhr: the geometry of F = q v x B for a positive charge (Ch 8, fig:mf-rhr)
+% Oblique projection: x to the right, y up, depth (away from the reader)
+% drawn up and to the right.  v along x; B in the horizontal plane at angle
+% theta from v, tilted into the page; then v x B points straight up
+% (x cross (-z) = +y with z towards the reader).  The pale parallelogram is
+% the plane containing v and B; F is perpendicular to it.  |F| = qvB sin theta.
+% B's projected direction makes about 19.6 degrees with v on the page.
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(0.55cm,0.40cm)}]
+  \def\th{50}
+  % the plane of v and B
+  \fill[cGrey!18] (-0.6,0,-0.6) -- (3.6,0,-0.6) -- (3.6,0,2.9) -- (-0.6,0,2.9) -- cycle;
+  \draw[cGrey,hair line] (-0.6,0,-0.6) -- (3.6,0,-0.6) -- (3.6,0,2.9) -- (-0.6,0,2.9) -- cycle;
+  \node[cSteel,font=\footnotesize,anchor=north west] at (-0.6,0,-0.6) {plane of $\vv$ and $\B$};
+  \coordinate (O) at (0,0,0);
+  % v and B
+  \draw[velocity] (O) -- (3.0,0,0) node[anchor=south west,inner sep=1pt] {$\vv$};
+  \draw[bfield] (O) -- ({2.6*cos(\th)},0,{2.6*sin(\th)/0.68}) node[anchor=south west,inner sep=2pt] {$\B$};
+  % angle theta from v to B (drawn in the projected plane)
+  \draw[angle arc] (0.8,0) arc[start angle=0,end angle=19.6,radius=0.8];
+  \node at (10:1.08) {$\theta$};
+  % the curl from v to B
+  \draw[rotation,cInk] (-16:1.9) arc[start angle=-16,end angle=32,radius=1.9];
+  % F perpendicular to the plane
+  \draw[force] (O) -- (0,2.4,0) node[anchor=south,inner sep=2pt] {$\vF=q\vv\ex\B$};
+  \draw[right angle] (0,0.28,0) -- (0.28,0.28,0) -- (0.28,0,0);
+  \node[point mass] at (O) {};
+  \node[anchor=east,inner sep=3pt] at (O) {$+q$};
+  \node[anchor=west,align=left,font=\footnotesize] at (5.1,1.6)
+    {curl the fingers of the right hand\\ from $\vv$ towards $\B$ (through $\theta$);\\
+     the thumb points along $\vv\ex\B$};
+  \node[anchor=west,align=left] at (5.1,0.6) {$F=qvB\sin\theta$};
+\end{tikzpicture}

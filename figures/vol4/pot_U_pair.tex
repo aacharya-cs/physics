@@ -1,0 +1,17 @@
+% pot_U_pair: potential energy of two point charges against separation (Vol IV Ch 4, fig:pot-Upair)
+% U = q1 q2 / (4 pi eps0 r), zero at infinity; r in arbitrary units, U in units of |q1 q2|/(4 pi eps0) per unit r.
+% Like charges (q1 q2 > 0): U = +1/r, positive, falls as they separate (they push apart).
+% Unlike charges (q1 q2 < 0): U = -1/r, negative, rises towards zero as they separate (bound pair).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.6cm, height=5.6cm,
+    xmin=0, xmax=4.2, ymin=-3.2, ymax=3.2,
+    ylabel={$U$},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+    axis x line=middle]
+  \addplot[cPlum,domain=0.32:4.1] {1/x};
+  \addplot[cPlum,domain=0.32:4.1,dash pattern=on 5pt off 2pt] {-1/x};
+  \node[cPlum,anchor=west,align=left,font=\footnotesize] at (axis cs:0.55,2.2) {like charges: $U>0$;\\ released, they fly apart};
+  \node[cPlum,anchor=west,align=left,font=\footnotesize] at (axis cs:0.55,-2.2) {unlike charges: $U<0$;\\ energy is needed to separate them};
+  \node[anchor=west] at (axis cs:4.25,0) {$r$};
+\end{axis}
+\end{tikzpicture}

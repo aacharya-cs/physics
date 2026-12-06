@@ -1,0 +1,16 @@
+% gauss_solid: a Gaussian sphere inside a uniformly charged solid sphere (Vol IV Ch 3, fig:gauss-solid)
+% Sphere radius R = 1.3 cm, charge Q spread with uniform density rho.  The Gaussian sphere of radius
+% r = 0.8 cm encloses the shaded charge Q r^3/R^3; the charge outside it (a nest of shells) gives no field there.
+\begin{tikzpicture}
+\def\R{1.3}\def\r{0.8}
+\fill[cCrim!8] (0,0) circle[radius=\R];
+\fill[cCrim!25] (0,0) circle[radius=\r];
+\draw[outline,cCrim!70!cInk] (0,0) circle[radius=\R];
+\draw[gaussian] (0,0) circle[radius=\r];
+\foreach \a in {0,60,...,300}{\draw[efield] (\a+30:\r) -- (\a+30:\r+0.42);}
+\draw[dim] (0,0) -- (200:\r) node[midway,anchor=south,inner sep=2pt] {$r$};
+\draw[dim] (0,0) -- (-60:\R) node[pos=0.8,anchor=west,inner sep=2pt] {$R$};
+\draw[leader] (110:0.35) -- (-1.9,1.55) node[anchor=south,font=\footnotesize,align=center] {enclosed:\\ $Q\,r^3/R^3$};
+\draw[leader] (60:1.1) -- (1.8,1.55) node[anchor=south,font=\footnotesize,align=center] {outer shells:\\ no field inside them};
+\node[cCrim!70!cInk,anchor=north west] at (-45:\R) {$\rho$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% ind_induced_E: the induced electric field of a changing B (Vol IV Ch 11, fig:ind-induced-E)
+% Cross-section of a long solenoid of radius r0; B points out of the page and is growing.
+% By symmetry the induced E is tangential with the same size all round any circle about
+% the axis; by Lenz its sense is clockwise (a current that way would make inward B).
+% The circles are closed field lines: they have no start and no end, unlike any
+% electrostatic field line.
+\begin{tikzpicture}
+  \fill[cTeal!10] (0,0) circle[radius=1.3];
+  \draw[thin line,cTeal] (0,0) circle[radius=1.3];
+  \foreach \p in {(0,0),(0.6,0.3),(-0.6,0.3),(0.6,-0.4),(-0.6,-0.4),(0,0.8),(0,-0.85)}{\pic[scale=0.8] at \p {out of page};}
+  \node[cTeal,anchor=west,align=left] at (1.9,1.95) {$\B$ out of page,\\increasing};
+  \draw[leader] (1.9,1.85) -- (0.62,0.42);
+  \foreach \r/\p in {0.95/0.3,1.75/0.6,2.35/0.85}{
+    \draw[E line=0.25] (0,0) ++(90:\r) arc[start angle=90,end angle=-270,radius=\r];
+    \draw[cAcc,-bookhead,construction] (0,0) ++(-90+5:\r) arc[start angle=-90+5,end angle=-90-2,radius=\r];}
+  \node[cAcc,anchor=south west] at (-55:2.4) {induced $\vE$};
+  \draw[dim] (0,0) -- (160:1.3) node[midway,above,fill=cTeal!10,inner sep=1pt] {$r_0$};
+\end{tikzpicture}

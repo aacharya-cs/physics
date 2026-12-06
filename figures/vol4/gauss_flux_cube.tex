@@ -1,0 +1,27 @@
+% gauss_flux_cube: a closed cube in a uniform field along +x (Vol IV Ch 3, fig:gauss-fluxcube)
+% Oblique projection: depth axis drawn at (0.55,0.4) per unit.  Side a = 2.0 cm.  Flux -Ea^2
+% through the face the field enters, +Ea^2 through the face it leaves, zero through the four
+% faces parallel to E; total zero (no charge inside).
+\begin{tikzpicture}[z={(0.55,0.4)}]
+\def\a{2.0}
+% back faces (hidden edges)
+\draw[hidden,cSteel,thin line] (0,0,\a) -- (\a,0,\a) (0,0,\a) -- (0,\a,\a) (0,0,0) -- (0,0,\a);
+% field lines behind and through
+\foreach \y/\z in {0.5/0.5,1.5/0.5,0.5/1.5,1.5/1.5}{
+  \draw[E line=0.12,thin line] (-1.2,\y,\z) -- (0,\y,\z);
+  \draw[cAcc,thin line,dash pattern=on 2pt off 1.5pt] (0,\y,\z) -- (\a,\y,\z);
+  \draw[E line=0.75,thin line] (\a,\y,\z) -- (\a+1.2,\y,\z);
+  \node[dot,cAcc,minimum size=2.4pt] at (0,\y,\z) {};
+  \node[dot,cAcc,minimum size=2.4pt] at (\a,\y,\z) {};}
+% visible faces
+\draw[gaussian,fill=cSteel!6,fill opacity=0.5] (0,0,0) -- (\a,0,0) -- (\a,\a,0) -- (0,\a,0) -- cycle;
+\draw[gaussian] (0,\a,0) -- (0,\a,\a) -- (\a,\a,\a) -- (\a,\a,0);
+\draw[gaussian] (\a,0,0) -- (\a,0,\a) -- (\a,\a,\a);
+% area vectors of the two end faces
+\draw[moment] (0,1.0,1.0) -- (-0.75,1.0,1.0) node[anchor=east,inner sep=1pt] {$\A_1$};
+\draw[moment] (\a,1.0,1.0) -- (\a+0.75,1.0,1.0) node[anchor=west,inner sep=1pt] {$\A_2$};
+\node[anchor=north east,align=center] at (0.3,-0.15,0) {entry face: $\Phi_1=-Ea^2$};
+\node[anchor=north west,align=center] at (\a+0.2,-0.15,0.5) {exit face: $\Phi_2=+Ea^2$};
+\node[anchor=south,align=center,font=\footnotesize] at (0.8,\a+0.1,\a) {four side faces: $\vE\parallel$ face, $\Phi=0$};
+\node[cAcc,anchor=west] at (\a+1.25,1.5,1.5) {$\vE$};
+\end{tikzpicture}

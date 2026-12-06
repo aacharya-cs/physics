@@ -1,0 +1,35 @@
+% mm_axis_equator: field of a magnetic dipole on its axis, its equator, and at a general
+% point (Vol IV Ch 10, fig:mm-axis-equator).  Moment mu along +x at O.
+%   axis (theta = 0):     B = (mu0/4pi) 2 mu / r^3, along mu
+%   equator (theta = 90): B = (mu0/4pi) mu / r^3, opposite to mu (half as large)
+%   general point:        B_r = (mu0/4pi) 2 mu cos(theta)/r^3, B_theta = (mu0/4pi) mu sin(theta)/r^3
+% Arrow lengths are drawn in proportion at equal r (axial arrow twice the equatorial one).
+% At theta = 40 deg: B_r = 2cos40 = 1.53, B_theta = sin40 = 0.64 (units of mu0 mu/(4 pi r^3)); drawn at 0.5 cm per unit.
+\begin{tikzpicture}
+  \fill[south pole] (-0.6,-0.17) rectangle (0,0.17);
+  \fill[north pole] (0,-0.17) rectangle (0.6,0.17);
+  \draw[outline] (-0.6,-0.17) rectangle (0.6,0.17);
+  \draw[moment] (-0.4,0) -- (0.45,0);
+  \node[anchor=north east,inner sep=1pt] at (-0.6,0.05) {$\vmu$};
+  \draw[guide] (0.6,0) -- (3.0,0);
+  \draw[guide] (0,0.17) -- (0,2.6);
+  % axial point
+  \node[point mass] (P) at (3.0,0) {};
+  \draw[bfield] (3.0,0) -- (4.0,0) node[anchor=west] {$\B_{\text{axis}}$};
+  \node[anchor=north] at (3.0,-0.08) {$P$ (axis)};
+  \draw[dim] (0,-0.55) -- (3.0,-0.55) node[midway,fill=white,inner sep=1pt] {$r$};
+  % equatorial point
+  \node[point mass] (Q) at (0,2.6) {};
+  \draw[bfield] (0,2.6) -- (-0.5,2.6) node[anchor=east] {$\B_{\text{eq}}$};
+  \node[anchor=south] at (0,2.65) {$Q$ (equator)};
+  \draw[dim] (0.35,0.17) -- (0.35,2.6) node[midway,fill=white,inner sep=1pt] {$r$};
+  % general point at theta=50, r=2.8
+  \coordinate (G) at ({3.0*cos(40)},{3.0*sin(40)});
+  \draw[guide] (0,0) -- (G);
+  \node[point mass] at (G) {};
+  \draw[bfield] (G) -- ++({0.766*cos(40)},{0.766*sin(40)}) node[anchor=south west,inner sep=1pt] {$B_r$};
+  \draw[bfield] (G) -- ++({0.321*sin(40)},{-0.321*cos(40)}) node[anchor=north west,inner sep=1pt] {$B_\theta$};
+  \draw[angle arc] (0.8,0) arc[start angle=0,end angle=40,radius=0.8];
+  \node at ({1.05*cos(20)},{1.05*sin(20)}) {$\theta$};
+  \node[anchor=north] at ($(G)+(0.05,-0.42)$) {general point};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% mf_loopside: the loop of fig:mf-looptorque seen from above (Ch 8, fig:mf-loopside)
+% Looking down the axis of rotation (+y out of the page), x to the right and
+% -z up the page.  The loop is the segment of length b along u = (-sin th, 0,
+% cos th), which on the page is (-sin th, -cos th) from the centre for the +b/2
+% end.  That vertical side carries current down (into the page) and is pushed
+% +z (down the page); the other side carries current up (out of the page) and is
+% pushed up the page.  The lines of action are b sin(th) apart, so the couple
+% is IaB b sin(th) = IAB sin(th), anticlockwise (along +y), turning mu (along
+% n, on the page (cos th, -sin th)) towards B.  th = 35 deg.
+\begin{tikzpicture}
+  \def\th{35}
+  \def\b{3.0}
+  \pgfmathsetmacro\ex{\b/2*sin(\th)}
+  \pgfmathsetmacro\ey{\b/2*cos(\th)}
+  \coordinate (E1) at (-\ex,-\ey);   % +b/2 end: current into the page
+  \coordinate (E2) at (\ex,\ey);     % -b/2 end: current out of the page
+  % field
+  \foreach \yy in {-1.75,1.75} \draw[bfield] (-2.6,\yy) -- (2.9,\yy);
+  \node[cTeal,anchor=south east,inner sep=1pt] at (2.9,1.75) {$\B$};
+  % the loop, edge on
+  \draw[cInk,construction] (E1) -- (E2);
+  \node[anchor=north west,inner sep=2pt] at ($(0,0)!0.5!(E1)$) {$b$};
+  \pic at (E1) {into page};
+  \pic at (E2) {out of page};
+  \node[point mass] at (0,0) {};
+  % normal and angle
+  \draw[moment] (0,0) -- ({1.5*cos(\th)},{-1.5*sin(\th)}) node[anchor=north west,inner sep=1pt] {$\vmu$};
+  \draw[guide] (0,0) -- (1.9,0);
+  \draw[angle arc] (0.8,0) arc[start angle=0,end angle=-\th,radius=0.8];
+  \node at (-\th/2:1.08) {$\theta$};
+  % forces
+  \draw[force] ($(E1)+(0,-0.12)$) -- ++(0,-1.0) node[anchor=east,inner sep=2pt] {$IaB$};
+  \draw[force] ($(E2)+(0,0.12)$) -- ++(0,1.0) node[anchor=west,inner sep=2pt] {$IaB$};
+  % moment arm
+  \draw[dimtick] (E1) -- (-\ex,-2.35);
+  \draw[dimtick] (E2) -- (\ex,-2.35);
+  \draw[dim] (-\ex,-2.25) -- (\ex,-2.25) node[midway,anchor=north,inner sep=2pt] {$b\sin\theta$};
+  % sense of the couple
+  \draw[rotation] (95:0.8) arc[start angle=95,end angle=185,radius=0.8];
+\end{tikzpicture}

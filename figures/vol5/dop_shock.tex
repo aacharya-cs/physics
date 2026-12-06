@@ -1,0 +1,27 @@
+% dop_shock: the geometry of the Mach cone (fig:dop-shock)
+% Source S moving right at v_s = 2v (Ma = 2), now at (0,0).  The crest emitted a time t ago
+% (n = 1..4 periods, v T = 0.6 cm) left from E = (-v_s t, 0) and has radius v t.  The tangent from
+% S to every circle makes the same angle theta with the path: sin(theta) = v t/(v_s t) = v/v_s,
+% here 30 deg.  For n = 4: E = (-4.8, 0), radius 2.4, tangent point P = (-3.6, 2.078).
+\begin{tikzpicture}
+\def\lam{0.6}
+\foreach \n in {1,...,4}{\draw[cPrim,construction] (-\n*2*\lam,0) circle[radius=\n*\lam];
+  \fill[cSteel] (-\n*2*\lam,0) circle[radius=1.1pt];}
+\draw[guide] (-8.0,0) -- (1.6,0);
+\draw[cInk,construction] (0,0) -- ++(150:6.3);
+\draw[cInk,construction] (0,0) -- ++(210:6.3);
+\pic at (0,0) {particle};
+\node[anchor=north west] at (0.05,-0.1) {S};
+\draw[velocity] (0.2,0.3) -- (1.3,0.3) node[anchor=west,cFor] {$v_s$};
+\coordinate (E) at (-4.8,0); \coordinate (P) at (-3.6,2.078);
+\node[anchor=north] at (-4.8,-0.08) {E};
+\draw[cSteel,thin line] (E) -- (P) node[midway,anchor=north west,cSteel] {$vt$};
+\fill[cInk] (P) circle[radius=1.4pt];
+\node[anchor=south] at ($(P)+(0,0.08)$) {P};
+% right angle at P between PE and PS
+\draw[right angle] ($(P)!0.22cm!(E)$) -- ($($(P)!0.22cm!(E)$)+($(P)!0.22cm!(0,0)$)-(P)$) -- ($(P)!0.22cm!(0,0)$);
+\draw[dim] (-4.8,-0.75) -- (0,-0.75) node[midway,fill=white,inner sep=1pt] {$v_st$};
+\draw[angle arc] (-1.1,0) arc[start angle=180,end angle=150,radius=1.1];
+\node at (165:1.45) {$\theta$};
+\node[anchor=east,align=right] at (-6.4,2.3) {Mach cone:\\$\sin\theta=v/v_s$};
+\end{tikzpicture}

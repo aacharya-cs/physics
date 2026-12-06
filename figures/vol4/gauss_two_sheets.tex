@@ -1,0 +1,38 @@
+% gauss_two_sheets: superposing the fields of two parallel sheets (Vol IV Ch 3, fig:gauss-twosheets)
+% Edge-on view.  Each sheet alone gives sigma/(2 eps0) normal to itself, away if positive, towards if
+% negative (pale arrows, length 0.5 cm per sigma/(2 eps0)); the net field (full arrows) is their sum.
+% (a) +sigma and -sigma: 0 outside, sigma/eps0 between.  (b) +sigma and +sigma: sigma/eps0 outside, 0 between.
+\begin{tikzpicture}
+\tikzset{part/.style={-smallhead,thin line,cAcc!60},net/.style={efield}}
+\foreach \xo/\sg/\tag in {0/-1/(a),6.2/1/(b)}{
+\begin{scope}[xshift=\xo cm]
+  \draw[outline,cCrim] (-0.8,-1.25) -- (-0.8,1.35);
+  \ifnum\sg=1 \draw[outline,cCrim] (0.8,-1.25) -- (0.8,1.35);\else\draw[outline,cPrim] (0.8,-1.25) -- (0.8,1.35);\fi
+  \node[cCrim,anchor=south] at (-0.8,1.35) {$+\sigma$};
+  \ifnum\sg=1 \node[cCrim,anchor=south] at (0.8,1.35) {$+\sigma$};\else\node[cPrim,anchor=south] at (0.8,1.35) {$-\sigma$};\fi
+  % contributions: row y=0.8 from the left sheet, y=0.35 from the right sheet
+  \foreach \xc/\dl/\dr in {-1.85/-1/-1,0/1/-1,1.85/1/1}{
+    \pgfmathsetmacro{\dR}{\dr*\sg}
+    \draw[part] (\xc,0.8) -- ++(0.5*\dl,0);
+    \draw[part] (\xc,0.35) -- ++(0.5*\dR,0);
+  }
+  \node[anchor=north west] at (-2.6,1.6) {\tag};
+  \node[anchor=north,font=\footnotesize] at (-1.85,-1.2) {I};
+  \node[anchor=north,font=\footnotesize] at (0,-1.2) {II};
+  \node[anchor=north,font=\footnotesize] at (1.85,-1.2) {III};
+\end{scope}}
+% net fields
+\begin{scope}[xshift=0cm]
+  \node[font=\footnotesize] at (-1.85,-0.35) {$0$};
+  \draw[net] (-0.5,-0.35) -- (0.5,-0.35); \node[anchor=north,font=\footnotesize] at (0,-0.45) {$\sigma/\varepsilon_0$};
+  \node[font=\footnotesize] at (1.85,-0.35) {$0$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+  \draw[net] (-1.6,-0.35) -- (-2.6,-0.35); \node[anchor=north,font=\footnotesize] at (-2.1,-0.45) {$\sigma/\varepsilon_0$};
+  \node[font=\footnotesize] at (0,-0.35) {$0$};
+  \draw[net] (1.6,-0.35) -- (2.6,-0.35); \node[anchor=north,font=\footnotesize] at (2.1,-0.45) {$\sigma/\varepsilon_0$};
+\end{scope}
+\node[anchor=east,font=\footnotesize,text=cAcc!80!cInk,align=right] at (-2.45,0.8) {left sheet};
+\node[anchor=east,font=\footnotesize,text=cAcc!80!cInk,align=right] at (-2.45,0.35) {right sheet};
+\node[anchor=east,font=\footnotesize,text=cAcc,align=right] at (-2.45,-0.35) {net};
+\end{tikzpicture}

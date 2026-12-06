@@ -1,0 +1,28 @@
+% ms_arc: the field at the centre of a circular arc (Ch 9, fig:ms-arc)
+% Arc of radius R subtending phi = 110 deg at the centre O, current anticlockwise.
+% Every element dl is perpendicular to the radius, at distance R, so each gives
+% dB = mu0 I dl/(4 pi R^2), all out of the page (dl x r-hat with r-hat pointing
+% inward: for anticlockwise current, theta-hat x (-r-hat) = +z).
+\begin{tikzpicture}
+  \def\R{2.0}
+  \def\a{35}
+  \def\b{145}
+  \coordinate (O) at (0,0);
+  \draw[guide] (O) -- (\a:\R);
+  \draw[guide] (O) -- (\b:\R);
+  \draw[cInk,construction] (\a:\R) arc[start angle=\a,end angle=\b,radius=\R];
+  \draw[current arrow=0.3] (\a:\R) arc[start angle=\a,end angle=\b,radius=\R];
+  \draw[current arrow=0.85] (\a:\R) arc[start angle=\a,end angle=\b,radius=\R];
+  \node[cPrim,anchor=south west,inner sep=1pt] at (60:\R+0.05) {$I$};
+  % an element and its radius
+  \draw[cPrim,construction,-smallhead] (105:\R+0.12) arc[start angle=105,end angle=118,radius=\R+0.12];
+  \node[cPrim,anchor=south,inner sep=2pt] at (112:\R+0.15) {$d\vl$};
+  \draw[cSteel,thin line] (O) -- (110:\R) node[pos=0.6,anchor=east,inner sep=2pt] {$R$};
+  \draw[right angle] (110:\R-0.22) -- ($(110:\R-0.22)+(200:0.22)$) -- ($(110:\R)+(200:0.22)$);
+  % angle
+  \draw[angle arc] (\a:0.55) arc[start angle=\a,end angle=\b,radius=0.55];
+  \node at (75:0.8) {$\phi$};
+  % field at O
+  \pic at (O) {out of page};
+  \node[anchor=north,inner sep=4pt] at (O) {$O$: $\B$ out of page};
+\end{tikzpicture}

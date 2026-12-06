@@ -1,0 +1,38 @@
+% emw_front: a plane wavefront moving at speed v (Vol IV Ch 13, fig:emw-front)
+% Behind the front (x < vt) the fields are E along +y and B along +z (E x B along +x, the
+% direction of motion); ahead of it both are zero.
+% (a) Side view (xy-plane, z out of the page): Faraday's law round the rectangle of height w
+%     straddling the front.  Only the left side, in the field, contributes:  -E w.  The
+%     B-flux through it grows at B w v.  So E = vB.
+% (b) View from +y (xz-plane; with x to the right, z points down the page and y out of it):
+%     the Ampere-Maxwell law round a rectangle of height w.  Only the left side contributes:
+%     +B w.  The E-flux grows at E w v.  So B = mu0 eps0 v E.
+\begin{tikzpicture}
+% (a)
+\begin{scope}
+  \fill[cAcc!8] (-2.2,-1.2) rectangle (0,1.2);
+  \draw[thin line,dash pattern=on 4pt off 2pt] (0,-1.3) -- (0,1.3);
+  \draw[-smallhead,thin line] (0,1.35) -- (0.6,1.35) node[anchor=west] {$v$};
+  \foreach \x in {-1.9,-1.1}{\draw[efield] (\x,-0.9) -- (\x,0.9);}
+  \foreach \x in {-1.5,-0.3}{\foreach \y in {-0.7,0.1,0.8}{\pic at (\x,\y) {out of page};}}
+  \node[text=cAcc,anchor=east] at (-1.9,0.95) {$\vE$};
+  \node[text=cTeal,anchor=west] at (-0.2,0.85) {$\B$};
+  \draw[gaussian,construction] (-0.75,-0.45) rectangle (0.95,0.45);
+  \draw[dim] (1.15,-0.45) -- (1.15,0.45) node[midway,anchor=west] {$w$};
+  \node[anchor=north,align=center] at (-0.3,-1.4) {(a) Faraday: $E=vB$};
+  \node[font=\footnotesize,anchor=north] at (1.35,-0.6) {$\vE=\B=0$};
+\end{scope}
+% (b)
+\begin{scope}[shift={(5.3,0)}]
+  \fill[cTeal!8] (-2.2,-1.2) rectangle (0,1.2);
+  \draw[thin line,dash pattern=on 4pt off 2pt] (0,-1.3) -- (0,1.3);
+  \draw[-smallhead,thin line] (0,1.35) -- (0.6,1.35) node[anchor=west] {$v$};
+  \foreach \x in {-1.9,-1.1}{\draw[bfield] (\x,0.9) -- (\x,-0.9);}
+  \foreach \x in {-1.5,-0.3}{\foreach \y in {-0.7,0.1,0.8}{\pic at (\x,\y) {out of page};}}
+  \node[text=cTeal,anchor=east] at (-1.9,-0.95) {$\B$};
+  \node[text=cAcc,anchor=west] at (-0.2,0.85) {$\vE$};
+  \draw[gaussian,construction] (-0.75,-0.45) rectangle (0.95,0.45);
+  \draw[dim] (1.15,-0.45) -- (1.15,0.45) node[midway,anchor=west] {$w$};
+  \node[anchor=north,align=center] at (-0.3,-1.4) {(b) Ampère--Maxwell: $B=\mu_0\varepsilon_0vE$};
+\end{scope}
+\end{tikzpicture}

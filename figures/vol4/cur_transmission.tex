@@ -1,0 +1,15 @@
+% cur_transmission: why power is sent at high voltage (Vol IV Ch 6, fig:cur-transmission).
+% For a fixed power P = VI, raising V by 20 (11 kV -> 220 kV) cuts I by 20 and the
+% line's Joule loss I^2 R_line by 400.  Transformers (Ch 12) do the stepping up and
+% down; they work only with alternating current.
+\begin{tikzpicture}
+  \tikzset{blk/.style={draw=cInk,thin line,fill=cMoon,minimum height=1.0cm,minimum width=1.9cm,align=center,font=\footnotesize}}
+  \node[blk] (g) at (0,0) {power\\station\\\SI{11}{kV}};
+  \node[blk] (u) at (2.4,0) {step-up\\transformer};
+  \node[blk] (d) at (8.6,0) {step-down\\transformer};
+  \node[blk] (t) at (11.0,0) {homes\\\SI{230}{V}};
+  \draw[thin line] (g) -- (u); \draw[thin line] (d) -- (t);
+  \draw[circuit] (u.north east) ++(0,-0.15) -- ++(0.5,0) to[R,l=$R_{\text{line}}/2$] ++(3.3,0) -- (d.north west |- 0,0.35);
+  \draw[circuit] (u.south east) ++(0,0.15) -- ++(0.5,0) to[R,l_=$R_{\text{line}}/2$] ++(3.3,0) -- (d.south west |- 0,-0.35);
+  \node[anchor=north,align=center,font=\footnotesize] at (5.5,-0.95) {\SI{220}{kV}: small current $I$, line loss $I^2R_{\text{line}}$ small};
+\end{tikzpicture}

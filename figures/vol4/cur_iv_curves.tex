@@ -1,0 +1,33 @@
+% cur_iv_curves: current against voltage for three devices (Vol IV Ch 6, fig:cur-iv-curves).
+% (a) A metal resistor at fixed temperature: I = V/R, a straight line through the
+%     origin; the same resistor held hotter has a larger R (lower slope).
+%     Slopes 1/R = 1 and 0.6 (arbitrary units).
+% (b) A filament lamp: as V rises the filament heats, R grows, the curve bends
+%     towards the V axis.  Model: R = R0 (1 + 1.5|V|), so I = 2.5 V/(1 + 1.5|V|)
+%     (R0 = 0.4): straight near the origin (cold filament), odd in V (the lamp does
+%     not care about the sign).
+% (c) A silicon junction diode: I = I_s (exp(V/V_1) - 1) with V_1 = 0.04 V and
+%     I_s = 1.5e-7 mA, so the current is negligible until V is about 0.6 V and almost
+%     zero for reverse bias (breakdown, at large reverse voltage, is not drawn).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=0.9cm},
+    bookplot, width=5.0cm, height=4.6cm, axis lines=middle,
+    xlabel={$V$}, ylabel={$I$},
+    xlabel style={anchor=north west,inner sep=1pt}, ylabel style={anchor=south,inner sep=1pt}]
+  \nextgroupplot[xmin=-1.1,xmax=1.15,ymin=-1.1,ymax=1.2]
+    \addplot[cPrim,domain=-1:1,samples=2] {x};
+    \addplot[cCrim,domain=-1:1,samples=2] {0.6*x};
+    \node[cPrim,anchor=east,font=\footnotesize] at (axis cs:0.55,0.85) {cold};
+    \node[cCrim,anchor=west,font=\footnotesize] at (axis cs:0.55,0.25) {hot};
+    \node[anchor=north] at (rel axis cs:0.5,0) [yshift=-2pt] {(a) metal resistor};
+  \nextgroupplot[xmin=-1.1,xmax=1.15,ymin=-1.1,ymax=1.2]
+    \addplot[cPrim,domain=-1:1,samples=81] {2.5*x/(1+1.5*abs(x))};
+    \node[anchor=north] at (rel axis cs:0.5,0) [yshift=-2pt] {(b) filament lamp};
+  \nextgroupplot[xmin=-1.1,xmax=1.6,ymin=-1.1,ymax=10.8,
+      xtick={0.6}, xticklabels={$0.6\,$V}, xticklabel style={anchor=north,font=\footnotesize}]
+    \addplot[cPrim,domain=-1:0.72,samples=200] {1.5e-7*(exp(x/0.04)-1)};
+    \node[anchor=west,font=\footnotesize,align=left,inner sep=1pt] at (axis cs:0.76,6.5) {forward:\\conducts};
+    \node[anchor=south,font=\footnotesize,align=center] at (axis cs:-0.62,0.6) {reverse:\\almost no\\current};
+    \node[anchor=north] at (rel axis cs:0.5,0) [yshift=-2pt] {(c) diode};
+\end{groupplot}
+\end{tikzpicture}

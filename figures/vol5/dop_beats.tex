@@ -1,0 +1,21 @@
+% dop_beats: two equal tones close in frequency, added at one place (Vol V Ch 7, fig:dop-beats)
+% y = A sin(2 pi f1 t) + A sin(2 pi f2 t) = 2A cos(pi (f1-f2) t) sin(2 pi fbar t),
+% drawn with A = 1, f1 = 10.5, f2 = 9.5 (so fbar = 10, f1 - f2 = 1) in units where the
+% beat period T_b = 1/(f1-f2) = 1.  Envelope +-2A cos(pi t) dashed; loudness peaks at t = 0, 1, 2.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=12.4cm, height=3.4cm, scale only axis,
+    xmin=0, xmax=2.32, ymin=-2.95, ymax=2.9, domain=0:2.2, samples=900,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis cs:2.32,0)},anchor=north east},
+    ytick={-2,2}, yticklabels={$-2A$,$2A$}]
+  \addplot[cPrim,thin line] {sin(360*10.5*x)+sin(360*9.5*x)};
+  \addplot[cInk,thin line,dash pattern=on 4pt off 2pt,samples=200] {2*cos(180*x)};
+  \addplot[cInk,thin line,dash pattern=on 4pt off 2pt,samples=200] {-2*cos(180*x)};
+  \draw[dim] (axis cs:0,2.45) -- (axis cs:1,2.45) node[midway,fill=white,inner sep=1pt] {beat period $T_b=1/|f_1-f_2|$};
+  \draw[dimtick] (axis cs:1,2.05) -- (axis cs:1,2.6);
+  \draw[dimtick] (axis cs:2,2.05) -- (axis cs:2,2.6);
+  \draw[dim] (axis cs:1,2.45) -- (axis cs:2,2.45) node[midway,fill=white,inner sep=1pt] {next beat};
+  \node[cInk,anchor=north] at (axis cs:1.5,-2.15) {envelope $\pm2A\cos(\pi\,\Delta f\,t)$};
+  \node[cSteel,anchor=north] at (axis cs:0.5,-2.15) {near silence: the tones cancel};
+\end{axis}
+\end{tikzpicture}

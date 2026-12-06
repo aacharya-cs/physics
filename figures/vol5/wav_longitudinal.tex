@@ -1,0 +1,21 @@
+% wav_longitudinal: particles displaced along the line of travel (Vol V Ch 4, fig:wav-longitudinal)
+% Homes x_i = 0.3 i cm, i = 0..36.  Displacement s(x) = 0.25 sin(2 pi x / 5.4) cm (one wavelength
+% 5.4 cm, two shown).  Compression where ds/dx < 0 is most negative: x = 2.7, 8.1 (s = 0, falling);
+% rarefaction where ds/dx > 0 is largest: x = 0, 5.4, 10.8.  Short steel arrows join home to
+% displaced position for every second particle.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i in {0,...,36}{
+    \pgfmathsetmacro\xh{0.3*\i}
+    \pgfmathsetmacro\xd{\xh+0.25*sin(360*\xh/5.4)}
+    \node[dot,cGrey,minimum size=3.6pt] at (\xh,0.9) {};
+    \node[dot,cPrim,minimum size=3.6pt] at (\xd,0) {};
+    \ifodd\i\else
+      \draw[cSteel,hair line,-smallhead,shorten >=1.5pt] (\xh,0.78) -- (\xd,0.12);
+    \fi}
+  \node[anchor=west,font=\footnotesize] at (11.1,0.9) {at rest};
+  \node[anchor=west,font=\footnotesize] at (11.1,0) {wave passing};
+  \foreach \x in {2.7,8.1}{\node[anchor=north,font=\footnotesize] at (\x,-0.25) {compression};}
+  \foreach \x in {5.4}{\node[anchor=north,font=\footnotesize] at (\x,-0.25) {rarefaction};}
+  \draw[dim] (2.7,-0.85) -- (8.1,-0.85) node[midway,fill=white,inner sep=1.5pt] {$\lambda$};
+  \draw[cSteel,-bookhead,construction] (11.1,-0.6) -- (12.3,-0.6) node[anchor=north,pos=0.5,font=\footnotesize] {wave};
+\end{tikzpicture}

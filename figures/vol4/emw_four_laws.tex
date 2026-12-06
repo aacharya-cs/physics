@@ -1,0 +1,49 @@
+% emw_four_laws: the four Maxwell equations as pictures (Vol IV Ch 13, fig:emw-four-laws)
+% (a) Gauss (E): E lines leave a closed surface round +q; net flux q/eps0.
+% (b) Gauss (B): B lines through a closed surface round one end of a magnet enter and leave
+%     in equal measure; net flux 0.
+% (c) Faraday: B upward through a loop and increasing; the induced E circulates clockwise
+%     seen from above (Lenz: the current it would drive makes a downward field).
+% (d) Ampere-Maxwell: a current I, or an upward E that is increasing, is circled by B
+%     anticlockwise seen from above (right-hand rule).
+\begin{tikzpicture}
+% (a)
+\begin{scope}
+  \foreach \a in {0,45,...,315}{\draw[efield] ({0.22*cos(\a)},{0.22*sin(\a)}) -- ({1.05*cos(\a)},{1.05*sin(\a)});}
+  \draw[gaussian,construction] (0,0) circle[radius=0.7];
+  \pic at (0,0) {pos charge};
+  \node[anchor=north] at (0,-1.2) {(a) $\displaystyle\oiint\vE\cdot d\A=\frac{q_{\text{in}}}{\varepsilon_0}$};
+\end{scope}
+% (b)
+\begin{scope}[shift={(4.6,0)}]
+  \fill[south pole] (-0.6,-0.15) rectangle (0,0.15);
+  \fill[north pole] (0,-0.15) rectangle (0.6,0.15);
+  \draw[outline] (-0.6,-0.15) rectangle (0.6,0.15);
+  \draw[B line=0.3] (-0.6,0.1) -- (0.6,0.1);
+  \draw[B line=0.3] (-0.6,-0.1) -- (0.6,-0.1);
+  \draw[B line=0.5] (0.6,0.1) .. controls (1.3,0.5) and (0.8,1.0) .. (0,1.0) .. controls (-0.8,1.0) and (-1.3,0.5) .. (-0.6,0.1);
+  \draw[B line=0.5] (0.6,-0.1) .. controls (1.3,-0.5) and (0.8,-1.0) .. (0,-1.0) .. controls (-0.8,-1.0) and (-1.3,-0.5) .. (-0.6,-0.1);
+  \draw[gaussian,construction] (0.6,0) circle[radius=0.4];
+  \node[anchor=north] at (0,-1.2) {(b) $\displaystyle\oiint\B\cdot d\A=0$};
+\end{scope}
+% (c)
+\begin{scope}[shift={(0,-3.4)}]
+  \foreach \x in {-0.3,0,0.3}{\draw[bfield] (\x,-0.9) -- (\x,0.95);}
+  \draw[efield,-] (0,0) ellipse[x radius=0.85,y radius=0.25];
+  \draw[efield] (-0.05,-0.25) -- (-0.15,-0.248);
+  \draw[efield] (0.05,0.25) -- (0.15,0.248);
+  \node[text=cTeal,anchor=west] at (0.35,0.85) {$\B$ growing};
+  \node[text=cAcc,anchor=west] at (0.88,0) {$\vE$};
+  \node[anchor=north] at (0,-1.2) {(c) $\displaystyle\oint\vE\cdot d\vl=-\frac{d\Phi_B}{dt}$};
+\end{scope}
+% (d)
+\begin{scope}[shift={(4.6,-3.4)}]
+  \draw[current] (0,-0.9) -- (0,0.95);
+  \node[text=cPrim,anchor=west] at (0.05,0.85) {$I$ (or growing $\vE$)};
+  \draw[bfield,-] (0,0) ellipse[x radius=0.85,y radius=0.25];
+  \draw[bfield] (0.05,-0.25) -- (0.15,-0.248);
+  \draw[bfield] (-0.05,0.25) -- (-0.15,0.248);
+  \node[text=cTeal,anchor=west] at (0.88,0) {$\B$};
+  \node[anchor=north] at (0,-1.2) {(d) $\displaystyle\oint\B\cdot d\vl=\mu_0\Bigl(I+\varepsilon_0\frac{d\Phi_E}{dt}\Bigr)$};
+\end{scope}
+\end{tikzpicture}

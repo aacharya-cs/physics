@@ -1,0 +1,19 @@
+% emw_intensity_box: why intensity = <u> c (Vol IV Ch 13, fig:emw-intensity-box)
+% In a time dt the wave carries through the area A (shaded face) all the energy that was in
+% the box of length c dt behind it: dU = <u> A c dt, so intensity = dU/(A dt) = <u> c.
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.45cm,-0.35cm)}]
+  \def\L{2.8}
+  \fill[cAcc!12] (0,-0.6,-0.6) -- (\L,-0.6,-0.6) -- (\L,0.6,-0.6) -- (0,0.6,-0.6) -- cycle;
+  \draw[thin line,cSteel] (0,-0.6,-0.6) -- (\L,-0.6,-0.6) (0,0.6,-0.6) -- (\L,0.6,-0.6);
+  \draw[thin line,cSteel,hidden] (0,-0.6,0.6) -- (0,-0.6,-0.6);
+  \draw[thin line,cSteel] (0,0.6,0.6) -- (\L,0.6,0.6) (0,-0.6,0.6) -- (\L,-0.6,0.6);
+  \draw[thin line,cSteel] (0,0.6,0.6) -- (0,0.6,-0.6) -- (0,-0.6,-0.6);
+  \draw[thin line,cSteel] (0,-0.6,0.6) -- (0,0.6,0.6);
+  \fill[cTeal!30] (\L,-0.6,-0.6) -- (\L,0.6,-0.6) -- (\L,0.6,0.6) -- (\L,-0.6,0.6) -- cycle;
+  \draw[outline] (\L,-0.6,-0.6) -- (\L,0.6,-0.6) -- (\L,0.6,0.6) -- (\L,-0.6,0.6) -- cycle;
+  \node at (\L,0,0) {$A$};
+  \draw[dim] (0,-0.6,1.0) -- (\L,-0.6,1.0) node[midway,anchor=north] {$c\,dt$};
+  \foreach \y in {-0.3,0.3}{\draw[photon,-smallhead] (-1.6,\y,0) -- (-0.1,\y,0);}
+  \draw[velocity] (\L+0.3,0.9,0) -- (\L+1.2,0.9,0) node[anchor=west,text=cInk] {$c$};
+  \node[anchor=south,font=\footnotesize] at (1.4,0.7,-0.6) {energy $\langle u\rangle A\,c\,dt$};
+\end{tikzpicture}

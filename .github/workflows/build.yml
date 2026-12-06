@@ -1,5 +1,5 @@
 # Build the book on every push and pull request; deploy main to GitHub Pages.
-# Recreated 2026-11-16; first run passed on GitHub the same day.
+# Recreated 2026-11-16; figure cache and parallel chapter pre-build added 2026-12-06.
 name: build
 
 on:
@@ -23,12 +23,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The figure cache: TikZ externalisation keys each figure on its own code, so a
+      # restored cache only recompiles the figures that changed.  The key includes the
+      # shared style and preamble, because a change there must redraw every figure.
+      - name: Restore the figure cache
+        uses: actions/cache@v4
+        with:
+          path: figures-cache
+          key: figs-${{ hashFiles('figures/bookstyle.tex', 'preamble.tex') }}-${{ hashFiles('figures/**/*.tex') }}
+          restore-keys: figs-${{ hashFiles('figures/bookstyle.tex', 'preamble.tex') }}-
+
+      # Missing figures are drawn by parallel single-chapter builds first (each figure
+      # job then re-reads one chapter, not the whole 1000-page book), so even a cold
+      # cache takes minutes; latexmk on main.tex then finds every figure cached.
       - name: Compile with latexmk (shell-escape for cached TikZ figures)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
           latexmk_shell_escape: true
-          pre_compile: mkdir -p figures-cache
+          pre_compile: |
+            mkdir -p figures-cache build
+            { echo foundations; for f in chapters/vol*/*.tex; do b=${f#chapters/}; b=${b%.tex}; case $b in */volume) ;; *) echo $b;; esac; done; } | xargs -P 4 -I{} sh -c 'tools/chapter.sh {} > /dev/null 2>&1 || echo "chapter build failed: {}"'
 
       - name: Check the log
         run: |

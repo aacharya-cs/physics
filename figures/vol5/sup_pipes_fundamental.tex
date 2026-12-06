@@ -1,0 +1,33 @@
+% sup_pipes_fundamental: the fundamental of an open and a closed pipe of the same length
+% (Vol V Ch 6, fig:sup-pipes-fundamental; redrawn from the source figure ch_wav4_pipes, whose
+% open pipe was drawn closed at both ends).  Pipes vertical, length l = 3.2 cm.
+% Open: displacement envelope +-0.34 cos(pi y/l): antinodes at both open ends, node in the
+% middle; half a wavelength fits, lambda = 2l.
+% Closed (bottom closed): envelope +-0.34 sin(pi y/(2l)): node at the closed bottom, antinode at
+% the open top; a quarter wavelength fits, lambda = 4l, so f is half the open pipe's.  The
+% dashed grey continuation shows the rest of the half wavelength that the closed pipe "lacks".
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % open pipe
+  \draw[outline] (-0.45,0) -- (-0.45,3.2);
+  \draw[outline] (0.45,0) -- (0.45,3.2);
+  \draw[curve,cPrim,domain=0:3.2,samples=100] plot ({0.34*cos(180*\x/3.2)},\x);
+  \draw[curve,cPrim,domain=0:3.2,samples=100] plot ({-0.34*cos(180*\x/3.2)},\x);
+  \node[anchor=north] at (0,-0.15) {open pipe};
+  \node[anchor=north,font=\footnotesize] at (0,-0.6) {$\ell=\lambda/2$, $f=v/2\ell$};
+  \draw[dim] (-0.95,0) -- (-0.95,3.2) node[midway,knockout,text=cSteel] {$\ell$};
+  % closed pipe
+  \begin{scope}[xshift=4.2cm]
+    \draw[outline] (-0.45,0) -- (-0.45,3.2);
+    \draw[outline] (0.45,0) -- (0.45,3.2);
+    \fill[cRock] (-0.45,-0.12) rectangle (0.45,0);
+    \draw[outline] (-0.45,0) -- (0.45,0);
+    \draw[curve,cPrim,domain=0:3.2,samples=100] plot ({0.34*sin(90*\x/3.2)},\x);
+    \draw[curve,cPrim,domain=0:3.2,samples=100] plot ({-0.34*sin(90*\x/3.2)},\x);
+    \draw[guide,domain=3.2:6.4,samples=100] plot ({0.34*sin(90*\x/3.2)},\x);
+    \draw[guide,domain=3.2:6.4,samples=100] plot ({-0.34*sin(90*\x/3.2)},\x);
+    \node[anchor=north] at (0,-0.15) {closed pipe};
+    \node[anchor=north,font=\footnotesize] at (0,-0.6) {$\ell=\lambda/4$, $f=v/4\ell$};
+    \draw[dim] (0.95,0) -- (0.95,3.2) node[midway,knockout,text=cSteel] {$\ell$};
+    \draw[dim] (1.6,0) -- (1.6,6.4) node[pos=0.75,knockout,text=cSteel] {$\lambda/2$};
+  \end{scope}
+\end{tikzpicture}

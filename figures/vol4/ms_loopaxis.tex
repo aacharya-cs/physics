@@ -1,0 +1,49 @@
+% ms_loopaxis: the field on the axis of a circular loop (Ch 9, fig:ms-loopaxis)
+% Loop of radius R in a plane perpendicular to the page, seen obliquely as an
+% ellipse; axis to the right; P on the axis at distance z.  Current out of the
+% page at the top, into the page at the bottom, so mu (and B on the axis) point
+% to the right.  The top element gives dB perpendicular to r, in the page,
+% along (R, z)/r: up and to the right.  The bottom element gives (R, -z)/r.  The
+% vertical parts cancel; the axial parts dB R/r add.  Drawn with R = 1.6, z = 2.8.
+\begin{tikzpicture}
+  \def\R{1.6}
+  \def\z{2.8}
+  \pgfmathsetmacro\r{sqrt(\R*\R+\z*\z)}
+  % loop: near half solid, far half dashed
+  \draw[cInk,construction] (0,\R) arc[start angle=90,end angle=270,x radius=0.32*\R,y radius=\R];
+  \draw[cInk,construction,hidden] (0,-\R) arc[start angle=-90,end angle=90,x radius=0.32*\R,y radius=\R];
+  \draw[current arrow=0.5] (0,\R) arc[start angle=90,end angle=270,x radius=0.32*\R,y radius=\R];
+  \node[cPrim,anchor=east,inner sep=2pt] at (-0.5,-0.55) {$I$};
+  % axis
+  \draw[guide] (-1.0,0) -- (\z+2.3,0);
+  \node[point mass] at (0,0) {};
+  \node[anchor=north east,inner sep=1pt] at (0,0) {$O$};
+  % elements
+  \pic at (0,\R) {out of page};
+  \pic at (0,-\R) {into page};
+  \node[anchor=south,inner sep=4pt] at (0,\R) {$d\vl$};
+  \draw[dim] (-0.75,0) -- (-0.75,\R) node[midway,anchor=east,inner sep=2pt] {$R$};
+  % lines to P
+  \coordinate (P) at (\z,0);
+  \draw[cSteel,thin line] (0,\R) -- (P) node[pos=0.45,anchor=south west,inner sep=1pt] {$r$};
+  \draw[guide] (0,-\R) -- (P);
+  \draw[dim] (0,-\R-0.35) -- (\z,-\R-0.35) node[midway,anchor=north,inner sep=2pt] {$z$};
+  \draw[dimtick] (\z,-0.1) -- (\z,-\R-0.45);
+  % angle alpha at P between axis and r
+  \pgfmathsetmacro\al{atan(\R/\z)}
+  \draw[angle arc] ($(P)+(-0.75,0)$) arc[start angle=180,end angle={180-\al},radius=0.75];
+  \node at ($(P)+({180-\al/2}:1.0)$) {$\alpha$};
+  % dB from the top element, perpendicular to r, and its components
+  \pgfmathsetmacro\ux{\R/\r}
+  \pgfmathsetmacro\uy{\z/\r}
+  \def\L{1.5}
+  \draw[component,cTeal] (P) -- ++({\L*\ux*\ux},{\L*\ux*\uy});
+  \draw[bfield] (P) -- ++({\L*\ux},{\L*\uy}) node[anchor=south,inner sep=2pt] {$d\B$};
+  \draw[component,cTeal] (P) -- ++({\L*\ux},0) node[anchor=north west,inner sep=1pt] {$dB\sin\alpha$};
+  \draw[parallelogram] ({\z+\L*\ux},0) -- ++(0,{\L*\uy});
+  \draw[bfield,opacity=0.45] (P) -- ++({\L*\ux},{-\L*\uy});
+  \node[cTeal,anchor=west,font=\footnotesize,align=left] at ({\z+\L*\ux+0.1},{-\L*\uy+0.1}) {from the\\ bottom element};
+  \draw[right angle] ($(P)+({-0.22*\ux*\z/\R},{0.22*\ux})$) -- ++({0.22*\ux},{0.22*\uy}) -- ($(P)+({0.22*\ux},{0.22*\uy})$);
+  \node[point mass] at (P) {};
+  \node[anchor=north,inner sep=3pt] at ($(P)+(0.15,0)$) {$P$};
+\end{tikzpicture}

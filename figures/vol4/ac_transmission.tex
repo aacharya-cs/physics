@@ -1,0 +1,27 @@
+% ac_transmission: generation, transmission and distribution (fig:ac-transmission)
+% Single-line diagram: generator (25 kV), step-up transformer to 400 kV for the long line,
+% step-down in stages to 11 kV and finally 230 V for homes.  Two overlapping circles are
+% the standard symbol for a transformer.  Voltages are typical Indian grid values; the
+% current is smallest where the voltage is highest.
+\begin{tikzpicture}
+  \tikzset{xf/.pic={\draw[outline,fill=white] (-0.14,0) circle[radius=0.22];
+                    \draw[outline] (0.14,0) circle[radius=0.22];}}
+  \draw[outline,fill=white] (0,0) circle[radius=0.35];
+  \draw[thin line] (-0.18,0) sin (-0.09,0.1) cos (0,0) sin (0.09,-0.1) cos (0.18,0);
+  \node[anchor=north,align=center] at (0,-0.45) {generator\\\SI{25}{kV}};
+  \draw[outline] (0.35,0) -- (1.35,0);
+  \pic at (1.7,0) {xf};
+  \node[anchor=north,align=center] at (1.7,-0.45) {step up};
+  \draw[outline] (2.05,0) -- (6.25,0);
+  \foreach \x in {2.9,4.2,5.5}{\draw[thin line,cSteel] (\x,0) -- (\x-0.25,-0.6) (\x,0) -- (\x+0.25,-0.6) (\x-0.2,-0.1) -- (\x+0.2,-0.1);}
+  \node[anchor=south,align=center] at (4.15,0.1) {transmission line, \SI{400}{kV}\\small current, small $I^2R$ loss};
+  \pic at (6.6,0) {xf};
+  \node[anchor=north,align=center] at (6.6,-0.45) {step down};
+  \draw[outline] (6.95,0) -- (7.95,0);
+  \node[anchor=south] at (7.45,0.05) {\SI{11}{kV}};
+  \pic at (8.3,0) {xf};
+  \node[anchor=north,align=center] at (8.3,-0.45) {local\\substation};
+  \draw[outline] (8.65,0) -- (9.5,0);
+  \draw[outline,fill=cMoon] (9.5,-0.3) -- (10.1,-0.3) -- (10.1,0.15) -- (9.8,0.45) -- (9.5,0.15) -- cycle;
+  \node[anchor=north,align=center] at (9.8,-0.45) {homes\\\SI{230}{V}};
+\end{tikzpicture}

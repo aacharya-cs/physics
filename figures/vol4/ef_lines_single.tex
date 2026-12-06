@@ -1,0 +1,17 @@
+% ef_lines_single: field lines of a single point charge (Vol IV Ch 2, fig:ef-lines-single)
+% Closed form: the field of a point charge is radial, so its lines are straight rays.
+% Twelve lines at 30 deg intervals from r = 0.2 cm to r = 1.75 cm; outward for +q,
+% inward for -q.  The lines spread apart as 1/r, so in the plane their spacing grows
+% with r; in space (lines through a sphere) their density falls as 1/r^2, like E.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \foreach \t in {0,30,...,330} \draw[E line=0.6] (\t:0.2) -- (\t:1.75);
+    \pic at (0,0) {pos charge};
+    \node[anchor=north] at (0,-1.9) {(a) positive charge: lines leave};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \foreach \t in {0,30,...,330} \draw[E line=0.5] (\t:1.75) -- (\t:0.2);
+    \pic at (0,0) {neg charge};
+    \node[anchor=north] at (0,-1.9) {(b) negative charge: lines arrive};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% wav_decibel: the decibel scale (Vol V Ch 4, fig:wav-decibel)
+% Level beta = 10 log10(I/I0), I0 = 1e-12 W/m^2.  1 cm per 10 dB, 0 to 130 dB.
+% Intensity labels below every 20 dB: 1e-12, 1e-10, ..., 1 W/m^2.
+% Typical levels (approximate): threshold 0, rustling leaves 20, whisper 30, conversation 60,
+% busy traffic 80, rock concert 110, threshold of pain 120, jet engine at 30 m 130.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[cPrim!12] (0,0) rectangle (13,0.32);
+  \draw[outline] (0,0) rectangle (13,0.32);
+  \foreach \b in {0,10,...,130}{\draw[thin line] (\b/10,0) -- (\b/10,-0.12);}
+  \foreach \b in {0,20,...,120}{\node[anchor=north,font=\footnotesize] at (\b/10,-0.12) {\b};}
+  \node[anchor=north west,font=\footnotesize] at (13.05,-0.12) {dB};
+  \foreach \b/\e in {0/-12,20/-10,40/-8,60/-6,80/-4,100/-2}{\node[anchor=north,font=\footnotesize,cSteel] at (\b/10,-0.55) {$10^{\e}$};}
+  \node[anchor=north,font=\footnotesize,cSteel] at (12,-0.55) {$1$};
+  \node[anchor=north west,font=\footnotesize,cSteel] at (13.05,-0.55) {\si{W/m^2}};
+  \foreach \b/\t/\h in {0/threshold of hearing/0.7, 20/rustling leaves/1.15, 30/whisper/0.7, 60/conversation/0.7,
+                         80/busy traffic/1.15, 110/rock concert/0.7, 120/pain/1.15}{
+    \draw[leader] (\b/10,0.32) -- (\b/10,\h);
+    \node[anchor=south,font=\footnotesize] at (\b/10,\h) {\t};}
+\end{tikzpicture}

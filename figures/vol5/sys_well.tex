@@ -1,0 +1,32 @@
+% sys_well: any smooth potential well looks like a parabola near its minimum (Vol V Ch 2, fig:sys-well)
+% Real curve: the Morse potential U = U0 (1 - exp(-a x))^2 with U0 = 1, a = 1.2
+% (a standard model of the energy of a diatomic molecule against bond stretch x).
+% Taylor expansion at the minimum x = 0: U''(0) = 2 a^2 U0 = 2.88, so the matching
+% parabola is (1/2) U''(0) x^2 = 1.44 x^2 (dashed): the "spring" with k = U''(0).
+% Turning points at energy E: x = -ln(1 -+ sqrt(E))/a.
+%   E = 0.1: real -0.229 and +0.317; parabola +-0.264  (nearly symmetric: SHM)
+%   E = 0.7: real -0.507 and +1.510; parabola +-0.697  (lopsided: not SHM)
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=10.4cm, height=6.2cm,
+    xmin=-0.85, xmax=3.3, ymin=-0.08, ymax=1.35,
+    xlabel={displacement $x$}, ylabel={potential energy $U$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-2pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,
+      xshift=-4pt,yshift=1pt}]
+  % energy levels between their turning points
+  \addplot[cInk,thin line,domain=-0.229:0.317] {0.1};
+  \addplot[cInk,thin line,domain=-0.507:1.510] {0.7};
+  \node[anchor=west] at (axis cs:0.36,0.1) {small $E$: almost symmetric};
+  \node[anchor=north west,inner sep=1pt] at (axis cs:1.56,0.68) {large $E$: lopsided};
+  % the matching parabola
+  \addplot[cPlum,thin line,dash pattern=on 3pt off 2pt,domain=-0.84:0.95,samples=60]
+    {1.44*x^2};
+  % the real well
+  \addplot[cPlum,domain=-0.6:3.2,samples=160] {(1-exp(-1.2*x))^2};
+  \node[stable point] at (axis cs:0,0) {};
+  \node[anchor=north,inner sep=3pt] at (axis cs:0,0) {equilibrium};
+  \node[cPlum,anchor=west] at (axis cs:2.2,1.0) {real $U(x)$};
+  \node[cPlum,anchor=west] at (axis cs:0.97,1.28) {parabola $\tfrac12U''(0)\,x^2$};
+\end{axis}
+\end{tikzpicture}

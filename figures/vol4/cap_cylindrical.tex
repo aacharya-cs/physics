@@ -1,0 +1,32 @@
+% cap_cylindrical: a cylindrical (coaxial) capacitor, cut away (Ch 5, fig:cap-cylindrical)
+% Inner conductor radius a, charge +Q; outer tube inner radius b, charge -Q; length l >> b.
+% Between them E = lambda/(2 pi eps0 r) with lambda = Q/l, radial; the Gaussian cylinder of radius
+% r and length l (dashed) encloses +Q.  Ends drawn as ellipses with y-radius \persp times x... here
+% the axis is horizontal, so the end ellipses have x-radius 0.3 times the y-radius.
+\begin{tikzpicture}
+\def\a{0.32}\def\b{1.05}\def\r{0.7}\def\len{3.6}
+% outer tube: back half
+\draw[outline] (0,\b) -- (\len,\b);
+\draw[outline] (0,-\b) -- (\len,-\b);
+\draw[outline,fill=cMoon] (\len,0) ellipse[x radius=0.3*\b,y radius=\b];
+\draw[outline,fill=white] (\len,0) ellipse[x radius=0.3*\b-0.05,y radius=\b-0.12];
+\draw[outline] (0,0) ellipse[x radius=0.3*\b,y radius=\b];
+% Gaussian cylinder
+\draw[gaussian] (0.25,\r) -- (\len-0.25,\r) (0.25,-\r) -- (\len-0.25,-\r);
+\draw[gaussian] (0.25,0) ellipse[x radius=0.3*\r,y radius=\r];
+\draw[gaussian] (\len-0.25,0) ellipse[x radius=0.3*\r,y radius=\r];
+% inner rod
+\fill[conductor] (-0.3,-\a) rectangle (\len+0.3,\a);
+\fill[conductor] (\len+0.3,0) ellipse[x radius=0.3*\a,y radius=\a];
+% radial field
+\foreach \x in {0.75,1.8,2.85} {
+  \draw[efield] (\x,\a+0.03) -- (\x,\b-0.08);
+  \draw[efield] (\x,-\a-0.03) -- (\x,-\b+0.08);}
+\node[cCrim,anchor=east] at (-0.35,0) {$+Q$};
+\node[cPrim,anchor=south] at (1.3,\b) {$-Q$};
+\draw[dim] (0,-\b-0.3) -- (\len,-\b-0.3) node[midway,below,cSteel] {$\ell$};
+\draw[dim] (\len+0.75,0) -- (\len+0.75,\b) node[midway,right,cSteel] {$b$};
+\draw[dim] (\len+0.75,0) -- (\len+0.75,-\a) node[midway,right,cSteel] {$a$};
+\draw[dimtick] (\len+0.3,-\a) -- (\len+0.85,-\a) (\len,\b) -- (\len+0.85,\b) (\len+0.4,0) -- (\len+0.85,0);
+\node[cSteel,anchor=south west,inner sep=1pt] at (2.35,\r) {$r$};
+\end{tikzpicture}

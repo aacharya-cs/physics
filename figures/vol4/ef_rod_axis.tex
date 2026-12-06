@@ -1,0 +1,19 @@
+% ef_rod_axis: field of a charged rod at a point on its own line (Vol IV Ch 2, fig:ef-rod-axis)
+% P at the origin; rod from x = d = 1.8 cm to x = d + l = 5.8 cm, uniform lambda > 0.
+% The element dx at x = 3.6 contributes dE = lambda dx/(4 pi eps0 x^2), pointing away
+% from the rod (towards -x) at P.  All elements push the same way: no cancellation.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (P) at (0,0);
+  \draw[guide] (-1.7,0) -- (6.3,0);
+  \fill[cAcc!25] (1.8,-0.07) rectangle (5.8,0.07);
+  \draw[cAcc,thin line] (1.8,-0.07) rectangle (5.8,0.07);
+  \fill[cAcc] (3.45,-0.11) rectangle (3.75,0.11);
+  \node[cAcc,anchor=south,inner sep=4pt] at (3.6,0) {$dq=\lambda\,dx$};
+  \fill[cInk] (P) circle[radius=0.04];
+  \node[anchor=north,inner sep=4pt] at (P) {$P$};
+  \draw[efield] (P) -- (-1.2,0) node[anchor=south,inner sep=3pt] {$d\vE$};
+  \draw[dim] (0,-0.55) -- node[below,text=cSteel] {$d$} (1.8,-0.55);
+  \draw[dim] (1.8,-0.55) -- node[below,text=cSteel] {$\ell$} (5.8,-0.55);
+  \draw[dim] (0,0.75) -- node[above,text=cSteel] {$x$} (3.6,0.75);
+  \draw[dimtick] (3.6,0.12) -- (3.6,0.85);
+\end{tikzpicture}

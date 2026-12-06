@@ -1,0 +1,27 @@
+% dop_echo: echo from a moving wall, the Doppler effect applied twice (fig:dop-echo)
+% Redrawn natively from the source's ch_wav2_echo.pdf.  A stationary source sends crests (primary)
+% to a wall approaching at u.  The wall, a moving observer, receives f1 = f (v+u)/v; it then
+% re-emits f1 as a moving source, so the echo (teal) returning to the source has
+% f'' = f1 v/(v-u) = f (v+u)/(v-u), with crests closer together than the outgoing ones.
+\begin{tikzpicture}
+\pic at (0,0) {particle};
+\node[anchor=east] at (-0.2,0) {source};
+\node[anchor=north] at (0,-0.25) {$f$};
+% outgoing crests, centred on the source, upper lane
+\foreach \r in {1.8,2.55,...,5.9}{\pgfmathsetmacro{\aa}{asin(0.35/\r)}\pgfmathsetmacro{\ab}{asin(1.5/\r)}
+  \draw[cPrim,construction] (0,0) ++(\aa:\r) arc[start angle=\aa,end angle=\ab,radius=\r];}
+\draw[vector,cPrim] (2.2,1.75) -- (3.4,1.75);
+\node[cPrim,anchor=south] at (2.8,1.8) {outgoing, $f$};
+% echo crests, centred on the image source behind the wall, lower lane
+\foreach \r in {6.8,7.35,...,11.2}{\pgfmathsetmacro{\aa}{180+asin(0.35/\r)}\pgfmathsetmacro{\ab}{180+asin(1.5/\r)}
+  \draw[cTeal,construction] (12.4,0) ++(\aa:\r) arc[start angle=\aa,end angle=\ab,radius=\r];}
+\draw[vector,cTeal] (3.8,-1.8) -- (2.6,-1.8);
+\node[cTeal,anchor=north] at (3.2,-1.85) {echo, $f''=f\,\dfrac{v+u}{v-u}$};
+% wall
+\fill[cRock] (6.2,-2.0) rectangle (6.45,2.0);
+\draw[outline] (6.2,-2.0) rectangle (6.45,2.0);
+\draw[velocity] (7.9,0) -- (6.7,0);
+\node[cFor,anchor=west] at (7.9,0) {$u$};
+\node[anchor=west,align=left,font=\footnotesize] at (6.65,1.3) {wall hears\\$f_1=f\,(v+u)/v$};
+\node[anchor=west,align=left,font=\footnotesize] at (6.65,-1.3) {and re-emits $f_1$\\as a moving source};
+\end{tikzpicture}

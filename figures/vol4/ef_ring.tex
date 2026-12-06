@@ -1,0 +1,33 @@
+% ef_ring: field of a charged ring on its axis (Vol IV Ch 2, fig:ef-ring)
+% Ring of radius R = 1.5 cm (seen obliquely: x radius \persp*R) in the plane x = 0; axis
+% along x; P at z = 3.2 cm.  Element dq at the top, (0, R); its field at P points away
+% from it, along (z, -R)/s with s = sqrt(R^2+z^2) = 3.534; drawn 1.1 cm.  The element
+% at the bottom gives the mirror image: the perpendicular parts cancel and the axial
+% parts dE cos(alpha), cos(alpha) = z/s, add.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{1.5}\def\z{3.2}
+  \pgfmathsetmacro\s{sqrt(\R*\R+\z*\z)}
+  \coordinate (O) at (0,0); \coordinate (P) at (\z,0);
+  \coordinate (T) at (0,\R); \coordinate (Bt) at (0,-\R);
+  \draw[guide] (-0.9,0) -- (5.0,0);
+  \draw[cAcc,construction] (0,0) ellipse[x radius={\persp*\R},y radius=\R];
+  \fill[cAcc] (T) circle[radius=0.08]; \fill[cAcc] (Bt) circle[radius=0.08];
+  \draw[guide] (T) -- (P); \draw[guide] (Bt) -- (P);
+  \draw[dim] (0,0) -- node[left,text=cSteel] {$R$} (T);
+  \node[cAcc,anchor=south,inner sep=4pt] at (T) {$dq$};
+  \node[cAcc,anchor=north,inner sep=4pt] at (Bt) {$dq'$};
+  \node[anchor=south west,inner sep=1pt] at ($(T)!0.45!(P)$) {$s$};
+  % angle alpha at P
+  \draw[angle arc] ($(P)+(180:0.75)$) arc[start angle=180,end angle={180-atan(\R/\z)},radius=0.75];
+  \node at ($(P)+({180-atan(\R/\z)/2}:1.0)$) {$\alpha$};
+  % fields
+  \coordinate (D1) at ($(P)+({1.1*\z/\s},{-1.1*\R/\s})$);
+  \coordinate (D2) at ($(P)+({1.1*\z/\s},{1.1*\R/\s})$);
+  \draw[efield] (P) -- (D1) node[anchor=north west,inner sep=1pt] {$d\vE$};
+  \draw[efield] (P) -- (D2) node[anchor=south west,inner sep=1pt] {$d\vE'$};
+  \draw[efield,resultant] (P) -- ++({2*1.1*\z/\s},0) node[anchor=west,inner sep=2pt] {sum};
+  \fill[cInk] (P) circle[radius=0.04];
+  \node[anchor=north east,inner sep=3pt] at (\z,0) {$P$};
+  \draw[dim] (0,-1.95) -- node[below,text=cSteel] {$z$} (\z,-1.95);
+  \draw[dimtick] (\z,-0.1) -- (\z,-2.05);
+\end{tikzpicture}

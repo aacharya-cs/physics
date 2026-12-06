@@ -1,0 +1,40 @@
+% ind_eddy_pendulum: eddy-current damping of a swinging plate (Vol IV Ch 11, fig:ind-eddy-pendulum)
+% The plate swings right through the gap of a magnet whose pole face (circle) gives B
+% into the page.  Metal on the left of the pole face is moving into the field (inward
+% flux growing: anticlockwise eddy), metal on the right is moving out (clockwise
+% eddy): arrowheads at the tops show the senses.  The force on these currents opposes the motion.  Slots cut the loops short,
+% so the slotted plate's eddies, and its damping, are much smaller.
+\begin{tikzpicture}
+  \tikzset{polefield/.pic={
+    \fill[cTeal!14,opacity=0.8] (0,0.3) circle[radius=0.62];
+    \draw[thin line,cTeal,dash pattern=on 3pt off 2pt] (0,0.3) circle[radius=0.62];
+    \foreach \p in {(0,0.3),(0.3,0.65),(-0.3,0.65),(0.3,-0.05),(-0.3,-0.05)}{\pic[scale=0.7] at \p {into page};}
+    \fill[cInk] (0,2.4) circle[radius=0.06];
+    \draw[outline] (0,2.4) -- (0,1.0);
+    \draw[velocity] (1.2,0.6) -- (1.9,0.6) node[above,cFor] {$\vv$};}}
+  % (a) solid plate
+  \draw[conductor,fill=cAcc!25] (-1.0,-0.4) rectangle (1.0,1.0);
+  \pic at (0,0) {polefield};
+  \draw[cPrim,construction] (-0.55,0.3) ellipse[x radius=0.3,y radius=0.5];
+  \draw[cPrim,construction] (0.55,0.3) ellipse[x radius=0.3,y radius=0.5];
+  \draw[cPrim,construction,-bookhead] (-0.53,0.8) -- (-0.58,0.8);
+  \draw[cPrim,construction,-bookhead] (0.53,0.8) -- (0.58,0.8);
+  \draw[force] (1.95,0.0) -- (1.15,0.0);
+  \node[cCrim,anchor=north] at (1.55,-0.05) {drag};
+  \node[anchor=north] at (0.3,-0.65) {(a) solid plate: stops quickly};
+  % (b) slotted plate
+  \begin{scope}[xshift=5cm]
+  \draw[conductor,fill=cAcc!25] (-1.0,1.0) -- (-1.0,-0.4) -- (-0.72,-0.4) -- (-0.72,0.75) -- (-0.58,0.75)
+      -- (-0.58,-0.4) -- (-0.22,-0.4) -- (-0.22,0.75) -- (-0.08,0.75) -- (-0.08,-0.4) -- (0.08,-0.4)
+      -- (0.08,0.75) -- (0.22,0.75) -- (0.22,-0.4) -- (0.58,-0.4) -- (0.58,0.75) -- (0.72,0.75)
+      -- (0.72,-0.4) -- (1.0,-0.4) -- (1.0,1.0) -- cycle;
+  \pic at (0,0) {polefield};
+  \draw[cPrim,thin line] (-0.4,0.3) ellipse[x radius=0.1,y radius=0.3];
+  \draw[cPrim,thin line] (0.4,0.3) ellipse[x radius=0.1,y radius=0.3];
+  \draw[cPrim,thin line,-smallhead] (-0.39,0.6) -- (-0.42,0.6);
+  \draw[cPrim,thin line,-smallhead] (0.39,0.6) -- (0.42,0.6);
+  \draw[force] (1.95,0.0) -- (1.55,0.0);
+  \node[cCrim,anchor=north] at (1.75,-0.05) {drag};
+  \node[anchor=north] at (0.3,-0.65) {(b) slotted plate: swings on};
+  \end{scope}
+\end{tikzpicture}

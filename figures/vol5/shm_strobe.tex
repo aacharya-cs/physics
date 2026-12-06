@@ -1,0 +1,24 @@
+% shm_strobe: an oscillator photographed at equal time intervals (Vol V Ch 1, fig:shm-strobe)
+% Positions x_k = A cos(2 pi k/16), k = 0..8 (half a period in steps of T/16), A = 2.5 cm, one row
+% per instant with time running down the page (0.33 cm per step).  Successive dots are far apart
+% near x = 0 (fast) and crowded near x = +-A (slow).  Bottom line: all 16 positions of a full
+% period superposed (each interior position is visited twice); they bunch towards the ends.
+\begin{tikzpicture}
+  \def\A{2.5}\def\dy{0.33}
+  \foreach \u in {-1,0,1}{\draw[guide] ({\u*\A},0.25) -- ({\u*\A},{-8*\dy-0.2});}
+  \foreach \k in {0,...,8}{
+    \pgfmathsetmacro\xx{\A*cos(22.5*\k)}
+    \draw[hair line,cGrey] ({-\A},{-\k*\dy}) -- (\A,{-\k*\dy});
+    \node[dot] at (\xx,{-\k*\dy}) {};}
+  \node[anchor=south] at ({-\A},0.25) {$-A$};
+  \node[anchor=south] at (0,0.25) {$0$};
+  \node[anchor=south] at (\A,0.25) {$A$};
+  \draw[thin line,cInk,-smallhead] ({\A+0.45},0) -- ({\A+0.45},{-8*\dy}) node[anchor=north] {$t$};
+  \node[anchor=west,font=\footnotesize,text=cSteel,align=left] at ({\A+0.65},{-4*\dy}) {one dot every $\tfrac1{16}T$,\\ half a period};
+  % all positions of a full period on one line
+  \begin{scope}[yshift={-8*\dy cm-1.0cm}]
+    \draw[thin line,cInk,-smallhead] ({-\A-0.4},0) -- ({\A+0.5},0) node[anchor=west] {$x$};
+    \foreach \k in {0,...,15}{\node[dot] at ({\A*cos(22.5*\k)},0) {};}
+    \node[anchor=north,font=\footnotesize,text=cSteel] at (0,-0.12) {the same positions on one line: crowded near the ends};
+  \end{scope}
+\end{tikzpicture}

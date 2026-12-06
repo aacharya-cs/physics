@@ -1,0 +1,25 @@
+% dop_angle: a source moving at an angle to the line of sight (fig:dop-angle)
+% Train S moves along a straight track at v_s; observer O stands a perpendicular distance d from
+% the track.  Only the component v_s cos(alpha) along S->O changes the distance to O, so only it
+% enters the Doppler formula; the perpendicular component v_s sin(alpha) does not.
+% Geometry: track y = 2.2, S at (-3.3, 2.2), O at (0, 0); alpha = atan(2.2/3.3) = 33.7 deg.
+\begin{tikzpicture}
+\draw[thin line,cSteel] (-5.2,2.2) -- (3.4,2.2);
+\node[anchor=south,cSteel] at (2.7,2.25) {track};
+\coordinate (S) at (-3.3,2.2); \coordinate (O) at (0,0); \coordinate (C) at (0,2.2);
+\draw[guide] (S) -- (O);
+\draw[dim] (0.35,0) -- (0.35,2.2) node[midway,anchor=west] {$d$};
+\draw[right angle] (C) ++(0,-0.2) -- ++(0.2,0) -- ++(0,0.2);
+\node[anchor=south] at (C) {C};
+\pic at (S) {particle};
+\node[anchor=south east] at (-3.35,2.25) {S};
+\fill[cInk] (O) circle[radius=2.4pt];
+\node[anchor=north] at (0,-0.08) {observer O};
+\draw[velocity] (S) -- ++(1.6,0) node[anchor=south,cFor] {$v_s$};
+% component along S->O: unit vector (3.3,-2.2)/3.966
+\draw[velocity,component] (S) -- ++({1.6*0.832*0.832},{-1.6*0.832*0.555});
+\node[cFor,anchor=north east] at ($(S)+({1.6*0.832*0.832-0.05},{-1.6*0.832*0.555})$) {$v_s\cos\alpha$};
+\draw[angle arc] ($(S)+(0.9,0)$) arc[start angle=0,end angle=-33.7,radius=0.9];
+\node at ($(S)+(-16.85:1.2)$) {$\alpha$};
+\node[anchor=west,align=left,font=\footnotesize] at (1.0,0.9) {approaching: $\alpha<90^\circ$, pitch up\\at C: $\alpha=90^\circ$, no shift\\receding: $\alpha>90^\circ$, pitch down};
+\end{tikzpicture}

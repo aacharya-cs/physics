@@ -1,0 +1,24 @@
+% emw_wave3d: a snapshot of a plane electromagnetic wave travelling along +x (Vol IV Ch 13, fig:emw-wave3d)
+% E = E0 sin(kx - wt) along y (accent, in the vertical plane), B = B0 sin(kx - wt) along z
+% (teal, in the horizontal plane), drawn at t = 0 over two wavelengths.  E and B are in phase,
+% perpendicular to each other and to x; E x B points along +x.  Oblique projection:
+% x -> (1,0), y -> (0,1), z -> (-0.55,-0.42) cm; lambda drawn as 4 cm; E0 = 1.1, B0 = 0.9
+% (the relative heights are arbitrary: E0 = c B0 in SI units).
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.55cm,-0.42cm)}]
+  \draw[-smallhead,thin line] (0,0,0) -- (8.9,0,0) node[anchor=west] {$x$};
+  \draw[-smallhead,thin line] (0,0,0) -- (0,1.6,0) node[anchor=south] {$y$};
+  \draw[-smallhead,thin line] (0,0,0) -- (0,0,1.9) node[anchor=north east] {$z$};
+  \foreach \i in {1,...,15}{
+    \pgfmathsetmacro{\xx}{\i*0.5}
+    \pgfmathsetmacro{\ee}{1.1*sin(90*\xx)}
+    \pgfmathsetmacro{\bb}{0.9*sin(90*\xx)}
+    \draw[cAcc,thin line,-smallhead] (\xx,0,0) -- (\xx,\ee,0);
+    \draw[cTeal,thin line,-smallhead] (\xx,0,0) -- (\xx,0,\bb);
+  }
+  \draw[cAcc,curve,domain=0:8,samples=90,variable=\s] plot (\s,{1.1*sin(90*\s)},0);
+  \draw[cTeal,curve,domain=0:8,samples=90,variable=\s] plot (\s,0,{0.9*sin(90*\s)});
+  \node[text=cAcc,anchor=south] at (1,1.15,0) {$\vE$};
+  \node[text=cTeal,anchor=north east] at (1,0,0.95) {$\B$};
+  \draw[dim] (1,1.45,0) -- (5,1.45,0) node[midway,anchor=south] {$\lambda$};
+  \draw[velocity] (6.6,1.3,0) -- (7.8,1.3,0) node[anchor=west,text=cInk] {$c$};
+\end{tikzpicture}

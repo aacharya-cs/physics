@@ -1,0 +1,9 @@
+% pot_equi_point: equipotentials of a point charge at equal steps of V (Vol IV Ch 4, fig:pot-equipoint)
+% V = k/r with k chosen so that V = 1, 2, 3, 4, 6 units fall at r = 2.4, 1.2, 0.8, 0.6, 0.4 cm: spheres
+% (circles here) crowd together where the field is strong.  Field lines radial, crossing them at right angles.
+\begin{tikzpicture}
+\foreach \b in {0,...,11}{\pgfmathsetmacro{\a}{30*\b+15}\draw[thin line,cAcc] (\a:0.2) -- (\a:2.75); \draw[thin line,cAcc,-bookhead] (\a:1.6) -- (\a:2.0);}
+\foreach \r/\v in {2.4/1,1.2/2,0.8/3,0.6/4}{\draw[equipotential] (0,0) circle[radius=\r];}
+\pic at (0,0) {pos charge};
+\foreach \a/\r/\v in {0/2.4/V_0,270/1.2/2V_0,180/0.8/3V_0,90/0.6/4V_0}{\node[cPlum,fill=white,inner sep=0.5pt,font=\footnotesize] at (\a:\r) {$\v$};}
+\end{tikzpicture}

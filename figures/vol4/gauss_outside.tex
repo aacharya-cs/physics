@@ -1,0 +1,30 @@
+% gauss_outside: a charge outside a closed surface contributes no net flux (Vol IV Ch 3, fig:gauss-outside)
+% Charge q at the origin; the closed surface is an ellipse (centre (3.3,0), semi-axes 1.25, 1.0 cm)
+% in this cross-section.  A thin cone (half-angle 5 deg) from q cuts it twice; intersection points
+% computed in python3.  The near patch (field entering) and the far patch (field leaving) subtend the
+% same solid angle at q, so their fluxes, -q dOmega/(4 pi eps0) and +q dOmega/(4 pi eps0), cancel.
+% Radial field lines at +-9 and +-14 deg each cross the surface once inwards and once outwards.
+\begin{tikzpicture}
+\fill[cAcc!12] (0,0) -- (5.280,0.462) -- (5.280,-0.462) -- cycle;
+\draw[guide] (0,0) -- (5.280,0.462) (0,0) -- (5.280,-0.462);
+\draw[gaussian,fill=cSteel!5,fill opacity=0.6] (3.30,0.00) ellipse[x radius=1.25,y radius=1.00];
+\draw[E line=0.2,thin line] (0.2,0) ++(-14:0) ++(-14:0.2) -- (5.240,-1.306);
+\draw[-smallhead,cAcc,thin line] (3.737,-0.932) -- (4.086,-1.019);
+\node[dot,cAcc,minimum size=2.2pt] at (2.269,-0.566) {}; \node[dot,cAcc,minimum size=2.2pt] at (3.746,-0.934) {};
+\draw[E line=0.2,thin line] (0.2,0) ++(-9:0) ++(-9:0.2) -- (5.334,-0.845);
+\draw[-smallhead,cAcc,thin line] (4.218,-0.668) -- (4.574,-0.724);
+\node[dot,cAcc,minimum size=2.2pt] at (2.123,-0.336) {}; \node[dot,cAcc,minimum size=2.2pt] at (4.228,-0.670) {};
+\draw[E line=0.2,thin line] (0.2,0) ++(9:0) ++(9:0.2) -- (5.334,0.845);
+\draw[-smallhead,cAcc,thin line] (4.218,0.668) -- (4.574,0.724);
+\node[dot,cAcc,minimum size=2.2pt] at (2.123,0.336) {}; \node[dot,cAcc,minimum size=2.2pt] at (4.228,0.670) {};
+\draw[E line=0.2,thin line] (0.2,0) ++(14:0) ++(14:0.2) -- (5.240,1.306);
+\draw[-smallhead,cAcc,thin line] (3.737,0.932) -- (4.086,1.019);
+\node[dot,cAcc,minimum size=2.2pt] at (2.269,0.566) {}; \node[dot,cAcc,minimum size=2.2pt] at (3.746,0.934) {};
+\draw[outline,cCrim] (2.071,0.181) -- (2.071,-0.181);
+\draw[outline,cFor] (4.451,0.389) -- (4.451,-0.389);
+\pic at (0,0) {pos charge}; \node[anchor=east] at (-0.2,0) {$q$};
+\draw[leader] (2.056,-0.108) -- (1.6,-1.25) node[anchor=north,align=center,font=\footnotesize] {near patch: field\\ enters, flux $<0$};
+\draw[leader] (4.482,-0.235) -- (5.0,-1.25) node[anchor=north,align=center,font=\footnotesize] {far patch: field\\ leaves, flux $>0$};
+\node[anchor=south,align=center,font=\footnotesize] at (3.3,1.05) {closed surface, no charge inside};
+\node[anchor=south,font=\footnotesize] at (1.0,0.3) {cone $d\Omega$};
+\end{tikzpicture}

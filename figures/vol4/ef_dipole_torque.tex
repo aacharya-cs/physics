@@ -1,0 +1,28 @@
+% ef_dipole_torque: a dipole in a uniform field (Vol IV Ch 2, fig:ef-dipole-torque)
+% Uniform E along +x (accent lines).  Dipole of length 2a = 2.4 cm at theta = 35 deg to E,
+% centred at the origin.  Forces qE on +q (along +x) and qE on -q (along -x), each
+% 1.1 cm: equal and opposite, so no net force, but they form a couple whose arm (the
+% perpendicular distance between their lines of action) is 2a sin(theta) = 1.38 cm,
+% turning p towards E (clockwise here).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\th{35}\def\a{1.2}
+  \pgfmathsetmacro\xc{\a*cos(\th)}
+  \pgfmathsetmacro\yc{\a*sin(\th)}
+  \foreach \y in {-1.9,-1.25,1.25,1.9} \draw[E line=0.85] (-2.8,\y) -- (2.9,\y);
+  \node[cAcc,anchor=west] at (2.95,1.9) {$\vE$};
+  \coordinate (Pp) at (\xc,\yc); \coordinate (Pm) at (-\xc,-\yc);
+  \draw[outline] (Pm) -- (Pp);
+  \draw[guide] (0,0) -- (1.3,0);
+  \draw[angle arc] (0.7,0) arc[start angle=0,end angle=\th,radius=0.7];
+  \node at (\th/2:0.92) {$\theta$};
+  \draw[moment] (-0.35,0.55) -- ++(\th:0.8) node[anchor=south east,inner sep=1pt] {$\vp$};
+  \draw[force] ($(Pp)+(0.17,0)$) -- ++(1.1,0) node[anchor=south,inner sep=2pt] {$q\vE$};
+  \draw[force] ($(Pm)+(-0.17,0)$) -- ++(-1.1,0) node[anchor=north,inner sep=2pt] {$-q\vE$};
+  \pic at (Pp) {pos charge}; \pic at (Pm) {neg charge};
+  % the arm of the couple
+  \draw[dimtick] ($(Pp)+(0.2,0)$) -- (3.7,\yc);
+  \draw[dimtick] ($(Pm)+(0.2,0)$) -- (3.7,-\yc);
+  \draw[dim] (3.6,-\yc) -- node[right,text=cSteel] {$2a\sin\theta$} (3.6,\yc);
+  \draw[rotation] (-40:0.62) arc[start angle=-40,end angle=-100,radius=0.62];
+  \node[anchor=north,font=\footnotesize] at (0.35,-0.65) {turns towards $\vE$};
+\end{tikzpicture}

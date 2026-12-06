@@ -1,0 +1,21 @@
+% wav_energy_density: where the energy of a travelling wave is (Vol V Ch 4, fig:wav-energy)
+% Top: snapshot y = A sin(kx), lambda = 5.0 cm, x = 0..12.5 cm, A = 0.7 cm.
+% Bottom: energy per unit length u = mu omega^2 A^2 cos^2(kx), half kinetic and half potential,
+% drawn stacked: U (plum) from 0 to 0.5 cos^2, K (accent) from 0.5 cos^2 to cos^2 (height 1.2 cm).
+% Guides at crests (x = 1.25, 6.25, 11.25), where u = 0.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thin line,-smallhead] (0,2.9) -- (13.1,2.9) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,2.05) -- (0,3.85) node[anchor=south west] {$y$};
+  \draw[cPrim,curve,domain=0:12.5,samples=200,smooth] plot (\x,{2.9+0.7*sin(72*\x)});
+  \fill[cPlum!45,domain=0:12.5,samples=200] plot (\x,{0.6*cos(72*\x)^2}) -- (12.5,0) -- (0,0) -- cycle;
+  \fill[cAcc!45,domain=0:12.5,samples=200] plot (\x,{1.2*cos(72*\x)^2}) -- plot[domain=12.5:0] (\x,{0.6*cos(72*\x)^2}) -- cycle;
+  \draw[cAcc,thin line,domain=0:12.5,samples=200,smooth] plot (\x,{1.2*cos(72*\x)^2});
+  \draw[cPlum,thin line,domain=0:12.5,samples=200,smooth] plot (\x,{0.6*cos(72*\x)^2});
+  \draw[thin line,-smallhead] (0,0) -- (13.1,0) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,0) -- (0,1.55) node[anchor=south west] {energy per unit length};
+  \foreach \x in {1.25,6.25,11.25}{\draw[guide] (\x,-0.15) -- (\x,3.75);}
+  \node[anchor=north,font=\footnotesize] at (1.25,-0.15) {crest: no energy};
+  \node[anchor=north,font=\footnotesize] at (8.75,-0.15) {trough: no energy};
+  \node[cAcc,anchor=west,font=\footnotesize] at (13.1,0.95) {kinetic};
+  \node[cPlum,anchor=west,font=\footnotesize] at (13.1,0.3) {potential};
+\end{tikzpicture}

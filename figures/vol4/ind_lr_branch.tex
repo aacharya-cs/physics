@@ -1,0 +1,12 @@
+% ind_lr_branch: an inductor in parallel with a resistor (Vol IV Ch 11, fig:ind-lr-branch)
+% 12 V cell, R1 = 4 ohm in series with (R2 = 6 ohm parallel to an ideal inductor L).
+% At t = 0+ the inductor carries no current (an open switch): I = 12/(4+6) = 1.2 A.
+% As t -> infinity it is a plain wire: I = 12/4 = 3 A, all through L, none through R2.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,l=\SI{12}{V}] (0,2) to[nos,l=S] (1.6,2) to[R,l=$R_1$] (3.2,2) -- (5.2,2);
+  \draw[circuit] (3.6,2) to[R,l_=$R_2$] (3.6,0);
+  \draw[circuit] (5.2,2) to[L,l=$L$] (5.2,0) -- (0,0);
+  \fill[cInk] (3.6,2) circle[radius=0.05] (3.6,0) circle[radius=0.05];
+  \draw[current arrow] (2.6,0) -- (1.6,0);
+  \node[cPrim,anchor=north] at (2.1,-0.05) {$I$};
+\end{tikzpicture}

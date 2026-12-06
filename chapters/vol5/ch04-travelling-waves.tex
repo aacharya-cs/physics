@@ -1,0 +1,1293 @@
+\partdivider{B}{Waves}{Let one oscillator nudge its neighbour and the neighbour the next: the motion stays local, but a pattern travels, carrying energy and information at a speed the medium alone decides.}{\chref{ch:travelling} Travelling Waves\\[1.2mm]
+\chref{ch:wavespeed} The Speed of Waves\\[1.2mm]
+\chref{ch:standing} Superposition and Standing Waves\\[1.2mm]
+\chref{ch:doppler} Beats and the Doppler Effect}
+
+\ncertchapter{4}{Travelling Waves}\chlabel{ch:travelling}
+
+Everything in Part~A concerned a single oscillator sitting in one place: a mass on a spring, a pendulum,
+a column of liquid in a U-tube. Now comes the idea that turns oscillation into one of the most far-reaching
+concepts in science. Let one oscillator nudge its neighbour, that neighbour nudge the next, and so on down a
+line. The \emph{motion} stays local, since each particle only jiggles about its own home, but the
+\emph{pattern} of that jiggling marches forward, carrying energy across a room, across an ocean, or across
+the vacuum of space. This travelling pattern is a \textbf{wave}, and it is how nearly all information
+reaches you: the sound of a voice, the light from a screen, the signal to a phone, the tremor of an
+earthquake, the sonar ping that finds a shipwreck. The payoff of this part is that all of these, despite
+their very different media and scales, obey \emph{the same equation}. But first one has to be clear about
+the counter-intuitive fact at the heart of all wave motion: what actually travels, and what does not.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+It starts from the simple harmonic motion of \chref{ch:shm} and \chref{ch:shmsystems}: every particle of a
+medium carrying a sinusoidal wave executes exactly that motion, with the same amplitude and frequency, and
+differs from its neighbours only in phase. The mathematics of a travelling sinusoid,
+$y=A\sin(kx-\omega t)$, is already in the Foundations (Section~\ref{sec:f-wave}); this chapter adds the
+physics. It sorts waves into transverse and longitudinal, builds the displacement relation from the single
+idea ``the same motion, delayed by the travel time'', and separates the two velocities a wave involves, the
+velocity of the pattern and the velocity of a particle of the medium. The tool for that separation is the
+\emph{partial derivative}, introduced here because the Foundations does not have it. Newton's second law
+(\chref{ch:newton}) applied to a small piece of string then gives the wave equation, the law obeyed by every
+wave in this volume, and the work done by the tension (\chref{ch:energy}) gives the energy a wave carries.
+\chref{ch:wavespeed} explains what sets the speed; \chref{ch:standing} lets waves meet.
+\end{motivbox}
+
+Two idealisations run through the chapter. The waves are of \emph{small amplitude}: a string's slope stays
+small, and a gas is compressed by a tiny fraction. And the medium is \emph{uniform and lossless}: its
+properties are the same everywhere and no energy is turned into heat. Each place where one of these
+matters is flagged.
+
+\section{Wave Motion and Its Types}\label{sec:wave-types}
+
+\subsection{What travels, and what does not}
+
+\begin{defbox}{Wave}
+A \textbf{wave} is a disturbance that propagates through space, carrying \emph{energy} and
+\emph{momentum} from one place to another \emph{without any bulk transport of matter}.
+\end{defbox}
+
+This is the whole idea, and it is counter-intuitive. When a ripple crosses a pond, the water does not
+travel to the far bank: a floating leaf bobs up and down and stays where it is. Each particle of the medium
+oscillates about its own equilibrium position; only the \emph{pattern} moves. Figure~\ref{fig:wav-pulse}
+follows a single pulse on a rope. The hump runs from left to right, but the painted piece of rope only
+rises and falls as the hump passes over it, and is back where it started once the hump has gone.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_pulse}
+\figcaption{fig:wav-pulse}{A pulse on a rope at three instants, a fixed time apart. The hump moves steadily
+to the right, but the marked particle (the dot) only moves up and then down along its own vertical line:
+the disturbance travels, the rope does not.}
+\end{figure}
+
+Why does the pattern move at all? Because each piece of the medium is joined to the next.
+Figure~\ref{fig:wav-chain} models a medium as a row of beads joined by springs. Displace the first bead and
+its spring pulls the second; the second, having mass, overshoots and pulls the third; and so on. For a
+\emph{mechanical} wave the medium must therefore supply two properties:
+\begin{itemize}
+\item \textbf{elasticity}, a restoring force that pulls a displaced particle back and passes the pull on to
+      its neighbour; and
+\item \textbf{inertia}, mass, so that a particle keeps moving, overshoots, and keeps the disturbance going.
+\end{itemize}
+Elasticity alone gives no oscillation; inertia alone gives no restoring force and no coupling. Both are
+needed, which is why sound cannot cross a vacuum. (Light can, because an electromagnetic wave needs no
+medium at all: its electric and magnetic fields sustain each other, \chref{ch:emwaves}. Light is the other
+great wave of physics, and everything in this chapter about speed, wavelength, frequency and intensity
+applies to it too.) The two properties will reappear in \chref{ch:wavespeed} as the numerator and the
+denominator of every wave speed.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_chain}
+\figcaption{fig:wav-chain}{A medium as beads joined by springs. Displacing the first bead stretches the
+first spring, which pulls the second bead; that bead's inertia carries it past equilibrium, and the
+disturbance is handed down the line. The springs are the medium's elasticity, the beads its inertia.}
+\end{figure}
+
+\subsection{Transverse and longitudinal}
+
+A particle in a wave oscillates about its home, but oscillates \emph{in which direction}? Relative to the
+direction in which the wave travels there are two possibilities, and the distinction runs through
+everything from music to earthquakes to the design of polarising sunglasses.
+
+\textbf{Transverse: the particles move across the direction of travel.} Tie a rope to a doorknob, pull it
+taut, and flick your wrist up and down. A hump races along the rope towards the door, while every piece of
+rope moves only up and down, at right angles to the hump's travel. That is a transverse wave: particle
+motion perpendicular to wave motion. A sinusoidal transverse wave has visible \textbf{crests} (greatest
+upward displacement) and \textbf{troughs} (greatest downward displacement), as in
+Figure~\ref{fig:wav-transverse}. Waves on strings and ropes, the wobble of a drumhead, seismic S-waves and
+light are all transverse. Because the oscillation lies in the plane perpendicular to the travel, a
+transverse wave has a property no longitudinal wave can have, a \textbf{polarisation}: the oscillation can
+be vertical, horizontal, or anything between. That is what polarising sunglasses exploit: glare reflected
+off a road is mostly horizontally polarised light, and the glasses block that orientation.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_transverse}
+\figcaption{fig:wav-transverse}{A transverse wave on a string. The wave travels to the right; each particle
+(the dots, shown at the instant drawn) moves only up and down along its own vertical line, at right angles
+to the travel. Crests and troughs are the points of greatest displacement.}
+\end{figure}
+
+\textbf{Longitudinal: the particles move along the direction of travel.} Now take a slinky stretched on a
+table and, instead of flicking it sideways, give one end a sharp push and pull along its length. A zone of
+squeezed coils travels down the spring, followed by a zone of stretched ones, while each coil merely
+shuffles back and forth about its home, \emph{parallel} to the wave's travel. That is a longitudinal wave.
+Instead of crests and troughs it has \textbf{compressions} (particles crowded, pressure above normal) and
+\textbf{rarefactions} (particles spread out, pressure below normal), as in
+Figure~\ref{fig:wav-longitudinal}. Sound is the great example: a loudspeaker cone pushes forward,
+squeezing the air ahead of it, then pulls back, rarefying it, and this pressure pattern, not any sideways
+wiggle, is what travels to your ear at about \SI{343}{m/s}. Seismic P-waves and compression pulses in
+liquids are longitudinal too.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_longitudinal}
+\figcaption{fig:wav-longitudinal}{A longitudinal wave. Top row: the particles at rest, evenly spaced.
+Bottom row: the same particles at one instant during the wave, each displaced along the line of travel (the
+short arrows join each particle's home to where it is). Where neighbours have moved towards each other the
+row is crowded (a compression); where they have moved apart it is thinned (a rarefaction).}
+\end{figure}
+
+Try both on one slinky: flick it sideways for a transverse pulse, push and pull it for a longitudinal one.
+Same medium, same tension, two different waves, distinguished only by the direction of the particle
+motion. In a longitudinal wave we write the displacement of a particle from its home as $s(x,t)$ rather
+than $y$, as a reminder that it lies \emph{along} the $x$-axis, the line of travel; the mathematics of
+the two kinds of wave is otherwise identical. How the pressure of the air follows from $s$ is worked out in
+Section~\ref{sec:sound-pressure}, once the tool it needs, the partial derivative, is in hand.
+
+\begin{tablebox}{Which media support which waves}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Transverse} & \textbf{Longitudinal}\\
+\midrule
+Restoring force from & resistance to shear (sliding) & resistance to compression\\
+Solids & yes & yes\\
+Liquids and gases (interior) & \textbf{no} & yes\\
+Examples & waves on strings, S-waves, light & sound, P-waves\\
+\bottomrule
+\end{tabular}\label{tab:wav-media}
+
+\smallskip
+A fluid has no shear modulus (\chref{ch:solids}): its layers slide past one another freely, so
+nothing pulls a sideways-displaced layer back, and a transverse mechanical wave cannot travel through the
+body of a liquid or gas. Compression is resisted by every medium (the bulk modulus $B$), so longitudinal
+waves travel through all of them. (Ripples on the surface of water are a different phenomenon, sustained by
+gravity and surface tension, and the water there moves in small circles, partly along and partly across.)
+Light is transverse but not mechanical, so this table does not apply to it.
+\end{tablebox}
+
+\why{The rule of Table~\ref{tab:wav-media} that fluids carry no transverse waves is how we know what the
+inside of the Earth is made of. An earthquake launches both kinds of wave: longitudinal P-waves and
+transverse S-waves. Seismometers around the globe record P-waves arriving almost everywhere, but the S-waves
+cast a huge \emph{shadow}: beyond about $104^\circ$ of arc from the earthquake they never arrive
+(Figure~\ref{fig:wav-seismic}). Something in the deep interior is stopping every transverse wave, and the
+only kind of substance that does that is a fluid. That is the evidence that the Earth's outer core is
+\emph{liquid} (molten iron), deduced without drilling a single kilometre, from the distinction between
+transverse and longitudinal waves alone. The same pair also gives earthquake warnings: P-waves travel
+faster, so the gap between the first jolt (P) and the destructive sideways shaking (S) tells how far away
+the earthquake was (\chref{ch:wavespeed}), and early-warning systems use those few seconds to stop trains.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_seismic}
+\figcaption{fig:wav-seismic}{The S-wave shadow. Transverse S-waves from an earthquake travel through the
+solid mantle, but none crosses the liquid outer core, so stations more than about $104^\circ$ of arc from
+the source record no S-waves at all. (The ray paths are drawn as straight chords for simplicity; real rays
+curve, because the wave speed rises with depth.)}
+\end{figure}
+
+\begin{trapbox}{``sound is a transverse wave''}
+Sound in air, in water and in the interior of any fluid is \textbf{longitudinal}. The familiar sine curve
+drawn for a sound wave is a \emph{graph} of displacement or pressure against position, not a picture of
+the air moving sideways. The vertical axis of that graph is the displacement $s$ \emph{along} the
+direction of travel, or the excess pressure (Section~\ref{sec:sound-pressure}).
+\end{trapbox}
+
+\section{The Progressive Wave}\label{sec:progressive}
+
+To do anything quantitative with a wave, such as predicting where a crest will be, designing an antenna or
+decoding a signal, one needs a formula that captures the whole moving pattern in one expression: the
+displacement of \emph{every} particle at \emph{every} instant. Building it is the goal of this section,
+and the logic behind it is simple. A wave is the same oscillation arriving at each point a little later
+than at the point before, because the disturbance takes time to travel. Turn that one sentence, ``the same
+motion, delayed by the travel time'', into algebra, and the displacement relation of the whole subject drops
+out. A wave that travels steadily in one direction like this is called a \textbf{progressive} (or
+travelling) wave.
+
+\subsection{The vocabulary of a wave: two rulers, two clocks, and a speed}
+
+Before any algebra, meet the quantities one at a time, because everything in this part is built from
+them. A wave repeats in \emph{two} distinct ways: in space (photograph a water wave and the crests are
+evenly spaced) and in time (float at one spot and you bob up and down at a steady rhythm). Each kind of
+repetition has its own measuring stick, and each stick comes in two versions, an everyday one and a
+mathematician's one. That is why there seem to be so many symbols; really there are two ideas, each in two
+forms (Figure~\ref{fig:wav-vocab}).
+
+\begin{defbox}{The spatial pair: wavelength $\lambda$ and angular wave number $k$}
+\begin{itemize}
+\item The \textbf{wavelength} $\lambda$ (\si{m}) is the \emph{distance} after which the pattern repeats:
+      crest to next crest, or compression to next compression. It is what a ruler laid on a photograph of
+      the wave would measure. Wind waves on the sea run from a few metres to a few hundred metres; audible sound in air spans about
+      \SI{17}{mm} (a shrill \SI{20}{kHz}) to \SI{17}{m} (a deep \SI{20}{Hz}); green light is about
+      \SI{0.5}{\micro m}. That is why sound bends round a doorway and light does not.
+\item The \textbf{angular wave number} $k=2\pi/\lambda$ (\si{rad/m}) is the same information expressed as
+      \emph{phase per metre}: how many radians of the cycle are swept through per metre along the wave.
+      One full pattern is $2\pi$ radians, so a short wavelength means a large $k$.
+\end{itemize}
+Why keep both? $\lambda$ is what one measures; $k$ is what the mathematics wants. A sine takes an angle in
+radians (Foundations, Section~\ref{sec:f-sinusoid}), so a position $x$ can enter a sine only after being
+converted to phase, and $kx$ is exactly ``metres converted to radians''.
+\end{defbox}
+
+\begin{defbox}{The temporal pair: period $T$, frequency $f$, and angular frequency $\omega$}
+\begin{itemize}
+\item The \textbf{period} $T$ (\si{s}) is the \emph{time} after which the motion at one point repeats: the
+      time for one full bob of the floating leaf. It is the stopwatch quantity.
+\item The \textbf{frequency} $f=1/T$ (\si{Hz}, cycles per second) counts the other way: \emph{how many} full
+      cycles happen per second. Mains electricity alternates at \SI{50}{Hz}, an orchestra tunes to
+      A~=~\SI{440}{Hz}, an FM station sits near \SI{100}{MHz}, and a resting heart beats at about
+      \SI{1.2}{Hz}. (NCERT and many books write the frequency as $\nu$; it is the same quantity.)
+\item The \textbf{angular frequency} $\omega=2\pi f=2\pi/T$ (\si{rad/s}) is the mathematician's version:
+      phase per second, exactly as in the simple harmonic motion of \chref{ch:shm}. It is to $f$ what $k$
+      is to $\lambda$.
+\end{itemize}
+Why keep both $f$ and $\omega$? $f$ is for counting and quoting: tuning forks and radio dials are labelled
+in hertz. $\omega$ is for calculus: every derivative of $\sin\omega t$ brings out a clean factor of
+$\omega$, with no stray $2\pi$. Quote answers in $f$ and compute in $\omega$; the $2\pi$ between them is
+the most common slip in this chapter.
+\end{defbox}
+
+\begin{keybox}{The wave speed: the bridge between space and time}
+The wave speed is not a new independent quantity; the other two force it. In one period $T$ the pattern
+slides forward by exactly one wavelength $\lambda$ (that is what ``the pattern repeats'' means). Speed is
+distance over time, so
+\[
+\boxed{\;v=\frac{\lambda}{T}=f\lambda=\frac{\omega}{k}\;}
+\]
+three spellings of one statement. Note whose speed this is: the speed of the \emph{pattern} through the
+medium, fixed by the medium's properties (\chref{ch:wavespeed}). It is not the speed of any particle of
+the medium; the leaf never surfs ashore. The particles have their own, different velocity
+(Section~\ref{sec:particle-velocity}).
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_vocab}
+\figcaption{fig:wav-vocab}{The vocabulary on one snapshot. The amplitude $A$ is the greatest displacement,
+the wavelength $\lambda$ the repeat distance. A quarter period later (dashed) the pattern has moved a
+quarter wavelength; after a whole period $T$ it has moved a whole wavelength, which is why $v=\lambda/T$.}
+\end{figure}
+
+\inwords{Two rulers, two clocks, one bridge. Space: $\lambda$ for measuring, $k$ for the sine. Time: $T$
+and $f$ for measuring and counting, $\omega$ for the sine. And $v=f\lambda$ ties the two sides together:
+fix any two of frequency, wavelength and speed, and the third has no freedom left. That fact runs the
+whole part: the \emph{medium} fixes $v$, the \emph{source} fixes $f$, and the wavelength takes whatever
+value $\lambda=v/f$ demands.}
+
+\why{The division of labour in that last sentence answers a question every student eventually asks:
+\emph{who decides what?} A violin string vibrating at \SI{440}{Hz} drives the air at \SI{440}{Hz}. The
+frequency is stamped on the wave by the source and never changes afterwards, even when the sound passes
+into water or a wall, because each layer of the new medium is shaken at whatever rate its neighbour
+shakes it. But the \emph{speed} belongs to the medium: sound travels at about \SI{343}{m/s} in air at
+\SI{20}{\celsius} and about \SI{1480}{m/s} in water. So when a wave crosses from air into water, with $f$
+fixed and $v$ jumping, the wavelength stretches to match, $\lambda=v/f$. Frequency is the wave's
+fingerprint; wavelength is negotiable.}
+
+\begin{trapbox}{$k$ has changed meaning}
+In Part~A, $k$ was the \textbf{spring constant}, in \si{N/m}. From this chapter on, $k$ is the
+\textbf{angular wave number}, in \si{rad/m}. They are unrelated. The letter is reused, as in every
+textbook, but the two never appear in the same chapter of this volume; when a spring does appear in a wave
+problem, read the units.
+\end{trapbox}
+
+\subsection{Building the displacement relation}
+
+The Foundations (Section~\ref{sec:f-wave}) obtained $y=A\sin(kx-\omega t)$ by sliding a fixed shape along
+the $x$-axis. Here is the same result from the physics of a medium, which shows \emph{why} the shape
+slides. Let the end of a long string at $x=0$ be driven up and down in simple harmonic motion, with
+\[
+y(0,t)=A\sin(-\omega t)=-A\sin\omega t
+\]
+(the reason for this starting choice appears in a moment). The particle at a distance $x$ along the string
+receives the \emph{same} motion, but \emph{later}, delayed by the travel time $x/v$
+(Figure~\ref{fig:wav-delay}). Whatever the particle at $x=0$ was doing at time $t-x/v$, the particle at $x$
+does at time $t$. To delay a motion, replace $t$ by $t-x/v$:
+\[
+y(x,t)=A\sin\Big[-\omega\Big(t-\frac{x}{v}\Big)\Big]=A\sin\Big(\frac{\omega}{v}\,x-\omega t\Big)
+=A\sin(kx-\omega t),\qquad k=\frac{\omega}{v}.
+\]
+The relation $k=\omega/v$ is the wave speed relation $v=\omega/k$ again, now obtained from the delay.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_delay}
+\figcaption{fig:wav-delay}{The idea behind the displacement relation. The histories of the particle at
+$x=0$ (solid) and of a particle a distance $x$ along the string (dashed) are the same curve, the second
+shifted later by the travel time $x/v$. Every feature (a crest, a zero) reaches the second particle $x/v$
+after it happened at the first.}
+\end{figure}
+
+The combination $kx-\omega t$ is the \textbf{phase} of the wave at $x$ and $t$. Two things to notice.
+First, $x$ and $t$ enter \emph{glued together} in this one combination. That is the algebraic fingerprint
+of a travelling wave, and it is what lets a crest, a point of fixed phase, move: as $t$ grows, $x$ must grow
+to hold $kx-\omega t$ constant, so the pattern travels towards $+x$. (And there is the reason for the
+starting choice: the minus sign in $-A\sin\omega t$ is what makes the delayed motion assemble into
+$+A\sin(kx-\omega t)$, the standard form, with no stray overall minus.) Second, had the particle at $x=0$
+started at some other point of its cycle, the whole phase would be shifted by a constant $\phi$, the
+\textbf{phase constant}, giving the general form below.
+
+\begin{keybox}{Displacement relation for a progressive harmonic wave}
+\[
+\boxed{\;y(x,t)=A\sin(kx-\omega t+\phi)\;}\qquad(\text{travelling towards }+x)
+\]
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Name & Relation\\
+\midrule
+$A$ & amplitude (\si{m}) & greatest displacement of any particle\\
+$k$ & angular wave number & $k=2\pi/\lambda$ (\si{rad/m})\\
+$\omega$ & angular frequency & $\omega=2\pi f=2\pi/T$ (\si{rad/s})\\
+$\phi$ & phase constant & fixed by the motion at $x=0$, $t=0$\\
+$v$ & wave speed & $v=\omega/k=f\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$y=A\sin(kx+\omega t+\phi)$ travels towards $-x$. Some books write $A\sin(\omega t-kx)$; that is the same
+wave travelling towards $+x$ (the two differ by an overall sign, which can be absorbed into $\phi$ as an
+extra $\pi$), but mixing the two forms in mid-problem is a classic error, so this book keeps to
+$kx-\omega t$.
+\end{keybox}
+
+Every particle of the medium, at its own fixed $x$, executes simple harmonic motion of amplitude $A$ and
+angular frequency $\omega$: at fixed $x$, $y=A\sin(\text{constant}-\omega t)$ is exactly the motion of
+\chref{ch:shm}. (Part~A wrote every oscillation in the cosine form $A\cos(\omega t+\phi)$; from here on waves are
+written in the sine form of the Foundations, as books almost always write them. The two describe the same motion, with
+phase constants differing by $\tfrac{\pi}{2}$, as the caution on the two forms in Section~\ref{sec:shm-constants}
+explained.) What distinguishes one particle from the next is only its phase, $kx$. Two particles a
+distance $\Delta x$ apart differ in phase by
+\[
+\Delta\phi=k\,\Delta x=\frac{2\pi}{\lambda}\,\Delta x ,
+\]
+so particles one wavelength apart are in phase, and particles half a wavelength apart move in opposite
+directions at every instant. Likewise one particle's phase changes by $\omega\,\Delta t=2\pi\,\Delta t/T$
+in a time $\Delta t$.
+
+\begin{trapbox}{the sign of $\omega t$ gives the direction of travel}
+$y=A\sin(kx-\omega t)$ travels towards $+x$; $y=A\sin(kx+\omega t)$ travels towards $-x$. Do not memorise
+this; reconstruct it in three seconds. A particular crest is a point of \emph{fixed phase}: to ride along
+with it, keep the whole argument constant, $kx-\omega t=\text{constant}$. As time moves forward, $kx$ must
+grow by the same amount, so $x$ increases: the crest moves towards larger $x$. Repeat with
+$kx+\omega t=\text{constant}$ and $x$ must decrease. The quick rule, once the reasoning is clear:
+\emph{opposite signs travel forward}. When the $x$-term and the $t$-term carry opposite signs, the wave
+moves towards $+x$; when they carry the same sign, towards $-x$. The rule survives every disguise ($\sin$,
+$\cos$, a phase constant, or the order $\omega t-kx$), and its speed is always the coefficient of $t$
+divided by the coefficient of $x$ (Figure~\ref{fig:wav-direction}).
+\end{trapbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_direction}
+\figcaption{fig:wav-direction}{Following a crest. Left: $y=A\sin(kx-\omega t)$ at $t=0$ (solid) and an
+eighth of a period later (dashed); the marked crest has moved to the right. Right: $y=A\sin(kx+\omega t)$
+at the same two instants; the crest has moved to the left by the same distance.}
+\end{figure}
+
+The argument does not need a sinusoid. Any shape $f$ that moves without changing towards $+x$ at speed $v$
+is described by $y=f(x-vt)$, and one moving towards $-x$ by $y=g(x+vt)$ (Foundations,
+Section~\ref{sec:f-wave}): a crest sits wherever the argument has the crest's value, and that place moves
+at $v$. This is how the exams test single pulses.
+
+\begin{exbox}{Reading a wave equation}\label{ex:wav-read}
+A wave is described by $y=0.02\sin(4\pi x-200\pi t)$ in SI units. Find $A$, $\lambda$, $f$, $T$, $v$, the
+direction of travel, and the greatest particle speed.
+
+\emph{Match term by term} to $y=A\sin(kx-\omega t)$: $A=\SI{0.02}{m}$, $k=4\pi$ \si{rad/m},
+$\omega=200\pi$ \si{rad/s}. The $x$- and $t$-terms have opposite signs, so the wave travels towards $+x$.
+
+\emph{Wavelength:} $\lambda=2\pi/k=2\pi/4\pi=\SI{0.5}{m}$.
+
+\emph{Frequency and period:} $f=\omega/2\pi=\SI{100}{Hz}$, so $T=1/f=\SI{0.01}{s}$.
+
+\emph{Wave speed:} $v=f\lambda=100\times0.5=\SI{50}{m/s}$. Check: $\omega/k=200\pi/4\pi=50$.
+
+\emph{Greatest particle speed.} Each particle executes SHM of amplitude $A$ and angular frequency $\omega$,
+so its greatest speed is $A\omega=0.02\times200\pi=\SI{12.6}{m/s}$ (derived properly in
+Section~\ref{sec:particle-velocity}). It is far smaller than the wave speed, as it must be for a
+small-amplitude wave, and it is a different thing.
+\ans{\SI{0.02}{m}, \SI{0.5}{m}, \SI{100}{Hz}, \SI{0.01}{s}, \SI{50}{m/s} towards $+x$, \SI{12.6}{m/s}}
+\end{exbox}
+
+\begin{exbox}{Writing a wave from its description}\label{ex:wav-write}
+A transverse wave of amplitude \SI{2.0}{cm} and frequency \SI{50}{Hz} travels towards $-x$ along a string
+at \SI{20}{m/s}. At $t=0$ the particle at $x=0$ is passing through its equilibrium position moving upwards
+(towards $+y$). Write $y(x,t)$.
+
+\emph{The constants.} $\lambda=v/f=20/50=\SI{0.40}{m}$, so $k=2\pi/\lambda=5\pi$ \si{rad/m};
+$\omega=2\pi f=100\pi$ \si{rad/s}. Check: $\omega/k=\SI{20}{m/s}$.
+
+\emph{The form.} Travel towards $-x$ needs the same sign on both terms: $y=A\sin(kx+\omega t+\phi)$.
+
+\emph{The phase constant.} At $x=0$, $t=0$: $y=A\sin\phi=0$, so $\phi=0$ or $\pi$. The particle's velocity
+there is $\partial y/\partial t=A\omega\cos\phi$ (the time derivative with $x$ held fixed), which must be
+positive, so $\cos\phi>0$ and $\phi=0$.
+\[
+y=(\SI{0.020}{m})\sin(5\pi x+100\pi t),\qquad x\text{ in metres, }t\text{ in seconds.}
+\]
+Choosing $\phi=\pi$ instead would give a particle starting downwards: two waves identical in every number
+but starting in opposite directions, distinguished only by $\phi$.
+\end{exbox}
+
+\begin{exbox}{Phase difference in space and in time}\label{ex:wav-phase}
+A sound wave of frequency \SI{500}{Hz} travels in air at \SI{350}{m/s}. (a) What is the phase difference
+between two points \SI{17.5}{cm} apart along the direction of travel? (b) By how much does the phase at
+one point change in \SI{1.0}{ms}?
+
+(a) $\lambda=v/f=350/500=\SI{0.70}{m}$, so $\Delta\phi=2\pi\,\Delta x/\lambda=2\pi(0.175/0.70)=\pi/2$. The
+two points are a quarter wavelength apart, so when one is at maximum displacement the other is at zero.
+
+(b) $\Delta\phi=\omega\,\Delta t=2\pi(500)(1.0\times10^{-3})=\pi$: half a period, so the particle's
+displacement has reversed.
+\ans{(a) $\pi/2$; (b) $\pi$}
+\end{exbox}
+
+\subsection{Snapshot and history: two graphs that look identical}
+
+A wave is a creature of both space and time, and flat paper has only two axes. There are two completely
+different ways to plot a wave; they give curves that look \emph{identical}, both sine curves, and they mean
+different things. Confusing them is the most common conceptual error in the topic, so it is worth slowing
+down.
+
+\textbf{The snapshot: freeze time, look along the medium.} Imagine photographing a wave on a long rope with
+a fast camera. Time is frozen at one instant; the horizontal axis is \emph{position} $x$ along the rope.
+The graph shows where every particle is at that frozen moment (Figure~\ref{fig:wav-snaphist}, left). The
+distance from one crest to the next is the \textbf{wavelength} $\lambda$, a length in metres. Take a second
+photograph a moment later and the whole pattern has shifted along a little; that shift per unit time is the
+wave speed $v$.
+
+\textbf{The history: fix one place, watch it over time.} Now put the camera away and watch \emph{one}
+particle of the rope, say a painted dot, recording its height as the seconds pass. The horizontal axis is
+now \emph{time} $t$; the graph is the story of that one particle bobbing up and down
+(Figure~\ref{fig:wav-snaphist}, right). The time from one of its crests to the next is the \textbf{period}
+$T$, a time in seconds.
+
+Same shape, different worlds. One is a picture of \emph{many particles at one instant}; the other is the
+biography of \emph{one particle over many instants}. Read the horizontal axis first, every time: if it is
+$x$, the repeat distance is $\lambda$; if it is $t$, the repeat time is $T$. The wave speed stitches the two
+together, $v=\lambda/T$: the length the snapshot shows, covered in the time the history shows.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_snapshot_history}
+\figcaption{fig:wav-snaphist}{The same sine curve with two meanings, for a wave travelling towards $+x$.
+Left, the snapshot: time is frozen and the axis is position, drawn at one instant (solid) and a moment
+later (dashed) to show that the pattern travels; the crest-to-crest distance is the wavelength $\lambda$.
+The dot is one particle. Right, the history of that same particle: the axis is time, and the
+crest-to-crest interval is the period $T$. Notice that the history starts downwards: a particle just
+behind a crest is about to fall, because the crest has passed it.}
+\end{figure}
+
+There is one more difference, and it trips up careful students. For a wave travelling towards $+x$, the
+history at a point is the snapshot \emph{reflected left to right}. The particle just ahead of a crest
+(at larger $x$) is still rising, since the crest has yet to reach it; the particle just behind it has
+already been passed by the crest and is falling. Section~\ref{sec:particle-velocity} turns this into a
+rule.
+
+\section{Particle Velocity and Wave Velocity}\label{sec:particle-velocity}
+
+A wave involves two velocities that must never be confused. The \emph{wave} velocity $v$ is the speed of the
+pattern along the medium. The \emph{particle} velocity $v_p$ is the velocity of one piece of the medium as
+it oscillates about its home: transverse for a string, along the line of travel for sound. To compute the
+second one has to differentiate $y(x,t)$ with respect to time while keeping $x$ fixed, because ``one
+particle'' means ``one value of $x$''. That operation has a name.
+
+\subsection{Partial derivatives}
+
+The displacement $y(x,t)$ depends on two variables. The derivatives of \chref{ch:toolkit}
+are for functions of one variable. With two variables one asks how $y$ changes when \emph{one} of them
+changes and the other is held fixed.
+
+\begin{derivbox}{Partial derivatives: a slope with the other variable held fixed}
+\stepn{1} \textbf{Definition.} The \textbf{partial derivative} of $y(x,t)$ with respect to $x$, written
+$\partial y/\partial x$ (read ``partial $y$ by partial $x$''), is the ordinary derivative with respect to
+$x$, treating $t$ as a constant:
+\[
+\frac{\partial y}{\partial x}=\lim_{\Delta x\to0}\frac{y(x+\Delta x,t)-y(x,t)}{\Delta x}.
+\]
+Likewise $\partial y/\partial t$ treats $x$ as a constant. The curly $\partial$ is a reminder that some
+other variable is being held still. Every rule of ordinary differentiation (product, chain, the derivative
+of a sine) applies unchanged; the held variable behaves like any constant.
+
+\stepn{2} \textbf{Meaning for a wave.} Holding $t$ fixed is taking a snapshot, so $\partial y/\partial x$ is
+the \emph{slope of the snapshot}: the slope of the string at $x$. Holding $x$ fixed is following one
+particle, so $\partial y/\partial t$ is the slope of that particle's history: its \emph{velocity}
+(Figure~\ref{fig:wav-surface}).
+
+\stepn{3} \textbf{Second derivatives.} Differentiating again with the same variable held gives
+$\partial^2y/\partial x^2$, the rate at which the slope changes along the string (its curvature, for a
+small slope), and $\partial^2y/\partial t^2$, the particle's acceleration.
+
+\stepn{4} \textbf{For the sinusoid} $y=A\sin(kx-\omega t)$:
+\[
+\frac{\partial y}{\partial x}=kA\cos(kx-\omega t),\qquad
+\frac{\partial y}{\partial t}=-\omega A\cos(kx-\omega t),
+\]
+\[
+\frac{\partial^2y}{\partial x^2}=-k^2A\sin(kx-\omega t)=-k^2y,\qquad
+\frac{\partial^2y}{\partial t^2}=-\omega^2A\sin(kx-\omega t)=-\omega^2y .
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_surface}
+\figcaption{fig:wav-surface}{The displacement $y(x,t)$ of a travelling wave mapped on the $(x,t)$ plane.
+Solid diagonals are crests and dashed ones troughs; they slant because a crest is at a larger $x$ at a later
+$t$ (each is a line $x-vt=\text{constant}$). Cutting the plane at one time $t_0$ (primary) gives the snapshot
+below it, whose slope is $\partial y/\partial x$; cutting it at one place $x_0$ (teal) gives the history at
+the right, whose slope is $\partial y/\partial t$. The dot is the same particle at the same instant in all three.}
+\end{figure}
+
+\subsection{Two velocities}
+
+The particle velocity is therefore
+\[
+v_p=\frac{\partial y}{\partial t}=-\omega A\cos(kx-\omega t),\qquad v_{p,\max}=\omega A ,
+\]
+and the particle's acceleration is $a_p=\partial^2y/\partial t^2=-\omega^2y$, the defining equation of
+simple harmonic motion (\chref{ch:shm}): every particle of a sinusoidal wave is a simple harmonic
+oscillator. Compare $\partial y/\partial t$ with $\partial y/\partial x$ above: they are the same cosine
+with factors $-\omega$ and $k$. Since $\omega=vk$,
+\[
+\frac{\partial y}{\partial t}=-v\,\frac{\partial y}{\partial x}.
+\]
+This holds not only for sinusoids. For any shape moving towards $+x$, $y=f(x-vt)$, the chain rule with
+$u=x-vt$ gives $\partial y/\partial x=f'(u)$ and $\partial y/\partial t=f'(u)\,(-v)$, the same relation.
+
+\begin{keybox}{Particle velocity and wave velocity}
+For a wave travelling towards $+x$ at speed $v$,
+\[
+\text{particle velocity}\quad v_p=\frac{\partial y}{\partial t},\qquad
+\boxed{\;v_p=-v\,\frac{\partial y}{\partial x}\;}
+\]
+particle velocity $=-(\text{wave speed})\times(\text{slope of the snapshot})$. For a sinusoid
+$v_{p,\max}=\omega A$, while the wave velocity $v=\omega/k$ is fixed by the medium and is the same at every
+point. For a wave travelling towards $-x$ the sign flips: $v_p=+v\,\partial y/\partial x$.
+\end{keybox}
+
+The ratio of the two speeds is $v_{p,\max}/v=\omega A/(\omega/k)=kA$, which is also the greatest slope of
+the string. ``Small amplitude'' means exactly this: $kA=2\pi A/\lambda\ll1$, an amplitude much smaller than a
+wavelength. Then every particle moves much more slowly than the wave.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_particle_velocity}
+\figcaption{fig:wav-particlevel}{One wave, two velocities. The wave velocity $v$ points along the string
+and is the same everywhere. The particle velocities (forest arrows, drawn to scale with $-v$ times the
+local slope) are transverse and vary from point to point: on a stretch sloping up towards $+x$ the
+particles move down, on a stretch sloping down they move up. At a crest or a trough the slope is zero and
+the particle is momentarily at rest, like a mass at the end of its swing; at a zero crossing it moves
+fastest.}
+\end{figure}
+
+\textbf{Reading particle directions off a snapshot.} The relation $v_p=-v\,\partial y/\partial x$ makes this
+quick (Figure~\ref{fig:wav-particlevel}). An equivalent picture that needs no formula: slide the snapshot a
+little in the direction of travel and see whether the string at the chosen point goes up or down. For a
+wave moving to the right, every point on the \emph{front} (leading) slope of a crest is rising, because the
+crest is arriving; every point on the \emph{back} slope is falling. Reverse the travel and the answers
+reverse.
+
+\begin{trapbox}{amplitude changes $v_p$, never $v$}
+Shake the string harder and $A$ grows, so $v_{p,\max}=\omega A$ grows. But the wave still travels at the
+same speed (\chref{ch:wavespeed} shows that it is $\sqrt{F_T/\mu}$ for a string). The medium fixes the wave
+speed; the source fixes the amplitude and the frequency. And the particle velocity is \emph{transverse}
+for a string, never along it.
+\end{trapbox}
+
+\begin{exbox}{Particle velocity two ways}\label{ex:wav-vp}
+A wave on a string is $y=0.050\sin(2.0x-10t)$ in SI units. Find the particle velocity and acceleration at
+$x=\SI{0.50}{m}$ when $t=\SI{0.10}{s}$, and check the velocity with $v_p=-v\,\partial y/\partial x$.
+
+\emph{Phase.} $kx-\omega t=2.0(0.50)-10(0.10)=0$, so $y=0$: the particle is at its equilibrium position.
+
+\emph{Directly.} $v_p=-\omega A\cos0=-10(0.050)=\SI{-0.50}{m/s}$ (moving down, at its greatest speed);
+$a_p=-\omega^2y=0$.
+
+\emph{From the slope.} $v=\omega/k=\SI{5.0}{m/s}$ and $\partial y/\partial x=kA\cos0=0.10$, so
+$v_p=-(5.0)(0.10)=\SI{-0.50}{m/s}$. The string there slopes up towards $+x$ and the wave moves towards
+$+x$, so the crest has passed and the particle falls, as Figure~\ref{fig:wav-particlevel} shows. The
+greatest slope $kA=0.10$ is small, so the small-amplitude treatment is sound.
+\ans{$v_p=\SI{-0.50}{m/s}$, $a_p=0$}
+\end{exbox}
+
+\begin{exbox}{A pulse that is not a sinusoid}\label{ex:wav-pulse}
+A pulse on a long string is $y=\dfrac{0.8}{(4x+5t)^2+5}$, with $x$, $y$ in metres and $t$ in seconds. Find
+its speed and direction, and the height of its peak.
+
+\emph{Bring it to the form $f(x\pm vt)$.} $4x+5t=4(x+1.25t)$, so
+$y=\dfrac{0.8}{16(x+1.25t)^2+5}$, a function of $x+1.25t$ only. The pulse moves towards $-x$ at
+\SI{1.25}{m/s}: the speed is the coefficient of $t$ divided by the coefficient of $x$, $5/4$.
+
+\emph{Peak.} $y$ is greatest where the bracket is zero: $y_{\max}=0.8/5=\SI{0.16}{m}$. At $t=0$ the peak is
+at $x=0$; at $t=\SI{2}{s}$ it is at $x=\SI{-2.5}{m}$, unchanged in shape.
+\ans{\SI{1.25}{m/s} towards $-x$; \SI{0.16}{m}}
+\end{exbox}
+
+\subsection{Sound as a displacement wave and as a pressure wave}\label{sec:sound-pressure}
+
+The partial derivative has a second use at once. For sound, the particle velocity is $\partial s/\partial t$,
+along the line of travel, exactly as above with $s$ for $y$. But the slope $\partial s/\partial x$ now means
+something new: it measures how much the air is squeezed. A sound wave can therefore be described in two ways,
+and the exams use both. One is the displacement $s(x,t)$ of the air from its home. The other is the excess pressure $\Delta p(x,t)$, the amount by which the pressure at
+$x$ exceeds the undisturbed atmospheric pressure. A microphone and the eardrum respond to the second. The
+two are related through the bulk modulus.
+
+\begin{derivbox}{The pressure wave from the displacement wave}
+\stepn{1} \textbf{A slab of air.} Take a thin slab of air of cross-section $\mathcal{A}$ between $x$ and
+$x+\Delta x$, so its undisturbed volume is $\mathcal{A}\,\Delta x$. When the wave passes, its left face
+moves to $x+s(x)$ and its right face to $x+\Delta x+s(x+\Delta x)$.
+
+\stepn{2} \textbf{Its change of volume.} The slab's new thickness is
+$\Delta x+s(x+\Delta x)-s(x)$, so its volume changes by
+$\Delta V=\mathcal{A}\,[s(x+\Delta x)-s(x)]$ and the fractional change is
+\[
+\frac{\Delta V}{V}=\frac{s(x+\Delta x)-s(x)}{\Delta x}\;\longrightarrow\;\frac{\partial s}{\partial x}
+\quad\text{as }\Delta x\to0 .
+\]
+(This is the partial derivative of the last subsection: the slope of $s$ against $x$ at one instant,
+the same operation that gave the slope of a string.)
+
+\stepn{3} \textbf{Bulk modulus.} The bulk modulus (\chref{ch:solids}) is
+$B=-\Delta p/(\Delta V/V)$, the excess pressure needed per unit fractional compression. So
+\[
+\boxed{\;\Delta p=-B\,\frac{\partial s}{\partial x}\;}
+\]
+Where neighbouring layers move towards each other ($s$ falling with $x$, so $\partial s/\partial x<0$) the
+pressure rises: a compression.
+
+\stepn{4} \textbf{For a sinusoidal wave} $s=s_0\sin(kx-\omega t)$, with displacement amplitude $s_0$,
+$\partial s/\partial x=ks_0\cos(kx-\omega t)$, so
+\[
+\Delta p=-Bks_0\cos(kx-\omega t)=-\Delta p_0\cos(kx-\omega t),\qquad \Delta p_0=Bks_0 .
+\]
+\end{derivbox}
+
+The cosine is the point. The pressure wave is a quarter of a wavelength out of step with the displacement
+wave (Figure~\ref{fig:wav-sound}): the pressure is greatest or least where the air is \emph{not displaced}
+at all, because those are the places where the layers on either side have moved towards (or away from)
+each other; and where the displacement is greatest, the neighbouring layers have moved together, so the
+air there is neither squeezed nor stretched and the pressure is normal. The amplitudes are tiny: in
+ordinary conversation $s_0$ is about \SI{e-8}{m}, a hundred-thousandth of a millimetre, and $\Delta p_0$ about
+three ten-millionths of atmospheric pressure (practice problem~\ref{pp:wav-pressure}). This relation will be needed again in
+\chref{ch:standing}, where a closed end of a pipe is a displacement node and a pressure antinode.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_sound_pd}
+\figcaption{fig:wav-sound}{One sound wave, three descriptions at one instant. Top: the air layers,
+crowded at compressions and thinned at rarefactions. Middle: the displacement $s$ of each layer (positive
+means displaced to the right). Bottom: the excess pressure $\Delta p=-B\,\partial s/\partial x$. Notice
+that the compression sits where the displacement is zero and falling, and that the pressure peaks a quarter
+wavelength away from the displacement peaks.}
+\end{figure}
+
+\section{The Wave Equation}\label{sec:wave-equation}
+
+The displacement relation $y=A\sin(kx-\omega t)$ describes \emph{one particular} wave: a single frequency, a
+pure sine. Behind it lies a deeper statement that every wave in this volume obeys, whatever its shape: an
+equation relating how the disturbance curves in space to how it accelerates in time. Deriving it from
+Newton's second law is the closest this chapter comes to writing down ``the law of waves''.
+
+\begin{derivbox}{The wave equation from a string element}
+\stepn{1} \textbf{The model.} A string of \textbf{linear mass density} $\mu$ (mass per unit length, in
+\si{kg/m}) is stretched with tension $F_T$ along the $x$-axis and carries a small transverse displacement
+$y(x,t)$. Small means the slope $\partial y/\partial x$ is everywhere much less than one, so the tension is
+unchanged by the wave and each piece of string moves only up and down. Gravity is negligible beside the
+tension.
+
+\stepn{2} \textbf{Newton's second law on a slice.} Take the piece between $x$ and $x+dx$, of mass $\mu\,dx$
+(Figure~\ref{fig:wav-element}). The tension pulls at each end along the local tangent, which makes an angle
+$\theta$ with the $x$-axis. For a small slope $\sin\theta\approx\tan\theta=\partial y/\partial x$ (the
+small-angle approximation, Foundations Section~\ref{sec:approx}), so the transverse pull at an end is
+$F_T\,\partial y/\partial x$. At the right end it pulls up by $F_T(\partial y/\partial x)_{x+dx}$, at the
+left end down by $F_T(\partial y/\partial x)_x$, and the net transverse force is
+\[
+F_y=F_T\left[\Big(\frac{\partial y}{\partial x}\Big)_{x+dx}-\Big(\frac{\partial y}{\partial x}\Big)_x\right]
+=F_T\,\frac{\partial^2y}{\partial x^2}\,dx .
+\]
+The second derivative appears because a net force needs the slope to \emph{change} across the piece: a
+straight, tilted string pulls equally at both ends and feels no net transverse force. The horizontal
+components, $F_T\cos\theta\approx F_T$ at each end, cancel.
+
+\stepn{3} \textbf{Force $=$ mass $\times$ acceleration.} The transverse acceleration is
+$\partial^2y/\partial t^2$, so $\mu\,dx\,\dfrac{\partial^2y}{\partial t^2}=F_T\,\dfrac{\partial^2y}{\partial x^2}\,dx$.
+
+\stepn{4} \textbf{Cancel $dx$.}
+\[
+\boxed{\;\frac{\partial^2y}{\partial t^2}=\frac{F_T}{\mu}\,\frac{\partial^2y}{\partial x^2}\;}
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_string_element}
+\figcaption{fig:wav-element}{A short piece of string, from $x$ to $x+dx$, with its curvature exaggerated.
+The tension $F_T$ pulls along the tangent at each end. Because the string is steeper at the right end than
+at the left ($\theta_2>\theta_1$), the upward pull at the right outweighs the downward pull at the left: the
+net transverse force is set by how fast the slope changes, $F_T\,(\partial^2y/\partial x^2)\,dx$.}
+\end{figure}
+
+The quantity $F_T/\mu$ has units $\si{N}/(\si{kg/m})=\si{m^2/s^2}$, the square of a speed. Call it $v^2$;
+the next box shows it is the wave speed.
+
+\begin{keybox}{The wave equation}
+\[
+\boxed{\;\frac{\partial^2y}{\partial t^2}=v^2\,\frac{\partial^2y}{\partial x^2}\;}
+\qquad\text{(for a string, }v^2=F_T/\mu\text{)}
+\]
+Its general solution (d'Alembert's) is \emph{any} function of the form
+\[
+y=f(x-vt)+g(x+vt),
+\]
+a shape of arbitrary profile moving towards $+x$ plus one moving towards $-x$, both at speed $v$.
+\end{keybox}
+
+\textbf{Checking d'Alembert's solution.} With $u=x-vt$, the chain rule gives $\partial^2f/\partial x^2=f''(u)$
+and $\partial^2f/\partial t^2=v^2f''(u)$, so $f(x-vt)$ satisfies the equation for every twice-differentiable
+$f$; so does $g(x+vt)$, and since the equation is linear (each term contains $y$ to the first power only),
+so does their sum. That linearity is the principle of superposition, the subject of \chref{ch:standing}.
+(That every solution has this form is stated without proof, because the proof needs a change of variables
+beyond this course.) This is the mathematical statement that a disturbance on an ideal string keeps its
+shape as it travels and that $v$ is its speed. For a sinusoid, the second derivatives found earlier give
+$-\omega^2y=v^2(-k^2y)$, so
+\[
+\omega^2=v^2k^2\qquad\Longrightarrow\qquad v=\frac{\omega}{k}=\sqrt{\frac{F_T}{\mu}} ,
+\]
+which is $v=f\lambda$ in disguise. The relation $v=\omega/k$ is not a separate fact: it is what the wave
+equation demands of a sinusoid. The string speed $\sqrt{F_T/\mu}$, obtained here as a by-product, is
+confirmed two more ways in \chref{ch:wavespeed}.
+
+\why{The same equation, with the appropriate $v$, governs a vibrating string, a column of air (with $s$ in
+place of $y$ and $v^2=B/\rho$, \chref{ch:wavespeed}), a seismic wave through rock, and, with electric and
+magnetic fields in place of $y$ and $v=1/\sqrt{\mu_0\varepsilon_0}=c$, a beam of light
+(\chref{ch:emwaves}). That one second-order equation describes all of them is one of the great
+unifications in physics: being a wave \emph{means} obeying this equation. The constant $v$ changes with the
+medium; the form of the law does not.}
+
+\textbf{Where the wave equation stops working.} It was derived for small slopes. For a large amplitude the
+tension changes as the string stretches, $\sin\theta$ and $\tan\theta$ part company, and pulses change
+shape as they travel. A real string also has some stiffness, which makes short wavelengths travel slightly
+faster than long ones (a piano string's overtones are slightly sharp for this reason), and some damping,
+which makes the amplitude decay. And in many media the speed depends on the wavelength (\emph{dispersion}):
+water waves and light in glass are examples, and in them a pulse spreads out because its sinusoidal
+components drift apart.
+
+\begin{trapbox}{``any expression in $x$ and $t$ is a wave''}
+A travelling wave must depend on $x$ and $t$ only through $x-vt$ (or $x+vt$), and for a physical wave the
+function must stay finite everywhere. $y=A\sin(kx^2-\omega t)$ is not a travelling wave (its crests change
+speed); $y=A\sin kx\cos\omega t$ satisfies the wave equation but does not travel (it is a standing wave,
+\chref{ch:standing}); $y=\ln(x-vt)$ has the right form but is infinite or undefined for $x\le vt$, so it is
+not a physical wave.
+\end{trapbox}
+
+\section{Energy and Intensity}\label{sec:wave-energy}
+
+A wave transports energy without transporting matter. How much? The sunlight on your face, the sound that
+damages hearing, the ocean swell that erodes a cliff and the seismic wave that topples a building are all
+questions about how much energy a wave carries per second, and how that depends on its amplitude and
+frequency.
+
+\subsection{Energy on a string}
+
+Each piece of the string is a moving mass and a stretched spring at once, so it carries kinetic energy and
+elastic potential energy. Count both per unit length.
+
+\begin{derivbox}{Energy per unit length of a travelling wave}
+\stepn{1} \textbf{Kinetic.} A piece of length $dx$ has mass $\mu\,dx$ and velocity $\partial y/\partial t$, so
+its kinetic energy per unit length is $\tfrac12\mu(\partial y/\partial t)^2$.
+
+\stepn{2} \textbf{Potential.} When displaced, the piece is tilted, so its length grows from $dx$ to
+$\sqrt{dx^2+dy^2}=dx\sqrt{1+(\partial y/\partial x)^2}\approx dx\,[1+\tfrac12(\partial y/\partial x)^2]$ (the
+binomial approximation, Foundations Section~\ref{sec:approx}). Stretching it by
+$\tfrac12(\partial y/\partial x)^2dx$ against the tension $F_T$ takes work
+$\tfrac12F_T(\partial y/\partial x)^2dx$, so the potential energy per unit length is
+$\tfrac12F_T(\partial y/\partial x)^2$.
+
+\stepn{3} \textbf{They are equal.} With $v_p=-v\,\partial y/\partial x$ and $F_T=\mu v^2$,
+$\tfrac12F_T(\partial y/\partial x)^2=\tfrac12\mu v^2(\partial y/\partial x)^2=\tfrac12\mu(\partial y/\partial t)^2$.
+For a travelling wave the kinetic and potential energy densities are equal at every point and instant.
+
+\stepn{4} \textbf{For the sinusoid} the total energy per unit length is
+$\mu(\partial y/\partial t)^2=\mu\omega^2A^2\cos^2(kx-\omega t)$, whose average (the average of $\cos^2$
+is $\tfrac12$, Foundations Section~\ref{sec:f-average}) is
+\[
+\bar u=\tfrac12\mu\omega^2A^2 .
+\]
+\end{derivbox}
+
+Notice what Step~3 says (Figure~\ref{fig:wav-energy}). A piece of string at a crest is at rest
+\emph{and} unstretched (the string is flat there), so it carries no energy at all; a piece passing through
+equilibrium moves fastest \emph{and} is most steeply tilted, so it carries the most of both. The energy is
+bunched at the zero crossings and travels with them at the wave speed. This differs from a single mass on a
+spring (\chref{ch:shmsystems}), whose energy passes back and forth between kinetic and potential; in a
+travelling wave the element does not keep its energy, it hands it on. The average, however,
+$\tfrac12\mu\omega^2A^2$, is exactly what one would get by giving each piece of mass $\mu\,dx$ the SHM
+energy $\tfrac12(\mu\,dx)\omega^2A^2$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_energy_density}
+\figcaption{fig:wav-energy}{Where the energy of a travelling wave is. Top: a snapshot of the string.
+Bottom: the energy per unit length at the same instant, half kinetic (accent) and half potential (plum),
+both proportional to $\cos^2(kx-\omega t)$. The energy is greatest at the zero crossings, where the string
+moves fastest and is most tilted, and zero at crests and troughs; the whole pattern travels with the wave.}
+\end{figure}
+
+\begin{trapbox}{the energy of a wave is not greatest at the crests}
+A crest is where the displacement is largest, so it is tempting to think the energy is there. But the
+energy depends on the particle's speed and on the string's tilt, and both vanish at a crest. In a
+travelling wave the energy is greatest at the zero crossings.
+\end{trapbox}
+
+\subsection{Power carried by a wave on a string}
+
+Energy travels at the wave speed, so the average power passing any point is the average energy per unit
+length times the speed. The same result follows from the work done by one part of the string on the next.
+
+\begin{derivbox}{Power from the work done by the tension}
+At a point $x$, the string to the left pulls the string to the right with the tension $F_T$ along the
+tangent. Its transverse component is $-F_T\,\partial y/\partial x$ (downwards when the slope is positive),
+and the point it acts at moves with velocity $\partial y/\partial t$. The rate of doing work, the power
+delivered to the right (\chref{ch:energy}), is
+\[
+P=-F_T\,\frac{\partial y}{\partial x}\,\frac{\partial y}{\partial t}
+=-F_T\,(kA\cos\varphi)(-\omega A\cos\varphi)=F_Tk\omega A^2\cos^2\varphi ,
+\]
+where $\varphi=kx-\omega t$. It is never negative: energy always flows in the direction of travel. Averaging
+$\cos^2\varphi$ to $\tfrac12$ and using $F_T=\mu v^2$, $k=\omega/v$,
+\[
+\bar P=\tfrac12F_Tk\omega A^2=\tfrac12\mu v^2\,\frac{\omega}{v}\,\omega A^2=\tfrac12\mu v\,\omega^2A^2 ,
+\]
+which is $\bar u\,v$, as the energy-density argument said.
+\end{derivbox}
+
+\begin{keybox}{Average power carried by a sinusoidal wave on a string}
+\[
+\boxed{\;\bar P=\tfrac12\mu v\,\omega^2A^2=2\pi^2\mu v f^2A^2\;}
+\]
+The power goes as the \textbf{square of the amplitude} and the \textbf{square of the frequency}. Check the
+units: $(\si{kg/m})(\si{m/s})(\si{s^{-2}})(\si{m^2})=\si{kg\,m^2/s^3}=\si{W}$. And the limit: no oscillation
+($A=0$ or $\omega=0$) carries no power, as it must.
+\end{keybox}
+
+\begin{exbox}{Driving a string}\label{ex:wav-power}
+A string of linear mass density \SI{5.0}{g/m} is under a tension of \SI{80}{N}. One end is shaken at
+\SI{60}{Hz} with an amplitude of \SI{6.0}{mm}. What average power must the driver supply, assuming the wave
+runs away along a long string and never returns? What amplitude would the same power give at \SI{120}{Hz}?
+
+\emph{Speed.} $v=\sqrt{F_T/\mu}=\sqrt{80/0.0050}=\SI{126}{m/s}$ (this formula is derived in
+Section~\ref{sec:wave-equation} and again in \chref{ch:wavespeed}).
+
+\emph{Power.} $\bar P=\tfrac12\mu v\omega^2A^2
+=\tfrac12(0.0050)(126.5)(2\pi\times60)^2(0.0060)^2=\SI{1.6}{W}$.
+
+\emph{At \SI{120}{Hz}}, $\bar P\propto f^2A^2$ is held fixed, so doubling $f$ halves $A$: \SI{3.0}{mm}. A
+higher note at the same power has a smaller amplitude.
+\ans{\SI{1.6}{W}; \SI{3.0}{mm}}
+\end{exbox}
+
+\subsection{Intensity}
+
+For a wave that spreads through three dimensions, such as sound or light, it makes no sense to speak of the
+power ``on the string''. What matters is how much power crosses each square metre.
+
+\begin{defbox}{Intensity}
+The \textbf{intensity} $\Inten$ of a wave is the average power it carries per unit area across a surface
+perpendicular to its direction of travel, in \si{W/m^2}:
+\[
+\Inten=\frac{\bar P}{\text{area}} .
+\]
+\end{defbox}
+
+\begin{derivbox}{Intensity of a sound wave}
+\stepn{1} \textbf{Energy density.} Each small volume $\Delta V$ of the medium, of mass $\rho\,\Delta V$,
+oscillates in SHM with amplitude $s_0$ and angular frequency $\omega$. Averaged over the wave, its energy is
+$\tfrac12(\rho\,\Delta V)\omega^2s_0^2$, exactly as for a piece of the string (its kinetic and potential shares
+are again equal, by the argument of Step~3 of the string derivation, with the potential energy density
+$\tfrac12B(\partial s/\partial x)^2$ and $B=\rho v^2$ of Step~3 below in place of $F_T=\mu v^2$), so the average energy per unit volume is $\bar u=\tfrac12\rho\omega^2s_0^2$.
+
+\stepn{2} \textbf{Energy flow.} This energy moves at the wave speed. In a time $\Delta t$ the energy in a
+cylinder of cross-section $\mathcal{A}$ and length $v\,\Delta t$ crosses the area $\mathcal{A}$, so
+\[
+\Inten=\frac{\bar u\,\mathcal{A}v\,\Delta t}{\mathcal{A}\,\Delta t}=\bar u\,v=\tfrac12\rho v\,\omega^2s_0^2 .
+\]
+
+\stepn{3} \textbf{In terms of the pressure amplitude.} From Section~\ref{sec:sound-pressure},
+$\Delta p_0=Bks_0$. \chref{ch:wavespeed} shows that the speed of sound is $v=\sqrt{B/\rho}$, so
+$B=\rho v^2$ and $\Delta p_0=\rho v^2(\omega/v)s_0=\rho v\omega s_0$. Then $\omega^2s_0^2=\Delta p_0^2/(\rho v)^2$
+and
+\[
+\Inten=\frac{\Delta p_0^2}{2\rho v} .
+\]
+\end{derivbox}
+
+\begin{keybox}{Intensity of a sinusoidal wave}
+For a wave in a medium of density $\rho$ travelling at speed $v$, with displacement amplitude $s_0$ and
+pressure amplitude $\Delta p_0$,
+\[
+\boxed{\;\Inten=\tfrac12\rho v\,\omega^2s_0^2=\frac{\Delta p_0^2}{2\rho v}\;}
+\qquad\text{so}\quad\Inten\propto s_0^2\quad\text{and}\quad\Inten\propto f^2 .
+\]
+Doubling a sound's amplitude makes it four times as intense, not twice.
+\end{keybox}
+
+\inwords{The square of the amplitude is the most useful fact about wave energy: it links the height of a
+wave to the energy it delivers. It is why a modest rise in the height of sea waves carries a
+disproportionate punch, and why intensity, not amplitude, is what the ear and the decibel scale track.}
+
+\subsection{The inverse-square law}
+
+A small source radiating equally in all directions (a \emph{point source}) sends its power out through
+spheres of ever larger area (Figure~\ref{fig:wav-sphere}). If no energy is absorbed on the way, the same
+power $\bar P$ crosses every sphere, of area $4\pi r^2$, so
+\[
+\boxed{\;\Inten=\frac{\bar P}{4\pi r^2}\;}\qquad\Longrightarrow\qquad\Inten\propto\frac1{r^2},
+\qquad s_0\propto\frac1r .
+\]
+Since $\Inten\propto s_0^2$, the \emph{amplitude} falls only as $1/r$. Move twice as far from a small
+source and the sound is a quarter as intense, its amplitude halved. The same law holds for light from a
+lamp or a star (\chref{ch:emwaves}) and for gravity and the electric field of a point charge, for the same
+geometric reason: something conserved spreads over a sphere.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_inverse_square}
+\figcaption{fig:wav-sphere}{The inverse-square law. The power passing through the small patch at distance
+$r$ spreads over four times the area by the time it reaches $2r$, so the intensity there is a quarter as
+large. The cone is the same in both places; only its cross-section grows.}
+\end{figure}
+
+\textbf{Where the inverse-square law stops working.} It assumes a point source (true far away compared with
+the source's size), emission equal in all directions (a loudspeaker is louder in front), no absorption (air
+absorbs high frequencies noticeably over hundreds of metres), and no reflections (indoors, echoes from walls
+keep the level up). A long source such as a busy road or a long fluorescent tube spreads its power over
+cylinders, not spheres, and its intensity falls only as $1/r$ (Challenge~\ref{chal:wav-line}).
+
+\subsection{Loudness and the decibel}
+
+What the ear detects is the tiny oscillating pressure riding on atmospheric pressure. At the threshold of
+hearing (near \SI{1}{kHz}) the intensity is about \SI{e-12}{W/m^2}, a pressure amplitude of only about
+\SI{3e-5}{Pa} (an rms value of about \SI{2e-5}{Pa}, the figure often quoted), less than a billionth of
+atmospheric pressure, and a displacement amplitude of about
+\SI{e-11}{m}, a tenth of the diameter of an atom. The loudest bearable sound, at about \SI{1}{W/m^2},
+carries $10^{12}$ times as much power per square metre. Because the ear spans so enormous a range, and
+because it judges loudness roughly by ratios (a tenfold rise in intensity sounds about ``twice as loud''
+whatever the starting level), loudness is measured on a logarithmic scale.
+
+\begin{defbox}{Sound intensity level}
+The \textbf{sound intensity level} $\beta$ of a sound of intensity $\Inten$ is
+\[
+\beta=(\SI{10}{dB})\log_{10}\frac{\Inten}{\Inten_0},\qquad \Inten_0=\SI{e-12}{W/m^2},
+\]
+measured in \textbf{decibels} (\si{dB}). The reference $\Inten_0$, roughly the threshold of hearing, has
+$\beta=0$.
+\end{defbox}
+
+Each factor of ten in intensity adds \SI{10}{dB}; doubling the intensity adds $10\log_{10}2=\SI{3.0}{dB}$;
+doubling the amplitude (four times the intensity) adds \SI{6.0}{dB}. A whisper (about \SI{30}{dB}),
+conversation (about \SI{60}{dB}) and a jet taking off nearby (about \SI{120}{dB}) sit at comfortably
+spaced numbers despite spanning a billion-fold in power (Figure~\ref{fig:wav-decibel}). The logarithm is
+that of the Foundations (Section~\ref{sec:explog}). Pitch, meanwhile, is frequency: humans hear roughly
+\SI{20}{Hz} to \SI{20}{kHz}, and it is the wave speed, through $v=f\lambda$, that ties the pitch chosen to
+the wavelength that must fit inside an instrument (\chref{ch:standing}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_decibel}
+\figcaption{fig:wav-decibel}{The decibel scale against the intensity it stands for. Equal steps along the
+scale are equal \emph{ratios} of intensity: each \SI{10}{dB} is a factor of ten. The whole range of human
+hearing, a factor of $10^{12}$ in intensity, fits between \SI{0}{dB} and about \SI{120}{dB}.}
+\end{figure}
+
+\begin{exbox}{A loudspeaker in the open}\label{ex:wav-speaker}
+A small loudspeaker radiates \SI{0.20}{W} of sound at \SI{1.0}{kHz} equally in all directions. At
+\SI{5.0}{m}, find the intensity, the intensity level, the pressure amplitude and the displacement amplitude.
+Take air of density \SI{1.20}{kg/m^3} and $v=\SI{343}{m/s}$.
+
+\emph{Intensity.} $\Inten=\bar P/4\pi r^2=0.20/(4\pi\times25)=\SI{6.4e-4}{W/m^2}$.
+
+\emph{Level.} $\beta=10\log_{10}(6.37\times10^{-4}/10^{-12})=10\times8.80=\SI{88}{dB}$, a loud
+radio.
+
+\emph{Pressure amplitude.} $\Delta p_0=\sqrt{2\rho v\Inten}=\sqrt{2(1.20)(343)(6.37\times10^{-4})}
+=\SI{0.72}{Pa}$, seven millionths of atmospheric pressure.
+
+\emph{Displacement amplitude.} $s_0=\Delta p_0/(\rho v\omega)=0.724/[(1.20)(343)(2\pi\times1000)]
+=\SI{2.8e-7}{m}$, a few thousandths of the thickness of a hair.
+
+\emph{Check by limits.} At \SI{10}{m} everything that goes as $\Inten$ drops by four and the amplitudes by
+two; the level drops by $10\log_{10}4=\SI{6}{dB}$, to \SI{82}{dB}.
+\ans{\SI{6.4e-4}{W/m^2}, \SI{88}{dB}, \SI{0.72}{Pa}, \SI{2.8e-7}{m}}
+\end{exbox}
+
+\begin{trapbox}{decibels do not add}
+Two \SI{70}{dB} machines together do not make \SI{140}{dB}. Intensities add (for sources that are not
+synchronised); levels do not. Two equal sources double the intensity, adding \SI{3}{dB}, to \SI{73}{dB}; ten
+equal sources add \SI{10}{dB}.
+\end{trapbox}
+
+\section{Summary}\label{sec:summary-travelling}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{A wave} carries energy and momentum without carrying matter; a mechanical wave needs a medium
+      with elasticity and inertia.
+\item \textbf{Transverse} waves (strings, S-waves, light) have particle motion perpendicular to travel and
+      can be polarised; \textbf{longitudinal} waves (sound, P-waves) have it along the travel, with
+      compressions and rarefactions. Fluids carry no transverse mechanical waves, which is how the liquid
+      outer core was found.
+\item \textbf{Vocabulary:} $k=2\pi/\lambda$, $\omega=2\pi f=2\pi/T$, $v=f\lambda=\omega/k$. The source fixes
+      $f$, the medium fixes $v$, and $\lambda$ follows.
+\item \textbf{Progressive wave:} $y=A\sin(kx-\omega t+\phi)$ towards $+x$; same signs on $x$ and $t$ means
+      towards $-x$. Any $f(x-vt)$ moves towards $+x$ at $v$. Phase difference $\Delta\phi=2\pi\Delta x/\lambda$.
+\item \textbf{Snapshot} ($y$ against $x$, repeat $\lambda$) and \textbf{history} ($y$ against $t$, repeat
+      $T$) look alike and mean different things.
+\item \textbf{Partial derivatives} hold the other variable fixed: $\partial y/\partial x$ is the slope of
+      the string, $\partial y/\partial t$ the particle velocity.
+\item \textbf{Particle velocity} $v_p=\partial y/\partial t=-v\,\partial y/\partial x$ (towards $+x$),
+      greatest value $\omega A$; the wave velocity $v$ is set by the medium; $v_{p,\max}/v=kA\ll1$.
+\item \textbf{Sound} is a displacement wave $s$ and a pressure wave $\Delta p=-B\,\partial s/\partial x$,
+      a quarter wavelength out of step: the pressure is greatest where the displacement is zero.
+\item \textbf{Wave equation:} $\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$, from Newton's law on a
+      string element with $v^2=F_T/\mu$; solved by $f(x-vt)+g(x+vt)$.
+\item \textbf{Energy:} on a string, kinetic and potential densities are equal and greatest at the zero
+      crossings; $\bar P=\tfrac12\mu v\omega^2A^2$. Intensity $\Inten=\tfrac12\rho v\omega^2s_0^2=\Delta p_0^2/2\rho v$;
+      point source $\Inten=\bar P/4\pi r^2$, amplitude $\propto1/r$.
+\item \textbf{Decibels:} $\beta=10\log_{10}(\Inten/\Inten_0)$ with $\Inten_0=\SI{e-12}{W/m^2}$; $\times10$ in
+      intensity is $+\SI{10}{dB}$, $\times2$ is $+\SI{3}{dB}$.
+\end{itemize}
+
+\smallskip\noindent\textbf{What to carry forward.} Two results from this chapter are used everywhere that
+follows: the displacement relation $y=A\sin(kx-\omega t+\phi)$ and the wave equation. The wave equation
+handed over the string speed $\sqrt{F_T/\mu}$ almost for free; \chref{ch:wavespeed} asks the same question of
+every medium, and finds a single pattern, the square root of an elastic property over an inertial one.
+The linearity of the wave equation is what lets two waves pass through each other, the starting point of
+\chref{ch:standing}.
+
+\section{Problem Types}\label{sec:types-travelling}
+
+Each type gives the clue, the method and the trap, followed by an exam-style question with one correct
+option.
+
+\archq{Reading the wave parameters off the equation}
+{``A wave is $y=A\sin(kx-\omega t)$ with given numbers; find the speed, wavelength, frequency or greatest
+particle speed.''}
+{Match term by term: $\omega$ is the coefficient of $t$, $k$ that of $x$. Then $v=\omega/k$,
+$\lambda=2\pi/k$, $f=\omega/2\pi$, and $v_{p,\max}=\omega A$.}
+{The wave speed $\omega/k$ and the greatest particle speed $\omega A$ are different things; and $f$ is
+$\omega/2\pi$, not $\omega$.}
+{A transverse wave on a string is $y=0.03\sin(9x-450t)$ in SI units. Its wave speed and greatest particle
+speed are, respectively:}
+{\SI{50}{m/s} and \SI{13.5}{m/s}}
+{\SI{9}{m/s} and \SI{450}{m/s}}
+{\SI{50}{m/s} and \SI{50}{m/s}}
+{\SI{13.5}{m/s} and \SI{50}{m/s}\archans{A}{$v=\omega/k=450/9=\SI{50}{m/s}$;
+$v_{p,\max}=\omega A=450\times0.03=\SI{13.5}{m/s}$. Option (B) reads the coefficients themselves as speeds;
+(C) assumes the particles keep pace with the wave; (D) swaps the two speeds.}}
+
+\archq{Particle velocity from the slope}
+{``At some instant the slope of the string at a point is given; find the particle's velocity,'' or ``which
+way is this point moving?''}
+{$v_p=-v\,\partial y/\partial x$ for a wave towards $+x$ (plus sign towards $-x$). Equivalently, slide the
+snapshot slightly in the direction of travel.}
+{The particle velocity is transverse and equals $-v\times$slope, not the wave speed; and the sign flips with
+the direction of travel.}
+{A wave travels towards $+x$ at \SI{20}{m/s} along a string. At one instant, at a certain point, the slope
+$\partial y/\partial x$ is $+0.1$. The transverse velocity of the particle there is:}
+{\SI{+2}{m/s}}
+{\SI{-2}{m/s}}
+{\SI{+20}{m/s}}
+{\SI{-0.005}{m/s}\archans{B}{$v_p=-v\,\partial y/\partial x=-(20)(0.1)=\SI{-2}{m/s}$: the particle moves
+down. Option (A) drops the minus sign (correct only for a wave towards $-x$); (C) reports the wave speed;
+(D) divides the slope by the speed instead of multiplying.}}
+
+\archq{Speed and direction of a pulse}
+{``A pulse is $y=f(ax+bt)$ or $y=\text{(expression in }ax\pm bt)$; find its speed and direction.''}
+{Factor out the coefficient of $x$: $ax+bt=a(x+(b/a)t)$. The speed is $|b/a|$; same signs mean towards $-x$,
+opposite signs towards $+x$.}
+{Taking $b$ alone as the speed, or reading the direction from the sign of $t$ alone without comparing it
+with the sign of $x$.}
+{A pulse on a string is $y=\dfrac{4}{2+(3x-6t)^2}$, with $x,y$ in metres and $t$ in seconds. It travels:}
+{at \SI{2}{m/s} towards $-x$}
+{at \SI{6}{m/s} towards $+x$}
+{at \SI{2}{m/s} towards $+x$}
+{at \SI{0.5}{m/s} towards $+x$\archans{C}{$3x-6t=3(x-2t)$, a function of $x-2t$: speed \SI{2}{m/s} towards
+$+x$. Option (A) has the right speed but reverses the direction; (B) takes the coefficient of $t$ as the
+speed; (D) inverts the ratio, $a/b$.}}
+
+\archq{Phase difference between two points}
+{``Two points a distance $\Delta x$ apart on a wave of given frequency and speed: find their phase
+difference,'' or ``how far apart are points that differ in phase by $\pi/3$?''}
+{$\lambda=v/f$, then $\Delta\phi=2\pi\Delta x/\lambda$. In time at one point, $\Delta\phi=2\pi\Delta t/T$.}
+{Forgetting the $2\pi$ (quoting $\Delta x/\lambda$ as the phase in radians), or using half a wavelength for
+a phase difference of $2\pi$.}
+{A sound wave of frequency \SI{400}{Hz} travels at \SI{320}{m/s}. The phase difference between two points
+\SI{20}{cm} apart along its direction of travel is:}
+{$\pi/4$}
+{$\pi/2$}
+{$\pi$}
+{\SI{0.25}{rad}\archans{B}{$\lambda=320/400=\SI{0.80}{m}$, so $\Delta\phi=2\pi(0.20/0.80)=\pi/2$. Option (A)
+uses $\pi$ in place of $2\pi$ for a whole wavelength; (C) treats \SI{20}{cm} as half a wavelength; (D) gives
+$\Delta x/\lambda$ without the $2\pi$.}}
+
+\archq{Amplitude and intensity away from a point source}
+{``A point source; the intensity or amplitude is known at one distance; find it at another.''}
+{$\Inten\propto1/r^2$ and $\Inten\propto(\text{amplitude})^2$, so the amplitude goes as $1/r$.}
+{Applying the inverse square to the amplitude, or taking the amplitude to fall as $1/\sqrt r$ (that is a
+line source).}
+{At \SI{2}{m} from a small source radiating equally in all directions, the displacement amplitude of a sound
+wave is $s_0$. Ignoring absorption, at \SI{6}{m} it is:}
+{$s_0/9$}
+{$s_0/\sqrt3$}
+{$s_0$}
+{$s_0/3$\archans{D}{The intensity falls by $(6/2)^2=9$ and the amplitude by $\sqrt9=3$: $s_0/3$. Option (A)
+applies the inverse square to the amplitude; (B) is the line-source law; (C) forgets the spreading.}}
+
+\archq{Power on a string}
+{``The frequency, amplitude or tension of a wave on a string is changed; how does the power it carries
+change?''}
+{$\bar P=\tfrac12\mu v\omega^2A^2$ with $v=\sqrt{F_T/\mu}$: power $\propto f^2A^2$ at fixed string and
+tension, and $\propto\sqrt{F_T}$ at fixed $f$ and $A$.}
+{Taking the power to be proportional to $A$ or to $f$ rather than to their squares.}
+{The frequency of a wave on a given stretched string is doubled and its amplitude halved. The average power
+it carries:}
+{doubles}
+{halves}
+{is unchanged}
+{becomes four times as large\archans{C}{$\bar P\propto f^2A^2$: $(2)^2(\tfrac12)^2=1$, unchanged. Option (A)
+takes $\bar P\propto f^2A$; (B) takes $\bar P\propto fA^2$ ($2\times\frac14$); (D) remembers
+the $f^2$ but forgets that the amplitude also enters squared.}}
+
+\archq{Adding sound levels}
+{``Several identical sources, or a source made more intense; find the new level in decibels.''}
+{Add or scale \emph{intensities}, then convert: $\Delta\beta=10\log_{10}(\Inten_2/\Inten_1)$. $N$ equal
+sources add $10\log_{10}N$ decibels.}
+{Adding decibels as if they were intensities.}
+{One machine produces a sound level of \SI{70}{dB} at a certain point. Ten identical machines running
+together, each at the same distance, produce:}
+{\SI{700}{dB}}
+{\SI{73}{dB}}
+{\SI{77}{dB}}
+{\SI{80}{dB}\archans{D}{The intensity is ten times larger, so the level rises by $10\log_{10}10=\SI{10}{dB}$,
+to \SI{80}{dB}. Option (A) adds levels; (B) is the result for two machines; (C) adds $10\log_{10}5$, as if the
+intensity were five times larger.}}
+
+\section{Practice Problems}\label{sec:practice-travelling}
+
+The problems follow the order of the chapter and rise from routine to demanding.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:wav-types} Classify each as transverse or longitudinal, mechanical or not: (a) a pulse
+      sent along a stretched rope by flicking it sideways; (b) sound in water; (c) the first tremor to reach a
+      distant seismometer; (d) a pulse sent along a slinky by pushing its end along its length; (e) light.
+\item\label{pp:wav-liquid} Explain why a transverse mechanical wave cannot propagate through the interior
+      of a liquid, whereas a longitudinal one can.
+\item\label{pp:wav-read} A wave is given by $y=0.05\sin(10x-40t)$ in SI units. Find its amplitude,
+      wavelength, frequency, wave speed, direction of travel, and greatest particle speed.
+\item\label{pp:wav-fm} An FM station broadcasts at \SI{100}{MHz}; radio waves travel at
+      \SI{3.0e8}{m/s}. Find the wavelength. What is the frequency of a sound wave in air (\SI{343}{m/s})
+      with the same wavelength?
+\item\label{pp:wav-medium} A \SI{680}{Hz} tone passes from air (\SI{343}{m/s}) into water
+      (\SI{1480}{m/s}). Find its wavelength in each, and say which of $f$, $v$, $\lambda$ change.
+\item\label{pp:wav-write} A wave of amplitude \SI{3.0}{mm} and wavelength \SI{40}{cm} travels at
+      \SI{12}{m/s} towards $-x$. At $t=0$ the particle at $x=0$ is at $y=0$ and moving downwards. Write
+      $y(x,t)$.
+\item\label{pp:wav-phase} A wave of frequency \SI{250}{Hz} travels at \SI{300}{m/s}. (a) How far apart are
+      two points whose phases differ by $\pi/3$? (b) By how much does the phase at one point change in
+      \SI{1.0}{ms}?
+\item\label{pp:wav-which} Which of these represent a travelling wave? Give the speed and direction of each
+      that does. (a) $y=A\sin kx\cos\omega t$; (b) $y=Ae^{-(x+3t)^2}$; (c) $y=A\sin(kx^2-\omega t)$;
+      (d) $y=A\cos^2(2x-6t)$; (e) $y=\ln(x-vt)$.
+\item\label{pp:wav-vpap} For $y=0.02\sin(\pi x-50\pi t)$ in SI units, find the displacement, the particle
+      velocity and the particle acceleration at $x=\SI{0.5}{m}$, $t=\SI{0.01}{s}$.
+\item\label{pp:wav-up} At $t=0$ a wave travelling towards $-x$ has the shape $y=A\sin kx$. For
+      $0<x<\lambda$, which particles are moving upwards at that instant?
+\item\label{pp:wav-ratio} For a wave on a string, show that $v_{p,\max}/v=2\pi A/\lambda$. A wave has
+      amplitude \SI{1.0}{cm} and wavelength \SI{50}{cm}; find this ratio and the greatest slope of the string.
+\item\label{pp:wav-energyeq} Show directly from $y=A\sin(kx-\omega t)$ that the kinetic and potential
+      energies per unit length of a wave on a string are equal at every point. Where on the string are they
+      greatest?
+\item\label{pp:wav-power} A string of linear mass density \SI{0.040}{kg/m} is under a tension of
+      \SI{100}{N}. Find the average power carried by a wave of frequency \SI{40}{Hz} and amplitude
+      \SI{5.0}{mm}. What amplitude would carry twice the power at the same frequency?
+\item\label{pp:wav-siren} A siren radiates \SI{100}{W} of sound equally in all directions. At what distance
+      is its intensity \SI{1.0e-6}{W/m^2}, and what is the level there? (Ignore absorption.)
+\item\label{pp:wav-pressure} A \SI{1.0}{kHz} sound has intensity \SI{1.0e-6}{W/m^2} in air
+      ($\rho=\SI{1.20}{kg/m^3}$, $v=\SI{343}{m/s}$). Find its pressure amplitude and displacement amplitude.
+\item\label{pp:wav-db} The level of a sound rises from \SI{60}{dB} to \SI{80}{dB}. By what factors do the
+      intensity and the pressure amplitude rise?
+\end{enumerate}
+
+\subsection*{Answers}
+
+\begin{enumerate}[itemsep=2pt]
+\item (a) transverse, mechanical; (b) longitudinal, mechanical; (c) the P-wave, longitudinal, mechanical;
+      (d) longitudinal, mechanical; (e) transverse, not mechanical (no medium needed).
+\item A transverse wave needs a restoring force against a sideways (shear) displacement. A liquid has zero
+      shear modulus: its layers slide freely, so a sideways-displaced layer is not pulled back and the
+      disturbance is not passed on. A liquid does resist compression (non-zero bulk modulus), so longitudinal
+      waves travel.
+\item $A=\SI{0.05}{m}$; $\lambda=2\pi/10=\SI{0.628}{m}$; $f=40/2\pi=\SI{6.37}{Hz}$; $v=\omega/k=\SI{4}{m/s}$;
+      towards $+x$ (opposite signs); $v_{p,\max}=\omega A=\SI{2}{m/s}$.
+\item $\lambda=c/f=\SI{3.0}{m}$; $f=343/3.0=\SI{114}{Hz}$, a low note.
+\item $\lambda_{\text{air}}=343/680=\SI{0.504}{m}$, $\lambda_{\text{water}}=1480/680=\SI{2.18}{m}$; $f$ is
+      unchanged, $v$ and $\lambda$ rise by the same factor, 4.3.
+\item $k=2\pi/0.40=5\pi$ \si{rad/m}, $f=12/0.40=\SI{30}{Hz}$, $\omega=60\pi$ \si{rad/s}; towards $-x$:
+      $y=A\sin(kx+\omega t+\phi)$; $y(0,0)=0$ and $\partial y/\partial t=A\omega\cos\phi<0$ give $\phi=\pi$:
+      $y=-(\SI{3.0e-3}{m})\sin(5\pi x+60\pi t)$.
+\item $\lambda=\SI{1.2}{m}$. (a) $\Delta x=\lambda/6=\SI{0.20}{m}$. (b) $\omega\Delta t=2\pi(250)(10^{-3})=\pi/2$.
+\item (a) No: a standing wave (\chref{ch:standing}). (b) Yes: \SI{3}{m/s} towards $-x$. (c) No: the phase is
+      not a function of $x-vt$. (d) Yes: \SI{3}{m/s} towards $+x$ (a function of $2(x-3t)$; it oscillates
+      about $A/2$). (e) No: undefined for $x\le vt$.
+\item Phase $=0.5\pi-0.5\pi=0$: $y=0$, $v_p=-\omega A=-50\pi(0.02)=\SI{-3.1}{m/s}$, $a_p=-\omega^2y=0$.
+\item Towards $-x$, $v_p=+v\,\partial y/\partial x=vkA\cos kx$, positive for $0<x<\lambda/4$ and
+      $3\lambda/4<x<\lambda$.
+\item $v_{p,\max}/v=\omega A/(\omega/k)=kA=2\pi A/\lambda$; $=2\pi(1.0/50)=0.13$, which is also the greatest
+      slope.
+\item $\tfrac12\mu(\partial y/\partial t)^2=\tfrac12\mu\omega^2A^2\cos^2\varphi$ and
+      $\tfrac12F_T(\partial y/\partial x)^2=\tfrac12F_Tk^2A^2\cos^2\varphi$; equal because $F_Tk^2=\mu v^2k^2=\mu\omega^2$.
+      Greatest where $\cos^2\varphi=1$, at the zero crossings.
+\item $v=\sqrt{100/0.040}=\SI{50}{m/s}$; $\bar P=\tfrac12(0.040)(50)(80\pi)^2(0.0050)^2=\SI{1.6}{W}$;
+      $A\sqrt2=\SI{7.1}{mm}$.
+\item $r=\sqrt{\bar P/4\pi\Inten}=\sqrt{100/(4\pi\times10^{-6})}=\SI{2.8}{km}$; $\beta=\SI{60}{dB}$.
+\item $\Delta p_0=\sqrt{2\rho v\Inten}=\SI{2.9e-2}{Pa}$; $s_0=\Delta p_0/\rho v\omega=\SI{1.1e-8}{m}$.
+\item Intensity $\times100$; pressure amplitude $\times10$ (since $\Inten\propto\Delta p_0^2$).
+\end{enumerate}
+
+\section{Challenge Problems}\label{sec:challenge-travelling}
+
+These need several ideas from the chapter together; full solutions follow each.
+
+\begin{challengebox}{When is a wave ``small''?}\label{chal:wav-small}
+The wave equation used $\sin\theta\approx\tan\theta$ for the slope angle $\theta$ of the string. (a) Show that
+the greatest slope of $y=A\sin(kx-\omega t)$ is $kA$, and find the greatest angle for $A=\SI{1.0}{cm}$ and
+$\lambda=\SI{10}{cm}$. (b) By what percentage does $\sin\theta$ differ from $\tan\theta$ there? (c) By how much
+does a piece of string lengthen at that point, as a fraction of its length? Comment on whether the tension
+can be treated as constant.
+\challengeans{(a) $\partial y/\partial x=kA\cos(kx-\omega t)$, greatest value $kA=2\pi(1.0)/10=0.63$, so
+$\theta_{\max}=\tan^{-1}0.63=32^\circ$. (b) $\sin32.1^\circ=0.53$ against $\tan32.1^\circ=0.63$: $\sin\theta$ is
+$15\%$ smaller, so the transverse force is overestimated by about $18\%$ relative to the true value. (c) The
+length grows by the factor $\sqrt{1+0.63^2}=1.18$, an $18\%$ stretch; even the binomial estimate
+$\tfrac12(0.63)^2=0.20$ shows a large strain. Such a stretch would raise the tension of any real string
+considerably, so neither the constant-tension assumption nor the wave equation holds. The treatment is good
+when $kA\lesssim0.1$, that is, $A\lesssim\lambda/60$: for $kA=0.1$ the two functions differ by $0.5\%$.}
+\end{challengebox}
+
+\begin{challengebox}{The energy in a pulse}\label{chal:wav-gauss}
+A pulse $y=A\exp[-(x-vt)^2/a^2]$ runs along a string of tension $F_T$ and linear mass density $\mu$.
+(a) Show that it satisfies the wave equation if $v=\sqrt{F_T/\mu}$. (b) Find its total energy. (c) How does the
+energy change if the pulse is made half as wide with the same height? Explain physically.
+\challengeans{(a) It is a function of $u=x-vt$ only, so d'Alembert's argument applies: $\partial^2y/\partial t^2
+=v^2f''(u)$ and $\partial^2y/\partial x^2=f''(u)$. (b) Kinetic and potential densities are equal (both
+$\tfrac12F_T(\partial y/\partial x)^2$), so the energy per unit length is $F_T(\partial y/\partial x)^2$, with
+$\partial y/\partial x=-(2u/a^2)y$. Then
+$E=F_T\dfrac{4A^2}{a^4}\displaystyle\int_{-\infty}^{\infty}u^2e^{-2u^2/a^2}\,du$. With the Gaussian integral of
+the Foundations (Section~\ref{sec:averages}), $\int u^2e^{-cu^2}du=\tfrac12\sqrt{\pi/c^3}$ with $c=2/a^2$, the
+integral is $\tfrac12\sqrt\pi\,a^3/(2\sqrt2)$, so $E=F_TA^2\sqrt{\pi/2}\,/a$. (c) $E\propto1/a$: halving the
+width doubles the energy. A narrower pulse of the same height has steeper sides, so the string is more
+stretched and moves faster as it passes; energy depends on slopes and speeds, not on height alone.}
+\end{challengebox}
+
+\begin{challengebox}{A point source and a line source}\label{chal:wav-line}
+(a) A long straight road carries steady traffic, which radiates sound power $P_\ell$ per metre of road
+equally in all directions perpendicular to it. Show that the intensity at a distance $r$ is
+$P_\ell/(2\pi r)$, and find how the amplitude depends on $r$. (b) By how many decibels does the level fall
+when the distance is doubled, for the road and for a single car (a point source)? (c) A house is
+\SI{20}{m} from the road and the level there is \SI{70}{dB}. How far away must it be for \SI{60}{dB}, for
+each model?
+\challengeans{(a) The power from a length $\ell$ of road crosses a cylinder of radius $r$ and area
+$2\pi r\ell$: $\Inten=P_\ell\ell/(2\pi r\ell)=P_\ell/(2\pi r)$. Since $\Inten\propto(\text{amplitude})^2$, the
+amplitude goes as $1/\sqrt r$. (b) Road: $10\log_{10}2=\SI{3.0}{dB}$ per doubling. Car: $10\log_{10}4=\SI{6.0}{dB}$.
+(c) A fall of \SI{10}{dB} is a factor of ten in intensity. Road: $r\to10r=\SI{200}{m}$. Point source:
+$r\to\sqrt{10}\,r=\SI{63}{m}$. This is why moving away from a highway helps so much less than moving away from
+a single noisy machine. (Real roads are finite, so far enough away, beyond a distance comparable with the
+road's length, they behave as point sources.)}
+\end{challengebox}

@@ -1,0 +1,31 @@
+% sys_torsion: a torsional pendulum (Vol V Ch 2, fig:sys-torsion)
+% A disc (radius 2.0 cm, drawn in perspective with y-squash \persp = 0.25) hangs from a thin
+% wire clamped at the top.  A mark on the disc (ink radius) has been turned through
+% theta = 50 deg from its rest position (grey radius), anticlockwise seen from above
+% (polar angle phi from -90 to -40 deg on the ellipse).  The twisted wire exerts the
+% restoring torque -kappa theta, clockwise seen from above (the arc above the disc runs
+% from phi = -25 to phi = -155 deg, i.e. towards decreasing phi).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{2.0}\def\th{50}
+  % clamp
+  \fill[cRock] (-0.8,3.2) rectangle (0.8,3.4);
+  \draw[outline] (-0.8,3.2) -- (0.8,3.2);
+  % wire
+  \draw[cInk,thin line] (0,3.2) -- (0,0);
+  \node[anchor=west] at (0.08,2.6) {wire};
+  % disc: rim thickness 0.18 cm, then the top face
+  \fill[cBlock!80!cSteel] (-\R,0) -- (-\R,-0.18) arc[start angle=180,end angle=360,x radius=\R,y radius=\persp*\R] -- (\R,0) -- cycle;
+  \draw[cSteel,thin line] (-\R,0) -- (-\R,-0.18) arc[start angle=180,end angle=360,x radius=\R,y radius=\persp*\R] -- (\R,0);
+  \draw[body] (0,0) ellipse[x radius=\R,y radius=\persp*\R];
+  % rest position of the mark and the turned mark
+  \draw[construction,cSteel,hidden] (0,0) -- ({\R*cos(-90)},{\persp*\R*sin(-90)});
+  \draw[construction,cInk] (0,0) -- ({\R*cos(-90+\th)},{\persp*\R*sin(-90+\th)});
+  \draw[construction,cInk,dash pattern=on 1.5pt off 1pt] plot[domain=-90:{-90+\th},samples=20,variable=\p] ({\R*cos(\p)},{\persp*\R*sin(\p)});
+  \node[anchor=north,inner sep=2pt] at ({\R*cos(-90+\th/2)},{\persp*\R*sin(-90+\th/2)-0.18}) {$\theta$};
+  \fill[cInk] (0,0) circle[radius=0.04];
+  % restoring torque, clockwise seen from above
+  \draw[rotation,cCrim,construction,-bookhead] plot[domain=-25:-155,samples=30,variable=\p]
+    ({0.55*cos(\p)},{1.0+0.55*\persp*sin(\p)});
+  \node[anchor=west,text=cCrim] at (0.62,1.0) {restoring torque $-\kappa\theta$};
+  \node[anchor=west] at (\R+0.1,0) {disc, moment of inertia $I$};
+\end{tikzpicture}

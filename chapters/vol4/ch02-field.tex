@@ -1,0 +1,1251 @@
+\ncertchapter{2}{The Electric Field}\chlabel{ch:efield}
+
+Coulomb's law answers the question ``what force does charge $q_1$ exert on charge $q_2$?'' It says nothing
+about what happens in the empty space between them. Does $q_1$ reach across the gap and act on $q_2$
+directly, at once, however far away it is? Or does $q_1$ change the space around it, so that $q_2$ simply
+responds to the condition of space where it happens to be? For charges at rest the two pictures give the
+same forces, and \chref{ch:charge} could ignore the question. For charges that move, they do not, and the
+second picture turns out to be the right one. The condition of space that a charge creates is the
+\emph{electric field}, and it is the central idea of this whole volume.
+
+The field is not new in kind. \chref{ch:gravitation} described the Earth's gravity as a field, a
+force per unit mass attached to every point of space. The electric field is built the same way, with charge in
+place of mass. What is new is how much can be done with it: the field of any arrangement of charges can be
+drawn as a map of lines, computed for a rod, a ring or a disc by adding up small pieces, and used to predict
+how a charged particle or a molecule will move.
+
+\begin{motivbox}{What this chapter does}
+It explains why a field is needed, defines the electric field $\vE$ with a small test charge, finds the field
+of a point charge and, by superposition, of any set of charges, and introduces field lines, computing the
+line patterns of a single charge, a dipole, two like charges and an unequal pair. It finds the field of the
+electric dipole, the most important arrangement of charge after the point charge, and then the fields of
+continuous distributions (rod, ring, arc, disc, infinite line and sheet) by integration, using the
+summation technique of \chref{ch:toolkit} (Section~\ref{sec:f-sum}). It closes with two things a field does:
+it turns a dipole, and it accelerates a charged particle along a parabola, exactly as gravity does a
+projectile (\chref{ch:projectiles}). \chref{ch:gauss} then finds a much quicker route to the field of
+symmetric charge distributions, and \chref{ch:potential} describes the same field by a single number at each
+point.
+\end{motivbox}
+
+\section{Why a Field?}\label{sec:field-why}
+
+Newton was uneasy about his own law of gravity. It said that the Sun pulls the Earth across
+\num{150} million kilometres of empty space, instantly, with nothing in between to carry the pull. He
+called the idea of action at a distance ``so great an absurdity'' that no one competent in philosophy could
+believe it, but he could offer nothing better. Coulomb's law, written as a force between two charges, has
+exactly the same form and raises exactly the same question.
+
+Michael Faraday, in the 1830s and 1840s, proposed the answer that physics now accepts. A charge does not act
+on distant charges directly. It fills the space around itself with a \emph{field}, a condition present at
+every point whether or not anything is there to feel it, and a second charge responds to the field
+\emph{at its own location}. The force on $q_2$ is then a local matter between $q_2$ and the field where
+$q_2$ is. Faraday pictured the field as lines of force running through space, and the picture survives as
+the field lines of Section~\ref{sec:fieldlines}.
+
+For charges at rest this looks like a change of words. Three facts show that it is more.
+\begin{itemize}
+\item \textbf{The field takes time to change.} Move a charge suddenly, and a charge a metre away does not feel
+      the change for about three nanoseconds: the news travels outwards at the speed of light. During that
+      time the force on the distant charge is not given by Coulomb's law with the new positions; it is given
+      by the field that is actually present at the distant charge. Action at a distance has no way to describe
+      this delay. \chref{ch:emwaves} shows that the travelling disturbance is light itself.
+\item \textbf{The field carries energy and momentum.} A radio wave carries energy from a transmitter to a
+      receiver through empty space, and sunlight pushes on what it falls on. That energy, while it is on its
+      way, belongs to the field and to nothing else. \chref{ch:capacitance} finds how much energy an electric
+      field stores in each cubic metre.
+\item \textbf{The field is the natural description.} It is far easier to describe what a charged object does
+      to the space around it once, and then find the force on any charge placed anywhere, than to redo the
+      sum of Coulomb forces for every new charge.
+\end{itemize}
+
+\section{The Electric Field}\label{sec:field-def}
+
+To make the field a quantity we can measure, we need a probe. The natural probe is a small charge placed
+at the point of interest, and the natural measure is the force on it per unit charge.
+
+\begin{defbox}{Electric field}
+The \emph{electric field} $\vE$ at a point is the electric force per unit charge on a small positive test
+charge $q_0$ placed at that point, the other charges being held in place:
+\[
+\vE=\frac{\vF}{q_0}.
+\]
+$\vE$ is a \emph{vector} defined at every point of space; its SI unit is the newton per coulomb
+(\si{N/C}). Once $\vE$ is known at a point, the force on \emph{any} charge $q$ placed there is
+\begin{equation}\label{eq:ef-force}
+\vF=q\vE,
+\end{equation}
+along $\vE$ for positive $q$ and opposite to $\vE$ for negative $q$.
+\end{defbox}
+
+\chref{ch:potential} will show that \si{N/C} is the same as the volt per metre, \si{V/m}, the unit used more
+often in practice. The definition mirrors the gravitational field of \chref{ch:gravitation}, $\vc{E}_g=\vF/m$:
+divide the force by the property of the probe that the force is proportional to.
+
+\why{Why must the test charge be small? Because a large one would change the very field it is meant to measure.
+Every charge pushes on every other, so a test charge placed near a charged metal sphere pushes the sphere's
+free charge around (Figure~\ref{fig:ef-test-charge}). A large positive test charge drives the sphere's
+positive charge to the far side, and it then measures a weaker field than was there before it arrived. A
+small enough test charge disturbs nothing measurably. Strictly, $\vE$ is the limit of $\vF/q_0$ as
+$q_0\to0$. Since charge is quantised, the limit cannot really be taken below $e$; in practice ``small'' means
+small enough that the source charges do not move noticeably.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_test_charge}
+\figcaption{fig:ef-test-charge}{Measuring a field. (a) A small test charge $q_0$ feels a force $\vF$, and the
+field is $\vE=\vF/q_0$, in the direction of $\vF$. (b) A large test charge near a conductor pushes the
+conductor's free charge to the far side, so the field it measures is not the field that was there without
+it. The test charge must be small enough not to disturb its sources.}
+\end{figure}
+
+\begin{trapbox}{The field is not the force}
+$\vE$ is a property of a point in space, set up by the \emph{source} charges; $\vF=q\vE$ is the force on a
+particular charge placed there. The field exists whether or not any charge is present to feel it, and it does
+not depend on $q$. Two more traps: the force on a negative charge is \emph{opposite} to $\vE$; and the field
+that acts on a charge is the field of all the \emph{other} charges, never its own (a point charge exerts no
+force on itself).
+\end{trapbox}
+
+\subsection{The field of a point charge}
+
+The simplest source is a single point charge $q$. Put a test charge $q_0$ at distance $r$ from it. Coulomb's
+law in vector form (\chref{ch:charge}, equation~\eqref{eq:coulomb-vec}) gives the force on $q_0$, and
+dividing by $q_0$ leaves something that depends only on $q$ and on the position.
+
+\begin{keybox}{Field of a point charge}
+A point charge $q$ at the origin produces at position $\vr$ the field
+\begin{equation}\label{eq:ef-point}
+\vE=\frac{1}{4\pi\varepsilon_0}\,\frac{q}{r^2}\,\uhat{r},\qquad E=\frac{1}{4\pi\varepsilon_0}\,\frac{|q|}{r^2},
+\end{equation}
+where $\uhat{r}=\vr/r$ points from the charge to the point. For $q>0$ the field points radially away from the
+charge; for $q<0$ it points radially towards it. Its strength falls as $1/r^2$ and is the same in every
+direction at a given distance.
+\end{keybox}
+
+Figure~\ref{fig:ef-point-vectors} draws this field as arrows at a few points. Every arrow points straight
+out from the charge, and the arrows at twice the distance are a quarter as long.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_point_vectors}
+\figcaption{fig:ef-point-vectors}{The field of a positive point charge drawn as arrows, each starting at the
+point where the field is evaluated. The field points radially outwards everywhere, and at twice the distance
+it is a quarter as strong, by the inverse-square law.}
+\end{figure}
+
+\subsection{Many charges: superposition of fields}
+
+Because Coulomb forces superpose (\chref{ch:charge}, Section~\ref{sec:superposition}), so do fields. The
+force on $q_0$ from many charges is the vector sum of the separate forces; dividing every term by $q_0$
+gives the same statement for fields.
+
+\begin{keybox}{Superposition of fields}
+The field of point charges $q_1,q_2,\dots,q_N$ at positions $\vr_1,\dots,\vr_N$ is the vector sum of their
+separate fields:
+\begin{equation}\label{eq:ef-superposition}
+\vE(\vr)=\sum_{i=1}^{N}\frac{1}{4\pi\varepsilon_0}\,\frac{q_i\,(\vr-\vr_i)}{|\vr-\vr_i|^{3}}.
+\end{equation}
+\end{keybox}
+
+\begin{exbox}{The field of two charges, and where it vanishes}\label{ex:ef-two-charges}
+A charge $q_1=\SI{+4.0}{\micro\coulomb}$ sits at the origin and $q_2=\SI{-1.0}{\micro\coulomb}$ at
+$x=\SI{0.30}{m}$. Find (a) the field at the midpoint, (b) the point on the $x$ axis where the field is zero.
+
+\stepn{1} \textbf{Midpoint.} Each charge is \SI{0.15}{m} away. The field of $q_1$ points away from it, along
+$+x$; the field of $q_2$ points towards it, also along $+x$. They add:
+\[
+E=\frac{9.0\times10^{9}\,(4.0+1.0)\times10^{-6}}{(0.15)^2}=\SI{2.0e6}{N/C},\quad\text{along }+x.
+\]
+
+\stepn{2} \textbf{Where can the field vanish?} Between the charges both fields point along $+x$ and cannot
+cancel. To the left of $q_1$ the larger, nearer charge always wins. Only to the right of $q_2$, beyond the
+smaller charge, can the two fields be equal and opposite.
+
+\stepn{3} \textbf{Solve.} At distance $s$ beyond $q_2$: $\dfrac{4.0}{(0.30+s)^2}=\dfrac{1.0}{s^2}$, so
+$0.30+s=2s$ and $s=\SI{0.30}{m}$: the field is zero at $x=\SI{0.60}{m}$.
+
+\stepn{4} \textbf{Check.} At $x=0.60$: $4.0/(0.60)^2=11.1$ and $1.0/(0.30)^2=11.1$ (both in units of
+$10^{-6}/4\pi\varepsilon_0$). A charge placed there feels no force; it is a point of zero force of the kind found
+in \chref{ch:charge}, now described as a property of space. \ans{(a) \SI{2.0e6}{N/C} along $+x$; (b) $x=\SI{0.60}{m}$}
+\end{exbox}
+
+\begin{exbox}{The field at the centre of a square}\label{ex:ef-square-centre}
+Charges $+q$, $+q$, $-q$, $-q$ sit at the corners of a square of side $a$, the two positive charges on one
+side. Find the field at the centre.
+
+\stepn{1} \textbf{Pair the charges across the diagonals} (Figure~\ref{fig:ef-square-centre}). Each corner is
+$a/\sqrt2$ from the centre, so each
+charge alone gives a field of size $E_0=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{a^2/2}=\dfrac{2q}{4\pi\varepsilon_0a^2}$.
+Each diagonal joins a $+q$ to a $-q$. At the centre the field of the $+q$ points away from it, along the
+diagonal towards the $-q$; the field of the $-q$ points towards it, the same way. So each diagonal gives
+$2E_0$ directed from its $+q$ corner to its $-q$ corner.
+
+\stepn{2} \textbf{Add the two diagonals.} The diagonals are perpendicular, so the total is
+$\sqrt2\times2E_0=2\sqrt2E_0=\dfrac{4\sqrt2\,q}{4\pi\varepsilon_0a^2}$. By symmetry it points perpendicular to the
+side joining the two positive charges, from that side towards the negative pair.
+\ans{$\dfrac{4\sqrt2\,q}{4\pi\varepsilon_0a^2}$, from the $+$ side towards the $-$ side}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_square_centre}
+\figcaption{fig:ef-square-centre}{The field at the centre of a square with $+q,+q$ on one side and $-q,-q$ on the
+other. Along each diagonal the $+q$ pushes and the $-q$ pulls the same way, giving $2E_0$ towards the $-q$ corner.
+The two diagonal fields are at right angles, and their sum points straight from the positive side to the negative
+side.}
+\end{figure}
+
+How large are real fields? Table~\ref{tab:ef-strengths} lists some, from the gentle field near the ground to
+the field at the surface of a nucleus. The field that makes dry air conduct, about \SI{3e6}{N/C}, sets the
+practical limit for fields in air: above it, sparks fly.
+
+\begin{tablebox}{Some electric field strengths}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lr@{}}\toprule
+\textbf{Situation} & $E$ (\si{N/C})\\\midrule
+inside a copper wire carrying a household current & about $10^{-1}$\\
+near the ground in fair weather (pointing down) & $10^{2}$\\
+near a rubbed comb, a few centimetres away & $10^{3}$ to $10^{5}$\\
+breakdown of dry air (sparks, lightning) & $3\times10^{6}$\\
+across a cell membrane & $10^{7}$\\
+at the electron's distance in a hydrogen atom & $5\times10^{11}$\\
+at the surface of a uranium nucleus & $2\times10^{21}$\\\bottomrule
+\end{tabular}\label{tab:ef-strengths}
+\end{tablebox}
+
+\begin{exbox}{An electron in a modest field}\label{ex:ef-electron-accel}
+Find the force on an electron in a field of \SI{1.0e4}{N/C}, its acceleration, and the ratio of the
+acceleration to $g$. ($m_e=\SI{9.1e-31}{kg}$.)
+
+\stepn{1} $F=eE=(1.6\times10^{-19})(1.0\times10^{4})=\SI{1.6e-15}{N}$, opposite to $\vE$.
+
+\stepn{2} $a=F/m_e=1.6\times10^{-15}/9.1\times10^{-31}=\SI{1.8e15}{m/s^2}$.
+
+\stepn{3} $a/g=1.8\times10^{14}$. Gravity on an electron is utterly negligible in any field worth the name,
+which is why it is ignored throughout Section~\ref{sec:charge-motion}. For a dust grain or an oil drop
+(Millikan's experiment, \chref{ch:charge}) the two can be comparable. \ans{\SI{1.6e-15}{N}; \SI{1.8e15}{m/s^2}}
+\end{exbox}
+
+\section{Field Lines}\label{sec:fieldlines}
+
+A table of arrows is a clumsy way to describe a field that has a value at every point of space. Faraday's
+lines of force give a picture of the whole field at a glance. The general idea of a field line belongs to
+any vector field and is set out in \chref{ch:toolkit} (Section~\ref{sec:f-fieldlines}); here are the rules
+for the electric field.
+
+\begin{keybox}{Rules for electric field lines}
+\begin{enumerate}[itemsep=1pt]
+\item At every point, the field line through it is \emph{tangent} to $\vE$ there, and its arrow shows the
+      direction of $\vE$.
+\item Lines are drawn so that the number crossing unit area, placed perpendicular to the lines, is
+      proportional to the field strength: where lines crowd together the field is strong, where they spread
+      apart it is weak.
+\item Lines start on positive charges and end on negative charges (or come from or go to infinity). The
+      number leaving or arriving at a charge is proportional to its magnitude.
+\item Lines never cross, and in an electrostatic field they never form closed loops.
+\end{enumerate}
+\end{keybox}
+
+Rule 1 is the definition of a field line (Figure~\ref{fig:ef-line-tangent}a). Rule 4 follows from it: at a
+crossing the field would have two directions at one point, which is impossible for a single vector
+(Figure~\ref{fig:ef-line-tangent}b). The one exception is a point where $\vE=\vc0$: there the field has no
+direction, and lines can meet or stop. That electrostatic lines never close on themselves follows from a
+result of \chref{ch:potential}, that the electrostatic force is conservative: a charge carried once round a
+closed line, always pushed forwards by the field, would gain energy for nothing.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_line_tangent}
+\figcaption{fig:ef-line-tangent}{(a) A field line of a small dipole, computed from its closed form. At
+every point $\vE$ is tangent to the line; the arrows show direction only, not strength. (b) If two lines
+crossed, the field at the crossing would point in two directions at once, so field lines cannot cross.}
+\end{figure}
+
+\begin{derivbox}{Why line density can represent field strength}
+Rule 2 is not automatically possible: the lines must be drawable so that their density follows $E$
+everywhere at once. For a point charge, draw $N$ lines leaving it equally in all directions. At distance $r$
+they pass through a sphere of area $4\pi r^2$, so the number per unit area is
+\[
+\frac{N}{4\pi r^2}\propto\frac{1}{r^2},
+\]
+falling off exactly as the field does. The lines are continuous (none start or stop in empty space), and the
+density works out right at every distance, \emph{because} the field is an inverse square. For a force law
+$1/r^{2.1}$ the density would fall more slowly than the field and the picture would fail. By superposition,
+the same holds for any collection of charges. This connection between counting lines and the inverse-square
+law is the seed of Gauss's law, \chref{ch:gauss}.
+\end{derivbox}
+
+The single point charge (Figure~\ref{fig:ef-lines-single}) gives the simplest pattern: straight lines
+radiating outwards from a positive charge and inwards to a negative one. The patterns for two charges are
+richer. They cannot be sketched reliably by hand, so the following three are computed: starting at many
+points around each positive charge, a short step is taken along the direction of $\vE$, $\vE$ is recomputed
+from equation~\eqref{eq:ef-superposition}, and the step repeated, thousands of times, until the line reaches
+a negative charge or leaves the picture. (The steps use a standard accurate scheme, the fourth-order
+Runge--Kutta method, which samples the field four times per step.)
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_lines_single}
+\figcaption{fig:ef-lines-single}{Field lines of a single point charge are straight rays: outward from a
+positive charge (a), inward to a negative one (b). In space the lines spread over spheres of area $4\pi r^2$,
+so their density falls as $1/r^2$, just like $E$.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_lines_dipole}
+\figcaption{fig:ef-lines-dipole}{Computed field lines of a dipole, equal and opposite charges $+q$ and $-q$.
+Every line that leaves $+q$ ends on $-q$, some after a wide loop outside the picture. Between the charges the
+lines crowd together (strong field, pointing from $+$ to $-$); on the perpendicular bisector the field is
+everywhere parallel to the line joining the charges.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}\centering
+\tikzfig{ef_lines_like}
+\figcaption{fig:ef-lines-like}{Two equal positive charges. Lines from each are pushed away from the other;
+none join them. Midway between the charges the field is zero, and no line passes through that point.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\tikzfig{ef_lines_2q}
+\figcaption{fig:ef-lines-2q}{Charges $+2q$ and $-q$. Twice as many lines leave $+2q$ as could end on $-q$:
+half of them end there and the other half escape to infinity. Far away the pattern looks like that of a
+single charge $+q$.}
+\end{minipage}
+\end{figure}
+
+Three features of these computed pictures are worth reading carefully. In the dipole
+(Figure~\ref{fig:ef-lines-dipole}) every line from $+q$ ends on $-q$, because the total charge is zero and,
+far away, the field dies off faster than that of a single charge (Section~\ref{sec:dipole-field} finds how
+much faster). For two like charges (Figure~\ref{fig:ef-lines-like}) the field is zero midway between them,
+a \emph{neutral point}, and the lines from each charge are deflected away from it as if they repelled. For
+$+2q$ and $-q$ (Figure~\ref{fig:ef-lines-2q}) the line count tells the story: of the lines leaving $+2q$, half
+end on $-q$, and the rest leave for infinity, as if from a single net charge $+q$. The neutral point of this
+pair lies on the axis beyond $-q$, at $5.8$ times the half-separation, outside the picture.
+
+\begin{trapbox}{Field lines are not paths}
+A field line shows the direction of the force on a charge, and so of its \emph{acceleration}, not of its
+velocity. A charged particle released from rest starts off along the line through its starting point, but
+as soon as it is moving, its inertia carries it off the line wherever the line curves. Only along straight
+lines (as in a uniform field, or the radial field of a point charge) does a particle released from rest
+follow a field line. Field lines are also not physical objects: the field exists between the lines too,
+and the number of lines drawn is a choice.
+\end{trapbox}
+
+The plane drawings above have one honest limitation. A field line picture in a plane is a slice through a
+three-dimensional pattern, and lines started at equal angles in the plane are not the same as lines
+started evenly over a sphere. The spacing of lines in a plane drawing therefore shows the field strength only
+roughly; rule 2 holds exactly for lines in space.
+
+\section{The Electric Dipole}\label{sec:dipole-field}
+
+After the single point charge, the most important charge arrangement is a pair of equal and opposite
+charges. A water molecule is one: its oxygen end is slightly negative and its hydrogen end slightly positive.
+So is a hydrogen chloride molecule, and so is any neutral atom pulled out of shape by an external field. Radio
+antennas behave like dipoles whose charges swing back and forth. The dipole is the first approximation to
+the field of \emph{any} neutral body whose charges are not perfectly centred, and it reappears in
+\chref{ch:potential}, \chref{ch:capacitance} and, in magnetic form, in \chref{ch:magsources}.
+
+\begin{defbox}{Electric dipole and dipole moment}
+An \emph{electric dipole} is a pair of charges $+q$ and $-q$ a distance $2a$ apart. Its \emph{electric dipole
+moment} is the vector
+\[
+\vp=q\,(2a)\,\uhat{d},
+\]
+where $\uhat{d}$ is the unit vector pointing \emph{from $-q$ to $+q$}. Its magnitude $p=2qa$ is measured in
+coulomb metres (\si{C.m}). The line through the two charges is the dipole's \emph{axis}; the plane through the
+centre perpendicular to the axis is its \emph{equatorial plane}.
+\end{defbox}
+
+The direction convention, from negative to positive, is opposite to the direction of the field between the
+charges; it is chosen so that formulas for the torque and energy come out with simple signs.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_dipole_geom}
+\figcaption{fig:ef-dipole-geom}{The field of a dipole at an axial point $P$ and an equatorial point $Q$. At
+$P$ the nearer charge $+q$ wins and the field points along $\vp$. At $Q$ the two fields are equal in size, their
+components along the bisector cancel, and the field points opposite to $\vp$.}
+\end{figure}
+
+\begin{derivbox}{Field on the axis and on the equator}
+Place $-q$ at $x=-a$ and $+q$ at $x=+a$, so that $\vp$ points along $+x$ (Figure~\ref{fig:ef-dipole-geom}).
+
+\emph{On the axis}, at $P$, a distance $z>a$ from the centre on the side of $+q$. The field of $+q$ points
+along $+x$ with magnitude $q/[4\pi\varepsilon_0(z-a)^2]$; the field of $-q$ points along $-x$ (towards $-q$) with
+magnitude $q/[4\pi\varepsilon_0(z+a)^2]$. The nearer charge wins:
+\[
+E_{\text{axis}}=\frac{q}{4\pi\varepsilon_0}\left[\frac{1}{(z-a)^2}-\frac{1}{(z+a)^2}\right]
+=\frac{q}{4\pi\varepsilon_0}\,\frac{4az}{(z^2-a^2)^2}
+=\frac{1}{4\pi\varepsilon_0}\,\frac{2pz}{(z^2-a^2)^2},
+\]
+along $+x$, the direction of $\vp$. (The algebra: $(z+a)^2-(z-a)^2=4az$.)
+
+\emph{On the equator}, at $Q$, a distance $y$ from the centre. Both charges are $\sqrt{y^2+a^2}$ away, so their
+fields have the same magnitude $q/[4\pi\varepsilon_0(y^2+a^2)]$. The field of $+q$ points away from $+q$ and
+that of $-q$ towards $-q$; their components along the $y$ axis cancel, and their $x$ components both point along
+$-x$, each equal to the magnitude times $a/\sqrt{y^2+a^2}$. So
+\[
+E_{\text{equator}}=2\cdot\frac{q}{4\pi\varepsilon_0(y^2+a^2)}\cdot\frac{a}{\sqrt{y^2+a^2}}
+=\frac{1}{4\pi\varepsilon_0}\,\frac{p}{(y^2+a^2)^{3/2}},
+\]
+along $-x$, opposite to $\vp$.
+\end{derivbox}
+
+\subsection{The ideal dipole: far away}
+
+Most dipoles of interest are tiny compared with the distances at which their fields are felt: a molecule is
+a fraction of a nanometre long. Far away, $z\gg a$ and $y\gg a$, the $a^2$ terms in the denominators are
+negligible, and the results simplify.
+
+\begin{keybox}{Field of a dipole far away}
+At distances $r$ large compared with the separation $2a$,
+\begin{equation}\label{eq:ef-dipole-far}
+\vE_{\text{axis}}=\frac{1}{4\pi\varepsilon_0}\,\frac{2\vp}{r^3},\qquad
+\vE_{\text{equator}}=-\frac{1}{4\pi\varepsilon_0}\,\frac{\vp}{r^3}.
+\end{equation}
+At the same distance the axial field is twice the equatorial one, and both fall as $1/r^3$. A dipole
+with $q\to\infty$ and $a\to0$ at fixed $p$ (an \emph{ideal} or point dipole) has exactly these fields at every
+distance.
+\end{keybox}
+
+Why $1/r^3$ and not $1/r^2$? Seen from far away the two charges are almost on top of each other, and their
+fields almost cancel; what survives is the small difference caused by one charge being slightly nearer. That
+difference is the rate of change of $1/r^2$ multiplied by the separation, $\sim(2a)\times2/r^3$, so it falls one
+power faster. A neutral body's field always falls faster than $1/r^2$, which is why neutral molecules interact
+only weakly at a distance.
+
+Figure~\ref{fig:ef-dipole-plot} shows how good the far-field formulas are. On the axis the exact field
+exceeds the approximation by the factor $1/(1-a^2/z^2)^2$; on the equator it falls short by the factor
+$(1+a^2/y^2)^{-3/2}$. At ten times the half-separation the errors are $2$ and $1.5$ percent.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_dipole_plot}
+\figcaption{fig:ef-dipole-plot}{The exact field of a dipole divided by the far-field formula, on the axis
+(above $1$) and on the equator (below $1$). Both ratios approach $1$ within a few percent once the distance is
+about ten times the half-separation $a$: a dipole looks ideal from far enough away.}
+\end{figure}
+
+\begin{remarkbox}{The field at any point}
+The two special directions give the field everywhere, by a neat use of superposition. Put an ideal dipole at
+the origin and a point $P$ at distance $r$ and angle $\theta$ from $\vp$ (Figure~\ref{fig:ef-dipole-general}).
+Split $\vp$ into $p\cos\theta$ along $OP$ and $p\sin\theta$ perpendicular to $OP$. Two ideal dipoles at the
+same point superpose like vectors, and $P$ lies on the \emph{axis} of the first and on the \emph{equator} of
+the second. So, with $E_r$ along $OP$ and $E_\theta$ perpendicular to it (in the direction of increasing
+$\theta$),
+\[
+E_r=\frac{1}{4\pi\varepsilon_0}\frac{2p\cos\theta}{r^3},\qquad
+E_\theta=\frac{1}{4\pi\varepsilon_0}\frac{p\sin\theta}{r^3},\qquad
+E=\frac{1}{4\pi\varepsilon_0}\frac{p}{r^3}\sqrt{3\cos^2\theta+1}.
+\]
+At $\theta=0$ this is the axial result and at $\theta=90^\circ$ the equatorial one. The field makes an angle
+$\alpha$ with $OP$ where $\tan\alpha=E_\theta/E_r=\tfrac12\tan\theta$. \chref{ch:potential} describes the
+same field by the dipole's potential, $p\cos\theta/(4\pi\varepsilon_0r^2)$.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_dipole_general}
+\figcaption{fig:ef-dipole-general}{The field of an ideal dipole at a general point. Splitting $\vp$ into a
+part along $OP$ and a part across it puts $P$ on the axis of one and the equator of the other; the two field
+contributions $E_r$ and $E_\theta$ then add as vectors.}
+\end{figure}
+
+\begin{exbox}{A small dipole, exactly and approximately}\label{ex:ef-dipole-numbers}
+Charges of $\pm\SI{2.0}{\nano\coulomb}$ are \SI{4.0}{mm} apart. Find the field \SI{20}{cm} from the centre
+(a) on the axis, (b) on the equator, first with the far-field formulas and then exactly.
+
+\stepn{1} \textbf{Dipole moment.} $p=q(2a)=(2.0\times10^{-9})(4.0\times10^{-3})=\SI{8.0e-12}{C.m}$.
+
+\stepn{2} \textbf{Far-field.} Axis: $2p/(4\pi\varepsilon_0r^3)=2(9.0\times10^{9})(8.0\times10^{-12})/(0.20)^3=\SI{18}{N/C}$.
+Equator: half of that, \SI{9.0}{N/C}.
+
+\stepn{3} \textbf{Exact.} With $a=\SI{2.0}{mm}$, $a/r=0.010$, so the correction factors are $1/(1-10^{-4})^2=1.0002$
+and $(1+10^{-4})^{-3/2}=0.99985$: the exact values differ from the approximate ones in the fifth significant
+figure.
+
+\stepn{4} \textbf{Compare with a single charge.} The field of $+\SI{2.0}{\nano\coulomb}$ alone at \SI{20}{cm}
+would be \SI{450}{N/C}, twenty-five times larger. The dipole's charges nearly cancel. \ans{(a) \SI{18}{N/C} along $\vp$;
+(b) \SI{9.0}{N/C} opposite to $\vp$}
+\end{exbox}
+
+\begin{trapbox}{Which way does the equatorial field point?}
+On the equator the field is \emph{antiparallel} to $\vp$, not perpendicular to the equatorial plane in some
+other sense and not zero. Students often reason that the two charges are equally far away and so ``cancel''.
+Their \emph{magnitudes} are equal, but their directions are not opposite: the components along the equator
+cancel and the components parallel to the axis add.
+\end{trapbox}
+
+\section{Continuous Charge Distributions}\label{sec:continuous}
+
+Charge on a rod, a ring or a sheet is made of electrons and nuclei, but there are so many of them, so close
+together, that the charge can be treated as spread smoothly (\chref{ch:charge} showed that a microcoulomb is
+more than $10^{12}$ elementary charges). The field is then found by superposition, with the sum over point
+charges becoming an integral. The technique of slicing a body into small pieces and adding their contributions
+is set out in \chref{ch:toolkit} (Section~\ref{sec:f-sum}), and it is exactly what \chref{ch:com} did for
+centres of mass and \chref{ch:gravitation} for the gravity of a shell. Here each piece is a small charge.
+
+\begin{defbox}{Charge densities}
+Charge spread along a line, over a surface or through a volume is described by its density:
+\[
+dq=\lambda\,d\ell,\qquad dq=\sigma\,dA,\qquad dq=\rho\,d\Vol,
+\]
+with the \emph{linear charge density} $\lambda$ (\si{C/m}), \emph{surface charge density} $\sigma$
+(\si{C/m^2}) and \emph{volume charge density} $\rho$ (\si{C/m^3}). For a uniform distribution, $\lambda=Q/\ell$,
+$\sigma=Q/A$, $\rho=Q/\Vol$.
+\end{defbox}
+
+\begin{methodbox}{The field of a continuous distribution}
+\begin{enumerate}[itemsep=1pt]
+\item Slice the body into elements, each small enough to be a point charge $dq$.
+\item Write the field $d\vE$ of one element at the point of interest: magnitude
+      $dq/(4\pi\varepsilon_0s^2)$, where $s$ is the element's distance from the point, and direction away from
+      $dq$ (for $dq>0$).
+\item Use symmetry (\chref{ch:toolkit}, Section~\ref{sec:f-symmetry}) to see which components cancel between
+      matching elements; keep only the others.
+\item Express everything in terms of one variable (a length or an angle) and integrate over the body.
+\item Check the result: its units, and a limit in which the body looks like a point charge or an infinite one.
+\end{enumerate}
+Never integrate the magnitudes $dE$ when the elements point in different directions: integrate components.
+\end{methodbox}
+
+\subsection{A straight rod, and the infinite line}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_rod_general}
+\figcaption{fig:ef-rod-general}{The field of a uniformly charged straight rod at a point $P$ a distance $r$
+from its line. The element at $x$ subtends angle $\theta$ at $P$; its field $d\vE$ is resolved into a part
+perpendicular to the rod, $dE\cos\theta$, and a part parallel to it, $dE\sin\theta$. The rod's ends are at angles
+$\theta_1$ and $\theta_2$ on either side of the perpendicular $OP$.}
+\end{figure}
+
+\begin{derivbox}{Field of a finite straight rod}
+A rod carries uniform charge density $\lambda$ along the $x$ axis. The point $P$ is a perpendicular distance $r$
+from the rod's line, with $O$ the foot of the perpendicular (Figure~\ref{fig:ef-rod-general}). The element $dx$
+at position $x$ carries $dq=\lambda\,dx$ and is a distance $s=\sqrt{x^2+r^2}$ from $P$; the line from $P$ to
+it makes angle $\theta$ with $PO$, so $x=r\tan\theta$.
+
+\emph{Change variable to the angle.} Then $dx=r\sec^2\theta\,d\theta$ and $s=r\sec\theta$, so
+\[
+dE=\frac{1}{4\pi\varepsilon_0}\frac{\lambda\,dx}{s^2}=\frac{1}{4\pi\varepsilon_0}\frac{\lambda\,r\sec^2\theta\,d\theta}{r^2\sec^2\theta}
+=\frac{\lambda}{4\pi\varepsilon_0r}\,d\theta.
+\]
+Each equal step of angle contributes equally: that is why the angle is the right variable.
+
+\emph{Components.} The part perpendicular to the rod is $dE\cos\theta$; the part parallel to it is
+$dE\sin\theta$, pointing away from the element along the rod. Integrate from the end at angle $\theta_1$ on one
+side of $O$ to the end at $\theta_2$ on the other (angles on the first side counted negative):
+\begin{equation}\label{eq:ef-rod-general}
+E_\perp=\frac{\lambda}{4\pi\varepsilon_0r}\int_{-\theta_1}^{\theta_2}\cos\theta\,d\theta=\frac{\lambda}{4\pi\varepsilon_0r}\big(\sin\theta_1+\sin\theta_2\big),
+\end{equation}
+\[
+E_\parallel=\frac{\lambda}{4\pi\varepsilon_0r}\int_{-\theta_1}^{\theta_2}\sin\theta\,d\theta=\frac{\lambda}{4\pi\varepsilon_0r}\big(\cos\theta_1-\cos\theta_2\big),
+\]
+with $E_\parallel$ counted positive along the rod from the $\theta_2$ end towards the $\theta_1$ end. So when
+$\theta_2>\theta_1$ it points towards the $\theta_1$ end: the longer part of the rod pushes harder. Units: $(\si{C/m})/(\si{C^2.N^{-1}.m^{-2}}\cdot\si{m})=\si{N/C}$.
+\end{derivbox}
+
+Two special cases are used constantly.
+
+\begin{keybox}{Rod on its perpendicular bisector; infinite line}
+\emph{On the perpendicular bisector} of a rod of length $\ell$ and charge $Q=\lambda\ell$, at distance $r$:
+$\theta_1=\theta_2=\theta_0$ with $\sin\theta_0=(\ell/2)/\sqrt{r^2+\ell^2/4}$, the parallel parts cancel, and
+\begin{equation}\label{eq:ef-rod-bisector}
+E=\frac{\lambda}{4\pi\varepsilon_0r}\,2\sin\theta_0=\frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r\sqrt{r^2+\ell^2/4}},
+\end{equation}
+perpendicular to the rod. \emph{For an infinitely long line}, $\theta_1=\theta_2=90^\circ$:
+\begin{equation}\label{eq:ef-line}
+E=\frac{\lambda}{2\pi\varepsilon_0r},
+\end{equation}
+directed radially away from the line (for $\lambda>0$), and falling as $1/r$.
+\end{keybox}
+
+The limits check the bisector formula. Far away, $r\gg\ell$, the square root becomes $r$ and $E\to
+Q/(4\pi\varepsilon_0r^2)$, the field of a point charge: from far away the rod is a point. Close in, $r\ll\ell$, it
+becomes $\ell/2$ and $E\to2Q/(4\pi\varepsilon_0r\ell)=\lambda/(2\pi\varepsilon_0r)$, the infinite line: from close up
+the rod's ends are too far away to matter. Why $1/r$ for the line rather than $1/r^2$? Because as $P$ moves
+away, the length of line that contributes significantly (the part within a few times $r$ of $O$) grows in
+proportion to $r$, offsetting one power of the inverse square. \chref{ch:gauss} derives
+equation~\eqref{eq:ef-line} again in two lines.
+
+\begin{exbox}{A charged rod: point, rod or line?}\label{ex:ef-rod}
+A rod \SI{20}{cm} long carries \SI{4.0}{\nano\coulomb} spread uniformly. Find the field on its perpendicular
+bisector \SI{10}{cm} from it, and compare it with the fields of a point charge and of an infinite line of the
+same $\lambda$.
+
+\stepn{1} \textbf{Rod.} $r=\SI{0.10}{m}$, $\ell/2=\SI{0.10}{m}$, so equation~\eqref{eq:ef-rod-bisector} gives
+\[
+E=\frac{(9.0\times10^{9})(4.0\times10^{-9})}{(0.10)\sqrt{0.010+0.010}}=\SI{2.5e3}{N/C}.
+\]
+
+\stepn{2} \textbf{Point charge.} $Q/(4\pi\varepsilon_0r^2)=\SI{3.6e3}{N/C}$. \textbf{Line.}
+$\lambda=Q/\ell=\SI{2.0e-8}{C/m}$, so $\lambda/(2\pi\varepsilon_0r)=2(9.0\times10^{9})(2.0\times10^{-8})/0.10=\SI{3.6e3}{N/C}$.
+
+\stepn{3} \textbf{Interpret.} At this distance, equal to the half-length, the rod is neither a point nor an
+infinite line: both idealisations overestimate the field by about $40$ percent. The point charge puts all the
+charge at distance $r$, though most of it is farther away; the infinite line adds charge that is not there.
+\ans{\SI{2.5e3}{N/C}, against \SI{3.6e3}{N/C} for either idealisation}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_rod_axis}
+\figcaption{fig:ef-rod-axis}{The field of a rod at a point $P$ on its own line, a distance $d$ beyond its
+near end. Every element pushes $P$ the same way, so the magnitudes simply add.}
+\end{figure}
+
+\begin{derivbox}{Field of a rod on its own axis}
+Now let $P$ lie on the rod's own line, a distance $d$ beyond the near end of a rod of length $\ell$ and charge
+$Q=\lambda\ell$ (Figure~\ref{fig:ef-rod-axis}). Measure $x$ from $P$. Every element pushes in the same direction,
+away from the rod, so the magnitudes can be added directly:
+\[
+E=\frac{\lambda}{4\pi\varepsilon_0}\int_d^{d+\ell}\frac{dx}{x^2}
+=\frac{\lambda}{4\pi\varepsilon_0}\left[\frac1d-\frac{1}{d+\ell}\right]
+=\frac{1}{4\pi\varepsilon_0}\,\frac{Q}{d(d+\ell)}.
+\]
+For $d\gg\ell$ this is $Q/(4\pi\varepsilon_0d^2)$, a point charge, as it should be. Note that the result is the
+field of a point charge $Q$ at the \emph{geometric mean} distance $\sqrt{d(d+\ell)}$, not at the distance of the
+rod's centre: the near half of the rod counts for more.
+\end{derivbox}
+
+\subsection{A ring on its axis}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_ring}
+\figcaption{fig:ef-ring}{A uniformly charged ring, seen obliquely, and a point $P$ on its axis. Each element
+$dq$ is the same distance $s$ from $P$. The field of the element at the top is cancelled sideways by that of the
+element at the bottom, and only the components along the axis survive.}
+\end{figure}
+
+\begin{derivbox}{Field of a ring on its axis}
+A ring of radius $R$ carries charge $Q$ spread uniformly. Take a point $P$ on its axis a distance $z$ from the
+centre (Figure~\ref{fig:ef-ring}). Every element $dq$ of the ring is the same distance $s=\sqrt{R^2+z^2}$ from
+$P$, and its field makes the same angle $\alpha$ with the axis, $\cos\alpha=z/s$.
+
+\emph{Symmetry.} For each element there is another diametrically opposite. Their fields have equal
+components perpendicular to the axis pointing in opposite directions, which cancel. So only the axial
+component survives, $dE\cos\alpha$ for each element.
+
+\emph{Sum.} Since $s$ and $\alpha$ are the same for every element, no integral is really needed (the Foundations
+did this sum for any inverse-square source, Section~\ref{sec:f-sum}):
+\begin{equation}\label{eq:ef-ring}
+E=\sum\frac{1}{4\pi\varepsilon_0}\frac{dq}{s^2}\cdot\frac zs=\frac{1}{4\pi\varepsilon_0}\,\frac{Qz}{(R^2+z^2)^{3/2}},
+\end{equation}
+directed along the axis, away from the ring for $Q>0$, on both sides.
+\end{derivbox}
+
+The checks are immediate. At the centre, $z=0$, the field is zero: every element is cancelled by the
+opposite one. Far away, $z\gg R$, $E\to Q/(4\pi\varepsilon_0z^2)$, a point charge. In between, the field must
+rise from zero and then fall, so it has a maximum.
+
+\begin{keybox}{Maximum field on the axis of a ring}
+The axial field of a ring is greatest at $z=\pm R/\sqrt2$, where
+\[
+E_{\max}=\frac{1}{4\pi\varepsilon_0}\,\frac{2Q}{3\sqrt3\,R^2}.
+\]
+\end{keybox}
+
+The Foundations (\chref{ch:toolkit}, Section~\ref{sec:f-sum}) located this maximum for any inverse-square source on a
+ring, by differentiating $z(R^2+z^2)^{-3/2}$; with $c=1/(4\pi\varepsilon_0)$ its result, $0.385\,cQ/R^2$, is the value
+$2/(3\sqrt3)=0.385$ in the box.
+
+Figure~\ref{fig:ef-ring-plot} plots the axial field. It is an odd function of $z$, reversing direction through
+the centre: on each side it points away from the ring.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_ring_plot}
+\figcaption{fig:ef-ring-plot}{The axial field of a charged ring, $E_z\propto z/(R^2+z^2)^{3/2}$. It is zero at the
+centre, peaks at $z=\pm R/\sqrt2$, reverses direction through the ring, and approaches the point-charge field
+(dashed) far away.}
+\end{figure}
+
+\begin{exbox}{The strongest field of a ring}\label{ex:ef-ring}
+A ring of radius \SI{10}{cm} carries \SI{10}{\nano\coulomb}. Where on the axis is the field strongest, and how
+strong is it? Compare with the field at $z=R$.
+
+\stepn{1} \textbf{Where.} $z=R/\sqrt2=\SI{7.1}{cm}$ from the centre, on either side.
+
+\stepn{2} \textbf{How strong.}
+$E_{\max}=\dfrac{2(9.0\times10^{9})(10\times10^{-9})}{3\sqrt3\,(0.10)^2}=\SI{3.5e3}{N/C}$.
+
+\stepn{3} \textbf{At $z=R$.} $E=\dfrac{(9.0\times10^{9})(10^{-8})(0.10)}{(0.020)^{3/2}}=\SI{3.2e3}{N/C}$, only $8$ percent
+lower: the maximum is broad. \ans{$z=\SI{7.1}{cm}$; \SI{3.5e3}{N/C}}
+\end{exbox}
+
+\begin{remarkbox}{A ring as a trap}
+A negative charge on the axis near the centre of a positive ring is pulled back towards the centre from either
+side, with a force that for small $z$ is nearly proportional to $z$ (since $E\approx Qz/(4\pi\varepsilon_0R^3)$).
+It oscillates along the axis in simple harmonic motion, a challenge problem at the end of the chapter. Sideways,
+though, it is pulled towards the ring itself, so the equilibrium is not stable in every direction, as
+Earnshaw's theorem (\chref{ch:charge}) requires.
+\end{remarkbox}
+
+\subsection{An arc at its centre}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_arc}
+\figcaption{fig:ef-arc}{A charged circular arc of radius $R$ and half-angle $\phi_0$, and its field at the centre $O$.
+Elements placed symmetrically about the arc's axis give fields whose sideways components cancel; the components
+along the axis, pointing away from the arc's midpoint, add.}
+\end{figure}
+
+\begin{derivbox}{Field at the centre of an arc}
+An arc of radius $R$ with uniform density $\lambda$ subtends an angle $2\phi_0$ at its centre $O$, symmetric
+about an axis (Figure~\ref{fig:ef-arc}). The element at angle $\theta$ from the axis has length $R\,d\theta$, so
+$dq=\lambda R\,d\theta$; it is a distance $R$ from $O$, so $dE=\lambda R\,d\theta/(4\pi\varepsilon_0R^2)=\lambda\,d\theta/(4\pi\varepsilon_0R)$.
+By symmetry only the component along the axis survives, $dE\cos\theta$:
+\begin{equation}\label{eq:ef-arc}
+E=\frac{\lambda}{4\pi\varepsilon_0R}\int_{-\phi_0}^{\phi_0}\cos\theta\,d\theta=\frac{\lambda}{4\pi\varepsilon_0R}\,2\sin\phi_0,
+\end{equation}
+pointing along the axis away from the arc's midpoint (for $\lambda>0$).
+\end{derivbox}
+
+Three cases follow at once. A \emph{semicircle} ($\phi_0=90^\circ$) gives $E=2\lambda/(4\pi\varepsilon_0R)$, or, with
+$\lambda=Q/\pi R$, $E=2Q/(4\pi^2\varepsilon_0R^2)$. A \emph{full ring} ($\phi_0=180^\circ$) gives zero, agreeing with
+equation~\eqref{eq:ef-ring} at $z=0$. A \emph{very short arc} ($\phi_0\to0$) gives $2\lambda\phi_0/(4\pi\varepsilon_0R)=Q/(4\pi\varepsilon_0R^2)$, a
+point charge. Notice that equation~\eqref{eq:ef-arc} is the same as the perpendicular field of a straight rod,
+equation~\eqref{eq:ef-rod-general}, with matching angles: a rod and an arc that subtend the same angles at a point give
+the same field there, because in both cases each equal step of angle contributes $\lambda\,d\theta/(4\pi\varepsilon_0r)$.
+
+\subsection{A disc, and the infinite sheet}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_disc}
+\figcaption{fig:ef-disc}{A uniformly charged disc sliced into thin rings. Each ring of radius $r$ and width
+$dr$ gives a field along the axis by the ring result, and the disc's field is the sum over all the rings.}
+\end{figure}
+
+\begin{derivbox}{Field of a disc on its axis}
+A disc of radius $R$ carries uniform surface density $\sigma$. Slice it into rings (Figure~\ref{fig:ef-disc}).
+The ring between radii $r$ and $r+dr$ has area $2\pi r\,dr$ and charge $dq=\sigma\,2\pi r\,dr$, and
+by equation~\eqref{eq:ef-ring} it gives at distance $z$ on the axis
+\[
+dE=\frac{1}{4\pi\varepsilon_0}\,\frac{z\,\sigma\,2\pi r\,dr}{(r^2+z^2)^{3/2}}.
+\]
+All the rings push along the axis, so their fields add. With $u=r^2+z^2$, $du=2r\,dr$:
+\begin{equation}\label{eq:ef-disc}
+E=\frac{\sigma z}{4\varepsilon_0}\int_{z^2}^{R^2+z^2}u^{-3/2}\,du
+=\frac{\sigma z}{4\varepsilon_0}\left[\frac{2}{z}-\frac{2}{\sqrt{R^2+z^2}}\right]
+=\frac{\sigma}{2\varepsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right).
+\end{equation}
+\end{derivbox}
+
+\begin{keybox}{Infinite sheet of charge}
+For an infinite plane sheet ($R\to\infty$), or a finite one at points much closer to it than its size and away
+from its edges, equation~\eqref{eq:ef-disc} becomes
+\begin{equation}\label{eq:ef-sheet}
+E=\frac{\sigma}{2\varepsilon_0},
+\end{equation}
+perpendicular to the sheet, pointing away from it on both sides for $\sigma>0$, and \emph{independent of the
+distance}.
+\end{keybox}
+
+The field of an infinite sheet does not weaken with distance at all. The reason is the same as for the line,
+taken one step further: as $P$ moves away, the area of sheet that contributes significantly grows as $z^2$,
+exactly offsetting the inverse square. Of course no real sheet is infinite. Figure~\ref{fig:ef-disc-plot} shows
+the real disc: within a small fraction of $R$ of the surface the field is close to $\sigma/2\varepsilon_0$; far away
+it falls towards the point-charge value $\sigma\pi R^2/(4\pi\varepsilon_0z^2)$, as the binomial expansion of
+equation~\eqref{eq:ef-disc} confirms (\chref{ch:toolkit}, Section~\ref{sec:approx}):
+$1-z/\sqrt{z^2+R^2}=1-(1+R^2/z^2)^{-1/2}\approx R^2/(2z^2)$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_disc_plot}
+\figcaption{fig:ef-disc-plot}{The axial field of a charged disc. Close to the disc it equals the infinite-sheet value
+$\sigma/2\varepsilon_0$; far away it approaches the field of a point charge carrying the disc's total charge (dashed).
+The idealisation ``infinite sheet'' is good only for $z\ll R$.}
+\end{figure}
+
+\begin{exbox}{Near and far from a disc}\label{ex:ef-disc}
+A disc of radius \SI{10}{cm} carries $\sigma=\SI{2.0}{\micro\coulomb/m^2}$. Find the field on its axis at
+\SI{1.0}{cm} and at \SI{50}{cm}, and compare each with the appropriate idealisation.
+
+\stepn{1} \textbf{Sheet value.} $\sigma/2\varepsilon_0=2.0\times10^{-6}/(2\times8.85\times10^{-12})=\SI{1.13e5}{N/C}$.
+
+\stepn{2} \textbf{At \SI{1.0}{cm}.} $1-0.010/\sqrt{0.010^2+0.10^2}=0.900$, so $E=\SI{1.02e5}{N/C}$, within $10$ percent of the
+infinite sheet.
+
+\stepn{3} \textbf{At \SI{50}{cm}.} $1-0.50/\sqrt{0.25+0.010}=0.0194$, so $E=\SI{2.19e3}{N/C}$. A point charge
+$Q=\sigma\pi R^2=\SI{6.3e-8}{\coulomb}$ would give $\SI{2.26e3}{N/C}$, within $3$ percent.
+\ans{\SI{1.02e5}{N/C} (sheet-like); \SI{2.19e3}{N/C} (point-like)}
+\end{exbox}
+
+Figure~\ref{fig:ef-falloff} gathers the three ideal fields. Each is the field of an infinite object of a
+particular dimension, and each falls with distance more slowly the more dimensions the charge is spread over:
+a point (zero dimensions) as $1/r^2$, a line as $1/r$, a plane not at all.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_falloff}
+\figcaption{fig:ef-falloff}{How the field falls with distance for a point charge ($1/r^2$), an infinite line ($1/r$)
+and an infinite sheet (constant), each scaled to the same value at $r_0$. Spreading charge over more dimensions
+makes its field fall more slowly.}
+\end{figure}
+
+\begin{trapbox}{Sheet field $\sigma/2\varepsilon_0$, not $\sigma/\varepsilon_0$}
+A single sheet of charge, alone in space, has field $\sigma/2\varepsilon_0$ on \emph{each} side. The value $\sigma/\varepsilon_0$
+belongs to a different situation: just outside the surface of a conductor, where all the field is on one side
+(\chref{ch:gauss}), or between two oppositely charged sheets, where the fields of the two add
+(\chref{ch:gauss}; this is the capacitor of \chref{ch:capacitance}). Using the wrong one doubles or halves the answer.
+\end{trapbox}
+
+\section{A Dipole in a Uniform Field}\label{sec:dipole-uniform}
+
+So far charges have made fields. Now turn it round: what does a field do to a dipole? This matters because
+molecules are dipoles, and the response of molecules to fields explains why a charged comb attracts paper
+(\chref{ch:charge}), how a dielectric strengthens a capacitor (\chref{ch:capacitance}), and how a microwave oven
+heats food.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_dipole_torque}
+\figcaption{fig:ef-dipole-torque}{A dipole in a uniform field. The forces $q\vE$ and $-q\vE$ on its two ends are equal
+and opposite, so the net force is zero, but their lines of action are $2a\sin\theta$ apart. They form a couple that
+turns $\vp$ towards $\vE$.}
+\end{figure}
+
+\begin{derivbox}{Force and torque on a dipole in a uniform field}
+A dipole of moment $\vp$ (charges $\pm q$, separation $2a$) sits in a uniform field $\vE$, with $\vp$ at angle
+$\theta$ to $\vE$ (Figure~\ref{fig:ef-dipole-torque}).
+
+\emph{Force.} The charge $+q$ feels $q\vE$ and the charge $-q$ feels $-q\vE$. Because the field is the same at both
+ends, the net force is $q\vE-q\vE=\vc0$. A dipole in a uniform field does not accelerate.
+
+\emph{Torque.} The two forces are equal, opposite and not along the same line, so they form a couple
+(\chref{ch:rotation}). The torque of a couple is the same about every point; the perpendicular distance between
+the lines of action is $2a\sin\theta$, so
+\[
+\tau=qE\,(2a\sin\theta)=pE\sin\theta.
+\]
+Its sense turns $\vp$ towards $\vE$. With the right-hand rule for the cross product (\chref{ch:toolkit},
+Section~\ref{sec:vecalg}), magnitude and direction together are
+\begin{equation}\label{eq:ef-dipole-torque}
+\vtau=\vp\times\vE.
+\end{equation}
+Check: $\vtau$ is perpendicular to both $\vp$ and $\vE$, its magnitude is $pE\sin\theta$, and for $\vp$ to the
+upper right of $\vE$ as drawn it points into the page, a clockwise turn, which turns $\vp$ towards $\vE$.
+\end{derivbox}
+
+\begin{keybox}{Dipole in a uniform field}
+Net force zero; torque $\vtau=\vp\times\vE$, of magnitude $pE\sin\theta$, turning $\vp$ towards $\vE$. The
+dipole is in equilibrium at $\theta=0$ ($\vp$ along $\vE$, \emph{stable}) and at $\theta=180^\circ$ ($\vp$ against
+$\vE$, \emph{unstable}). The largest torque, $pE$, acts at $\theta=90^\circ$.
+\end{keybox}
+
+Figure~\ref{fig:ef-torque-plot} shows why one equilibrium is stable and the other is not. Near $\theta=0$, a small
+turn produces a torque back towards $0$; near $\theta=180^\circ$, a small turn produces a torque that drives the dipole
+further away. A dipole released at rest at any angle other than these two swings back and forth about $\vE$ like a
+pendulum about the vertical, which is the subject of a challenge problem. \chref{ch:potential} describes the same
+behaviour through the dipole's potential energy, $-\vp\cdot\vE$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_torque_plot}
+\figcaption{fig:ef-torque-plot}{Torque on a dipole against the angle $\theta$ between $\vp$ and $\vE$,
+$\tau=-pE\sin\theta$ (counted positive when it increases $\theta$). At $\theta=0$ the torque opposes any small turn
+(stable); at $\theta=\pm180^\circ$ it reinforces it (unstable).}
+\end{figure}
+
+\begin{exbox}{Torque on a dipole}\label{ex:ef-dipole-torque}
+A dipole of charges $\pm\SI{1.0}{\micro\coulomb}$, \SI{2.0}{cm} apart, is placed at $30^\circ$ to a uniform field
+of \SI{1.0e5}{N/C}. Find the net force, the torque, and how the torque compares with its largest possible value.
+(The work needed to turn the dipole is found in \chref{ch:potential}.)
+
+\stepn{1} \textbf{Force.} Zero, since the field is uniform.
+
+\stepn{2} \textbf{Torque.} $p=(1.0\times10^{-6})(0.020)=\SI{2.0e-8}{C.m}$, so
+$\tau=pE\sin30^\circ=(2.0\times10^{-8})(1.0\times10^{5})(0.50)=\SI{1.0e-3}{N.m}$, turning $\vp$ towards $\vE$.
+
+\stepn{3} \textbf{Compare.} The largest torque, at $90^\circ$, is $pE=\SI{2.0e-3}{N.m}$. At $30^\circ$, $\sin\theta=\tfrac12$,
+so the torque is exactly half the maximum; it would be half the maximum again at $150^\circ$. \ans{$\vF=\vc0$; $\tau=\SI{1.0e-3}{N.m}$, half the maximum $pE=\SI{2.0e-3}{N.m}$}
+\end{exbox}
+
+\begin{remarkbox}{In a non-uniform field a dipole is pulled}
+If the field is stronger at one end of the dipole than the other, the two forces no longer cancel. A dipole that
+has turned to line up with the field has its negative end nearer the source of a field like that of a positive
+charge (Figure~\ref{fig:ef-dipole-nonuniform}); the nearer end feels the stronger force, and the dipole is pulled
+\emph{into the region of stronger field}, whatever the sign of the source. This completes, in the language of fields, the explanation of the
+scraps of paper begun in \chref{ch:charge}: the comb's field first induces dipoles in the paper, lined up with the field,
+and then, being non-uniform, pulls them in. For an aligned dipole on the axis of a point charge the net force is
+$p\,dE/dr$ in size.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_dipole_nonuniform}
+\figcaption{fig:ef-dipole-nonuniform}{A dipole lined up with the non-uniform field of a positive charge. The near end
+($-q$) is pulled harder than the far end ($+q$) is pushed, because the field is stronger there, so the dipole is drawn
+towards the stronger field.}
+\end{figure}
+
+\begin{trapbox}{Zero net force does not mean no effect}
+In a uniform field the net force on a dipole is zero, but the torque is not: a dipole free to rotate turns and
+aligns. Conversely, in a non-uniform field there can be a net force even when the torque is zero (an aligned
+dipole). Force and torque are separate questions; answer both.
+\end{trapbox}
+
+\section{A Charged Particle in a Uniform Field}\label{sec:charge-motion}
+
+A uniform field exerts the same force $q\vE$ on a charge everywhere, so the charge moves with constant
+acceleration. That is exactly the situation of a projectile in a uniform gravitational field, and the whole of
+\chref{ch:projectiles} carries over with $\vg$ replaced by $q\vE/m$. Uniform fields are made between two large
+parallel charged plates (\chref{ch:gauss} shows why the field there is uniform), and they steer charged
+particles in old television tubes, oscilloscopes, inkjet printers and particle accelerators.
+
+\begin{keybox}{Motion in a uniform field}
+A particle of charge $q$ and mass $m$ in a uniform field $\vE$ (other forces negligible) has constant acceleration
+\[
+\va=\frac{q\vE}{m}.
+\]
+Released from rest, it moves in a straight line along $\vE$ (or against it if $q<0$), with $v^2=2(|q|E/m)d$
+after a distance $d$. Entering with a velocity perpendicular to $\vE$, it follows a parabola.
+\end{keybox}
+
+\begin{exbox}{Accelerating an electron and a proton}\label{ex:ef-accelerate}
+An electron is released from rest in a uniform field of \SI{1.0e4}{N/C}. Find its speed after it has moved
+\SI{1.0}{cm}, and the time taken. What speed would a proton reach over the same distance?
+($m_p=\SI{1.67e-27}{kg}$.)
+
+\stepn{1} \textbf{Electron.} $a=eE/m_e=\SI{1.76e15}{m/s^2}$, opposite to $\vE$.
+$v=\sqrt{2ad}=\sqrt{2(1.76\times10^{15})(0.010)}=\SI{5.9e6}{m/s}$, and $t=\sqrt{2d/a}=\SI{3.4}{ns}$.
+
+\stepn{2} \textbf{Proton.} The force is the same size; the acceleration is smaller by $m_p/m_e=1840$, and the speed
+by $\sqrt{1840}=43$: $v=\SI{1.4e5}{m/s}$, along $\vE$.
+
+\stepn{3} \textbf{Is the model valid?} The electron reaches two percent of the speed of light, so Newtonian
+mechanics is still accurate (to about $0.03$ percent in the kinetic energy). In much stronger fields or longer
+distances electrons quickly approach $c$, and the relativistic mechanics beyond this book is needed.
+\ans{electron \SI{5.9e6}{m/s} in \SI{3.4}{ns}; proton \SI{1.4e5}{m/s}}
+\end{exbox}
+
+\subsection{Deflection between parallel plates}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ef_deflection}
+\figcaption{fig:ef-deflection}{An electron deflected by a uniform field between plates of length $\ell$. Inside, the
+constant upward force $-e\vE$ bends its path into a parabola; beyond the plates it moves in a straight line to the
+screen. Extended backwards, that line passes through the centre of the plates, a distance $\ell/2$ from the entry.}
+\end{figure}
+
+\begin{derivbox}{Deflection of a charged beam}
+A particle of charge $q$ and mass $m$ enters the space between two parallel plates, of length $\ell$, with speed
+$v_0$ parallel to them (Figure~\ref{fig:ef-deflection}). The field $E$ between the plates is uniform and
+perpendicular to them; outside, it is zero. Take $x$ along the plates and $y$ along the force.
+
+\emph{Inside.} Exactly as for a horizontally launched projectile (\chref{ch:projectiles}): $x=v_0t$ and
+$y=\tfrac12(qE/m)t^2$. Eliminating $t$,
+\begin{equation}\label{eq:ef-parabola}
+y=\frac{qE}{2mv_0^2}\,x^2,
+\end{equation}
+a parabola. The particle leaves after $t_1=\ell/v_0$ with sideways displacement and velocity
+\[
+y_1=\frac{qE\ell^2}{2mv_0^2},\qquad v_y=\frac{qE}{m}\,\frac{\ell}{v_0},\qquad\tan\theta=\frac{v_y}{v_0}=\frac{qE\ell}{mv_0^2}.
+\]
+\emph{Beyond.} With no force it moves straight on at angle $\theta$. On a screen a distance $D$ beyond the plates,
+the total deflection is
+\begin{equation}\label{eq:ef-screen}
+Y=y_1+D\tan\theta=\frac{qE\ell}{mv_0^2}\left(\frac{\ell}{2}+D\right).
+\end{equation}
+The form of this result shows that the straight path, extended backwards, crosses the original line at
+$\ell/2$: the beam appears to be bent sharply at the centre of the plates.
+\end{derivbox}
+
+\begin{exbox}{An electron between deflecting plates}\label{ex:ef-crt}
+An electron enters a region of uniform field \SI{2.0e4}{N/C} between plates \SI{4.0}{cm} long, moving at
+\SI{2.0e7}{m/s} parallel to them. Find its deflection on leaving the plates and on a screen \SI{20}{cm} beyond.
+
+\stepn{1} \textbf{Time between the plates.} $t_1=\ell/v_0=0.040/(2.0\times10^{7})=\SI{2.0}{ns}$.
+
+\stepn{2} \textbf{Acceleration and exit deflection.} $a=eE/m_e=(1.6\times10^{-19})(2.0\times10^{4})/(9.1\times10^{-31})=\SI{3.5e15}{m/s^2}$;
+$y_1=\tfrac12at_1^2=\tfrac12(3.5\times10^{15})(2.0\times10^{-9})^2=\SI{7.0}{mm}$.
+
+\stepn{3} \textbf{On the screen.} $\tan\theta=at_1/v_0=0.35$ (about $19^\circ$), so
+$Y=\tan\theta\,(\ell/2+D)=0.35\times0.22=\SI{7.7}{cm}$.
+
+\stepn{4} \textbf{Gravity?} During the \SI{12}{ns} flight gravity would move the electron about $10^{-15}$~m: utterly
+negligible. \ans{\SI{7.0}{mm} at the plates; \SI{7.7}{cm} on the screen}
+\end{exbox}
+
+\begin{remarkbox}{Cathode-ray tubes and inkjet printers}
+The television and oscilloscope screens of the twentieth century were cathode-ray tubes: a beam of electrons,
+accelerated from a hot cathode, passed between two pairs of deflecting plates (one pair for horizontal, one for
+vertical deflection) and struck a phosphor screen, which glowed where it was hit. Varying the plate voltages swept
+the spot across the screen. A continuous inkjet printer works the same way with tiny ink drops instead of electrons:
+each drop is given a controlled charge as it leaves the nozzle, then passes between deflecting plates, and the
+charge on the drop decides where it lands on the paper. Drops that are not wanted are left uncharged, fly straight
+on, and are caught and recycled.
+\end{remarkbox}
+
+\begin{trapbox}{The path is a parabola only inside the field}
+Inside the plates the path is a parabola; outside it is a straight line. A frequent error is to use the parabola
+all the way to the screen. Another is to use $y\propto x^2$ when the particle enters at an angle to the plates: then
+the motion along the field has an initial velocity, exactly like an oblique projectile, and both components must be
+handled as in \chref{ch:projectiles}.
+\end{trapbox}
+
+The model's limits are those of Newtonian projectile motion plus two of its own: the field is taken as exactly
+uniform between the plates and exactly zero outside (real plates have fringing fields near their edges), and the
+particle's own radiation and its speed are assumed small (non-relativistic). For electrons accelerated through a few
+thousand volts, as in a cathode-ray tube, all of these hold well.
+
+\section{Summary}\label{sec:summary-efield}
+
+A charge fills the space around it with a field; another charge responds to the field where it is. The field
+describes charges at rest and moving alike, carries energy, and changes no faster than light. \chref{ch:gauss}
+now turns the counting of field lines into a law that finds symmetric fields with almost no integration.
+
+\begin{itemize}
+\item Definition: $\vE=\vF/q_0$ for a small positive test charge (small, so it does not disturb its sources);
+      unit \si{N/C}. Force on any charge: $\vF=q\vE$.
+\item Point charge: $\vE=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}\uhat{r}$. Fields superpose as vectors.
+\item Field lines: tangent to $\vE$; density $\propto E$ (possible because of the inverse square); start on $+$,
+      end on $-$, in numbers proportional to charge; never cross; not trajectories.
+\item Dipole $\vp=q(2a)$, from $-q$ to $+q$. Far field: axis $\dfrac{2p}{4\pi\varepsilon_0r^3}$ along $\vp$, equator
+      $\dfrac{p}{4\pi\varepsilon_0r^3}$ opposite to $\vp$. Exact: axis $\dfrac{2pz}{4\pi\varepsilon_0(z^2-a^2)^2}$, equator
+      $\dfrac{p}{4\pi\varepsilon_0(y^2+a^2)^{3/2}}$.
+\item Rod: $E_\perp=\dfrac{\lambda}{4\pi\varepsilon_0r}(\sin\theta_1+\sin\theta_2)$,
+      $E_\parallel=\dfrac{\lambda}{4\pi\varepsilon_0r}(\cos\theta_1-\cos\theta_2)$, towards the $\theta_1$ end. Bisector:
+      $\dfrac{Q}{4\pi\varepsilon_0r\sqrt{r^2+\ell^2/4}}$. Axis: $\dfrac{Q}{4\pi\varepsilon_0d(d+\ell)}$.
+      Infinite line: $\dfrac{\lambda}{2\pi\varepsilon_0r}$.
+\item Ring on its axis: $\dfrac{Qz}{4\pi\varepsilon_0(R^2+z^2)^{3/2}}$, maximum $\dfrac{2Q}{3\sqrt3\cdot4\pi\varepsilon_0R^2}$ at
+      $z=R/\sqrt2$. Arc at its centre: $\dfrac{2\lambda\sin\phi_0}{4\pi\varepsilon_0R}$.
+\item Disc on its axis: $\dfrac{\sigma}{2\varepsilon_0}\Big(1-\dfrac{z}{\sqrt{z^2+R^2}}\Big)$; infinite sheet
+      $\dfrac{\sigma}{2\varepsilon_0}$, independent of distance.
+\item Dipole in a uniform field: no net force; $\vtau=\vp\times\vE$; stable along $\vE$, unstable against it. In a
+      non-uniform field it is pulled towards stronger field.
+\item Charge in a uniform field: $\va=q\vE/m$; projectile-like parabola $y=qEx^2/(2mv_0^2)$; screen deflection
+      $Y=\dfrac{qE\ell}{mv_0^2}\big(\tfrac{\ell}{2}+D\big)$.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-efield}
+
+Nine types follow. Field problems are superposition problems: draw each contribution as an arrow at the point,
+look for symmetry, then add components.
+
+\archq{Field versus force}
+{A charge is placed in a known field, or a test charge is changed; ``what is the force, or the field?''}
+{The field belongs to the point and is set by the sources; the force is $q\vE$, reversing for negative $q$.}
+{Thinking the field changes when the test charge changes, or forgetting the reversal for a negative charge.}
+{The field at a point is \SI{500}{N/C} pointing east. A charge of \SI{-2.0}{\micro\coulomb} placed there feels a
+force, and when it is replaced by a charge of \SI{+4.0}{\micro\coulomb} the field at the point (due to the other
+charges) is:}
+{\SI{1000}{N/C} east}{\SI{250}{N/C} east}{\SI{500}{N/C} east}{\SI{500}{N/C} west\archans{C}{The field is set by the
+source charges and does not depend on the test charge, so it remains \SI{500}{N/C} east. Option (A) scales the field
+with the new charge; (B) divides by it; (D) confuses the field with the direction of the force on the first, negative,
+charge.}}
+
+\archq{Point of zero field}
+{Two point charges on a line; ``where is the field zero?''}
+{For like charges the point is between them, nearer the smaller; for unlike charges it is outside, beyond the
+smaller. Equate magnitudes there.}
+{Searching between unlike charges, where the two fields point the same way.}
+{Charges $+4q$ at $x=0$ and $-q$ at $x=d$. The field is zero at:}
+{$x=2d/3$}{$x=2d$}{$x=-2d$}{$x=d/2$\archans{B}{Between unlike charges both fields point the same way, so the point is outside,
+beyond the smaller charge: $4/x^2=1/(x-d)^2$ gives $2(x-d)=x$, so $x=2d$. Option (A) is the like-charge answer, between them;
+(C) is beyond the larger charge, whose field always wins there; (D) ignores the unequal charges.}}
+
+\archq{Dipole: axial versus equatorial}
+{``Ratio of the dipole field on the axis to that on the equator at the same distance.''}
+{Far field: $2p/(4\pi\varepsilon_0r^3)$ on the axis, $p/(4\pi\varepsilon_0r^3)$ on the equator: ratio $2$; directions
+opposite.}
+{Using $1/r^2$, or thinking the equatorial field is zero by symmetry.}
+{At a large distance $r$ from a short dipole, the field on the axis is $E_1$ and on the equator $E_2$. Then:}
+{$E_1=E_2$, same direction}{$E_1=2E_2$, same direction}{$E_1=E_2/2$, opposite directions}{$E_1=2E_2$, opposite directions
+\archans{D}{$E_1=2p/(4\pi\varepsilon_0r^3)$ along $\vp$ and $E_2=p/(4\pi\varepsilon_0r^3)$ against $\vp$. Option (A) treats
+the dipole like a point charge; (B) gets the magnitudes right but ignores that the equatorial field is antiparallel to
+$\vp$; (C) inverts the ratio.}}
+
+\archq{Dipole field: dependence on distance}
+{``The field of a short dipole at distance $r$ is $E$; what is it at $2r$?''}
+{The far field of a dipole falls as $1/r^3$.}
+{Using the point-charge $1/r^2$.}
+{The field at a distance $r$ on the axis of a short dipole is $E$. At distance $2r$ on its equator the field is:}
+{$E/16$}{$E/8$}{$E/4$}{$E/2$\archans{A}{Doubling the distance divides by $2^3=8$, and moving from axis to equator halves it:
+$E/16$. Option (B) forgets the factor between axis and equator; (C) uses $1/r^2$; (D) only halves.}}
+
+\archq{Ring on its axis}
+{A charged ring; the field on its axis, its maximum, or the centre.}
+{$E=Qz/[4\pi\varepsilon_0(R^2+z^2)^{3/2}]$: zero at the centre, maximum at $z=R/\sqrt2$, point-like far away.}
+{Thinking the field is greatest at the centre, or that the maximum is at $z=R$.}
+{A uniformly charged ring has radius $R$. On its axis the field is greatest at a distance from the centre of:}
+{$0$}{$R/\sqrt2$}{$R$}{$\sqrt2R$\archans{B}{$dE/dz\propto R^2-2z^2=0$ gives $z=R/\sqrt2$. Option (A) is where the field
+is zero by symmetry; (C) and (D) are beyond the maximum, where the field is already falling.}}
+
+\archq{Arc or semicircle at its centre}
+{A charged arc; the field at its centre of curvature.}
+{$E=2\lambda\sin\phi_0/(4\pi\varepsilon_0R)$ for half-angle $\phi_0$, along the symmetry axis away from the arc's midpoint. For a
+semicircle, $E=2\lambda/(4\pi\varepsilon_0R)$.}
+{Adding magnitudes of the elements (which gives $\pi\lambda/(4\pi\varepsilon_0R)$ for a semicircle) instead of components.}
+{A thin semicircular ring of radius $R$ carries charge $Q$ spread uniformly. The field at its centre is:}
+{$\dfrac{Q}{4\pi\varepsilon_0R^2}$}{zero}{$\dfrac{Q}{2\pi^2\varepsilon_0R^2}$}{$\dfrac{Q}{2\pi\varepsilon_0R^2}$\archans{C}{$\lambda=Q/\pi R$, so
+$E=2\lambda/(4\pi\varepsilon_0R)=2Q/(4\pi^2\varepsilon_0R^2)=Q/(2\pi^2\varepsilon_0R^2)$. Option (A) adds the magnitudes of the elements'
+fields without components, $\pi\lambda/(4\pi\varepsilon_0R)=Q/(4\pi\varepsilon_0R^2)$, as if all the charge pushed the same way; (B)
+is the full ring; (D) uses components correctly but takes $\lambda=Q/R$, forgetting that the semicircle's length is $\pi R$.}}
+
+\archq{Infinite line and sheet}
+{Fields of an infinite line or plane; how they vary with distance.}
+{Line: $\lambda/(2\pi\varepsilon_0r)$, falls as $1/r$. Sheet: $\sigma/(2\varepsilon_0)$, independent of distance.}
+{Applying $1/r^2$ to everything, or using $\sigma/\varepsilon_0$ for an isolated sheet.}
+{The field \SI{2}{cm} from a long straight charged wire is $E$. At \SI{8}{cm} it is:}
+{$E/16$}{$E/2$}{$E$}{$E/4$\archans{D}{The field of a line falls as $1/r$, so four times the distance gives $E/4$. Option (A)
+uses $1/r^2$; (B) uses $1/\sqrt r$; (C) is the behaviour of a sheet.}}
+
+\archq{Torque on a dipole}
+{A dipole in a uniform field; torque, force or equilibrium.}
+{Net force zero; $\tau=pE\sin\theta$; stable at $0$, unstable at $180^\circ$.}
+{Giving the dipole a net force in a uniform field, or calling the antiparallel position stable because the torque is
+zero.}
+{A dipole is placed in a uniform field with $\vp$ antiparallel to $\vE$. It experiences:}
+{no net force and no torque, and the position is unstable}{a net force along $\vE$ and no torque}{no net force and no
+torque, and the position is stable}{no net force and a maximum torque\archans{A}{Antiparallel gives $\sin180^\circ=0$, so no
+torque, and a uniform field gives no net force; but a small turn produces a torque that increases the angle, so the
+equilibrium is unstable. Option (B) invents a force; (C) gets the stability wrong; (D) is the situation at $90^\circ$.}}
+
+\archq{Deflection of a charged particle}
+{A particle enters a uniform field perpendicular to it; deflection or angle at exit.}
+{Projectile motion with $a=qE/m$: $y=qEx^2/(2mv_0^2)$; $\tan\theta=qE\ell/(mv_0^2)$.}
+{Thinking the deflection is proportional to $v_0$ or $1/v_0$; it goes as $1/v_0^2$.}
+{An electron passes through a uniform transverse field between plates and is deflected by $y$ on leaving them. If its
+initial speed is doubled, the deflection becomes:}
+{$y/2$}{$y/4$}{$2y$}{$y/\sqrt2$\archans{B}{$y=eE\ell^2/(2mv_0^2)\propto1/v_0^2$, so doubling $v_0$ gives $y/4$: the electron spends half
+as long between the plates, and the deflection goes as the square of that time. Option (A) uses $1/v_0$; (C) inverts the
+dependence; (D) uses $1/\sqrt{v_0}$.}}
+
+\section{Practice Problems}\label{sec:practice-efield}
+
+Use $1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$, $\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$,
+$e=\SI{1.6e-19}{\coulomb}$, $m_e=\SI{9.1e-31}{kg}$, $m_p=\SI{1.67e-27}{kg}$, $g=\SI{9.8}{m/s^2}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item Find the field \SI{30}{cm} from a charge of \SI{5.0}{\micro\coulomb}. What force would a charge of
+      \SI{-2.0}{\nano\coulomb} feel there?
+\item What field would hold a proton suspended against gravity near the Earth's surface? In which direction must it
+      point?
+\item Charges of \SI{+2.0}{\micro\coulomb} and \SI{-2.0}{\micro\coulomb} are \SI{10}{cm} apart. Find the field at the
+      midpoint.
+\item Charges $+q$ and $-9q$ are a distance $d$ apart. Where is the field zero?
+\item Three equal charges $q$ sit at the corners of an equilateral triangle of side $a$. Find the field at the centre and
+      at the midpoint of one side.
+\item A water molecule has dipole moment \SI{6.2e-30}{C.m}. Find the field it produces \SI{1.0}{nm} away on its axis, and
+      on its equator.
+\item Two charges $\pm\SI{3.0}{\nano\coulomb}$ are \SI{2.0}{mm} apart. Find the field \SI{10}{cm} away on the axis, using
+      both the exact and the far-field formulas. Why do they agree so closely?
+\item A rod \SI{30}{cm} long carries \SI{6.0}{\nano\coulomb} uniformly. Find the field on its axis \SI{10}{cm} beyond one
+      end.
+\item A long straight wire carries \SI{3.0}{\micro\coulomb/m}. Find the field \SI{9.0}{cm} from it and the force on an
+      electron there.
+\item A ring of radius \SI{5.0}{cm} carries \SI{20}{\nano\coulomb}. Find the field on its axis at \SI{0}{cm}, \SI{5.0}{cm}
+      and \SI{50}{cm}, and check the last against a point charge.
+\item A thin rod bent into a quarter-circle of radius $R$ carries charge $Q$ uniformly. Find the field at the centre of
+      curvature.
+\item A large flat sheet carries \SI{8.85e-8}{C/m^2}. Find the field near it. What is the field between, and outside, two
+      such parallel sheets carrying equal and opposite charges?
+\item A dipole of moment \SI{4.0e-9}{C.m} is at $60^\circ$ to a uniform field of \SI{2.0e4}{N/C}. Find the torque.
+      At what angles is the torque zero, and which of these is stable?
+\item An electron is released from rest in a uniform field of \SI{500}{N/C}. How long does it take to travel
+      \SI{2.0}{cm}, and how fast is it then moving?
+\item A proton enters a uniform field of \SI{3.0e3}{N/C} with speed \SI{1.0e5}{m/s} perpendicular to the field. Find its
+      sideways displacement after travelling \SI{5.0}{cm} along its original direction.
+\item An electron moving at \SI{3.0e6}{m/s} enters a uniform field of \SI{1.0e3}{N/C} directed along its velocity. How far
+      does it travel before stopping momentarily?
+\item In a cathode-ray tube, electrons of speed \SI{3.0e7}{m/s} pass between plates \SI{2.0}{cm} long with a field of
+      \SI{1.5e4}{N/C}, and strike a screen \SI{25}{cm} beyond the plates. Find the spot's deflection.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $E=(9.0\times10^{9})(5.0\times10^{-6})/(0.30)^2=\SI{5.0e5}{N/C}$, away from the charge;
+      $F=(2.0\times10^{-9})(5.0\times10^{5})=\SI{1.0e-3}{N}$, towards the charge.
+\item $E=m_pg/e=(1.67\times10^{-27})(9.8)/(1.6\times10^{-19})=\SI{1.0e-7}{N/C}$, pointing upwards.
+\item Both fields point towards the negative charge: $E=2(9.0\times10^{9})(2.0\times10^{-6})/(0.050)^2=\SI{1.44e7}{N/C}$.
+\item Outside, beyond $+q$: at distance $s$ from $+q$, $1/s^2=9/(s+d)^2$, so $s+d=3s$ and $s=d/2$, on the side away from $-9q$.
+\item Zero at the centre (three equal fields at $120^\circ$). At the midpoint of a side the two end charges cancel; the third
+      charge, at distance $\sqrt3a/2$, gives $q/[4\pi\varepsilon_0(3a^2/4)]=4q/(3\cdot4\pi\varepsilon_0a^2)$, away from it.
+\item Axis: $2p/(4\pi\varepsilon_0r^3)=2(9.0\times10^{9})(6.2\times10^{-30})/(10^{-9})^3=\SI{1.1e8}{N/C}$; equator
+      \SI{5.6e7}{N/C}.
+\item $p=\SI{6.0e-12}{C.m}$; far field $2(9.0\times10^{9})(6.0\times10^{-12})/(0.10)^3=\SI{108}{N/C}$; the exact value is larger by
+      the factor $1/(1-10^{-4})^2$, that is, \SI{108.02}{N/C}. They agree because $a/r=0.010$.
+\item $E=Q/[4\pi\varepsilon_0d(d+\ell)]=(9.0\times10^{9})(6.0\times10^{-9})/[(0.10)(0.40)]=\SI{1.35e3}{N/C}$.
+\item $E=\lambda/(2\pi\varepsilon_0r)=2(9.0\times10^{9})(3.0\times10^{-6})/0.090=\SI{6.0e5}{N/C}$; $F=eE=\SI{9.6e-14}{N}$, towards the wire.
+\item $0$; at $z=R$, $Q/(4\pi\varepsilon_0\,2^{3/2}R^2)=\SI{2.5e4}{N/C}$; at \SI{50}{cm}, \SI{709}{N/C}, against \SI{720}{N/C} for a point
+      charge.
+\item $\phi_0=45^\circ$, $\lambda=Q/(\pi R/2)=2Q/(\pi R)$: $E=2\lambda\sin45^\circ/(4\pi\varepsilon_0R)=\sqrt2Q/(2\pi^2\varepsilon_0R^2)$,
+      along the bisector, away from the arc.
+\item $\sigma/2\varepsilon_0=\SI{5.0e3}{N/C}$. Between oppositely charged sheets the two fields add, $\sigma/\varepsilon_0=\SI{1.0e4}{N/C}$;
+      outside they cancel, giving zero.
+\item $\tau=pE\sin60^\circ=(4.0\times10^{-9})(2.0\times10^{4})(0.866)=\SI{6.9e-5}{N.m}$. Zero at $0$ (stable) and $180^\circ$
+      (unstable).
+\item $a=eE/m_e=\SI{8.8e13}{m/s^2}$; $t=\sqrt{2d/a}=\SI{21}{ns}$; $v=at=\SI{1.9e6}{m/s}$.
+\item $t=0.050/10^{5}=\SI{5.0e-7}{s}$; $a=eE/m_p=\SI{2.9e11}{m/s^2}$; $y=\tfrac12at^2=\SI{3.6}{cm}$.
+\item The force on the electron opposes its velocity: $a=eE/m_e=\SI{1.76e14}{m/s^2}$; $d=v^2/2a=\SI{2.6}{cm}$.
+\item $a=eE/m_e=\SI{2.64e15}{m/s^2}$, $\tan\theta=a\ell/v_0^2=0.0586$; $Y=0.0586\times(0.010+0.25)=\SI{1.5}{cm}$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-efield}
+
+\begin{challengebox}{Oscillation through a ring}
+A ring of radius $R$ carries charge $+Q$ uniformly. A particle of mass $m$ and charge $-q$ is released from rest on
+the axis a small distance $z_0\ll R$ from the centre. Show that it oscillates in simple harmonic motion along the axis,
+and find the period. What happens if $z_0$ is not small?
+\challengeans{The axial field is $E=Qz/[4\pi\varepsilon_0(R^2+z^2)^{3/2}]$, pointing away from the ring; the force on $-q$ is
+towards the centre, $F_z=-qQz/[4\pi\varepsilon_0(R^2+z^2)^{3/2}]$. For $|z|\ll R$, $(R^2+z^2)^{3/2}\approx R^3$, so
+$F_z\approx-\big(qQ/4\pi\varepsilon_0R^3\big)z$: a restoring force proportional to displacement. Hence simple harmonic motion with
+$\omega^2=qQ/(4\pi\varepsilon_0mR^3)$ and
+\[
+T_{\text{per}}=2\pi\sqrt{\frac{4\pi\varepsilon_0mR^3}{qQ}}.
+\]
+For larger $z_0$ the force grows more slowly than $z$ (and beyond $z=R/\sqrt2$ it actually weakens), so the particle still
+oscillates between $\pm z_0$, by energy conservation, but not harmonically, and with a longer period. The particle must be
+constrained to the axis: sideways the equilibrium is unstable.}
+\end{challengebox}
+
+\begin{challengebox}{A dipole as a pendulum}
+A rigid dipole consists of two small balls of mass $m$, carrying $\pm q$, at the ends of a light rod of length $2a$. It
+is pivoted at its centre in a uniform field $\vE$ and slightly displaced from alignment. Find the period of small
+oscillations. Evaluate it for $m=\SI{1.0}{g}$, $q=\SI{1.0}{\micro\coulomb}$, $2a=\SI{4.0}{cm}$, $E=\SI{1.0e4}{N/C}$.
+\challengeans{The moment of inertia about the centre is $I_{\text{rot}}=2ma^2$ (\chref{ch:rotation}). The restoring torque is
+$\tau=-pE\sin\theta\approx-pE\theta$ for small $\theta$, with $p=2qa$. Newton's second law for rotation, $I_{\text{rot}}\ddot\theta=-pE\theta$, is
+simple harmonic motion with $\omega^2=pE/I_{\text{rot}}=2qaE/(2ma^2)=qE/(ma)$, so
+\[
+T_{\text{per}}=2\pi\sqrt{\frac{ma}{qE}}.
+\]
+This is the period of a simple pendulum of length $a$ in an ``effective gravity'' $qE/m$, as it should be: each ball feels a
+constant force $qE$ along the field. Numerically, $qE/m=(10^{-6})(10^4)/10^{-3}=\SI{10}{m/s^2}$ and $a=\SI{0.020}{m}$, so
+$T_{\text{per}}=2\pi\sqrt{0.020/10}=\SI{0.28}{s}$.}
+\end{challengebox}
+
+\begin{challengebox}{Field of a charged hemispherical shell}
+A thin hemispherical shell of radius $R$ carries uniform surface charge density $\sigma$. Find the field at the centre of
+its flat face (the centre of the sphere).
+\challengeans{Slice the shell into rings by the polar angle $\theta$ measured from the symmetry axis. The ring between $\theta$
+and $\theta+d\theta$ has radius $R\sin\theta$, width $R\,d\theta$ and charge $dq=\sigma\,2\pi R^2\sin\theta\,d\theta$; its centre is a distance
+$z=R\cos\theta$ from the sphere's centre $O$, and every element of it is a distance $R$ from $O$. By the ring result its field at
+$O$ is along the axis, $dE=dq\,z/(4\pi\varepsilon_0R^3)=\sigma\sin\theta\cos\theta\,d\theta/(2\varepsilon_0)$. Integrating from $0$ to $\pi/2$,
+\[
+E=\frac{\sigma}{2\varepsilon_0}\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=\frac{\sigma}{4\varepsilon_0},
+\]
+along the axis, pointing away from the shell (for $\sigma>0$). Check: a full sphere would give zero at its centre, since the other
+hemisphere gives $\sigma/4\varepsilon_0$ in the opposite direction, which agrees with the zero field inside a charged shell found in
+\chref{ch:gauss}.}
+\end{challengebox}
+
+\begin{challengebox}{Hitting the plate}
+An electron enters midway between two parallel plates, \SI{1.0}{cm} apart and \SI{5.0}{cm} long, moving parallel to them at
+\SI{1.0e7}{m/s}. What is the largest field between the plates for which the electron emerges without striking a plate? If the
+field is twice that, where does it strike?
+\challengeans{It emerges if its deflection on leaving, $y_1=eE\ell^2/(2m_ev_0^2)$, is at most half the gap, \SI{0.50}{cm}. So
+$E_{\max}=2m_ev_0^2y_1/(e\ell^2)=2(9.1\times10^{-31})(10^{14})(0.0050)/[(1.6\times10^{-19})(0.050)^2]=\SI{2.3e3}{N/C}$. With twice the
+field, the electron reaches the plate when $\tfrac12at^2=\SI{0.50}{cm}$ with $a$ doubled; then $t$ is smaller by $\sqrt2$, and so is
+the distance travelled along the plates: $x=\ell/\sqrt2=\SI{3.5}{cm}$ from the entry edge, on the positive plate.}
+\end{challengebox}

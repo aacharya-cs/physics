@@ -1,0 +1,22 @@
+% wav_pulse: a pulse on a rope at four instants (Vol V Ch 4, fig:wav-pulse)
+% Pulse y = 0.7 exp(-((x-c)/0.7)^2) cm, centre c = 3.6, 4.6, 5.4, 6.4 cm at the four instants
+% (moving right).  Marked particle at x = 5.0 cm: y = 0.7 e^{-4} ~ 0.01, 0.7 e^{-0.33} = 0.50,
+% 0.50, 0.01.  On the front slope (row 2, x > c) it rises; on the back slope (row 3) it falls:
+% v_p = -v dy/dx.  Rows 1.35 cm apart.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \c/\row/\lab in {3.6/0/t_1, 4.6/1/t_2, 5.4/2/t_3, 6.4/3/t_4}{
+    \begin{scope}[yshift=-1.35*\row cm]
+      \draw[cPrim,curve,domain=0:10,samples=160,smooth] plot (\x,{0.7*exp(-((\x-\c)/0.7)^2)});
+      \node[anchor=east] at (-0.15,0.15) {$\lab$};
+      \pgfmathsetmacro\yp{0.7*exp(-((5-\c)/0.7)^2)}
+      \node[dot,cInk,minimum size=4pt] at (5,\yp) {};
+      \draw[cSteel,-bookhead,thin line] (\c-1.75,0.45) -- (\c-1.0,0.45) node[anchor=west,font=\footnotesize] {$v$};
+    \end{scope}}
+  % particle velocity on rows 2 and 3
+  \draw[velocity] (5.12,-1.35+0.50) -- ++(0,0.5);
+  \draw[velocity] (5.12,-2.70+0.50) -- ++(0,-0.42);
+  \node[cFor,anchor=west,font=\footnotesize] at (5.2,-1.35+0.78) {rising};
+  \node[cFor,anchor=west,font=\footnotesize] at (5.2,-2.70+0.15) {falling};
+  \draw[guide] (5,0.95) -- (5,-4.25);
+  \node[anchor=north,font=\footnotesize,cSteel] at (5,-4.25) {marked particle stays on this line};
+\end{tikzpicture}

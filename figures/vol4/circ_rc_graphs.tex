@@ -1,0 +1,31 @@
+% circ_rc_graphs: charge and current in an RC circuit (Vol IV Ch 7, fig:circ-rc-graphs).
+% Closed forms, time in units of tau = RC:
+% (a) charging:    q/(C E) = 1 - exp(-t/tau),   i/(E/R) = exp(-t/tau)
+% (b) discharging: q/Q0 = exp(-t/tau),           |i|/(Q0/(RC)) = exp(-t/tau)
+%     with i_0 = Q0/(RC) the initial current (during discharge the current flows the opposite way round the circuit).
+% At t = tau: 1 - 1/e = 0.632 and 1/e = 0.368.
+% Charge (and the capacitor voltage q/C) plum; current primary (book legend).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.5cm},
+    bookplot, width=6.6cm, height=4.8cm, xmin=0, xmax=5.4, ymin=0, ymax=1.18,
+    xlabel={time $t$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt},
+    xtick={1,2,3,4}, xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$},
+    ytick={0.368,0.632,1}, yticklabels={$0.37$,$0.63$,$1$}]
+  \nextgroupplot
+    \addplot[cPlum,domain=0:5.2,samples=80] {1-exp(-x)};
+    \addplot[cPrim,domain=0:5.2,samples=80] {exp(-x)};
+    \addplot[guide,samples=2] coordinates {(1,0) (1,0.632) (0,0.632)};
+    \addplot[guide,samples=2] coordinates {(1,0.368) (0,0.368)};
+    \addplot[guide,samples=2,domain=0:5.2] {1};
+    \node[cPlum,anchor=north west,align=left] at (axis cs:2.0,0.83) {$q/(C\emf)=v_C/\emf$};
+    \node[cPrim,anchor=south west] at (axis cs:1.75,0.2) {$i/(\emf/R)$};
+    \node[anchor=north] at (rel axis cs:0.5,0) [yshift=-0.55cm] {(a) charging};
+  \nextgroupplot
+    \addplot[cPlum,domain=0:5.2,samples=80] {exp(-x)};
+    \addplot[cPrim,dash pattern=on 5pt off 2pt,domain=0:5.2,samples=80] {exp(-x)};
+    \addplot[guide,samples=2] coordinates {(1,0) (1,0.368) (0,0.368)};
+    \node[anchor=south west,align=left] at (axis cs:1.3,0.45) {\textcolor{cPlum}{$q/Q_0$} and \textcolor{cPrim}{$|i|/i_0$}\\(the same curve)};
+    \node[anchor=north] at (rel axis cs:0.5,0) [yshift=-0.55cm] {(b) discharging};
+\end{groupplot}
+\end{tikzpicture}

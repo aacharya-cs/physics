@@ -1,0 +1,41 @@
+% found_wave: snapshot and time history of a travelling wave (Foundations, fig:found-wave)
+% y = A sin(kx - omega t), travelling towards +x at v = omega/k.
+% Left (snapshot, y against x): at t = 0, y = A sin(kx) (primary); a moment later,
+%   t = T/8, the same shape shifted right by v T/8 = lambda/8 (grey dashed).  Crests at
+%   x = lambda/4 and 5 lambda/4 mark one wavelength.
+% Right (history, y against t at x = 0): y = A sin(-omega t) = -A sin(omega t) (teal);
+%   troughs at T/4 and 5T/4 mark one period.  Same shape, different axis, different
+%   repeat length: lambda in space, T in time.
+\begin{tikzpicture}
+  \begin{axis}[bookplot,
+      width=5.8cm, height=2.6cm, scale only axis,
+      xmin=0, xmax=1.75, ymin=-1.3, ymax=1.75,
+      axis x line=middle, axis y line=left,
+      ytick={1}, yticklabels={$A$},
+      xlabel={$x$}, xlabel style={at={(axis description cs:1,0.43)},anchor=west},
+      ylabel={$y$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cGrey,thin line,dash pattern=on 3pt off 2pt,domain=0:1.6,samples=120] {sin(360*(x-0.125))};
+    \addplot[cPrim,domain=0:1.6,samples=120] {sin(360*x)};
+    \draw[guide] (axis cs:0.25,1) -- (axis cs:0.25,1.45);
+    \draw[guide] (axis cs:1.25,1) -- (axis cs:1.25,1.45);
+    \draw[dim] (axis cs:0.25,1.38) -- (axis cs:1.25,1.38) node[midway,anchor=south,inner sep=1.5pt] {wavelength $\lambda=2\pi/k$};
+    \draw[velocity] (axis cs:1.27,0.62) -- (axis cs:1.52,0.62) node[anchor=west] {$v$};
+    \node[anchor=west,cSteel,font=\footnotesize] at (axis cs:0.98,-0.95) {a moment later};
+    \node[anchor=north] at (axis cs:0.85,-1.35) {snapshot at one instant};
+  \end{axis}
+  \begin{scope}[xshift=7.7cm]
+  \begin{axis}[bookplot,
+      width=5.8cm, height=2.6cm, scale only axis,
+      xmin=0, xmax=1.98, ymin=-1.3, ymax=1.75,
+      axis x line=middle, axis y line=left,
+      ytick={1}, yticklabels={$A$},
+      xlabel={$t$}, xlabel style={at={(axis description cs:1,0.43)},anchor=west},
+      ylabel={$y$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cTeal,domain=0:1.85,samples=140] {-sin(360*x)};
+    \draw[guide] (axis cs:0.75,1) -- (axis cs:0.75,1.45);
+    \draw[guide] (axis cs:1.75,1) -- (axis cs:1.75,1.45);
+    \draw[dim] (axis cs:0.75,1.38) -- (axis cs:1.75,1.38) node[midway,anchor=south,inner sep=1.5pt] {period $T=2\pi/\omega$};
+    \node[anchor=north] at (axis cs:0.85,-1.35) {history at one place, $x=0$};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

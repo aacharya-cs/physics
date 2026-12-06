@@ -1,0 +1,19 @@
+% pot_dipole_polar: how a dipole's potential depends on direction (Vol IV Ch 4, fig:pot-dipolepolar)
+% At fixed distance r the far-field potential is V = p cos(theta)/(4 pi eps0 r^2).  Polar plot of |V| against
+% theta: the curve rho = |cos theta| (unit 1.5 cm) is a pair of circles touching at the dipole.  Solid lobe:
+% V > 0 (towards +q); dashed lobe: V < 0.  The arrow OQ shows |V| in the direction 40 deg: 1.5 cos 40 = 1.15 cm.
+\begin{tikzpicture}
+\def\u{1.5}
+\draw[guide] (-2*\u-0.3,0) -- (2*\u+0.3,0);
+\draw[guide] (0,-0.8*\u) -- (0,1.0*\u);
+\draw[curve,cPlum] (0.5*\u,0) circle[radius=0.5*\u];
+\draw[curve,cPlum,dash pattern=on 5pt off 2pt] (-0.5*\u,0) circle[radius=0.5*\u];
+\draw[thin line,-bookhead] (0,0) -- (40:{\u*cos(40)});
+\draw[angle arc] (0.45,0) arc[start angle=0,end angle=40,radius=0.45];
+\node at (20:0.65) {$\theta$};
+\node[anchor=west,font=\footnotesize] at (1.6,0.95) {$|V|\propto|\cos\theta|$};
+\draw[moment] (-0.3,-1.0) -- (0.3,-1.0) node[anchor=west,inner sep=2pt] {$\vp$};
+\node[cPlum,font=\footnotesize] at (1.05*\u,-0.55*\u) {$V>0$};
+\node[cPlum,font=\footnotesize] at (-1.05*\u,-0.55*\u) {$V<0$};
+\node[anchor=south,font=\footnotesize] at (0,1.0*\u) {$V=0$ on the equator};
+\end{tikzpicture}

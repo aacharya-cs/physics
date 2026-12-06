@@ -1,0 +1,33 @@
+% mm_earth_angles: the elements of the Earth's field at a place (Vol IV Ch 10, fig:mm-earth-angles)
+% Oblique view: x east, y geographic north (receding), z vertically up.
+% Declination D (drawn 20 deg) is the angle in the horizontal plane between geographic north
+% and the magnetic meridian; dip delta (drawn 35 deg) is the angle in the vertical plane of
+% the magnetic meridian between B and the horizontal (northern hemisphere: B points down).
+% |B| = 2.6 units, so B_H = 2.6 cos35 = 2.13 along the meridian and B_V = 2.6 sin35 = 1.49 down.
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.62cm,0.42cm)},z={(0cm,1cm)}]
+  % horizontal plane
+  \fill[cSlope] (-1.4,-1.0,0) -- (2.6,-1.0,0) -- (2.6,3.4,0) -- (-1.4,3.4,0) -- cycle;
+  \draw[thin line,cSteel] (-1.4,-1.0,0) -- (2.6,-1.0,0) -- (2.6,3.4,0) -- (-1.4,3.4,0) -- cycle;
+  \node[font=\footnotesize,text=cSteel,anchor=east] at (-1.5,0.5,0) {horizontal plane};
+  % the vertical plane of the magnetic meridian, hanging below the horizontal plane
+  \fill[cTeal!8] (0,0,0) -- ({3.1*sin(20)},{3.1*cos(20)},0) -- ({3.1*sin(20)},{3.1*cos(20)},-1.7) -- (0,0,-1.7) -- cycle;
+  % geographic north
+  \draw[-smallhead,thin line] (0,0,0) -- (0,3.3,0) node[anchor=south] {geographic N};
+  % magnetic meridian (vertical plane through B)
+  \coordinate (H) at ({2.13*sin(20)},{2.13*cos(20)},0);
+  \draw[guide] (0,0,0) -- ({3.1*sin(20)},{3.1*cos(20)},0);
+  \draw[guide] (0,0,0) -- (0,0,-1.7);
+  \node[anchor=west,font=\footnotesize,text=cTeal] at ({3.1*sin(20)},{3.1*cos(20)},-1.25) {magnetic meridian};
+  % vectors
+  \draw[bfield] (0,0,0) -- (H) node[pos=0.72,anchor=north west,inner sep=1pt] {$\B_H$};
+  \draw[bfield] (H) -- ({2.13*sin(20)},{2.13*cos(20)},-1.49) node[pos=0.5,anchor=west] {$\B_V$};
+  \draw[bfield] (0,0,0) -- ({2.13*sin(20)},{2.13*cos(20)},-1.49) node[pos=0.6,anchor=north west] {$\B$};
+  % declination arc in the horizontal plane
+  \draw[angle arc,domain=0:20,samples=8,variable=\a] plot ({1.6*sin(\a)},{1.6*cos(\a)},0);
+  \draw[leader] ({1.6*sin(10)},{1.6*cos(10)},0) -- (-0.45,1.75,0) node[anchor=east,inner sep=1pt] {$D$};
+  % dip arc in the meridian plane (drawn as a short polyline of the rotated arc)
+  \draw[angle arc,domain=0:35,samples=12,variable=\a]
+     plot ({0.9*cos(\a)*sin(20)},{0.9*cos(\a)*cos(20)},{-0.9*sin(\a)});
+  \node at ({1.15*cos(18)*sin(20)},{1.15*cos(18)*cos(20)},{-1.15*sin(18)}) {$\delta$};
+  \node[point mass] at (0,0,0) {};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% dop_forkline: resolving the +- ambiguity of beats (fig:dop-forkline)
+% Known fork 256 Hz, 4 beats/s, so the unknown is 252 Hz or 260 Hz.  Wax lowers the unknown's
+% frequency (arrows point left).  From 260 Hz it moves towards 256 Hz (beats fall); from 252 Hz
+% it moves away (beats rise).  Scale: 0.62 cm per hertz.
+\begin{tikzpicture}[x=0.62cm]
+\draw[outline,-bookhead] (247.4,0) -- (264.8,0) node[anchor=west] {$f$ (Hz)};
+\foreach \f in {248,250,...,264}{\draw[thin line] (\f,-0.08) -- (\f,0.08);}
+\foreach \f in {248,252,256,260,264}{\node[anchor=north,font=\footnotesize] at (\f,-0.1) {\f};}
+\node[dot,cInk,minimum size=4.5pt] at (256,0) {};
+\node[anchor=south,align=center] at (256,0.75) {known fork\\$256$};
+\draw[guide] (256,0.1) -- (256,0.75);
+\node[dot,cPrim,minimum size=4.5pt] at (252,0) {};
+\node[dot,cPrim,minimum size=4.5pt] at (260,0) {};
+\draw[dim] (252,0.42) -- (256,0.42) node[midway,fill=white,inner sep=1pt] {$4$};
+\draw[dim] (256,0.42) -- (260,0.42) node[midway,fill=white,inner sep=1pt] {$4$};
+\node[cPrim,anchor=south] at (252,0.75) {$252$?};
+\node[cPrim,anchor=south] at (260,0.75) {$260$?};
+% wax lowers each candidate
+\draw[vector,cAcc] (260,-0.75) -- (257.5,-0.75);
+\node[cAcc,anchor=north,align=center] at (259.2,-0.85) {wax: closer to $256$\\beats \textbf{fall}};
+\draw[vector,cAcc] (252,-0.75) -- (249.5,-0.75);
+\node[cAcc,anchor=north,align=center] at (251.2,-0.85) {wax: further from $256$\\beats \textbf{rise}};
+\end{tikzpicture}

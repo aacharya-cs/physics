@@ -35,7 +35,7 @@ CHECKS = [
         r'recognize|recognized|organize|organized|minimize|minimized|maximize|maximized|'
         r'ionize|ionized|ionization|polarize|polarized|vaporize|vaporization|crystallize|'
         r'normalize|normalized|summarize|summarized|emphasize|characterize|characterized|'
-        r'neighbor|favor|favorable|labor|vapor|sulfur|aluminum|program)\b')),
+        r'neighbor|favor|favorable|labor|vapor|sulfur|aluminum|program|counterclockwise|counter-clockwise)\b')),
 ]
 LABEL = re.compile(r'\\(?:ch)?label\{([^}]+)\}|\\figcaption\{([^}]+)\}')
 

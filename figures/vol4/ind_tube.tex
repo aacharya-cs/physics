@@ -1,0 +1,24 @@
+% ind_tube: a magnet falling through a copper tube (Vol IV Ch 11, fig:ind-tube)
+% Section through the tube's axis.  The magnet falls with N down.  Below it the
+% downward flux through each ring of copper grows, so the induced moment there points
+% up; above it the downward flux shrinks, so the induced moment points down.
+% A ring with moment +y has current into the page at x=+R and out of it at x=-R.
+% Both rings push or pull the magnet upwards: the drag opposes the fall.
+\begin{tikzpicture}
+  \draw[conductor,fill=cAcc!30] (-0.85,-2.3) rectangle (-0.65,2.3);
+  \draw[conductor,fill=cAcc!30] (0.65,-2.3) rectangle (0.85,2.3);
+  \draw[north pole] (-0.35,-0.55) rectangle (0.35,0);
+  \draw[south pole] (-0.35,0) rectangle (0.35,0.55);
+  \node at (0,-0.28) {N}; \node at (0,0.28) {S};
+  % ring below: moment up
+  \pic at (0.75,-1.15) {into page}; \pic at (-0.75,-1.15) {out of page};
+  \draw[moment] (0,-1.55) -- (0,-0.8);
+  \node[anchor=west] at (1.0,-1.15) {induced $\vmu$ up: repels N};
+  % ring above: moment down
+  \pic at (0.75,1.15) {out of page}; \pic at (-0.75,1.15) {into page};
+  \draw[moment] (0,1.55) -- (0,0.8);
+  \node[anchor=west] at (1.0,1.15) {induced $\vmu$ down: attracts S};
+  \draw[velocity] (-1.35,0.4) -- (-1.35,-0.6) node[below,cFor] {$\vv$};
+  \draw[force] (-1.85,-0.6) -- (-1.85,0.4) node[above,cCrim] {drag};
+  \node[anchor=north] at (0,-2.35) {copper tube (section)};
+\end{tikzpicture}

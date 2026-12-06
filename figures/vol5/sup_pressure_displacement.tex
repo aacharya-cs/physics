@@ -1,0 +1,33 @@
+% sup_pressure_displacement: displacement and pressure in a standing sound wave
+% (Vol V Ch 6, fig:sup-pressure-displacement).  One wavelength, lambda = 8 cm.
+% Row 1: layers of air at rest, every 0.25 cm.  Row 2: the same layers at wt = 0, displaced by
+% s = 0.35 sin kx (exaggerated, k = 2pi/lambda = 45 deg/cm): they crowd together at x = 4
+% (compression) and spread apart at x = 0 and 8 (rarefaction).
+% Row 3: displacement s = 2s0 sin kx cos wt (primary) and excess pressure
+% Delta p = -B ds/dx = -2Bks0 cos kx cos wt (teal dashed), both at wt = 0, scaled to 0.55 cm.
+% Displacement nodes (x = 0, 4, 8) are pressure antinodes; displacement antinodes (x = 2, 6)
+% are pressure nodes.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i in {0,...,32}{
+    \draw[thin line,cGrey] ({0.25*\i},1.55) -- ++(0,0.5);
+    \pgfmathsetmacro\xs{0.25*\i+0.35*sin(45*0.25*\i)}
+    \draw[thin line] (\xs,0.55) -- ++(0,0.5);}
+  \node[anchor=east,font=\footnotesize] at (-0.25,1.8) {at rest};
+  \node[anchor=east,font=\footnotesize,align=right] at (-0.25,0.8) {displaced\\ ($\omega t=0$)};
+  \node[anchor=north,font=\footnotesize] at (4,0.5) {compression};
+  \node[anchor=north,font=\footnotesize] at (0.2,0.5) {rarefaction};
+  \node[anchor=north,font=\footnotesize] at (7.8,0.5) {rarefaction};
+  % graphs
+  \begin{scope}[yshift=-1.35cm]
+    \draw[guide] (0,0) -- (8,0);
+    \draw[curve,cPrim,domain=0:8,samples=160] plot (\x,{0.55*sin(45*\x)});
+    \draw[curve,cTeal,dash pattern=on 4pt off 2pt,domain=0:8,samples=160] plot (\x,{-0.55*cos(45*\x)});
+    \node[anchor=west,text=cPrim] at (8.25,0.3) {displacement $s$};
+    \node[anchor=west,text=cTeal] at (8.25,-0.3) {excess pressure $\Delta p$};
+    \foreach \x in {0,4,8} \node[dot,cCrim] at (\x,0) {};
+    \foreach \x in {0,4,8} \draw[guide] (\x,-0.7) -- (\x,2.75);
+  \end{scope}
+  \node[anchor=north west,font=\footnotesize,align=left] at (-0.3,-2.15) {displacement node\\ $=$ pressure antinode};
+  \node[anchor=north,font=\footnotesize,align=center] at (6,-2.15) {displacement antinode\\ $=$ pressure node};
+  \draw[leader] (6,-2.15) -- (6,-1.4);
+\end{tikzpicture}

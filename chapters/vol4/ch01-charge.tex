@@ -1,0 +1,1210 @@
+\partdivider{A}{Electrostatics}{Charges at rest push and pull on one another by a single inverse-square law, and the ideas built on it (field, flux, potential and stored energy) describe every arrangement of charge, from a rubbed comb to a charged capacitor.}{\chref{ch:charge} Electric Charge and Coulomb's Law\\[1.2mm]
+\chref{ch:efield} The Electric Field\\[1.2mm]
+\chref{ch:gauss} Gauss's Law\\[1.2mm]
+\chref{ch:potential} Electric Potential and Potential Energy\\[1.2mm]
+\chref{ch:capacitance} Capacitors and Dielectrics}
+
+\ncertchapter{1}{Electric Charge and Coulomb's Law}\chlabel{ch:charge}
+
+Run a plastic comb through dry hair and hold it over a few scraps of paper: the scraps jump up and
+cling to it. Pull off a woollen jumper in the dark and it crackles with tiny sparks. Walk across a
+carpet on a dry day, reach for a metal door handle, and a spark jumps to your finger before you touch
+it. A thundercloud does the same thing on a vast scale, with a spark several kilometres long. These are
+not curiosities. The force behind them holds every atom together, binds atoms into molecules, makes a
+table solid and a rope strong, and drives every motor, screen and nerve cell. Apart from gravity, almost
+every force met in Volume~I (the normal force, friction, tension, the push of a spring) is this force
+seen in bulk.
+
+This volume is about that force and its partner, magnetism. It begins where the subject began, with
+charges at rest. \chref{ch:gravitation} studied one inverse-square force, gravity; this chapter meets a
+second, and much of the mathematics will feel familiar. The new physics is in what is different:
+there are two kinds of charge, so the force can repel as well as attract; matter is normally neutral, so
+the force is usually hidden; and the force is stronger than gravity by a factor so large that it is hard
+to imagine.
+
+\begin{motivbox}{What this chapter does}
+It starts from experiment and asks what electric charge is: two kinds, carried by electrons and protons,
+always a whole number of elementary charges, and never created or destroyed. It explains how bodies
+become charged (by rubbing, by contact and by induction), why metals and plastics behave so differently,
+and how the gold-leaf electroscope detects charge. It then states Coulomb's law, the force between two
+point charges, in magnitude and in vector form, compares it with gravity, and uses the principle of
+superposition to find the force on a charge due to many others, including the equilibrium of charges on
+a line and of charged balls hanging on threads (Volume~I force balance, \chref{ch:newton}). It ends by
+saying exactly where Coulomb's law stops working. The vector tools are those of
+\chref{ch:toolkit} (Section~\ref{sec:vecalg}). The next chapter, \chref{ch:efield}, recasts the same
+force as a field.
+\end{motivbox}
+
+\section{Electric Charge: What Experiment Tells Us}\label{sec:charge-props}
+
+Before writing any formula, it pays to collect what simple experiments show, because every property of
+charge used in this volume is an experimental fact, not a definition chosen for convenience.
+
+\subsection{Rubbing, attraction and sparks}
+
+The Greeks knew that amber rubbed with fur attracts straw; the Greek word for amber, \emph{elektron}, gave
+the subject its name. Rubbing a plastic comb, a glass rod or a balloon does the same thing. Three
+observations stand out.
+\begin{itemize}
+\item A rubbed body attracts small light objects that have not been rubbed: paper, dust, hair, a thin
+      stream of water from a tap.
+\item The effect acts across a gap, without contact, and grows stronger as the gap shrinks.
+\item It can be removed. Touching the rubbed body with a damp hand, or breathing on it, ends the effect,
+      and the spark at a door handle removes it suddenly.
+\end{itemize}
+Something has been put on the rubbed body, something that can flow away. That something is called
+\emph{electric charge}, and a body carrying it is \emph{charged}. Figure~\ref{fig:chg-attract-neutral}
+anticipates how a charged comb manages to lift a scrap of paper that carries no charge at all; the full
+explanation comes once induction has been met, later in this section.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_attract_neutral}
+\figcaption{fig:chg-attract-neutral}{A charged comb lifting a neutral scrap of paper. Far away (left)
+the paper's charges are mixed evenly. Near the comb (right) its positive charge shifts slightly towards
+the comb and an equal negative charge is left on the far side. Because the force weakens with distance,
+the pull on the nearer charge beats the push on the farther one, and the net force on the still-neutral
+paper is towards the comb.}
+\end{figure}
+
+\subsection{Two kinds of charge}
+
+Hang a rubbed glass rod from a thread so that it can turn freely, and bring a second glass rod, rubbed
+with the same silk, near one end. The hanging rod swings \emph{away}. Two plastic rods rubbed with wool
+also repel each other. But a rubbed glass rod and a rubbed plastic rod \emph{attract}
+(Figure~\ref{fig:chg-two-kinds}). Every charged body ever tested behaves either like the glass or like
+the plastic: it repels one and attracts the other. So there are exactly two kinds of charge.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_two_kinds}
+\figcaption{fig:chg-two-kinds}{The experiment that shows two kinds of charge. A rubbed rod hangs from a
+thread, free to turn, and a second rubbed rod is brought near one end; the crimson arrow is the force on
+the hanging rod. Like rods repel (a, b); glass and plastic attract (c). No charged body has ever been
+found that is attracted by both or repelled by both.}
+\end{figure}
+
+Benjamin Franklin named the two kinds \emph{positive} (the kind on glass rubbed with silk) and
+\emph{negative} (the kind on plastic, or amber, rubbed with wool or fur). The names are well chosen for a
+reason deeper than convenience: equal amounts of the two kinds, put on one body, cancel completely, and the
+body then behaves as if it carried no charge. Charges therefore add like signed numbers.
+
+\begin{defbox}{Electric charge}
+\emph{Electric charge} is the property of matter that makes it exert and feel electric forces. It comes
+in two kinds, called positive and negative: \textbf{like charges repel, unlike charges attract}. Charge
+is a \emph{scalar} with a sign, written $q$ or $Q$; the charge of a body is the algebraic sum of the
+charges on its parts. The SI unit is the \emph{coulomb} (\si{\coulomb}), defined in
+Section~\ref{sec:coulomb}. A body whose total charge is zero is \emph{neutral}.
+\end{defbox}
+
+\begin{trapbox}{``Positive'' and ``negative'' are labels, not amounts}
+A negative charge is not ``less charge'' than zero in the sense that a negative temperature is colder; it
+is the other kind. The choice of which kind to call positive was arbitrary. Had Franklin chosen the other
+way, the electron would be positive and every sign in this volume would flip, with no change to any
+prediction. What is physical is whether two charges are alike or unlike.
+\end{trapbox}
+
+\subsection{Where charge lives: electrons and protons}
+
+Why do bodies charge when rubbed, and what is it that moves? Ordinary matter is made of atoms, and each
+atom is a tiny, heavy, positive nucleus surrounded by a cloud of light, negative electrons
+(\chref{ch:nucleus} describes the nucleus). The nucleus contains protons, each of charge $+e$, and
+neutrons, with no charge; each electron has charge $-e$, where
+\[
+e=\SI{1.602e-19}{\coulomb}\approx\SI{1.6e-19}{\coulomb}
+\]
+is the \emph{elementary charge}. An atom with $Z$ protons and $Z$ electrons is neutral. The electrons in
+the outer part of the cloud are bound weakly, and they can be transferred from one body to another when
+two surfaces are pressed and rubbed together. The nuclei, buried deep inside the atoms and thousands of
+times heavier, never move between bodies in such experiments.
+
+So rubbing does not \emph{make} charge. It moves electrons from one surface to the other
+(Figure~\ref{fig:chg-friction}). The body that gains electrons becomes negative; the body that loses
+them is left with more protons than electrons and becomes positive, by exactly the same amount. Which way
+the electrons go depends on how tightly each material holds its surface electrons: silk holds them more
+tightly than glass, so glass rubbed with silk ends positive; wool holds them less tightly than plastic,
+so the plastic ends negative.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_friction}
+\figcaption{fig:chg-friction}{Charging by rubbing. Before, glass and silk each hold equal numbers of
+positive and negative charges. Rubbing moves two electrons from the glass to the silk: the glass is left
+at $+2e$ and the silk gains $-2e$. Nothing is created, and the total is zero before and after. The
+positive charges (protons in nuclei) never move.}
+\end{figure}
+
+\begin{remarkbox}{The triboelectric series}
+Materials can be listed so that any one, rubbed with one lower in the list, becomes positive. A short
+version reads: human hair, glass, nylon, wool, silk, paper, cotton, rubber, polythene, PVC. The order is
+only roughly reproducible, because surface contamination and humidity matter a great deal, and the
+underlying surface physics is still an active research field. On humid days the effect nearly vanishes,
+because a film of water on the surfaces lets the charge leak away; this is why static shocks are a winter
+and dry-season nuisance.
+\end{remarkbox}
+
+\begin{exbox}{How many electrons charge a comb?}\label{ex:chg-comb}
+A comb run through dry hair acquires a charge of \SI{-8.0}{\nano\coulomb}. How many electrons has it
+gained, and by how much has its mass increased? ($e=\SI{1.6e-19}{\coulomb}$,
+$m_e=\SI{9.1e-31}{kg}$.)
+
+\stepn{1} \textbf{Count.} Each electron carries $-e$, so the number gained is
+$n=|q|/e=8.0\times10^{-9}/1.6\times10^{-19}=5.0\times10^{10}$.
+
+\stepn{2} \textbf{Weigh.} The added mass is $nm_e=5.0\times10^{10}\times9.1\times10^{-31}=\SI{4.6e-20}{kg}$.
+
+\stepn{3} \textbf{Interpret.} Fifty billion electrons sounds like a lot, but a comb contains about
+$10^{24}$ electrons, so only about one in $10^{13}$ has moved, and the mass change is far beyond any
+balance. A body is charged by a tiny imbalance in two enormous, nearly equal numbers.
+\ans{$5.0\times10^{10}$ electrons; \SI{4.6e-20}{kg}}
+\end{exbox}
+
+\subsection{Charge is quantised}
+
+Since every charge in ordinary matter is carried by electrons and protons, the charge on any body is a
+whole number of elementary charges.
+
+\begin{keybox}{Quantisation of charge}
+The charge on any isolated body is an integer multiple of the elementary charge:
+\[
+q=ne,\qquad n=0,\pm1,\pm2,\dots,\qquad e=\SI{1.6e-19}{\coulomb}.
+\]
+No free particle has ever been found carrying a fraction of $e$.
+\end{keybox}
+
+The evidence is direct. Between 1909 and 1913 Robert Millikan measured the charges on tiny oil drops,
+one drop at a time, and found that every charge was a whole multiple of one smallest value.
+
+\begin{remarkbox}{Millikan's oil drops}
+A fine spray of oil drops enters the space between two horizontal metal plates
+(Figure~\ref{fig:chg-millikan}). Some drops pick up a few extra electrons as they are sprayed. With a
+voltage $V$ across plates a distance $d$ apart, a drop of charge $q$ anywhere between them feels a steady
+electric force of size $|q|V/d$ (a result proved in \chref{ch:potential}). In the simplest form of the
+experiment, $V$ is adjusted until a drop hangs still, so that the electric force balances the weight:
+$|q|V/d=mg$, and $|q|=mgd/V$. The mass $m$ is found from the drop's steady speed of fall with the field off, using Stokes'
+law for viscous drag (\chref{ch:fluids}). Millikan measured thousands of drops. Every charge came out
+as a whole multiple of \SI{1.6e-19}{\coulomb}; nobody ever found half of it. His value of $e$ was within
+about one percent of today's.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_millikan}
+\figcaption{fig:chg-millikan}{Millikan's oil-drop experiment. The upper plate is positive, so the electric
+force on a negatively charged drop points up. (The arrow $\vE$ marks the direction of the force on a
+\emph{positive} charge: the electric field, defined in \chref{ch:efield}.) When the voltage is set so that the drop hangs
+still, $|q|E=mg$, and the charge follows from quantities that can be measured. Every charge found was a
+whole multiple of $e$.}
+\end{figure}
+
+\begin{remarkbox}{Quarks}
+Protons and neutrons are made of smaller particles, quarks, with charges $+\tfrac23e$ and $-\tfrac13e$.
+These fractions do not break the rule above, because quarks are never found alone: they are bound in
+groups whose total charge is always a whole multiple of $e$ ($uud$ gives the proton $+e$, $udd$ the
+neutron $0$). Quantisation in units of $e$ holds for every particle that can be isolated.
+\end{remarkbox}
+
+Quantisation is invisible in everyday electricity because $e$ is so small. A charge of one microcoulomb,
+modest by laboratory standards, is $10^{-6}/1.6\times10^{-19}=6.25\times10^{12}$ elementary charges; adding
+or removing one changes the charge by less than one part in $10^{12}$. For large charges, $q$ may be
+treated as a continuous quantity, and \chref{ch:efield} does exactly that when it spreads charge
+smoothly along a rod or over a disc. At the scale of atoms and single particles, quantisation is
+essential.
+
+\begin{exbox}{The charge hidden in a gram of copper}\label{ex:chg-copper}
+A copper atom ($Z=29$, molar mass \SI{63.5}{g/mol}) is neutral. Find the total charge of all the
+electrons in \SI{1.0}{g} of copper.
+
+\stepn{1} \textbf{Atoms.} $N=(1.0/63.5)\times6.02\times10^{23}=9.5\times10^{21}$ atoms.
+
+\stepn{2} \textbf{Electrons and their charge.} Each atom has $29$ electrons, so there are
+$29N=2.7\times10^{23}$, carrying $2.7\times10^{23}\times1.6\times10^{-19}=\SI{4.4e4}{\coulomb}$ of negative
+charge. The nuclei carry exactly as much positive charge.
+
+\stepn{3} \textbf{Interpret.} Example~\ref{ex:chg-hydrogen} below shows how strong the force between
+charges is; \SI{4.4e4}{\coulomb} of unbalanced charge would be unimaginably violent. Ordinary matter is
+neutral to extraordinary precision, which is why the electric force, though far stronger than gravity,
+does not dominate the motion of planets. \ans{\SI{-4.4e4}{\coulomb} (balanced by the nuclei)}
+\end{exbox}
+
+\subsection{Charge is conserved}
+
+The rubbing experiment showed that whatever charge one body gains, the other loses. This is a law of
+nature with no known exception.
+
+\begin{keybox}{Conservation of charge}
+The total charge of an isolated system never changes. Charge can be moved from one body to another, but
+it is never created or destroyed on its own: whenever a charged particle appears, an equal and opposite
+charge appears with it, and whenever one disappears, an equal and opposite charge disappears with it.
+\end{keybox}
+
+The law holds even where particles themselves are created or destroyed. In $\beta^-$ decay
+(\chref{ch:decay}) a neutron (charge $0$) becomes a proton ($+e$), an electron ($-e$) and an antineutrino
+($0$): total $0$ before and after. A gamma-ray photon (charge $0$) passing a nucleus can turn into an
+electron and a positron, of charges $-e$ and $+e$. In every reaction ever observed, the total charge
+balances. Conservation and quantisation are independent facts: one could imagine a quantised charge that
+was not conserved, or a conserved charge that came in any amount, but nature has both.
+
+\begin{remarkbox}{Charge does not depend on speed}
+The mass of a fast particle behaves in unexpected ways near the speed of light, but its charge does not.
+A hydrogen molecule and a helium atom both contain two protons and two electrons; the electrons in helium
+move much faster, yet both are neutral to better than one part in $10^{20}$. Charge is the same in every
+frame of reference.
+\end{remarkbox}
+
+\subsection{Conductors and insulators}
+
+Rub one end of a plastic rod and only that end attracts paper. Try the same with a metal rod held in the
+hand and nothing seems to happen at all. Hold the metal rod by a plastic handle, though, and it charges
+readily, and then the whole rod attracts paper, at every point along it
+(Figure~\ref{fig:chg-cond-ins}). The difference lies in whether charge can move through the material.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_cond_ins}
+\figcaption{fig:chg-cond-ins}{(a) On an insulator, charge stays where it was put. (b) On a conductor held
+by an insulating stand, the same charge spreads over the whole surface almost at once. A conductor held in
+the hand loses its charge through the body to the Earth, which is why a metal rod held in the hand seems
+impossible to charge.}
+\end{figure}
+
+\begin{defbox}{Conductors and insulators}
+A \emph{conductor} is a material through which charge moves freely. In a metal, one or two electrons per
+atom are not tied to any atom; these \emph{free electrons} wander through the whole solid, and they move
+at once when pushed by an electric force. Metals, the human body, the Earth, tap water and ionised gases
+are conductors. An \emph{insulator} (or \emph{dielectric}) is a material in which every electron is bound
+to its own atom or molecule, so charge placed on it stays put: glass, plastic, rubber, dry wood, dry air,
+porcelain and oil.
+\end{defbox}
+
+Between the two lie the \emph{semiconductors}, such as silicon and germanium, whose few free carriers
+can be controlled; they are the basis of all electronics. The Earth, being a huge conductor, can accept
+or supply almost any amount of charge without its own state changing noticeably. Connecting a conductor to
+the Earth by a wire, called \emph{earthing} or \emph{grounding}, lets its charge flow away (or lets
+charge flow onto it) until it is at the Earth's potential, which for a conductor with no other charges nearby
+means neutral; this is why a charged body touched by a hand loses its charge,
+since the body is itself a conductor standing on the ground.
+
+\begin{trapbox}{Insulators can be charged; metals can be charged}
+It is tempting to think that insulators ``cannot carry charge'' because charge cannot flow through them.
+The opposite is closer to the truth: rubbing works best on insulators, precisely because the charge
+cannot flow away. A metal can be charged just as well, provided it is held on an insulating stand so that
+the charge has nowhere to go. ``Conductor'' and ``insulator'' describe whether charge moves, not whether
+a body can hold it.
+\end{trapbox}
+
+The distinction is one of degree. Glass conducts something like $10^{20}$ times less well than copper,
+but it does conduct, and a charged glass rod slowly loses its charge, especially in damp air.
+The model of a perfect conductor (charges perfectly free) and a perfect insulator (charges perfectly
+bound) is an idealisation, good whenever the time for charge to leak through the insulator is long
+compared with the experiment. \chref{ch:current} measures conduction quantitatively.
+
+\subsection{Charging by conduction and by induction}
+
+A conductor on an insulating stand can be charged in two ways besides rubbing.
+
+\textbf{By conduction (contact).} Touch a neutral metal sphere with a charged rod
+(Figure~\ref{fig:chg-conduction}). Some of the rod's charge crosses at the point of contact and spreads
+over the sphere. When the rod is withdrawn, the sphere keeps a charge of the \emph{same sign} as the
+rod, and the rod has lost exactly that amount.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_conduction}
+\figcaption{fig:chg-conduction}{Charging by conduction. A negative rod touches a neutral sphere on an
+insulating stand; electrons cross at the contact and spread over the sphere. Afterwards the sphere is
+negative, the same sign as the rod, and the rod's charge is reduced by the amount transferred.}
+\end{figure}
+
+\textbf{By induction (no contact).} Bring a negative rod \emph{near} a neutral insulated sphere, without
+touching (Figure~\ref{fig:chg-induction}). The rod repels the sphere's free electrons, which crowd to the
+far side, leaving the near side positive (a). The sphere is still neutral overall: charge has only been
+separated. Now connect the far side to the Earth (b). The repelled electrons flow down the wire, pushed by
+the rod and with somewhere to go. Break the earth connection while the rod is still in place (c), and the
+electrons cannot return. Finally take the rod away (d): the sphere is left positive, and its charge
+spreads over the whole surface.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_induction}
+\figcaption{fig:chg-induction}{Charging by induction in four steps. (a) The rod separates the sphere's
+charge without touching it. (b) Earthing lets the repelled electrons escape. (c) The earth wire is
+removed first, (d) and only then the rod. The sphere ends \emph{positive}, opposite to the rod, and the
+rod has lost nothing, so it can charge any number of spheres.}
+\end{figure}
+
+\begin{methodbox}{Charging a conductor by induction}
+\begin{enumerate}[itemsep=1pt]
+\item Hold the charged body near the insulated conductor, not touching it.
+\item Earth the conductor (touch it with a finger or connect a wire to the ground), with the charged body
+      still near.
+\item Remove the earth connection, with the charged body still near.
+\item Remove the charged body.
+\end{enumerate}
+The conductor's charge is \emph{opposite} in sign to the inducing charge. If steps 3 and 4 are done in
+the wrong order, the escaped electrons flow back and the conductor ends neutral.
+\end{methodbox}
+
+A second form of induction needs no earth wire. Put two metal spheres in contact on insulating stands,
+bring a charged rod near one of them, separate the spheres while the rod is held in place, and then
+remove the rod: the near sphere carries charge opposite to the rod and the far sphere an equal charge of
+the same sign. The total is still zero, as conservation demands.
+
+\begin{trapbox}{Conduction gives the same sign, induction the opposite}
+After contact the conductor has the same sign of charge as the charging body, and the charging body loses
+charge. After induction the conductor has the opposite sign, and the charging body keeps all its charge.
+Mixing these up is the commonest error in this topic. Note also that an induced charge separation alone
+(step (a)) leaves the body neutral: only earthing or splitting the body leaves a net charge.
+\end{trapbox}
+
+Induction also explains the scraps of paper of Figure~\ref{fig:chg-attract-neutral}. Paper is an
+insulator, so its electrons cannot flow across it as they do in a metal. But inside each molecule the
+electron cloud can shift slightly towards a positive body, or away from a negative one. The result is the
+same in kind: a thin layer of charge of opposite sign on the side nearer the charged body and of the same
+sign on the far side. This slight shift of bound charge is called \emph{polarisation}; it is studied in
+\chref{ch:capacitance}. Because the induced opposite charge is nearer, its attraction beats the
+repulsion of the farther like charge, and the neutral body is pulled towards the charged one, whatever the
+sign of the charged body. The argument relies on the force weakening with distance, a fact that Coulomb's
+law, in the next section, makes exact.
+
+\begin{exbox}{Attraction is not proof of charge}\label{ex:chg-attract-test}
+A rod attracts a small suspended ball. A student concludes that the ball must carry charge of the
+opposite sign. Is this justified? What test would decide whether the ball is charged?
+
+\stepn{1} \textbf{Two possible causes.} Attraction happens between unlike charges, but also between a
+charged body and a neutral one, by induction. So attraction alone does not show that the ball is charged.
+
+\stepn{2} \textbf{The decisive test is repulsion.} A neutral body is never repelled: its induced
+opposite charge is always the nearer. Bring rods of each sign near the ball in turn. If one of them
+repels it, the ball is charged with that rod's sign. \ans{Not justified; only repulsion proves a charge}
+\end{exbox}
+
+\subsection{Detecting charge: the gold-leaf electroscope}
+
+Before electronic meters, the standard detector of charge was the electroscope
+(Figure~\ref{fig:chg-electroscope}). A metal rod passes through an insulating stopper into a glass case.
+It carries a metal cap at the top and two thin leaves of gold foil at the bottom. Any charge given to the
+cap spreads over the rod and the leaves; the two leaves then carry like charge, repel each other, and
+diverge. The more charge, the wider they spread.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_electroscope}
+\figcaption{fig:chg-electroscope}{The gold-leaf electroscope. Left: its parts. Right: a negative rod held
+near the cap, without touching, repels electrons down the rod into the leaves. The cap becomes positive,
+the leaves negative, and the leaves repel each other and diverge, although the electroscope as a whole
+is still neutral.}
+\end{figure}
+
+The electroscope responds even to a charged body that only comes near, by induction: the induced charge
+separation puts like charge on both leaves. It can therefore be charged by contact or by induction
+exactly as a sphere can, and once charged it can test the sign of an unknown charge.
+
+\begin{exbox}{Testing the sign of a charge}\label{ex:chg-sign-test}
+An electroscope has been charged negatively, so its leaves stand apart. A rod of unknown charge is brought
+slowly towards the cap. Explain what happens to the leaves if the rod is (a) negative, (b) positive, (c)
+an uncharged metal rod held in the hand.
+
+\stepn{1} \textbf{Negative rod.} It repels more electrons from the cap down into the leaves. The leaves
+gain negative charge and diverge \emph{further}.
+
+\stepn{2} \textbf{Positive rod.} It attracts electrons up from the leaves into the cap. The leaves lose
+some of their negative charge and \emph{collapse} partly; a strongly charged rod can pull up so many
+electrons that the leaves become positive and diverge again.
+
+\stepn{3} \textbf{Neutral rod.} The rod is polarised by the electroscope's charge, its near end becoming
+slightly positive, and so it too draws some electrons up into the cap: the leaves collapse slightly.
+
+\stepn{4} \textbf{Conclusion.} A collapse can mean either an opposite charge or no charge. Only an
+\emph{increase} in divergence identifies the sign: it happens only for a charge of the same sign as the
+electroscope's. \ans{Only increased divergence is a reliable test}
+\end{exbox}
+
+\section{Coulomb's Law}\label{sec:coulomb}
+
+The experiments so far say that charges push and pull, and that the force weakens with distance. To
+predict anything, though, we need the force as a number: how does it depend on the two charges and on
+their separation? This is the question Charles-Augustin de Coulomb answered in 1785.
+
+\subsection{Measuring the force}
+
+A first guess came from gravity. In 1767 Joseph Priestley noticed that a charged hollow metal container
+exerts no force on a charge placed anywhere inside it. Newton had proved that a uniform shell of mass
+exerts no gravitational force inside it, and that this happens only for an inverse-square force (the
+shell theorem of \chref{ch:gravitation}). Priestley guessed that the electric force is also an inverse
+square. Coulomb set out to measure it directly.
+
+\begin{remarkbox}{Coulomb's torsion balance}
+Coulomb hung a light horizontal insulating rod from a fine silver fibre inside a glass case
+(Figure~\ref{fig:chg-torsion}). A small charged ball A sat on one end of the rod; a second charged ball B
+was fixed in place beside it. The repulsion between the balls turned the rod, twisting the fibre, until
+the fibre's restoring torque balanced the torque of the electric force. A fibre's restoring torque is
+proportional to its angle of twist, so the twist measured the force, and the forces involved could be as
+small as a few millionths of a newton or less. By turning the torsion head at the top, Coulomb forced A closer to
+B and measured the extra twist needed. Halving the separation needed four times the twist. To vary the
+charges, he touched a charged ball with an identical uncharged one, which by symmetry shares the charge
+equally and halves it; halving one charge halved the force.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_torsion}
+\figcaption{fig:chg-torsion}{Coulomb's torsion balance. The repulsion between the charged balls A and B
+turns the rod through an angle $\theta$ (top view) until the twisted fibre's torque balances it. Since the
+fibre's torque is proportional to its twist, the angle measures the force, and Coulomb found that it
+varies as the inverse square of the separation.}
+\end{figure}
+
+\subsection{The law}
+
+\begin{keybox}{Coulomb's law}
+Two point charges $q_1$ and $q_2$ at rest, a distance $r$ apart in vacuum, exert on each other forces
+that are equal in magnitude, opposite in direction, and directed along the line joining them, with
+magnitude
+\begin{equation}\label{eq:coulomb-mag}
+F=\frac{1}{4\pi\varepsilon_0}\,\frac{|q_1|\,|q_2|}{r^2}.
+\end{equation}
+The force is repulsive for like charges and attractive for unlike. The constant $\varepsilon_0$ is the
+\emph{permittivity of free space},
+\[
+\varepsilon_0=\SI{8.85e-12}{\coulomb^2.\newton^{-1}.\metre^{-2}},\qquad
+\frac{1}{4\pi\varepsilon_0}=\SI{8.99e9}{\newton.\metre^2.\coulomb^{-2}}\approx\SI{9.0e9}{\newton.\metre^2.\coulomb^{-2}}.
+\]
+The rounded value $\SI{9.0e9}{\newton.\metre^2.\coulomb^{-2}}$ is used throughout this volume.
+\end{keybox}
+
+Coulomb's law is an experimental law: it is stated, not derived, because it is one of the starting
+points of electromagnetism and nothing simpler lies beneath it. (In \chref{ch:gauss} it will be rewritten
+as Gauss's law, which is equivalent for charges at rest and which turns out to remain true for moving
+charges too.) A \emph{point charge} means a charged body whose size is negligible compared with the
+distances involved. Three features deserve attention.
+\begin{itemize}
+\item \textbf{Inverse square.} Doubling the separation divides the force by four, exactly as for
+      gravity. Modern experiments, described in Section~\ref{sec:coulomb-limits}, confirm the exponent $2$
+      to about one part in $10^{16}$.
+\item \textbf{Proportional to each charge.} Doubling either charge doubles the force; this is what makes
+      charge measurable by force.
+\item \textbf{Equal and opposite.} The force on $q_1$ is equal and opposite to the force on $q_2$, even
+      when $q_1\neq q_2$: a large charge pushes a small one exactly as hard as the small one pushes it.
+      Newton's third law holds for charges at rest.
+\end{itemize}
+
+\subsection{Units, and why the constant is written \texorpdfstring{$1/4\pi\varepsilon_0$}{1/4 pi epsilon0}}
+
+The SI unit of charge is the coulomb. Since 2019 the SI fixes the elementary charge at exactly
+$e=\SI{1.602176634e-19}{\coulomb}$, which defines the coulomb as the charge of
+$1/1.602176634\times10^{-19}\approx6.24\times10^{18}$ elementary charges. The ampere, the unit of current,
+is one coulomb per second (\chref{ch:current}). With the coulomb, the metre and the newton all fixed,
+$\varepsilon_0$ is a measured constant.
+
+Writing the constant as $1/(4\pi\varepsilon_0)$ rather than as a single number looks clumsy here, but it
+pays off later. The $4\pi$ is the solid angle of a whole sphere (\chref{ch:toolkit}, Section~\ref{sec:f-solidangle}), and putting it in
+Coulomb's law removes it from Gauss's law (\chref{ch:gauss}), from the formula for a capacitor
+(\chref{ch:capacitance}) and from the laws of electromagnetic waves (\chref{ch:emwaves}), which are used far
+more often. Units with this choice are called \emph{rationalised}. From
+equation~\eqref{eq:coulomb-mag}, $\varepsilon_0=q_1q_2/(4\pi Fr^2)$ has units \si{\coulomb^2.\newton^{-1}.\metre^{-2}}
+and, since $\SI{1}{\coulomb}=\SI{1}{\ampere.s}$ and $\SI{1}{N}=\SI{1}{kg.m.s^{-2}}$, dimensions
+$[\mathsf{M}^{-1}\mathsf{L}^{-3}\mathsf{T}^{4}\mathsf{A}^{2}]$, where $\mathsf{A}$ stands for the dimension of current.
+
+\begin{exbox}{How big is a coulomb?}\label{ex:chg-coulomb-size}
+Find the force between two charges of \SI{1.0}{\coulomb} each, \SI{1.0}{m} apart, and the mass whose
+weight equals it.
+
+\stepn{1} $F=(9.0\times10^{9})(1.0)(1.0)/(1.0)^2=\SI{9.0e9}{N}$.
+
+\stepn{2} $m=F/g=9.0\times10^{9}/9.8=\SI{9.2e8}{kg}$, nearly a million tonnes.
+
+\stepn{3} \textbf{Interpret.} A coulomb is an enormous charge to hold still on a body. The charges of
+electrostatics experiments are nanocoulombs to microcoulombs. Yet a coulomb flows through a torch bulb
+every few seconds: in a current the moving electrons are accompanied by an equal positive charge
+standing still, so the wire stays neutral. \ans{\SI{9.0e9}{N}, the weight of about $10^9$~kg}
+\end{exbox}
+
+\subsection{The vector form}
+
+The magnitude and a sentence about direction are enough for two charges, but with several charges in
+different directions we need the force as a vector that carries its own direction and sign. Place the
+charges at positions $\vr_1$ and $\vr_2$ from an origin (Figure~\ref{fig:chg-coulomb-vec}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_coulomb_vec}
+\figcaption{fig:chg-coulomb-vec}{The vector form of Coulomb's law. The separation vector
+$\vr_{21}=\vr_2-\vr_1$ points from $q_1$ to $q_2$. (a) For like charges the force $\vF_{21}$ on $q_2$
+points along $\vr_{21}$, away from $q_1$. (b) For unlike charges it points back towards $q_1$. In both
+cases $\vF_{12}=-\vF_{21}$.}
+\end{figure}
+
+\begin{derivbox}{Coulomb's law as a vector}
+Let $\vr_{21}=\vr_2-\vr_1$ be the vector from $q_1$ to $q_2$, of length $r=|\vr_{21}|$, and let
+$\uhat{r}_{21}=\vr_{21}/r$ be the unit vector in that direction (\chref{ch:toolkit}). The force
+$\vF_{21}$ on $q_2$ due to $q_1$ lies along the line joining them, so it is a multiple of
+$\uhat{r}_{21}$. Its magnitude is equation~\eqref{eq:coulomb-mag}. For like charges, $q_1q_2>0$ and the
+force on $q_2$ points away from $q_1$, along $+\uhat{r}_{21}$; for unlike charges, $q_1q_2<0$ and it points
+along $-\uhat{r}_{21}$. Both cases are captured by one formula if the signed product $q_1q_2$ is kept:
+\begin{equation}\label{eq:coulomb-vec}
+\vF_{21}=\frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2}{r^2}\,\uhat{r}_{21}
+=\frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2\,(\vr_2-\vr_1)}{|\vr_2-\vr_1|^{3}}.
+\end{equation}
+The second form uses $\uhat{r}_{21}/r^2=\vr_{21}/r^3$ and needs no separate unit vector. Exchanging the
+labels 1 and 2 reverses $\vr_2-\vr_1$ and leaves $q_1q_2$ unchanged, so $\vF_{12}=-\vF_{21}$: the third
+law is built in. Check the units: $(\si{N.m^2.C^{-2}})(\si{C^2})(\si{m})/\si{m^3}=\si{N}$.
+\end{derivbox}
+
+The electric force between point charges is therefore a \emph{central} force, like gravity: it acts along
+the line joining the two bodies. Its strength depends only on the distance, not on direction.
+
+\begin{trapbox}{Signs in the magnitude formula}
+Equation~\eqref{eq:coulomb-mag} uses $|q_1||q_2|$ and gives a positive magnitude; the direction is then
+decided by ``like repel, unlike attract''. Equation~\eqref{eq:coulomb-vec} keeps the signs and gives the
+direction automatically. Mixing the two, by putting signed charges into the magnitude formula and then
+also reasoning about attraction, double-counts the sign. Choose one method and use it consistently.
+\end{trapbox}
+
+\begin{exbox}{Coulomb's law in components}\label{ex:chg-components}
+A charge $q_1=\SI{+2.0}{\micro\coulomb}$ sits at the origin and $q_2=\SI{-3.0}{\micro\coulomb}$ at
+$(3.0,\,4.0)$~cm. Find the force on $q_2$ as a vector.
+
+\stepn{1} \textbf{Separation.} $\vr_{21}=(0.030\,\ihat+0.040\,\jhat)$~m, so $r=\SI{0.050}{m}$ and
+$\uhat{r}_{21}=0.60\,\ihat+0.80\,\jhat$.
+
+\stepn{2} \textbf{Signed coefficient.} $\dfrac{q_1q_2}{4\pi\varepsilon_0r^2}=\dfrac{(9.0\times10^{9})(2.0\times10^{-6})(-3.0\times10^{-6})}{(0.050)^2}=\SI{-21.6}{N}$.
+
+\stepn{3} \textbf{Vector.} $\vF_{21}=-21.6\,(0.60\,\ihat+0.80\,\jhat)\,\si{N}=(-13\,\ihat-17\,\jhat)$~N.
+The minus sign points the force from $q_2$ back towards $q_1$: unlike charges attract, as they should.
+The force on $q_1$ is $(+13\,\ihat+17\,\jhat)$~N. \ans{$\vF_{21}\approx(-13\,\ihat-17\,\jhat)$~N, magnitude \SI{22}{N}}
+\end{exbox}
+
+\subsection{How strong is the electric force?}
+
+The electric and gravitational forces have the same form: inverse square, central, proportional to a
+property of each body. Table~\ref{tab:chg-grav-compare} sets them side by side.
+
+\begin{tablebox}{Coulomb's law and Newton's law of gravitation}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.31\linewidth}p{0.33\linewidth}@{}}\toprule
+ & \textbf{Electric} & \textbf{Gravitational}\\\midrule
+Law & $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{|q_1q_2|}{r^2}$ & $F=\dfrac{Gm_1m_2}{r^2}$\\[2mm]
+Constant & $1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$ & $G=\SI{6.67e-11}{N.m^2.kg^{-2}}$\\
+Source & charge, of either sign & mass, always positive\\
+Direction & attracts or repels & always attracts\\
+Medium & reduced inside matter & unaffected by matter\\
+Bulk matter & nearly neutral: forces cancel & masses add: forces accumulate\\\bottomrule
+\end{tabular}\label{tab:chg-grav-compare}
+\end{tablebox}
+
+The constants cannot be compared directly, since one multiplies coulombs and the other kilograms. To
+compare the forces, take a real system: the hydrogen atom.
+
+\begin{exbox}{Electric versus gravitational force in hydrogen}\label{ex:chg-hydrogen}
+In a hydrogen atom the electron and proton are about $r=\SI{5.3e-11}{m}$ apart. Compare the electric and
+gravitational forces between them, and find the speed the electron would need to circle the proton at
+this radius. ($m_e=\SI{9.1e-31}{kg}$, $m_p=\SI{1.67e-27}{kg}$, $G=\SI{6.67e-11}{N.m^2.kg^{-2}}$.)
+
+\stepn{1} \textbf{Electric.} $F_e=\dfrac{(9.0\times10^{9})(1.6\times10^{-19})^2}{(5.3\times10^{-11})^2}=\SI{8.2e-8}{N}$.
+
+\stepn{2} \textbf{Gravitational.} $F_g=\dfrac{(6.67\times10^{-11})(9.1\times10^{-31})(1.67\times10^{-27})}{(5.3\times10^{-11})^2}=\SI{3.6e-47}{N}$.
+
+\stepn{3} \textbf{Ratio.} $F_e/F_g=2.3\times10^{39}$. Both forces fall as $1/r^2$, so this ratio is the
+same at every separation: it is a fixed property of the electron and proton.
+
+\stepn{4} \textbf{Orbital speed.} If the electric attraction supplies the centripetal force
+(\chref{ch:circdyn}), $m_ev^2/r=F_e$, so $v=\sqrt{F_er/m_e}=\SI{2.2e6}{m/s}$, less than one percent of the
+speed of light. \ans{$F_e/F_g\approx2.3\times10^{39}$}
+\end{exbox}
+
+Figure~\ref{fig:chg-strength} shows these numbers on a logarithmic scale. Gravity is utterly negligible
+inside atoms; even the weight of the electron at the Earth's surface, the pull of the whole planet, is
+$10^{22}$ times smaller than the pull of a single proton at atomic distance.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_strength}
+\figcaption{fig:chg-strength}{The forces on the electron in a hydrogen atom, on a logarithmic scale where
+each tick is ten thousand million times the last. The electric pull of the proton exceeds its
+gravitational pull by a factor of $2.3\times10^{39}$, and exceeds even the electron's weight at the
+Earth's surface by a factor of about $10^{22}$.}
+\end{figure}
+
+\why{If the electric force is so much stronger, why does gravity rule the motion of planets and stars?
+Because charge comes in two signs and matter is neutral to extraordinary precision, the electric forces of
+a planet's protons and electrons cancel almost perfectly outside it. Mass has only one sign, so the
+gravitational pulls of all the particles in a planet add. A one-sided force, however weak, wins over a
+strong force that cancels itself. Inside matter, where charges are close enough for their individual
+forces to count, the electric force wins completely: it is what makes a table support a book.}
+
+\section{Superposition: The Force Due to Many Charges}\label{sec:superposition}
+
+Coulomb's law describes two charges. Real problems have many: the electrons of a molecule, the charges on
+the plates of a capacitor. To use the law at all, we need to know how the forces from several charges
+combine. The answer is again experimental, and it is the simplest possible.
+
+\begin{keybox}{Principle of superposition}
+The force between two point charges is not changed by the presence of other charges. The net force on a
+charge $q_0$ due to charges $q_1,q_2,\dots,q_N$ is the \emph{vector} sum of the forces that each would
+exert on it alone:
+\begin{equation}\label{eq:superposition}
+\vF_0=\vF_{01}+\vF_{02}+\cdots+\vF_{0N}
+=\frac{q_0}{4\pi\varepsilon_0}\sum_{i=1}^{N}\frac{q_i\,(\vr_0-\vr_i)}{|\vr_0-\vr_i|^{3}}.
+\end{equation}
+\end{keybox}
+
+Superposition is not obvious; it is a statement that the electric force is \emph{linear} in the charges,
+and it is true only because experiment says so. It holds to great precision for all the fields of this
+volume (it fails only in extremely strong fields, near heavy nuclei, through quantum effects far beyond
+this book). Gravity obeys the same principle, and Volume~I used it in the same way
+(\chref{ch:gravitation}). Figure~\ref{fig:chg-superpos} shows its meaning: each force is computed as if
+the other charge were absent, and the two arrows are added by the parallelogram rule.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_superpos}
+\figcaption{fig:chg-superpos}{Superposition. The force on $q_3$ from $q_1$ (repulsion, directed away
+from $q_1$) and from $q_2$ (attraction, directed towards $q_2$) are each found from Coulomb's law alone;
+the net force is their vector sum. The nearer charge $q_1$ pushes harder, since $F\propto1/r^2$.}
+\end{figure}
+
+\begin{methodbox}{The net force on one charge}
+\begin{enumerate}[itemsep=1pt]
+\item Draw all the charges and pick the one on which the force is wanted.
+\item For each other charge, find the \emph{magnitude} from equation~\eqref{eq:coulomb-mag} and the
+      \emph{direction} from ``like repel, unlike attract''; draw the arrow on the chosen charge.
+\item Look for symmetry: equal forces at equal angles have components that cancel.
+\item Resolve the remaining forces into components along chosen axes, add each component, and recombine
+      the magnitude and direction of the resultant.
+\end{enumerate}
+\end{methodbox}
+
+\subsection{Symmetric arrangements}
+
+Symmetry often does most of the work. The square and the equilateral triangle appear so often in
+examination problems that their results are worth knowing.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.52\textwidth}\centering
+\tikzfig{chg_square}
+\figcaption{fig:chg-square}{Four equal charges on a square: the force on one corner is the sum of two
+side forces $F$ and a diagonal force $F/2$, and points along the diagonal.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\textwidth}\centering
+\tikzfig{chg_triangle}
+\figcaption{fig:chg-triangle}{Three equal charges on an equilateral triangle: the two forces on the top
+charge, each at $30^\circ$ to the vertical, add to $\sqrt3F$.}
+\end{minipage}
+\end{figure}
+
+\begin{exbox}{Four charges on a square}\label{ex:chg-square}
+Equal charges $q=\SI{1.0}{\micro\coulomb}$ sit at the corners of a square of side $a=\SI{10}{cm}$. Find the
+net force on any one of them.
+
+\stepn{1} \textbf{Forces.} Take the top-right charge (Figure~\ref{fig:chg-square}). Each neighbour, at
+distance $a$, pushes it with $F=q^2/(4\pi\varepsilon_0a^2)$ along the side, away from the neighbour. The
+diagonal charge, at distance $\sqrt2a$, pushes with $F/2$ along the diagonal.
+
+\stepn{2} \textbf{Symmetry.} The two side forces are perpendicular and equal, so their resultant is
+$\sqrt2F$ along the diagonal, the same line as the third force. The total is
+\[
+F_{\text{net}}=\Big(\sqrt2+\tfrac12\Big)\frac{q^2}{4\pi\varepsilon_0a^2}=1.91\,\frac{q^2}{4\pi\varepsilon_0a^2},
+\]
+directed outwards along the diagonal.
+
+\stepn{3} \textbf{Numbers.} $F=(9.0\times10^{9})(1.0\times10^{-6})^2/(0.10)^2=\SI{0.90}{N}$, so
+$F_{\text{net}}=1.91\times0.90=\SI{1.7}{N}$.
+
+\stepn{4} \textbf{Check.} By symmetry, a charge placed at the centre of the square would feel no net
+force at all: the four pushes cancel in opposite pairs. \ans{\SI{1.7}{N} outwards along the diagonal}
+\end{exbox}
+
+\begin{exbox}{A triangle with one unlike charge}\label{ex:chg-triangle}
+Charges $+q$, $+q$ and $-q$ sit at the corners of an equilateral triangle of side $a$. Let
+$F=q^2/(4\pi\varepsilon_0a^2)$. Find the net force (a) on the $-q$ charge, (b) on either $+q$ charge.
+
+\stepn{1} \textbf{On $-q$.} Both $+q$ charges attract it, each with $F$, along the two sides that meet
+at its corner. These sides make $60^\circ$ with each other, so the resultant is
+$2F\cos30^\circ=\sqrt3F$, along the bisector, pointing into the triangle (the arithmetic of
+Figure~\ref{fig:chg-triangle} with both forces reversed).
+
+\stepn{2} \textbf{On one $+q$.} The other $+q$ repels it along one side (away from that charge); the $-q$
+attracts it along the other side (towards $-q$). One force points away from a corner and the other
+points towards a corner, so the angle between them is $180^\circ-60^\circ=120^\circ$. Two equal forces
+at $120^\circ$ have a resultant equal to either one: magnitude $F$.
+
+\stepn{3} \textbf{Direction.} Call the corners $A$ (the chosen $+q$), $B$ (the other $+q$) and $C$
+(the $-q$). The repulsion points along $\vr_A-\vr_B$ and the attraction along $\vr_C-\vr_A$, each with
+magnitude $F$ and each of length $a$ as a vector, so their sum is $(F/a)(\vr_C-\vr_B)$: parallel to the
+side from the other $+q$ to the $-q$ charge, a useful check on a careful drawing. \ans{(a) $\sqrt3F$; (b) $F$}
+\end{exbox}
+
+\subsection{Three charges on a line: equilibrium and its stability}
+
+Where, between two charges, would a third charge feel no force? The question looks like a puzzle, but
+it introduces the idea of electrostatic equilibrium, and the surprising fact that it can never be stable
+in every direction.
+
+\begin{derivbox}{The point of zero force between two like charges}
+Fix charges $q_1$ at $x=0$ and $q_2$ at $x=d$, both of the same sign, and place a third charge $Q$ at
+$x$ between them (Figure~\ref{fig:chg-three-line}). The two forces on $Q$ point in opposite directions
+along the line, so they cancel when their magnitudes are equal:
+\[
+\frac{1}{4\pi\varepsilon_0}\frac{q_1Q}{x^2}=\frac{1}{4\pi\varepsilon_0}\frac{q_2Q}{(d-x)^2}
+\quad\Longrightarrow\quad\frac{d-x}{x}=\sqrt{\frac{q_2}{q_1}}
+\quad\Longrightarrow\quad x=\frac{d}{1+\sqrt{q_2/q_1}}.
+\]
+The value of $Q$, and even its sign, has cancelled: any charge is in equilibrium there. The point lies
+nearer the smaller charge. Outside the segment both forces point the same way and cannot cancel. For
+\emph{unlike} charges the roles reverse: between them both forces point the same way, and the zero is
+outside the segment, beyond the smaller charge.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_three_line}
+\figcaption{fig:chg-three-line}{A test charge $Q$ between $+q$ and $+4q$. At one-third of the way from
+the smaller charge the two repulsions are equal and opposite, because $4q$ is four times as large but
+twice as far away.}
+\end{figure}
+
+With $q_2=4q_1$, the zero is at $x=d/(1+2)=d/3$. Is the equilibrium stable? Figure~\ref{fig:chg-line-force}
+plots the net force on a \emph{positive} $Q$ along the line. To the left of $d/3$ the nearer charge $+q$
+pushes harder and drives $Q$ back to the right; to the right of $d/3$ the larger charge wins and drives it
+back to the left. Along the line, the equilibrium is stable. But displace $Q$ slightly
+\emph{sideways}, off the line, and both repulsions acquire components pushing it further out: sideways, the
+equilibrium is unstable. A negative $Q$ at the same point behaves the other way round, unstable along the
+line and stable sideways.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_line_force}
+\figcaption{fig:chg-line-force}{Net force $F_x$ on a positive test charge between $+q$ (at $x=0$) and
+$+4q$ (at $x=d$), computed from Coulomb's law. It crosses zero at $d/3$ with a negative slope, so a small
+displacement along the line produces a restoring force: stable along the line, though not sideways.}
+\end{figure}
+
+\begin{remarkbox}{Earnshaw's theorem}
+The failure of stability in some direction is not bad luck in the choice of charges. Samuel Earnshaw
+proved in 1842 that \emph{no} arrangement of fixed charges can hold a charge in stable equilibrium by
+electrostatic forces alone: there is always some direction in which it escapes. The theorem is stated here
+without proof, because the proof needs Gauss's law (\chref{ch:gauss}): a stable point would need the field
+to point inwards from every side, so a small closed surface around it would have inward flux with no
+charge inside, which Gauss's law forbids. This is why an atom cannot be a set of charges at rest, and why
+particle traps use magnetic fields, rapidly alternating fields, or feedback.
+\end{remarkbox}
+
+\begin{exbox}{Three free charges in equilibrium}\label{ex:chg-three-free}
+Charges $+q$ and $+4q$ are a distance $d$ apart and free to move. Find the charge $Q$, and where it must
+be placed, so that all three charges are in equilibrium.
+
+\stepn{1} \textbf{Position.} $Q$ itself must feel no force, so it sits at the zero found above: $d/3$
+from $+q$. This does not depend on $Q$.
+
+\stepn{2} \textbf{Sign.} The charge $+q$ is repelled by $+4q$, so $Q$ must pull it the other way: $Q$ is
+negative.
+
+\stepn{3} \textbf{Size.} Balance the forces on $+q$:
+\[
+\frac{q\,(4q)}{d^2}=\frac{q\,|Q|}{(d/3)^2}\quad\Longrightarrow\quad|Q|=\frac{4q}{9},
+\]
+the factors $1/(4\pi\varepsilon_0)$ cancelling. So $Q=-\tfrac49q$.
+
+\stepn{4} \textbf{Check the third charge.} On $+4q$: repulsion from $+q$, $4q^2/d^2$, outward; attraction
+towards $Q$, $4q\cdot\tfrac49q/(2d/3)^2=4q^2/d^2$, inward. Balanced, as it must be, since the total force
+on an isolated system is zero (the third law). By Earnshaw's theorem the equilibrium is unstable.
+\ans{$Q=-\tfrac49q$, at $d/3$ from $+q$}
+\end{exbox}
+
+\subsection{Charged balls hanging on threads}
+
+A classic experiment, and a classic examination problem, hangs two small charged balls from threads.
+It is a force-balance problem of exactly the kind solved in \chref{ch:newton}, with the electric force as
+one of the forces.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_threads}
+\figcaption{fig:chg-threads}{Two equal charged balls hanging from a common point. Each ball is held by
+three forces: its weight, the tension along the thread, and the horizontal electric repulsion. These
+close into a triangle (right), which gives $\tan\theta=F/mg$ at once.}
+\end{figure}
+
+\begin{derivbox}{Equilibrium of two charged balls on threads}
+Two small balls, each of mass $m$ and charge $q$, hang from a common point on light threads of length
+$\ell$, and come to rest with each thread at angle $\theta$ to the vertical
+(Figure~\ref{fig:chg-threads}). Their separation is $r=2\ell\sin\theta$. On the right ball act the weight
+$mg$ (down), the tension $T$ (along the thread) and the electric repulsion
+$F=q^2/(4\pi\varepsilon_0r^2)$ (horizontal, away from the other ball). In equilibrium the vertical and
+horizontal components balance:
+\[
+T\cos\theta=mg,\qquad T\sin\theta=F\qquad\Longrightarrow\qquad\tan\theta=\frac{F}{mg}
+=\frac{q^2}{4\pi\varepsilon_0\,mg\,(2\ell\sin\theta)^2}.
+\]
+Lami's theorem (\chref{ch:newton}, Figure~\ref{fig:lami}) gives the same result from the closed force
+triangle. For small angles, $\tan\theta\approx\sin\theta=r/2\ell$, and the equation becomes
+\begin{equation}\label{eq:chg-threads-small}
+\frac{r}{2\ell}=\frac{q^2}{4\pi\varepsilon_0\,mg\,r^2}
+\qquad\Longrightarrow\qquad r^3=\frac{q^2\ell}{2\pi\varepsilon_0\,mg}.
+\end{equation}
+Units: $\si{C^2.m}/(\si{C^2.N^{-1}.m^{-2}}\cdot\si{N})=\si{m^3}$, as required.
+\end{derivbox}
+
+Equation~\eqref{eq:chg-threads-small} contains a useful scaling: $r\propto q^{2/3}$. If the charges leak
+away slowly, the balls drift together, and the rate at which they approach measures the rate of leakage
+(a challenge problem at the end of the chapter works this out).
+
+\begin{exbox}{Weighing charge with threads}\label{ex:chg-threads}
+Two identical balls of mass \SI{0.50}{g} hang from a common point on threads \SI{30}{cm} long. Given equal
+charges, they settle with each thread at $10^\circ$ to the vertical. Find the charge on each ball
+($g=\SI{9.8}{m/s^2}$).
+
+\stepn{1} \textbf{Geometry.} $r=2\ell\sin\theta=2(0.30)\sin10^\circ=\SI{0.104}{m}$.
+
+\stepn{2} \textbf{Force.} $F=mg\tan\theta=(0.50\times10^{-3})(9.8)\tan10^\circ=\SI{8.6e-4}{N}$.
+
+\stepn{3} \textbf{Charge.} $q=r\sqrt{4\pi\varepsilon_0F}=0.104\sqrt{8.6\times10^{-4}/9.0\times10^{9}}=\SI{3.2e-8}{\coulomb}$,
+about \SI{32}{\nano\coulomb}.
+
+\stepn{4} \textbf{Check with the small-angle form.} Equation~\eqref{eq:chg-threads-small} with
+$r=\SI{0.104}{m}$ gives $q=\SI{3.20e-8}{\coulomb}$ against the exact \SI{3.23e-8}{\coulomb}: replacing
+$\tan\theta$ by $\sin\theta$ at $10^\circ$ costs under one percent. \ans{$q\approx\SI{32}{\nano\coulomb}$}
+\end{exbox}
+
+\section{Where Coulomb's Law Stops Working}\label{sec:coulomb-limits}
+
+Every law in physics has a domain. Coulomb's law is one of the most precisely tested, but it carries four
+conditions in its statement, and each one matters.
+
+\textbf{Point charges.} The law is for charges small compared with their separation. For extended
+bodies, the force is found by superposition, splitting each body into small pieces, which
+\chref{ch:efield} does for rods, rings and discs. For two \emph{conductors} the problem is subtler,
+because each one's charge is pushed around by the other: the charges on two nearby charged metal spheres
+crowd to the far sides (if alike) or the near sides (if unlike), and the force is no longer
+$q_1q_2/(4\pi\varepsilon_0r^2)$ with $r$ the distance between centres. Uniformly charged spheres that do not
+disturb each other's charge behave exactly as point charges at their centres (the shell theorem again,
+proved for charge in \chref{ch:gauss}).
+
+\begin{trapbox}{Two charged metal spheres close together}
+For two metal spheres whose separation is not much larger than their radii, Coulomb's law with the
+centre-to-centre distance is only an approximation. Two spheres carrying like charges repel \emph{less}
+than this estimate, because the charges move apart (if one charge is much larger than the other, they can
+even attract at close range); unlike charges attract \emph{more}. A charged sphere
+even attracts a neutral one (by induction), although the formula gives zero.
+\end{trapbox}
+
+\textbf{Charges at rest.} The law describes \emph{electrostatics}. A moving charge feels, in addition, a
+magnetic force from other moving charges (\chref{ch:magforce}), and when a charge moves, the change in its
+force on a distant charge is not felt at once but travels outwards at the speed of light
+(\chref{ch:emwaves}). For charges moving slowly compared with light, Coulomb's law remains an excellent
+approximation for the electric part of the force.
+
+\textbf{Vacuum.} Between charges embedded in an insulating medium, the force is smaller. For a uniform
+medium filling all space it is reduced by a factor $\varepsilon_r$, the \emph{relative permittivity} or
+\emph{dielectric constant} of the medium:
+\[
+F=\frac{1}{4\pi\varepsilon_0\varepsilon_r}\frac{|q_1q_2|}{r^2}.
+\]
+For air $\varepsilon_r=1.0006$, so air may be treated as vacuum; for water $\varepsilon_r\approx80$. The
+reason is the polarisation met in Section~\ref{sec:charge-props}: the medium's molecules shift their
+charges so as to partly screen each charge from the other. The formula is stated here without proof,
+because the explanation needs the field and Gauss's law; \chref{ch:capacitance} gives it.
+
+\begin{remarkbox}{Why salt dissolves in water}
+In a crystal of common salt, sodium and chloride ions are held by their electric attraction. In water
+that attraction is about eighty times weaker, weak enough for the jostling of thermal motion to pull
+the ions apart. Water's large $\varepsilon_r$, which comes from its strongly polar molecules, makes it the
+universal solvent of chemistry and biology.
+\end{remarkbox}
+
+\textbf{Scales.} The inverse-square law has been tested over an enormous range. Rutherford's scattering
+experiments (\chref{ch:nucleus}) confirmed it down to about \SI{e-14}{m}. Below about \SI{e-13}{m} quantum
+electrodynamics predicts small corrections to the simple law (the vacuum around a charge partly screens it),
+and high-energy scattering experiments agree with those predictions, with no sign of any other departure,
+down to about \SI{e-18}{m}. Laboratory tests modelled on Priestley's hollow conductor
+show that if the force went as $1/r^{2+\delta}$, then $|\delta|$ would be less than about $10^{-16}$. At
+nuclear distances the law still holds, but between nucleons it is overwhelmed by the strong nuclear force.
+Inside atoms the force law is right but Newtonian mechanics is not: the electron's motion needs quantum
+mechanics, and the classical orbit of Example~\ref{ex:chg-hydrogen} is only a picture.
+
+\inwords{For point charges at rest in vacuum, Coulomb's law agrees with every test made so far, from the
+size of a nucleus to laboratory distances (apart from tiny, calculated quantum corrections at the shortest
+of them). For anything else (extended conductors, moving charges, charges in matter) it remains the starting point, but
+something must be added.}
+
+\section{Summary}\label{sec:summary-charge}
+
+Charge is a conserved, quantised, signed property of matter, and Coulomb's law with superposition gives
+the force between any charges at rest. \chref{ch:efield} now asks what a charge does to the space around
+it, before any second charge arrives, and so introduces the electric field.
+
+\begin{itemize}
+\item Charge is a signed scalar property of matter, of two kinds: like charges repel, unlike attract.
+      It is carried by electrons ($-e$) and protons ($+e$), with $e=\SI{1.6e-19}{\coulomb}$.
+\item \textbf{Quantised}: $q=ne$ for any isolated body (Millikan). \textbf{Conserved}: the total charge of
+      an isolated system never changes. Charging moves electrons; it never creates charge.
+\item Conductors have free charges (electrons in metals); insulators do not. Earthing lets a conductor
+      exchange charge with the Earth.
+\item Conduction (contact) leaves the same sign as the charging body; induction (near, earth, remove
+      earth, remove body) leaves the opposite sign and costs the charging body nothing. A charged body
+      attracts a neutral one by induction or polarisation; only repulsion proves a charge.
+\item Coulomb's law for point charges at rest in vacuum is $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{|q_1||q_2|}{r^2}$.
+      The constants are $1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$ and $\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$.
+\item In vector form, $\vF_{21}=\dfrac{q_1q_2}{4\pi\varepsilon_0}\dfrac{\vr_2-\vr_1}{|\vr_2-\vr_1|^3}$. The force
+      is central and obeys the third law.
+\item In hydrogen the electric force exceeds gravity by $2.3\times10^{39}$; gravity rules large scales only
+      because matter is neutral.
+\item Superposition: the net force is the vector sum of the separate Coulomb forces. Square of equal
+      charges: $(\sqrt2+\tfrac12)F$ per corner; equilateral triangle: $\sqrt3F$.
+\item Zero of force between like charges $q_1,q_2$: $x=d/(1+\sqrt{q_2/q_1})$ from $q_1$; no electrostatic
+      equilibrium is stable in all directions (Earnshaw).
+\item Balls on threads: $\tan\theta=F/mg$; for small angles $r^3=q^2\ell/(2\pi\varepsilon_0mg)$.
+\item Limits: point charges, at rest, in vacuum (in a medium divide by $\varepsilon_r$); tested from
+      \SI{e-18}{m} upwards; quantum mechanics needed inside atoms.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-charge}
+
+Nine types follow. Most problems in this chapter are either qualitative (signs and charging) or a Coulomb
+force followed by vector addition. Draw every force on the charge in question before writing anything.
+
+\archq{Quantisation of charge}
+{``Which of these could be the charge on a body?'' or ``how many electrons were transferred?''}
+{Divide by $e=\SI{1.6e-19}{\coulomb}$; an allowed charge gives a whole number.}
+{Accepting any small charge as possible, or forgetting that the sign is irrelevant to quantisation.}
+{Which of the following can be the charge on an isolated body?}
+{\SI{2.4e-19}{\coulomb}}{\SI{4.0e-19}{\coulomb}}{\SI{-3.2e-19}{\coulomb}}{\SI{8.0e-20}{\coulomb}\archans{C}{$-3.2\times10^{-19}/1.6\times10^{-19}=-2$, a whole number of electrons in excess.
+Options (A), (B) and (D) are $1.5e$, $2.5e$ and $0.5e$, fractions of $e$ that no free body can carry.}}
+
+\archq{Charging by induction}
+{A sequence of steps (bring near, earth, remove) and the question ``what charge is left?''}
+{Follow the electrons. The inducing charge pushes like charge as far away as possible; earthing gives
+it an escape route; the conductor keeps the opposite sign, provided the earth is removed before the
+inducing body.}
+{Giving the conductor the same sign as the inducing body (that is conduction), or removing the body
+before the earth.}
+{A positively charged rod is held near an insulated metal sphere. The sphere is touched by a finger,
+the finger is removed, and then the rod is removed. The sphere is now:}
+{positively charged}{negatively charged}{neutral}{positive on the near side and negative on the far side
+\archans{B}{The rod attracts electrons from the Earth through the finger onto the sphere; removing the finger
+traps them. Option (A) is the result of contact, not induction; (C) would follow only if the rod were
+removed first; (D) describes the separation while the rod is near and the sphere is insulated, before any
+earthing.}}
+
+\archq{Scaling Coulomb's law}
+{Charges and separation are changed by factors; find the new force.}
+{$F\propto q_1q_2/r^2$: multiply the factors for the charges and divide by the square of the factor for
+the distance.}
+{Dividing by the distance factor instead of its square.}
+{Each of two point charges is doubled and their separation is halved. The force between them becomes:}
+{$4F$}{$8F$}{$2F$}{$16F$\archans{D}{$F'=F\times2\times2/(1/2)^2=16F$. Option (A) changes only the charges;
+(B) divides by the distance factor without squaring it; (C) doubles only one charge and ignores the
+separation.}}
+
+\archq{Sharing charge by contact}
+{Two identical conducting spheres touch and are separated.}
+{Identical spheres share the total charge equally (by symmetry): each gets $(q_1+q_2)/2$, signs included.
+Then apply Coulomb's law afresh.}
+{Adding magnitudes instead of signed charges, or assuming the force keeps its original sense.}
+{Two identical small metal spheres carry $+q$ and $-3q$ and attract with force $F$ at separation $r$.
+They are touched together and returned to separation $r$. The new force is:}
+{$F/3$, repulsive}{$F/3$, attractive}{$4F/3$, repulsive}{$F$, attractive\archans{A}{After contact each has
+$(q-3q)/2=-q$, so the force is $q^2/(4\pi\varepsilon_0r^2)=F/3$ and both are negative: repulsion. Option
+(B) keeps the old sense; (C) shares the magnitudes, $(q+3q)/2=2q$; (D) assumes contact changes nothing.}}
+
+\archq{Force on a corner charge}
+{Charges of equal size on a regular figure; ``net force on one of them''.}
+{Find the forces from the nearest charges, use symmetry to combine equal pairs, and add any forces along
+the same line.}
+{Forgetting the diagonal charge in a square, or using $a$ instead of $\sqrt2a$ for its distance.}
+{Charges $+q$, $-q$, $+q$, $-q$ sit in turn at the corners of a square of side $a$. With
+$F=q^2/(4\pi\varepsilon_0a^2)$, the net force on any one of them is:}
+{$\big(\sqrt2-\tfrac12\big)F$, towards the centre}{$\big(\sqrt2-1\big)F$, towards the centre}{$\sqrt2\,F$, towards the
+centre}{$\big(\sqrt2+\tfrac12\big)F$, away from the centre\archans{A}{The two neighbours have the opposite sign and each pulls
+with $F$; at right angles, they give $\sqrt2F$ along the diagonal, towards the centre. The far corner has the same sign, at
+$\sqrt2a$, and pushes outwards with $F/2$ along the same line. Net: $(\sqrt2-\tfrac12)F\approx0.91F$ inwards. Option (B) puts
+the far charge at distance $a$; (C) omits it; (D) is the answer for four like charges (Example~\ref{ex:chg-square}).}}
+
+\archq{Point of zero force}
+{``Where on the line through two charges does a third charge feel no force?''}
+{Equate magnitudes. For like charges the point is between them, nearer the smaller; for unlike charges it
+is outside, beyond the smaller.}
+{Looking between two unlike charges, where both forces point the same way.}
+{Charges $+q$ at $x=0$ and $-4q$ at $x=d$ are fixed. A third charge feels zero net force at:}
+{$x=d/3$}{$x=-d/3$}{$x=-d$}{$x=2d$\archans{C}{Outside, beyond the smaller charge: at distance $s$ to the left of
+$+q$, $q/s^2=4q/(s+d)^2$ gives $s+d=2s$, so $s=d$ and $x=-d$. Option (A) is the answer for like charges; (B)
+puts the like-charge distance on the wrong side; (D) is beyond the larger charge, where its force always
+wins.}}
+
+\archq{Balls on threads: scaling}
+{Two charged balls on threads; a charge, mass or length is changed.}
+{For small angles $r^3=q^2\ell/(2\pi\varepsilon_0mg)$, so $r\propto(q^2\ell/m)^{1/3}$.}
+{Taking $r\propto q$ or $r\propto q^2$ by forgetting that $\theta$ itself depends on $r$.}
+{Two identical charged balls hang from a common point and settle a small distance $r$ apart. If the charge
+on each is doubled, the separation becomes about:}
+{$2r$}{$1.59r$}{$4r$}{$1.41r$\archans{B}{$r\propto q^{2/3}$, so the factor is $2^{2/3}=1.59$. Option (A)
+assumes $r\propto q$; (C) $r\propto q^2$; (D) $r\propto\sqrt q$, which follows from taking the force as proportional to $q$ instead of $q^2$.}}
+
+\archq{Electric versus gravitational force}
+{``Find the ratio of electric to gravitational force between two particles.''}
+{Both go as $1/r^2$, so $r$ cancels: $F_e/F_g=q_1q_2/(4\pi\varepsilon_0Gm_1m_2)$.}
+{Thinking the ratio depends on the separation, or mixing the electron and proton masses.}
+{The ratio of the electric repulsion to the gravitational attraction between two protons is about:}
+{$10^{36}$, at any separation}{$10^{39}$, at any separation}{$10^{36}$ at \SI{1}{m}, smaller when closer}{$10^{42}$, at any separation\archans{A}{$(9.0\times10^{9})(1.6\times10^{-19})^2/[(6.67\times10^{-11})(1.67\times10^{-27})^2]=1.2\times10^{36}$, and
+since both fall as $1/r^2$ the ratio is the same at every separation. Option (B) is the electron--proton
+ratio; (D) the electron--electron ratio; (C) wrongly makes the ratio depend on distance.}}
+
+\archq{Splitting a charge for maximum force}
+{A charge $Q$ is divided into two parts placed a fixed distance apart; ``for what split is the force
+greatest?''}
+{$F\propto q(Q-q)$; set $dF/dq=0$ (\chref{ch:toolkit}) to find $q=Q/2$.}
+{Thinking the force is greatest when one part is much larger than the other.}
+{A charge $Q$ is split into $q$ and $Q-q$, which are placed a fixed distance apart. The repulsion between
+them is greatest when $q/Q$ is:}
+{$1/4$}{$1/3$}{$1$}{$1/2$\archans{D}{$F\propto q(Q-q)$, maximal where $Q-2q=0$, so $q=Q/2$. Options (A) and
+(B) give $q(Q-q)=3Q^2/16$ and $2Q^2/9$, both smaller than $Q^2/4$; (C) leaves nothing to repel.}}
+
+\section{Practice Problems}\label{sec:practice-charge}
+
+The problems follow the order of the chapter and grow harder towards the end. Use
+$1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$, $e=\SI{1.6e-19}{\coulomb}$ and $g=\SI{9.8}{m/s^2}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item How many electrons must be removed from a neutral body to give it a charge of
+      \SI{+1.0}{\micro\coulomb}?
+\item A body is said to carry \SI{1.0e-19}{\coulomb}. Could this be right? Explain.
+\item A glass rod rubbed with silk acquires \SI{+12}{\nano\coulomb}. What charge does the silk carry, and
+      which way did how many electrons move?
+\item Describe, with diagrams, how two identical metal spheres on insulating stands can be given equal and
+      opposite charges using a single charged rod, without touching either sphere with it.
+\item Find the force between charges of \SI{+2.0}{\micro\coulomb} and \SI{-5.0}{\micro\coulomb} placed
+      \SI{30}{cm} apart in vacuum. Is it attractive or repulsive?
+\item At what separation do two charges of \SI{1.0}{\micro\coulomb} each repel with a force of
+      \SI{1.0}{N}?
+\item Two identical metal spheres carry \SI{+8.0}{\micro\coulomb} and \SI{-2.0}{\micro\coulomb}. They are
+      touched together and then placed \SI{10}{cm} apart. Find the force between them.
+\item Two point charges have a total of \SI{9.0}{\micro\coulomb} and repel each other with a force of
+      \SI{18}{N} when \SI{10}{cm} apart. Find each charge.
+\item An $\alpha$ particle (charge $2e$) is \SI{43}{fm} from the centre of a gold nucleus ($Z=79$), the
+      closest approach in Rutherford's experiment (\chref{ch:nucleus}). Find the force on it, and compare it
+      with its weight ($m_\alpha=\SI{6.6e-27}{kg}$).
+\item Find the ratio of the electric to the gravitational force between two electrons
+      ($m_e=\SI{9.1e-31}{kg}$, $G=\SI{6.67e-11}{N.m^2.kg^{-2}}$).
+\item Charges of \SI{+1.0}{\micro\coulomb} sit at $(0,0)$ and $(1.0,0)$~m, and \SI{-1.0}{\micro\coulomb}
+      at $(0,1.0)$~m. Find the net force on the charge at the origin, in magnitude and direction.
+\item Three charges of \SI{2.0}{\micro\coulomb} each sit at the corners of an equilateral triangle of side
+      \SI{10}{cm}. Find the force on each.
+\item Charges $+9q$ and $+q$ are fixed a distance $d$ apart. (a) Where between them does a third charge feel
+      no force? (b) If the two charges are free, what charge placed there keeps all three in equilibrium?
+\item Four equal charges $q$ sit at the corners of a square. What charge $Q$ at the centre makes every
+      charge feel zero net force?
+\item Two identical balls of mass \SI{1.0}{g} hang from a common point on threads \SI{1.0}{m} long. When
+      given equal charges they settle \SI{6.0}{cm} apart. Find the charge on each.
+\item A negative charge is placed at the midpoint between two equal positive charges. Is its equilibrium
+      stable for small displacements (a) along the line, (b) perpendicular to it? Explain using the forces.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $n=10^{-6}/1.6\times10^{-19}=6.25\times10^{12}$ electrons.
+\item No: $10^{-19}/1.6\times10^{-19}=0.625$, not a whole number of elementary charges.
+\item \SI{-12}{\nano\coulomb} (conservation); $1.2\times10^{-8}/1.6\times10^{-19}=7.5\times10^{10}$ electrons
+      moved from the glass to the silk.
+\item Place the spheres in contact; hold the rod near one; separate the spheres with the rod still near;
+      remove the rod. The near sphere is opposite in sign to the rod, the far one has the same sign, and the
+      two charges are equal in size (their total is zero).
+\item $F=(9.0\times10^{9})(2.0\times10^{-6})(5.0\times10^{-6})/(0.30)^2=\SI{1.0}{N}$, attractive.
+\item $r=\sqrt{(9.0\times10^{9})(10^{-12})/1.0}=\SI{0.095}{m}$, about \SI{9.5}{cm}.
+\item Each has $(8.0-2.0)/2=\SI{+3.0}{\micro\coulomb}$; $F=(9.0\times10^{9})(3.0\times10^{-6})^2/(0.10)^2=\SI{8.1}{N}$,
+      repulsive.
+\item $q_1q_2=Fr^2/(9.0\times10^{9})=2.0\times10^{-11}\,\si{C^2}$, that is, $20$ in $(\si{\micro\coulomb})^2$, with
+      $q_1+q_2=9.0$: the roots of $x^2-9x+20=0$, so \SI{4.0}{\micro\coulomb} and \SI{5.0}{\micro\coulomb}.
+\item $F=(9.0\times10^{9})(2)(79)(1.6\times10^{-19})^2/(43\times10^{-15})^2=\SI{20}{N}$; the weight is
+      \SI{6.5e-26}{N}, so the force is about $3\times10^{26}$ times the weight, on a particle of mass
+      \SI{6.6e-27}{kg}.
+\item $F_e/F_g=(9.0\times10^{9})(1.6\times10^{-19})^2/[(6.67\times10^{-11})(9.1\times10^{-31})^2]=4.2\times10^{42}$.
+\item Repulsion from the charge at $(1,0)$: \SI{9.0e-3}{N} along $-x$; attraction towards $(0,1)$:
+      \SI{9.0e-3}{N} along $+y$. Net \SI{1.3e-2}{N} at $135^\circ$ from the $+x$ axis (up and to the left).
+\item $F=(9.0\times10^{9})(2.0\times10^{-6})^2/(0.10)^2=\SI{3.6}{N}$ from each neighbour; net
+      $\sqrt3\times3.6=\SI{6.2}{N}$, along the outward bisector at each corner.
+\item (a) $x=d/(1+\sqrt{1/9})=3d/4$ from $+9q$. (b) Balance on $+q$: $9q^2/d^2=q|Q|/(d/4)^2$, so
+      $Q=-\tfrac{9}{16}q$.
+\item The corner force from the other three is $(\sqrt2+\tfrac12)q^2/(4\pi\varepsilon_0a^2)$ outwards along the
+      diagonal; the centre charge, at $a/\sqrt2$, must pull inwards with $2q|Q|/(4\pi\varepsilon_0a^2)$. So
+      $|Q|=\tfrac{(1+2\sqrt2)}{4}q$ and $Q=-0.96q$. (The centre charge feels no force by symmetry.)
+\item Small angles: $q=\sqrt{2\pi\varepsilon_0mg\,r^3/\ell}=\sqrt{(10^{-3})(9.8)(0.060)^3/[2(1.0)(9.0\times10^{9})]}=\SI{1.1e-8}{\coulomb}$
+      (the exact form gives the same to three figures).
+\item (a) Unstable: moved towards one positive charge, it is attracted more strongly by that one and keeps
+      going. (b) Stable: moved sideways, both attractions have components back towards the line.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-charge}
+
+Each of these combines this chapter with mechanics from Volume~I.
+
+\begin{challengebox}{Charged balls in a liquid}
+Two identical charged balls hang from a common point on threads and settle with the threads at angle
+$\theta$ to the vertical. The whole arrangement is then immersed in a liquid of density
+\SI{800}{kg/m^3} and relative permittivity $\varepsilon_r$, and the angle is found to be unchanged. The
+density of the balls is \SI{1600}{kg/m^3}. Find $\varepsilon_r$.
+\challengeans{In the liquid two forces change. The electric repulsion is divided by $\varepsilon_r$
+(Section~\ref{sec:coulomb-limits}), and buoyancy (\chref{ch:fluids}) reduces the effective weight from
+$mg$ to $mg(1-\rho_{\text{liq}}/\rho_m)$, where $\rho_{\text{liq}}=\SI{800}{kg/m^3}$ is the liquid's density and
+$\rho_m=\SI{1600}{kg/m^3}$ the balls'. Since the angle, and hence $r$, is unchanged,
+$\tan\theta=F/mg$ requires the ratio of horizontal to vertical force to be the same:
+\[
+\frac{F/\varepsilon_r}{mg(1-800/1600)}=\frac{F}{mg}\quad\Longrightarrow\quad\varepsilon_r=\frac{1}{1-0.5}=2.
+\]
+The tension also halves. A liquid of permittivity $2$ (kerosene and many oils are close) exactly offsets
+the halved effective weight.}
+\end{challengebox}
+
+\begin{challengebox}{Oscillation between two charges}
+Two charges $+Q$ are fixed at $x=\pm a$. A small bead of mass $m$ and charge $+q$ slides without friction
+on a straight insulating wire along the $x$ axis. Show that if it is displaced slightly from $x=0$ it
+oscillates in simple harmonic motion, and find the period. What would happen to a bead of charge $-q$?
+\challengeans{At position $x$ (with $|x|\ll a$) the net force on the bead is
+\[
+F_x=\frac{qQ}{4\pi\varepsilon_0}\left[\frac{1}{(a+x)^2}-\frac{1}{(a-x)^2}\right]
+=\frac{qQ}{4\pi\varepsilon_0a^2}\left[(1+x/a)^{-2}-(1-x/a)^{-2}\right]
+\approx\frac{qQ}{4\pi\varepsilon_0a^2}\left(-\frac{4x}{a}\right),
+\]
+using the binomial approximation $(1\pm u)^{-2}\approx1\mp2u$ (\chref{ch:toolkit}, Section~\ref{sec:approx}).
+So $F_x=-k_{\text{eff}}x$ with $k_{\text{eff}}=qQ/(\pi\varepsilon_0a^3)$: a restoring force proportional
+to the displacement, which gives simple harmonic motion with
+\[
+T_{\text{per}}=2\pi\sqrt{\frac{m}{k_{\text{eff}}}}=2\pi\sqrt{\frac{\pi\varepsilon_0ma^3}{qQ}}.
+\]
+The wire supplies the sideways force that, by Earnshaw's theorem, would otherwise make the point
+unstable. A bead of charge $-q$ feels $F_x=+k_{\text{eff}}x$, which pushes it further from the centre: it
+accelerates away to one of the fixed charges.}
+\end{challengebox}
+
+\begin{challengebox}{Leaking charge}
+Two identical small balls hang from a common point on long threads of length $\ell$, with equal charges,
+a small distance $x$ apart. The charges leak away slowly at a constant rate, $dq/dt=-\Gamma$ for each ball.
+Show that the balls approach each other with a speed proportional to $x^{-1/2}$.
+\challengeans{The leakage is slow, so at each moment the balls are in equilibrium, and the small-angle
+result holds: $x^3=q^2\ell/(2\pi\varepsilon_0mg)$, that is, $q=\beta x^{3/2}$ with
+$\beta=\sqrt{2\pi\varepsilon_0mg/\ell}$ a constant. Differentiating with respect to time,
+\[
+\frac{dq}{dt}=\tfrac32\beta x^{1/2}\frac{dx}{dt}=-\Gamma
+\qquad\Longrightarrow\qquad
+\frac{dx}{dt}=-\frac{2\Gamma}{3\beta}\,x^{-1/2}.
+\]
+The speed of approach $|dx/dt|$ is proportional to $x^{-1/2}$: the balls drift together slowly at
+first and faster as they close, although the charge falls at a steady rate. (The model fails when $x$
+becomes comparable with the balls' size, or when they touch.)}
+\end{challengebox}
+
+\begin{challengebox}{The strength of a charged speck}
+In fine weather the air near the ground pushes on any charge with a vertical force of \SI{130}{N} for every
+coulomb of charge, directed downwards when the charge is positive. (This force per unit charge
+is the Earth's fair-weather electric field, the subject of \chref{ch:efield}.) A dust grain of mass
+\SI{1.0e-12}{kg} floats motionless near the ground. (a) Is the grain's charge positive or negative? (b) Find
+the number of excess electrons on the grain.
+\challengeans{(a) The electric force must be upward, to balance the weight, so the charge is negative:
+excess electrons. (b) $|q|\times130=mg=(1.0\times10^{-12})(9.8)$, so
+$|q|=\SI{7.5e-14}{\coulomb}$, which is $7.5\times10^{-14}/1.6\times10^{-19}=4.7\times10^{5}$ excess electrons.
+The answer must be a whole number; with the data given to two figures, about half a million electrons.}
+\end{challengebox}

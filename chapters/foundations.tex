@@ -9,11 +9,14 @@ relies on, so that later arguments need not break off to explain a technique. No
 for its own sake. What is examined, constantly, is whether you can reach for the right tool at the
 right moment, and that is a skill best built before the physics arrives to distract you.
 
-There are sixteen tools, and each one earns its place by appearing in a later chapter; each entry ends
+The first seven sections hold sixteen tools, and each one earns its place by appearing in a later chapter; each entry ends
 with a pointer to where it is used. The first twelve serve mechanics (Volume~I) and everything after it;
-the last four, exponentials and logarithms, first-order rate equations, averages over a distribution and
+the next four, exponentials and logarithms, first-order rate equations, averages over a distribution and
 probability per unit time, are first needed for heat and gases (Volume~II) and for radioactivity
-(Volume~III), and can be left until then. Read the chapter once now, quickly, for orientation. Then return
+(Volume~III), and can be left until then. The last two sections, on fields, flux and circulation and on
+sinusoids, oscillation and phasors, are the mathematical foundations of electricity and magnetism
+(Volume~IV); they are longer than the others, because there the mathematics carries much of the physics,
+and they are best read just before that volume. Read the chapter once now, quickly, for orientation. Then return
 to it whenever a step in a derivation feels unfamiliar. The test of whether you have understood a
 tool is not whether you can state it but whether you can say what it is \emph{for}: the dot product
 answers ``how much along?'', the derivative answers ``how fast, right now?'', the integral answers
@@ -686,8 +689,968 @@ motion, the result behind the equipartition of energy.
 distribution and the equipartition of energy (\chref{ch:kinetic}); the survival law, the mean life
 $\tau=1/\lambda$ and branching decays (\chref{ch:decaylaw}); and the statistics of counting decays (\chref{ch:nucapps}).
 
+\section{Fields, Flux and Circulation}\label{sec:fields}
+
+Mechanics mostly follows bodies: where a ball is, how fast it moves, what pushes it. Electricity and
+magnetism (Volume~IV) are described differently. Instead of asking what force acts on a particular
+charge, they ask what the space around a source is \emph{like}, at every point at once, and only then put
+a charge into it. A quantity given at every point of a region is called a \emph{field}, and three
+mathematical questions about fields recur on almost every page of Volume~IV. How much work does a field
+do along a path? How much of a field streams through a surface? And how can the shape of a source,
+before any calculation, tell us what its field must look like? This section supplies the tools for all
+three, together with the technique for adding up the contributions of a smoothly spread source. Gravity
+(\chref{ch:gravitation}) has already used each of them once without naming them; here they are named, so
+that Volume~IV can use them constantly.
+
+\subsection{Scalar fields, vector fields and field lines}\label{sec:f-fieldlines}
+
+\begin{defbox}{Scalar and vector fields}
+A \textbf{scalar field} assigns a single number to every point of a region: the temperature at each
+point of a room, the height of the ground at each point of a map, the pressure at each point of the
+atmosphere. It can be pictured by writing the number at many points, or by joining points with equal
+values into \emph{contours} (isotherms on a weather map, contour lines on a hill map).
+
+A \textbf{vector field} assigns a \emph{vector}, a size and a direction, to every point: the velocity of
+the wind at each point of the sky, the velocity of the water at each point of a river, the gravitational
+field $\vg$ around the Earth (\chref{ch:gravitation}). It can be pictured by drawing a short arrow at many
+points, each arrow showing the size and direction of the field there (Figure~\ref{fig:found-fields}).
+
+\emph{Used in:} the electric potential $V$, a scalar field (\chref{ch:potential}); the electric field
+$\vE$ (\chref{ch:efield}) and the magnetic field $\B$ (\chref{ch:magforce}), both vector fields.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_fields}
+\figcaption{fig:found-fields}{Two kinds of field. Left: a temperature map is a scalar field, one number
+at each point; points of equal temperature lie on the dashed isotherms. Right: the wind round a
+low-pressure centre is a vector field, one arrow at each point. The curves are its field lines: the arrows
+are tangent to them everywhere, and the lines crowd together near the centre, exactly where the arrows
+are longest.}
+\end{figure}
+
+A forest of arrows is hard to read, so vector fields are usually drawn with \textbf{field lines}: curves
+drawn so that the field at every point is tangent to the line through that point. Three rules make them
+useful. First, the field's direction at a point is along the line there, with the sense shown by an
+arrowhead. Second, the field's \emph{strength} is shown by how closely the lines are packed: where they
+crowd together the field is strong, where they spread apart it is weak. Third, two field lines never cross,
+because at a crossing the field would have two directions at one point. In Figure~\ref{fig:found-fields}
+the spiralling lines bunch together towards the centre, where the wind is fastest.
+
+\begin{trapbox}{a field line is not a path}
+A field line shows the direction of the field, which for a force field is the direction of the
+\emph{force} (and so of the acceleration), not of the velocity. A body that starts from rest moves off
+along the line, but once it is moving it generally leaves the line, just as a projectile does not travel
+along the vertical lines of the Earth's gravitational field. Only for a velocity field, such as the wind,
+are the field lines the paths followed by the moving air, and even then only if the pattern is steady.
+\end{trapbox}
+
+\subsection{The line integral, path independence and circulation}\label{sec:f-lineint}
+
+The first question is how much work a field does on a body carried along a path. For a constant force
+along a straight displacement the answer is the dot product $W=\vF\cdot\vc{d}$ (Section~\ref{sec:vecalg},
+\chref{ch:energy}). Along a curved path in a field that changes from point to point, neither the force nor
+the direction of motion is constant, so the work has to be built up piece by piece.
+
+\begin{defbox}{The line integral}
+Cut the path from $A$ to $B$ into short pieces. Each piece is a small displacement $\Delta\vl$, a vector
+pointing along the path, so short that the field $\vF$ is effectively constant along it and the piece is
+effectively straight. The work done on that piece is the dot product $\vF\cdot\Delta\vl=F\,\Delta\ell
+\cos\theta$, where $\theta$ is the angle between the field and the piece. Adding the pieces and letting
+them shrink gives the \textbf{line integral} of $\vF$ along the path (Figure~\ref{fig:found-lineint}):
+\[
+\boxed{\;\int_A^B\vF\cdot d\vl=\lim_{\Delta\ell\to0}\sum\vF\cdot\Delta\vl\;}
+\]
+For a force field it is the work done by the field along the path; for an electric field it will be the
+work done per unit charge. Only the component of the field \emph{along} the path counts: a field
+everywhere perpendicular to the path does no work at all, however strong it is. Reversing the direction
+in which the path is travelled reverses every $\Delta\vl$, and so changes the sign of the integral.
+
+\emph{Used in:} the potential difference $V_B-V_A=-\int_A^B\vE\cdot d\vl$ (\chref{ch:potential}); the
+emf of a cell and of a moving rod (\chref{ch:current}, \chref{ch:induction}); Amp\`ere's law
+$\oint\B\cdot d\vl=\mu_0I$ (\chref{ch:magsources}).
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_lineint}
+\figcaption{fig:found-lineint}{The line integral as a sum. The path from $A$ to $B$ is cut into short
+chords $\Delta\vl$; on each one the field is nearly constant, so the chord contributes the dot product
+$F\,\Delta\ell\cos\theta$. On the rising part of the path the field points roughly along the chords and
+the contributions are positive and large; where the path turns downwards the angle $\theta$ grows and the
+contributions shrink. Letting the chords shrink turns the sum into the integral.}
+\end{figure}
+
+In practice a line integral is evaluated by writing the field and the step $d\vl$ in components along
+each straight or circular piece of the path, as in the next example. Two facts make most cases quick: on a
+piece where the field is perpendicular to the path the contribution is zero, and on a piece where the
+field is along the path with constant size $F$ the contribution is just $F$ times the length.
+
+\begin{exbox}{Two fields, two paths}
+Two fields are given in the $xy$-plane, with $c$ a positive constant: the radial field
+$\vF_1=c\,(x\,\ihat+y\,\jhat)$, pointing straight away from the origin with size $cr$, and the swirling
+field $\vF_2=c\,(-y\,\ihat+x\,\jhat)$, of the same size $cr$ but pointing anticlockwise round the origin.
+For each, find the line integral from $P=(a,0)$ to $Q=(0,a)$ along path~1, the quarter circle of radius
+$a$, and along path~2, straight in to the origin $O$ and then up the $y$-axis
+(Figure~\ref{fig:found-paths}).
+
+\stepn{1} \textbf{Radial field, path 1.} On a circle centred at the origin the path is everywhere
+perpendicular to a radial field, so every $\vF_1\cdot d\vl$ is zero: $W_1=0$.
+
+\stepn{2} \textbf{Radial field, path 2.} Along the $x$-axis, $y=0$ and $d\vl=dx\,\ihat$, so
+$\vF_1\cdot d\vl=cx\,dx$; from $x=a$ to $0$ this gives $\int_a^0cx\,dx=-\tfrac12ca^{2}$. Up the $y$-axis,
+$\vF_1\cdot d\vl=cy\,dy$, giving $+\tfrac12ca^{2}$. The total is $W_2=0$, the same as along path~1.
+
+\stepn{3} \textbf{Swirl, path 1.} On the circle the swirl points along the path, with constant size $ca$,
+so $W_1=ca\times(\text{length})=ca\cdot\tfrac12\pi a=\tfrac12\pi ca^{2}$.
+
+\stepn{4} \textbf{Swirl, path 2.} On the $x$-axis $\vF_2=cx\,\jhat$, perpendicular to $d\vl=dx\,\ihat$; on
+the $y$-axis $\vF_2=-cy\,\ihat$, perpendicular to $d\vl=dy\,\jhat$. Both legs give zero, so $W_2=0$.
+
+\stepn{5} \textbf{Read it.} The radial field gives the same answer along both paths; the swirl does not.
+With $c=\SI{2.0}{N/m}$ and $a=\SI{0.50}{m}$, the swirl does $\tfrac12\pi(2.0)(0.50)^{2}=\SI{0.79}{J}$ of
+work along the arc and none along the legs.
+\ans{radial: $0$ and $0$; swirl: $\tfrac12\pi ca^{2}$ and $0$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_paths}
+\figcaption{fig:found-paths}{Path independence, and its failure. Left: in a radial field the arc
+(path~1) is perpendicular to the field everywhere, and on path~2 the negative work coming in cancels the
+positive work going out, so both paths give zero. Right: the swirl points along the arc, which collects
+work $\tfrac12\pi ca^{2}$, while it is perpendicular to both legs of path~2, which collect none. Going out
+along~1 and back along~2 is a closed loop with non-zero circulation, so no potential energy can be defined
+for the swirl.}
+\end{figure}
+
+The example shows that a line integral may or may not depend on the route, and that difference is one of
+the central distinctions of physics.
+
+\begin{derivbox}{Path independence, zero circulation and potential energy}
+\textbf{Circulation.} A line integral round a \emph{closed} path, one that returns to its start, is
+written with a circle on the integral sign and called the \textbf{circulation} of the field round that
+loop:
+\[
+\oint\vF\cdot d\vl .
+\]
+\stepn{1} \textbf{Two routes make a loop.} Take any two paths from $A$ to $B$. Going out along path~1 and
+returning along path~2 \emph{backwards} is a closed loop. Reversing a path changes the sign of its
+integral, so
+\[
+\oint\vF\cdot d\vl=\int_{1}\vF\cdot d\vl-\int_{2}\vF\cdot d\vl .
+\]
+\stepn{2} \textbf{The equivalence.} The two routes give the same integral exactly when the circulation
+round the loop they form is zero. So the statements ``the line integral from $A$ to $B$ is the same along
+every path'' and ``the circulation round every closed loop is zero'' say the same thing.
+
+\stepn{3} \textbf{Potential energy.} When they hold, the work done by the field from a fixed reference
+point to any point $B$ depends only on $B$, and so defines a function of position. That function, with a
+minus sign, is the \textbf{potential energy} $U$:
+\[
+U(B)-U(A)=-\int_A^B\vF\cdot d\vl .
+\]
+Such a field is called \textbf{conservative}, exactly as in \chref{ch:energy}; uniform gravity, spring
+forces and every central inverse-square force are examples. The radial field of the example is
+conservative, with $U=-\tfrac12cr^{2}$. The swirl is not: carried round the circle of radius $a$, a body
+gains $2\pi ca^{2}$ of work every lap, so no single value of $U$ could be attached to its starting point.
+\end{derivbox}
+
+\inwords{A field is conservative when the work it does depends only on where you start and where you
+finish. Then, and only then, can the work be stored as potential energy and recovered.}
+
+\begin{trapbox}{a few zero loops do not make a field conservative}
+A field can have zero circulation round many loops and still not be conservative. The swirl whose
+strength falls as $1/r$, $c\,(-y\,\ihat+x\,\jhat)/r^{2}$, has zero circulation round every loop that
+leaves the origin outside, yet round any circle centred on the origin its size is $c/r$ along a path of
+length $2\pi r$, so the circulation is $2\pi c$, not zero. One loop with a non-zero circulation is enough to
+rule out a potential energy; to prove that a field \emph{is} conservative needs an argument covering every
+loop, such as exhibiting the potential energy function. And reversing the direction round a loop reverses
+its circulation. (Volume~IV meets exactly this field round a long straight wire, \chref{ch:magsources}.)
+\end{trapbox}
+
+\emph{Used in:} the electrostatic field, which is conservative, so that the potential $V$ exists
+(\chref{ch:potential}); the magnetic field, whose circulation round a wire carrying current $I$ is
+$\mu_0I$, not zero (\chref{ch:magsources}); and the electric field induced by a changing magnetic field,
+which has a non-zero circulation and so is not conservative (\chref{ch:induction}).
+
+\subsection{Area vectors and flux}\label{sec:f-flux}
+
+The second question is how much of a field streams through a surface. The picture to hold is water. Hold
+a wire hoop in a steady stream: how much water passes through it each second? The answer depends on three
+things: how fast the water flows, how large the hoop is, and how the hoop is turned. Face-on to the flow,
+it catches the most; edge-on, it catches none (Figure~\ref{fig:found-hoop}).
+
+\begin{defbox}{The area vector}
+A flat surface of area $A$ is described by its \textbf{area vector} $\A$: a vector of magnitude $A$,
+perpendicular (normal) to the surface. A flat surface has two normals, pointing to its two sides, so a
+choice must be made and kept; for a surface that encloses a volume the choice is always the
+\textbf{outward} normal. A small patch of a curved surface is nearly flat, and its area vector is written
+$d\A$, of magnitude $dA$, normal to the patch.
+\end{defbox}
+
+\begin{derivbox}{The flux of a uniform flow through a flat surface}
+\textbf{The set-up.} Water flows with uniform velocity $\vv$ through a flat hoop of area $A$, whose area
+vector makes the angle $\theta$ with $\vv$.
+
+\stepn{1} \textbf{Follow the water for a time $t$.} Every drop that crosses the hoop in time $t$ was, at the
+start, within a distance $vt$ upstream of it. These drops fill a slanted cylinder with the hoop as its base
+and slant length $vt$ along $\vv$ (Figure~\ref{fig:found-hoop}, right).
+
+\stepn{2} \textbf{Its volume.} The volume of a slanted cylinder is its base times its \emph{perpendicular}
+height, and the height measured along the normal is $vt\cos\theta$. So the volume crossing in time $t$ is
+$A\,vt\cos\theta$, and the volume per second is
+\[
+\boxed{\;\Phi=vA\cos\theta=\vv\cdot\A\;}
+\]
+\stepn{3} \textbf{Check the extremes.} Face-on ($\theta=0$) the hoop catches $vA$; edge-on
+($\theta=90^\circ$) it catches nothing; turned past edge-on ($\theta>90^\circ$) the water crosses from the
+other side, and $\Phi$ is negative. Equivalently, the flow sees only the hoop's \emph{projected} area
+$A\cos\theta$, its shadow on a plane perpendicular to the flow.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_hoop}
+\figcaption{fig:found-hoop}{Flux through a hoop. Left: the same hoop, seen edge-on, turned so that its
+area vector $\A$ makes the angle $0$, $\theta$ and $90^\circ$ with the flow; the water passing per second
+falls from $vA$ through $vA\cos\theta$ to zero. Right: the reason for the cosine. In time $t$ the water
+that crosses fills a slanted cylinder of slant length $vt$; its volume is the base area times the
+perpendicular height $vt\cos\theta$. The flow sees only the projected height $2R\cos\theta$.}
+\end{figure}
+
+By analogy, the \textbf{flux} of \emph{any} vector field $\vF$ through a flat surface in a uniform field is
+defined as $\Phi=\vF\cdot\A=FA\cos\theta$, even when nothing actually flows: it measures how much of the
+field passes through the surface, or, in the language of field lines, how many lines cross it. When the
+field varies over the surface, or the surface is curved, the surface is cut into small patches, each flat
+enough and small enough for the field to be constant over it, and the patches are added:
+\[
+\boxed{\;\Phi=\int\vF\cdot d\A\;}
+\]
+This is the ``sum of thin slices'' of Section~\ref{sec:integration} once more, with surface patches as the
+slices and the dot product as the thing being added.
+
+\begin{exbox}{Flux of a tilted hoop, and of a non-uniform flow}
+(a) Water flows at \SI{2.0}{m/s} through a hoop of radius \SI{0.10}{m} whose area vector makes $60^\circ$
+with the flow. Find the volume of water passing through per second. (b) In a wide channel the water speed
+rises steadily from zero at the bed to $v_0=\SI{3.0}{m/s}$ at a height $a=\SI{0.40}{m}$, as $v=v_0y/a$,
+where $y$ is the height above the bed. Find the flux through a square frame of side $a$ standing on the bed,
+face-on to the flow.
+
+\stepn{1} (a) $\Phi=vA\cos\theta=(2.0)\,\pi(0.10)^{2}\cos60^\circ=\SI{0.031}{m^3/s}$, half of the face-on
+value \SI{0.063}{m^3/s}.
+
+\stepn{2} (b) The speed varies with height, so cut the square into horizontal strips of height $dy$ and
+width $a$. Across each strip the speed is constant, and the strip is face-on, so it carries
+$d\Phi=v\,dA=(v_0y/a)\,a\,dy=v_0y\,dy$.
+
+\stepn{3} Adding the strips from the bed to the top,
+$\Phi=\int_0^a v_0y\,dy=\tfrac12v_0a^{2}=\tfrac12(3.0)(0.40)^{2}=\SI{0.24}{m^3/s}$: half of what the top
+speed would carry over the whole square, because the average speed over the frame is half the top speed.
+\ans{\SI{0.031}{m^3/s}; \SI{0.24}{m^3/s}}
+\end{exbox}
+
+\begin{trapbox}{the angle in the flux is measured from the normal}
+$\Phi=FA\cos\theta$ needs $\theta$ between the field and the \emph{area vector}, which is perpendicular to
+the surface. When a problem gives the angle between the field and the \emph{plane} of the surface, that
+angle is $90^\circ-\theta$, and the flux is $FA\sin(\text{given angle})$. A field lying \emph{in} the plane
+of a surface sends no flux through it.
+\end{trapbox}
+
+\emph{Used in:} the electric flux $\Phi_E$ (\chref{ch:gauss}) and the magnetic flux $\Phi_B$, whose rate of
+change is the induced emf of Faraday's law (\chref{ch:induction}).
+
+\subsection{Closed surfaces}\label{sec:f-closed}
+
+A surface that completely encloses a volume, like the skin of a balloon or the six faces of a box, is a
+\textbf{closed surface}. The flux through it is written with a circle on a double integral sign, the two
+integral signs recording that the sum runs over a two-dimensional surface:
+\[
+\Phi=\oiint\vF\cdot d\A,\qquad d\A\ \text{pointing outwards everywhere.}
+\]
+With outward normals the sign has a clean meaning: where the field leaves the volume, $\vF\cdot d\A$ is
+positive; where it enters, negative. The net flux is ``out minus in''.
+
+\begin{defbox}{What the net flux through a closed surface counts}
+If no field lines begin or end inside a closed surface, every line that enters it must leave again, and the
+contributions cancel in pairs: the net flux is zero, whatever the shape of the surface
+(Figure~\ref{fig:found-closed}, left). For example, a cube of side $a$ in a uniform field $\vF$ along $x$
+has flux $-Fa^{2}$ through the face where the field enters, $+Fa^{2}$ through the opposite face, and zero
+through the four faces that lie along the field: zero in all. If lines begin inside, at a \emph{source},
+they all cross outwards and the net flux is positive (Figure~\ref{fig:found-closed}, right); if they end
+inside, at a sink, it is negative. So the net flux out of a closed surface measures the strength of the
+sources inside it, and is blind to everything outside.
+
+\emph{Used in:} Gauss's law, which makes this statement exact for the electric field (\chref{ch:gauss}),
+and Gauss's law for magnetism, $\oiint\B\cdot d\A=0$, which says that magnetic field lines never begin or
+end (\chref{ch:magmatter}).
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_closed}
+\figcaption{fig:found-closed}{Flux through a closed surface, with outward normals $d\A$. Left: with no
+source inside, each line that enters (where $\vF\cdot d\A<0$) leaves again (where $\vF\cdot d\A>0$), and
+the net flux is zero. Right: lines that begin at a source $S$ inside all cross outwards, so the net flux is
+positive. The shape of the surface does not matter; only what it encloses does.}
+\end{figure}
+
+For one field the net flux can be computed at once. Let a field point radially away from a point $O$,
+with size $c/r^{2}$ at distance $r$ (an inverse-square field, such as gravity's with the sign reversed). On
+a sphere of radius $r$ centred at $O$ the field is everywhere along the outward normal and of constant size,
+so the flux is simply field times area:
+\[
+\oiint\vF\cdot d\A=\frac{c}{r^{2}}\times4\pi r^{2}=4\pi c,
+\]
+the same for every sphere, large or small. The $r^{2}$ in the area exactly cancels the $1/r^{2}$ in the
+field. Why that cancellation is no accident, and why the answer is the same for a closed surface of any
+shape, is the business of the next tool.
+
+\subsection{Solid angle}\label{sec:f-solidangle}
+
+An ordinary angle measures how wide a thing looks from a point, in a plane: an arc $s$ at distance $r$
+subtends $s/r$ radians (the first section of this chapter). A \textbf{solid angle} measures how large a patch looks from a point in three dimensions.
+
+\begin{defbox}{Solid angle}
+A small patch of area $dA$ at distance $r$ from a point $O$, whose normal makes the angle $\theta$ with the
+line from $O$, subtends the \textbf{solid angle}
+\[
+\boxed{\;d\Omega=\frac{dA\cos\theta}{r^{2}}\;}
+\]
+measured in \textbf{steradians} (\si{sr}), and dimensionless, as a radian is. The numerator is the patch's
+projected area across the line of sight, what $O$ actually ``sees'' (Figure~\ref{fig:found-solidangle},
+left); dividing by $r^{2}$ makes the answer the same for a patch and for its shadow on any sphere centred
+at $O$. A whole sphere of radius $r$ seen from its centre subtends $4\pi r^{2}/r^{2}=\boxed{4\pi}$
+steradians.
+
+\textbf{Any closed surface} round $O$ subtends the full $4\pi$: every line from $O$ outwards crosses it, so
+its patches, projected onto a sphere centred at $O$, cover that sphere exactly once. For a point
+\emph{outside} a closed surface the answer is zero: each line from $O$ that enters the surface also leaves
+it, and the entry and exit patches subtend equal solid angles with opposite signs of $\cos\theta$.
+\end{defbox}
+
+\begin{derivbox}{The solid angle of a cone: $\Omega=2\pi(1-\cos\alpha)$}
+\textbf{The set-up.} A cone of half-angle $\alpha$ has its vertex at $O$. Its solid angle is the area it
+cuts from a sphere of radius $r$ centred at $O$, divided by $r^{2}$.
+
+\stepn{1} \textbf{Choose a slice.} Cut the cap into rings about the cone's axis. The ring between polar
+angles $\theta$ and $\theta+d\theta$ has radius $r\sin\theta$ and width $r\,d\theta$
+(Figure~\ref{fig:found-solidangle}, right), so its area is $dA=2\pi r\sin\theta\cdot r\,d\theta$. The
+sphere faces $O$ squarely at every point, so no projection factor is needed.
+
+\stepn{2} \textbf{Add the rings.}
+\[
+\Omega=\frac{1}{r^{2}}\int_0^\alpha2\pi r^{2}\sin\theta\,d\theta=2\pi\big[-\cos\theta\big]_0^\alpha
+=\boxed{\;2\pi(1-\cos\alpha)\;}
+\]
+\stepn{3} \textbf{Check.} A hemisphere ($\alpha=90^\circ$) gives $2\pi$, half of $4\pi$; the whole sphere
+($\alpha=180^\circ$) gives $4\pi$. For a narrow cone, $\cos\alpha\approx1-\tfrac12\alpha^{2}$
+(Section~\ref{sec:approx}) gives $\Omega\approx\pi\alpha^{2}$, the area of the small disc of radius
+$r\alpha$ divided by $r^{2}$, as it should.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_solidangle}
+\figcaption{fig:found-solidangle}{Solid angle. Left: a patch $dA$ tilted at $\theta$ to the line of sight
+looks from $O$ like its projection $dA\cos\theta$, the dashed segment across the line of sight; dividing by
+$r^{2}$ gives the solid angle. Right: the cap cut from a sphere by a cone of half-angle $\alpha$ is built
+from rings of radius $r\sin\theta$ and width $r\,d\theta$; adding them gives $2\pi(1-\cos\alpha)$.}
+\end{figure}
+
+Now the cancellation in the inverse-square example can be seen for what it is. The flux of a field of size
+$c/r^{2}$ through a patch is $(c/r^{2})\,dA\cos\theta=c\,d\Omega$: \emph{for an inverse-square field, flux
+is the source constant times solid angle}. A closed surface round the source subtends $4\pi$, whatever its
+shape, so its flux is $4\pi c$; a closed surface that leaves the source outside subtends zero, so its flux
+is zero. That one sentence is the mathematical heart of Gauss's law.
+
+\begin{exbox}{What fraction reaches a detector?}
+A small source radiates equally in all directions. A circular detector window of radius \SI{2.0}{cm} faces
+it squarely at a distance of \SI{10}{cm}. What fraction of the radiation enters the window?
+
+\stepn{1} Every ray through the flat window passes through the cap of the same cone, so the window
+subtends the solid angle of a cone of half-angle $\alpha=\tan^{-1}(2.0/10)=11.3^\circ$.
+
+\stepn{2} $\Omega=2\pi(1-\cos\alpha)=2\pi(1-0.9806)=\SI{0.122}{sr}$.
+
+\stepn{3} The radiation is spread evenly over $4\pi$ steradians, so the fraction is
+$\Omega/4\pi=0.122/12.57=0.0097$, just under $1\%$. The narrow-cone shortcut, window area over
+$4\pi\times(\text{distance})^{2}$, gives $\pi(2.0)^{2}/(4\pi\times10^{2})=0.0100$, within $3\%$.
+\ans{$0.0097$, about $1\%$}
+\end{exbox}
+
+\begin{trapbox}{solid angle is area over distance squared, projected}
+Two slips are common. Dividing an area by a distance (not its square) gives a length, not an angle. And
+forgetting the $\cos\theta$: a patch seen obliquely looks smaller and subtends a smaller solid angle, and
+a patch seen edge-on subtends none. Also, $2\pi(1-\cos\alpha)$ uses the \emph{half}-angle of the cone.
+\end{trapbox}
+
+\emph{Used in:} the flux of a point charge's field through any closed surface, and so Gauss's law
+(\chref{ch:gauss}); and the solid angle of a detector in counting experiments (\chref{ch:nucapps}).
+
+\subsection{Symmetry arguments}\label{sec:f-symmetry}
+
+The third question is what the shape of a source says about its field before any calculation. The tool is
+a simple principle: \emph{if you move a source in a way that leaves it looking exactly the same, its field
+must look exactly the same too}. The field is produced by the source and by nothing else, so it cannot
+pick out a direction that the source does not pick out.
+
+\begin{methodbox}{What symmetry forces a field to look like}
+\begin{enumerate}
+\item \textbf{Spherical symmetry} (a uniform ball, a uniform spherical shell, a point). Any rotation about
+      the centre leaves the source unchanged. So the field at a point cannot lean sideways, because a
+      rotation about the line through that point would swing the sideways part round while leaving the
+      source unchanged. The field is \textbf{radial}, and its size depends \textbf{only on the distance
+      $r$} from the centre.
+\item \textbf{Cylindrical symmetry} (an infinitely long, uniform straight line or cylinder of charge or
+      mass). Rotating about the axis, sliding along it, and turning it end over end all leave it
+      unchanged. Rotation and sliding mean the field is the same all round the axis and all along it, so
+      its size can depend \textbf{only on the distance $s$} from the axis. Turning the line end over end,
+      by a half-turn about the perpendicular through the field point, reverses any component along the
+      axis and any component round it, while leaving the source unchanged, so both are zero. The field
+      points \textbf{straight away from (or towards) the axis}.
+\item \textbf{Planar symmetry} (an infinite, uniform flat sheet). Sliding the sheet in its own plane and
+      rotating it about any perpendicular leave it unchanged. So the field is \textbf{perpendicular to the
+      sheet}, and has the same size at every point of any plane parallel to it. If the two faces of the
+      sheet are alike, reflecting in the sheet makes the field on the two sides mirror images.
+\end{enumerate}
+Symmetry fixes the \emph{direction} of the field and what its size can depend on. It never fixes the size
+itself; that needs a law (in Volume~IV, Gauss's law or Amp\`ere's law) or an integration. A source that
+has a direction of its own changes the answer: a long straight wire carrying a current is \emph{not}
+unchanged when turned end over end (the current reverses), and its magnetic field circles the axis instead
+of pointing away from it (\chref{ch:magsources}).
+\end{methodbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_symmetry}
+\figcaption{fig:found-symmetry}{What symmetry forces. (a) A spherically symmetric source can only have a
+radial field whose size depends on $r$ alone. (b) An infinite uniform line can only have a field pointing
+straight away from the axis. (c) An infinite uniform sheet can only have a field perpendicular to it. Each
+grey arrow is a direction ruled out, because some motion that leaves the source unchanged would
+change that arrow.}
+\end{figure}
+
+The argument was used once already in Volume~I: the gravitational field outside a uniform spherical
+planet points to its centre and depends only on $r$, which is half of the shell theorem
+(\chref{ch:gravitation}). Figure~\ref{fig:found-symmetry} collects the three cases that matter in
+Volume~IV.
+
+\begin{trapbox}{symmetry needs the whole source to be symmetric}
+A finite rod is not cylindrically symmetric: near its ends the field tilts, and it is weaker. A finite sheet
+is planar only near its middle and close to it. A uniform sphere with one extra charge beside it is not
+spherically symmetric at all. And the argument applies to the \emph{total} field of everything present; a
+symmetric source in a lopsided environment has a lopsided field. The idealised infinite line and sheet are
+useful because real rods and plates behave like them at distances small compared with their size.
+\end{trapbox}
+
+\emph{Used in:} every application of Gauss's law, to lines, sheets, shells and spheres (\chref{ch:gauss}),
+and of Amp\`ere's law, to wires, solenoids and toroids (\chref{ch:magsources}).
+
+\subsection{Summing over a continuous distribution}\label{sec:f-sum}
+
+When a field is produced by many small sources, the fields of the pieces add as vectors (the
+superposition that \chref{ch:gravitation} used for gravity). For a source spread smoothly over a line, a
+surface or a volume, the sum becomes an integral, and the technique is the one already used for masses in
+Section~\ref{sec:integration}, with one new feature: the contributions are \emph{vectors}, and symmetry is
+used to cancel most of their components before integrating.
+
+\begin{methodbox}{Adding up the field of a spread source}
+\begin{enumerate}
+\item \textbf{Describe the spreading} by a density: the amount per unit length $\lambda$ along a line, per
+      unit area $\sigma$ over a surface, or per unit volume $\rho$ throughout a solid (mass in Volume~I,
+      charge in Volume~IV). A small element of length $d\ell$, area $dA$ or volume $d\Vol$ then holds
+      \[
+      dq=\lambda\,d\ell,\qquad dq=\sigma\,dA,\qquad dq=\rho\,d\Vol .
+      \]
+      (The volume is written $d\Vol$ because $V$ will be the potential.)
+\item \textbf{Choose the element} so that every point of it is at the same distance from the field point,
+      or so that it pairs naturally with a partner (a strip, a ring, a shell).
+\item \textbf{Write its contribution as a vector}: size from the law (for an inverse-square law,
+      $c\,dq/s^{2}$ at distance $s$), direction along the line from the element to the field point.
+\item \textbf{Use symmetry} to find which components cancel between elements, and keep only the
+      surviving component.
+\item \textbf{Integrate} that component over the whole source.
+\end{enumerate}
+\end{methodbox}
+
+\begin{derivbox}{Inverse-square contributions from a ring, on its axis}
+\textbf{The set-up.} A source of total strength $Q$ is spread uniformly round a thin ring of radius $R$,
+so $\lambda=Q/2\pi R$. Each element $dq$ contributes, at a point $P$, a vector of size $c\,dq/s^{2}$
+pointing away from the element, where $s$ is its distance from $P$ and $c$ is the constant of the law.
+Find the total at a point $P$ on the axis, a distance $z$ from the centre.
+
+\stepn{1} \textbf{Geometry.} Every element is the same distance $s=\sqrt{R^{2}+z^{2}}$ from $P$, and its
+line to $P$ makes the same angle $\beta$ with the axis, where $\cos\beta=z/s$
+(Figure~\ref{fig:found-ring}, left).
+
+\stepn{2} \textbf{Symmetry.} Pair each element $dq$ with the element $dq'$ diametrically opposite.
+Their contributions have equal size; their components across the axis are equal and opposite and cancel,
+while their components along the axis add. So only the axial component survives, and the total points
+along the axis.
+
+\stepn{3} \textbf{Integrate the survivor.} Each element contributes $(c\,dq/s^{2})\cos\beta$ along the
+axis, and $s$ and $\beta$ are the same for all of them, so they come outside the sum, which then just adds
+up the total strength $Q$:
+\[
+F=\frac{c\cos\beta}{s^{2}}\int dq=\frac{cQ}{s^{2}}\cdot\frac{z}{s}
+=\boxed{\;\frac{cQ\,z}{(R^{2}+z^{2})^{3/2}}\;}
+\]
+\stepn{4} \textbf{Check the limits.} At the centre ($z=0$) the total is zero: every element is cancelled
+by its opposite. Far away ($z\gg R$), $(R^{2}+z^{2})^{3/2}\to z^{3}$ and $F\to cQ/z^{2}$: the ring looks
+like a point holding all of $Q$. The dimensions are those of $cQ/(\text{length})^{2}$, as for a point.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_ring}
+\figcaption{fig:found-ring}{Summing a spread source. Left: the contributions at $P$ from two opposite
+elements of a ring have equal size; their components across the axis cancel and their axial components
+add, so only the axial part needs integrating. Right: the result rises from zero at the centre to a
+greatest value at $z=R/\sqrt2$, then falls towards the point-source curve $1/u^{2}$ (dashed), which it
+approaches once $z$ is a few times $R$.}
+\end{figure}
+
+\begin{exbox}{Where on the axis is the ring's field greatest?}
+Using the result above, find where on the axis the total is largest, and its value there.
+
+\stepn{1} Write $u=z/R$, so $F=(cQ/R^{2})\,u(1+u^{2})^{-3/2}$. By the product and chain rules of
+this chapter's differentiation toolkit,
+\[
+\frac{d}{du}\Big[u(1+u^{2})^{-3/2}\Big]=(1+u^{2})^{-5/2}\big[(1+u^{2})-3u^{2}\big]=\frac{1-2u^{2}}{(1+u^{2})^{5/2}} .
+\]
+\stepn{2} This vanishes at $u=1/\sqrt2$, that is, $z=R/\sqrt2=0.707R$; the derivative is positive before
+and negative after, so it is a maximum.
+
+\stepn{3} The value there: $u(1+u^{2})^{-3/2}=(0.707)(1.5)^{-3/2}=2/(3\sqrt3)=0.385$, so
+$F_{\max}=0.385\,cQ/R^{2}$ (Figure~\ref{fig:found-ring}, right).
+\ans{$z=R/\sqrt2$; $F_{\max}=0.385\,cQ/R^{2}$}
+\end{exbox}
+
+\begin{trapbox}{add vectors, not sizes}
+The tempting shortcut, ``each element gives $c\,dq/s^{2}$, so the total is $cQ/s^{2}$'', adds the
+\emph{sizes} of contributions that point in different directions. It gives a non-zero answer at the centre
+of the ring, where the true total is zero. Always resolve the contribution, cancel by symmetry, and only
+then integrate a single component.
+\end{trapbox}
+
+\textbf{Where the model stops working.} A continuous density is an idealisation: real charge comes in
+lumps of $e$, so $dq=\lambda\,d\ell$ is meaningful only for elements large enough to hold very many
+charges, which every element of a laboratory object does. The infinite line and sheet of the symmetry
+arguments are idealisations too, accurate only near the middle of a large object. And superposition itself
+is an experimental fact about electric and magnetic fields (and Newtonian gravity), not a mathematical
+necessity.
+
+\medskip\noindent
+\emph{Used in:} the fields of a rod, ring, disc, line and sheet (\chref{ch:efield}); the potentials of the
+same distributions (\chref{ch:potential}); and the Biot--Savart law for the magnetic field of a straight
+wire and of a circular loop (\chref{ch:magsources}).
+
+\section{Sinusoids, Oscillation and Phasors}\label{sec:oscill}
+
+A great deal of Volume~IV repeats itself in time. The voltage at a wall socket rises and falls fifty times
+a second; the charge on a capacitor joined to a coil sloshes back and forth; the electric and magnetic
+fields of a radio wave swing to and fro as the wave passes. All of these are described by one function, the
+sine, and by a small toolkit for handling it: its vocabulary (amplitude, frequency, phase), the equation
+whose solution it is, its averages over a cycle, a picture (the phasor) that turns adding and
+differentiating sinusoids into geometry, and the travelling wave. Volume~I does not treat oscillations and
+waves, so this section is self-contained: it assumes only the derivatives of $\sin$ and $\cos$ and the
+idea of a rate.
+
+\textbf{A note on symbols.} Angular frequency is $\omega$ (in \si{rad/s}) and frequency $f$ (in hertz,
+\si{Hz}, cycles per second). The period, the time for one cycle, is written $T$, as it is in the Volume~IV
+chapters on circular motion in a magnetic field, alternating current and waves
+(\chref{ch:magforce}, \chref{ch:ac}, \chref{ch:emwaves}); where $T$ already means a tension (Volume~I) or a
+temperature (Volume~II, and \chref{ch:current} and \chref{ch:magmatter} of Volume~IV), the period is
+written $T_{\text{per}}$ instead.
+
+\subsection{The sinusoid and its phase}\label{sec:f-sinusoid}
+
+\begin{defbox}{Amplitude, frequency, period and phase}
+A quantity that varies as
+\[
+\boxed{\;x(t)=A\sin(\omega t+\phi)\;}
+\]
+is a \textbf{sinusoid}. Each symbol has a job.
+\begin{itemize}
+\item The \textbf{amplitude} $A$ (positive) is the greatest value; $x$ swings between $-A$ and $+A$.
+\item The whole argument $\omega t+\phi$ is the \textbf{phase}, an angle in radians. It says where in its
+      cycle the quantity is: phase $\pi/2$ is a peak, phase $\pi$ a downward crossing of zero.
+\item The \textbf{angular frequency} $\omega$ is the rate at which the phase grows. One cycle is a phase
+      change of $2\pi$, so the \textbf{period} and the \textbf{frequency} are
+      \[
+      T=\frac{2\pi}{\omega},\qquad f=\frac1T=\frac{\omega}{2\pi},\qquad \omega=2\pi f .
+      \]
+\item The \textbf{initial phase} (or phase constant) $\phi$ is the phase at $t=0$; it sets where the cycle
+      starts. A cosine is a sinusoid too: $\cos\omega t=\sin(\omega t+\pi/2)$.
+\end{itemize}
+\textbf{Phase difference.} Two sinusoids of the same $\omega$, $A_1\sin(\omega t+\phi_1)$ and
+$A_2\sin(\omega t+\phi_2)$, keep a fixed \textbf{phase difference} $\phi_2-\phi_1$. If it is positive the
+second \textbf{leads} the first: it reaches each stage of its cycle (each peak, each zero) earlier, by the
+time $(\phi_2-\phi_1)/\omega$. The first then \textbf{lags} the second (Figure~\ref{fig:found-sinusoid}).
+They are \emph{in phase} when the difference is $0$ and in \emph{antiphase} when it is $\pi$.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_sinusoid}
+\figcaption{fig:found-sinusoid}{Amplitude, period and phase. The blue curve is $A\sin\omega t$; the
+teal curve, with $\phi=\pi/3$, reaches every peak and every zero a time $\phi/\omega=T/6$ earlier, so it
+leads. On a graph against time the leading curve is the one shifted to the \emph{left}.}
+\end{figure}
+
+\begin{trapbox}{the leading curve is the one on the left}
+On a graph against time, earlier means further left. So the sinusoid that leads appears shifted to the
+\emph{left}, which can look as though it is ``behind''. Read a phase difference by asking which curve
+reaches a given peak first. Two further slips: a phase difference has meaning only between sinusoids of
+the same frequency, and $\omega$ is in radians per second, so $\omega=2\pi f$, not $f$.
+\end{trapbox}
+
+\subsection{The equation \texorpdfstring{$d^2x/dt^2=-\omega^2x$}{d2x/dt2 = -omega2 x}}\label{sec:f-shm}
+
+Why do sinusoids appear so often? Because a whole family of physical systems obey the same equation, and
+the sinusoid is its solution. Pull a mass $m$ on a spring of spring constant $k$ (here $k$ has its Volume~I
+meaning) a distance $x$ from equilibrium and the spring pulls back with force $-kx$, so Newton's second law
+gives $m\,d^{2}x/dt^{2}=-kx$. The charge $q$ on a capacitor of capacitance $C$ discharging through a coil of
+inductance $L$ obeys $d^{2}q/dt^{2}=-q/(LC)$ (\chref{ch:ac}). In both, the acceleration is proportional to
+the displacement and opposite to it.
+
+\begin{derivbox}{Why the solution is a sinusoid}
+\textbf{The equation.} With $\omega$ a positive constant (for the spring $\omega^{2}=k/m$, for the coil and
+capacitor $\omega^{2}=1/LC$),
+\[
+\frac{d^{2}x}{dt^{2}}=-\omega^{2}x .
+\]
+\stepn{1} \textbf{Check by differentiation.} If $x=A\sin(\omega t+\phi)$ then, by the chain rule,
+$dx/dt=\omega A\cos(\omega t+\phi)$ and $d^{2}x/dt^{2}=-\omega^{2}A\sin(\omega t+\phi)=-\omega^{2}x$. So
+every sinusoid of angular frequency $\omega$ is a solution, whatever $A$ and $\phi$.
+
+\stepn{2} \textbf{An energy argument shows there is nothing else.} Multiply the equation by $dx/dt$. Since
+$\frac{d}{dt}\big(\tfrac12\dot x^{2}\big)=\dot x\,\ddot x$ and $\frac{d}{dt}\big(\tfrac12x^{2}\big)=x\dot x$
+(the dot meaning $d/dt$),
+\[
+\frac{d}{dt}\Big[\tfrac12\dot x^{2}+\tfrac12\omega^{2}x^{2}\Big]=0
+\qquad\Longrightarrow\qquad
+\tfrac12\dot x^{2}+\tfrac12\omega^{2}x^{2}=\text{constant}=\tfrac12\omega^{2}A^{2},
+\]
+naming the constant through $A$, the value of $|x|$ where $\dot x=0$. For the spring this is the
+conservation of $\tfrac12mv^{2}+\tfrac12kx^{2}$ divided by $m$ (\chref{ch:energy}).
+
+\stepn{3} \textbf{Solve the energy equation.} It gives $\dot x=\pm\omega\sqrt{A^{2}-x^{2}}$. Substitute
+$x=A\sin u$, so that $\sqrt{A^{2}-x^{2}}=A\cos u$ and $\dot x=A\cos u\,\dot u$; the equation becomes
+$\dot u=\pm\omega$, so $u=\pm\omega t+\text{constant}$, and $x=A\sin(\omega t+\phi)$ (the minus sign gives
+the same family, since $\sin(-\theta)=\sin(\theta+\pi)$). The motion is a sinusoid and nothing else.
+
+\stepn{4} \textbf{Two constants from two starting values.} Given the starting displacement $x_0$ and velocity
+$v_0$, $x_0=A\sin\phi$ and $v_0=\omega A\cos\phi$, so
+\[
+A=\sqrt{x_0^{2}+(v_0/\omega)^{2}},\qquad \tan\phi=\frac{\omega x_0}{v_0}.
+\]
+\end{derivbox}
+
+\begin{keybox}{Recognising simple harmonic motion}
+Any quantity obeying $\dfrac{d^{2}x}{dt^{2}}=-(\text{positive constant})\times x$ oscillates sinusoidally
+with
+\[
+\omega=\sqrt{\text{that constant}},\qquad T=\frac{2\pi}{\omega},
+\]
+whatever the quantity is: a displacement, a charge, a current, a field. This motion is called
+\textbf{simple harmonic motion}. Its period does not depend on the amplitude. The velocity
+$\omega A\cos(\omega t+\phi)$ is greatest at $x=0$ and zero at the extremes; the acceleration
+$-\omega^{2}x$ is always directed back towards $x=0$ (Figure~\ref{fig:found-shm}).
+
+\emph{Used in:} LC oscillations, the electrical twin of a mass on a spring (\chref{ch:ac}); the charge
+circling in a magnetic field, whose projection on any line in the plane of its circle is simple harmonic (\chref{ch:magforce}).
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_shm}
+\figcaption{fig:found-shm}{Displacement, velocity and acceleration of a simple harmonic oscillator,
+each drawn to its own amplitude. The velocity peaks a quarter period before the displacement: it leads by
+$\pi/2$. The acceleration is the displacement turned upside down and scaled by $\omega^{2}$, so it always
+points back towards the centre. The dashed lines mark quarter periods.}
+\end{figure}
+
+\begin{exbox}{Amplitude and phase from the starting conditions}
+A quantity obeys $d^{2}x/dt^{2}=-\omega^{2}x$ with $\omega=\SI{2.0}{rad/s}$. At $t=0$, $x=\SI{3.0}{cm}$
+and $dx/dt=\SI{8.0}{cm/s}$. Find the period, the amplitude and the initial phase, and write $x(t)$.
+
+\stepn{1} $T=2\pi/\omega=2\pi/2.0=\SI{3.1}{s}$.
+
+\stepn{2} $A=\sqrt{x_0^{2}+(v_0/\omega)^{2}}=\sqrt{3.0^{2}+4.0^{2}}=\SI{5.0}{cm}$.
+
+\stepn{3} $\sin\phi=x_0/A=0.60$ and $\cos\phi=v_0/(\omega A)=8.0/10=0.80$, both positive, so $\phi$ is
+in the first quadrant: $\phi=0.64$ rad ($36.9^\circ$). Checking both sine and cosine matters, because
+$\tan\phi=0.75$ alone would also allow $\phi+\pi$.
+
+\stepn{4} $x=5.0\sin(2.0\,t+0.64)$ in centimetres, with $t$ in seconds.
+\ans{$T=\SI{3.1}{s}$, $A=\SI{5.0}{cm}$, $\phi=0.64$ rad}
+\end{exbox}
+
+\textbf{Where the model stops working.} The equation $\ddot x=-\omega^{2}x$ is an idealisation in two ways.
+Real restoring forces are proportional to $x$ only for small displacements (a spring overstretched, a
+pendulum swung wide), so the period then starts to depend on the amplitude. And real oscillators lose
+energy, to friction or to the resistance of a circuit, so the amplitude dies away, as it does in an LC
+circuit that contains resistance (\chref{ch:ac}).
+
+\subsection{Averages over a cycle}\label{sec:f-average}
+
+A sinusoidal voltage averages to zero, yet it heats a kettle. Averages over a cycle explain how. The
+\textbf{average} of a quantity $g(t)$ that repeats with period $T$ is its integral over one cycle divided
+by the period, $\langle g\rangle=\frac1T\int_0^Tg\,dt$: the height of the rectangle with the same area as
+one cycle of the graph.
+
+\begin{derivbox}{The three averages that matter}
+\stepn{1} \textbf{$\langle\sin\omega t\rangle=0$.} Over a cycle the positive half and the negative half
+have equal areas and cancel (Figure~\ref{fig:found-meansquare}, left); explicitly,
+$\int_0^T\sin\omega t\,dt=\big[-\cos\omega t/\omega\big]_0^T=0$. The same holds for $\cos\omega t$, and for
+any sinusoid with any phase.
+
+\stepn{2} \textbf{$\langle\sin^{2}\omega t\rangle=\tfrac12$.} Use $\sin^{2}\theta=\tfrac12(1-\cos2\theta)$,
+which follows from $\cos2\theta=\cos^{2}\theta-\sin^{2}\theta$ and $\sin^{2}\theta+\cos^{2}\theta=1$. The
+$\cos2\omega t$ term is a sinusoid, which averages to zero over the cycle, leaving
+\[
+\langle\sin^{2}\omega t\rangle=\langle\cos^{2}\omega t\rangle=\tfrac12 .
+\]
+Geometrically, $\sin^{2}$ oscillates between $0$ and $1$ symmetrically about $\tfrac12$, and its humps
+above $\tfrac12$ exactly fill its troughs below (Figure~\ref{fig:found-meansquare}, right). A quicker
+check: $\sin^{2}$ and $\cos^{2}$ are the same curve shifted by a quarter period, so they have the same
+average, and the two averages add to $\langle1\rangle=1$.
+
+\stepn{3} \textbf{$\langle\sin\omega t\cos\omega t\rangle=0$.} Since $\sin\theta\cos\theta=\tfrac12\sin2\theta$,
+another sinusoid, the average is zero.
+
+\stepn{4} \textbf{Two sinusoids with a phase difference.} Expanding
+$\sin(\omega t+\phi)=\sin\omega t\cos\phi+\cos\omega t\sin\phi$ and using steps~2 and~3,
+\[
+\boxed{\;\big\langle\sin\omega t\,\sin(\omega t+\phi)\big\rangle=\tfrac12\cos\phi\;}
+\]
+The average of the product of two sinusoids is largest when they are in phase, zero when they are a
+quarter cycle apart, and negative when they are more than a quarter cycle apart.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_meansquare}
+\figcaption{fig:found-meansquare}{Averages over a cycle. Left: the two lobes of $\sin\omega t$ have
+equal area and opposite sign, so the average is zero. Right: $\sin^{2}\omega t$ swings between $0$ and $1$
+at twice the frequency, symmetrically about $\tfrac12$; the blue humps above the line exactly fill the
+orange troughs below it, so the average is $\tfrac12$.}
+\end{figure}
+
+\begin{defbox}{Mean square and root mean square}
+For a quantity that swings both ways, the useful measure of its size is the \textbf{root mean square}
+(rms): square it, average the square over a cycle, and take the square root,
+\[
+x_{\text{rms}}=\sqrt{\langle x^{2}\rangle}.
+\]
+For a sinusoid $x=A\sin(\omega t+\phi)$, $\langle x^{2}\rangle=A^{2}\langle\sin^{2}\rangle=\tfrac12A^{2}$, so
+\[
+\boxed{\;x_{\text{rms}}=\frac{A}{\sqrt2}=0.707\,A\;}
+\]
+The rms value matters whenever the physics depends on the \emph{square}: the heating of a resistor, the
+energy stored in a field, the intensity of a wave. It is the steady value that would give the same average
+square, and so the same average heating. (The same idea, applied to molecular speeds, gave the rms speed of
+Section~\ref{sec:averages}.)
+
+\emph{Used in:} rms current and voltage, and the average power $\tfrac12V_0I_0\cos\phi$ in an AC circuit
+(\chref{ch:ac}); the average energy density and intensity of an electromagnetic wave (\chref{ch:emwaves}).
+\end{defbox}
+
+\begin{exbox}{The average and the rms of a sinusoid with an offset}
+A quantity varies as $x=3+4\sin\omega t$ (in some unit). Find its average and its rms value.
+
+\stepn{1} Average: $\langle x\rangle=3+4\langle\sin\omega t\rangle=3$.
+
+\stepn{2} Mean square: $x^{2}=9+24\sin\omega t+16\sin^{2}\omega t$, so
+$\langle x^{2}\rangle=9+0+16\cdot\tfrac12=17$.
+
+\stepn{3} $x_{\text{rms}}=\sqrt{17}=4.12$. This is neither $3+4/\sqrt2=5.83$ (adding the offset to the
+sinusoid's rms value) nor $4/\sqrt2=2.83$: the steady part and the oscillating part combine as
+$x_{\text{rms}}^{2}=3^{2}+(4/\sqrt2)^{2}$, because their cross term averages to zero.
+\ans{$3$; $4.12$}
+\end{exbox}
+
+\begin{trapbox}{rms is not the average of the size}
+$A/\sqrt2$ is the rms value of a pure sinusoid only, with no steady offset. The average of $|x|$, the
+average size ignoring sign, is a different number: $2A/\pi=0.637A$ for a sinusoid, smaller than $0.707A$.
+And the average of a sinusoid itself over a whole cycle is zero, not $A/\sqrt2$.
+\end{trapbox}
+
+\subsection{Phasors}\label{sec:f-phasor}
+
+Adding $3\sin\omega t$ to $4\cos\omega t$ by trigonometric identities is tedious, and Volume~IV needs to do
+such sums constantly: in an AC circuit the voltages across a resistor, a coil and a capacitor are sinusoids
+of the same frequency with different phases, and they must be added. The phasor turns the algebra into
+geometry.
+
+\begin{defbox}{A sinusoid as a rotating arrow}
+Draw an arrow of length $A$ from the origin, making the angle $\phi$ with the horizontal axis at $t=0$, and
+let it turn anticlockwise at the constant angular speed $\omega$. At time $t$ it makes the angle
+$\omega t+\phi$ with the axis, and its projection on the \emph{vertical} axis is
+\[
+A\sin(\omega t+\phi).
+\]
+The arrow is the \textbf{phasor} of the sinusoid: its length is the amplitude, its angle is the phase
+(Figure~\ref{fig:found-phasor}). A phasor diagram is a snapshot of the arrows at one instant, usually
+$t=0$; the whole diagram then turns rigidly, so angles between phasors are phase differences and never
+change. A phasor ahead of another (further anticlockwise) leads it.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_phasor}
+\figcaption{fig:found-phasor}{A sinusoid as the shadow of a rotating arrow. The phasor of length $A$
+turns at $\omega$; its vertical projection, carried across by the dashed line, traces out
+$A\sin(\omega t+\phi)$ on the time graph. The initial phase $\phi$ is the arrow's angle at $t=0$ (grey),
+which sets the starting value $A\sin\phi$.}
+\end{figure}
+
+\begin{derivbox}{Adding two sinusoids of the same frequency}
+\stepn{1} \textbf{Projections add.} The vertical projection of a sum of two vectors is the sum of their
+projections. So $A_1\sin(\omega t+\phi_1)+A_2\sin(\omega t+\phi_2)$ is the projection of the vector sum of the
+two phasors.
+
+\stepn{2} \textbf{The sum is a phasor too.} The two phasors turn together at the same $\omega$, so their
+parallelogram, and its diagonal, turn rigidly at $\omega$. The sum is therefore a single sinusoid of the
+same frequency, $A\sin(\omega t+\phi)$, whose phasor is the diagonal.
+
+\stepn{3} \textbf{Its amplitude and phase.} By the cosine rule on the parallelogram, and by adding
+components along and across the axis,
+\[
+\boxed{\;A^{2}=A_1^{2}+A_2^{2}+2A_1A_2\cos(\phi_2-\phi_1),\qquad
+\tan\phi=\frac{A_1\sin\phi_1+A_2\sin\phi_2}{A_1\cos\phi_1+A_2\cos\phi_2}\;}
+\]
+In phase the amplitudes add; in antiphase they subtract; a quarter cycle apart they add like the legs of a
+right triangle, $A=\sqrt{A_1^{2}+A_2^{2}}$.
+\end{derivbox}
+
+\begin{exbox}{Adding two sinusoids}
+Write $x=4\sin\omega t+3\sin(\omega t+60^\circ)$ as a single sinusoid.
+
+\stepn{1} The phasors have lengths $4$ at $0^\circ$ and $3$ at $60^\circ$ (Figure~\ref{fig:found-phasoradd},
+left).
+
+\stepn{2} $A^{2}=4^{2}+3^{2}+2(4)(3)\cos60^\circ=16+9+12=37$, so $A=6.08$.
+
+\stepn{3} Components: along the axis $4+3\cos60^\circ=5.50$; across it $3\sin60^\circ=2.60$; so
+$\tan\phi=2.60/5.50=0.472$ and $\phi=25.3^\circ$. The resultant lies between the two, nearer the larger.
+
+\stepn{4} $x=6.08\sin(\omega t+25.3^\circ)$. The amplitude is less than $4+3=7$, because the two are not in
+phase.
+\ans{$6.08\sin(\omega t+25.3^\circ)$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_phasoradd}
+\figcaption{fig:found-phasoradd}{Left: adding $4\sin\omega t$ and $3\sin(\omega t+60^\circ)$ is adding
+two arrows; the diagonal of the parallelogram, of length $6.08$ at $25.3^\circ$, is the phasor of the sum,
+and the whole figure turns at $\omega$. Right: differentiating a sinusoid turns its phasor $90^\circ$ ahead
+and stretches it by $\omega$; doing it twice turns it $180^\circ$, which is the equation
+$d^{2}x/dt^{2}=-\omega^{2}x$ drawn as arrows.}
+\end{figure}
+
+\begin{keybox}{Differentiating is a quarter turn}
+Since $\dfrac{d}{dt}A\sin(\omega t+\phi)=\omega A\cos(\omega t+\phi)=\omega A\sin(\omega t+\phi+\tfrac{\pi}{2})$,
+\begin{itemize}
+\item \textbf{differentiating} a sinusoid multiplies its amplitude by $\omega$ and turns its phasor
+      $90^\circ$ \emph{ahead} (it now leads by $\pi/2$);
+\item \textbf{integrating} divides the amplitude by $\omega$ and turns the phasor $90^\circ$ \emph{back}.
+\end{itemize}
+Differentiating twice turns the phasor through $180^\circ$ and multiplies by $\omega^{2}$, which is
+$d^{2}x/dt^{2}=-\omega^{2}x$ again (Figure~\ref{fig:found-phasoradd}, right).
+
+\emph{Used in:} the voltage across a coil, proportional to the rate of change of the current, which leads
+the current by $90^\circ$, and the voltage across a capacitor, proportional to the integral of the current,
+which lags it by $90^\circ$; and the impedance of a series LCR circuit as the length of a phasor sum
+(\chref{ch:ac}).
+\end{keybox}
+
+\begin{trapbox}{a phasor is not a vector in space}
+A phasor's angle is a \emph{phase}, an instant in a cycle, not a direction in the room; two voltages drawn
+at right angles in a phasor diagram are not pointing anywhere. Phasors add only for sinusoids of the
+\emph{same} frequency, since only then do they turn together. And phasor addition is for the sinusoids
+themselves (or their amplitudes), not for their rms values squared or their powers.
+\end{trapbox}
+
+\subsection{A travelling sinusoidal wave}\label{sec:f-wave}
+
+A wave is a disturbance that moves while the medium stays put: a ripple crossing a pond, a pulse running
+along a rope. The simplest wave is a travelling sinusoid, and an electromagnetic wave is one
+(\chref{ch:emwaves}).
+
+\begin{derivbox}{From a moving shape to $y=A\sin(kx-\omega t)$}
+\stepn{1} \textbf{Moving a shape.} Let a disturbance $y$ have the shape $y=f(x)$ at $t=0$. If the shape
+moves without change at speed $v$ towards $+x$, then at time $t$ the value at $x$ is the value that was at
+$x-vt$ at the start: $y=f(x-vt)$. (With $x+vt$ the shape moves towards $-x$.)
+
+\stepn{2} \textbf{A sinusoidal shape.} Take $f(x)=A\sin kx$, a sinusoid in space. Moving it gives
+\[
+y=A\sin\big(k(x-vt)\big)=\boxed{\;A\sin(kx-\omega t)\;},\qquad \omega=kv .
+\]
+\stepn{3} \textbf{Read off the repeats.} At a fixed instant (a \textbf{snapshot}), $y$ repeats when $kx$
+grows by $2\pi$, so the \textbf{wavelength} is $\lambda=2\pi/k$; $k$ is the \textbf{wave number}, in
+\si{rad/m}. At a fixed place (a \textbf{time history}), $y$ repeats when $\omega t$ grows by $2\pi$, so the
+period is $T=2\pi/\omega$ (Figure~\ref{fig:found-wave}).
+
+\stepn{4} \textbf{The speed.} From $\omega=kv$,
+\[
+\boxed{\;v=\frac{\omega}{k}=f\lambda\;}
+\]
+the wave advances one wavelength in one period.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_wave}
+\figcaption{fig:found-wave}{The two views of a travelling wave $y=A\sin(kx-\omega t)$. Left: a
+snapshot, $y$ against $x$ at one instant, repeats every wavelength $\lambda$; a moment later (dashed) the
+whole pattern has shifted towards $+x$. Right: the history at one place, $y$ against $t$, repeats every
+period $T$. The two graphs have the same shape, but one has distance along its axis and the other time.}
+\end{figure}
+
+Here $k$ is the wave number, as it is throughout Volume~IV, not the spring constant of the previous
+subsection; and $\lambda$ is a wavelength, not the linear density of Section~\ref{sec:fields}. The notation
+table of each volume says which meaning holds in which chapter.
+
+\begin{exbox}{Reading a wave equation}
+A wave is described by $y=0.020\sin(4.0\pi x-600\pi t)$, with $x$ and $y$ in metres and $t$ in seconds.
+Find its amplitude, wavelength, frequency, period, speed and direction, and the greatest speed of a point
+of the medium.
+
+\stepn{1} $A=\SI{0.020}{m}$; $k=4.0\pi\ \si{rad/m}$, so $\lambda=2\pi/k=\SI{0.50}{m}$.
+
+\stepn{2} $\omega=600\pi\ \si{rad/s}$, so $f=\omega/2\pi=\SI{300}{Hz}$ and $T=1/f=\SI{3.3}{ms}$.
+
+\stepn{3} $v=\omega/k=600\pi/4.0\pi=\SI{150}{m/s}$, towards $+x$, because $kx$ and $\omega t$ have opposite
+signs. Check: $f\lambda=300\times0.50=\SI{150}{m/s}$.
+
+\stepn{4} A point at fixed $x$ moves as a sinusoid in time with amplitude $A$ and angular frequency $\omega$,
+so its greatest speed is $\omega A=600\pi\times0.020=\SI{38}{m/s}$, a quarter of the wave speed and a
+different thing from it.
+\ans{\SI{0.020}{m}, \SI{0.50}{m}, \SI{300}{Hz}, \SI{3.3}{ms}, \SI{150}{m/s} towards $+x$, \SI{38}{m/s}}
+\end{exbox}
+
+\begin{trapbox}{the medium does not travel with the wave}
+The pattern moves at $v=\omega/k$; each point of the medium only oscillates in place, with a speed that
+changes through the cycle and has nothing to do with $v$. Watch the sign: $kx-\omega t$ travels towards
+$+x$, $kx+\omega t$ towards $-x$. And do not confuse the snapshot with the history: the distance between
+crests on the first is $\lambda$, the time between crests on the second is $T$.
+\end{trapbox}
+
+\textbf{Where the model stops working.} A pure sinusoid lasts forever and fills all space; real waves start,
+stop and spread out, and are sums of many sinusoids. A shape travels unchanged only if waves of every
+wavelength move at the same speed, which holds for light in a vacuum but not in glass, where the speed
+depends on the wavelength (the origin of a prism's colours).
+
+\medskip\noindent
+\emph{Used in:} the electromagnetic wave, in which $\vE$ and $\B$ are travelling sinusoids with
+$\omega/k=c$ (\chref{ch:emwaves}); and the sinusoidal emf of an AC generator (\chref{ch:induction}).
+
 \section{Summary}\label{sec:summary0}
-The chapter assembled sixteen tools, and they divide cleanly by purpose. Two \emph{describe}
+The first seven sections assembled sixteen tools, and they divide cleanly by purpose. Two \emph{describe}
 directions: radian measure, the only angle unit that works inside calculus, and the trigonometric
 ratios, used above all to resolve a vector. Two \emph{combine} vectors: the dot product (how much
 along) and the cross product (how much across). Three connect a quantity with its rate of change: the derivative extracts an
@@ -696,10 +1659,18 @@ zeros locate maxima and minima, and the integral adds up infinitely many thin sl
 pattern serves every body). The last five turn equations into answers: the small-angle and binomial
 approximations, the quadratic formula (where both roots must be
 examined for physical meaning), the elimination of an unwanted unknown between simultaneous equations,
-and proportional reasoning. The final four handle change that feeds on itself and events too many to
+and proportional reasoning. The next four handle change that feeds on itself and events too many to
 follow one by one: the exponential and its inverse the logarithm, the first-order rate equations
 $dy/dt=-ky$ and $dy/dt=P-ky$, averages over a probability distribution, and the probability per unit time
-of a random event, with the two Gaussian integrals that the Maxwell distribution needs.
+of a random event, with the two Gaussian integrals that the Maxwell distribution needs. The two sections
+written for Volume~IV describe fields and oscillations. A field is pictured by field lines; the line
+integral adds up a field along a path, and a field whose circulation round every loop is zero has a
+potential energy. Flux adds up a field through a surface; through a closed surface it counts the sources
+inside, and for an inverse-square field it is the source constant times the solid angle. Symmetry fixes the
+direction of a field before any calculation, and a spread source is summed element by element, cancelling
+components first. Sinusoids are described by amplitude, frequency and phase, solve
+$d^{2}x/dt^{2}=-\omega^{2}x$, average to zero while their squares average to one half, and add as rotating
+arrows; a travelling wave is a sinusoid in space that moves at $\omega/k$.
 
 \begin{itemize}
 \item Radians are dimensionless and $s=R\theta$; an angle standing on its own in a formula must be in
@@ -728,13 +1699,38 @@ of a random event, with the two Gaussian integrals that the Maxwell distribution
       the mean waiting time $1/\lambda$; $\lambda\,\Delta t$ is a probability only when it is small.
 \item $\int_{-\infty}^{\infty}e^{-cv^2}dv=\sqrt{\pi/c}$ and
       $\int_{-\infty}^{\infty}v^2e^{-cv^2}dv=\tfrac12\sqrt{\pi/c^3}$.
+\item Field lines are tangent to the field and crowd where it is strong; they are not paths.
+\item $\int_A^B\vF\cdot d\vl$ adds $F\,d\ell\cos\theta$ along a path. Path independence, zero circulation
+      $\oint\vF\cdot d\vl=0$ round every loop, and the existence of a potential energy are one property.
+\item Flux $\Phi=\vF\cdot\A=FA\cos\theta$ for a flat surface in a uniform field, $\int\vF\cdot d\A$ in
+      general, with $\theta$ measured from the normal. Through a closed surface (outward normals,
+      $\oiint$) the net flux counts the sources inside.
+\item $d\Omega=dA\cos\theta/r^{2}$; a closed surface subtends $4\pi$ from inside and $0$ from outside; a
+      cone of half-angle $\alpha$ subtends $2\pi(1-\cos\alpha)$. Inverse-square flux is $c\,d\Omega$.
+\item Spherical, cylindrical and planar symmetry fix a field's direction and what its size may depend on,
+      never the size itself.
+\item For a spread source, $dq=\lambda\,d\ell$, $\sigma\,dA$ or $\rho\,d\Vol$; resolve each contribution,
+      cancel by symmetry, then integrate one component (a ring on its axis: $cQz/(R^{2}+z^{2})^{3/2}$).
+\item $x=A\sin(\omega t+\phi)$: $T=2\pi/\omega$, $f=1/T$; a positive phase difference leads (shifted
+      left on a time graph).
+\item $d^{2}x/dt^{2}=-\omega^{2}x$ has only sinusoidal solutions, with $A$ and $\phi$ fixed by the
+      starting values; the period is independent of the amplitude.
+\item $\langle\sin\rangle=0$, $\langle\sin^{2}\rangle=\tfrac12$, $\langle\sin\cos\rangle=0$,
+      $\langle\sin\omega t\sin(\omega t+\phi)\rangle=\tfrac12\cos\phi$; $x_{\text{rms}}=A/\sqrt2$ for a pure
+      sinusoid.
+\item Phasors: a sinusoid is the projection of an arrow turning at $\omega$; same-frequency sinusoids add
+      as arrows; $d/dt$ turns a phasor $90^\circ$ ahead and multiplies it by $\omega$.
+\item $y=A\sin(kx-\omega t)$ travels towards $+x$ at $v=\omega/k=f\lambda$, with $\lambda=2\pi/k$.
 \end{itemize}
 
 \section{Problem Types}\label{sec:types0}
-Mathematics is rarely examined for its own sake, but six slips recur so often inside physics questions
+Mathematics is rarely examined for its own sake, but twelve slips recur so often inside physics questions
 that they are worth isolating: an angle left in degrees, a missing chain-rule factor, a variable
 quantity treated as constant, a confusion between a factor and an increase, an exponential treated as
-though it fell in a straight line, and a rate mistaken for a probability. Each problem type below
+though it fell in a straight line, a rate mistaken for a probability, a non-conservative field assumed to
+do no work round a loop, a flux angle measured from the surface instead of its normal, a solid angle
+taken as a ratio of plane angles, an rms value built by adding instead of squaring, sinusoids added as
+numbers instead of as phasors, and a wave's speed or direction misread. Each problem type below
 gives the \emph{tell} that identifies the situation, the \emph{method}, and the \emph{trap}.
 
 \archq{Arc length and the radian}
@@ -803,3 +1799,71 @@ $\lambda=\SI{0.20}{s^{-1}}$. The probability that a given nucleus decays within 
 {$1.0$}{$0.37$}{$0.50$}{$0.63$\archans{D}{$1-e^{-\lambda t}=1-e^{-1}=0.63$. Option (A) takes
 $\lambda t=1$ as the probability; option (B) is the survival probability $e^{-1}$; option (C) mistakes
 the mean life $1/\lambda=\SI{5}{s}$ for the half-life, which is $0.693/\lambda=\SI{3.5}{s}$.}}
+
+\archq{Work round a closed loop}
+{A force field is given in components and a body is carried round a closed path; the work, or the
+circulation, is asked for.}
+{Split the loop into pieces on which the field is either along the path (contribution $F\times$ length)
+or perpendicular to it (contribution zero). A non-zero total means the field is not conservative.}
+{Assuming that every closed loop gives zero work. That holds only for conservative fields.}
+{A force field $\vF=c\,(-y\,\ihat+x\,\jhat)$ with $c=\SI{3.0}{N/m}$ acts on a body carried once
+anticlockwise round the circle of radius \SI{0.50}{m} centred at the origin. The work done by the field is:}
+{\SI{4.7}{J}}{$0$}{\SI{2.4}{J}}{\SI{9.4}{J}\archans{A}{On the circle the field is along the path with size
+$cR=\SI{1.5}{N}$, so $W=cR\cdot2\pi R=2\pi(3.0)(0.50)^{2}=\SI{4.7}{J}$. Option (B) assumes the field is
+conservative; option (C) is half a lap, $\pi cR^{2}$; option (D) multiplies $c$ by the circumference,
+forgetting that the field's size is $cR$, not $c$.}}
+
+\archq{Flux through a tilted surface}
+{A uniform field or flow passes through a flat surface, and the angle given is between the field and the
+\emph{plane} of the surface.}
+{Convert to the angle with the normal (the area vector), then $\Phi=FA\cos\theta$.}
+{Using the given angle with the plane directly in the cosine.}
+{Water flows at \SI{2.0}{m/s} through a flat hoop of area \SI{0.050}{m^2}. The plane of the hoop makes
+$30^\circ$ with the direction of flow. The volume of water passing through the hoop per second is:}
+{\SI{0.100}{m^3/s}}{\SI{0.087}{m^3/s}}{$0$}{\SI{0.050}{m^3/s}\archans{D}{The area vector makes
+$90^\circ-30^\circ=60^\circ$ with the flow, so $\Phi=(2.0)(0.050)\cos60^\circ=\SI{0.050}{m^3/s}$. Option (A)
+is the face-on value; option (B) puts the $30^\circ$ with the plane into the cosine; option (C) would need
+the flow to lie in the plane of the hoop.}}
+
+\archq{Solid angle of a cone}
+{A point source radiates equally in all directions, and the fraction passing through an opening seen
+under a cone of given half-angle is wanted.}
+{The fraction is $\Omega/4\pi$ with $\Omega=2\pi(1-\cos\alpha)$, so it equals $\tfrac12(1-\cos\alpha)$.}
+{Taking the fraction as a ratio of plane angles, $\alpha/180^\circ$ or $\alpha/360^\circ$.}
+{A small lamp radiates equally in all directions. The fraction of its light that passes through a circular
+opening which subtends a cone of half-angle $60^\circ$ at the lamp is:}
+{$\tfrac13$}{$\tfrac16$}{$\tfrac14$}{$\tfrac34$\archans{C}{$\Omega=2\pi(1-\cos60^\circ)=\pi$, and
+$\pi/4\pi=\tfrac14$. Options (A) and (B) are ratios of plane angles, which do not measure the share of a
+sphere; option (D) is the fraction that misses the opening.}}
+
+\archq{Root mean square with an offset}
+{A quantity is a constant plus a sinusoid, and its rms value is asked for.}
+{Square, then average term by term: the cross term averages to zero and $\langle\sin^{2}\rangle=\tfrac12$,
+so $x_{\text{rms}}^{2}=(\text{offset})^{2}+\tfrac12(\text{amplitude})^{2}$.}
+{Adding the offset to $A/\sqrt2$, or forgetting the $\tfrac12$.}
+{A quantity varies as $x=6+8\sin\omega t$. Its root-mean-square value is closest to:}
+{$6.0$}{$8.2$}{$10$}{$11.7$\archans{B}{$\langle x^{2}\rangle=36+0+64\cdot\tfrac12=68$, so
+$x_{\text{rms}}=\sqrt{68}=8.2$. Option (A) is the average; option (C) is $\sqrt{36+64}$, omitting the
+$\tfrac12$; option (D) is $6+8/\sqrt2$, adding the offset to the sinusoid's rms value.}}
+
+\archq{Adding sinusoids with phasors}
+{Two sinusoids of the same frequency are added, and the amplitude of the sum is wanted.}
+{Draw each as a phasor at its phase; the amplitude of the sum is the length of the vector sum,
+$A^{2}=A_1^{2}+A_2^{2}+2A_1A_2\cos(\phi_2-\phi_1)$. Write a cosine as a sine leading by $90^\circ$.}
+{Adding the amplitudes as numbers, which is right only for sinusoids in phase.}
+{The amplitude of $x=3\sin\omega t+4\cos\omega t$ is:}
+{$5$}{$7$}{$1$}{$3.5$\archans{A}{$4\cos\omega t=4\sin(\omega t+90^\circ)$, so the phasors are at right
+angles and $A=\sqrt{3^{2}+4^{2}}=5$. Option (B) adds amplitudes as if in phase; option (C) subtracts them
+as if in antiphase; option (D) is $5/\sqrt2$, the rms value of the sum, not its amplitude.}}
+
+\archq{Reading a travelling wave}
+{A wave is given as $y=A\sin(kx\pm\omega t)$ and its speed or direction is asked for.}
+{Speed $v=\omega/k$; the wave moves towards $+x$ for $kx-\omega t$ and towards $-x$ for $kx+\omega t$.}
+{Taking $v=k/\omega$, or reading the direction from the sign in front of $\omega t$ alone without
+comparing it with the sign of $kx$.}
+{A wave is described by $y=0.05\sin(2.0x+8.0t)$, with $x$, $y$ in metres and $t$ in seconds. The wave
+travels:}
+{towards $+x$ at \SI{4.0}{m/s}}{towards $-x$ at \SI{0.25}{m/s}}{towards $+x$ at \SI{16}{m/s}}{towards $-x$
+at \SI{4.0}{m/s}\archans{D}{$v=\omega/k=8.0/2.0=\SI{4.0}{m/s}$, and with $kx+\omega t$ the pattern moves
+towards $-x$. Option (A) has the speed right and the direction wrong; option (B) is $k/\omega$; option (C)
+multiplies $\omega$ by $k$.}}

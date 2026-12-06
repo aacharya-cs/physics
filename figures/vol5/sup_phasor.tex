@@ -1,0 +1,35 @@
+% sup_phasor: adding two waves of one frequency as phasors (Vol V Ch 6, fig:sup-phasor)
+% (a) equal amplitudes A at phase difference dphi = 70 deg, drawn tip to tail: the
+%     triangle is isosceles, so the resultant makes dphi/2 with the first phasor and has
+%     length 2A cos(dphi/2) = 2(1.6)cos 35 deg = 2.62 cm.
+% (b) unequal amplitudes A1 = 2.0, A2 = 1.2 cm at dphi = 60 deg: cosine rule
+%     A^2 = A1^2 + A2^2 + 2 A1 A2 cos dphi = 4 + 1.44 + 2.4 = 7.84, A = 2.80 cm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---- (a)
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.6,0);
+  \coordinate (Q) at ($(P)+(70:1.6)$);
+  \draw[guide] (P) -- ++(1.0,0);
+  \draw[vector,cPrim] (O) -- (P) node[midway,anchor=north] {$A$};
+  \draw[vector,cTeal] (P) -- (Q) node[midway,anchor=west] {$A$};
+  \draw[vector] (O) -- (Q) node[midway,anchor=south east] {$2A\cos\frac{\Delta\phi}{2}$};
+  \draw[angle arc] ($(P)+(0.45,0)$) arc[start angle=0,end angle=70,radius=0.45];
+  \node at ($(P)+(35:0.72)$) {$\Delta\phi$};
+  \draw[angle arc] (0.75,0) arc[start angle=0,end angle=35,radius=0.75];
+  \node[anchor=west] at ($(O)+(17:0.78)$) {$\frac{\Delta\phi}{2}$};
+  \node[anchor=north] at (1.3,-0.65) {(a) equal amplitudes};
+  % ---- (b)
+  \begin{scope}[xshift=6.2cm]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (2.0,0);
+    \coordinate (Q) at ($(P)+(60:1.2)$);
+    \draw[guide] (P) -- ++(0.9,0);
+    \draw[vector,cPrim] (O) -- (P) node[midway,anchor=north] {$A_1$};
+    \draw[vector,cTeal] (P) -- (Q) node[pos=0.8,anchor=west,xshift=1pt] {$A_2$};
+    \draw[vector] (O) -- (Q) node[midway,anchor=south east] {$A_{\text{res}}$};
+    \draw[angle arc] ($(P)+(0.42,0)$) arc[start angle=0,end angle=60,radius=0.42];
+    \node[anchor=west] at ($(P)+(14:0.48)$) {$\Delta\phi$};
+    \node[anchor=west,align=left] at (3.75,0.75) {$A_{\text{res}}^2=A_1^2+A_2^2$\\ \quad${}+2A_1A_2\cos\Delta\phi$};
+    \node[anchor=north] at (1.7,-0.65) {(b) unequal amplitudes};
+  \end{scope}
+\end{tikzpicture}

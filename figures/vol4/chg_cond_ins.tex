@@ -1,0 +1,19 @@
+% chg_cond_ins: charge stays put on an insulator but spreads over a conductor (Vol IV Ch 1, fig:chg-cond-ins)
+% (a) Charge rubbed onto one end of a plastic rod stays at that end.
+% (b) The same charge given to one end of a metal rod on an insulating stand spreads
+%     over the whole outer surface within a tiny fraction of a second.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \draw[outline,fill=cGrey!30] (0,0) rectangle (3.6,0.4);
+    \foreach \x in {0.25,0.6,0.95} \pic[scale=0.6] at (\x,0.2) {neg charge};
+    \node[anchor=north,align=center] at (1.8,-0.15) {(a) insulator (plastic):\\charge stays where it was put};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \draw[conductor] (0,0) rectangle (3.6,0.4);
+    \foreach \x in {0.2,1.0,1.8,2.6,3.4} \pic[scale=0.55] at (\x,0.53) {neg charge};
+    \foreach \x in {0.6,1.4,2.2,3.0} \pic[scale=0.55] at (\x,-0.13) {neg charge};
+    \draw[outline,fill=cAmber!40] (1.7,-0.3) rectangle (1.9,-0.95);
+    \node[anchor=west,font=\footnotesize] at (1.95,-0.7) {insulating stand};
+    \node[anchor=north,align=center] at (1.8,-1.05) {(b) conductor (metal):\\charge spreads over the surface};
+  \end{scope}
+\end{tikzpicture}

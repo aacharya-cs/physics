@@ -1,0 +1,31 @@
+% chg_millikan: Millikan's oil-drop experiment (Vol IV Ch 1, fig:chg-millikan)
+% Two horizontal plates a distance d apart, top plate at +V; the field E points
+% down (from + to -).  A negatively charged oil drop is held at rest when the
+% electric force qE (upward on a negative charge) balances its weight mg, so
+% |q| = mgd/V.  Field arrows accent, forces crimson.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % plates
+  \draw[conductor] (-2.4,2.0) rectangle (-0.15,2.18);
+  \draw[conductor] (0.15,2.0) rectangle (2.4,2.18);
+  \draw[conductor] (-2.4,-0.18) rectangle (2.4,0);
+  \node[anchor=west] at (2.5,2.09) {top plate, $+V$};
+  \node[anchor=west] at (2.5,-0.09) {bottom plate, $0$};
+  % atomiser
+  \draw[outline,fill=cMoon] (-0.25,3.15) -- (0.25,3.15) -- (0.12,2.55) -- (-0.12,2.55) -- cycle;
+  \node[anchor=east,font=\footnotesize] at (-0.35,2.95) {atomiser spray};
+  \foreach \p in {(0.05,2.42),(-0.07,2.28),(0.1,2.33)} \fill[cAmber] \p circle[radius=0.035];
+  % field arrows
+  \foreach \x in {-1.9,-1.2,1.0,1.6} \draw[efield] (\x,1.8) -- (\x,0.25);
+  \node[cAcc,anchor=west] at (1.62,1.25) {$\vE$};
+  % the drop
+  \fill[cAmber] (0,1.0) circle[radius=0.1];
+  \pic[scale=0.45] at (0,1.0) {neg charge};
+  \draw[force] (0,1.14) -- ++(0,0.62) node[anchor=west,inner sep=2pt] {$|q|E$};
+  \draw[force] (0,0.86) -- ++(0,-0.62) node[anchor=west,inner sep=2pt] {$mg$};
+  % microscope view direction
+  \draw[outline,fill=cGrey!30] (-3.6,0.85) rectangle (-2.75,1.15);
+  \node[anchor=north,font=\footnotesize] at (-3.2,0.8) {microscope};
+  \draw[guide] (-2.75,1.0) -- (-0.15,1.0);
+  % separation
+  \draw[dim] (2.2,0.02) -- node[fill=white,inner sep=1pt,text=cSteel] {$d$} (2.2,1.98);
+\end{tikzpicture}

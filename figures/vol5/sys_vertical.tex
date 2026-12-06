@@ -1,0 +1,43 @@
+% sys_vertical: a block on a vertical spring (Vol V Ch 2, fig:sys-vertical)
+% (a) natural length;  (b) at rest at the new equilibrium, stretched by x0 = mg/k, so
+% the spring force k x0 (up) balances mg (down): arrows of equal length 0.9 cm;
+% (c) pulled a further y below the equilibrium: spring force k(x0 + y) = mg + ky
+% (arrow 0.9 + 0.5 = 1.4 cm, drawn for y = 0.55 x0), weight still mg.  Net force ky upwards:
+% the weight is cancelled by the part k x0 of the spring force, leaving -ky.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % vertical coil spring from (#1,#2) down to (#1,#3): leads 0.15 cm, 9 turns
+  \def\vspring(#1,#2,#3){%
+    \pgfmathsetmacro\p{((#2)-(#3)-0.3)/9}%
+    \draw[cInk,thin line] (#1,#2) -- ++(0,-0.15)
+      plot[domain=0:18*pi,samples=300,smooth,variable=\t]
+        ({#1+0.17*sin(\t r)},{#2-0.15-\p*\t/(2*pi)-0.05*(1-cos(\t r))})
+      -- (#1,#3);}
+  \def\Ln{2.0}   % natural length
+  \def\xo{0.9}   % static extension x0
+  \def\yy{0.5}   % further displacement y
+  % ceiling across all three
+  \path[ground,draw=none] (-0.7,0) rectangle (7.4,0.16);
+  \draw[outline] (-0.7,0) -- (7.4,0);
+  % natural-length and equilibrium levels (of the top of the block)
+  \draw[guide] (-0.6,-\Ln) -- (6.8,-\Ln);
+  \draw[guide] (0.3,{-\Ln-\xo}) -- (6.9,{-\Ln-\xo});
+  % (a) natural length, no block
+  \vspring(0,0,-\Ln)
+  \node[anchor=north] at (0,-4.7) {(a)};
+  \node[anchor=south east,text=cSteel,font=\footnotesize,align=right] at (-0.05,-\Ln) {natural\\[-1pt] length};
+  % (b) equilibrium
+  \vspring(3,0,{-\Ln-\xo})
+  \draw[body] (2.6,{-\Ln-\xo}) rectangle (3.4,{-\Ln-\xo-0.6});
+  \draw[force] (3.3,{-\Ln-\xo}) -- ++(0,\xo) node[anchor=west,pos=0.6] {$kx_0$};
+  \draw[force] (3,{-\Ln-\xo-0.6}) -- ++(0,-0.9) node[anchor=west,pos=0.6] {$mg$};
+  \draw[dim] (2.45,-\Ln) -- node[anchor=east,cSteel] {$x_0$} (2.45,{-\Ln-\xo});
+  \node[anchor=north] at (3,-4.7) {(b)};
+  \node[anchor=south west,text=cSteel,font=\footnotesize,inner sep=1pt] at (0.3,{-\Ln-\xo+0.03}) {equilibrium};
+  % (c) displaced by y below equilibrium
+  \vspring(6,0,{-\Ln-\xo-\yy})
+  \draw[body] (5.6,{-\Ln-\xo-\yy}) rectangle (6.4,{-\Ln-\xo-\yy-0.6});
+  \draw[force] (6.3,{-\Ln-\xo-\yy}) -- ++(0,{\xo+\yy}) node[anchor=west,pos=0.72] {$k(x_0{+}y)$};
+  \draw[force] (6,{-\Ln-\xo-\yy-0.6}) -- ++(0,-0.9) node[anchor=west,pos=0.6] {$mg$};
+  \draw[dim] (5.45,{-\Ln-\xo}) -- node[anchor=east,cSteel] {$y$} (5.45,{-\Ln-\xo-\yy});
+  \node[anchor=north] at (6,-4.7) {(c)};
+\end{tikzpicture}

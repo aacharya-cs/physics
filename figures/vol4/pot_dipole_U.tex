@@ -1,0 +1,24 @@
+% pot_dipole_U: potential energy of a dipole in a uniform field against its angle (Vol IV Ch 4, fig:pot-dipoleU)
+% U = -pE cos(theta), theta from 0 to 2 pi, in units of pE.  Minimum -pE at theta = 0 (p along E: stable),
+% zero at 90 deg, maximum +pE at 180 deg (p against E: unstable).  Icons above the graph show the dipole
+% (ink arrow p, with -q and +q ends) in a field E pointing right (accent).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=4.6cm,
+    xmin=0, xmax=6.6, ymin=-1.35, ymax=1.45,
+    axis x line=middle,
+    xtick={1.5708,3.1416,4.7124,6.2832}, xticklabels={},
+    ytick={-1,1}, yticklabels={$-pE$,$pE$}, yticklabel style={font=\footnotesize},
+    ylabel={$U$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+  \addplot[cPlum,domain=0:6.2832,samples=150] {-cos(deg(x))};
+  \node[stable point] at (axis cs:0,-1) {};
+  \node[unstable point] at (axis cs:3.1416,1) {};
+  \node[stable point] at (axis cs:6.2832,-1) {};
+  \node[anchor=west,font=\footnotesize] at (axis cs:0.12,-1.08) {stable};
+  \node[anchor=south,font=\footnotesize] at (axis cs:3.1416,1.03) {unstable};
+  \node[anchor=west] at (axis cs:6.65,0) {$\theta$};
+  \node[anchor=north west,font=\footnotesize,inner sep=1pt] at (axis cs:1.5708,-0.04) {$90^\circ$};
+  \node[anchor=north,font=\footnotesize,inner sep=2pt] at (axis cs:3.1416,-0.04) {$180^\circ$};
+  \node[anchor=north east,font=\footnotesize,inner sep=1pt] at (axis cs:4.7124,-0.04) {$270^\circ$};
+  \node[anchor=south east,font=\footnotesize,inner sep=1pt] at (axis cs:6.2832,0.04) {$360^\circ$};
+\end{axis}
+\end{tikzpicture}

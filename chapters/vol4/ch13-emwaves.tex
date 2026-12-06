@@ -1,0 +1,1092 @@
+\ncertchapter{13}{Electromagnetic Waves}\chlabel{ch:emwaves}
+
+By the middle of the nineteenth century electricity and magnetism had been reduced to a handful of laws:
+Coulomb's law and its expression as Gauss's law (\chref{ch:gauss}), the absence of magnetic poles
+(\chref{ch:magmatter}), Amp\`ere's law for the magnetic field of a current (\chref{ch:magsources}), and
+Faraday's law of induction (\chref{ch:induction}). In the early 1860s James Clerk Maxwell, setting these laws side by
+side, found that one of them was inconsistent with the conservation of charge. The repair he proposed was a
+single extra term. With it the laws predicted something nobody had looked for: electric and magnetic fields
+that sustain each other and travel through empty space, at a speed that could be calculated from two
+constants measured on a laboratory bench with capacitors and coils. The speed came out equal to the speed
+of light. Light, Maxwell concluded, is an electromagnetic wave.
+
+\begin{motivbox}{What this chapter does}
+It finds the flaw in Amp\`ere's law and repairs it with the displacement current; collects the four laws of
+the volume, read in words, as Maxwell's equations; shows from those laws that a wave front of $\vE$ and $\B$
+can travel, and at what speed; explains how such waves are made, by accelerating charges, from radio
+antennas to atoms; works out the energy and momentum they carry; and surveys the whole electromagnetic
+spectrum, from radio to gamma rays. The mathematics of waves comes from the Foundations
+(\chref{ch:toolkit}, Sections~\ref{sec:f-wave} and~\ref{sec:f-average}: the travelling wave $y=A\sin(kx-\omega t)$, averages over a
+cycle); the field energies from \chref{ch:capacitance} and \chref{ch:induction}; and the oscillating
+circuits from \chref{ch:ac}.
+\end{motivbox}
+
+\section{The Displacement Current}\label{sec:displacement}
+
+Amp\`ere's law, as \chref{ch:magsources} stated it (Section~\ref{sec:ampere}), says that round any closed
+loop
+\[
+\oint\B\cdot d\vl=\mu_0I_{\text{enc}},
+\]
+where $I_{\text{enc}}$ is the current through a surface bounded by the loop. Which surface? Any one: the
+law was established for steady currents in complete circuits, and for those every surface spanning the
+loop is crossed by the same current, so the choice did not matter. Gauss's law for magnetism made the same
+guarantee for magnetic flux (\chref{ch:magmatter}). For currents, though, the guarantee rests on charge not
+piling up anywhere, and in a circuit that contains a capacitor while it charges, charge does pile up. Section~\ref{sec:ampere} flagged this
+difficulty and left it for this chapter.
+
+\subsection*{A contradiction}
+\addcontentsline{toc}{subsection}{A contradiction}
+
+Figure~\ref{fig:emw-paradox} shows a capacitor being charged by a current $I$. Draw a circular loop round
+the wire leading to it, and apply Amp\`ere's law using two different surfaces bounded by the same loop. The
+flat disc $S_1$ is pierced by the wire, so $I_{\text{enc}}=I$ and $\oint\B\cdot d\vl=\mu_0I$. The bag
+$S_2$, with the same rim, bulges out to pass between the plates, where there is no wire; no charge crosses
+it, so $I_{\text{enc}}=0$ and $\oint\B\cdot d\vl=0$. The left side is the same line integral round the same
+loop in both cases. Amp\`ere's law gives two different answers, so in this situation it is wrong.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_paradox}
+\figcaption{fig:emw-paradox}{Amp\`ere's law for a charging capacitor. One loop round the wire bounds two
+surfaces: the flat disc $S_1$, which the current crosses, and the bag $S_2$, which passes between the
+plates, where no charge flows but the electric field grows. Amp\`ere's law in its original form gives
+$\mu_0I$ for one surface and zero for the other.}
+\end{figure}
+
+What does pass through $S_2$? Between the plates there is no current, but there is an electric field, and
+while the capacitor charges, that field grows. Maxwell's insight was that a changing electric field must
+count, in Amp\`ere's law, as a kind of current.
+
+\begin{derivbox}{The displacement current}
+Let the plates have area $A$ and carry charges $\pm Q$. Between them the field is uniform,
+$E=\sigma/\varepsilon_0=Q/(\varepsilon_0A)$ (Section~\ref{sec:capacitor}), and is negligible outside, so
+the electric flux through $S_2$ (which the field crosses between the plates) is
+\[
+\Phi_E=EA=\frac{Q}{\varepsilon_0}.
+\]
+As the capacitor charges, $dQ/dt=I$, the current in the wire. Hence
+\[
+\varepsilon_0\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I .
+\]
+The quantity $\varepsilon_0\,d\Phi_E/dt$ through $S_2$ is exactly equal to the conduction current through
+$S_1$. If it is added to the conduction current in Amp\`ere's law, both surfaces give $\mu_0I$, and the
+contradiction disappears. The same is true for any closed surface: the conduction current flowing out
+through it equals the rate at which the enclosed charge falls, and by Gauss's law that equals
+$-\varepsilon_0\,d\Phi_E/dt$ through the same surface, so conduction current plus $\varepsilon_0\,d\Phi_E/dt$
+is the same through every surface spanning a given loop.
+\end{derivbox}
+
+\begin{defbox}{Displacement current and the Amp\`ere--Maxwell law}
+The \emph{displacement current} through a surface is
+\[
+I_d=\varepsilon_0\frac{d\Phi_E}{dt},
+\]
+where $\Phi_E$ is the electric flux through the surface. With it, Amp\`ere's law becomes the
+\emph{Amp\`ere--Maxwell law}:
+\[
+\oint\B\cdot d\vl=\mu_0\left(I+\varepsilon_0\frac{d\Phi_E}{dt}\right),
+\]
+with $I$ the conduction current through any surface bounded by the loop and $\Phi_E$ the electric flux
+through the same surface. Its unit is the ampere, since $\varepsilon_0\,\Phi_E$ has the unit of charge.
+\end{defbox}
+
+\inwords{A changing electric field makes a magnetic field, just as a current does. This is the mirror image
+of Faraday's law (\chref{ch:induction}), in which a changing magnetic field makes an electric field.}
+
+The name is historical: Maxwell pictured the vacuum as an elastic medium whose charges were slightly
+\emph{displaced} by an electric field. That medium does not exist, and nothing flows between the plates.
+The term is kept because it enters the law exactly as a current does, and, as the next result shows, its
+magnetic effects are those of a current.
+
+\begin{exbox}{The magnetic field between the plates}\label{ex:emw-between-plates}
+A capacitor with circular plates of radius $R=\SI{5.0}{cm}$ is charged by a steady current $I=\SI{2.0}{A}$.
+Find (a) the rate of change of the field between the plates, and the magnetic field at distances (b)
+$r=\SI{3.0}{cm}$ and (c) $r=\SI{10}{cm}$ from the axis, in the gap. Ignore the fringing of the field at the
+edges.
+
+(a) $E=Q/(\varepsilon_0\pi R^2)$, so $dE/dt=I/(\varepsilon_0\pi R^2)=2.0/(8.85\times10^{-12}\times\pi\times
+0.0025)=\SI{2.9e13}{V.m^{-1}.s^{-1}}$: a large rate, from an ordinary current.
+
+(b) By symmetry $\B$ circles the axis, with the same magnitude all round a circle of radius $r$ (as round a
+wire). For $r<R$ the circle encloses the fraction $r^2/R^2$ of the electric flux and no conduction current:
+\[
+B(2\pi r)=\mu_0\varepsilon_0\frac{d}{dt}\bigl(E\pi r^2\bigr)=\mu_0I\frac{r^2}{R^2},\qquad
+B=\frac{\mu_0Ir}{2\pi R^2}=\frac{4\pi\times10^{-7}\times2.0\times0.030}{2\pi\times0.0025}=\SI{4.8e-6}{T}.
+\]
+(c) For $r>R$ the whole displacement current $I$ is enclosed: $B=\mu_0I/(2\pi r)=\SI{4.0e-6}{T}$, exactly
+the field at the same distance from the wire itself. Figure~\ref{fig:emw-disp-field} plots $B$ against
+$r$: inside the gap it rises linearly, like the field inside a thick wire carrying a uniform current
+(\chref{ch:magsources}).
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_disp_field}
+\figcaption{fig:emw-disp-field}{The magnetic field in the gap of a charging capacitor with circular plates
+of radius $R$, against distance $r$ from the axis. Inside, $B\propto r$; outside, $B=\mu_0I/(2\pi r)$, the
+same as round the wire. The displacement current makes the field that a current through the gap would
+make.}
+\end{figure}
+
+This field has been measured (it is small but not hard to detect with an alternating current), and it is
+as predicted. Why, then, did nobody notice the displacement current before Maxwell? Because in ordinary
+conductors it is utterly negligible. In a copper wire carrying a \SI{50}{Hz} current, the ratio of
+displacement to conduction current is $\varepsilon_0\omega$ times copper's resistivity (\chref{ch:current}),
+$8.85\times10^{-12}\times314\times1.7\times10^{-8}\approx5\times10^{-17}$. Only where there is
+no conductor, in the gap of a capacitor or in empty space, and only where fields change quickly, does the
+displacement current matter. In empty space, as Section~\ref{sec:em-wave} will show, it matters
+completely.
+
+\begin{exbox}{Displacement current in an AC circuit}\label{ex:emw-ac-displacement}
+A \SI{1.0}{\micro F} capacitor is connected to the \SI{50}{Hz} mains, $v(t)=325\sin(100\pi t)$ volts. Find
+the amplitude of the displacement current between its plates.
+
+The charge is $Q=Cv$, and the displacement current equals the conduction current $dQ/dt$ in the leads:
+$I_d=C\,dv/dt=C\times325\times100\pi\cos(100\pi t)$. Its amplitude is $1.0\times10^{-6}\times325\times314
+=\SI{0.10}{A}$. Without the displacement current, Amp\`ere's law could not describe the magnetic field round
+any capacitor in an AC circuit, the everyday situation of \chref{ch:ac}.
+\end{exbox}
+
+\begin{trapbox}{The displacement current is not a flow of charge}
+No electron crosses the gap of a capacitor. The displacement current is a changing electric field, and it
+is ``current'' only in the sense that it appears in the Amp\`ere--Maxwell law beside the conduction current
+and produces the same magnetic field. Two consequences: it can exist in a perfect vacuum; and it produces no
+heating and exerts no magnetic force of the $I\vl\times\B$ kind, because there is nothing there to push.
+\end{trapbox}
+
+\section{Maxwell's Equations}\label{sec:maxwell}
+
+With the displacement current in place, the whole of electromagnetism in this volume rests on four laws and
+one force law. This section collects them. Each is stated for empty space with charges and currents
+present, in the integral form used throughout the volume; the differential form needs the vector calculus
+of divergence and curl, which this book does not use.
+
+\begin{tablebox}{Maxwell's equations in integral form}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.34\linewidth}p{0.4\linewidth}@{}}\toprule
+Law & Equation & In words\\\midrule
+Gauss's law & $\displaystyle\oiint\vE\cdot d\A=\frac{q_{\text{in}}}{\varepsilon_0}$ & Electric field lines begin and end on charges; the flux out of a closed surface counts the charge inside (\chref{ch:gauss}).\\
+Gauss's law for magnetism & $\displaystyle\oiint\B\cdot d\A=0$ & There are no magnetic charges; magnetic field lines never end (\chref{ch:magmatter}).\\
+Faraday's law & $\displaystyle\oint\vE\cdot d\vl=-\frac{d\Phi_B}{dt}$ & A changing magnetic flux makes a circulating electric field (\chref{ch:induction}).\\
+Amp\`ere--Maxwell law & $\displaystyle\oint\B\cdot d\vl=\mu_0\Bigl(I+\varepsilon_0\frac{d\Phi_E}{dt}\Bigr)$ & A current, or a changing electric flux, makes a circulating magnetic field (\chref{ch:magsources} and this chapter).\\\bottomrule
+\end{tabular}\label{tab:emw-maxwell}
+\end{tablebox}
+
+Figure~\ref{fig:emw-four-laws} draws each law. The first two say where field lines can begin: on charges,
+for $\vE$; nowhere, for $\B$. The last two say what makes fields circulate: a changing $\B$ makes $\vE$
+circulate, and a current or a changing $\vE$ makes $\B$ circulate. Completing the system is the
+\emph{Lorentz force} on a charge $q$ moving with velocity $\vv$ (\chref{ch:magforce}),
+\[
+\vF=q(\vE+\vv\times\B),
+\]
+which says what the fields do once they are there. Together with Newton's laws, these five statements
+contain the whole of this volume: Coulomb's field is recovered from Gauss's law by symmetry (\chref{ch:gauss}, run
+backwards), the Biot--Savart law is equivalent, for steady currents, to Amp\`ere's law together with Gauss's law for
+magnetism (stated without proof), and circuits, motors, generators and
+transformers from all of them.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_four_laws}
+\figcaption{fig:emw-four-laws}{Maxwell's equations as pictures. (a) Electric field lines leave a closed
+surface round a charge. (b) Magnetic field lines that leave a closed surface also enter it. (c) A growing
+magnetic field through a loop is circled by an electric field (clockwise from above, by Lenz's law). (d) A
+current, or a growing electric field, is circled by a magnetic field (anticlockwise from above, by the
+right-hand rule).}
+\end{figure}
+
+The equations are almost symmetric between $\vE$ and $\B$. The asymmetries are the absence of magnetic
+charge and current, and the minus sign in Faraday's law. That sign matters: it is what makes the fields of
+the next section a wave rather than a runaway. A changing $\B$ produces an $\vE$ whose own change produces a
+$\B$ that opposes the original change, so the disturbance neither grows without limit nor dies away, but
+moves.
+
+\begin{remarkbox}{Where Maxwell's equations stop}
+The equations are exact for fields in vacuum at every scale that classical physics reaches; they were the
+first laws of physics found to agree with special relativity, and indeed led Einstein to it. Inside matter
+they still hold, provided every charge and current, bound or free, is included; this volume deals with
+matter through the dielectric constant $\varepsilon_r$ (\chref{ch:capacitance}) and the permeability
+$\mu_0\mu_r$ (\chref{ch:magmatter}). They fail where the field's energy comes in lumps that can be
+counted: in the emission and absorption of light by atoms, the photoelectric effect and the radiation of
+a hot body. There the field is quantised into photons, a subject of modern physics beyond this volume.
+\end{remarkbox}
+
+\section{Electromagnetic Waves}\label{sec:em-wave}
+
+Suppose that somewhere an electric field starts to change. By the Amp\`ere--Maxwell law, a magnetic field
+appears circling the region of change. That magnetic field is itself changing, so by Faraday's law an
+electric field appears circling it, a little further out; and that changing electric field makes a
+changing magnetic field further out still (Figure~\ref{fig:emw-chain}). Each field is generated by the
+change in the other, and the pair spreads outwards, with no charges or currents needed to carry it.
+Maxwell showed that the disturbance travels as a wave, and calculated its speed. This section does the
+same, for the simplest possible disturbance.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_chain}
+\figcaption{fig:emw-chain}{How an electromagnetic disturbance keeps itself going. A changing electric field
+is circled by a magnetic field (Amp\`ere--Maxwell law); where that field changes, it is circled by an
+electric field (Faraday's law), and so on. The interlocking loops spread outwards, needing no medium.}
+\end{figure}
+
+\subsection*{The speed of the wave}
+\addcontentsline{toc}{subsection}{The speed of the wave}
+
+Take the simplest disturbance: a flat \emph{wavefront}, a plane moving along $+x$ at some speed $v$ to be
+found. Behind it the electric field is uniform, $\vE=E\,\jhat$, and so is the magnetic field,
+$\B=B\,\khat$; ahead of it both are zero (Figure~\ref{fig:emw-front}). We ask what the Maxwell equations
+demand of $E$, $B$ and $v$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_front}
+\figcaption{fig:emw-front}{A plane wavefront moving at speed $v$, with uniform fields behind it and none
+ahead. (a) In the $xy$-plane ($\B$ out of the page), Faraday's law round the dashed rectangle gives $E=vB$.
+(b) Seen from $+y$ (now $\vE$ is out of the page), the Amp\`ere--Maxwell law round the dashed rectangle gives
+$B=\mu_0\varepsilon_0vE$. Both hold only if $v=1/\sqrt{\mu_0\varepsilon_0}$.}
+\end{figure}
+
+\begin{derivbox}{The speed of an electromagnetic wave}
+\stepn{1} \emph{Faraday's law.} In Figure~\ref{fig:emw-front}(a) take a rectangle of height $w$ in the
+$xy$-plane, straddling the front, its left side at $x_1$ in the field region. Go round it anticlockwise as
+seen from $+z$, so that its area vector points along $+z$, the direction of $\B$. The horizontal sides are
+perpendicular to $\vE$ and contribute nothing; the right side is in zero field; along the left side the path
+runs downwards, against $\vE$. So $\oint\vE\cdot d\vl=-Ew$. The magnetic flux through the rectangle is
+$B$ times the area behind the front, $\Phi_B=Bw(vt-x_1)$, growing at $d\Phi_B/dt=Bwv$. Faraday's law,
+$-Ew=-Bwv$, gives
+\[
+E=vB.
+\]
+\stepn{2} \emph{The Amp\`ere--Maxwell law.} In Figure~\ref{fig:emw-front}(b) take a rectangle of height $w$ in
+the $xz$-plane, again straddling the front, with no conduction current through it. Go round it so that its
+area vector points along $+y$, the direction of $\vE$; along the left side the path then runs along $+z$,
+with $\B$, giving $\oint\B\cdot d\vl=+Bw$ (the other sides contribute nothing). The electric flux grows at
+$d\Phi_E/dt=Ewv$. The Amp\`ere--Maxwell law, $Bw=\mu_0\varepsilon_0Ewv$, gives
+\[
+B=\mu_0\varepsilon_0vE.
+\]
+\stepn{3} \emph{Both together.} Substituting $E=vB$ into the second result gives $B=\mu_0\varepsilon_0v^2B$,
+so
+\[
+v=\frac{1}{\sqrt{\mu_0\varepsilon_0}}.
+\]
+A front with any other speed, or with $E\neq vB$, would violate one law or the other.
+\end{derivbox}
+
+\begin{keybox}{The speed of light}
+Electromagnetic waves travel through vacuum at
+\[
+c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.85\times10^{-12}}}
+=\SI{3.00e8}{m/s},
+\]
+and in a wave the field magnitudes are related by $E=cB$, at every point and every instant.
+\end{keybox}
+
+The two constants were measured with static charges and steady currents: $\varepsilon_0$ from the force
+between charged plates, $\mu_0$ from the force between currents. Yet they combine into a speed. Maxwell compared it with
+the measured speed of light (Fizeau, 1849: about \SI{3.1e8}{m/s}) and wrote that ``we can scarcely avoid
+the inference that light consists in the transverse undulations of the same medium which is the cause of
+electric and magnetic phenomena''. Check the units. The product $\mu_0\varepsilon_0$ has units
+$(\si{T.m/A})(\si{C^2/(N.m^2)})$, and since $\si{T}=\si{N/(A.m)}$ and $\si{C}=\si{A.s}$, this reduces
+to $\si{s^2/m^2}$: so $1/\sqrt{\mu_0\varepsilon_0}$ is indeed a speed. (Since 1983 the metre has been
+defined by fixing $c=\SI{299792458}{m/s}$ exactly; the book uses $c=\SI{3.0e8}{m/s}$.)
+
+\begin{scopebox}{What is derived and what is not. The derivation shows that a plane \emph{front} can move
+only at $c$, with $E=cB$ and $\vE$, $\B$ and the direction of motion mutually perpendicular. A sinusoidal
+wave is a succession of such fronts, each moving at $c$, so it inherits all three properties; this step is
+made plausible, not proved, because a full proof that every shape of wave travels unchanged at $c$ needs the
+wave equation, which follows from Maxwell's equations only with vector calculus. Challenge
+Problem~\ref{chal:emw-sine} carries the rectangle argument through for a sine wave.}
+\end{scopebox}
+
+\subsection*{Properties of a plane wave}
+\addcontentsline{toc}{subsection}{Properties of a plane wave}
+
+A sinusoidal electromagnetic wave travelling along $+x$ is described, in the language of the travelling wave
+of the Foundations (Section~\ref{sec:f-wave}), by
+\[
+E_y=E_0\sin(kx-\omega t),\qquad B_z=B_0\sin(kx-\omega t),
+\]
+with \emph{wave number} $k=2\pi/\lambda$ (wavelength $\lambda$, in this chapter; elsewhere in the volume
+$\lambda$ is a charge per unit length), \emph{angular frequency} $\omega=2\pi f$, period $T=1/f$, and speed
+$c=\omega/k=f\lambda$. Figure~\ref{fig:emw-wave3d} is a snapshot.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_wave3d}
+\figcaption{fig:emw-wave3d}{A snapshot of a plane electromagnetic wave travelling along $+x$. The electric
+field oscillates in the vertical plane and the magnetic field in the horizontal one; they are in phase,
+perpendicular to each other and to the direction of travel, and $\vE\times\B$ points along the direction of
+travel.}
+\end{figure}
+
+\begin{keybox}{Properties of an electromagnetic wave in vacuum}
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item It is \emph{transverse}: $\vE$ and $\B$ are perpendicular to the direction of travel.
+\item $\vE$ and $\B$ are perpendicular to each other, and the wave travels along $\vE\times\B$.
+\item $\vE$ and $\B$ oscillate in phase, with $E_0=cB_0$ (and $E=cB$ at every instant).
+\item It travels at $c=1/\sqrt{\mu_0\varepsilon_0}$, whatever its frequency, and needs no medium.
+\end{enumerate}
+\end{keybox}
+
+A plane wave, with $\vE$ uniform over every plane perpendicular to $x$, is an idealisation, as an infinite charged
+sheet was in \chref{ch:gauss}: real waves spread from a source, but far from it a patch of the spreading wavefront small
+compared with its distance from the source is very nearly plane, and everything above applies to it.
+
+Because $E=cB$, the magnetic field of a wave is small in SI units: a wave with $E_0=\SI{30}{V/m}$ has
+$B_0=\SI{1.0e-7}{T}$. This does not make the magnetic part less important; Section~\ref{sec:em-energy}
+shows that it carries exactly half the energy. The direction in which $\vE$ oscillates is called the
+wave's \emph{polarisation}; ordinary light is a jumble of polarisations, and a polarising filter passes only
+one.
+
+\begin{exbox}{Writing down a wave}\label{ex:emw-write}
+A \SI{100}{MHz} radio wave travels along $+x$ with its electric field along $\jhat$ and amplitude
+\SI{48}{mV/m}. Find $\lambda$, $k$, $\omega$ and $B_0$, and write expressions for $\vE$ and $\B$.
+
+$\lambda=c/f=3.0\times10^{8}/10^{8}=\SI{3.0}{m}$; $k=2\pi/\lambda=\SI{2.09}{rad/m}$;
+$\omega=2\pi f=\SI{6.28e8}{rad/s}$; $B_0=E_0/c=0.048/3.0\times10^{8}=\SI{1.6e-10}{T}$. For the wave to
+travel along $+x$, $\vE\times\B$ must point along $+x$; with $\vE$ along $\jhat$ this requires $\B$ along
+$\khat$ ($\jhat\times\khat=\ihat$). So
+\[
+\vE=(0.048\,\si{V/m})\sin(2.09x-6.28\times10^{8}t)\,\jhat,\qquad
+\B=(1.6\times10^{-10}\,\si{T})\sin(2.09x-6.28\times10^{8}t)\,\khat,
+\]
+with $x$ in metres and $t$ in seconds.
+\end{exbox}
+
+\begin{trapbox}{$\B$ is fixed by $\vE$ and the direction of travel}
+A common slip is to choose the direction of $\B$ freely once it is perpendicular to $\vE$. It is not free:
+$\vE\times\B$ must point along the direction of travel. A wave moving along $-x$ with $\vE$ along $+y$ has
+$\B$ along $-z$. And the phase is fixed too: $\vE$ and $\B$ reach their maxima together, unlike the
+current and voltage of an inductor or capacitor in \chref{ch:ac}.
+\end{trapbox}
+
+\begin{remarkbox}{Hertz finds the waves}
+Maxwell died in 1879 without seeing his waves made deliberately. In 1887--88 Heinrich Hertz did it, with the
+apparatus sketched in Figure~\ref{fig:emw-hertz}. An induction coil charged two metal rods until a spark
+jumped the small gap between them; each spark set charge surging back and forth along the rods at tens to
+hundreds of megahertz, like a quickly discharging LC circuit, and the rods radiated. A loop of wire with its own
+tiny gap, metres away, showed faint sparks when the waves arrived. By reflecting the waves from a metal sheet
+and moving the loop through the resulting standing wave, Hertz found nodes and measured the wavelength;
+with the oscillator's frequency this gave the speed, close to that of light. He showed the waves could be
+reflected, refracted and polarised like light. By 1901, seven years after Hertz's death, Marconi was sending them across the
+Atlantic. (Hertz is said to have remarked that his discovery was of no use whatever.)
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_hertz}
+\figcaption{fig:emw-hertz}{Hertz's experiment, schematic. Sparks across the transmitter's gap set the rods
+oscillating, and the waves they radiate produce sparks across the gap of a separate receiving loop, with no
+wire between them.}
+\end{figure}
+
+\begin{remarkbox}{The speed of light in matter}
+In a transparent material the bound charges respond to the wave's field, and the wave travels more slowly.
+For a material with relative permittivity $\varepsilon_r$ and relative permeability $\mu_r$ (nearly $1$ for
+transparent substances), replacing $\varepsilon_0$ by $\varepsilon_0\varepsilon_r$ and $\mu_0$ by
+$\mu_0\mu_r$ in the derivation gives $v=c/\sqrt{\varepsilon_r\mu_r}$, so the refractive index is
+$n=c/v=\sqrt{\varepsilon_r\mu_r}$. For glass at optical frequencies $\varepsilon_r\approx2.25$, giving
+$n\approx1.5$ and $v\approx\SI{2.0e8}{m/s}$. Water is a warning: its static $\varepsilon_r$ is $80$, which
+would give $n\approx9$, yet its refractive index for light is $1.33$. The bound charges cannot follow a field
+that oscillates $5\times10^{14}$ times a second as fully as a steady one, so $\varepsilon_r$ depends on
+frequency. That dependence, \emph{dispersion}, is why a prism spreads white light into colours.
+\end{remarkbox}
+
+\subsection{How electromagnetic waves are produced}\label{sec:em-production}
+
+A charge at rest has a static Coulomb field. A charge moving at constant velocity carries its field along
+with it: it makes a magnetic field too, but the pattern simply travels with the charge, and no energy streams
+away (indeed, in a frame moving with the charge, it is at rest). Radiation needs \emph{acceleration}.
+
+Figure~\ref{fig:emw-kink} shows why. A charge moving at steady speed is suddenly stopped. The news of the
+stop cannot travel faster than $c$, so at a time $t$ later the field inside a sphere of radius $ct$ is the
+radial field of a charge at rest at the stopping point, while far outside it is still the field of a charge
+that kept going. In the thin shell between, the field lines must join up, and they do so with a sideways
+\emph{kink}. The kink is a transverse electric field, accompanied by a magnetic field, moving outwards at
+$c$: a pulse of radiation. It is strongest at right angles to the acceleration and absent along it. The
+argument shows that every accelerated charge radiates; the strength of the radiation, which grows as the
+square of the acceleration, is stated without derivation here because the calculation needs more geometry
+than it repays.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_kink}
+\figcaption{fig:emw-kink}{Why an accelerated charge radiates (computed; the speed before the stop is
+exaggerated to $c/3$). After the charge is stopped, the field inside radius $ct$ points away from where it
+is; outside, away from where it would have been. The lines join through a kink that travels outwards at
+$c$: the radiated pulse, strongest at right angles to the motion.}
+\end{figure}
+
+\begin{keybox}{Sources of electromagnetic waves}
+Electromagnetic waves are produced by accelerated charges. A charge oscillating at frequency $f$ radiates
+waves of the same frequency.
+\end{keybox}
+
+The practical source is an \emph{oscillating electric dipole}. An LC circuit oscillates at
+$\omega_0=1/\sqrt{LC}$ (\chref{ch:ac}, Section~\ref{sec:lc-osc}), its energy passing back and forth between
+the electric field in the capacitor and the magnetic field in the coil. Closed up, as in
+Figure~\ref{fig:emw-antenna}(a), it radiates very little, because the fields are confined. Open the
+capacitor out, as in (b), and its field spreads into the surrounding space; straighten the whole circuit into
+a wire fed at its centre by an oscillator, as in (c), and the result is a \emph{dipole antenna}. Charge
+surges up and down the wire, so its ends carry oscillating charges $\pm q$, an oscillating electric dipole,
+and the current between them makes an oscillating magnetic field. A rod about half a wavelength long
+resonates at the frequency it is meant to radiate: an FM antenna for \SI{100}{MHz} ($\lambda=\SI{3.0}{m}$) is
+about \SI{1.5}{m} long. The same antenna also receives: an arriving wave's electric field drives charge
+along the rod and produces a small oscillating voltage at its centre.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_antenna}
+\figcaption{fig:emw-antenna}{From an LC circuit to an antenna. (a) A closed LC circuit keeps its fields
+to itself. (b) Opening out the capacitor lets its electric field spread into space. (c) A dipole antenna:
+charge surges up and down the wire, so its ends carry oscillating charges and the current between them makes
+a circling magnetic field.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_pattern}
+\figcaption{fig:emw-pattern}{The radiation pattern of a short dipole antenna, in a plane containing it:
+the intensity radiated at angle $\theta$ from the antenna axis is proportional to $\sin^2\theta$. A
+vertical broadcast antenna sends most of its power out horizontally and none straight up.}
+\end{figure}
+
+The kink argument says how a dipole antenna shares out its power by direction: the transverse field is
+proportional to $\sin\theta$, where $\theta$ is measured from the antenna, and (Section~\ref{sec:em-energy})
+the intensity goes as the square of the field. The result, stated rather than derived in detail, is the
+$\sin^2\theta$ pattern of Figure~\ref{fig:emw-pattern}.
+
+\begin{exbox}{Tuning a transmitter}\label{ex:emw-lc}
+An LC circuit with $L=\SI{1.0}{\micro H}$ and $C=\SI{10}{pF}$ drives a dipole antenna. At what frequency and
+wavelength does it radiate, and about how long should the antenna be?
+
+$f=1/(2\pi\sqrt{LC})=1/(2\pi\sqrt{1.0\times10^{-6}\times1.0\times10^{-11}})=\SI{50}{MHz}$, so
+$\lambda=c/f=\SI{6.0}{m}$, and a half-wave antenna is about \SI{3}{m} long. To radiate visible light,
+$\lambda\sim\SI{500}{nm}$, the same rule would need an antenna a quarter of a micrometre long and
+$f\sim\SI{6e14}{Hz}$, far beyond any circuit. Visible light is radiated by the electrons in atoms, whose natural
+frequencies are of that order. An atom (about \SI{0.1}{nm} across) is thousands of times smaller than the wavelength
+it emits, a very short antenna, which is one reason a single atom radiates only feebly.
+\end{exbox}
+
+The same rule, accelerated charges radiate, covers every source in Section~\ref{sec:spectrum}: electrons
+surging in antennas (radio), molecules vibrating and rotating (infrared), electrons changing state in atoms
+(visible and ultraviolet light), fast electrons slammed to a stop in a metal target (X-rays), and, in a
+different form, nuclei changing state (gamma rays, Volume~III).
+
+\begin{trapbox}{A steady current does not radiate}
+A constant current in a straight wire means charges moving at constant speed: a steady magnetic field, no
+radiation. Charges moving round a circle at constant speed, as in a cyclotron, \emph{do} radiate, because
+their velocity changes direction: they are accelerating. Radiation depends on acceleration, not on speed.
+\end{trapbox}
+
+\section{Energy and Momentum in Electromagnetic Waves}\label{sec:em-energy}
+
+Sunlight warms skin and drives photosynthesis; a microwave oven heats food; a radio receiver extracts power
+from a passing wave. Electromagnetic waves carry energy, and since energy is stored in fields, the energy of a
+wave must be the energy of its $\vE$ and $\B$.
+
+\subsection*{Energy density}
+\addcontentsline{toc}{subsection}{Energy density}
+
+\chref{ch:capacitance} found that an electric field stores energy at a density $u_E=\tfrac12\varepsilon_0E^2$
+(Section~\ref{sec:cap-energy}), and \chref{ch:induction} that a magnetic field stores $u_B=B^2/(2\mu_0)$
+(Section~\ref{sec:self-inductance}). In a wave $B=E/c$, and $c^2=1/(\mu_0\varepsilon_0)$, so
+\[
+u_B=\frac{B^2}{2\mu_0}=\frac{E^2}{2\mu_0c^2}=\frac{\varepsilon_0E^2}{2}=u_E .
+\]
+The electric and magnetic fields of a wave carry equal shares of its energy, at every point and every
+instant (Figure~\ref{fig:emw-energy}). The total energy density is
+\[
+u=u_E+u_B=\varepsilon_0E^2=\frac{B^2}{\mu_0}.
+\]
+For a sinusoidal wave $E=E_0\sin(kx-\omega t)$, and the average of $\sin^2$ over a cycle is $\tfrac12$
+(\chref{ch:toolkit}, Section~\ref{sec:f-average}), so the average energy density is
+\[
+\langle u\rangle=\tfrac12\varepsilon_0E_0^2=\varepsilon_0E_{\text{rms}}^2,\qquad E_{\text{rms}}=\frac{E_0}{\sqrt2}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_energy}
+\figcaption{fig:emw-energy}{Energy densities along a plane wave at one instant. The electric and magnetic
+energy densities are equal everywhere, both proportional to $\sin^2(kx-\omega t)$; the total $u$ averages
+to $\tfrac12\varepsilon_0E_0^2$ (dashed). The pattern moves to the right at $c$, carrying the energy with
+it.}
+\end{figure}
+
+\subsection*{Intensity}
+\addcontentsline{toc}{subsection}{Intensity}
+
+What a detector measures is not energy density but the rate at which energy arrives on its surface.
+
+\begin{defbox}{Intensity}
+The \emph{intensity} $\Inten$ of a wave is the average energy it carries per unit time across unit area
+perpendicular to its direction of travel. Its unit is the \si{W/m^2}.
+\end{defbox}
+
+\begin{derivbox}{Intensity from energy density}
+Consider an area $A$ perpendicular to the wave (Figure~\ref{fig:emw-intensity-box}). In a time $dt$ the wave
+moves a distance $c\,dt$, so all the energy in the box of volume $Ac\,dt$ just behind the area crosses it:
+$dU=\langle u\rangle A\,c\,dt$. The intensity is therefore
+\[
+\Inten=\frac{dU}{A\,dt}=\langle u\rangle c=\tfrac12c\varepsilon_0E_0^2=\frac{cB_0^2}{2\mu_0}=\frac{E_0B_0}{2\mu_0}.
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_intensity_box}
+\figcaption{fig:emw-intensity-box}{In a time $dt$ a wave carries across the area $A$ all the energy that
+was in the box of length $c\,dt$ behind it, so the intensity is the energy density times $c$.}
+\end{figure}
+
+\begin{scopebox}{The rate of energy flow can be written as a vector, the \emph{Poynting vector}
+$\vc{S}=\vE\times\B/\mu_0$, which points along the direction of travel and has average magnitude $\Inten$. It
+is not named in the JEE or NEET syllabi; Challenge
+Problem~\ref{chal:emw-poynting} uses it to show where the energy of a charging capacitor comes in.}
+\end{scopebox}
+
+Intensity depends on the \emph{square} of the field amplitude: doubling $E_0$ quadruples the power. For a
+source radiating a power $P$ equally in all directions, the same power crosses every sphere centred on it
+(Figure~\ref{fig:emw-point-source}), so
+\[
+\Inten=\frac{P}{4\pi r^2},\qquad E_0\propto\frac1r .
+\]
+The inverse-square law for the intensity of light, met in Volume~III for gamma rays, is simply energy
+conservation applied to a spreading wave. It holds for a source small compared with the distance, radiating
+into empty space; a laser beam, which hardly spreads, or a wave guided along a cable, does not obey it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_point_source}
+\figcaption{fig:emw-point-source}{A point source radiating equally in all directions. The power crossing
+the small patch at distance $r$ is spread over four times the area at $2r$, so the intensity falls as
+$1/r^2$ and the field amplitude as $1/r$.}
+\end{figure}
+
+\begin{exbox}{The fields in sunlight}\label{ex:emw-sunlight}
+Sunlight reaching the top of the atmosphere has intensity \SI{1360}{W/m^2} (the \emph{solar constant}).
+Find the amplitudes of its electric and magnetic fields, and the Sun's total power output, given that the
+Earth is \SI{1.50e11}{m} from it.
+
+$E_0=\sqrt{2\Inten/(c\varepsilon_0)}=\sqrt{2\times1360/(3.0\times10^{8}\times8.85\times10^{-12})}
+=\SI{1.0e3}{V/m}$, and $B_0=E_0/c=\SI{3.4e-6}{T}$, under a tenth of the Earth's field. (Sunlight is a jumble of
+frequencies and polarisations, so these are equivalent amplitudes for the same intensity, not the fields
+of a single sine wave.) The Sun's output is $P=\Inten\times4\pi r^2=1360\times4\pi\times(1.50\times10^{11})^2
+=\SI{3.8e26}{W}$.
+\end{exbox}
+
+\begin{exbox}{A lamp and a laser}\label{ex:emw-lamp-laser}
+(a) A lamp radiates \SI{100}{W} of electromagnetic power uniformly in all directions. Find the intensity and
+the rms electric field \SI{3.0}{m} away. (b) A \SI{1.0}{mW} laser pointer makes a beam \SI{2.0}{mm} across.
+Find the intensity and the field amplitude in the beam.
+
+(a) $\Inten=100/(4\pi\times3.0^2)=\SI{0.88}{W/m^2}$, and $E_{\text{rms}}=\sqrt{\Inten/(c\varepsilon_0)}=
+\SI{18}{V/m}$. (b) $\Inten=1.0\times10^{-3}/(\pi\times(1.0\times10^{-3})^2)=\SI{320}{W/m^2}$, and
+$E_0=\sqrt{2\Inten/(c\varepsilon_0)}=\SI{490}{V/m}$. The feeble laser is $360$ times more intense than
+the lamp at \SI{3}{m}, and it stays that way at any distance a pointer is used, because the beam does not
+spread: it is not a point source. That is why a laser pointer must never be aimed at an eye.
+\end{exbox}
+
+\begin{trapbox}{Average versus peak, and amplitude versus intensity}
+Three slips account for most errors here. The intensity uses the \emph{average} energy density,
+$\tfrac12\varepsilon_0E_0^2$, not the peak $\varepsilon_0E_0^2$. The total energy density is twice the
+electric share, not equal to it. And intensity goes as amplitude squared, so halving the distance from a
+point source doubles $E_0$ but quadruples $\Inten$.
+\end{trapbox}
+
+\subsection*{Momentum and radiation pressure}
+\addcontentsline{toc}{subsection}{Momentum and radiation pressure}
+
+A wave that carries energy also carries momentum. That a field can push is not obvious, and the following
+argument shows where the push comes from.
+
+\begin{derivbox}{Momentum carried by a wave}
+Let the wave of Figure~\ref{fig:emw-wave3d} fall on a charge $q$ in an absorbing material, which the
+material's friction-like resistance keeps from accelerating freely. The electric force $qE$, along $y$, drives
+the charge along $y$ with some velocity $v_y$, and does work on it at the rate $qEv_y$: this is the power the
+charge absorbs from the wave. The moving charge then feels the magnetic force $q\vv\times\B$; with $\vv$
+along $y$ and $\B$ along $z$, this points along $x$, the direction of travel, with magnitude $qv_yB=qv_yE/c$.
+So at every instant
+\[
+F_x=\frac{qEv_y}{c}=\frac{1}{c}\times(\text{power absorbed}).
+\]
+Integrating over time, the momentum delivered along the direction of travel is the energy absorbed divided
+by $c$. (The argument assumes the charge's own speed is much less than $c$.)
+\end{derivbox}
+
+\begin{keybox}{Momentum and radiation pressure}
+A wave carrying energy $U$ carries momentum of magnitude $p=U/c$ along its direction of travel. Falling
+normally on a surface, a wave of intensity $\Inten$ exerts a \emph{radiation pressure}
+\[
+P_{\text{rad}}=\frac{\Inten}{c}\ \ \text{(totally absorbed)},\qquad P_{\text{rad}}=\frac{2\Inten}{c}\ \ \text{(totally reflected)}.
+\]
+(The momentum $p$ here is not the dipole moment of \chref{ch:efield}; in this chapter $\vp$ always means
+momentum.)
+\end{keybox}
+
+The pressure follows from the momentum. Per unit area and per unit time the wave brings energy $\Inten$ and
+so momentum $\Inten/c$. If the surface absorbs it, that momentum is transferred, and force per unit area is
+rate of momentum transfer per unit area (Newton's second law, Volume~I). If the surface reflects it, the
+outgoing wave carries momentum $\Inten/c$ the other way, so the surface receives twice as much, exactly as a
+ball bouncing elastically off a wall delivers twice the impulse of one that sticks (\chref{ch:collisions};
+Figure~\ref{fig:emw-pressure}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_pressure}
+\figcaption{fig:emw-pressure}{The push of light. (a) An absorbing surface receives the momentum $U/c$
+brought by energy $U$. (b) A mirror receives $2U/c$, because the reflected wave carries $U/c$ away in the
+opposite direction: the radiation pressure doubles.}
+\end{figure}
+
+\begin{exbox}{Sunlight's push}\label{ex:emw-pressure}
+Find the radiation pressure of sunlight (\SI{1360}{W/m^2}) on a black surface and on a mirror, at normal
+incidence, and the force on a \SI{2.0}{m^2} mirror.
+
+Absorbed: $P_{\text{rad}}=1360/3.0\times10^{8}=\SI{4.5e-6}{Pa}$. Reflected: \SI{9.1e-6}{Pa}. Force on the
+mirror: $9.1\times10^{-6}\times2.0=\SI{1.8e-5}{N}$, the weight of about two milligrams. Compared with
+atmospheric pressure, \SI{1.0e5}{Pa}, sunlight's push is ten thousand million times smaller, which is why we
+never feel it.
+\end{exbox}
+
+\begin{remarkbox}{Solar sails and comet tails}
+Small as it is, radiation pressure acts continuously and needs no fuel. A \emph{solar sail}, a large, light,
+reflecting film, gains speed steadily from sunlight: a sail $100$ metres square ($\SI{e4}{m^2}$) at the
+Earth's distance from the Sun feels $2\times1360\times10^{4}/3.0\times10^{8}=\SI{0.091}{N}$, which gives a
+\SI{100}{kg} craft an acceleration of about $\SI{9e-4}{m/s^2}$, or some \SI{80}{m/s} of extra speed per day.
+Japan's IKAROS probe demonstrated such a sail on its way to Venus in 2010. Nature got there first: the dust
+tail of a comet points away from the Sun because sunlight pushes the fine dust outwards more strongly than the
+Sun's gravity pulls it in (Challenge Problem~\ref{chal:emw-comet}). Radiation pressure also holds up the
+outer layers of the most massive stars, and in the laboratory, beams of laser light trap and move single cells
+and atoms (``optical tweezers'').
+\end{remarkbox}
+
+\section{The Electromagnetic Spectrum}\label{sec:spectrum}
+
+Maxwell's equations put no limit on the frequency of an electromagnetic wave. Every frequency travels at the
+same speed $c$ in vacuum, so a wave is fixed by one number, its frequency $f$ or, equivalently, its
+wavelength $\lambda=c/f$. The waves known by different names (radio, microwaves, infrared, visible light,
+ultraviolet, X-rays and gamma rays) are one phenomenon, differing only in wavelength, from kilometres to less
+than the size of a nucleus (Figure~\ref{fig:emw-spectrum}). What changes from band to band is how the waves are
+made and detected and how they interact with matter, because that depends on how the wavelength compares
+with the size of the objects involved, and on the energy of a single quantum of the wave, $hf$, where
+$h=\SI{6.63e-34}{J.s}$ is Planck's constant (quoted here; it belongs to modern physics).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_spectrum}
+\figcaption{fig:emw-spectrum}{The electromagnetic spectrum on a logarithmic scale: each tick is a factor of
+$1000$ in wavelength (bottom) or frequency (top), and $f\lambda=c$ throughout. Visible light, expanded below,
+occupies less than a factor of two in wavelength. The X-ray and gamma-ray ranges overlap: the name records
+the source (atomic electrons or nuclei), not the wavelength.}
+\end{figure}
+
+\begin{tablebox}{The electromagnetic spectrum}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.115\linewidth}p{0.13\linewidth}p{0.15\linewidth}p{0.19\linewidth}p{0.15\linewidth}p{0.17\linewidth}@{}}\toprule
+\raggedright Band & \raggedright Wavelength & \raggedright Frequency & \raggedright Produced by & \raggedright Detected by & \raggedright Uses\tabularnewline\midrule
+\raggedright Radio & \raggedright $>\SI{0.1}{m}$ & \raggedright $<\SI{3e9}{Hz}$ & \raggedright oscillating currents in antennas & \raggedright antennas and tuned circuits & \raggedright broadcasting, mobile phones, radio astronomy\tabularnewline
+\raggedright Microwave & \raggedright \SI{0.1}{m} to \SI{1}{mm} & \raggedright \num{3e9} to \SI{3e11}{Hz} & \raggedright klystrons, magnetrons, Gunn diodes & \raggedright crystal diodes, antennas & \raggedright radar, ovens, satellite links, Wi-Fi\tabularnewline
+\raggedright Infrared & \raggedright \SI{1}{mm} to \SI{700}{nm} & \raggedright \num{3e11} to \SI{4.3e14}{Hz} & \raggedright hot bodies, vibrating molecules & \raggedright thermopiles, bolometers, IR film & \raggedright remote controls, night vision, heating; the greenhouse effect\tabularnewline
+\raggedright Visible & \raggedright \SI{700}{nm} to \SI{400}{nm} & \raggedright \num{4.3e14} to \SI{7.5e14}{Hz} & \raggedright electrons changing state in atoms; hot bodies & \raggedright the eye, photocells, film & \raggedright sight, photography, optical fibres\tabularnewline
+\raggedright Ultraviolet & \raggedright \SI{400}{nm} to \SI{1}{nm} & \raggedright \num{7.5e14} to \SI{3e17}{Hz} & \raggedright very hot bodies (the Sun), discharge lamps & \raggedright photocells, film & \raggedright sterilisation, fluorescence, LASIK surgery; absorbed by ozone\tabularnewline
+\raggedright X-rays & \raggedright \SI{1}{nm} to \SI{1}{pm} & \raggedright \num{3e17} to \SI{3e20}{Hz} & \raggedright fast electrons stopped in a target; inner-shell transitions & \raggedright film, Geiger counters, ionisation & \raggedright medical imaging, crystallography, security scanning\tabularnewline
+\raggedright Gamma rays & \raggedright $<\SI{10}{pm}$ & \raggedright $>\SI{3e19}{Hz}$ & \raggedright nuclear transitions and decays (Volume~III) & \raggedright Geiger and scintillation counters & \raggedright cancer therapy, sterilising food and instruments\tabularnewline\bottomrule
+\end{tabular}\label{tab:emw-spectrum}
+\end{tablebox}
+
+Table~\ref{tab:emw-spectrum} gathers the bands. The boundaries are conventions, not physics, and books
+differ over them: NCERT, for example, puts the X-ray/gamma-ray boundary at \SI{1}{pm} rather than letting the two overlap.
+Only the visible band has a natural definition, the sensitivity of the human eye, and even its edges (about
+\SI{400}{nm} and \SI{700}{nm}) vary a little from person to person. Three threads run through the table. Long waves are
+made and caught by antennas, because an antenna works when its size is comparable with the wavelength. Short
+waves come from atoms, molecules and nuclei, whose natural frequencies of vibration and transition are that high. And the
+energy of each quantum, $hf$, rises with frequency: about \SI{e-5}{eV} for a microwave quantum, a few
+electronvolts for visible light (enough to drive the chemistry of vision and photosynthesis), and thousands
+to millions of electronvolts for X-rays and gamma rays, enough to ionise atoms and damage living cells. That
+is why ultraviolet causes sunburn and X-rays need shielding, while radio waves pass through us harmlessly.
+
+\begin{exbox}{Placing waves on the spectrum}\label{ex:emw-bands}
+(a) A microwave oven works at \SI{2.45}{GHz}. Find its wavelength. (b) Find the frequency and the quantum
+energy of green light of wavelength \SI{500}{nm}.
+
+(a) $\lambda=c/f=3.0\times10^{8}/2.45\times10^{9}=\SI{0.122}{m}=\SI{12.2}{cm}$, a microwave. Water molecules,
+which are electric dipoles, are twisted back and forth by the oscillating field and pass the energy to their
+neighbours as heat; the metal mesh in the oven door, with holes much smaller than \SI{12}{cm}, reflects the
+waves while letting the much shorter waves of visible light through. (b) $f=c/\lambda=\SI{6.0e14}{Hz}$, and
+$hf=6.63\times10^{-34}\times6.0\times10^{14}=\SI{4.0e-19}{J}=\SI{2.5}{eV}$.
+\end{exbox}
+
+\begin{exbox}{How strong is a broadcast?}\label{ex:emw-radio}
+A radio transmitter radiates \SI{50}{kW} spread evenly over the hemisphere above the ground. Find the field
+amplitude \SI{10}{km} away.
+
+$\Inten=P/(2\pi r^2)=5.0\times10^{4}/(2\pi\times10^{8})=\SI{8.0e-5}{W/m^2}$, so
+$E_0=\sqrt{2\Inten/(c\varepsilon_0)}=\SI{0.24}{V/m}$. A metre of antenna picks up a fraction of a volt, ample
+for a receiver, which works with signals a thousand times weaker.
+\end{exbox}
+
+\begin{trapbox}{Different names, the same wave}
+Radio waves are not ``sound waves sent by radio'', and gamma rays are not a different kind of radiation from
+light. All the bands are electromagnetic waves, travelling at $c$ in vacuum, needing no medium; sound, by
+contrast, is a pressure wave in matter, travelling at about \SI{340}{m/s} in air and not at all in vacuum.
+A radio wave \emph{carries} the sound as a variation of its amplitude or frequency.
+\end{trapbox}
+
+\begin{remarkbox}{Windows in the atmosphere}
+The air is transparent to only two broad bands: visible light (with the near infrared) and radio waves from
+about a centimetre to tens of metres. Ozone high in the atmosphere absorbs most solar ultraviolet; water vapour
+and carbon dioxide absorb much of the infrared; and X-rays and gamma rays from space are stopped altogether.
+That is why X-ray and gamma-ray telescopes fly on satellites, and why the infrared radiated by the warm ground,
+partly trapped by water vapour and carbon dioxide, keeps the Earth some \SI{33}{K} warmer than it would
+otherwise be: the greenhouse effect.
+\end{remarkbox}
+
+\section{Summary}\label{sec:summary-emwaves}
+
+A changing electric field makes a magnetic field, as a current does. With that one addition, the
+displacement current, the laws of electricity and magnetism form a complete system, Maxwell's equations, and
+predict waves of $\vE$ and $\B$ travelling at $1/\sqrt{\mu_0\varepsilon_0}=c$. Light is such a wave, and so are
+radio waves, X-rays and every band between. The waves are made by accelerated charges and carry energy, in
+equal electric and magnetic shares, and momentum.
+
+\begin{itemize}
+\item Displacement current $I_d=\varepsilon_0\,d\Phi_E/dt$; Amp\`ere--Maxwell law
+$\oint\B\cdot d\vl=\mu_0(I+\varepsilon_0\,d\Phi_E/dt)$. In a charging capacitor $I_d=I$; between circular plates
+$B=\mu_0Ir/(2\pi R^2)$ inside, $\mu_0I/(2\pi r)$ outside.
+\item Maxwell's equations: Gauss (E), Gauss (B), Faraday, Amp\`ere--Maxwell; with the Lorentz force
+$\vF=q(\vE+\vv\times\B)$.
+\item Plane wave: transverse; $\vE\perp\B$; travels along $\vE\times\B$; in phase; $E=cB$;
+$c=1/\sqrt{\mu_0\varepsilon_0}=\SI{3.0e8}{m/s}=f\lambda=\omega/k$.
+\item In matter: $v=c/\sqrt{\varepsilon_r\mu_r}$, $n=\sqrt{\varepsilon_r\mu_r}$ (with $\varepsilon_r$ at the wave's
+frequency).
+\item Sources: accelerated charges; an oscillating dipole radiates at its frequency, most strongly at right angles
+to its axis ($\propto\sin^2\theta$); half-wave antenna length $\lambda/2$.
+\item Energy: $u_E=u_B$; $u=\varepsilon_0E^2$; $\langle u\rangle=\tfrac12\varepsilon_0E_0^2$;
+intensity $\Inten=\langle u\rangle c=\tfrac12c\varepsilon_0E_0^2=E_0B_0/(2\mu_0)$; point source
+$\Inten=P/(4\pi r^2)$.
+\item Momentum $p=U/c$; radiation pressure $\Inten/c$ (absorbed), $2\Inten/c$ (reflected), at normal incidence.
+\item Spectrum (decreasing $\lambda$): radio, microwave, infrared, visible (\num{700} to \SI{400}{nm}), ultraviolet,
+X-rays, gamma rays; quantum energy $hf$.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-emwaves}
+
+Nine types follow, in the order of the chapter. Most reduce to three relations: $I_d=\varepsilon_0\,d\Phi_E/dt$,
+$E=cB$ with $\vE\times\B$ along the direction of travel, and $\Inten=\tfrac12c\varepsilon_0E_0^2$ with momentum
+$U/c$.
+
+\archq{Displacement current through part of the gap}
+{``A capacitor is charged by a current $I$; find the displacement current through a given area between the
+plates.''}
+{The field between the plates is uniform, so the displacement current through an area is $I$ times the
+fraction of the plate area it covers.}
+{Taking the whole $I$ for any area, or thinking there is no current between the plates.}
+{A parallel-plate capacitor with circular plates of radius $R$ is being charged by a current of \SI{2.0}{A}.
+The displacement current through a circle of radius $R/2$, coaxial with the plates and between them, is:}
+{\SI{2.0}{A}}{\SI{1.0}{A}}{\SI{0.50}{A}}{zero\archans{C}{The circle covers $(1/2)^2=1/4$ of the plate area,
+and the uniform field gives it a quarter of the flux: $I_d=\SI{0.50}{A}$. Option (A) is the displacement
+current through the whole gap; (B) scales with $r$ instead of $r^2$; (D) forgets that a changing field counts
+as a current.}}
+
+\archq{Magnetic field between capacitor plates}
+{``Find $B$ at a distance $r$ from the axis of a charging capacitor with circular plates.''}
+{Amp\`ere--Maxwell law round a coaxial circle: inside, $B=\mu_0Ir/(2\pi R^2)$; outside, $B=\mu_0I/(2\pi r)$.}
+{Using $\mu_0I/(2\pi r)$ inside the plates, where only part of the displacement current is enclosed.}
+{A capacitor with circular plates of radius $R$ is being charged. The ratio of the magnetic field at
+$r=R/2$ from the axis to that at $r=2R$, both in the plane midway between the plates, is:}
+{$1$}{$1/4$}{$4$}{$2$\archans{A}{At $R/2$: $B=\mu_0I(R/2)/(2\pi R^2)=\mu_0I/(4\pi R)$; at $2R$:
+$B=\mu_0I/(2\pi\cdot2R)=\mu_0I/(4\pi R)$. They are equal. Option (B) uses $B\propto r$ throughout; (C) uses
+$B\propto1/r$ throughout (the wire formula inside the plates); (D) takes the enclosed displacement current
+proportional to $r$ instead of $r^2$, which makes $B$ constant inside.}}
+
+\archq{Fields of a plane wave}
+{``Given $\vE$ of a wave and its direction of travel, find $\B$ (or the reverse).''}
+{$B_0=E_0/c$; choose the direction of $\B$ so that $\vE\times\B$ points along the direction of travel.}
+{Multiplying by $c$ instead of dividing; choosing the direction of $\B$ by eye.}
+{A plane electromagnetic wave travels along $+x$ in vacuum. Its electric field has amplitude \SI{6.0}{V/m}
+and points along $+y$ at a certain point and instant. At that point and instant the magnetic field is:}
+{\SI{2.0e-8}{T} along $+z$}{\SI{2.0e-8}{T} along $-z$}{\SI{1.8e9}{T} along $+z$}{\SI{6.0}{T} along
+$+z$\archans{A}{$B=E/c=6.0/3.0\times10^{8}=\SI{2.0e-8}{T}$, and $\jhat\times\khat=\ihat$ fixes $+z$. Option
+(B) has the size right but would make the wave travel along $-x$; (C) multiplies by $c$; (D) sets $B=E$.}}
+
+\archq{Energy shares in a wave}
+{``Compare the electric and magnetic energy densities of an electromagnetic wave.''}
+{$u_B=B^2/2\mu_0=E^2/(2\mu_0c^2)=\tfrac12\varepsilon_0E^2=u_E$.}
+{Concluding from $B=E/c$ that the magnetic energy is smaller by a factor $c$ or $c^2$.}
+{In a plane electromagnetic wave in vacuum, the ratio of the average electric energy density to the average
+magnetic energy density is:}
+{$c$}{$1/c$}{$c^2$}{$1$\archans{D}{With $B=E/c$ and $c^2=1/\mu_0\varepsilon_0$, the two densities are equal at
+every point. Options (A) and (C) compare the field magnitudes ($E/B=c$) or their squares without the
+different constants $\varepsilon_0/2$ and $1/2\mu_0$; (B) inverts that error.}}
+
+\archq{A point source}
+{``How do the intensity and field amplitude change with distance from a point source?''}
+{Energy conservation: $\Inten=P/(4\pi r^2)$; since $\Inten\propto E_0^2$, $E_0\propto1/r$.}
+{Applying the $1/r^2$ law to the field amplitude rather than to the intensity.}
+{At a distance $r$ from a small lamp radiating uniformly, the amplitude of the electric field is $E_0$. At a
+distance $2r$ it is:}
+{$E_0/4$}{$E_0/\sqrt2$}{$E_0$}{$E_0/2$\archans{D}{The intensity falls to a quarter, and $E_0\propto
+\sqrt{\Inten}$ halves. Option (A) applies the inverse-square law to the field; (B) supposes the intensity
+falls as $1/r$; (C) treats the lamp as a source of plane waves, like a laser.}}
+
+\archq{Radiation pressure on a partly reflecting surface}
+{``Light falls normally on a surface that reflects a fraction and absorbs the rest; find the pressure.''}
+{Each absorbed part delivers $\Inten/c$ per unit area, each reflected part $2\Inten/c$: if a fraction $\beta$ is reflected,
+$P_{\text{rad}}=(1+\beta)\Inten/c$.}
+{Swapping the roles of the reflected and absorbed fractions; forgetting the factor $2$ for reflection.}
+{Light of intensity $\Inten$ falls normally on a surface that reflects $40\%$ of it and absorbs the rest. The
+radiation pressure is:}
+{$\Inten/c$}{$1.4\,\Inten/c$}{$1.6\,\Inten/c$}{$2\Inten/c$\archans{B}{$0.60(\Inten/c)+0.40(2\Inten/c)=1.4\,\Inten/c$.
+Option (A) ignores the extra push of the reflected part; (C) gives the factor $2$ to the absorbed $60\%$; (D)
+treats the surface as a perfect mirror.}}
+
+\archq{Placing a wave on the spectrum}
+{``Given a frequency (or wavelength), find the other and name the band.''}
+{$\lambda=c/f$; then compare with the band edges: radio above \SI{0.1}{m}, microwaves to \SI{1}{mm},
+infrared to \SI{700}{nm}, visible to \SI{400}{nm}, ultraviolet to \SI{1}{nm}, then X-rays and gamma rays.}
+{Slipping a power of ten in giga ($10^9$), or misplacing the band edges.}
+{A domestic microwave oven works at \SI{2.45}{GHz}. The wavelength of its radiation, and its band, are:}
+{\SI{12.2}{cm}, microwave}{\SI{1.22}{cm}, infrared}{\SI{12.2}{m}, radio}{\SI{122}{nm},
+ultraviolet\archans{A}{$\lambda=3.0\times10^{8}/2.45\times10^{9}=\SI{0.122}{m}$, between \SI{1}{mm} and
+\SI{0.1}{m}: a microwave. Options (B) and (C) slip a power of ten either way (and (B) would still be a
+microwave, not infrared); (D) is wrong by six powers of ten.}}
+
+\archq{What radiates?}
+{``Which of these charges radiates electromagnetic waves?''}
+{Only accelerated charges radiate. Uniform circular motion and oscillation are accelerated; uniform
+straight-line motion is not.}
+{Thinking that any moving charge, or any current, radiates; or that circular motion at constant speed is
+unaccelerated.}
+{Which of the following does \emph{not} radiate electromagnetic waves?}
+{an electron moving in a circle at constant speed in a magnetic field}{an electron oscillating on a spring-like
+bond}{an electron moving in a straight line at constant velocity}{an electron being brought to rest in a metal
+target\archans{C}{Constant velocity means no acceleration, and no radiation: the field simply moves with the
+charge. Option (A) is accelerated (its velocity turns), the source of synchrotron radiation; (B) is the
+oscillating dipole of an antenna or atom; (D) is how X-ray tubes make X-rays.}}
+
+\archq{Reading Maxwell's equations}
+{``Which law expresses a given fact, or would change if nature were different?''}
+{Gauss (E): charges are sources of $\vE$. Gauss (B): no magnetic charges. Faraday: changing $\B$ makes $\vE$.
+Amp\`ere--Maxwell: currents and changing $\vE$ make $\B$.}
+{Confusing the two Gauss laws, or attributing the displacement current to Faraday's law.}
+{If an isolated magnetic north pole were discovered, the equation that would have to be modified first is:}
+{Gauss's law for the electric field}{Gauss's law for magnetism}{Faraday's law}{the Amp\`ere--Maxwell
+law\archans{B}{A magnetic charge would be a source of $\B$, so the flux of $\B$ out of a closed surface round it
+would no longer be zero. Option (A) concerns electric charge; (C) and (D) describe circulation, not sources
+(a moving monopole would add a term to Faraday's law too, but only once the pole itself is admitted by
+Gauss's law).}}
+
+\section{Practice Problems}\label{sec:practice-emwaves}
+
+The problems follow the order of the chapter. Use $c=\SI{3.0e8}{m/s}$, $\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$,
+$\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$ and $h=\SI{6.63e-34}{J.s}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:emw-cap} The voltage across a \SI{4.0}{\micro F} capacitor rises at \SI{2.5e5}{V/s}. Find the
+displacement current between its plates.
+\item\label{pp:emw-dEdt} The field between the plates of a capacitor of plate area \SI{0.020}{m^2} changes at
+\SI{1.0e12}{V.m^{-1}.s^{-1}}. Find the displacement current.
+\item\label{pp:emw-plates} A capacitor with circular plates of radius \SI{4.0}{cm} is charged by a current of
+\SI{0.50}{A}. Find the magnetic field between the plates at \SI{2.0}{cm} and at \SI{8.0}{cm} from the axis.
+\item\label{pp:emw-units} Show that $1/\sqrt{\mu_0\varepsilon_0}$ has the units of a speed, and that
+$\varepsilon_0\,d\Phi_E/dt$ has the units of a current.
+\item\label{pp:emw-wave} An electromagnetic wave in vacuum has wavelength \SI{6.0}{m} and electric amplitude
+\SI{30}{V/m}. Find $f$, $k$, $\omega$ and $B_0$.
+\item\label{pp:emw-read} The magnetic field of a wave in vacuum is $B_y=(2.0\times10^{-7}\,\si{T})
+\sin(500x+1.5\times10^{11}t)$, in SI units. Find its wavelength, frequency, speed and direction of travel, and
+the amplitude and direction of its electric field.
+\item\label{pp:emw-mars} Find the intensity of sunlight at Mars ($1.52$ times the Earth's distance from the
+Sun) and the corresponding electric and magnetic field amplitudes.
+\item\label{pp:emw-bulb} A \SI{100}{W} bulb converts $5\%$ of its power into visible light, radiated uniformly.
+Find the intensity of the visible light and its electric field amplitude \SI{1.0}{m} away.
+\item\label{pp:emw-beam} A \SI{3.0}{mW} laser beam has a diameter of \SI{1.5}{mm}. Find its intensity, its
+average energy density and the energy contained in \SI{1.0}{m} of the beam.
+\item\label{pp:emw-sheet} Sunlight (\SI{1360}{W/m^2}) falls normally on a \SI{2.0}{m^2} sheet. Find the force on
+it if it is (a) perfectly absorbing and (b) perfectly reflecting.
+\item\label{pp:emw-oblique} A perfectly reflecting mirror is illuminated by light of intensity
+\SI{1000}{W/m^2} at $60^\circ$ to its normal. Show that the radiation pressure is $2\Inten\cos^2\theta/c$ and
+evaluate it.
+\item\label{pp:emw-bands} Name the band of each wavelength: (a) \SI{0.10}{nm}, (b) \SI{500}{nm}, (c)
+\SI{10}{\micro m}, (d) \SI{3.0}{cm}, (e) \SI{300}{m}, (f) \SI{1.0}{pm}.
+\item\label{pp:emw-quanta} Compare the quantum energies, in electronvolts, of a \SI{2.45}{GHz} microwave and a
+\SI{0.10}{nm} X-ray.
+\item\label{pp:emw-tune} What capacitance, with a \SI{2.0}{\micro H} inductor, makes an LC circuit oscillate at
+\SI{100}{MHz}? What wavelength does it radiate?
+\item\label{pp:emw-glass} Glass has $\varepsilon_r=2.25$ at optical frequencies and $\mu_r=1$. Find the speed of
+light in it, and the wavelength in the glass of light whose vacuum wavelength is \SI{600}{nm}.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $I_d=C\,dV/dt=4.0\times10^{-6}\times2.5\times10^{5}=\SI{1.0}{A}$.
+\item $I_d=\varepsilon_0A\,dE/dt=8.85\times10^{-12}\times0.020\times10^{12}=\SI{0.18}{A}$.
+\item Inside: $B=\mu_0Ir/(2\pi R^2)=4\pi\times10^{-7}\times0.50\times0.020/(2\pi\times0.0016)=\SI{1.25e-6}{T}$.
+Outside: $B=\mu_0I/(2\pi r)=\SI{1.25e-6}{T}$, equal by coincidence of the chosen radii ($r_1r_2=R^2$).
+\item $\mu_0\varepsilon_0$ has units $(\si{N/A^2})(\si{C^2/(N.m^2)})=\si{s^2/m^2}$; $\varepsilon_0\Phi_E$ has
+units $(\si{C^2/(N.m^2)})(\si{N.m^2/C})=\si{C}$, so its rate of change is in \si{C/s}$=$\si{A}.
+\item $f=c/\lambda=\SI{5.0e7}{Hz}$; $k=2\pi/\lambda=\SI{1.05}{rad/m}$; $\omega=\SI{3.14e8}{rad/s}$;
+$B_0=E_0/c=\SI{1.0e-7}{T}$.
+\item $\lambda=2\pi/500=\SI{1.26}{cm}$; $f=1.5\times10^{11}/2\pi=\SI{2.4e10}{Hz}$; $v=\omega/k=\SI{3.0e8}{m/s}$;
+travelling along $-x$ (the phase is $kx+\omega t$). $E_0=cB_0=\SI{60}{V/m}$. With $\B$ along $\jhat$ and travel along
+$-\ihat$, $\vE\times\B$ along $-\ihat$ needs $\vE$ along $+\khat$ when $B_y>0$ ($\khat\times\jhat=-\ihat$).
+\item $\Inten=1360/1.52^2=\SI{589}{W/m^2}$; $E_0=\sqrt{2\Inten/(c\varepsilon_0)}=\SI{666}{V/m}$; $B_0=\SI{2.2e-6}{T}$.
+\item $\Inten=5.0/(4\pi\times1.0^2)=\SI{0.40}{W/m^2}$; $E_0=\sqrt{2\Inten/(c\varepsilon_0)}=\SI{17}{V/m}$.
+\item $\Inten=3.0\times10^{-3}/(\pi\times(0.75\times10^{-3})^2)=\SI{1.7e3}{W/m^2}$; $\langle u\rangle=\Inten/c
+=\SI{5.7e-6}{J/m^3}$; energy in \SI{1.0}{m} $=P\times(1.0/c)=\SI{1.0e-11}{J}$.
+\item (a) $F=\Inten A/c=\SI{9.1e-6}{N}$; (b) $2\Inten A/c=\SI{1.8e-5}{N}$.
+\item The beam's cross-section meets an area $A$ of mirror in $A\cos\theta$, so energy arrives at $\Inten A\cos\theta$ per
+second; only the normal component $\cos\theta$ of its momentum is reversed, giving force $2(\Inten A\cos\theta/c)\cos\theta$,
+pressure $2\Inten\cos^2\theta/c=2\times1000\times0.25/3.0\times10^{8}=\SI{1.7e-6}{Pa}$.
+\item (a) X-ray; (b) visible (green); (c) infrared; (d) microwave; (e) radio; (f) gamma ray (or a very hard X-ray:
+the ranges overlap).
+\item Microwave: $hf=6.63\times10^{-34}\times2.45\times10^{9}=\SI{1.6e-24}{J}=\SI{1.0e-5}{eV}$. X-ray:
+$hc/\lambda=\SI{2.0e-15}{J}=\SI{12}{keV}$, about $10^9$ times more.
+\item $C=1/(4\pi^2f^2L)=1/(4\pi^2\times10^{16}\times2.0\times10^{-6})=\SI{1.3}{pF}$; $\lambda=c/f=\SI{3.0}{m}$.
+\item $v=c/\sqrt{2.25}=\SI{2.0e8}{m/s}$; the frequency is unchanged, so $\lambda=\SI{600}{nm}/1.5=\SI{400}{nm}$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-emwaves}
+
+These draw on several chapters of the volume, and two on Volume~I.
+
+\begin{challengebox}{A sine wave obeys Maxwell's equations only at speed $c$}
+A wave in vacuum has $E_y=E_0\sin(kx-\omega t)$ and $B_z=B_0\sin(kx-\omega t)$.\label{chal:emw-sine} (a) Apply
+Faraday's law (\chref{ch:induction}) to a thin rectangle in the $xy$-plane, of height $w$, between $x$ and $x+dx$, and show that
+$dE_y/dx=-dB_z/dt$, where each derivative is taken with the other variable held fixed. (b) Apply the
+Amp\`ere--Maxwell law to a thin rectangle in the $xz$-plane to show that $-dB_z/dx=\mu_0\varepsilon_0\,dE_y/dt$.
+(c) Substitute the sine waves and deduce $E_0=cB_0$ and $\omega/k=1/\sqrt{\mu_0\varepsilon_0}$.
+\challengeans{(a) Going round anticlockwise (seen from $+z$), the sides along $y$ give
+$E_y(x+dx)w-E_y(x)w=w\,dx\,(dE_y/dx)$; the sides along $x$ give nothing. The flux of $B_z$ is $B_zw\,dx$, so
+Faraday's law gives $w\,dx\,(dE_y/dx)=-w\,dx\,(dB_z/dt)$. (b) With the area vector along $+y$ (as in
+Figure~\ref{fig:emw-front}(b)) the path runs along $+z$ at $x$ and along $-z$ at $x+dx$, so
+$\oint\B\cdot d\vl=B_z(x)w-B_z(x+dx)w=-w\,dx\,(dB_z/dx)$, which equals $\mu_0\varepsilon_0w\,dx\,(dE_y/dt)$. (c)
+From (a): $kE_0\cos(kx-\omega t)=\omega B_0\cos(kx-\omega t)$, so $E_0/B_0=\omega/k$. From (b):
+$kB_0=\mu_0\varepsilon_0\omega E_0$. Multiplying, $kE_0\cdot kB_0=\omega B_0\cdot\mu_0\varepsilon_0\omega E_0$, so
+$(\omega/k)^2=1/(\mu_0\varepsilon_0)$: the wave's speed $\omega/k$ must be $c$, and then $E_0=cB_0$. Any other
+speed would break one of the two laws.}
+\end{challengebox}
+
+\begin{challengebox}{How energy enters a charging capacitor}
+This joins the capacitor of \chref{ch:capacitance} to the energy flow of this chapter. A capacitor with circular plates of radius $R$, separation $d$, is charged by a current $I$; at some instant
+its charge is $Q$. Use the Poynting vector $\vc{S}=\vE\times\B/\mu_0$, which gives the rate of energy flow per
+unit area, to find the power flowing into the cylindrical region between the plates through its curved side,
+and show that it equals the rate of increase of the stored energy $Q^2/2C$. Which way does the energy flow?
+\label{chal:emw-poynting}
+\challengeans{At the curved side ($r=R$) the field between the plates is $E=Q/(\varepsilon_0\pi R^2)$, along the
+axis, and the magnetic field (Section~\ref{sec:displacement}) is $B=\mu_0I/(2\pi R)$, circling the axis. The two
+are perpendicular, so $S=EB/\mu_0$, and $\vE\times\B$ points radially \emph{inwards} (with $\vE$ and the current both
+along $+x$, $\B$ circles anticlockwise seen from $+x$, and $\ihat\times\vc{\hat\phi}=-\hat{\vr}$). The power
+entering through the area $2\pi Rd$ is
+\[
+\frac{EB}{\mu_0}\,2\pi Rd=\frac{Q}{\varepsilon_0\pi R^2}\cdot\frac{I}{2\pi R}\cdot2\pi Rd=\frac{QId}{\varepsilon_0\pi R^2}.
+\]
+With $C=\varepsilon_0\pi R^2/d$, $\dfrac{d}{dt}\Bigl(\dfrac{Q^2}{2C}\Bigr)=\dfrac{QI}{C}=\dfrac{QId}{\varepsilon_0\pi R^2}$:
+the same. The energy does not travel along the wires and jump the gap; it flows in from the surrounding space
+through the sides of the capacitor, carried by the fields.}
+\end{challengebox}
+
+\begin{challengebox}{The critical solar sail}
+A perfectly reflecting sail of area $A$ and total mass $m$ (sail plus payload) faces the Sun squarely. The
+solar constant at the Earth's distance, $r_E=\SI{1.50e11}{m}$, is \SI{1360}{W/m^2}, and $GM_\odot=
+\SI{1.33e20}{m^3/s^2}$ (\chref{ch:gravitation}). (a) Find the acceleration from sunlight of a craft with $A=\SI{1.0e4}{m^2}$ and
+$m=\SI{100}{kg}$, and compare it with the Sun's gravitational pull at the Earth's distance. (b) Show that the
+ratio of the two forces is the same at every distance from the Sun. (c) Find the mass per unit area below which
+a sail would be pushed away from the Sun however close it came. \label{chal:emw-sail}
+\challengeans{(a) $F=2\Inten A/c=2\times1360\times10^{4}/3.0\times10^{8}=\SI{0.091}{N}$, so $a=\SI{9.1e-4}{m/s^2}$.
+The Sun's pull per unit mass is $GM_\odot/r_E^2=1.33\times10^{20}/(1.50\times10^{11})^2=\SI{5.9e-3}{m/s^2}$; the
+sail cancels $15\%$ of it. (b) The intensity falls as $1/r^2$ (Section~\ref{sec:em-energy}) and so does gravity
+(\chref{ch:gravitation}), so their ratio is independent of $r$. (c) Set $2\Inten A/c=mGM_\odot/r_E^2$:
+$m/A=2\Inten r_E^2/(cGM_\odot)=2\times1360/(3.0\times10^{8}\times5.9\times10^{-3})=\SI{1.5e-3}{kg/m^2}$, about
+\SI{1.5}{g} per square metre, lighter than any practical sail with a payload yet built.}
+\end{challengebox}
+
+\begin{challengebox}{Why comet dust is blown away}
+A spherical dust grain of radius $b$ and mass density $\rho_m=\SI{2.0e3}{kg/m^3}$ absorbs all the sunlight falling on it.
+The Sun's total power output is $P_\odot=\SI{3.85e26}{W}$ and $GM_\odot=\SI{1.33e20}{m^3/s^2}$ (\chref{ch:gravitation}). (a) Show that the
+ratio of the radiation force to the Sun's gravitational force on the grain is $3P_\odot/(16\pi GM_\odot c\rho_mb)$,
+independent of distance. (b) Find the radius below which radiation wins. (c) Explain the curved, sunward-avoiding
+dust tail of a comet. (d) Why is the result only approximate for the smallest grains? \label{chal:emw-comet}
+\challengeans{(a) At distance $r$ the intensity is $P_\odot/(4\pi r^2)$ and the grain intercepts the area $\pi b^2$, so the
+radiation force is $P_\odot\pi b^2/(4\pi r^2c)$. Gravity is $GM_\odot(\tfrac43\pi b^3\rho_m)/r^2$. The ratio is
+$\dfrac{P_\odot b^2/(4r^2c)}{\tfrac43\pi b^3\rho_m GM_\odot/r^2}=\dfrac{3P_\odot}{16\pi GM_\odot c\rho_m b}$. (b) Setting the ratio to $1$:
+$b=3P_\odot/(16\pi GM_\odot c\rho_m)=3\times3.85\times10^{26}/(16\pi\times1.33\times10^{20}\times3.0\times10^{8}\times2000)
+=\SI{2.9e-7}{m}$, about \SI{0.3}{\micro m}. (c) Dust released from the comet's nucleus feels a reduced, or for the finest
+grains reversed, net pull towards the Sun, so it drifts outwards from the comet's orbit and lags behind: a broad tail
+pointing roughly away from the Sun, curved because the grains keep their sideways orbital motion. (d) A grain as small
+as the wavelength of visible light (about \SI{0.5}{\micro m}) does not simply cast a geometric shadow: it absorbs
+and scatters less (or, near that size, more) than its cross-section suggests, so the ``intercepted area $\pi b^2$'' is
+only an estimate there.}
+\end{challengebox}
+
+\section*{Looking Back on Part D}
+\addcontentsline{toc}{section}{Looking Back on Part D}
+
+\textbf{Part D let the fields change, and found that changing fields make each other.}
+\begin{itemize}
+\item \textbf{Electromagnetic induction (\chref{ch:induction}).} A changing magnetic flux through a circuit drives an
+emf, $\emf=-d\Phi_B/dt$, with Lenz's law fixing the sign so that energy is conserved. Moving rods, rotating coils and
+eddy currents all follow, and so does the induced electric field that circulates round a changing $\B$ even where there
+is no wire. A coil opposes changes in its own current (self-inductance) and in its neighbour's (mutual inductance); its
+magnetic field stores energy at the density $B^2/2\mu_0$, and an LR circuit grows and decays exponentially. The
+generator turns rotation into alternating emf.
+\item \textbf{Alternating current (\chref{ch:ac}).} Sinusoidal currents and voltages are handled with rms values and
+phasors. A resistor keeps current and voltage in phase; an inductor and a capacitor shift them by a quarter-cycle in
+opposite senses, with reactances $\omega L$ and $1/\omega C$. In a series LCR circuit the impedance has a minimum, and the
+current a sharp maximum, at resonance, $\omega_0=1/\sqrt{LC}$; the power factor decides how much of the current does
+work; an LC circuit oscillates on its own; and the transformer, which works only with alternating current, steps
+voltages up and down for transmission.
+\item \textbf{Electromagnetic waves (this chapter).} A changing electric field makes a magnetic field (the displacement
+current), the twin of induction. With it the four laws of the volume become Maxwell's equations, which predict waves of
+$\vE$ and $\B$ moving at $1/\sqrt{\mu_0\varepsilon_0}=c$. Accelerated charges radiate them; they carry energy, half in
+each field, and momentum $U/c$; and every band from radio to gamma rays is the same wave at a different wavelength.
+\end{itemize}
+
+\section*{Looking Back on the Volume}
+\addcontentsline{toc}{section}{Looking Back on the Volume}
+
+\textbf{Part A built electrostatics from one force law.} Charge is quantised and conserved (\chref{ch:charge}), and
+two point charges push or pull according to Coulomb's law, $q_1q_2/(4\pi\varepsilon_0r^2)$, with superposition for many.
+The field (\chref{ch:efield}) separates the source from the test charge; Gauss's law (\chref{ch:gauss}) turns the
+inverse-square law into a statement about flux, and with symmetry it gives the fields of lines, sheets and spheres, and
+the behaviour of conductors. The potential (\chref{ch:potential}) does the same job with a scalar, because the electrostatic
+field is conservative. Capacitors (\chref{ch:capacitance}) store charge and energy, at the density $\tfrac12\varepsilon_0E^2$,
+and dielectrics reduce the field by polarising.
+
+\textbf{Part B set charge moving.} A current is charge drifting slowly through a conductor under a field; Ohm's law and
+resistivity describe the collisions that limit it, and an emf maintains it (\chref{ch:current}). Kirchhoff's two rules, charge
+conservation and energy conservation, solve any DC circuit, and the RC circuit introduced exponential time dependence
+(\chref{ch:circuits}).
+
+\textbf{Part C found the magnetic field.} Moving charges feel the force $q\vv\times\B$ (\chref{ch:magforce}) and make
+magnetic fields by the Biot--Savart and Amp\`ere laws (\chref{ch:magsources}); magnets and magnetic materials are currents in
+atoms, the Earth itself is a magnet, and ferromagnets remember their history (\chref{ch:magmatter}).
+
+\textbf{Part D joined the two fields} through induction (\chref{ch:induction}), put them to work in alternating-current
+circuits (\chref{ch:ac}), and in this chapter found that together they make light.
+
+\medskip
+\textbf{Links to the other volumes.} The volume has leaned on Volume~I throughout: Newton's laws for charges in fields,
+work and energy for the potential, circular motion for charges in magnetic fields, torque and rotation for dipoles and
+motors, and the gravitational field of \chref{ch:gravitation} as the model for the electric one. It has also paid a debt to
+Volume~III. That volume's opening assumed, among other results, the Coulomb energy $q_1q_2/(4\pi\varepsilon_0r)$ that
+makes the Coulomb barrier, the magnetic force $q\vv\times\B$ that bends $\alpha$ and $\beta$ particles in a field, and the momentum $E/c$
+carried by light; all three have now been built from the ground up (\chref{ch:potential}, \chref{ch:magforce},
+Section~\ref{sec:em-energy}), and the gamma rays of nuclear decay have found their
+place at the top of the electromagnetic spectrum.
+
+\medskip
+\textbf{The volume in five sentences.} Electric charge is conserved and quantised, and charges act on one another through
+fields: the electric field of Coulomb and Gauss, and the magnetic field made by moving charge. The electrostatic field is
+conservative, so it has a potential, and it stores energy, which capacitors exploit; currents driven by emfs through
+resistances obey Kirchhoff's rules. Magnetic fields push on moving charges and currents, are made by currents, and in
+matter come from the currents inside atoms. A changing magnetic field makes an electric field, and a changing electric
+field makes a magnetic field, so the four laws of Maxwell describe every motor, generator, transformer and circuit. And
+those same laws predict self-sustaining waves travelling at $1/\sqrt{\mu_0\varepsilon_0}$, the speed of light, which is
+how a theory of electricity and magnetism became a theory of light.

@@ -1,0 +1,40 @@
+% sup_sonometer: the sonometer (Vol V Ch 6, fig:sup-sonometer)
+% A wire fixed to a peg at the left runs over two movable bridges (the vibrating length l is
+% between them) and over a pulley to a hanging mass M, so the tension is F_T = Mg.
+% A tuning fork pressed on the hollow box drives the wire; at resonance (f_fork = f_1 =
+% (1/2l) sqrt(F_T/mu)) the paper rider at the middle of l is thrown off.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the box
+  \draw[outline,fill=cMoon] (0,0) rectangle (9.2,1.0);
+  \draw[outline,fill=white] (3.6,0.35) circle[radius=0.18];
+  \draw[outline,fill=white] (5.6,0.35) circle[radius=0.18];
+  % peg and wire
+  \draw[outline,fill=cRock] (0.25,1.0) rectangle (0.45,1.6);
+  \draw[cInk,thin line] (0.45,1.5) -- (9.65,1.5);
+  % bridges
+  \foreach \x in {2,7} \draw[outline,fill=cRock] (\x-0.18,1.0) -- (\x,1.5) -- (\x+0.18,1.0) -- cycle;
+  % paper rider at the middle of l
+  \draw[cAcc,thin line,fill=cAcc!30] (4.33,1.5) -- (4.5,1.72) -- (4.67,1.5);
+  \node[anchor=south,font=\footnotesize] at (4.5,1.72) {paper rider};
+  % pulley, clamped to the box end
+  \draw[outline] (9.2,0.8) -- (9.65,1.2);
+  \draw[outline,fill=cMoon] (9.65,1.2) circle[radius=0.3];
+  \node[point mass] at (9.65,1.2) {};
+  \draw[cInk,thin line] (9.95,1.2) -- (9.95,-0.45);
+  \draw[body] (9.65,-0.45) rectangle (10.25,-1.05);
+  \node at (9.95,-0.75) {$M$};
+  \node[anchor=west] at (10.05,0.35) {$F_T=Mg$};
+  % tuning fork pressed on the box
+  \begin{scope}[shift={(8.15,1.0)}]
+    \draw[outline,fill=cGrey] (-0.05,0) rectangle (0.05,0.35);
+    \draw[outline] (-0.2,1.5) -- (-0.2,0.55) arc[start angle=180,end angle=360,radius=0.2] -- (0.2,1.5);
+    \node[anchor=west,font=\footnotesize] at (0.25,1.25) {fork, $f$};
+  \end{scope}
+  % vibrating length
+  \draw[dim] (2,2.6) -- (7,2.6) node[midway,knockout,text=cSteel] {vibrating length $\ell$};
+  \draw[dimtick] (2,1.55) -- (2,2.75);
+  \draw[dimtick] (7,1.55) -- (7,2.75);
+  % fundamental envelope on the wire
+  \draw[thin line,cPrim,domain=2:7,samples=80] plot (\x,{1.5+0.13*sin(180*(\x-2)/5)});
+  \draw[thin line,cPrim,domain=2:7,samples=80] plot (\x,{1.5-0.13*sin(180*(\x-2)/5)});
+\end{tikzpicture}

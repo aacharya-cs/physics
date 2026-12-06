@@ -1,0 +1,23 @@
+% spd_rod: thin rod versus bulk solid (Vol V Ch 5, fig:spd-rod)
+% Left: thin rod, a compressed region (shaded) bulges sideways (Poisson effect, exaggerated).
+% Right: a block of solid; the compressed region inside cannot bulge (surrounding material,
+% crimson arrows), so it is stiffer: modulus B + 4G/3 instead of Y.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % thin rod
+  \draw[outline,fill=cMoon] (0,0) -- (2.0,0) .. controls (2.4,-0.12) and (2.9,-0.12) .. (3.3,0) -- (6.0,0)
+        -- (6.0,0.6) -- (3.3,0.6) .. controls (2.9,0.72) and (2.4,0.72) .. (2.0,0.6) -- (0,0.6) -- cycle;
+  \fill[cPrim!30] (2.0,0) .. controls (2.4,-0.12) and (2.9,-0.12) .. (3.3,0) -- (3.3,0.6) .. controls (2.9,0.72) and (2.4,0.72) .. (2.0,0.6) -- cycle;
+  \draw[cInk,thin line,-smallhead] (2.65,0.72) -- (2.65,1.05);
+  \draw[cInk,thin line,-smallhead] (2.65,-0.12) -- (2.65,-0.45);
+  \draw[cSteel,-bookhead,construction] (3.6,1.0) -- (4.8,1.0) node[anchor=west,font=\footnotesize] {wave};
+  \node[anchor=north,align=center] at (3.0,-0.65) {thin rod: free to bulge\\$v=\sqrt{Y/\rho}$};
+  % bulk block
+  \begin{scope}[xshift=8.0cm]
+    \draw[outline,fill=cMoon] (0,-0.9) rectangle (6.0,1.5);
+    \fill[cPrim!30] (2.4,0) rectangle (3.6,0.6);
+    \draw[cPrim,thin line] (2.4,0) rectangle (3.6,0.6);
+    \draw[force] (3.0,1.2) -- (3.0,0.7);
+    \draw[force] (3.0,-0.6) -- (3.0,-0.1);
+    \node[anchor=north,align=center] at (3.0,-1.0) {bulk solid: surroundings prevent the bulge\\modulus $B+\frac43G$, faster};
+  \end{scope}
+\end{tikzpicture}

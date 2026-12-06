@@ -1,0 +1,33 @@
+% damp_resonance: steady-state amplitude against driving frequency (fig:damp-resonance)
+% Equation eq:damp-amp divided by the static deflection F0/k, with r = omega_d/omega0 and
+% beta/omega0 = 1/(2Q):  A/(F0/k) = 1/sqrt((1-r^2)^2 + (2 beta r/omega0)^2).
+% Four damping rates: beta/omega0 = 0.1, 0.25, 0.5 (Q = 5, 2, 1) and 0.8 (Q = 0.625).
+% At r = 0 every curve starts at 1 (the static deflection); at r = 1 the value is Q.
+% Amplitude resonance (der:damp-ampres): r_r = sqrt(1 - 2 (beta/omega0)^2) = 0.990, 0.935,
+% 0.707, with A_max/(F0/k) = 1/(2 (beta/omega0) sqrt(1 - (beta/omega0)^2)) = 5.025, 2.066, 1.155
+% (dots).  For beta/omega0 = 0.8 > 1/sqrt2 there is no peak: A falls steadily from 1.
+% Far above resonance all curves fall as (omega0/omega_d)^2.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=4.6cm, scale only axis,
+    xmin=0, xmax=2.1, ymin=0, ymax=5.6, domain=0:2, samples=400,
+    xlabel={$\omega_d/\omega_0$}, xlabel style={at={(axis description cs:1,0)},anchor=west},
+    ylabel={amplitude $A$}, ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt},
+    xtick={0,1,1.5,2}, ytick={1,2,5}, yticklabels={$F_0/k$,$2F_0/k$,$5F_0/k$},
+    extra x ticks={0.7071}, extra x tick labels={$\omega_r$}]
+  \addplot[cPrim] {1/sqrt((1-x^2)^2+(0.2*x)^2)};
+  \addplot[cTeal] {1/sqrt((1-x^2)^2+(0.5*x)^2)};
+  \addplot[cAcc] {1/sqrt((1-x^2)^2+(1.0*x)^2)};
+  \addplot[cPlum] {1/sqrt((1-x^2)^2+(1.6*x)^2)};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,5.4);
+  \draw[guide] (axis cs:0,1) -- (axis cs:2,1);
+  \draw[guide] (axis cs:0.7071,0) -- (axis cs:0.7071,1.155);
+  \node[dot,cPrim] at (axis cs:0.990,5.025) {};
+  \node[dot,cTeal] at (axis cs:0.935,2.066) {};
+  \node[dot,cAcc] at (axis cs:0.7071,1.155) {};
+  % legend in the empty upper-left region, one line per damping rate
+  \node[cPrim,anchor=west] at (axis cs:0.04,5.0) {$\beta=0.1\,\omega_0$ ($\Qf=5$)};
+  \node[cTeal,anchor=west] at (axis cs:0.04,4.4) {$\beta=0.25\,\omega_0$ ($\Qf=2$)};
+  \node[cAcc,anchor=west] at (axis cs:0.04,3.8) {$\beta=0.5\,\omega_0$ ($\Qf=1$)};
+  \node[cPlum,anchor=west] at (axis cs:0.04,3.2) {$\beta=0.8\,\omega_0$ (no peak)};
+\end{axis}
+\end{tikzpicture}

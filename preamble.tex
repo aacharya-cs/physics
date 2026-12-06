@@ -23,7 +23,11 @@
 \DeclareSIUnit{\curie}{Ci}
 \DeclareSIUnit{\year}{y}
 \DeclareSIUnit{\fm}{fm}                % femtometre (not built in)
+% units for Volume IV (ohm, farad, henry, tesla, weber, coulomb, volt come with siunitx)
+\DeclareSIUnit{\gauss}{G}
+\usepackage{esint}                    % \oiint for the flux through a closed surface
 \usepackage{tikz}
+\usepackage[american]{circuitikz}     % circuit diagrams (zigzag resistors, coil inductors)
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,%
@@ -69,10 +73,10 @@
   \iffigcache\tikzexternalenable\tikzsetnextfilename{#1}\fi
   \tikzset{every picture/.append style={bookfigure}}%
   \figfile{#1}\input{\thefigfile}\endgroup}
-% the folder of a figure: the first of figures/{foundations,vol1,vol2,vol3}/ holding NAME.tex
+% the folder of a figure: the first of figures/{foundations,vol1,vol2,vol3,vol4,vol5}/ holding NAME.tex
 \makeatletter
 \newcommand{\figfile}[1]{\def\thefigfile{figures/#1}%
-  \@for\figdir:=foundations,vol1,vol2,vol3\do{%
+  \@for\figdir:=foundations,vol1,vol2,vol3,vol4,vol5\do{%
     \IfFileExists{figures/\figdir/#1.tex}{\edef\thefigfile{figures/\figdir/#1}}{}}}
 \makeatother
 
@@ -440,6 +444,19 @@
 \newcommand{\Prod}{\mathcal{P}}     % constant production rate
 \newcommand{\Thalf}{T_{1/2}}        % half-life
 \newcommand{\Eb}{E_{\mathrm{b}}}    % binding energy
+
+% --- Volume IV: electromagnetism ---------------------------------------------
+\newcommand{\vE}{\vc{E}}            % electric field
+\newcommand{\vH}{\vc{H}}            % magnetic intensity
+\newcommand{\vM}{\vc{M}}            % magnetisation
+\newcommand{\vJ}{\vc{J}}            % current density
+\newcommand{\vP}{\vc{P}}            % polarisation
+\newcommand{\vmu}{\vc{\mu}}         % magnetic dipole moment
+\newcommand{\vl}{\vc{\ell}}         % length element: d\vl
+\newcommand{\emf}{\mathcal{E}}      % electromotive force
+\newcommand{\Qf}{\mathcal{Q}}       % quality factor of a resonant circuit
+\newcommand{\Inten}{\mathcal{I}}    % intensity of a wave
+\newcommand{\Vol}{\mathcal{V}}      % a volume (V is the potential)
 
 % --- unique hyperlink anchors across volumes ---------------------------------
 \renewcommand{\theHpart}{\currvol.\arabic{part}}

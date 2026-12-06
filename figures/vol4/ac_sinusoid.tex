@@ -1,0 +1,21 @@
+% ac_sinusoid: an alternating voltage (Vol IV Ch 12, fig:ac-sinusoid)
+% v = V0 sin(2 pi t/T).  Marked: amplitude V0, period T, the rms value V0/sqrt2 = 0.707 V0
+% (dashed plum) and the mean over a positive half cycle 2V0/pi = 0.637 V0 (dashed accent,
+% drawn over that half cycle only).  The mean over a whole cycle is zero.  Units V0 = T = 1.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=3.6cm, scale only axis,
+    xmin=0, xmax=2.9, ymin=-1.25, ymax=1.45, domain=0:2.0, samples=200,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis cs:2.15,0)},anchor=north west},
+    ytick={-1,0.637,0.707,1}, yticklabels={$-V_0$,,,$V_0$}]
+  \addplot[cPlum] {sin(360*x)};
+  \draw[cPlum,thin line,dash pattern=on 4pt off 2pt] (axis cs:0,0.707) -- (axis cs:2.05,0.707);
+  \node[cPlum,anchor=west,fill=white,inner sep=1pt] at (axis cs:2.05,0.707) {$V_{\text{rms}}=V_0/\sqrt2$};
+  \draw[cAcc,thin line,dash pattern=on 2pt off 1.5pt] (axis cs:0,0.637) -- (axis cs:0.5,0.637);
+  \node[cAcc,anchor=north west,align=left,font=\footnotesize,inner sep=1pt] at (axis cs:0.01,-0.06) {half-cycle\\mean $2V_0/\pi$};
+  \draw[dim] (axis cs:0.25,1.25) -- (axis cs:1.25,1.25) node[midway,fill=white,inner sep=1pt] {period $T$};
+  \draw[dimtick] (axis cs:0.25,1) -- (axis cs:0.25,1.3);
+  \draw[dimtick] (axis cs:1.25,1) -- (axis cs:1.25,1.3);
+  \node[cPlum,anchor=north east] at (axis cs:1.62,-0.9) {$v=V_0\sin\omega t$};
+\end{axis}
+\end{tikzpicture}

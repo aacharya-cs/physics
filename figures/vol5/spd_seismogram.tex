@@ -1,0 +1,17 @@
+% spd_seismogram: P and S arrivals (Vol V Ch 5, fig:spd-seismogram)
+% Trace: background noise (deterministic sum of sines, amplitude 0.04); P arrival at t = 2.0 cm,
+% damped oscillation amplitude 0.35; S arrival at t = 6.0, larger amplitude 0.75; decaying.
+% Lag Delta t = 4.0 cm on the page.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thin line,-smallhead] (0,-1.1) -- (0,1.1);
+  \draw[thin line,-smallhead] (0,0) -- (12.4,0) node[anchor=west] {$t$};
+  \draw[cInk,thin line,domain=0:12,samples=900]
+    plot (\x,{0.04*sin(1100*\x)+0.03*sin(1300*\x+40)
+      + (\x>2)*0.35*exp(-(\x-2)/1.2)*sin(1500*(\x-2))
+      + (\x>6)*0.75*exp(-(\x-6)/1.8)*sin(900*(\x-6))});
+  \draw[guide] (2,-1.0) -- (2,1.0);
+  \draw[guide] (6,-1.0) -- (6,1.0);
+  \node[anchor=south] at (2,1.0) {P arrives};
+  \node[anchor=south] at (6,1.0) {S arrives};
+  \draw[dim] (2,-1.2) -- (6,-1.2) node[midway,fill=white,inner sep=1.5pt] {$\Delta t$};
+\end{tikzpicture}

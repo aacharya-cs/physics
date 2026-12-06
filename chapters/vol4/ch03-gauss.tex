@@ -1,0 +1,1116 @@
+\ncertchapter{3}{Gauss's Law}\chlabel{ch:gauss}
+
+\chref{ch:efield} found the field of a charged rod, a ring, a disc, an infinite line and an infinite
+sheet by slicing each into point charges and adding their fields as vectors
+(Section~\ref{sec:continuous}). The method always works, but it is laborious: every problem needs a
+fresh integral, a careful use of symmetry to cancel components, and some trigonometry. For the most
+symmetric distributions the answer, once found, is strikingly simple: $\lambda/(2\pi\varepsilon_0r)$
+for a line, $\sigma/(2\varepsilon_0)$ for a sheet. Simple answers suggest that a simpler route exists.
+
+This chapter finds it. It introduces one new quantity, the \emph{flux} of the electric field through
+a surface, which measures how much field passes through it, and proves one law about it: the flux out
+of any closed surface equals the charge inside, divided by $\varepsilon_0$. That is Gauss's law. It
+follows from Coulomb's law (\chref{ch:charge}) and holds for every closed surface and every
+arrangement of charges, so it is never false. When the charges are arranged with enough symmetry it
+also gives the field in a single line, and the second half of the chapter applies it to lines,
+sheets, shells and spheres. It then turns to conductors, where Gauss's law explains why the field
+inside a metal is zero, why any excess charge sits on its surface, and why a closed metal box screens
+whatever is inside it.
+
+The mathematics needed (area vectors, the flux integral, closed surfaces and solid angle) was set out in
+\chref{ch:toolkit} (Section~\ref{sec:fields}); this chapter uses it as a tool. The physics will feel
+familiar to anyone who has read \chref{ch:gravitation}: gravity is also an inverse-square force, and its
+shell theorem is Gauss's law in another guise, a parallel drawn out at the end of the chapter.
+
+\scopebox{Electric flux, Gauss's law and its use for the infinite line, the infinite sheet and the
+spherical shell are in the NCERT syllabus and examined in JEE Main, JEE Advanced and NEET. Solid and
+thick spheres, non-uniform densities, two-sheet arrangements, cubes with charges at their centres or
+corners, and cavities in conductors are standard JEE Advanced material; the basic properties of conductors
+are examined in all three. The solid-angle proof
+of Gauss's law goes slightly beyond the syllabus, which states the law; it is given because it shows
+why the law is true.}
+
+\section{Electric Flux}\label{sec:flux}
+
+Before a law about flux can be stated, the word needs a meaning. The idea comes from flowing water.
+Hold a hoop in a steady stream: the volume of water passing through it each second depends on how
+fast the water flows, how big the hoop is, and how the hoop is turned. Face-on to the flow it catches
+the most; edge-on it catches none. An electric field does not flow (nothing moves along a field
+line), but exactly the same geometry measures \emph{how much field passes through} a surface, and that
+quantity turns out to be the one that charge controls.
+
+\subsection{A flat surface in a uniform field}
+
+Take a flat surface of area $A$ in a uniform field $\vE$. Describe its size and orientation together
+by its \emph{area vector} $\A$: magnitude $A$, direction perpendicular to the surface
+(\chref{ch:toolkit}, Section~\ref{sec:f-flux}). If $\A$ makes an angle $\theta$ with $\vE$, then
+only the component $E\cos\theta$ of the field crosses the surface; the component along the surface
+merely skims it. Equivalently, the field sees the surface's \emph{projected} area $A\cos\theta$, the
+shadow it would cast in light travelling along $\vE$. Figure~\ref{fig:gauss-fluxtilt} shows the three
+cases: face-on, the field crosses all of $A$; tilted by $60^\circ$, half as many field lines get
+through; edge-on, none do.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_flux_tilt}
+\figcaption{fig:gauss-fluxtilt}{The same surface (seen edge-on) in the same uniform field at three
+tilts. Count the field lines that cross it (dots): eight face-on, four when the area vector $\A$ is at
+$60^\circ$ to $\vE$, none when $\A$ is perpendicular to $\vE$. The flux $EA\cos\theta$ is that count,
+made precise.}
+\end{figure}
+
+\begin{defbox}{Electric flux}
+The \textbf{electric flux} $\Phi_E$ through a flat surface of area vector $\A$ in a uniform field $\vE$
+is
+\[
+\Phi_E=\vE\cdot\A=EA\cos\theta .
+\]
+For a curved surface, or a field that varies from point to point, divide the surface into small
+patches with area vectors $d\A$, each small enough to be flat and to see a uniform field, and add:
+\[
+\Phi_E=\int\vE\cdot d\A .
+\]
+Flux is a \emph{scalar}, measured in \si{N.m^2/C} (equivalently \si{V.m}, once the volt is met in
+\chref{ch:potential}). Its sign depends on which way $\A$ is chosen to point: positive where the field
+crosses in the direction of $\A$, negative where it crosses against it. For a \textbf{closed surface}
+(one that encloses a volume, such as a sphere, a cube or a closed cylinder) the convention is always
+that $d\A$ points \emph{outwards}, and the integral is written $\oiint\vE\cdot d\A$. Outward flux is then
+positive and inward flux negative.
+\end{defbox}
+
+\inwords{Flux is ``field times area'', counting only the part of the field that goes straight
+through, with a sign that says which way it goes.}
+
+\subsection{Flux as a count of field lines}
+
+\chref{ch:efield} drew field lines so that the number crossing unit area placed perpendicular to them is
+proportional to $E$ (Section~\ref{sec:fieldlines}). With that convention the number of lines crossing a
+surface is proportional to $E$ times the perpendicular area, $EA\cos\theta$: the flux \emph{is} the
+number of lines through the surface, counted with a sign (lines out minus lines in). This picture is
+worth keeping, because it makes the main result of the chapter almost obvious. Field lines begin on
+positive charges and end on negative ones; in empty space they neither start nor stop. So the net number
+of lines leaving a closed surface can only depend on how many start or end inside it.
+
+A first check is a closed surface with no charge inside, in a uniform field.
+Figure~\ref{fig:gauss-fluxcube} shows a cube of side $a$ with two faces perpendicular to the field. On
+the face where the field enters, the outward normal points against $\vE$ and the flux is $-Ea^2$; on
+the opposite face it is $+Ea^2$; the four other faces lie along the field and catch nothing. The total
+is zero. A closed cylinder with its axis along the field (Figure~\ref{fig:gauss-fluxcyl}) gives the
+same result: $-E\pi r^2$ in through one end, $+E\pi r^2$ out through the other, and nothing through the
+curved side, where $d\A$ is everywhere perpendicular to $\vE$. Every line that enters also leaves.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.56\textwidth}\centering
+\tikzfig{gauss_flux_cube}
+\figcaption{fig:gauss-fluxcube}{A closed cube in a uniform field. Outward area vectors make the entry
+flux negative and the exit flux positive; the four side faces contribute nothing. The net flux is zero.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\textwidth}\centering
+\tikzfig{gauss_flux_cyl}
+\figcaption{fig:gauss-fluxcyl}{A closed cylinder along the field: equal and opposite flux through the
+two caps, none through the curved side.}
+\end{minipage}
+\end{figure}
+
+\begin{exbox}{Flux through a hemisphere}\label{ex:gauss-hemisphere}
+A hemispherical bowl of radius $R=\SI{10}{cm}$ sits in a uniform field $E=\SI{2.0e3}{N/C}$, with its
+rim in a plane perpendicular to the field and the field entering through the curved surface. Find the
+flux through the curved surface.
+
+\stepn{1} \textbf{Avoid the integral.} On the curved surface the angle between $d\A$ and $\vE$ changes
+from point to point, so a direct integration needs spherical coordinates. Instead, close the surface
+with the flat disc of the rim. The closed bowl contains no charge and sits in a uniform field, so, as
+for the cube, every line that enters leaves: the net flux is zero.
+
+\stepn{2} \textbf{Use the easy face.} The flat disc has area $\pi R^2$, perpendicular to $\vE$, so
+$|\Phi_{\text{disc}}|=E\pi R^2=(2.0\times10^3)(\pi)(0.10)^2=\SI{62.8}{N.m^2/C}$. The field leaves
+through the disc and enters through the bowl, so with outward normals
+\[
+\Phi_{\text{curved}}=-\Phi_{\text{disc}}=\SI{-62.8}{N.m^2/C}.
+\]
+\stepn{3} \textbf{Check by projection.} Seen along the field, the bowl casts a shadow that is a disc of
+radius $R$: its projected area is $\pi R^2$, as it must be. The flux through \emph{any} surface bounded
+by the same rim is the same (in a uniform field), because the lines that cross the rim's disc are exactly
+the lines that cross the surface. \ans{$\SI{-62.8}{N.m^2/C}$ (inwards)}
+\end{exbox}
+
+\begin{trapbox}{Flux is not field}
+Zero flux through a closed surface does not mean zero field on it: the cube of
+Figure~\ref{fig:gauss-fluxcube} sits in a perfectly good field. It means only that as much flux goes in
+as comes out. Nor does a large flux mean a strong field; a weak field through a large area gives a large
+flux too. Keep the units apart: $E$ is in \si{N/C}, $\Phi_E$ in \si{N.m^2/C}.
+\end{trapbox}
+
+\section{Gauss's Law}\label{sec:gauss-law}
+
+The line-counting picture suggests that the flux out of a closed surface measures the charge inside.
+That needs proof, not a picture, because field lines are only a drawing convention. The proof starts from
+Coulomb's law and builds up in four steps: a sphere around a point charge, any closed surface around it,
+a charge outside, and finally many charges. The Foundations (\chref{ch:toolkit}, Section~\ref{sec:f-solidangle})
+already proved the first three for any inverse-square field; they are repeated briefly here with $c=1/(4\pi\varepsilon_0)$,
+because they are the physics of the law, and the fourth step is new.
+
+\begin{derivbox}{Gauss's law from Coulomb's law}
+\stepn{1} \textbf{A sphere centred on a point charge.} A point charge $q$ sits at the centre of a sphere
+of radius $r$. By Coulomb's law its field on the sphere has magnitude $q/(4\pi\varepsilon_0r^2)$ and
+points radially outwards, along $d\A$ everywhere. So $\vE\cdot d\A=E\,dA$ with $E$ the same over the
+whole sphere:
+\[
+\oiint\vE\cdot d\A=E\oiint dA=\frac{q}{4\pi\varepsilon_0r^2}\cdot4\pi r^2=\frac{q}{\varepsilon_0}.
+\]
+The radius has cancelled. The field weakens as $1/r^2$ while the sphere's area grows as $r^2$, so
+every sphere around the charge catches the same flux, which is the statement that the same field lines
+cross them all (Figure~\ref{fig:gauss-linescount}).
+
+\stepn{2} \textbf{Any closed surface around the charge.} Take a small patch $dA$ of an arbitrary closed
+surface at distance $r$ from $q$, with its outward normal at angle $\alpha$ to the radial direction
+(Figure~\ref{fig:gauss-solidangle}). Its flux is
+\[
+d\Phi_E=E\,dA\cos\alpha=\frac{q}{4\pi\varepsilon_0}\,\frac{dA\cos\alpha}{r^2}.
+\]
+Now $dA\cos\alpha$ is the patch's projection onto a sphere of radius $r$ centred on $q$, and dividing a
+piece of a sphere's surface by the square of its radius gives the \emph{solid angle} $d\Omega$ it
+subtends at the centre (\chref{ch:toolkit}, Section~\ref{sec:f-solidangle}). So $d\Phi_E=q\,d\Omega/(4\pi\varepsilon_0)$:
+the flux through a patch depends only on the solid angle the patch subtends at the charge, not on its
+distance or its tilt. A closed surface around $q$ subtends the full solid angle $4\pi$, so
+\[
+\oiint\vE\cdot d\A=\frac{q}{4\pi\varepsilon_0}\cdot4\pi=\frac{q}{\varepsilon_0},
+\]
+whatever the shape. (If the surface is folded, so that a ray from $q$ crosses it three or five times, the
+crossings alternate out, in, out; each pair of an inward and an outward crossing cancels, as in the next
+step, and one outward crossing remains.)
+
+\stepn{3} \textbf{A charge outside the surface.} Now let $q$ lie outside the closed surface. Each thin
+cone from $q$ that meets the surface cuts it an even number of times (Figure~\ref{fig:gauss-outside}). Where
+the field enters, the flux is $-q\,d\Omega/(4\pi\varepsilon_0)$; where it leaves, $+q\,d\Omega/(4\pi\varepsilon_0)$,
+with the same $d\Omega$, because both patches subtend the same cone. The contributions cancel in pairs,
+and the total flux from an outside charge is zero.
+
+\stepn{4} \textbf{Many charges.} For any collection of charges the field is the vector sum of their
+separate fields (the superposition principle of Section~\ref{sec:superposition}), so the flux is the sum
+of their separate fluxes. Each charge inside contributes $q_i/\varepsilon_0$ and each charge outside
+contributes zero. A continuous distribution is the limit of many small charges, so the same holds for it.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_lines_count}
+\figcaption{fig:gauss-linescount}{Every line from the charge crosses each closed surface around it
+exactly once, whatever the surface's size or shape. The flux, which is the line count, is the same for
+all three: $q/\varepsilon_0$.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.46\textwidth}\centering
+\tikzfig{gauss_solid_angle}
+\figcaption{fig:gauss-solidangle}{A patch tilted by $\alpha$ catches the same flux as its projection
+$dA\cos\alpha$ on the sphere through it; dividing by $r^2$ leaves the solid angle $d\Omega$.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.50\textwidth}\centering
+\tikzfig{gauss_outside}
+\figcaption{fig:gauss-outside}{A charge outside a closed surface. Each cone enters through one patch and
+leaves through another with the same solid angle, so the inward and outward fluxes cancel.}
+\end{minipage}
+\end{figure}
+
+\begin{keybox}{Gauss's law}
+For any closed surface $S$ (a \emph{Gaussian surface}),
+\[
+\oiint_S\vE\cdot d\A=\frac{q_{\text{enc}}}{\varepsilon_0},
+\]
+where $q_{\text{enc}}$ is the net charge inside $S$, and $\vE$ is the \emph{total} field at each
+point of $S$, produced by all charges, inside and outside. $d\A$ points outwards, and
+$\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$ is the permittivity of free space met in
+\chref{ch:charge}.
+\end{keybox}
+
+\inwords{The net flux out of a closed surface counts the charge inside it, and nothing else.}
+
+The law also settles Earnshaw's theorem, deferred in \chref{ch:charge}. For a charge to sit in stable equilibrium at
+a point of empty space, the field of the other charges would have to point inwards towards that point from every side; a small
+sphere round the point would then carry inward flux with no charge inside it, which Gauss's law forbids.
+
+Two features of the derivation deserve to be noticed. First, it used exactly two properties of the
+field: it falls off as the \emph{inverse square} of distance (so the $r^2$ in the area cancels), and it
+obeys superposition. Any other power of $r$ would leave the flux through a sphere depending on its
+radius, and the law would fail. Second, the law says nothing about \emph{where} the charge sits inside
+the surface, or how the charges outside are arranged: those affect $\vE$ at each point of $S$, but
+not the total flux.
+
+\begin{remarkbox}{How well is the inverse square known?}
+Because Gauss's law depends on the exponent being exactly $2$, the best tests of Coulomb's law are tests
+of its consequences. One of them, met later in this chapter, is that a closed charged conducting shell
+has no field inside it. Cavendish used this in 1773, charging an outer sphere and finding no charge on an
+inner sphere connected to it, which showed that the exponent differs from $2$ by less than about one part
+in fifty. Maxwell, repeating the experiment a century later, improved this to one part in
+\num{20000}. Modern versions, with sensitive electronics detecting the tiny voltage that would appear
+between nested shells, have pushed the limit to about one part in $10^{16}$. Few laws in physics are
+checked so well.
+\end{remarkbox}
+
+\begin{remarkbox}{Gauss's law is more general than Coulomb's}
+Coulomb's law describes the force between charges \emph{at rest}. Gauss's law, derived here from it,
+turns out to remain true when charges move and fields change; it is one of the four Maxwell equations
+that together describe all of electromagnetism (\chref{ch:emwaves}). That is stated here without proof,
+because the evidence for it is the whole of electromagnetism, met in the rest of this volume.
+\end{remarkbox}
+
+\begin{exbox}{A charge at the centre of a cube, and at a corner}
+A charge $q=\SI{1.77}{nC}$ sits (a) at the centre of a cube, (b) at one corner of a cube. Find the flux
+through the whole cube and through each face.
+
+\stepn{1} \textbf{The total.} $q/\varepsilon_0=1.77\times10^{-9}/8.85\times10^{-12}=\SI{200}{N.m^2/C}$.
+
+\stepn{2} \textbf{At the centre: symmetry shares it.} The whole cube encloses $q$, so its flux is
+\SI{200}{N.m^2/C}. The six faces are identical as seen from the centre, so each takes a sixth:
+\SI{33.3}{N.m^2/C}. (Gauss's law gives the total; symmetry gives the share. Neither gives $E$ on a
+face, which varies from point to point.)
+
+\stepn{3} \textbf{At a corner: build a symmetric surface.} A charge on the surface is neither inside nor
+outside, and Gauss's law needs an answer. The trick is to make the charge the centre of a bigger
+symmetric surface: eight cubes of the same size meet at the corner, and together they form a cube of
+twice the side with $q$ at its centre (Figure~\ref{fig:gauss-cubecorner}). That big cube carries
+\SI{200}{N.m^2/C}, shared equally by the eight small cubes, so each receives $q/(8\varepsilon_0)=\SI{25}{N.m^2/C}$.
+
+\stepn{4} \textbf{Face by face.} Of the small cube's six faces, the three that meet at the corner contain
+the charge in their own planes. The field of $q$ is radial, so on those faces it lies \emph{in} the
+surface and their flux is zero. The three far faces are identical as seen from $q$ and share the
+\SI{25}{N.m^2/C}: $q/(24\varepsilon_0)=\SI{8.33}{N.m^2/C}$ each.
+\ans{(a) 200 total, 33.3 per face; (b) 25 total, 8.33 per far face (\si{N.m^2/C})}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_cube_corner}
+\figcaption{fig:gauss-cubecorner}{A charge at a corner of the shaded cube is at the centre of the
+dashed cube of twice the side, made of eight such cubes. Each takes an eighth of the flux; within the
+shaded cube only the three faces away from $q$ catch any of it.}
+\end{figure}
+
+\begin{trapbox}{Only the enclosed charge sets the flux, but every charge sets the field}
+A common error is to say that the field on a Gaussian surface is due to the enclosed charge alone.
+Charges outside the surface change $\vE$ at every point of it; they simply add as much flux on one
+side as they remove on the other. Gauss's law gives $\vE$ only when symmetry makes $E$ the same over
+the surface, and the next section shows when that is.
+\end{trapbox}
+
+\section{Applying Gauss's Law: Symmetry Does the Work}\label{sec:gauss-apps}
+
+Gauss's law relates an \emph{integral} of $\vE$ to the charge. To get $\vE$ itself out of the integral,
+the surface must be chosen so that, over each part of it, $\vE$ is either perpendicular to the surface
+with the same magnitude everywhere, or lies in the surface (no flux). Only symmetric charge distributions
+allow such a choice, and three symmetries cover almost every case: a line (cylindrical symmetry), a plane
+(planar symmetry) and a point (spherical symmetry).
+
+\begin{methodbox}{The Gaussian-surface method}
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{Read the symmetry.} Decide which way $\vE$ must point and what its size can depend on.
+      The argument is always the same: if the field had any other direction or dependence, rotating or
+      shifting the charges in a way that leaves them unchanged would change the field, which is
+      impossible.
+\item \textbf{Choose the surface} through the point where $E$ is wanted, made of pieces on which $\vE$
+      is perpendicular and constant, or parallel (zero flux).
+\item \textbf{Compute the flux} as $E$ times the area of the perpendicular pieces.
+\item \textbf{Find $q_{\text{enc}}$} from the charge density and the volume, area or length enclosed.
+\item \textbf{Equate and solve} for $E$; give its direction from step 1.
+\end{enumerate}
+\end{methodbox}
+
+\subsection{An infinite line of charge}
+
+The first test is a result already known. \chref{ch:efield} integrated the field of an infinite
+straight line of charge, linear density $\lambda$ (\si{C/m}), and found $\lambda/(2\pi\varepsilon_0r)$
+at distance $r$. Gauss's law should give the same thing with far less work.
+
+\begin{derivbox}{Field of an infinite line charge}
+\stepn{1} \textbf{Symmetry.} The line looks the same after any rotation about itself and any shift along
+itself. So $\vE$ cannot have a component along the line (which way would it point?) or around it (which
+sense?); it is radial, and its size can depend only on the distance $r$ from the line.
+\stepn{2} \textbf{Surface.} A closed cylinder of radius $r$ and length $\ell$, coaxial with the line
+(Figure~\ref{fig:gauss-line}).
+\stepn{3} \textbf{Flux.} On the curved surface $\vE$ is along $d\A$ and the same everywhere: flux
+$E\cdot2\pi r\ell$. On the two flat caps $\vE$ lies in the surface: flux zero.
+\stepn{4} \textbf{Charge.} The cylinder encloses a length $\ell$ of the line: $q_{\text{enc}}=\lambda\ell$.
+\stepn{5} \textbf{Solve.} $E\cdot2\pi r\ell=\lambda\ell/\varepsilon_0$, so
+\[
+E=\frac{\lambda}{2\pi\varepsilon_0r}=\frac{1}{4\pi\varepsilon_0}\,\frac{2\lambda}{r},
+\]
+radially outwards for $\lambda>0$, inwards for $\lambda<0$. The arbitrary length $\ell$ has cancelled, as
+it must, and the result agrees with the integration of Section~\ref{sec:continuous}.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{gauss_line}
+\figcaption{fig:gauss-line}{A coaxial cylinder around a line charge. The radial field crosses the curved
+surface at right angles with one value of $E$; it lies in the end caps, which catch no flux.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{gauss_sheet}
+\figcaption{fig:gauss-sheet}{A pillbox through a charged sheet. The field leaves through both caps,
+perpendicular to the sheet; the side of the pillbox catches nothing.}
+\end{minipage}
+\end{figure}
+
+The field falls off as $1/r$, more slowly than the $1/r^2$ of a point charge, because the lines from a
+line charge spread out in only two dimensions (round the line), not three. A real wire is not infinite.
+The result holds near a long straight charged wire at distances small compared with the wire's length and
+with the distance to its ends; far from a finite wire, at distances much larger than its length, the
+wire looks like a point charge and the field returns to $1/r^2$.
+
+\begin{exbox}{The field near a charged wire}
+A long straight wire carries $\lambda=\SI{2.0}{\micro C/m}$. Find the field \SI{5.0}{cm} from it, and the
+force on an electron there.
+
+\stepn{1} \textbf{Field.} $E=\dfrac{\lambda}{2\pi\varepsilon_0r}=\dfrac{2.0\times10^{-6}}{2\pi(8.85\times10^{-12})(0.050)}
+=\SI{7.2e5}{N/C}$, directed radially away from the wire. (With $1/(4\pi\varepsilon_0)=9.0\times10^{9}$ the
+second form gives $9.0\times10^9\times2\times2.0\times10^{-6}/0.050=\SI{7.2e5}{N/C}$, the same to two
+figures.)
+
+\stepn{2} \textbf{Force.} $F=eE=(1.6\times10^{-19})(7.2\times10^{5})=\SI{1.2e-13}{N}$, towards the wire,
+since the electron's charge is negative. Halving the distance would double the force, not quadruple it.
+\ans{\SI{7.2e5}{N/C}; \SI{1.2e-13}{N} towards the wire}
+\end{exbox}
+
+\subsection{An infinite plane sheet of charge}
+
+A sheet carrying surface charge density $\sigma$ (\si{C/m^2}) has planar symmetry: it looks the same after
+any shift parallel to itself, and from either side (turned over). So $\vE$ is perpendicular to the sheet,
+points away from it on both sides (for $\sigma>0$), and can depend only on the distance from it.
+
+\begin{derivbox}{Field of an infinite plane sheet}
+\stepn{1} \textbf{Surface.} A cylindrical ``pillbox'' of cross-section $A$, its axis perpendicular to the
+sheet, piercing it, with one cap on each side (Figure~\ref{fig:gauss-sheet}).
+\stepn{2} \textbf{Flux.} Through each cap $EA$, outwards on both sides; through the side, zero. Total
+$2EA$.
+\stepn{3} \textbf{Charge.} The pillbox cuts out an area $A$ of the sheet: $q_{\text{enc}}=\sigma A$.
+\stepn{4} \textbf{Solve.} $2EA=\sigma A/\varepsilon_0$, so
+\[
+E=\frac{\sigma}{2\varepsilon_0},
+\]
+the same at every distance from the sheet, pointing away from it if $\sigma>0$.
+\end{derivbox}
+
+The independence from distance is the striking part. Field lines leave the sheet perpendicularly and
+stay parallel: there is nowhere for them to spread, so their density, and hence $E$, never changes.
+Of course no real sheet is infinite. The result describes a finite plate at distances small compared with
+its size and well away from its edges; far from the plate, at distances much larger than its size, the
+plate looks like a point and the field falls off as $1/r^2$. \chref{ch:efield} reached the same
+$\sigma/(2\varepsilon_0)$ as the limit of the field on the axis of a disc whose radius grows without limit.
+
+\subsection{Two parallel sheets}
+
+Most practical uses of planar fields involve two sheets, and the field then follows by superposition: each
+sheet produces $\sigma/(2\varepsilon_0)$ on both sides of itself, whatever the other is doing.
+Figure~\ref{fig:gauss-twosheets} adds the two contributions in the three regions for two important cases.
+With charges $+\sigma$ and $-\sigma$, the two fields point the same way between the sheets and opposite
+ways outside: the field is $\sigma/\varepsilon_0$ between them and zero outside. With $+\sigma$ and
+$+\sigma$, it is the reverse: zero between, $\sigma/\varepsilon_0$ outside.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_two_sheets}
+\figcaption{fig:gauss-twosheets}{The fields of two parallel sheets (pale arrows, each $\sigma/2\varepsilon_0$)
+add in the three regions. (a) Opposite charges: the field is confined between the sheets, at twice the
+single-sheet value. (b) Equal charges: the field is zero between them. The first arrangement is the
+parallel-plate capacitor of \chref{ch:capacitance}.}
+\end{figure}
+
+\begin{keybox}{Fields of plane sheets}
+One infinite sheet: $E=\dfrac{\sigma}{2\varepsilon_0}$ on each side, perpendicular to it. Two parallel
+sheets with $+\sigma$ and $-\sigma$: $E=\dfrac{\sigma}{\varepsilon_0}$ between them, from the positive
+sheet towards the negative, and $E=0$ outside. In general, for sheets of densities $\sigma_1$ and
+$\sigma_2$ (signs included), the field is $(\sigma_1+\sigma_2)/(2\varepsilon_0)$ outside (pointing away
+from the pair on both sides if the sum is positive) and $(\sigma_1-\sigma_2)/(2\varepsilon_0)$ between
+them, pointing from sheet 1 towards sheet 2 if this is positive.
+\end{keybox}
+
+\begin{exbox}{Two unequal sheets}
+Two large parallel sheets carry $\sigma_1=+\SI{4.0}{\micro C/m^2}$ (left) and
+$\sigma_2=-\SI{1.0}{\micro C/m^2}$ (right). Find the field in all three regions.
+
+\stepn{1} \textbf{Each sheet alone.} The left sheet gives $\sigma_1/(2\varepsilon_0)=4.0\times10^{-6}/(1.77\times10^{-11})
+=\SI{2.26e5}{N/C}$, away from it on both sides. The right sheet gives $|\sigma_2|/(2\varepsilon_0)=\SI{0.565e5}{N/C}$,
+\emph{towards} it on both sides.
+
+\stepn{2} \textbf{Add in each region} (taking rightwards as positive).
+Left of both: $-2.26+0.565=\SI{-1.69e5}{N/C}$, that is, \SI{1.69e5}{N/C} to the left.
+Between: $+2.26+0.565=\SI{+2.82e5}{N/C}$, to the right.
+Right of both: $+2.26-0.565=\SI{+1.69e5}{N/C}$, to the right.
+
+\stepn{3} \textbf{Check with the general rule.} Outside: $(\sigma_1+\sigma_2)/(2\varepsilon_0)=3.0\times10^{-6}/1.77\times10^{-11}
+=\SI{1.69e5}{N/C}$, away from the pair on both sides, as the net charge is positive. Between:
+$(\sigma_1-\sigma_2)/(2\varepsilon_0)=5.0\times10^{-6}/1.77\times10^{-11}=\SI{2.82e5}{N/C}$, from left to
+right. Far away the pair looks like one sheet of density $\sigma_1+\sigma_2$, which is what the outside
+value says.
+\ans{\SI{1.69e5}{N/C} left; \SI{2.82e5}{N/C} right; \SI{1.69e5}{N/C} right}
+\end{exbox}
+
+\subsection{A spherical shell}
+
+Spherical symmetry is the most powerful of the three. A thin spherical shell of radius $R$ carries a
+charge $Q$ spread uniformly over it. Rotating the shell about any axis through its centre leaves it
+unchanged, so $\vE$ must be radial and its size can depend only on the distance $r$ from the centre.
+
+\begin{derivbox}{Field of a uniformly charged thin shell}
+Take as the Gaussian surface a sphere of radius $r$, concentric with the shell
+(Figure~\ref{fig:gauss-shell}). On it $\vE$ is radial and of one size, so the flux is $E\cdot4\pi r^2$.
+\stepn{1} \textbf{Outside} ($r>R$): the sphere encloses $Q$, so $E\cdot4\pi r^2=Q/\varepsilon_0$, and
+\[
+E=\frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r^2},
+\]
+exactly as if all the charge were a point at the centre.
+\stepn{2} \textbf{Inside} ($r<R$): the sphere encloses no charge, so $E\cdot4\pi r^2=0$, and
+\[
+E=0
+\]
+everywhere inside the shell, not only at its centre.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{gauss_shell}
+\figcaption{fig:gauss-shell}{Gaussian spheres inside and outside a charged shell. The inner one encloses
+nothing, so the field inside is zero; the outer one encloses $Q$, so outside the shell acts as a point
+charge at its centre.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\tikzfig{gauss_solid}
+\figcaption{fig:gauss-solid}{Inside a uniformly charged solid sphere, a Gaussian sphere of radius $r$
+encloses only the fraction $r^3/R^3$ of the charge; the shells outside it give no field there.}
+\end{minipage}
+\end{figure}
+
+These are the two halves of the shell theorem of \chref{ch:gravitation}, which there needed an
+integration over rings and the potential to prove (Section~\ref{sec:shellproof}). Here they took two lines
+each. The zero inside has the same intuition as for gravity: from a point inside, a narrow double cone cuts
+a small near patch and a large far patch of the shell, whose charges grow as $r^2$ while their fields
+fall as $1/r^2$, so the two cancel exactly.
+
+At the shell itself the field jumps from $0$ to $Q/(4\pi\varepsilon_0R^2)=\sigma/\varepsilon_0$, where
+$\sigma=Q/(4\pi R^2)$: a jump of $\sigma/\varepsilon_0$ across a surface charge, the same as for the sheet,
+where the field changes from $-\sigma/(2\varepsilon_0)$ to $+\sigma/(2\varepsilon_0)$. A real shell has
+some thickness and the field rises smoothly through it; for an idealised zero-thickness shell the field
+\emph{on} the surface is not defined, and a calculation that needs it (such as the force on the shell's own
+charge) uses the average of the two sides, $\sigma/(2\varepsilon_0)$.
+
+\subsection{A uniformly charged solid sphere}
+
+Now fill the sphere: a charge $Q$ spread uniformly through a ball of radius $R$, with volume charge density
+$\rho=Q/\Vol$, where $\Vol=\tfrac43\pi R^3$ is the ball's volume. This models a nucleus (\chref{ch:nucleus}) or any
+insulating ball with charge distributed through it. (A metal ball cannot hold charge in its interior, as
+Section~\ref{sec:conductors-field} shows.)
+
+\begin{derivbox}{Field of a uniformly charged solid sphere}
+Again the field is radial, and a concentric Gaussian sphere of radius $r$ gives flux $E\cdot4\pi r^2$.
+\stepn{1} \textbf{Outside} ($r\ge R$): it encloses all of $Q$, and $E=Q/(4\pi\varepsilon_0r^2)$, the point-charge
+field again.
+\stepn{2} \textbf{Inside} ($r<R$): it encloses only the charge within radius $r$
+(Figure~\ref{fig:gauss-solid}),
+\[
+q_{\text{enc}}=\rho\cdot\tfrac43\pi r^3=Q\,\frac{r^3}{R^3},
+\qquad\text{so}\qquad
+E\cdot4\pi r^2=\frac{Qr^3}{\varepsilon_0R^3}
+\quad\Longrightarrow\quad
+E=\frac{1}{4\pi\varepsilon_0}\,\frac{Qr}{R^3}=\frac{\rho r}{3\varepsilon_0}.
+\]
+\stepn{3} \textbf{Check.} The two forms agree at $r=R$, so the field is continuous at the surface (there is
+no surface charge to make it jump), and the inside field vanishes at the centre, as symmetry demands.
+Dimensions: $\rho r/\varepsilon_0$ has units $(\si{C/m^3})(\si{m})/(\si{C^2.N^{-1}.m^{-2}})=\si{N/C}$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_sphere_graph}
+\figcaption{fig:gauss-spheregraph}{Field against distance for a solid sphere (solid line) and a thin
+shell (dashed inside) of the same charge and radius. Outside they are identical. Inside, the solid
+sphere's field rises linearly from zero to its peak at the surface; the shell's is zero, and jumps at the
+surface. $E_R=Q/(4\pi\varepsilon_0R^2)$.}
+\end{figure}
+
+Figure~\ref{fig:gauss-spheregraph} plots both results. The shape is the same as the gravitational field of
+a uniform planet (\chref{ch:gravitation}, Figure~\ref{fig:gravshell}), and for the same reason: the inside
+field grows as $r$ because the enclosed charge grows as $r^3$ while the area grows as $r^2$.
+
+\begin{exbox}{Where the field is half its maximum}
+A ball of radius $R=\SI{10}{cm}$ carries $Q=\SI{5.0}{nC}$ spread uniformly through it. Find the largest
+field, and the two distances from the centre where the field is half of it.
+
+\stepn{1} \textbf{The peak} is at the surface:
+$E_R=\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{R^2}=\dfrac{(9.0\times10^9)(5.0\times10^{-9})}{(0.10)^2}=\SI{4.5e3}{N/C}$.
+
+\stepn{2} \textbf{Inside}, $E=E_R\,r/R$, so $E=E_R/2$ at $r=R/2=\SI{5.0}{cm}$.
+
+\stepn{3} \textbf{Outside}, $E=E_R\,R^2/r^2$, so $E=E_R/2$ at $r=\sqrt2\,R=\SI{14.1}{cm}$.
+
+The field halves going in by half a radius, but going out by only $0.41R$: the two sides of the peak obey
+different laws, and any question about ``the field at distance $r$'' starts by asking which side $r$ is
+on. \ans{\SI{4.5e3}{N/C}; \SI{5.0}{cm} and \SI{14.1}{cm}}
+\end{exbox}
+
+\subsection{Thick shells and non-uniform densities}
+
+The same Gaussian sphere handles any \emph{spherically symmetric} distribution, uniform or not: only the
+enclosed charge needs to be worked out. Two cases cover the examination variations.
+
+\begin{derivbox}{A thick shell}
+Charge of uniform density $\rho$ fills the region between radii $a$ and $b$. A concentric Gaussian sphere of
+radius $r$ gives:
+\stepn{1} for $r<a$: no charge enclosed, $E=0$ (the hollow is field-free, like the inside of a thin shell);
+\stepn{2} for $a<r<b$: $q_{\text{enc}}=\rho\cdot\tfrac43\pi(r^3-a^3)$, so
+$E=\dfrac{\rho\,(r^3-a^3)}{3\varepsilon_0r^2}$;
+\stepn{3} for $r>b$: $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$ with $Q=\tfrac43\pi\rho\,(b^3-a^3)$.
+\stepn{4} \textbf{Checks.} Setting $a=0$ in step 2 recovers the solid sphere's $\rho r/(3\varepsilon_0)$;
+steps 2 and 3 agree at $r=b$. Figure~\ref{fig:gauss-thickshell} plots the result for $b=2a$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_thick_shell}
+\figcaption{fig:gauss-thickshell}{A thick shell (shaded, $a<r<b$) and its field for $b=2a$. Zero in
+the hollow, rising through the material as more charge is enclosed (not linearly: the curve bends over),
+then falling as $1/r^2$ outside. The field is continuous everywhere because there is no surface charge.}
+\end{figure}
+
+\begin{exbox}{A density that grows with radius}
+A sphere of radius $R$ has charge density $\rho=\rho_0\,r/R$, zero at the centre and $\rho_0$ at the
+surface. Find its total charge and the field inside.
+
+\stepn{1} \textbf{Enclosed charge by shells.} The density is constant over a thin shell of radius $r'$
+and thickness $dr'$, whose volume is $4\pi r'^2\,dr'$. So
+\[
+q_{\text{enc}}(r)=\int_0^r\rho_0\frac{r'}{R}\,4\pi r'^2\,dr'=\frac{4\pi\rho_0}{R}\cdot\frac{r^4}{4}=\frac{\pi\rho_0r^4}{R},
+\qquad Q=q_{\text{enc}}(R)=\pi\rho_0R^3.
+\]
+\stepn{2} \textbf{Field.} $E\cdot4\pi r^2=\pi\rho_0r^4/(\varepsilon_0R)$, so
+\[
+E=\frac{\rho_0r^2}{4\varepsilon_0R}=\frac{1}{4\pi\varepsilon_0}\,\frac{Qr^2}{R^4}\qquad(r\le R).
+\]
+\stepn{3} \textbf{Check and compare.} At $r=R$ this gives $Q/(4\pi\varepsilon_0R^2)$, matching the outside
+field. Inside, $E$ grows as $r^2$ rather than $r$ (Figure~\ref{fig:gauss-rhor}): with the charge pushed
+outwards, less of it is enclosed at small $r$ than in a uniform sphere of the same total charge.
+\ans{$Q=\pi\rho_0R^3$; $E=\rho_0r^2/(4\varepsilon_0R)$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_rho_r}
+\figcaption{fig:gauss-rhor}{Two spheres with the same total charge $Q$: uniform density (dashed) and
+density growing as $r$ (solid). Outside, Gauss's law cannot tell them apart. Inside, the field of the
+second rises more slowly at first, as $r^2$, because less charge sits near the centre.}
+\end{figure}
+
+\subsection{When Gauss's law is true but useless}
+
+Gauss's law holds for every closed surface around every distribution, so it is tempting to use it
+everywhere. Figure~\ref{fig:gauss-useless} shows why that fails. For a finite rod, the computed field on a
+closed cylinder around it changes in size and direction from point to point: near the ends it leans
+outwards and weakens. The flux is still $q_{\text{enc}}/\varepsilon_0$, but the integral can no longer be
+written as $E$ times an area, so it cannot be solved for $E$. The same is true for a cube of charge, a
+finite plate, or a charge placed off-centre in a sphere. Gauss's law gives the field in a line only when
+the charge distribution has a symmetry (line, plane or point) that fixes the direction of $\vE$ and makes
+$E$ constant over a surface; otherwise the field must be found by the integration of
+\chref{ch:efield}, or numerically.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_useless}
+\figcaption{fig:gauss-useless}{(a) The computed field of a finite rod on a closed cylinder: different in
+size and direction over the surface, so no single $E$ can be taken out of the flux integral. (b) A
+dipole inside a sphere: the enclosed charge, and so the flux, is zero, yet the field on the sphere is
+nowhere zero.}
+\end{figure}
+
+\begin{trapbox}{Zero enclosed charge does not mean zero field}
+For the sphere around a dipole in Figure~\ref{fig:gauss-useless}(b), $q_{\text{enc}}=0$ and so
+$\oiint\vE\cdot d\A=0$. That is all Gauss's law says. Concluding $E=0$ on the surface is a step that needs
+symmetry, and here there is none: field lines leave through one side and return through the other.
+Concluding $E=0$ inside a charged shell is legitimate only because spherical symmetry makes $E$ the same
+over the Gaussian sphere.
+\end{trapbox}
+
+\section{Conductors in Electrostatic Equilibrium}\label{sec:conductors-field}
+
+Metals are everywhere in electrical apparatus, and they behave in a way insulators do not: they contain
+electrons free to move through the whole body (Section~\ref{sec:charge-props}). Gauss's law, combined with
+that one fact, predicts four properties of any conductor whose charges have stopped moving, a state
+called \emph{electrostatic equilibrium}. They are the foundation for capacitors, for shielding, and for the
+potential arguments of \chref{ch:potential}.
+
+\subsection{The field inside is zero}
+
+Suppose there were a field inside the metal. The free electrons there would feel a force $-e\vE$ and move;
+the conductor would not be in equilibrium. So in equilibrium,
+\[
+\vE=0\quad\text{everywhere inside the material of a conductor.}
+\]
+This is not an assumption about how strong the applied field is. Put an uncharged metal sphere into a
+uniform field (Figure~\ref{fig:gauss-condfield}). Electrons drift against the field and pile up on the side
+where the field arrives, leaving positive ions uncovered on the other side. These induced charges produce
+their own field, opposite to the applied one inside the metal, and the drift continues until the two cancel
+exactly. Outside, the induced charges bend the field lines so that they meet the surface at right angles.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_conductor_field}
+\figcaption{fig:gauss-condfield}{An uncharged conducting sphere in a uniform field, with field lines
+computed from the exact solution. The induced charges (negative on the left, positive on the right, net
+zero) cancel the field inside, and the lines outside bend to meet the surface at right angles. A hollow
+metal sphere gives exactly the same picture outside, with no field in its cavity.}
+\end{figure}
+
+\begin{remarkbox}{How fast does a conductor reach equilibrium?}
+A simple estimate treats the metal as obeying Ohm's law (\chref{ch:current}): any charge placed inside it
+then decays exponentially, with a time constant equal to $\varepsilon_0$ multiplied by the metal's
+resistivity. For copper, with resistivity \SI{1.7e-8}{\ohm.m}, this gives
+$8.85\times10^{-12}\times1.7\times10^{-8}\approx\SI{1.5e-19}{s}$. That is too short to be taken literally:
+the electrons have inertia, so the displaced charge overshoots and sloshes back and forth (about $10^{16}$
+times a second), and the sloshing dies away in a few times the interval between an electron's collisions,
+about \SI{e-14}{s}. Either way the rearrangement is, for any purpose in this book, instantaneous. In a poor
+conductor such as damp wood the same estimate gives microseconds or longer, and in a good insulator such as
+amber or dry glass, anything from seconds to days: that is why insulators can hold charge in place.
+\end{remarkbox}
+
+\subsection{Excess charge lives on the surface}
+
+Take a Gaussian surface lying wholly inside the material of a charged conductor, as close to its surface as
+you please. On it $\vE=0$, so the flux is zero and the enclosed charge is zero. This holds for every such
+surface, so there can be no net charge anywhere inside the material: any excess charge given to a conductor
+sits on its outer surface (within an atomic layer or so). The free electrons repel one another and spread
+as far apart as the metal allows.
+
+\subsection{Just outside, the field is perpendicular and equal to \texorpdfstring{$\sigma/\varepsilon_0$}{sigma/epsilon0}}
+
+At the surface the field must be perpendicular to the metal: a component along the surface would push the
+surface charges along it, and they would move. Its size follows from a pillbox.
+
+\begin{derivbox}{The field just outside a conductor}
+Let the surface carry charge density $\sigma$ at some point (it generally varies over the surface). Take a
+small pillbox of cap area $A$ straddling the surface, one cap just outside, one just inside the metal
+(Figure~\ref{fig:gauss-condsurface}a).
+\stepn{1} \textbf{Flux.} Inside cap: $\vE=0$, no flux. Side: outside the metal $\vE$ is perpendicular to the
+surface and so parallel to the side, inside it is zero, so no flux. Outside cap: $EA$.
+\stepn{2} \textbf{Charge.} $q_{\text{enc}}=\sigma A$.
+\stepn{3} \textbf{Solve.} $EA=\sigma A/\varepsilon_0$:
+\[
+E=\frac{\sigma}{\varepsilon_0},\qquad\text{perpendicular to the surface, outwards if }\sigma>0.
+\]
+``Just outside'' means at a distance small compared with the surface's radius of curvature and the scale over
+which $\sigma$ changes, but large compared with the spacing of atoms.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_cond_surface}
+\figcaption{fig:gauss-condsurface}{The same pillbox at (a) a conductor's surface and (b) an isolated
+sheet with the same $\sigma$. In (a) the field inside the metal is zero, so all the flux leaves through one
+cap and $E=\sigma/\varepsilon_0$; in (b) it divides between two caps and $E=\sigma/2\varepsilon_0$.}
+\end{figure}
+
+\begin{trapbox}{\texorpdfstring{$\sigma/\varepsilon_0$}{sigma/epsilon0} at a conductor, \texorpdfstring{$\sigma/2\varepsilon_0$}{sigma/2epsilon0} beside a sheet}
+These are not in conflict. Near any point of a conductor's surface, the small patch of charge right there
+produces $\sigma/(2\varepsilon_0)$ on each side, like a sheet. The rest of the conductor's charge produces a
+second $\sigma/(2\varepsilon_0)$, pointing outwards on both sides of the patch. Inside, the two cancel
+(that is what equilibrium arranges); outside, they add to $\sigma/\varepsilon_0$. A lone sheet has no ``rest
+of the conductor'', so it gives only $\sigma/(2\varepsilon_0)$. Ask which situation the problem describes
+before writing either formula. (The same split gives the outward force per unit area on a conductor's
+surface charge: the patch is pushed only by the field of the \emph{rest}, $\sigma/(2\varepsilon_0)$, so
+the force per unit area is $\sigma^2/(2\varepsilon_0)$, not $\sigma^2/\varepsilon_0$.)
+\end{trapbox}
+
+\begin{exbox}{How much charge can a sphere hold in air?}
+Air stops insulating and sparks when the field in it exceeds about \SI{3e6}{N/C}. What is the largest
+charge a metal sphere of radius \SI{15}{cm} can hold in air, and what is the surface charge density then?
+
+\stepn{1} \textbf{The field at the surface.} The charge spreads uniformly over the sphere (by symmetry), so
+$\sigma=Q/(4\pi R^2)$ and just outside $E=\sigma/\varepsilon_0=Q/(4\pi\varepsilon_0R^2)$, which is the
+shell result again, as it must be.
+
+\stepn{2} \textbf{The limit.} Setting $E=\SI{3e6}{N/C}$:
+$Q_{\max}=4\pi\varepsilon_0R^2E=\dfrac{(0.15)^2(3\times10^6)}{9.0\times10^9}=\SI{7.5e-6}{C}$, and
+$\sigma=\varepsilon_0E=(8.85\times10^{-12})(3\times10^{6})=\SI{2.7e-5}{C/m^2}$.
+
+\stepn{3} \textbf{Read it.} Only about \SI{8}{\micro C}, a tiny charge by the standard of a coulomb. The
+limit grows as $R^2$, which is why the domes of high-voltage machines are large and smooth;
+\chref{ch:potential} takes this up for sharp points, where the field is far stronger for the same charge.
+\ans{\SI{7.5}{\micro C}; \SI{2.7e-5}{C/m^2}}
+\end{exbox}
+
+\subsection{Cavities and electrostatic shielding}
+
+Now hollow the conductor out. Suppose first the cavity is empty. A Gaussian surface inside the metal,
+surrounding the cavity, has $\vE=0$ on it, so the net charge on the cavity wall is zero. Could the wall
+carry $+$ charge in one place and an equal $-$ charge in another? Then a field line would run across the
+cavity from the $+$ patch to the $-$ patch. Follow it across the cavity and return through the metal, where
+$\vE=0$: the electric force would do positive work on a charge carried round this closed path, which is
+impossible, because the electrostatic field is conservative (a fact proved in \chref{ch:potential} and taken
+here as given). So the wall carries no charge anywhere and the empty cavity has no field in it at all,
+whatever the charges and fields outside.
+
+\begin{keybox}{Conductors in electrostatic equilibrium}
+\begin{enumerate}[itemsep=1pt]
+\item $\vE=0$ everywhere inside the material.
+\item Any net charge lies on the surface.
+\item Just outside, $\vE$ is perpendicular to the surface, with $E=\sigma/\varepsilon_0$.
+\item An empty cavity inside a conductor has $\vE=0$ and no charge on its walls, whatever is outside.
+\end{enumerate}
+\end{keybox}
+
+The fourth property is \textbf{electrostatic shielding}: a closed metal box screens its inside from
+external static fields.
+
+\begin{remarkbox}{Faraday cages, cars and lightning}
+Michael Faraday demonstrated shielding in 1836 by sitting inside a large metal-foil-covered room while
+sparks from a powerful generator struck its outside; his electroscopes inside showed nothing. The same
+principle protects sensitive measurements (screened rooms), signals (the braided outer conductor of a coaxial
+cable) and people. A car's metal body carries the current of a lightning strike round its occupants, which is
+why a closed car is a relatively safe place in a thunderstorm. (Not, as often said, because of its rubber
+tyres: an arc that has crossed a kilometre of air is not stopped by a centimetre of rubber.)
+
+\smallskip
+The model has limits. A lightning strike is not static, but its currents still flow mainly in the outer
+skin. A mesh shields as well as a solid wall only if its holes are much smaller than the wavelength of any
+changing field: the metal grid in a microwave oven's door, with holes of a few millimetres, stops waves
+\SI{12}{cm} long but lets light through. And thin metal does not screen steady or slowly changing magnetic fields, which is a different matter.
+\end{remarkbox}
+
+\subsection{A charge inside a cavity}
+
+Finally, put a charge $+q$ inside the cavity of a conductor that carries net charge $Q$
+(Figure~\ref{fig:gauss-cavity}). A Gaussian surface in the metal again has $\vE=0$ on it and encloses zero
+net charge, so the cavity wall must carry $-q$, induced by the charge inside. Charge is conserved, so the
+outer surface carries the rest: $Q+q$. The induced $-q$ crowds onto the part of the wall nearest the
+charge; the field lines in the cavity run from $q$ to the wall and meet it at right angles. On the outer
+surface, by contrast, the charge arranges itself exactly as it would if the cavity and its charge were
+absent and the conductor simply carried $Q+q$; for a spherical outer surface that means uniformly, wherever
+$q$ sits in the cavity.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_cavity}
+\figcaption{fig:gauss-cavity}{A charge $+q$ off-centre in a cavity in a neutral conducting sphere, with the
+field lines in the cavity computed. The cavity wall acquires $-q$, crowded nearest the charge; the outer
+surface acquires $+q$ spread uniformly, so outside the field is radial, as if $q$ sat at the centre. The
+metal hides \emph{where} $q$ is, but not \emph{that} it is there.}
+\end{figure}
+
+\begin{exbox}{Charges on a hollow conductor}
+A hollow conducting sphere carries net charge $+\SI{5.0}{nC}$. A charge of $-\SI{2.0}{nC}$ is placed inside
+its cavity, not touching the walls. Find the charge on the inner and outer surfaces, and the field
+\SI{50}{cm} from the centre (outside the sphere). What changes if the inner charge then touches the wall?
+
+\stepn{1} \textbf{Inner wall.} A Gaussian surface in the metal encloses zero net charge, so the inner wall
+carries $+\SI{2.0}{nC}$, cancelling the charge in the cavity.
+
+\stepn{2} \textbf{Outer surface.} The conductor's total is $+\SI{5.0}{nC}$, of which $+\SI{2.0}{nC}$ is on the
+inner wall, so the outer surface carries $+\SI{3.0}{nC}$, spread uniformly.
+
+\stepn{3} \textbf{Field outside.} A Gaussian sphere of radius \SI{0.50}{m} encloses $-2.0+5.0=+\SI{3.0}{nC}$:
+$E=(9.0\times10^9)(3.0\times10^{-9})/(0.50)^2=\SI{108}{N/C}$, radially outwards.
+
+\stepn{4} \textbf{Touching.} The $-\SI{2.0}{nC}$ joins the conductor and neutralises the $+\SI{2.0}{nC}$ on
+the inner wall. The outer surface still carries $+\SI{3.0}{nC}$ and nothing outside changes. Touching the
+inside of a hollow conductor transfers \emph{all} of a body's charge to it, the principle of Faraday's
+ice-pail experiment (charge lowered into a metal can and touched to its inside gives the can all of it) and of the Van de Graaff generator (\chref{ch:potential}).
+\ans{$+2.0$ and $+\SI{3.0}{nC}$; \SI{108}{N/C}; nothing outside}
+\end{exbox}
+
+\begin{trapbox}{Shielding works one way}
+A closed conductor screens its cavity from charges outside. It does \emph{not} screen the outside from a
+charge inside: the outer surface acquires $+q$ and the field outside is that of $q$. Only if the conductor is
+connected to the Earth (earthed, Section~\ref{sec:charge-props}; \chref{ch:potential} returns to it) does the outer charge drain away, and then the
+outside is screened too.
+\end{trapbox}
+
+\section{The Parallel with Gravitation}\label{sec:gauss-gravity}
+
+Everything in this chapter rested on the field of a point source falling as $1/r^2$, and Newton's gravity
+does that too. The gravitational field of a mass $M$ is $\vc{E}_g=-GM\uhat{r}/r^2$ (\chref{ch:gravitation},
+Section~\ref{sec:field}), which is Coulomb's field with $q/(4\pi\varepsilon_0)$ replaced by $-GM$. Every step of
+the derivation of Gauss's law goes through unchanged, giving
+\[
+\oiint\vc{E}_g\cdot d\A=-4\pi G\,M_{\text{enc}} .
+\]
+
+\begin{remarkbox}{Gauss's law for gravity}
+The minus sign says that gravitational field lines point inwards, ending on masses, because mass attracts
+mass. There is no negative mass, so there is no gravitational shielding: nothing can cancel gravity inside
+a box as induced charges cancel an electric field inside a conductor. With this law the shell theorem of
+\chref{ch:gravitation} takes two lines: a Gaussian sphere outside a spherical planet gives $E_g=GM/r^2$, as if
+the mass were at the centre; inside a hollow shell it gives $E_g=0$; inside a uniform planet it gives
+$E_g=GMr/R^3$, the linear rise of Figure~\ref{fig:gravshell}. These are the results for the solid sphere
+in Figure~\ref{fig:gauss-spheregraph}, with $Q/(4\pi\varepsilon_0)$ replaced by $GM$.
+\end{remarkbox}
+
+\section{Summary}\label{sec:summary-gauss}
+
+The electric flux through a surface measures how much field passes through it, counting only the
+perpendicular part, with a sign. Gauss's law says that the flux out of any closed surface equals the enclosed
+charge divided by $\varepsilon_0$; it follows from the inverse-square law and superposition, and it is always
+true. It gives the field only when symmetry (a line, a plane or a point) lets $E$ be taken out of the flux
+integral. Inside a conductor in equilibrium the field is zero, excess charge lives on the surface, and just
+outside the field is $\sigma/\varepsilon_0$, perpendicular to the surface. \chref{ch:potential} describes the same
+field by a scalar, the potential, and recasts these conductor facts in terms of equipotentials.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.45}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Result\\
+\midrule
+Flux                         & $\Phi_E=\int\vE\cdot d\A$; uniform field, flat surface: $EA\cos\theta$\\[3pt]
+Gauss's law                  & $\oiint\vE\cdot d\A=q_{\text{enc}}/\varepsilon_0$\\[3pt]
+Infinite line                & $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$, radial\\[5pt]
+Infinite sheet               & $E=\dfrac{\sigma}{2\varepsilon_0}$, independent of distance\\[5pt]
+Sheets $\pm\sigma$           & $\sigma/\varepsilon_0$ between, $0$ outside\\[3pt]
+Thin shell                   & $0$ inside; $\dfrac{Q}{4\pi\varepsilon_0r^2}$ outside\\[5pt]
+Solid sphere (uniform)       & $\dfrac{Qr}{4\pi\varepsilon_0R^3}=\dfrac{\rho r}{3\varepsilon_0}$ inside; $\dfrac{Q}{4\pi\varepsilon_0r^2}$ outside\\[5pt]
+Conductor                    & $E=0$ inside; $E=\sigma/\varepsilon_0$ just outside, perpendicular\\[3pt]
+Charge $q$ in a cavity       & $-q$ on the cavity wall; outer surface gets the rest\\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+\medskip
+\textbf{Three questions that settle most problems.}
+\emph{(1)} Is the surface closed, and what charge is inside it? That fixes the flux.
+\emph{(2)} Is there a symmetry that makes $E$ constant over the surface? If not, Gauss's law will not give $E$.
+\emph{(3)} Is the point inside or outside the charge distribution, or inside a conductor? Each region obeys
+its own law.
+
+\section{Problem Types}\label{sec:types-gauss}
+
+Eight problem types cover the Gauss's-law questions examiners set: flux through cubes and curved surfaces,
+the three symmetric fields and their combinations, field inside and outside spheres, conductor surfaces, and
+induced charges.
+
+\archq{Flux through a face of a cube}
+{``A charge sits at the centre (or a corner, or the middle of an edge or a face) of a cube; find the flux through the cube or
+one face.''}
+{Total flux $q/\varepsilon_0$ through a closed surface around $q$, then symmetry: $q/6\varepsilon_0$ per face for
+a charge at the centre. For a corner, build a cube of twice the side around it: $q/8\varepsilon_0$ through the
+small cube, $q/24\varepsilon_0$ through each of its three far faces, zero through the three faces touching the
+charge.}
+{Applying $q/6\varepsilon_0$ per face when the charge is not at the centre.}
+{A point charge $q$ is placed at the midpoint of one edge of a cube. The total electric flux out of the cube is:}
+{$\dfrac{q}{4\varepsilon_0}$}{$\dfrac{q}{8\varepsilon_0}$}{$\dfrac{q}{2\varepsilon_0}$}{$\dfrac{q}{6\varepsilon_0}$\archans{A}{Four
+identical cubes fit round the edge and together enclose the charge, so they share $q/\varepsilon_0$ equally: $q/4\varepsilon_0$
+each. (B) is the answer for a charge at a corner, shared by eight cubes; (C) is for a charge at the centre of a face, shared by
+two; (D) divides by the six faces, as if the charge were at the centre.}}
+
+\archq{Flux of a uniform field through a closed or curved surface}
+{``A uniform field passes through a hemisphere, cone or cylinder; find the flux.''}
+{A closed surface in a uniform field (no charge inside) has zero net flux. For an open surface, use any
+surface with the same rim: the flux equals $E$ times the area projected perpendicular to $\vE$.}
+{Using the curved area ($2\pi R^2$ for a hemisphere, $\pi R\ell$ for a half-cylinder) instead of the projected area.}
+{A half-cylinder (a cylinder of radius $R$ and length $\ell$ cut in two along its axis) sits in a uniform field $\vE$
+perpendicular both to its axis and to its flat cut face. The magnitude of the flux through the curved surface is:}
+{$\pi R\ell E$}{$2R\ell E$}{$2\pi R\ell E$}{zero\archans{B}{The curved surface, the flat rectangle of the cut and the
+two half-disc ends form a closed surface with no charge inside. No flux crosses the ends, which are parallel to $\vE$, so the
+curved surface carries the same flux as the rectangle, of area $2R\ell$ facing the field: $2R\ell E$ (the hemisphere of
+Example~\ref{ex:gauss-hemisphere} works the same way). (A) uses the curved area, which overcounts the tilted parts; (C) uses
+the area of the whole cylinder; (D) is the flux through the \emph{closed} surface.}}
+
+\archq{Scaling of the line-charge field}
+{``How does the field of a long wire change with distance or with its charge density?''}
+{$E=\lambda/(2\pi\varepsilon_0r)$: proportional to $\lambda$, inversely proportional to $r$ (not $r^2$).}
+{Using the point-charge $1/r^2$ for a line.}
+{The field \SI{2}{cm} from a long uniformly charged wire is $E$. The charge per unit length is doubled. The field \SI{6}{cm}
+from the wire is now:}
+{$2E/9$}{$2E/\sqrt3$}{$2E/3$}{$6E$\archans{C}{$E\propto\lambda/r$: doubling $\lambda$ doubles it and tripling $r$ divides it by
+$3$. (A) uses the point-charge $1/r^2$; (B) uses $1/\sqrt r$; (D) inverts the dependence on $r$.}}
+
+\archq{Two parallel sheets}
+{``Two large plates carry charge densities $\sigma_1$ and $\sigma_2$; find the field between or outside.''}
+{Superpose the two sheet fields, each $\sigma/2\varepsilon_0$ on both sides of its own sheet. Between:
+$(\sigma_1-\sigma_2)/2\varepsilon_0$; outside: $(\sigma_1+\sigma_2)/2\varepsilon_0$.}
+{Writing $\sigma/\varepsilon_0$ for each sheet, or forgetting that one sheet's field also points outwards on the far
+side of the other.}
+{Two large parallel plates carry surface charge densities $+\sigma$ and $+3\sigma$. The magnitude of the field
+between them is:}
+{$4\sigma/\varepsilon_0$}{$2\sigma/\varepsilon_0$}{$3\sigma/2\varepsilon_0$}{$\sigma/\varepsilon_0$\archans{D}{Between the
+plates the two fields point in opposite directions: $(3\sigma-\sigma)/2\varepsilon_0=\sigma/\varepsilon_0$. (B) is the
+field outside, $(3\sigma+\sigma)/2\varepsilon_0$; (A) adds the two as if each were $\sigma/\varepsilon_0$ and in the
+same direction; (C) keeps only the larger sheet's field.}}
+
+\archq{Inside and outside a charged sphere}
+{``Find the field at a given distance from the centre of a uniformly charged ball or shell.''}
+{Gaussian sphere. Outside: $Q/(4\pi\varepsilon_0r^2)$ for any spherical distribution. Inside a shell: zero. Inside a
+uniform ball: $Qr/(4\pi\varepsilon_0R^3)$, linear in $r$.}
+{Using $1/r^2$ inside the ball, or $r$ outside it.}
+{A uniformly charged non-conducting sphere of radius $R$ has field $E_0$ at its surface. The field at $r=R/2$ and
+at $r=2R$ is, respectively:}
+{$E_0/4$ and $E_0/4$}{$E_0/2$ and $E_0/4$}{$2E_0$ and $E_0/4$}{$E_0/2$ and $E_0/2$\archans{B}{Inside $E\propto r$,
+so $E_0/2$ at $R/2$; outside $E\propto1/r^2$, so $E_0/4$ at $2R$. (A) uses $1/r^2$ inside as well; (C) inverts
+the inside law; (D) uses the linear law outside.}}
+
+\archq{The field at a conductor's surface}
+{``A conductor (or a charged plate that is a conductor) has surface density $\sigma$; find the field just outside.''}
+{At a conductor, $E=\sigma/\varepsilon_0$ (the inside field is zero, so all the flux leaves one way). For an isolated thin
+non-conducting sheet, $\sigma/2\varepsilon_0$.}
+{Writing $\sigma/2\varepsilon_0$ for a conductor by analogy with a sheet.}
+{A large conducting plate carries surface charge density $\sigma$ on each of its two faces. The field just outside
+one face is:}
+{$\sigma/2\varepsilon_0$}{$2\sigma/\varepsilon_0$}{$\sigma/\varepsilon_0$}{zero\archans{C}{For a conductor $E=\sigma/\varepsilon_0$ just outside,
+where $\sigma$ is the density on that face. Equivalently, the plate is two sheets of $\sigma$ each, which add to
+$2\sigma/2\varepsilon_0$ outside. (A) treats it as a single thin sheet; (B) uses the total density $2\sigma$ in the
+conductor formula; (D) is the field inside the metal, not outside it.}}
+
+\archq{Induced charges with a charge in a cavity}
+{``A charge is placed inside a cavity in a conductor; find the charges on the inner and outer surfaces.''}
+{A Gaussian surface in the metal encloses zero charge, so the inner wall carries $-q$; conservation puts the rest
+of the conductor's charge (its net $Q$ plus $q$) on the outer surface.}
+{Thinking the outer surface carries only $Q$, or that the conductor hides the charge from the outside.}
+{A neutral conducting spherical shell has a charge $+q$ placed off-centre inside its cavity. The charge on the outer
+surface is:}
+{zero}{$-q$, spread uniformly}{$+q$, crowded on the side nearer the charge}{$+q$, spread uniformly\archans{D}{The inner
+wall acquires $-q$ and, since the shell is neutral, the outer surface $+q$. The metal screens the outer surface from
+the position of the charge, so for a spherical shell the outer charge is uniform. (C) wrongly lets the charge's
+position show through; (A) forgets conservation; (B) gives the outer surface the inner wall's charge.}}
+
+\archq{What Gauss's law does and does not say}
+{A statement about flux, enclosed charge and field to be judged true or false.}
+{The flux depends only on the enclosed charge; the field depends on all charges; $E$ can be extracted only with
+symmetry.}
+{Concluding $E=0$ wherever $q_{\text{enc}}=0$.}
+{A closed surface encloses an electric dipole, and a point charge sits outside the surface. Which statement is
+correct?}
+{The flux through the surface is zero, but the field on it is not zero}{The field on the surface is zero
+everywhere}{The flux depends on the position of the outside charge}{The flux is $q/\varepsilon_0$, where $q$ is the
+dipole's positive charge\archans{A}{The enclosed charge is $+q-q=0$, so the flux is zero; the dipole and the
+outside charge both still produce a field on the surface. (B) confuses zero flux with zero field; (C) forgets that
+outside charges contribute no net flux; (D) counts only one of the dipole's charges.}}
+
+\section{Practice Problems}\label{sec:practice-gauss}
+
+The problems run from routine to JEE Advanced standard. Use $\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$ and
+$1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$. Answers, with brief working, follow the list.
+
+\begin{enumerate}[itemsep=3pt]
+\item A flat square of side \SI{20}{cm} lies in a uniform field of \SI{500}{N/C}, its normal at $60^\circ$ to the
+      field. Find the flux through it.
+\item A uniform field $\vE=(3.0\,\ihat+4.0\,\jhat)\times10^3$\,\si{N/C} passes through a square of side \SI{10}{cm}
+      lying in the $yz$-plane. Find the flux. What is the flux through a closed cube of that side placed in the field?
+\item A point charge of \SI{8.85}{nC} sits at the centre of a cube. Find the flux through the cube and through one face.
+      What changes if the charge is moved off-centre but stays inside?
+\item A charge $q$ sits at the centre of one face of a cube (on the face). Find the flux through the cube.
+\item The net flux out of a closed surface is \SI{-4.5e3}{N.m^2/C}. What charge does it enclose?
+\item A long thin wire carries \SI{5.0}{nC/m}. At what distance is the field \SI{450}{N/C}?
+\item A long cylinder of radius $R$ carries charge with uniform volume density $\rho$. Find the field at distance $r$
+      from its axis, inside and outside.
+\item A coaxial cable has an inner wire of radius $a$ with charge $+\lambda$ per unit length and a thin outer
+      conducting tube of radius $b$ with $-\lambda$ per unit length. Find the field for $r<a$, $a<r<b$ and $r>b$.
+\item Three large parallel sheets carry $+\sigma$, $-2\sigma$ and $+\sigma$, in that order. Find the field in the four
+      regions.
+\item A thin spherical shell of radius \SI{20}{cm} carries \SI{4.0}{nC}. Find the field at $r=\SI{10}{cm}$, \SI{20.1}{cm}
+      and \SI{40}{cm}.
+\item An insulating sphere of radius $R$ has uniform charge density $\rho$. At what two distances from the centre is the
+      field one third of its surface value?
+\item A sphere of radius $R$ has charge density $\rho=\rho_0R/r$ for $r\le R$ ($\rho_0$ a constant, the density at the
+      surface). Show that the field inside is the same at every radius, and find it.
+\item A conducting sphere of radius \SI{10}{cm} has a field of \SI{1.8e4}{N/C} just outside its surface, pointing
+      inwards. Find its charge and surface charge density.
+\item A point charge $+q$ is at the centre of a neutral conducting shell of inner radius $a$ and outer radius $b$. Find
+      the field in all three regions and the surface densities on the inner and outer surfaces.
+\item A uniformly charged ball of radius $R$ has a spherical cavity of radius $R/2$ cut out of it, the cavity's centre at
+      distance $R/2$ from the ball's centre. Show that the field everywhere inside the cavity is uniform, and find it
+      (treat the cavity as the ball plus a smaller ball of density $-\rho$).
+\item The Earth carries a surface field of about \SI{130}{N/C} directed downwards in fine weather. Treating the Earth as a
+      conducting sphere of radius \SI{6.37e6}{m}, estimate its charge, with sign.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $\Phi=EA\cos\theta=500\times0.040\times0.5=\SI{10}{N.m^2/C}$.
+\item The square's normal is $\ihat$, so only $E_x$ crosses: $\Phi=3.0\times10^3\times0.010=\SI{30}{N.m^2/C}$ (taking the
+      normal along $+\ihat$). Through the closed cube: zero, as there is no charge inside.
+\item $q/\varepsilon_0=8.85\times10^{-9}/8.85\times10^{-12}=\SI{1000}{N.m^2/C}$ through the cube, \SI{167}{N.m^2/C} per face.
+      Off-centre the total is unchanged, but the faces no longer share it equally.
+\item Place an identical cube on the other side of that face: the two cubes enclose $q$ at the centre of their common
+      face, symmetrically, so each takes half: $q/(2\varepsilon_0)$.
+\item $q=\varepsilon_0\Phi=8.85\times10^{-12}\times(-4.5\times10^3)=\SI{-4.0e-8}{C}=\SI{-40}{nC}$.
+\item $r=\lambda/(2\pi\varepsilon_0E)=2\times9.0\times10^9\times5.0\times10^{-9}/450=\SI{0.20}{m}$.
+\item Coaxial Gaussian cylinder of radius $r$, length $\ell$. Inside: $E\cdot2\pi r\ell=\rho\pi r^2\ell/\varepsilon_0$, so
+      $E=\rho r/(2\varepsilon_0)$. Outside: $E=\rho R^2/(2\varepsilon_0r)$, which is $\lambda/(2\pi\varepsilon_0r)$ with
+      $\lambda=\rho\pi R^2$.
+\item $r<a$: zero if the wire is a conductor (its charge is on its surface). $a<r<b$: $E=\lambda/(2\pi\varepsilon_0r)$, outwards.
+      $r>b$: zero, since the enclosed charge per length is $\lambda-\lambda=0$. The field is confined between the conductors.
+\item Each sheet gives $\sigma/2\varepsilon_0$ per unit $\sigma$. Left of all three: net charge zero, $E=0$. Between the first two:
+      $(\sigma+2\sigma-\sigma)/2\varepsilon_0=\sigma/\varepsilon_0$, pointing from the first sheet towards the middle one. Between the
+      second and third: $\sigma/\varepsilon_0$, pointing from the third sheet towards the middle one. Right of all three: zero.
+\item Inside: $0$. At \SI{20.1}{cm}: $9.0\times10^9\times4.0\times10^{-9}/0.201^2=\SI{891}{N/C}$ (just outside, close to
+      $\sigma/\varepsilon_0=\SI{900}{N/C}$). At \SI{40}{cm}: \SI{225}{N/C}.
+\item Inside $E=E_R\,r/R$: $r=R/3$. Outside $E=E_R\,R^2/r^2$: $r=\sqrt3\,R\approx1.73R$.
+\item $q_{\text{enc}}=\int_0^r(\rho_0R/r')4\pi r'^2dr'=2\pi\rho_0Rr^2$, so $E\cdot4\pi r^2=2\pi\rho_0Rr^2/\varepsilon_0$ and
+      $E=\rho_0R/(2\varepsilon_0)$, the same at every $r$ inside.
+\item $Q=4\pi\varepsilon_0R^2E=(0.10)^2\times1.8\times10^4/9.0\times10^9=\SI{2.0e-8}{C}$, negative since the field points inwards:
+      $Q=-\SI{20}{nC}$. $\sigma=\varepsilon_0E=-\SI{1.6e-7}{C/m^2}$.
+\item $r<a$: $q/(4\pi\varepsilon_0r^2)$. $a<r<b$ (metal): $0$. $r>b$: $q/(4\pi\varepsilon_0r^2)$. Inner surface: $-q$, so
+      $\sigma_a=-q/(4\pi a^2)$; outer: $+q$, $\sigma_b=+q/(4\pi b^2)$.
+\item Inside a uniform ball the field is $\vE=\rho\vr/(3\varepsilon_0)$, with $\vr$ measured from its centre. At a point in the
+      cavity, with $\vr$ from the ball's centre and $\vr'$ from the cavity's, the total is
+      $\rho\vr/(3\varepsilon_0)-\rho\vr'/(3\varepsilon_0)=\rho(\vr-\vr')/(3\varepsilon_0)=\rho\,\vc{d}/(3\varepsilon_0)$, where
+      $\vc{d}=\vr-\vr'$ is the fixed vector from the ball's centre to the cavity's. Uniform, of size $\rho R/(6\varepsilon_0)$, along
+      the line of centres, pointing from the ball's centre towards the cavity's.
+\item $Q=4\pi\varepsilon_0R^2E=(6.37\times10^6)^2\times130/9.0\times10^9=\SI{5.9e5}{C}$; the field points down (into the surface), so
+      the charge is negative: about $-\SI{6e5}{C}$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-gauss}
+
+\begin{challengebox}{A slab of charge}
+An infinite slab of thickness $2d$ (between the planes $x=-d$ and $x=+d$) carries uniform volume charge density $\rho$.
+(a) Find $E(x)$ inside and outside, and sketch it. (b) Show that far outside the slab looks like a sheet of density
+$2\rho d$. (c) Suppose the slab's positive charge is fixed but an electron can move freely through it (a crude model of
+the electrons in a metal or a plasma, held by a fixed positive background). An electron is released from rest at $x=d/2$.
+Show that it oscillates in simple harmonic motion and find the period.
+\challengeans{(a) By symmetry $E$ is along $x$, zero at $x=0$, and points away from the mid-plane for $\rho>0$. Take a pillbox
+of cap area $A$ from $-x$ to $+x$. Inside ($|x|<d$): $2EA=\rho\cdot2xA/\varepsilon_0$, so $E=\rho x/\varepsilon_0$, linear,
+changing sign through the middle. Outside ($|x|>d$): $2EA=\rho\cdot2dA/\varepsilon_0$, so $E=\rho d/\varepsilon_0$, constant.
+The graph is a straight line through the origin between $-d$ and $d$, flat beyond. (b) A sheet of density $\sigma=2\rho d$
+gives $\sigma/(2\varepsilon_0)=\rho d/\varepsilon_0$, the same. (c) The force on the electron (charge $-e$) is
+$F=-eE=-(e\rho/\varepsilon_0)\,x$, directed towards the mid-plane and proportional to the displacement: the restoring force of
+simple harmonic motion with $\omega^2=e\rho/(m_e\varepsilon_0)$. So $T_{\text{per}}=2\pi\sqrt{m_e\varepsilon_0/(e\rho)}$,
+independent of the amplitude as long as the electron stays inside the slab. If the background is made of $N$ ions of
+charge $+e$ in each volume $\Vol$, then $\rho=Ne/\Vol$ and $\omega^2=(N/\Vol)e^2/(m_e\varepsilon_0)$, the \emph{plasma frequency}, which sets the frequency below which
+a metal reflects light.}
+\end{challengebox}
+
+\begin{challengebox}{The hydrogen atom as a cloud}
+In a simple classical model of hydrogen, the electron's charge $-e$ is spread uniformly through a ball of radius
+$a_0=\SI{0.053}{nm}$, and the proton is a point charge $+e$ that can sit anywhere inside. (a) Show that the proton,
+displaced a distance $r<a_0$ from the centre, feels a restoring force proportional to $r$. (b) Find the frequency
+$\omega/2\pi$ of its oscillation, taking the cloud as fixed (the proton's mass is $\SI{1.67e-27}{kg}$). (c) In a uniform
+external field $E_0$ the proton settles at a displacement $r$. Show that the atom acquires a dipole moment
+$p=4\pi\varepsilon_0a_0^3E_0$, and evaluate $p/E_0$.
+\challengeans{(a) Inside a uniform ball of total charge $-e$ the field is $\vE=-e\vr/(4\pi\varepsilon_0a_0^3)$ (the solid-sphere
+result with $Q=-e$), so the force on the proton is $\vF=e\vE=-\dfrac{e^2}{4\pi\varepsilon_0a_0^3}\vr$, a linear restoring force.
+(b) Effective spring constant $k_{\text{eff}}=e^2/(4\pi\varepsilon_0a_0^3)=9.0\times10^9\times(1.6\times10^{-19})^2/(0.053\times10^{-9})^3
+=\SI{1.55e3}{N/m}$; $\omega=\sqrt{k_{\text{eff}}/m_p}=\sqrt{1.55\times10^3/1.67\times10^{-27}}=\SI{9.6e14}{rad/s}$, frequency
+$\omega/2\pi=\SI{1.5e14}{Hz}$, in the infrared. (c) Equilibrium: $eE_0=k_{\text{eff}}r$, so $r=4\pi\varepsilon_0a_0^3E_0/e$ and
+$p=er=4\pi\varepsilon_0a_0^3E_0$. Then $p/E_0=4\pi\varepsilon_0a_0^3=(0.053\times10^{-9})^3/(9.0\times10^9)=\SI{1.65e-41}{C.m^2/V}$.
+The measured value for hydrogen is about \SI{7.4e-41}{C.m^2/V}: the model gets the order of magnitude, and the idea that an
+atom in a field becomes a small dipole, which \chref{ch:capacitance} uses for dielectrics; quantum mechanics gets the number.
+(J.~J. Thomson's ``plum-pudding'' atom of 1904 had the roles reversed, a spread-out positive charge with point electrons
+in it; the mathematics is the same.)}
+\end{challengebox}
+
+\begin{challengebox}{Gauss's law with a non-symmetric surface}
+A point charge $q$ sits on the axis of a circular disc of radius $R$, at distance $d$ from its centre. (a) Find the flux
+through the disc using the solid angle of the cone from $q$ to the disc's rim, $\Omega=2\pi(1-\cos\alpha)$, where
+$\tan\alpha=R/d$. (b) Check the limits $d\to0$ and $d\gg R$. (c) For what $R/d$ does the disc catch a quarter of the charge's
+total flux?
+\challengeans{(a) The flux through any surface depends only on the solid angle it subtends:
+$\Phi=\dfrac{q}{4\pi\varepsilon_0}\Omega=\dfrac{q}{2\varepsilon_0}\left(1-\dfrac{d}{\sqrt{d^2+R^2}}\right)$. (b) As $d\to0$ the disc
+fills half the sky, and $\Phi\to q/(2\varepsilon_0)$, half the total; for $d\gg R$, $1-d/\sqrt{d^2+R^2}\approx R^2/(2d^2)$, so
+$\Phi\approx\dfrac{q}{4\pi\varepsilon_0}\dfrac{\pi R^2}{d^2}$, the point-charge field times the disc's area, as expected far away.
+(c) A quarter of $q/\varepsilon_0$ needs $1-\cos\alpha=\tfrac12$, so $\alpha=60^\circ$ and $R/d=\tan60^\circ=\sqrt3$.}
+\end{challengebox}

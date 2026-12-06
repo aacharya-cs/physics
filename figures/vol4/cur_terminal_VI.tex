@@ -1,0 +1,24 @@
+% cur_terminal_VI: terminal voltage of a cell against the current through it
+% (Vol IV Ch 6, fig:cur-terminal-VI).
+% V = emf - I r, a straight line of slope -r (units emf = 1, r = 1).
+% I > 0: the cell delivers current (discharging), V < emf; V = 0 at the
+% short-circuit current emf/r.  I < 0: current is driven backwards through the cell
+% by a charger, V = emf + |I| r > emf.  The intercept on the V axis (I = 0) is the emf.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.6cm, height=5.6cm, axis lines=middle,
+    xmin=-0.75, xmax=1.5, ymin=0, ymax=1.75,
+    xlabel={current $I$}, ylabel={terminal voltage $V$},
+    xlabel style={at={(axis description cs:1,0)},anchor=south east,inner sep=3pt},
+    ylabel style={at={(axis description cs:0.3333,1)},anchor=west,inner sep=4pt},
+    xtick={1}, xticklabels={$\emf/r$}, ytick={1}, yticklabels={$\emf$},
+    yticklabel style={anchor=north east}]
+  \addplot[cPlum,domain=0:1,samples=2] {1-x};
+  \addplot[cPlum,dash pattern=on 5pt off 2pt,domain=-0.5:0,samples=2] {1-x};
+  \addplot[guide,domain=-0.55:1.1,samples=2] {1};
+  \node[cPlum,anchor=south west,align=left,font=\footnotesize] at (axis cs:0.5,1.04) {discharging:\\$V=\emf-Ir<\emf$};
+  \node[cPlum,anchor=north west,align=left,font=\footnotesize] at (axis cs:-0.73,0.78) {charging:\\$V=\emf+|I|r$};
+  \draw[thin line] (axis cs:0.3,0.7) -- (axis cs:0.6,0.7) -- (axis cs:0.6,0.4);
+  \node[anchor=west,font=\footnotesize] at (axis cs:0.6,0.58) {slope $-r$};
+  \node[dot] at (axis cs:1,0) {};
+\end{axis}
+\end{tikzpicture}

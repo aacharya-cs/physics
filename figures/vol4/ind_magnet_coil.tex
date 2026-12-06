@@ -1,0 +1,25 @@
+% ind_magnet_coil: Faraday's first experiment (Vol IV Ch 11, fig:ind-magnet-coil)
+% A bar magnet, N pole towards a coil joined to a galvanometer G.  Three panels:
+% approaching (needle one way), at rest (no deflection), withdrawn (needle the other way).
+% The needle angle only shows the sense of the current; magnitudes are not to scale.
+\begin{tikzpicture}
+\foreach \dx/\ang/\vd/\txt in {0/-38/1/{(a) magnet approaching},5.2/0/0/{(b) magnet at rest},10.4/38/-1/{(c) magnet withdrawn}}{
+\begin{scope}[xshift=\dx cm]
+  % magnet
+  \draw[south pole] (0,-0.28) rectangle (0.8,0.28);
+  \draw[north pole] (0.8,-0.28) rectangle (1.6,0.28);
+  \node at (0.4,0) {S}; \node at (1.2,0) {N};
+  \ifnum\vd=1 \draw[velocity] (0.3,0.55) -- (1.3,0.55) node[right,cFor] {$\vv$};\fi
+  \ifnum\vd=-1 \draw[velocity] (1.3,0.55) -- (0.3,0.55) node[left,cFor] {$\vv$};\fi
+  % coil: turns seen side-on
+  \foreach \k in {0,...,7}{\draw[thin line,cInk] (2.35+0.17*\k,0) ellipse[x radius=0.09,y radius=0.5];}
+  \draw[thin line] (2.35,-0.5) -- (2.35,-1.25) -- (2.75,-1.25);
+  \draw[thin line] (3.54,-0.5) -- (3.54,-1.25) -- (3.15,-1.25);
+  % galvanometer
+  \draw[outline,fill=white] (2.95,-1.25) circle[radius=0.27];
+  \draw[hair line] (2.95,-1.25) ++(130:0.2) arc[start angle=130,end angle=50,radius=0.2];
+  \draw[thin line,cCrim,-smallhead] (2.95,-1.38) -- ++(90+\ang:0.36);
+  \node[below=0.3cm,inner sep=1pt] at (2.95,-1.25) {G};
+  \node[anchor=north] at (1.8,-1.95) {\txt};
+\end{scope}}
+\end{tikzpicture}

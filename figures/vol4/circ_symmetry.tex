@@ -1,0 +1,19 @@
+% circ_symmetry: a square of resistors with both diagonals (Vol IV Ch 7, fig:circ-symmetry).
+% Six equal resistors R: the four sides AB, BC, CD, DA, the diagonal BD, and the
+% diagonal AC (drawn round the outside so that it does not cross BD).
+% Current enters at A and leaves at C.  The network is symmetric under the
+% reflection that swaps B and D, so B and D are at the same potential and BD
+% carries no current.  R_AC = (2R) || (2R) || R = R/2 (checked by nodal analysis).
+\begin{tikzpicture}
+  \coordinate (A) at (0,0); \coordinate (B) at (2.2,1.6);
+  \coordinate (C) at (4.4,0); \coordinate (D) at (2.2,-1.6);
+  \draw[circuit] (A) to[R,l=$R$] (B) to[R,l=$R$] (C) to[R,l=$R$] (D) to[R,l=$R$] (A);
+  \draw[circuit] (B) to[R,l=$R$,color=cGrey] (D);
+  \draw[circuit] (A) -- (0,-2.4) to[R,l_=$R$] (4.4,-2.4) -- (C);
+  \foreach \p in {A,B,C,D} \node[dot] at (\p) {};
+  \node[anchor=east] at (A) {A}; \node[anchor=west] at (C) {C};
+  \node[anchor=south] at (B) {B}; \node[anchor=north east,inner sep=1pt] at (D) {D};
+  \draw[current] (-1.1,0) -- (-0.35,0); \node[cPrim,anchor=south] at (-0.8,0.02) {$I$};
+  \draw[current] (4.75,0) -- (5.5,0); \node[cPrim,anchor=south] at (5.15,0.02) {$I$};
+  \node[anchor=west,font=\footnotesize,cSteel,align=left] at (4.55,-1.6) {BD: no current,\\since $V_B=V_D$};
+\end{tikzpicture}

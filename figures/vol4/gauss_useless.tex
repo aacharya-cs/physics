@@ -1,0 +1,48 @@
+% gauss_useless: two cases where Gauss's law is true but cannot give E (Vol IV Ch 3, fig:gauss-useless)
+% (a) A finite rod (length 2.0 cm) inside a closed cylinder (radius 0.7 cm, length 3.0 cm).  Arrows are the
+%     computed field of the rod (closed form for a finite line, python3), length 0.9 cm times E/E(mid-side):
+%     E changes in size and direction over the surface, so the flux integral cannot be done by inspection.
+% (b) A dipole (+q, -q, 0.8 cm apart) inside a sphere of radius 1.2 cm: the enclosed charge and the flux are
+%     zero, but the computed field (point-charge sums; arrows show its direction, lengths 0.4 cm times
+%     E/E(top) clamped to 0.3-0.7 cm so the strong field near -q does not swamp the drawing) is not.
+\begin{tikzpicture}
+\begin{scope}
+\draw[outline,cCrim] (0,-1.0) -- (0,1.0);
+\foreach \y in {-0.8,-0.4,...,0.85}{\draw[cCrim,thin line] (-0.07,\y) -- (0.07,\y) (0,\y-0.07) -- (0,\y+0.07);}
+\draw[gaussian] (-0.7,-1.5) rectangle (0.7,1.5);
+\draw[efield] (0.7,-1.5) -- ++(-54.9:0.365);
+\draw[efield] (-0.7,-1.5) -- ++(234.9:0.365);
+\draw[efield] (0.7,-0.75) -- ++(-24.3:0.762);
+\draw[efield] (-0.7,-0.75) -- ++(204.3:0.762);
+\draw[efield] (0.7,0) -- ++(0.0:0.900);
+\draw[efield] (-0.7,0) -- ++(180.0:0.900);
+\draw[efield] (0.7,0.75) -- ++(24.3:0.762);
+\draw[efield] (-0.7,0.75) -- ++(155.7:0.762);
+\draw[efield] (0.7,1.5) -- ++(54.9:0.365);
+\draw[efield] (-0.7,1.5) -- ++(125.1:0.365);
+\draw[efield] (0.35,1.5) -- ++(68.5:0.513);
+\draw[efield] (-0.35,1.5) -- ++(111.5:0.513);
+\draw[efield] (0.0,1.5) -- ++(90.0:0.615);
+\draw[efield] (0.35,-1.5) -- ++(-68.5:0.513);
+\draw[efield] (-0.35,-1.5) -- ++(248.5:0.513);
+\draw[efield] (0.0,-1.5) -- ++(-90.0:0.615);
+\node[anchor=north] at (0,-2.05) {(a) finite rod};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw[gaussian] (0,0) circle[radius=1.2];
+\draw[efield] (1.159,0.311) -- ++(26.2:0.700);
+\draw[efield] (0.849,0.849) -- ++(78.6:0.700);
+\draw[efield] (0.311,1.159) -- ++(140.9:0.443);
+\draw[efield] (-0.311,1.159) -- ++(-140.9:0.443);
+\draw[efield] (-0.849,0.849) -- ++(-78.6:0.700);
+\draw[efield] (-1.159,0.311) -- ++(-26.2:0.700);
+\draw[efield] (-1.159,-0.311) -- ++(26.2:0.700);
+\draw[efield] (-0.849,-0.849) -- ++(78.6:0.700);
+\draw[efield] (-0.311,-1.159) -- ++(140.9:0.443);
+\draw[efield] (0.311,-1.159) -- ++(-140.9:0.443);
+\draw[efield] (0.849,-0.849) -- ++(-78.6:0.700);
+\draw[efield] (1.159,-0.311) -- ++(-26.2:0.700);
+\pic at (0.4,0) {pos charge}; \pic at (-0.4,0) {neg charge};
+\node[anchor=north,align=center] at (0,-2.05) {(b) dipole: $q_{\text{enc}}=0$, $\vE\neq0$};
+\end{scope}
+\end{tikzpicture}

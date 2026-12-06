@@ -1,0 +1,49 @@
+% damp_shock: the quarter-car model and the inside of a shock absorber (fig:damp-shock)
+% Left: a quarter of the car's body (mass m) rides on a coil spring k and, beside it, a
+% damper b, both fixed to the wheel's axle.  Right: a cut-away damper.  The piston,
+% pierced by small holes (orifices), moves through oil; the oil must squeeze through the
+% holes, and for slow, smooth flow the resisting force grows in proportion to the
+% piston's speed, F = -bv.  (Real dampers are tuned stiffer on rebound than on compression.)
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % road and wheel
+  \fill[cSlope] (-1.7,-0.25) rectangle (1.7,0);
+  \draw[outline] (-1.7,0) -- (1.7,0);
+  \draw[outline,fill=cSteel!60] (0,0.55) circle[radius=0.55];
+  \draw[outline,fill=cMoon] (0,0.55) circle[radius=0.25];
+  % axle bar
+  \draw[cInk,curve] (-1.05,0.55) -- (1.05,0.55);
+  \node[point mass] at (0,0.55) {};
+  % spring on the left, x = -0.85, from 0.55 to 2.55
+  \draw[cInk,thin line] (-0.85,0.55) -- ++(0,0.15)
+    plot[domain=0:12*pi,samples=240,smooth,variable=\t]
+      ({-0.85+0.17*sin(\t r)},{0.70+1.70*\t/(12*pi)}) -- (-0.85,2.55);
+  \node[anchor=east] at (-1.1,1.6) {$k$};
+  % damper on the right, x = 0.85: cylinder on the axle, rod up to the body
+  \draw[cInk,thin line] (0.85,0.55) -- (0.85,0.8);
+  \draw[outline,fill=cAmber!25] (0.6,1.9) -- (0.6,0.8) -- (1.1,0.8) -- (1.1,1.9);
+  \draw[cInk,curve] (0.65,1.55) -- (1.05,1.55);
+  \draw[cInk,thin line] (0.85,1.55) -- (0.85,2.55);
+  \node[anchor=west] at (1.15,1.3) {$b$};
+  % body
+  \draw[body] (-1.4,2.55) rectangle (1.4,3.3);
+  \node at (0,2.92) {$m$};
+  \node[anchor=west,font=\footnotesize,align=left,text=cSteel] at (1.5,2.92) {a quarter of\\ the car's body};
+  % ------------------------------------------------------ cut-away damper ---
+  \begin{scope}[xshift=5.6cm,yshift=0.2cm]
+    \fill[cAmber!25] (-0.7,0) rectangle (0.7,2.6);
+    \draw[outline] (-0.08,2.6) -- (-0.7,2.6) -- (-0.7,0) -- (0.7,0) -- (0.7,2.6) -- (0.08,2.6);
+    \draw[cInk,thin line] (0,0) -- (0,-0.3);
+    % piston with two holes, moving up at v
+    \foreach \a/\b in {-0.68/-0.32,-0.18/0.18,0.32/0.68}
+      \draw[cInk,thin line,fill=cSteel!60] (\a,1.45) rectangle (\b,1.65);
+    \draw[cInk,curve] (0,1.65) -- (0,3.3);
+    \draw[velocity] (-1.15,1.2) -- ++(0,0.9) node[anchor=south,text=cFor] {$v$};
+    % oil squeezed down through the holes
+    \draw[cAcc,-smallhead,thin line] (-0.25,2.0) -- (-0.25,1.1);
+    \draw[cAcc,-smallhead,thin line] (0.25,2.0) -- (0.25,1.1);
+    \node[anchor=west,font=\footnotesize,align=left] (p) at (1.0,2.2) {piston\\ with holes};
+    \draw[leader] (p.west) -- (0.62,1.62);
+    \node[anchor=west,font=\footnotesize,align=left,text=cAcc] (o) at (1.0,0.75) {oil forced\\ through the holes};
+    \draw[leader,cAcc] (o.west) -- (0.3,1.15);
+  \end{scope}
+\end{tikzpicture}

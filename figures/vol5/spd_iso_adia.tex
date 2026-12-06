@@ -1,0 +1,24 @@
+% spd_iso_adia: isotherm and adiabat through one state (Vol V Ch 5, fig:spd-isoadia)
+% Units: P/P0 against V/V0.  Isotherm P = 1/V (primary); adiabat P = V^-1.4 (teal); both through (1,1).
+% Slopes at (1,1): -1 and -1.4.  A squeeze dV = -0.15 shown with the two pressure rises (linear).
+\begin{tikzpicture}
+\begin{axis}[bookplot,width=7.5cm,height=5.2cm,scale only axis,
+    xmin=0.5,xmax=1.75,ymin=0.4,ymax=2.35,
+    xlabel={volume $V$},ylabel={pressure $P$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90}]
+  \addplot[cPrim,domain=0.55:1.7] {1/x};
+  \addplot[cTeal,domain=0.6:1.7] {x^(-1.4)};
+  \node[point mass] at (axis cs:1,1) {};
+  \node[anchor=north east] at (axis cs:1,1) {$(V,P)$};
+  \draw[guide] (axis cs:0.85,0.4) -- (axis cs:0.85,1.255);
+  \draw[guide] (axis cs:1,0.4) -- (axis cs:1,1);
+  \draw[dim] (axis cs:0.85,0.5) -- (axis cs:1,0.5) node[anchor=north,pos=0.5] {$\Delta V$};
+  \draw[guide] (axis cs:0.85,1.176) -- (axis cs:1.3,1.176);
+  \draw[guide] (axis cs:0.85,1.255) -- (axis cs:1.55,1.255);
+  \node[cPrim,anchor=west] at (axis cs:1.3,1.13) {isotherm: rise $\approx P\,|\Delta V|/V$};
+  \node[cTeal,anchor=west] at (axis cs:1.32,1.33) {adiabat: rise $\approx\gamma P\,|\Delta V|/V$};
+  \node[cPrim,anchor=west] at (axis cs:1.6,0.7) {$PV=$ const};
+  \node[cTeal,anchor=north west] at (axis cs:1.05,0.68) {$PV^\gamma=$ const};
+\end{axis}
+\end{tikzpicture}

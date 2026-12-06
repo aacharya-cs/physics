@@ -1,0 +1,23 @@
+% dop_count: a moving observer meets more crests per second (fig:dop-count)
+% Source at rest far to the left; crests (vertical lines) a wavelength lambda apart travel right
+% at v.  The observer starts at x0.  In one second a stationary observer meets every crest that
+% starts within a distance v of x0; an observer moving towards the source at v_o (and ending at
+% x0 - v_o) meets every crest that starts within v + v_o.
+% Units: lambda = 0.62 cm; v = 8 lambda (8 crests per second); v_o = 3 lambda; x0 = 11.5 lambda.
+\begin{tikzpicture}
+\def\lam{0.62}
+\foreach \i in {0,...,11}{\draw[cPrim,construction] (\i*\lam,-0.5) -- (\i*\lam,0.5);}
+\draw[velocity,cPrim] (3.0,0.8) -- (4.4,0.8) node[anchor=west] {crests move at $v$};
+\draw[dim] (1*\lam,0.62) -- (2*\lam,0.62);
+\node[anchor=south,cSteel] at (1.5*\lam,0.62) {$\lambda$};
+% observer at x0 and one second later
+\fill[cInk] (11.5*\lam,0) circle[radius=2.4pt];
+\node[anchor=west] at (11.5*\lam+0.12,0.25) {observer at the start};
+\fill[cInk,ghost] (8.5*\lam,0) circle[radius=2.4pt];
+\draw[velocity] (11.5*\lam-0.1,-0.25) -- (8.5*\lam+0.1,-0.25);
+\node[anchor=north,cFor] at (10*\lam,-0.28) {$v_o$};
+\draw[dim] (3.5*\lam,-1.05) -- (11.5*\lam,-1.05) node[midway,fill=white,inner sep=1pt] {$v\times1\,\text{s}$: met if at rest};
+\draw[dim] (0.5*\lam,-1.7) -- (11.5*\lam,-1.7) node[midway,fill=white,inner sep=1pt] {$(v+v_o)\times1\,\text{s}$: met if moving};
+\draw[dimtick] (11.5*\lam,0) -- (11.5*\lam,-1.85);
+\node[anchor=west,align=left] at (11.5*\lam+0.3,-1.2) {crests met in $1\,$s:\\$v/\lambda$ at rest,\\$(v+v_o)/\lambda$ moving};
+\end{tikzpicture}

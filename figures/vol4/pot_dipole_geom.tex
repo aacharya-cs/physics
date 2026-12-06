@@ -1,0 +1,26 @@
+% pot_dipole_geom: geometry for the potential of a dipole (Vol IV Ch 4, fig:pot-dipolegeom)
+% -q at (-a,0), +q at (a,0), a = 0.6 cm; dipole moment p = 2aq along +x.  P at distance r = 3.3 cm from the
+% centre O, at angle theta = 50 deg to the axis.  r1 = distance from +q, r2 = from -q.  Far away the two
+% rays are nearly parallel and r2 - r1 = 2a cos(theta) (the projection of the separation on OP, guides).
+\begin{tikzpicture}
+\def\a{0.6}\def\r{3.3}\def\th{50}
+\coordinate (P) at (\th:\r);
+\coordinate (Qp) at (\a,0); \coordinate (Qm) at (-\a,0);
+\draw[guide] (-1.4,0) -- (3.0,0);
+\draw[thin line] (Qp) -- (P) node[pos=0.55,anchor=west,inner sep=2pt] {$r_1$};
+\draw[thin line] (Qm) -- (P) node[pos=0.55,anchor=east,inner sep=2pt] {$r_2$};
+\draw[thin line,dash pattern=on 4pt off 2pt] (0,0) -- (P) node[pos=0.42,fill=white,inner sep=1pt] {$r$};
+% projections of +-q on OP
+\draw[guide] (Qp) -- ($(0,0)!(Qp)!(P)$);
+\draw[guide] (Qm) -- ($(0,0)!(Qm)!(P)$);
+\draw[angle arc] (0.7,0) arc[start angle=0,end angle=\th,radius=0.7];
+\node at (25:0.95) {$\theta$};
+\draw[moment] (-0.35,-0.5) -- (0.35,-0.5) node[anchor=west,inner sep=1pt] {$\vp$};
+\pic at (Qp) {pos charge}; \pic at (Qm) {neg charge};
+\node[anchor=north west] at ($(Qp)+(0.1,-0.05)$) {$+q$};
+\node[anchor=north east] at ($(Qm)+(-0.1,-0.05)$) {$-q$};
+\node[dot] at (P) {}; \node[anchor=south west] at (P) {$P$};
+\node[point mass,minimum size=2.4pt] at (0,0) {};
+\node[anchor=west,font=\footnotesize] at (1.75,0.9) {$r_2-r_1\approx2a\cos\theta$};
+\draw[dim] (-\a,-1.0) -- (\a,-1.0) node[midway,anchor=north] {$2a$};
+\end{tikzpicture}

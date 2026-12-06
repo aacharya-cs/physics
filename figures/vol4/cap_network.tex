@@ -1,0 +1,36 @@
+% cap_network: reducing a network step by step (Ch 5, fig:cap-network, ex:cap-network)
+% Capacitances in microfarads.  (a) 6 in series with (2 parallel 4), all in parallel with 3.
+% (b) 2 + 4 = 6 (parallel adds).  (c) 6 and 6 in series: 6*6/(6+6) = 3.  (d) 3 + 3 = 6.
+\begin{tikzpicture}[every node/.style={font=\small}]
+% (a)
+\begin{scope}
+\draw[circuit] (-0.3,1) -- (0,1) -- (0,2) to[C,l=$6$] (1.6,2) -- (1.8,2) -- (1.8,2.6) to[C,l=$2$] (3.4,2.6) -- (3.4,1.4)
+   to[C,l=$4$] (1.8,1.4) -- (1.8,2);
+\draw[circuit] (3.4,2) -- (4.2,2) -- (4.2,1) -- (4.5,1);
+\draw[circuit] (0,1) -- (0,0) to[C,l_=$3$] (4.2,0) -- (4.2,1);
+\draw (-0.3,1) node[ocirc,label=left:$A$] {}; \draw (4.5,1) node[ocirc,label=right:$B$] {};
+\node[anchor=north west] at (-0.6,3.3) {(a)};
+\end{scope}
+\draw[-bookhead,thin line] (5.15,1.2) -- (5.75,1.2);
+% (b)
+\begin{scope}[xshift=6.6cm]
+\draw[circuit] (-0.3,1) -- (0,1) -- (0,2) to[C,l=$6$] (1.6,2) -- (1.9,2) to[C,l={$2+4=6$}] (3.5,2) -- (3.8,2) -- (3.8,1) -- (4.1,1);
+\draw[circuit] (0,1) -- (0,0) to[C,l_=$3$] (3.8,0) -- (3.8,1);
+\draw (-0.3,1) node[ocirc,label=left:$A$] {}; \draw (4.1,1) node[ocirc,label=right:$B$] {};
+\node[anchor=north west] at (-0.6,3.3) {(b)};
+\end{scope}
+% (c)
+\begin{scope}[yshift=-4.0cm,xshift=1.0cm]
+\draw[circuit] (-0.3,1) -- (0,1) -- (0,2) to[C,l={$6\times6/(6+6)=3$}] (2.6,2) -- (2.6,1) -- (2.9,1);
+\draw[circuit] (0,1) -- (0,0) to[C,l_=$3$] (2.6,0) -- (2.6,1);
+\draw (-0.3,1) node[ocirc,label=left:$A$] {}; \draw (2.9,1) node[ocirc,label=right:$B$] {};
+\node[anchor=north west] at (-1.6,3.3) {(c)};
+\end{scope}
+\draw[-bookhead,thin line] (5.15,-2.8) -- (5.75,-2.8);
+% (d)
+\begin{scope}[yshift=-4.0cm,xshift=7.2cm]
+\draw[circuit] (-0.3,1) -- (0.3,1) to[C,l={$3+3=6$}] (1.9,1) -- (2.5,1);
+\draw (-0.3,1) node[ocirc,label=left:$A$] {}; \draw (2.5,1) node[ocirc,label=right:$B$] {};
+\node[anchor=north west] at (-1.2,3.3) {(d)};
+\end{scope}
+\end{tikzpicture}

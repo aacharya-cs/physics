@@ -1,0 +1,22 @@
+% emw_chain: how a wave sustains itself (Vol IV Ch 13, fig:emw-chain).  Qualitative.
+% A changing E (accent rings) is encircled by a changing B (teal rings), which is in turn
+% encircled by a changing E, and so on: interlocking loops, each the circulation that the
+% Ampere-Maxwell law or Faraday's law demands round the change in the other.
+\begin{tikzpicture}
+  \foreach \i in {0,2,4}{
+    \draw[cAcc,construction] (1.1*\i,0) ellipse[x radius=0.22,y radius=0.75];
+  }
+  \foreach \i in {1,3}{
+    \draw[cTeal,construction] (1.1*\i,0) ellipse[x radius=1.25,y radius=0.3];
+  }
+  % redraw the front arcs of the E rings over the B rings so they interlock
+  \foreach \i in {0,2,4}{
+    \draw[cAcc,construction] (1.1*\i,-0.75) arc[start angle=-90,end angle=90,x radius=0.22,y radius=0.75];
+  }
+  \draw[-smallhead,thin line] (5.0,0) -- (5.9,0) node[anchor=west] {disturbance moves on at $c$};
+  \node[text=cAcc,anchor=south] at (0,0.8) {changing $\vE$};
+  \node[text=cTeal,anchor=north] at (1.1,-0.85) {changing $\B$};
+  \node[text=cAcc,anchor=south] at (2.2,0.8) {changing $\vE$};
+  \node[text=cAcc,anchor=south] at (4.4,0.8) {$\cdots$};
+  \node[text=cTeal,anchor=north] at (3.3,-0.85) {changing $\B$};
+\end{tikzpicture}

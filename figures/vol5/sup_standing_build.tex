@@ -1,0 +1,24 @@
+% sup_standing_build: two opposite travelling waves add to a standing wave
+% (Vol V Ch 6, fig:sup-standing-build)
+% y1 = A sin(kx - wt) (primary, moving +x), y2 = A sin(kx + wt) (teal dashed, moving -x),
+% sum y = 2A sin kx cos wt (ink).  A = 0.32 cm, lambda = 4.4 cm, x from 0 to 1.5 lambda.
+% Panels at wt = 0, pi/4, pi/2, 3pi/4.  The nodes x = 0, lambda/2, lambda, 3lambda/2 (dots)
+% stay at zero in every panel; at wt = pi/2 the two waves cancel everywhere.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \wt/\xo/\yo/\lab in {0/0/0/{$\omega t=0$}, 45/7.6/0/{$\omega t=\pi/4$},
+                               90/0/-2.0/{$\omega t=\pi/2$}, 135/7.6/-2.0/{$\omega t=3\pi/4$}}{
+    \begin{scope}[shift={(\xo,\yo)}]
+      \draw[guide] (0,0) -- (6.6,0);
+      \draw[thin line,cPrim,domain=0:6.6,samples=120] plot (\x,{0.32*sin(360*\x/4.4-\wt)});
+      \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:6.6,samples=120]
+        plot (\x,{0.32*sin(360*\x/4.4+\wt)});
+      \draw[curve,domain=0:6.6,samples=160] plot (\x,{0.64*sin(360*\x/4.4)*cos(\wt)});
+      \foreach \n in {0,2.2,4.4,6.6} \node[dot,cCrim] at (\n,0) {};
+      \node[anchor=south west] at (-0.1,0.6) {\lab};
+    \end{scope}}
+  \draw[velocity,cPrim] (3.0,-3.05) -- ++(0.8,0) node[anchor=west,text=cPrim] {$y_1$};
+  \draw[velocity,cTeal] (6.2,-3.05) -- ++(-0.8,0) node[anchor=east,text=cTeal] {$y_2$};
+  \draw[curve] (8.6,-3.05) -- ++(0.6,0) node[anchor=west] {$y=y_1+y_2$};
+  \node[dot,cCrim] at (11.6,-3.05) {};
+  \node[anchor=west] at (11.7,-3.05) {nodes};
+\end{tikzpicture}

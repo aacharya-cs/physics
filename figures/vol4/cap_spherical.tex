@@ -1,0 +1,20 @@
+% cap_spherical: cross-section of a spherical capacitor (Ch 5, fig:cap-spherical)
+% Inner sphere radius a carries +Q; the outer shell (inner radius b) carries -Q on its inner surface.
+% Between them E = Q/(4 pi eps0 r^2), radial; the Gaussian sphere of radius r (a < r < b) encloses +Q.
+% Arrow lengths fall as 1/r^2 between r = a and r = b (scaled so the arrow at a is 0.5 cm).
+\begin{tikzpicture}
+\def\a{0.75}\def\b{1.75}
+\fill[conductor] (0,0) circle[radius=\b+0.14];
+\fill[white] (0,0) circle[radius=\b];
+\draw[outline] (0,0) circle[radius=\b];
+\fill[conductor] (0,0) circle[radius=\a];
+\draw[gaussian] (0,0) circle[radius=1.22];
+\foreach \t in {20,80,...,320} {
+  \draw[efield] (\t:\a+0.04) -- (\t:{\a+0.04+0.5});
+  \draw[efield] (\t:1.42) -- (\t:{1.42+0.5*(\a/1.42)^2});}
+\node[cCrim] at (0,0.15) {$+Q$};
+\draw[dim] (0,-0.05) -- (-130:\a) node[midway,below right=-1pt,cSteel,font=\small] {$a$};
+\draw[dim] (0,0) -- (-10:\b) node[pos=0.8,above=0pt,cSteel] {$b$};
+\node[cPrim,anchor=west] at (25:\b+0.2) {$-Q$};
+\node[cSteel,anchor=south west,inner sep=1pt] at (105:1.24) {$r$};
+\end{tikzpicture}

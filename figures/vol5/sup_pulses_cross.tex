@@ -1,0 +1,27 @@
+% sup_pulses_cross: two pulses pass through each other (Vol V Ch 6, fig:sup-pulses-cross)
+% Pulse 1 (primary): y1 = 0.55 g((x - 2 - 2s)/0.6), moving towards +x.
+% Pulse 2 (teal):    y2 = 0.38 g((x - 10 + 2s)/0.95), moving towards -x, at the same speed.
+% g(u) = exp(-u^2).  The string (ink) is y1 + y2 at five instants s = 0, 1.2, 2, 2.8, 4
+% (s in units of the time to travel 2 cm).  At s = 2 both are centred at x = 6 and the
+% heights add, 0.55 + 0.38 = 0.93; at s = 4 each has emerged with its own shape.
+\begin{tikzpicture}[x=1.1cm,y=1cm,
+    declare function={g(\u)=exp(-(\u)*(\u));
+      ya(\x,\s)=0.55*g((\x-2-2*\s)/0.6);
+      yb(\x,\s)=0.38*g((\x-10+2*\s)/0.95);}]
+  \foreach \s/\r/\lab in {0/0/1, 1.2/1/2, 2/2/3, 2.8/3/4, 4/4/5}{
+    \begin{scope}[yshift=-\r*1.2cm]
+      \draw[guide] (0,0) -- (12,0);
+      \draw[curve,domain=0:12,samples=220] plot (\x,{ya(\x,\s)+yb(\x,\s)});
+      \draw[thin line,cPrim,dash pattern=on 3pt off 1.5pt,domain=0:12,samples=160] plot (\x,{ya(\x,\s)});
+      \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:12,samples=160] plot (\x,{yb(\x,\s)});
+      \node[anchor=east] at (-0.15,0.2) {$t_{\lab}$};
+    \end{scope}}
+  % directions of travel, shown on the first row
+  \draw[velocity] (1.5,0.82) -- ++(1.0,0) node[anchor=west] {$v$};
+  \draw[velocity] (10.5,0.65) -- ++(-1.0,0) node[anchor=east] {$v$};
+  % the instant of full overlap
+  \node[anchor=west,align=left,font=\footnotesize] at (7.0,-2.4+0.75) {heights add:\\$y=y_1+y_2$};
+  \draw[leader] (6.95,-2.4+0.7) -- (6.25,-2.4+0.88);
+  % after: each pulse continues unchanged
+  \node[anchor=west,font=\footnotesize] at (6.5,-4.8+0.62) {each emerges unchanged};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% spd_slab: a slab of fluid in a sound wave (Vol V Ch 5, fig:spd-slab)
+% Tube of cross-section A drawn as a long rectangle.  Rest faces at x = 3.0 and 5.0 (dashed);
+% displaced faces at x + s(x) = 3.6 and x + dx + s(x+dx) = 5.2 (the slab is compressed).
+% Pressure forces (crimson) on each face: (P0 + dp) A, larger on the left here.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[outline] (0,0) -- (8.5,0);
+  \draw[outline] (0,1.4) -- (8.5,1.4);
+  \fill[cPrim!15] (3.6,0) rectangle (5.2,1.4);
+  \draw[cPrim,thin line] (3.6,0) -- (3.6,1.4);
+  \draw[cPrim,thin line] (5.2,0) -- (5.2,1.4);
+  \draw[guide] (3.0,-0.3) -- (3.0,1.7);
+  \draw[guide] (5.0,-0.3) -- (5.0,1.7);
+  \node[anchor=north] at (3.0,-0.3) {$x$};
+  \node[anchor=north] at (5.0,-0.3) {$x+dx$};
+  \draw[cSteel,-smallhead,thin line] (3.0,1.6) -- (3.6,1.6) node[anchor=south,pos=0.5,font=\footnotesize] {$s(x)$};
+  \draw[cSteel,-smallhead,thin line] (5.0,1.6) -- (5.2,1.6) node[anchor=south west,pos=0.3,font=\footnotesize] {$s(x+dx)$};
+  \draw[force] (2.4,0.7) -- (3.55,0.7);
+  \node[cCrim,anchor=east] at (2.4,0.7) {$(P_0+\Delta p)\mathcal{A}$ at $x$};
+  \draw[force] (6.0,0.7) -- (5.25,0.7);
+  \node[cCrim,anchor=west] at (6.0,0.7) {at $x+dx$};
+  \node[cPrim,font=\footnotesize] at (4.4,0.25) {slab};
+  \node[anchor=west,font=\footnotesize] at (8.6,0.7) {area $\mathcal{A}$};
+\end{tikzpicture}

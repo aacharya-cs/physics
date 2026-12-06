@@ -1,0 +1,25 @@
+% sup_end_correction: the antinode sits a little beyond an open end (Vol V Ch 6, fig:sup-end-correction)
+% Closed pipe (closed at x = 0) of length l = 6 cm and radius r = 0.6 cm (radius exaggerated).
+% The fundamental's displacement envelope (primary) +-0.42 sin(90 x/(l + e)) reaches its antinode
+% at x = l + e, with e = 0.6 r = 0.36 cm: the pipe behaves as if it were l + e long.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[outline] (0,0.6) -- (6,0.6);
+  \draw[outline] (0,-0.6) -- (6,-0.6);
+  \fill[cRock] (-0.14,-0.6) rectangle (0,0.6);
+  \draw[outline] (0,-0.6) -- (0,0.6);
+  \draw[curve,cPrim,domain=0:6,samples=120] plot (\x,{0.42*sin(90*\x/6.36)});
+  \draw[curve,cPrim,domain=0:6,samples=120] plot (\x,{-0.42*sin(90*\x/6.36)});
+  \draw[curve,cPrim,dash pattern=on 2pt off 1.5pt,domain=6:6.36,samples=20] plot (\x,{0.42*sin(90*\x/6.36)});
+  \draw[curve,cPrim,dash pattern=on 2pt off 1.5pt,domain=6:6.36,samples=20] plot (\x,{-0.42*sin(90*\x/6.36)});
+  \draw[guide] (6.36,-1.0) -- (6.36,1.0);
+  \node[anchor=west,font=\footnotesize] at (6.42,0.75) {antinode};
+  % dimensions
+  \draw[dim] (0,-1.05) -- (6,-1.05) node[midway,knockout,text=cSteel] {$\ell$};
+  \draw[dimtick] (6,-0.65) -- (6,-1.2);
+  \draw[dim] (6,-1.45) -- (6.36,-1.45);
+  \node[anchor=west,text=cSteel] at (6.45,-1.45) {$e\approx0.6r$};
+  \draw[dim] (3,0) -- (3,0.6);
+  \node[anchor=west,text=cSteel] at (3.05,0.3) {$r$};
+  \draw[dim] (0,1.2) -- (6.36,1.2) node[midway,knockout,text=cSteel] {effective length $\ell+e=\lambda/4$};
+  \draw[dimtick] (0,0.65) -- (0,1.35);
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+% found_phasor: a sinusoid as the projection of a rotating arrow (Foundations, fig:found-phasor)
+% Left: an arrow (the phasor) of length A = 1.6 cm turns anticlockwise at angular speed
+%   omega.  At t = 0 it makes the angle phi = 25 degrees with the horizontal (grey ghost);
+%   at time t the angle omega t + phi (drawn at 70 degrees).  Its vertical projection is
+%   A sin(omega t + phi) (teal leg).
+% Right: that projection plotted against time (one period = 5.4 cm), starting from
+%   A sin(phi) at t = 0; the dashed guide carries the arrow's tip across to the curve.
+\begin{tikzpicture}
+  \def\A{1.6}\def\ph{25}\def\th{70}\def\Lp{5.4}\def\xo{3.2}
+  % ------------------------------------------------------------ left: the phasor
+  \draw[thin line,cInk,-smallhead] (-2.0,0) -- (2.1,0);
+  \draw[thin line,cInk,-smallhead] (0,-1.95) -- (0,2.1);
+  \draw[guide] (0,0) circle[radius=\A];
+  \draw[moment,ghost] (0,0) -- (\ph:\A);
+  \draw[guide] ({\A*cos(\th)},0) -- (\th:\A);
+  \draw[component,construction,cTeal] ({\A*cos(\th)},0) -- (\th:\A);
+  \draw[moment] (0,0) -- (\th:\A) node[anchor=south,inner sep=2pt] {$A$};
+  \draw[angle arc] (0.3,0) arc[start angle=0,end angle=\ph,radius=0.3];
+  \node[anchor=west,inner sep=1pt] at ({\ph/2}:0.3) {$\phi$};
+  \draw[angle arc] (0.75,0) arc[start angle=0,end angle=\th,radius=0.75];
+  \node[anchor=west,inner sep=0.5pt] at (52:0.98) {$\omega t+\phi$};
+  \draw[rotation] (100:{\A+0.25}) arc[start angle=100,end angle=140,radius={\A+0.25}];
+  \node at (122:{\A+0.55}) {$\omega$};
+  % ------------------------------------------------------------ right: its projection
+  \draw[thin line,cInk,-smallhead] (\xo,0) -- (\xo+\Lp*1.18,0) node[anchor=west] {$t$};
+  \draw[thin line,cInk,-smallhead] (\xo,-1.95) -- (\xo,2.1);
+  \draw[curve,cTeal,domain=0:1.12,samples=120] plot ({\xo+\Lp*\x},{\A*sin(\ph+360*\x)});
+  \pgfmathsetmacro\ut{(\th-\ph)/360}
+  \draw[guide] (\th:\A) -- ({\xo+\Lp*\ut},{\A*sin(\th)});
+  \node[dot,cTeal] at ({\xo+\Lp*\ut},{\A*sin(\th)}) {};
+  \node[dot,cTeal] at (\xo,{\A*sin(\ph)}) {};
+  \node[anchor=north west,cTeal,inner sep=1.5pt] at (\xo,{\A*sin(\ph)}) {$A\sin\phi$};
+  \draw[dimtick] (\xo+\Lp,0) -- (\xo+\Lp,-0.25);
+  \node[anchor=north] at (\xo+\Lp,-0.25) {$T$};
+  \node[anchor=west,cTeal] at ({\xo+\Lp*0.42},1.45) {$x=A\sin(\omega t+\phi)$};
+\end{tikzpicture}

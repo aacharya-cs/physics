@@ -1,0 +1,26 @@
+% ind_lamination: why transformer cores are laminated (Vol IV Ch 11, fig:ind-lamination)
+% Cross-section of a core carrying a growing B into the page.  (a) Solid: one large
+% eddy loop (anticlockwise, by Lenz, for growing inward flux) round the whole section.
+% (b) Laminated: thin sheets separated by insulating films; each eddy loop is confined
+% to one sheet, so the emf round it is smaller and its path longer and narrower.
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[cRock!40] (0,0) rectangle (2.2,2.2);
+    \draw[thin line] (0,0) rectangle (2.2,2.2);
+    \foreach \x in {0.35,0.85,1.35,1.85}{\foreach \y in {0.35,1.85}{\pic[scale=0.7] at (\x,\y) {into page};}}
+    \foreach \y in {0.85,1.35}{\pic[scale=0.7] at (0.35,\y) {into page};\pic[scale=0.7] at (1.85,\y) {into page};}
+    \draw[cPrim,construction,rounded corners=6pt,mid arrow=0.6] (1.6,0.6) -- (1.6,1.6) -- (0.6,1.6) -- (0.6,0.6) -- cycle;
+    \node[anchor=north,align=center] at (1.1,-0.1) {(a) solid core:\\large eddy current};
+  \end{scope}
+  \begin{scope}[xshift=3.8cm]
+    \foreach \k in {0,...,4}{
+      \fill[cRock!40] (0.44*\k+0.02,0) rectangle (0.44*\k+0.42,2.2);
+      \draw[thin line] (0.44*\k+0.02,0) rectangle (0.44*\k+0.42,2.2);
+      \pic[scale=0.6] at (0.44*\k+0.22,0.22) {into page};
+      \pic[scale=0.6] at (0.44*\k+0.22,1.98) {into page};
+      \draw[cPrim,thin line,rounded corners=2pt,mid arrow=0.6] (0.44*\k+0.31,0.5) -- (0.44*\k+0.31,1.7) -- (0.44*\k+0.13,1.7) -- (0.44*\k+0.13,0.5) -- cycle;}
+    \node[anchor=north,align=center] at (1.1,-0.1) {(b) laminated core:\\small eddy currents};
+    \draw[leader] (0.88,2.2) -- (1.2,2.55) node[right] {insulating film};
+  \end{scope}
+  \node[cTeal,anchor=west,align=left] at (6.4,1.1) {$\B$ into page,\\growing};
+\end{tikzpicture}

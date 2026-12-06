@@ -1,0 +1,30 @@
+% sup_reflect_fixed: a pulse reflected at a fixed end (Vol V Ch 6, fig:sup-reflect-fixed)
+% Fixed end at x = 8: y(8,t) = 0 for all t.  The method of images: the string behaves as if an
+% inverted copy of the pulse approached from behind the wall, y = f(x - c) - f(x - (16 - c)),
+% which vanishes at x = 8 for every c.  f(u) = 0.5 exp(-(u/0.6)^2); centres c = 4.2, 7.2, 8,
+% 8.8, 11.8.  At c = 8 the two cancel everywhere: the string is momentarily flat (and moving).
+% The reflected pulse returns inverted.
+% Incident part primary dashed, reflected part teal dashed, the string itself ink.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    declare function={g(\u)=exp(-(\u)*(\u));
+      fi(\x,\c)=0.5*g((\x-\c)/0.6);
+      fr(\x,\c)=-1*0.5*g((\x-16+\c)/0.6);}]
+  \foreach \c/\r/\lab in {4.2/0/1, 7.2/1/2, 8/2/3, 8.8/3/4, 11.8/4/5}{
+    \begin{scope}[yshift=-\r*1.3cm]
+      \path[ground,draw=none] (8,-0.62) rectangle (8.22,0.62);
+      \draw[outline] (8,-0.62) -- (8,0.62);
+      \draw[guide] (0,0) -- (8,0);
+      \draw[curve,domain=0:8,samples=200] plot (\x,{fi(\x,\c)+fr(\x,\c)});
+      \draw[thin line,cPrim,dash pattern=on 3pt off 1.5pt,domain=0:8,samples=140] plot (\x,{fi(\x,\c)});
+      \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:8,samples=140] plot (\x,{fr(\x,\c)});
+      \node[anchor=east] at (-0.15,0.2) {$t_{\lab}$};
+    \end{scope}}
+  \draw[velocity] (3.0,0.82) -- ++(1.0,0) node[anchor=west] {$v$};
+  \draw[velocity] (5.0,-6.02) -- ++(-1.0,0) node[anchor=east] {$v$};
+  % the image behind the wall, first row only
+  \draw[guide,domain=8.3:11.6,samples=80] plot (\x,{-0.5*g((\x-11.8)/0.6)});
+  \node[anchor=west,font=\footnotesize,text=cSteel] at (10.3,-0.45) {image};
+  \node[anchor=west,font=\footnotesize] at (8.45,-2.6) {flat for an instant};
+  \node[anchor=west,font=\footnotesize] at (8.45,-5.2) {returns inverted};
+  \node[anchor=south,font=\footnotesize] at (8.11,0.65) {wall};
+\end{tikzpicture}

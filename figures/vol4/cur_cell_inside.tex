@@ -1,0 +1,25 @@
+% cur_cell_inside: inside a cell (Vol IV Ch 6, fig:cur-cell-inside).
+% The plates carry opposite charge, so inside the cell the electrostatic field E
+% points from the + plate (right) to the - plate (left), and pushes a positive charge
+% q to the left with force qE.  The chemical reactions push q to the right, against
+% qE, with a non-electric force F_ch (accent: an applied push, book legend).  Their
+% work per unit charge in carrying charge from - to + is the emf.  Outside the cell
+% the current flows from + through R back to -; inside, from - to +.
+\begin{tikzpicture}
+  \draw[thin line,fill=cAmber!15,draw=cSteel] (0,0) rectangle (4.0,2.0);
+  \draw[conductor] (0.15,0.15) rectangle (0.45,1.85);
+  \draw[conductor] (3.55,0.15) rectangle (3.85,1.85);
+  \node[anchor=east] at (-0.05,1.0) {$-$ plate}; \node[anchor=west] at (4.05,1.0) {$+$ plate};
+  \foreach \y in {0.35,1.42} \draw[efield] (3.2,\y) -- (0.8,\y);
+  \node[cAcc,anchor=south] at (2.0,1.5) {$\vE$ (electrostatic)};
+  \pic[scale=0.8] at (2.0,0.85) {pos charge};
+  \draw[force] (1.85,0.85) -- (1.15,0.85) node[anchor=south west,inner sep=1pt] {$q\vE$};
+  \draw[applied] (2.15,0.85) -- (3.25,0.85) node[anchor=south east,inner sep=1pt] {$\vF_{\text{ch}}$};
+  % external circuit
+  \draw[circuit] (3.7,1.85) -- (3.7,3.1) to[R,l_=$R$] (0.3,3.1) -- (0.3,1.85);
+  \draw[current arrow] (3.0,3.1) -- (2.6,3.1);
+  \draw[current arrow=0.6] (3.7,2.3) -- (3.7,3.0);
+  \node[cPrim,anchor=west] at (3.75,2.65) {$I$};
+  \draw[-smallhead,thin line,cPrim] (1.3,-0.22) -- (2.7,-0.22);
+  \node[cPrim,anchor=north] at (2.0,-0.3) {current inside the cell: $-$ to $+$};
+\end{tikzpicture}

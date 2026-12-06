@@ -1,0 +1,29 @@
+% ef_dipole_general: field of an ideal dipole at a general point (Vol IV Ch 2, fig:ef-dipole-general)
+% Dipole p (along +x) at the origin O; P at r = 3.4 cm, theta = 40 deg from p.
+% p splits into p cos(theta) along OP (rhat) and p sin(theta) along -thetahat.  P is on
+% the axis of the first part and on the equator of the second (equatorial field is
+% antiparallel to the moment, so along +thetahat), so (in units of
+% p/(4 pi eps0 r^3)) E_r = 2 cos(theta) = 1.532 and E_theta = sin(theta) = 0.643,
+% drawn at 0.75 cm per unit: 1.15 cm along rhat and 0.48 cm along thetahat.
+% The resultant makes alpha with OP, tan(alpha) = tan(theta)/2 (alpha = 22.8 deg).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\th{40}\def\r{3.4}
+  \coordinate (O) at (0,0); \coordinate (P) at (\th:\r);
+  \draw[guide] (O) -- ($(O)!1.25!(P)$);
+  \draw[guide] (-0.5,0) -- (3.6,0);
+  % p and its parts
+  \draw[moment] (O) -- (1.6,0) node[anchor=north,inner sep=3pt] {$\vp$};
+  \draw[component,cInk] (O) -- (\th:{1.6*cos(\th)}) node[anchor=south east,inner sep=1pt] {$p\cos\theta$};
+  \draw[component,cInk] (\th:{1.6*cos(\th)}) -- (1.6,0);
+  \node[anchor=west,inner sep=2pt] at ($(\th:{1.6*cos(\th)})!0.5!(1.6,0)$) {$p\sin\theta$};
+  \draw[angle arc] (0.55,0) arc[start angle=0,end angle=\th,radius=0.55];
+  \node at (\th/2:0.78) {$\theta$};
+  \node[anchor=east,inner sep=3pt] at (O) {$O$};
+  % field components at P
+  \fill[cInk] (P) circle[radius=0.04];
+  \node[anchor=north west,inner sep=3pt] at (P) {$P$};
+  \draw[component,cAcc] (P) -- ++(\th:1.15) node[anchor=north west,inner sep=1pt] {$E_r$};
+  \draw[component,cAcc] (P) -- ++(\th+90:0.48) node[anchor=east,inner sep=2pt] {$E_\theta$};
+  \draw[efield] (P) -- ++({1.15*cos(\th)+0.48*cos(\th+90)},{1.15*sin(\th)+0.48*sin(\th+90)}) node[anchor=south,inner sep=2pt] {$\vE$};
+  \node[anchor=south east,inner sep=1pt] at ($(O)!0.55!(P)$) {$r$};
+\end{tikzpicture}

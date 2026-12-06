@@ -1,0 +1,25 @@
+% sup_standing_velocity: where the energy of a standing wave is (Vol V Ch 6, fig:sup-standing-velocity)
+% y = 2A sin kx cos wt,  v_p = dy/dt = -2A w sin kx sin wt.  lambda = 6 cm, 2A = 0.8 cm, x 0..12.
+% (a) wt = 0: largest displacement, v_p = 0 everywhere: all energy potential (stored where the
+%     string is most stretched, the steep parts around the nodes).
+% (b) wt = pi/2: y = 0 and dy/dx = 0 everywhere (no stretch): all energy kinetic, v_p = -2Aw sin kx
+%     (forest arrows, 0.75 cm for the largest), greatest at the antinodes, zero at the nodes.
+%     Adjacent loops move in opposite directions.  Ghost: the shape a moment earlier.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a)
+  \draw[guide] (0,0) -- (12,0);
+  \draw[curve,domain=0:12,samples=200] plot (\x,{0.8*sin(60*\x)});
+  \foreach \n in {0,3,6,9,12} {\node[dot,cCrim] at (\n,0) {};}
+  \node[anchor=west,align=left,font=\footnotesize] at (12.3,0) {at rest;\\ energy all\\ potential};
+  \node[anchor=east] at (-0.2,0) {(a)};
+  % (b)
+  \begin{scope}[yshift=-2.1cm]
+    \draw[curve,ghost,domain=0:12,samples=200] plot (\x,{0.3*sin(60*\x)});
+    \draw[curve] (0,0) -- (12,0);
+    \foreach \x in {0.5,1,1.5,2,2.5,3.5,4,4.5,5,5.5,6.5,7,7.5,8,8.5,9.5,10,10.5,11,11.5}{
+      \draw[-smallhead,thin line,cFor] (\x,0) -- (\x,{-0.75*sin(60*\x)});}
+    \foreach \n in {0,3,6,9,12} {\node[dot,cCrim] at (\n,0) {};}
+    \node[anchor=west,align=left,font=\footnotesize] at (12.3,0) {flat;\\ energy all\\ kinetic};
+    \node[anchor=east] at (-0.2,0) {(b)};
+  \end{scope}
+\end{tikzpicture}

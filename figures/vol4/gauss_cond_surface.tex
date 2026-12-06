@@ -1,0 +1,24 @@
+% gauss_cond_surface: the field just outside a conductor versus beside an isolated sheet
+% (Vol IV Ch 3, fig:gauss-condsurface).  Edge-on views, same surface density sigma and same pillbox (cap A).
+% (a) Conductor surface: E = 0 inside the metal, so all the flux sigma A/eps0 leaves through the outer
+%     cap: E = sigma/eps0.  (b) Thin isolated sheet: the flux divides between two caps: E = sigma/(2 eps0).
+\begin{tikzpicture}
+\begin{scope}
+  \fill[cMoon] (-2.0,-1.3) rectangle (0,1.3);
+  \draw[conductor,fill=none] (0,-1.3) -- (0,1.3);
+  \foreach \y in {-1.0,-0.6,...,1.1}{\draw[cCrim,thin line] (0.06,\y) -- ++(0.14,0) (0.13,\y-0.07) -- ++(0,0.14);}
+  \draw[gaussian] (-0.8,-0.45) rectangle (0.8,0.45);
+  \draw[efield] (0.8,0) -- ++(1.1,0) node[anchor=south,pos=0.5,text=cAcc] {$\sigma/\varepsilon_0$};
+  \node[font=\footnotesize,align=center] at (-1.25,0.85) {metal};
+  \node[font=\footnotesize] at (-1.4,0) {$\vE=0$};
+  \node[anchor=north,font=\footnotesize] at (0,-1.35) {(a) surface of a conductor};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+  \draw[outline,cCrim!70!cInk] (0,-1.3) -- (0,1.3);
+  \foreach \y in {-1.0,-0.6,...,1.1}{\draw[cCrim,thin line] (-0.07,\y) -- ++(0.14,0) (0,\y-0.07) -- ++(0,0.14);}
+  \draw[gaussian] (-0.8,-0.45) rectangle (0.8,0.45);
+  \draw[efield] (0.8,0) -- ++(0.55,0) node[anchor=south,pos=0.4,text=cAcc] {$\sigma/2\varepsilon_0$};
+  \draw[efield] (-0.8,0) -- ++(-0.55,0) node[anchor=south,pos=0.4,text=cAcc] {$\sigma/2\varepsilon_0$};
+  \node[anchor=north,font=\footnotesize] at (0,-1.35) {(b) isolated thin sheet};
+\end{scope}
+\end{tikzpicture}

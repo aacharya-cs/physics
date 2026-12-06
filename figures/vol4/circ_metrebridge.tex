@@ -1,0 +1,26 @@
+% circ_metrebridge: the metre bridge (Vol IV Ch 7, fig:circ-metrebridge).
+% A uniform wire AC, 100 cm long, forms two arms of a Wheatstone bridge: the part
+% AJ (length l) and JC (length 100 - l), whose resistances are in the ratio
+% l : (100 - l).  The known R and unknown S sit in the gaps of the thick copper strip.
+% The jockey J slides until the galvanometer reads zero; then R/S = l/(100 - l).
+% Drawn for balance at l = 40 cm (R = 10 ohm gives S = 15 ohm).  Scale 0.08 cm per cm.
+\begin{tikzpicture}
+  % wire and scale
+  \draw[curve,cSteel] (0,0) -- (8,0);
+  \foreach \k in {0,...,10} \draw[hair line] (0.8*\k,-0.08) -- (0.8*\k,-0.24);
+  \foreach \k/\t in {0/0,5/50,10/100} \node[anchor=north,font=\footnotesize] at (0.8*\k,-0.24) {\t};
+  % strip with gaps
+  \draw[circuit] (0,0) -- (0,1.6) -- (1.0,1.6) to[R,l=$R$] (2.8,1.6) -- (5.2,1.6) to[R,l=$S$] (7.0,1.6) -- (8,1.6) -- (8,0);
+  \node[dot] at (4.0,1.6) {}; \node[anchor=south] at (4.0,1.6) {B};
+  % galvanometer and jockey
+  \draw[circuit] (4.0,1.6) to[rmeter,t=G] (4.0,0.55) -- (3.2,0.2);
+  \fill[cInk] (3.2,0.03) -- (3.08,0.24) -- (3.32,0.24) -- cycle;
+  \node[anchor=south east,inner sep=1pt] at (3.1,0.25) {J};
+  % cell and key
+  \draw[circuit] (0,0) -- (0,-1.7) to[battery1] (2.6,-1.7) to[nos,l_=K] (5.0,-1.7) -- (8,-1.7) -- (8,0);
+  \node[anchor=east] at (0,0) {A}; \node[anchor=west] at (8,0) {C};
+  % lengths
+  \draw[dim] (0,-0.95) -- (3.2,-0.95); \node[anchor=north,cSteel] at (1.6,-0.98) {$\ell$};
+  \draw[dim] (3.2,-0.95) -- (8,-0.95); \node[anchor=north,cSteel] at (5.6,-0.98) {$100-\ell$ (cm)};
+  \draw[dimtick] (3.2,0) -- (3.2,-1.05);
+\end{tikzpicture}

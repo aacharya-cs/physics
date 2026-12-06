@@ -1,0 +1,22 @@
+% spd_temperature: speed of sound in dry air against temperature (Vol V Ch 5, fig:spd-temperature)
+% v = 331.3 sqrt(T/273.15) m/s (Laplace, forest); Newton's isothermal v/sqrt(1.4) (grey dashed).
+% T from 150 K to 450 K.  Marked: 273 K, 331 m/s and 293 K, 343 m/s.
+\begin{tikzpicture}
+\begin{axis}[bookplot,width=9cm,height=5cm,scale only axis,
+    xmin=150,xmax=470,ymin=150,ymax=440,
+    xtick={200,273,300,400},ytick={200,280,331,400},
+    xlabel={$T$ (\si{K})},ylabel={$v$ (\si{m/s})},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90}]
+  \addplot[cFor,domain=150:450] {331.3*sqrt(x/273.15)};
+  \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt,domain=150:450] {331.3*sqrt(x/273.15)/sqrt(1.4)};
+  \node[point mass] at (axis cs:273.15,331.3) {};
+  \node[point mass] at (axis cs:293.15,343.2) {};
+  \node[anchor=south east,font=\footnotesize] at (axis cs:270,333) {\SI{331}{m/s} at \SI{0}{\celsius}};
+  \node[anchor=north west,font=\footnotesize] at (axis cs:300,334) {\SI{343}{m/s} at \SI{20}{\celsius}};
+  \draw[guide] (axis cs:273.15,150) -- (axis cs:273.15,331.3);
+  \draw[guide] (axis cs:150,280) -- (axis cs:273.15,280);
+  \node[cFor,anchor=west] at (axis cs:450,405) {Laplace};
+  \node[cGrey,anchor=west] at (axis cs:450,342) {Newton};
+\end{axis}
+\end{tikzpicture}

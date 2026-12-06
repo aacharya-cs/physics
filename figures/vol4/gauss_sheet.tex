@@ -1,0 +1,20 @@
+% gauss_sheet: a pillbox through an infinite plane sheet of charge (Vol IV Ch 3, fig:gauss-sheet)
+% The sheet is drawn as a parallelogram (oblique view); the pillbox is a cylinder of cross-section A
+% with its axis normal to the sheet, ends a distance d either side.  E is normal to the sheet,
+% pointing away on both sides: flux EA through each cap, none through the side.
+\begin{tikzpicture}
+% sheet (vertical, seen obliquely)
+\fill[cCrim!8] (-0.6,-1.6) -- (0.6,-0.8) -- (0.6,2.0) -- (-0.6,1.2) -- cycle;
+\draw[outline,cCrim!70!cInk] (-0.6,-1.6) -- (0.6,-0.8) -- (0.6,2.0) -- (-0.6,1.2) -- cycle;
+\foreach \x/\y in {-0.35/-0.9,0.3/-0.3,-0.3/0.9,0.35/1.4,-0.4/0.0,0.25/0.55,0.0/-1.0,0.0/1.75}{\draw[cCrim,thin line] (\x-0.07,\y) -- (\x+0.07,\y) (\x,\y-0.07) -- (\x,\y+0.07);}
+% pillbox: axis horizontal, caps at x = +-1.5 (ellipses, x squash)
+\def\rr{0.55}\def\d{1.5}
+\draw[gaussian] (-\d,\rr) -- (\d,\rr) (-\d,-\rr+0.2) -- (\d,-\rr+0.2);
+\draw[gaussian,fill=cSteel!6] (\d,0.1) ellipse[x radius=0.22,y radius=\rr*0.82];
+\draw[gaussian] (-\d,0.1) ellipse[x radius=0.22,y radius=\rr*0.82];
+\draw[efield] (\d,0.1) -- ++(0.95,0) node[anchor=west,inner sep=1pt] {$\vE$};
+\draw[efield] (-\d,0.1) -- ++(-0.95,0) node[anchor=east,inner sep=1pt] {$\vE$};
+\node[cCrim,anchor=south] at (0.6,2.0) {$\sigma$};
+\node[anchor=north,font=\footnotesize,align=center] at (0,-1.75) {charge enclosed $\sigma A$};
+\node[anchor=north,font=\footnotesize] at (\d+0.1,-0.75) {cap $A$};
+\end{tikzpicture}

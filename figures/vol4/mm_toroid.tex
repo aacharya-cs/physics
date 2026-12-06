@@ -1,0 +1,26 @@
+% mm_toroid: a Rowland ring, a toroidal winding on a ring of magnetic material (Vol IV Ch 10, fig:mm-toroid)
+% N turns carry the free current I.  By Ampere's law round the dashed circle of radius r,
+% H (2 pi r) = N I, so H = N I/(2 pi r), whatever the core is made of; the core adds its
+% magnetisation M, and B = mu0 (H + M) = mu0 mu_r H.  The ring has no ends, so there are no
+% end effects: the cleanest arrangement for measuring B against H.
+\begin{tikzpicture}
+  \fill[cGrey!35,even odd rule] (0,0) circle[radius=1.6] (0,0) circle[radius=1.0];
+  \draw[outline] (0,0) circle[radius=1.6];
+  \draw[outline] (0,0) circle[radius=1.0];
+  \foreach \a in {0,15,...,345}{
+    \draw[cPrim,thin line] ({0.92*cos(\a)},{0.92*sin(\a)}) -- ({1.68*cos(\a)},{1.68*sin(\a)});
+  }
+  \draw[gaussian] (0,0) circle[radius=1.3];
+  \draw[bfield] ({1.3*cos(-40)},{1.3*sin(-40)}) arc[start angle=-40,end angle=-5,radius=1.3];
+  \node[text=cTeal,anchor=west] at ({1.33*cos(-25)},{1.33*sin(-25)}) {};
+  \draw[dim] (0,0) -- ({1.3*cos(135)},{1.3*sin(135)}) node[midway,anchor=south west,inner sep=1pt] {$r$};
+  \draw[cPrim,construction] ({1.68*cos(250)},{1.68*sin(250)}) -- ++(-0.2,-0.55);
+  \draw[cPrim,construction] ({1.68*cos(260)},{1.68*sin(260)}) -- ++(0.1,-0.55);
+  \draw[current arrow=0.6] ({1.68*cos(250)-0.2},{1.68*sin(250)-0.55}) -- ({1.68*cos(250)},{1.68*sin(250)});
+  \node[cPrim,anchor=north] at (-0.55,-2.25) {$I$};
+  \node[anchor=west,font=\footnotesize,align=left] at (1.85,0.9) {$N$ turns of wire};
+  \node[anchor=west,font=\footnotesize,align=left] at (1.85,-0.15) {core of material\\with $\mu_r$};
+  \node[anchor=west,text=cTeal] at (1.25,-0.95) {$\B,\ \vH$};
+  \draw[leader] (1.85,0.9) -- ({1.68*cos(30)},{1.68*sin(30)});
+  \draw[leader] (1.85,-0.15) -- (1.5,-0.25);
+\end{tikzpicture}

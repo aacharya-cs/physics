@@ -1,0 +1,18 @@
+% chg_three_line: a third charge between +q and +4q (Vol IV Ch 1, fig:chg-three-line)
+% Fixed charges +q at x = 0 and +4q at x = d (d = 6 cm on the page).  A positive test
+% charge Q feels zero net force where q/x^2 = 4q/(d-x)^2, that is x = d/3 (2 cm).
+% Displaced along the line it is pushed back (stable); displaced sideways both
+% repulsions have outward components (unstable).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\d{6}
+  \draw[guide] (-0.5,0) -- (\d+0.5,0);
+  \pic at (0,0) {pos charge}; \pic[scale=1.35] at (\d,0) {pos charge};
+  \node[anchor=north,inner sep=7pt] at (0,0) {$+q$};
+  \node[anchor=north,inner sep=9pt] at (\d,0) {$+4q$};
+  \pic[scale=0.8] at (2,0) {pos charge};
+  \node[anchor=north,inner sep=7pt] at (2,0) {$Q$};
+  \draw[force] (2.15,0.3) -- ++(0.8,0) node[anchor=west,font=\footnotesize] {from $+q$};
+  \draw[force] (1.85,0.3) -- ++(-0.8,0) node[anchor=east,font=\footnotesize] {from $+4q$};
+  \draw[dim] (0,-0.85) -- node[below,text=cSteel] {$d/3$} (2,-0.85);
+  \draw[dim] (2,-0.85) -- node[below,text=cSteel] {$2d/3$} (\d,-0.85);
+\end{tikzpicture}

@@ -1,0 +1,66 @@
+% found_fields: a scalar field and a vector field (Foundations, fig:found-fields)
+% Left, a scalar field: a temperature map T(x,y) = 30 - 1.4 (x^2 + 1.8 y^2) degrees C
+%   (x, y in cm on the page).  Each grid point carries one number, computed here in
+%   pgfmath; the dashed isotherms T = 28, 24, 20 are the ellipses
+%   x^2 + 1.8 y^2 = (30 - T)/1.4.
+% Right, a vector field: the wind round a low-pressure centre,
+%   v = s (-a x - y, x - a y) / r^2,  a = 0.3,
+%   which turns anticlockwise while drifting inwards and whose speed falls as 1/r.
+%   Its field lines solve dr/dtheta = -a r, so they are the log spirals
+%   r = r0 exp(-a (theta - theta0)); their spacing grows as r, so their density
+%   falls as 1/r, matching the speed: crowded lines mean a strong field.
+\begin{tikzpicture}
+  % ----------------------------------------------------------- left: scalar
+  \begin{scope}
+    \draw[thin line,cGrey] (-2.9,-2.1) rectangle (2.9,2.1);
+    \begin{scope}
+      \clip (-2.9,-2.1) rectangle (2.9,2.1);
+      \foreach \T in {28,24,20} {
+        \pgfmathsetmacro\rx{sqrt((30-\T)/1.4)}
+        \pgfmathsetmacro\ry{\rx/sqrt(1.8)}
+        \draw[equipotential] (0,0) ellipse[x radius=\rx, y radius=\ry];
+      }
+    \end{scope}
+    \foreach \T in {28,24,20} {
+      \pgfmathsetmacro\rx{sqrt((30-\T)/1.4)}
+      \pgfmathsetmacro\ry{\rx/sqrt(1.8)}
+      \node[cPlum,fill=white,inner sep=0.8pt,font=\footnotesize] at ({\rx*cos(-25)},{\ry*sin(-25)}) {$\T$};
+    }
+    \foreach \x in {-2.4,-1.2,0,1.2,2.4} {
+      \foreach \y in {-1.4,0,1.4} {
+        \pgfmathsetmacro\T{30-1.4*(\x*\x+1.8*\y*\y)}
+        \node[dot,cInk,minimum size=2.4pt] at (\x,\y) {};
+        \node[anchor=south,inner sep=1.5pt] at (\x,\y)
+          {\pgfmathprintnumber[fixed,precision=0]{\T}};
+      }
+    }
+    \node[anchor=north] at (0,-2.2) {a scalar field: one number per point};
+    \node[anchor=north,cPlum,font=\footnotesize] at (0,-2.7) {temperature in \si{\degreeCelsius}; dashed: isotherms};
+  \end{scope}
+  % ----------------------------------------------------------- right: vector
+  \begin{scope}[xshift=7.6cm]
+    \draw[thin line,cGrey] (-2.9,-2.1) rectangle (2.9,2.1);
+    \begin{scope}
+      \clip (-2.9,-2.1) rectangle (2.9,2.1);
+      % field lines: four log spirals, a quarter turn apart
+      \foreach \t in {0,90,180,270} {
+        \draw[construction,cFor!55,mid arrow=0.42,domain=0:6.6,samples=90]
+          plot ({3.6*exp(-0.3*\x)*cos(\t+deg(\x))},{3.6*exp(-0.3*\x)*sin(\t+deg(\x))});
+      }
+      % arrows on a grid, length = speed (falls as 1/r)
+      \foreach \x in {-2.4,-1.6,...,2.4} {
+        \foreach \y in {-1.6,-0.8,...,1.6} {
+          \pgfmathsetmacro\rr{\x*\x+\y*\y}
+          \ifdim\rr pt>0.5pt
+            \pgfmathsetmacro\vx{0.42*(-0.3*\x-\y)/\rr}
+            \pgfmathsetmacro\vy{0.42*(\x-0.3*\y)/\rr}
+            \draw[-smallhead,thin line,cFor] (\x-0.5*\vx,\y-0.5*\vy) -- (\x+0.5*\vx,\y+0.5*\vy);
+          \fi
+        }
+      }
+    \end{scope}
+    \node[font=\footnotesize,fill=white,inner sep=1pt] at (0,0) {low};
+    \node[anchor=north] at (0,-2.2) {a vector field: one arrow per point};
+    \node[anchor=north,cFor,font=\footnotesize] at (0,-2.7) {wind velocity; curves: field lines};
+  \end{scope}
+\end{tikzpicture}

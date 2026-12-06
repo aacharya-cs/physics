@@ -1,0 +1,19 @@
+% wav_delay: the same motion, delayed by the travel time (Vol V Ch 4, fig:wav-delay)
+% History at x = 0: y = -A sin(omega t) (ink, solid); at distance x: y = -A sin(omega (t - x/v))
+% (primary, dashed), delay x/v = 0.3 T.  T = 3.2 cm on the page, A = 0.75 cm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Tp{3.2}\def\d{0.96}
+  \draw[thin line,-smallhead] (0,0) -- (10.6,0) node[anchor=west] {$t$};
+  \draw[thin line,-smallhead] (0,-1.1) -- (0,1.35) node[anchor=south] {$y$};
+  \draw[cInk,curve,domain=0:10,samples=160,smooth] plot (\x,{-0.75*sin(360*\x/\Tp)});
+  \draw[cPrim,curve,dash pattern=on 5pt off 2.5pt,domain=\d:10,samples=160,smooth] plot (\x,{-0.75*sin(360*(\x-\d)/\Tp)});
+  % mark the trough at 0.75 T and its delayed copy
+  \draw[dimtick] (2.4,-0.75) -- (2.4,-1.35);
+  \draw[dimtick] (2.4+\d,-0.75) -- (2.4+\d,-1.35);
+  \draw[dim] (2.4,-1.25) -- (2.4+\d,-1.25) node[anchor=north,pos=0.5,inner sep=2pt] {$x/v$};
+  \draw[dimtick] (5.6,0.75) -- (5.6,1.3);
+  \draw[dimtick] (5.6+\d,0.75) -- (5.6+\d,1.3);
+  \draw[dim] (5.6,1.2) -- (5.6+\d,1.2) node[anchor=south,pos=0.5,inner sep=2pt] {$x/v$};
+  \node[anchor=west,font=\footnotesize] at (7.6,-1.05) {solid: particle at $x=0$};
+  \node[anchor=west,font=\footnotesize,cPrim] at (7.6,-1.45) {dashed: particle at $x$};
+\end{tikzpicture}

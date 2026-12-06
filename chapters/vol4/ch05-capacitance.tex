@@ -1,0 +1,1784 @@
+\ncertchapter{5}{Capacitors and Dielectrics}\chlabel{ch:capacitance}
+
+A camera flash fires in a thousandth of a second with a power of several kilowatts, yet it runs on two
+small batteries that could never deliver kilowatts. The trick is to collect charge slowly from the
+batteries, store it, and release it all at once. The device that stores it is a \emph{capacitor}: two
+conductors, close together, carrying equal and opposite charges. The same device sits in a
+defibrillator that restarts a heart, under every key of a computer keyboard, in each of the billions
+of cells of a memory chip, and in the tuning circuit of every radio.
+
+The four chapters before this one built the tools. \chref{ch:charge} gave the force between charges,
+\chref{ch:efield} the field, \chref{ch:gauss} the flux and Gauss's law that finds the field of a
+symmetric charge in one line, and \chref{ch:potential} the potential and the fact that a conductor in
+equilibrium is an equipotential. This chapter puts them to work on a practical question: how much
+charge can a pair of conductors hold for a given potential difference, how much energy does that
+charge store, and where is the energy kept?
+
+\begin{motivbox}{What this chapter does}
+It defines capacitance, first for a single conductor and then for a pair, and computes it for plates,
+spheres and cylinders with Gauss's law. It combines capacitors in series and in parallel from two
+facts only (charge is conserved, potential differences add), and follows charge as it redistributes
+when charged capacitors are joined, including the energy that is always lost. It finds the energy
+stored, discovers that the energy lives in the field with density $\tfrac12\varepsilon_0E^2$, and uses
+it to find the force between the plates. Finally it puts insulators between the plates, explains with
+molecular dipoles why they raise the capacitance, and works through the slab problems that
+examinations love: partial filling, layers, inserting a slab with or without a battery, and the force
+that pulls a slab in.
+\end{motivbox}
+
+Two old friends return. The energy of a charged capacitor, $Q^2/2C$, has exactly the form of the
+energy $\tfrac12kx^2$ of a stretched spring (\chref{ch:energy}), and for the same reason: in both, the
+force to be overcome grows in proportion to how far one has gone. And the integration of
+Section~\ref{sec:integration}, summing thin slices, gives the capacitance of every shape in the
+chapter. Two limits are stated now and recalled as they matter. The plates are treated as ideal
+(fringe fields at the edges are ignored unless stated), and dielectrics are treated as \emph{linear}:
+their polarisation is proportional to the field, which holds for ordinary insulators below the field
+at which they break down.
+
+\section{Capacitance}\label{sec:capacitor}
+
+\subsection{Why store charge?}
+
+A battery is a pump: it keeps a potential difference between its terminals and supplies charge at a
+rate fixed by its chemistry and its internal resistance (\chref{ch:current}). Many jobs need something
+a battery cannot do. A flash needs a burst far larger than the battery can supply. A memory cell
+needs to remember a bit with no current flowing. A tuning circuit needs a store that fills and empties
+in step with an oscillation. All three need a place to \emph{park} separated charge and the energy that
+came with separating it. The question is how much charge a given arrangement of conductors will hold,
+and the answer turns out to depend only on its geometry.
+
+\begin{remarkbox}{Where capacitors live}
+\textbf{Camera flash.} A small capacitor of about \SI{100}{\micro\farad} is charged to about
+\SI{300}{V} over a few seconds, storing about \SI{4.5}{J} (Example~\ref{ex:cap-flash}); dumped
+through a xenon tube in a millisecond, that is a power of several kilowatts.
+\textbf{Defibrillator.} The same idea at larger scale: about \SI{200}{J} stored at a few kilovolts and
+delivered through the chest in a few milliseconds.
+\textbf{Keyboards and touchscreens.} Under each key of many keyboards are two plates; pressing the key
+brings them closer and raises the capacitance by a few picofarads, which a circuit detects
+(Example~\ref{ex:cap-keyboard}). A phone screen senses your finger because the finger, a conductor,
+changes the capacitance of a grid of transparent electrodes.
+\textbf{Memory.} Each bit of a dynamic memory chip (DRAM) is a capacitor of about
+\SI{20}{\femto\farad} that is either charged or not; it leaks, so every bit is read and rewritten many
+times a second.
+\textbf{Smoothing and timing.} Capacitors steady the output of power supplies and set the timing of
+circuits, through the charging and discharging studied in Section~\ref{sec:rc}.
+\end{remarkbox}
+
+\subsection{The capacitance of a single conductor}
+
+Start with one isolated conductor, far from everything else, and put charge $Q$ on it. The charge
+spreads over the surface in the one way that makes the conductor an equipotential
+(Section~\ref{sec:conductors-potential}), and the conductor sits at some potential $V$ measured from
+zero at infinity. Now double the charge. The doubled surface density, everywhere, still makes the
+surface an equipotential, because by superposition (Section~\ref{sec:superposition}) it produces
+exactly twice the old field at every point; so this is the new equilibrium, and the potential, the
+integral of the field, is also doubled. The potential of a conductor is therefore proportional to its
+charge, and the ratio depends only on the conductor's size and shape.
+
+\begin{defbox}{Capacitance of an isolated conductor}
+For an isolated conductor carrying charge $Q$ at potential $V$ (zero at infinity),
+\[
+C=\frac{Q}{V}.
+\]
+$C$ is the \emph{capacitance}, a positive scalar that depends only on the geometry of the conductor
+(and on the insulating medium around it). Its SI unit is the \emph{farad}:
+$\SI{1}{F}=\SI{1}{C/V}$. A large capacitance means that much charge raises the potential only a
+little.
+\end{defbox}
+
+The one shape whose potential we already know is the sphere. A conducting sphere of radius $R$ with
+charge $Q$ has its charge spread uniformly over its surface, and outside it the field and potential are
+those of a point charge at the centre (Section~\ref{sec:gauss-apps}). The potential of the surface is
+therefore $V=Q/(4\pi\varepsilon_0R)$ (Section~\ref{sec:potential-point}), and
+\[
+C_{\text{sphere}}=\frac{Q}{V}=4\pi\varepsilon_0R .
+\]
+The capacitance grows with the size: a bigger sphere spreads the same charge more thinly, so its
+surface sits at a lower potential. It is also why the dome of a Van de Graaff generator is made large
+(Section~\ref{sec:conductors-potential}): the charge it can hold before the air breaks down grows with $R$. The result also shows that $\varepsilon_0$, met so far in
+$\si{C^2.N^{-1}.m^{-2}}$, can equally be written in farads per metre, $\varepsilon_0=\SI{8.85e-12}{F/m}$,
+which is the more natural unit in this chapter.
+
+\begin{exbox}{The capacitance of the Earth, and how big a farad is}\label{ex:cap-earth}
+Treat the Earth as an isolated conducting sphere of radius \SI{6.37e6}{m}. Find its capacitance. How
+large would a sphere of capacitance \SI{1}{F} be?
+
+\stepn{1} \textbf{Use the sphere's result.} With $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$ (the
+rounded value, used throughout this chapter unless stated),
+\[
+C_\oplus=4\pi\varepsilon_0R=\frac{6.37\times10^{6}}{9.0\times10^{9}}\ \si{F}=\SI{7.1e-4}{F}\approx\SI{710}{\micro\farad}.
+\]
+\stepn{2} \textbf{A one-farad sphere.} $R=C/(4\pi\varepsilon_0)=1\times9.0\times10^{9}=\SI{9.0e9}{m}$, about
+$1400$ Earth radii and more than twenty times the distance to the Moon.
+
+\stepn{3} \textbf{Interpret.} The whole Earth has a capacitance smaller than that of a capacitor the size of
+a thumb sold for a few rupees. The farad is an enormous unit for isolated bodies, and practical values are
+quoted in microfarads (\si{\micro\farad}, \num{e-6}), nanofarads (\si{\nano\farad}, \num{e-9}) and
+picofarads (\si{\pico\farad}, \num{e-12}). The cheap capacitor wins by using \emph{two} conductors very close
+together, which is the subject of the rest of this section.
+\ans{$C_\oplus\approx\SI{710}{\micro\farad}$; $R\approx\SI{9e9}{m}$}
+\end{exbox}
+
+\subsection{A pair of conductors: the capacitor}
+
+An isolated conductor is a poor store because its field lines must reach all the way to infinity and
+the potential they build up is large. Bring a second conductor close, carrying the opposite charge,
+and the field lines run from one to the other instead (Figure~\ref{fig:cap-pair}). The field is now
+confined to the region between them, and for the same charge the potential \emph{difference} between
+the two is far smaller. Smaller $V$ for the same $Q$ means larger capacitance.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_pair}
+\figcaption{fig:cap-pair}{Two conductors carrying $+Q$ and $-Q$: the general capacitor. The field lines
+are computed (the shapes are long cylinders seen end on), and every line that leaves $+Q$ ends on $-Q$.
+Notice that the lines crowd into the region between the conductors, where the field is strongest, and
+that each conductor's surface is an equipotential, so the lines meet it at right angles.}
+\end{figure}
+
+\begin{defbox}{Capacitor and its capacitance}
+A \emph{capacitor} is a pair of conductors (its \emph{plates}, whatever their shape) carrying charges
+$+Q$ and $-Q$. With $V$ the potential difference between them (positive plate minus negative plate),
+its capacitance is
+\[
+C=\frac{Q}{V}.
+\]
+$Q$ is called ``the charge on the capacitor''; it is the charge on either plate, not the total, which is
+zero. As for a single conductor, $C$ depends only on the size, shape and separation of the plates and on
+the material between them; it does not depend on $Q$ or on $V$.
+\end{defbox}
+
+Why are the charges equal and opposite? Because in practice a capacitor is charged by a battery
+joined to its two plates, and the battery does not create charge: it moves electrons from one plate,
+through itself, onto the other. Whatever one plate loses, the other gains. The argument that made $V$
+proportional to $Q$ for one conductor works unchanged for two: doubling both charges doubles the field
+everywhere and doubles the potential difference, so $Q/V$ is fixed by geometry.
+
+\begin{trapbox}{$C=Q/V$ does not mean that $C$ grows with $Q$}
+The formula looks like a recipe in which more charge gives more capacitance. It is not. $Q$ and $V$
+rise and fall together, and their ratio is set by the geometry alone, just as the ratio of a spring's
+force to its extension is set by the spring and not by how hard you pull. To change $C$ one must
+change the plates, their separation, or the material between them. A second trap: the ``charge on a
+capacitor'' is $Q$, not $2Q$ and not zero. The net charge on a charged capacitor is zero, but the
+stored charge is the $Q$ separated onto one plate.
+\end{trapbox}
+
+The way to find the capacitance of any pair of conductors is always the same, and it is worth stating
+before using it three times.
+
+\begin{methodbox}{Finding a capacitance}
+\begin{enumerate}[itemsep=1pt]
+\item Put $+Q$ on one conductor and $-Q$ on the other.
+\item Find the field $\vE$ between them, usually with Gauss's law (Section~\ref{sec:gauss-law}).
+\item Find the potential difference by integrating the field along any path from the negative to the
+      positive plate: $V=-\int_{-}^{+}\vE\cdot d\vl$, or equivalently $V=\int_{+}^{-}\vE\cdot d\vl$
+      (Section~\ref{sec:potential-def}).
+\item Divide: $C=Q/V$. The $Q$ must cancel; if it does not, there is an error.
+\end{enumerate}
+\end{methodbox}
+
+\subsection{The parallel-plate capacitor}\label{sec:cap-parallelplate}
+
+The simplest and most important capacitor is two flat parallel plates of area $A$ a small distance $d$
+apart. Section~\ref{sec:gauss-apps} found the field of two parallel sheets of opposite charge; here is
+the same result in the language of a capacitor, from both of the routes that chapter offered.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_ppgauss}
+\figcaption{fig:cap-ppgauss}{The field of a parallel-plate capacitor, two ways. By superposition: each
+sheet alone gives $\sigma/2\varepsilon_0$, away from $+\sigma$ and towards $-\sigma$; outside the plates
+the two cancel, between them they add. By Gauss's law: the dashed pillbox has one face inside the metal,
+where $E=0$, and one in the gap, so $EA=\sigma A/\varepsilon_0$. Notice that the charge sits on the
+inner faces, facing each other.}
+\end{figure}
+
+\begin{derivbox}{Capacitance of a parallel-plate capacitor}
+\stepn{1} \textbf{Charge.} Put $+Q$ on one plate and $-Q$ on the other. They attract, so the charge
+gathers on the two inner faces with surface densities $\pm\sigma$, $\sigma=Q/A$.
+
+\stepn{2} \textbf{Field.} If the plates are large compared with $d$, each acts as an infinite sheet,
+whose field is $\sigma/2\varepsilon_0$, perpendicular to it (Section~\ref{sec:gauss-apps}). In the gap
+the two fields point the same way, from $+$ to $-$, and add; outside they cancel
+(Figure~\ref{fig:cap-ppgauss}):
+\[
+E=\frac{\sigma}{\varepsilon_0}=\frac{Q}{\varepsilon_0A}\quad\text{(between)},\qquad E=0\quad\text{(outside)}.
+\]
+The pillbox gives the same: its face inside the metal has no flux, its face in the gap has flux $EA$,
+and it encloses charge $\sigma A$, so $EA=\sigma A/\varepsilon_0$.
+
+\stepn{3} \textbf{Potential difference.} The field is uniform, so integrating it across the gap is
+multiplying by the distance: $V=Ed=Qd/(\varepsilon_0A)$.
+
+\stepn{4} \textbf{Divide.} $C=Q/V=\varepsilon_0A/d$. The charge has cancelled, as it must.
+\end{derivbox}
+
+\begin{keybox}{Parallel-plate capacitor}
+Plates of area $A$ a distance $d$ apart, with vacuum (or, to within $0.06\%$, air) between them:
+\[
+C=\frac{\varepsilon_0A}{d},\qquad E=\frac{\sigma}{\varepsilon_0}=\frac{V}{d}\ \text{(uniform, between the plates)}.
+\]
+Valid when the plates are large compared with their separation, $d\ll\sqrt A$.
+\end{keybox}
+
+Each piece of the formula is what intuition expects. Bigger plates hold more charge at the same
+surface density and the same field, so $C\propto A$. Closer plates need a smaller potential difference
+for the same field, so $C\propto1/d$. Check the units: $\varepsilon_0A/d$ has units of
+$(\si{F/m})(\si{m^2})/\si{m}=\si{F}$. And the result fails in the right limit: as $d$ grows to be
+comparable with the plates, the ``infinite sheet'' field is no longer a good description and the
+formula must fail, which it signals by predicting $C\to0$ as $d\to\infty$, when the true answer is the
+small but nonzero capacitance of two separate plates.
+
+\paragraph{Where the model stops: fringe fields.} Real plates have edges. Near an edge the field lines
+bulge outwards (Figure~\ref{fig:cap-fringe}), some charge spreads onto the outer faces, and the field is
+no longer uniform. The formula $\varepsilon_0A/d$ ignores this \emph{fringe field}. As a rough guide (an order of magnitude, not a formula), the fractional error is
+comparable with $d/\sqrt A$, the ratio of the gap to the width of the plates; its exact size depends on the
+shape of the plates and is somewhat larger than this, by a slowly growing logarithmic factor. For the plates
+in the figure, only four times as wide as their gap, the true capacitance is noticeably larger than
+$\varepsilon_0A/d$, but for real capacitors, with plates thousands of times wider than the gap, the correction
+is negligible. The fringe field will return in Section~\ref{sec:cap-slabforce},
+where it turns out to be the very thing that pulls a dielectric slab into a capacitor.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_fringe}
+\figcaption{fig:cap-fringe}{Field lines of a real parallel-plate capacitor, computed by solving for the
+potential of two plates four times as wide as their gap (seen end on) and drawn at a density proportional
+to the field. Between the plates, away from the edges, the lines are straight, parallel and evenly
+spaced: the uniform field of the ideal formula. Notice the fringe field bulging out at the edges, and
+the few lines that leave the outer face of the top plate and loop round to the bottom one. About three
+quarters of the charge sits on the inner faces here; the wider the plates, the closer this fraction
+comes to one.}
+\end{figure}
+
+\begin{exbox}{A one-farad parallel-plate capacitor}\label{ex:cap-onefarad}
+What plate area would give a capacitance of \SI{1}{F} with an air gap of \SI{1.0}{mm}?
+
+\stepn{1} \textbf{Rearrange.} $A=Cd/\varepsilon_0=(1)(1.0\times10^{-3})/(8.85\times10^{-12})=\SI{1.1e8}{m^2}$.
+
+\stepn{2} \textbf{Picture it.} That is a square about \SI{10.6}{km} on a side, the size of a city. A
+one-farad capacitor of this design is absurd, which confirms Example~\ref{ex:cap-earth}: the farad is
+huge. Real capacitors reach microfarads by making $d$ tiny (a few micrometres of insulating film, rolled
+up to pack a large $A$) and by filling the gap with an insulator that multiplies $C$, as
+Section~\ref{sec:dielectric} explains. ``Supercapacitors'' of thousands of farads use a gap of molecular
+size, the layer of ions at the surface of a porous carbon electrode whose internal area is enormous.
+\ans{$A\approx\SI{1.1e8}{m^2}$}
+\end{exbox}
+
+\begin{exbox}{A keyboard key}\label{ex:cap-keyboard}
+Under a key, two plates of area \SI{49}{mm^2} are \SI{0.60}{mm} apart; pressing the key closes the gap
+to \SI{0.15}{mm}. Find the capacitance before and after.
+
+\stepn{1} \textbf{Units first.} $A=49\times10^{-6}\ \si{m^2}$.
+Before: $C=\varepsilon_0A/d=(8.85\times10^{-12})(49\times10^{-6})/(0.60\times10^{-3})=\SI{0.72}{\pico\farad}$.
+
+\stepn{2} \textbf{After.} The gap is a quarter of the old one, so $C$ is four times larger:
+$\SI{2.9}{\pico\farad}$.
+
+\stepn{3} \textbf{Interpret.} A change of about \SI{2}{\pico\farad} is easily detected by a circuit that
+repeatedly charges the key's capacitor and times how long it takes (Section~\ref{sec:rc} shows why that
+time is proportional to $C$). The key has no contacts to wear out. The plates here are only about twelve
+times wider than the unpressed gap, so the fringe field adds noticeably to these ideal values, but it
+adds to both, and the circuit only needs the change.
+\ans{\SI{0.72}{\pico\farad}; \SI{2.9}{\pico\farad}}
+\end{exbox}
+
+\subsection{Spherical and cylindrical capacitors}\label{sec:cap-sphcyl}
+
+Two other geometries have enough symmetry for Gauss's law to give the field in one line: concentric
+spheres, and coaxial cylinders, the shape of a television cable. Both follow the method exactly.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.42\textwidth}\centering
+\tikzfig{cap_spherical}
+\figcaption{fig:cap-spherical}{A spherical capacitor in cross-section. The field is radial and falls as
+$1/r^2$ between $r=a$ and $r=b$ (notice the shorter arrows further out); the dashed Gaussian sphere of
+radius $r$ encloses only $+Q$.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\textwidth}\centering
+\tikzfig{cap_cylindrical}
+\figcaption{fig:cap-cylindrical}{A cylindrical (coaxial) capacitor of length $\ell$, cut away. The field
+is radial and falls as $1/r$; the dashed Gaussian cylinder of radius $r$ and length $\ell$ encloses $+Q$,
+and no flux crosses its flat ends.}
+\end{minipage}
+\end{figure}
+
+\begin{derivbox}{Capacitance of a spherical capacitor}
+A conducting sphere of radius $a$ carries $+Q$; a concentric conducting shell of inner radius $b$
+carries $-Q$ (Figure~\ref{fig:cap-spherical}).
+
+\stepn{1} \textbf{Field.} A Gaussian sphere of radius $r$, $a<r<b$, encloses $+Q$. By symmetry the field
+is radial and the same size everywhere on it, so $E\cdot4\pi r^2=Q/\varepsilon_0$, giving
+$E=Q/(4\pi\varepsilon_0r^2)$, the field of a point charge at the centre. (The shell's $-Q$ lies outside
+the Gaussian sphere and contributes nothing inside it.)
+
+\stepn{2} \textbf{Potential difference.} Integrate outwards from the inner sphere to the shell:
+\[
+V=\int_a^b\frac{Q}{4\pi\varepsilon_0r^2}\,dr=\frac{Q}{4\pi\varepsilon_0}\left(\frac1a-\frac1b\right)
+=\frac{Q}{4\pi\varepsilon_0}\,\frac{b-a}{ab}.
+\]
+\stepn{3} \textbf{Divide.} $C=Q/V=4\pi\varepsilon_0\,ab/(b-a)$.
+\end{derivbox}
+
+\begin{derivbox}{Capacitance of a cylindrical capacitor}
+A conducting rod or wire of radius $a$ carries $+Q$, and a coaxial conducting tube of inner radius $b$
+carries $-Q$; the length is $\ell\gg b$, so the ends can be ignored (Figure~\ref{fig:cap-cylindrical}).
+The charge per unit length on the inner conductor is $\lambda=Q/\ell$.
+
+\stepn{1} \textbf{Field.} A coaxial Gaussian cylinder of radius $r$ and length $\ell$ has flux only through
+its curved side: $E\cdot2\pi r\ell=Q/\varepsilon_0$, so $E=\lambda/(2\pi\varepsilon_0r)$, the field of a
+line charge (Section~\ref{sec:gauss-apps}).
+
+\stepn{2} \textbf{Potential difference.}
+$V=\displaystyle\int_a^b\frac{\lambda}{2\pi\varepsilon_0r}\,dr=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac ba$.
+
+\stepn{3} \textbf{Divide.} $C=Q/V=\lambda\ell/V=2\pi\varepsilon_0\ell/\ln(b/a)$.
+\end{derivbox}
+
+\begin{keybox}{Spherical and cylindrical capacitors}
+\[
+C_{\text{sph}}=4\pi\varepsilon_0\,\frac{ab}{b-a},\qquad
+C_{\text{cyl}}=\frac{2\pi\varepsilon_0\,\ell}{\ln(b/a)}\quad(\ell\gg b).
+\]
+\end{keybox}
+
+Two limits check the spherical result, and they are worth doing because they connect it to everything
+before. Let the shell recede, $b\to\infty$: then $ab/(b-a)\to a$ and $C\to4\pi\varepsilon_0a$, the isolated
+sphere. The ``other plate'' of an isolated conductor is the shell at infinity. Now let the gap be thin,
+$b=a+d$ with $d\ll a$: then $ab/(b-a)\approx a^2/d$ and $C\approx\varepsilon_0(4\pi a^2)/d$, which is the
+parallel-plate formula with $A$ the area of the sphere. Seen from close up, a thin spherical gap is a flat
+one. The cylindrical result passes the same thin-gap test: with $b=a+d$, $\ln(b/a)=\ln(1+d/a)\approx d/a$
+(Section~\ref{sec:approx}), so $C\approx\varepsilon_0(2\pi a\ell)/d$, again area over gap.
+
+\begin{exbox}{The Earth and the ionosphere as a spherical capacitor}\label{ex:cap-ionosphere}
+About \SI{60}{km} above the ground the air is ionised by sunlight and cosmic rays and conducts well; this layer and
+the conducting ground form a pair of concentric conductors with weakly conducting air between them. Take the Earth's
+radius as $a=\SI{6.37e6}{m}$ and the conducting layer at $b=a+\SI{60}{km}$. (a) Find the capacitance. (b) Check it
+against the thin-gap limit. (c) Thunderstorms around the world keep the layer about \SI{300}{kV} above the ground.
+Find the charge and the stored energy, and the field at the ground that this model predicts.
+
+\stepn{1} \textbf{Use the spherical result.} $ab/(b-a)=(6.37\times10^{6})(6.43\times10^{6})/(6.0\times10^{4})=\SI{6.83e8}{m}$, so
+\[
+C=4\pi\varepsilon_0\,\frac{ab}{b-a}=\frac{6.83\times10^{8}}{9.0\times10^{9}}\ \si{F}=\SI{0.076}{F}.
+\]
+That is about a hundred times the capacitance of the isolated Earth (Example~\ref{ex:cap-earth}): bringing the
+``other plate'' in from infinity to \SI{60}{km} multiplies $C$ by $b/(b-a)\approx107$.
+
+\stepn{2} \textbf{Thin-gap check.} The gap is less than 1\% of the radius, so $C\approx\varepsilon_0(4\pi a^2)/d
+=(8.85\times10^{-12})(4\pi)(6.37\times10^{6})^2/(6.0\times10^{4})=\SI{0.075}{F}$, within 1\% of the exact value. A
+gap this thin, seen from close up, is a parallel-plate capacitor with the area of the whole Earth.
+
+\stepn{3} \textbf{Charge, energy, field.} $Q=CV=(0.076)(3.0\times10^{5})=\SI{2.3e4}{C}$ and
+$U=\tfrac12CV^2=\SI{3.4e9}{J}$. The field at the ground is $Q/(4\pi\varepsilon_0a^2)\approx V/d=\SI{5}{V/m}$, directed
+downwards. \emph{Where the model stops:} the measured fair-weather field near the ground is about \SI{100}{V/m} or a little more, twenty
+or more times larger. The air is not a uniform insulator; it conducts better and better with height, so most of the
+\SI{300}{kV} is dropped in the lowest few kilometres, where the field is correspondingly stronger. The capacitance
+model gives the right order of magnitude for $C$ and $Q$, but a uniform field is the wrong picture of the gap.
+\ans{\SI{0.076}{F}; \SI{2.3e4}{C}; \SI{3.4e9}{J}; about \SI{5}{V/m} in the model}
+\end{exbox}
+
+\begin{exbox}{A coaxial cable}\label{ex:cap-coax}
+A coaxial cable has a central wire of radius \SI{0.50}{mm} and an outer conductor of inner radius
+\SI{2.0}{mm}, with air between them. Find its capacitance per metre.
+
+\stepn{1} \textbf{Use the cylindrical result per unit length.}
+$C/\ell=2\pi\varepsilon_0/\ln(b/a)=2\pi(8.85\times10^{-12})/\ln4=5.56\times10^{-11}/1.386=\SI{40}{\pico\farad/m}$.
+
+\stepn{2} \textbf{Interpret.} Real cables are filled with polyethylene, which multiplies this by about
+$2.3$ (Section~\ref{sec:dielectric}), giving the \SI{90}{\pico\farad/m} or so printed on cable
+specifications. Note that only the \emph{ratio} $b/a$ enters: a fat cable and a thin one with the same
+ratio have the same capacitance per metre. The capacitance matters because every metre of cable must be
+charged and discharged as a signal passes, which slows and smears fast signals.
+\ans{\SI{40}{\pico\farad/m}}
+\end{exbox}
+
+\begin{trapbox}{Which formula for which sphere}
+$4\pi\varepsilon_0R$ is the capacitance of \emph{one} isolated sphere; $4\pi\varepsilon_0ab/(b-a)$ is
+that of a sphere \emph{inside} a shell carrying the opposite charge. A frequent slip is to use the first
+for a sphere surrounded by an earthed shell, or to write $ab/(b+a)$, which is not the result of any
+integration. Write the potential difference $\frac{Q}{4\pi\varepsilon_0}(\frac1a-\frac1b)$ and the
+correct form follows.
+\end{trapbox}
+
+\section{Combining Capacitors}\label{sec:cap-combos}
+
+Capacitors are made in a limited range of standard values and voltage ratings, and circuits often need
+something else: a value in between, or a rating higher than any one capacitor can stand. The answer is
+to join several. In a circuit diagram a capacitor is drawn as two short parallel lines, a picture of the
+plates, and a battery as a long and a short line (the long one is the positive terminal). Every rule
+for combining capacitors follows from two facts already established: charge is conserved
+(Section~\ref{sec:charge-props}), and a connecting wire is a conductor, so in equilibrium all of it is at
+one potential, which means potential differences around a circuit simply add.
+
+\subsection{Parallel and series}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_parallel}
+\figcaption{fig:cap-parallel}{Capacitors in parallel. Each one joins the same two wires, and each wire is
+one conductor at one potential, so every capacitor has the same potential difference $V$. Notice that the
+charges differ: the largest capacitor takes the largest share, $Q_i=C_iV$.}
+\end{figure}
+
+\begin{derivbox}{Capacitors in parallel}
+In Figure~\ref{fig:cap-parallel} the left plates of all three capacitors are joined by one wire and the
+right plates by another. Each wire is an equipotential, so each capacitor has the battery's potential
+difference $V$ across it, and carries $Q_i=C_iV$. The battery has moved a total charge
+\[
+Q=Q_1+Q_2+Q_3=(C_1+C_2+C_3)V .
+\]
+A single capacitor that took the same charge at the same $V$ would have $C_p=Q/V=C_1+C_2+C_3$.
+Physically, joining capacitors in parallel joins their plates side by side: it adds plate area.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_series}
+\figcaption{fig:cap-series}{Capacitors in series. Each dashed outline encloses an \emph{island}: one plate
+of a capacitor, the wire, and one plate of the next. An island is joined to nothing else, so its net
+charge stays zero: if its left plate carries $-Q$, its right plate carries $+Q$. That is why every
+capacitor in a series chain carries the same charge.}
+\end{figure}
+
+\begin{derivbox}{Capacitors in series}
+\stepn{1} \textbf{Same charge.} When the battery in Figure~\ref{fig:cap-series} moves charge $+Q$ onto the
+left plate of $C_1$ and takes $Q$ from the right plate of $C_3$, consider the island made of the right
+plate of $C_1$, the wire and the left plate of $C_2$. It started neutral and no charge can reach it, so
+its net charge stays zero. The $+Q$ on the left plate of $C_1$ draws $-Q$ onto the facing plate (all its
+field lines end there), so the other end of the island carries $+Q$. The same argument passes along the
+chain: every capacitor carries the same $Q$.
+
+\stepn{2} \textbf{Potential differences add.} Going from one end of the chain to the other, the potential
+drops by $Q/C_1$, then $Q/C_2$, then $Q/C_3$:
+\[
+V=\frac{Q}{C_1}+\frac{Q}{C_2}+\frac{Q}{C_3}.
+\]
+\stepn{3} \textbf{Equivalent.} A single capacitor with the same $Q$ at the same $V$ has $1/C_s=V/Q$:
+\[
+\frac1{C_s}=\frac1{C_1}+\frac1{C_2}+\frac1{C_3}.
+\]
+Physically, joining capacitors in series stacks their gaps end to end: it adds separation. For two in
+series, $C_s=C_1C_2/(C_1+C_2)$.
+\end{derivbox}
+
+\begin{keybox}{Combinations of capacitors}
+\[
+\text{parallel (same }V\text{):}\quad C_p=C_1+C_2+\cdots;\qquad
+\text{series (same }Q\text{):}\quad \frac1{C_s}=\frac1{C_1}+\frac1{C_2}+\cdots .
+\]
+A parallel combination is larger than its largest member; a series combination is smaller than its
+smallest. In series, the potential differences divide in inverse proportion to the capacitances,
+$V_i=Q/C_i$; in parallel, the charges divide in direct proportion, $Q_i=C_iV$.
+\end{keybox}
+
+\begin{trapbox}{The small capacitor takes the big voltage}
+In a series chain the \emph{smallest} capacitor has the \emph{largest} potential difference across it,
+because all carry the same $Q$ and $V_i=Q/C_i$. This decides which capacitor breaks down first. A second
+trap: the rules are the reverse of those for resistors (\chref{ch:circuits}), where resistances add in
+series. Rather than memorising the reversal, remember the physics: parallel adds area, series adds gap.
+\end{trapbox}
+
+\subsection{Reducing a network}
+
+Most networks can be reduced by applying the two rules over and over, and the only skill is spotting
+which capacitors are genuinely in series (they share a junction that nothing else touches, so they must
+carry the same charge) and which are genuinely in parallel (both ends joined to the same two
+equipotentials).
+
+\begin{methodbox}{Reducing a capacitor network}
+\begin{enumerate}[itemsep=1pt]
+\item Label every junction. Points joined by a bare wire are the same junction.
+\item Replace any group in parallel (same two junctions) by its sum, and any chain in series (a junction
+      joined to only those two capacitors) by its series equivalent. Redraw and repeat.
+\item To find individual charges and voltages, work back out: the total charge of a series chain is the
+      charge on each member; the voltage across a parallel group is the voltage on each member.
+\item If no pair is in series or parallel, look for symmetry (two junctions at the same potential can be
+      joined, or the capacitor between them removed). Failing that, use \emph{node charges}: give each
+      unknown junction a potential, and require the total charge on the plates meeting at an isolated
+      junction to be zero, $\sum C_i(V_{\text{node}}-V_i)=0$, where the sum runs over the capacitors joining
+      the node to its neighbours at potentials $V_i$.
+\end{enumerate}
+\end{methodbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_network}
+\figcaption{fig:cap-network}{Reducing a network step by step (values in microfarads). (a) The network.
+(b) The \num{2} and \num{4} are joined at both ends, so they are in parallel: \num{6}. (c) That \num{6} and
+the other \num{6} share a junction touched by nothing else, so they are in series: \num{3}. (d) The two
+\num{3}s join $A$ to $B$ directly: in parallel, \num{6}. Notice that each redrawing is the same circuit
+with fewer parts.}
+\end{figure}
+
+\begin{exbox}{A network, step by step}\label{ex:cap-network}
+In the network of Figure~\ref{fig:cap-network}(a) a \SI{12}{V} battery is connected between $A$ and $B$.
+Find the equivalent capacitance, and the charge on and voltage across every capacitor.
+
+\stepn{1} \textbf{Reduce} (Figure~\ref{fig:cap-network}). $2\parallel4=\SI{6}{\micro\farad}$; in series
+with $6$: $6\times6/(6+6)=\SI{3}{\micro\farad}$; in parallel with $3$: $C_{AB}=\SI{6}{\micro\farad}$.
+
+\stepn{2} \textbf{Total charge.} $Q=C_{AB}V=6\times12=\SI{72}{\micro\coulomb}$.
+
+\stepn{3} \textbf{Work back out.} The lower \SI{3}{\micro\farad} capacitor sits directly across $A$ and $B$:
+\SI{12}{V} and \SI{36}{\micro\coulomb}. The upper branch, \SI{3}{\micro\farad} in all, also has \SI{12}{V}
+across it, so carries \SI{36}{\micro\coulomb}; this charge is on each part of the series chain. The
+\SI{6}{\micro\farad} capacitor therefore has $36/6=\SI{6}{V}$, and the parallel pair the remaining
+\SI{6}{V}: the \SI{2}{\micro\farad} carries \SI{12}{\micro\coulomb} and the \SI{4}{\micro\farad}
+\SI{24}{\micro\coulomb}.
+
+\stepn{4} \textbf{Check.} Charges at the junction between the \SI{6}{\micro\farad} capacitor and the pair:
+$-36+12+24=0$. The island is neutral, as it must be.
+\ans{$C_{AB}=\SI{6}{\micro\farad}$; charges $36,36,12,24,36$ \si{\micro\coulomb}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_bridge}
+\figcaption{fig:cap-bridge}{A bridge network (values in microfarads). No two capacitors are in series or
+in parallel, because $C_5$ links the two branches. But $C_1/C_2=C_3/C_4$, so $X$ and $Y$ are at the same
+potential and $C_5$ carries no charge: it can be removed without changing anything.}
+\end{figure}
+
+\begin{exbox}{A balanced bridge}\label{ex:cap-bridge}
+Find the capacitance between $A$ and $B$ in Figure~\ref{fig:cap-bridge}.
+
+\stepn{1} \textbf{Why the rules fail.} $C_1$ and $C_2$ are not in series, because their common junction $X$
+also touches $C_5$; similarly for every other pair. The network does not reduce directly.
+
+\stepn{2} \textbf{Test for balance.} Suppose $C_5$ carried no charge. Then $C_1$ and $C_2$ would be in series
+with charge $q$ each, and the potential of $X$ above $B$ would be $q/C_2$, a fraction
+$(1/C_2)/(1/C_1+1/C_2)=C_1/(C_1+C_2)$ of $V_{AB}$. Likewise $Y$ would sit a fraction $C_3/(C_3+C_4)$ of
+$V_{AB}$ above $B$. These are equal when $C_1/C_2=C_3/C_4$. Here $2/4=3/6$, so $X$ and $Y$ are at the same
+potential, $C_5$ has no potential difference and so no charge, and the assumption is consistent.
+
+\stepn{3} \textbf{Reduce without $C_5$.} Upper branch: $2\times4/6=\tfrac43\ \si{\micro\farad}$; lower branch:
+$3\times6/9=\SI{2}{\micro\farad}$; in parallel, $C_{AB}=\tfrac43+2=\tfrac{10}{3}\ \si{\micro\farad}\approx\SI{3.3}{\micro\farad}$.
+
+\stepn{4} \textbf{Remark.} The balance condition has the same form as for the Wheatstone bridge of
+resistors, $R_1/R_2=R_3/R_4$ (Section~\ref{sec:wheatstone}). A capacitor's ``opposition'' to taking charge is
+$1/C$, so the resistor condition would read $C_2/C_1=C_4/C_3$; but inverting both sides of an equality of
+ratios leaves it true. If the bridge is not balanced, the node-charge method of the
+Method box still works (Practice Problem~\ref{pp:cap-unbalanced}).
+\ans{$C_{AB}=\tfrac{10}{3}\ \si{\micro\farad}$}
+\end{exbox}
+
+\subsection{Plates carrying given charges}\label{sec:cap-plates}
+
+Examination problems often stack several parallel plates and give each a charge, not necessarily equal
+and opposite. The faces then share the charge according to one rule, which follows from the field of
+sheets. Take plates of equal area $A$ with total charges $Q_1,Q_2,\dots,Q_n$, and consider any point
+inside the metal of one plate. There the field must vanish, and it is the sum of the fields
+$\sigma/2\varepsilon_0$ of all the charged faces, those to the left pushing right and those to the right
+pushing left (for positive charge). Writing this condition inside each plate gives a striking result:
+
+\begin{keybox}{Charges on the faces of parallel plates}
+For a stack of large parallel plates with total charges $Q_1,\dots,Q_n$, the two \emph{outermost} faces
+carry equal charges, each half the total, $\tfrac12(Q_1+Q_2+\cdots+Q_n)$. Facing inner surfaces of
+neighbouring plates carry equal and opposite charges, so each plate's inner faces follow one after
+another from the outer values.
+\end{keybox}
+
+The argument is two lines. Number the faces from left to right and call their charges
+$q_1,q_2,\dots,q_{2n}$, so that the total is $Q_{\text{tot}}=q_1+\cdots+q_{2n}$. A face with charge $q$ gives
+a field $q/(2\varepsilon_0A)$ pointing away from it on both sides. At a point inside the metal of the first
+plate, face $1$ is to the left (its field points right) and all the others are to the right (their fields
+point left), so $E=0$ requires $q_1=q_2+\cdots+q_{2n}=Q_{\text{tot}}-q_1$, that is, $q_1=\tfrac12Q_{\text{tot}}$.
+The same condition inside the last plate gives $q_{2n}=\tfrac12Q_{\text{tot}}$. Subtracting the conditions
+for two neighbouring plates shows that the facing faces between them have $q_{2k}+q_{2k+1}=0$. For an
+ordinary capacitor, $+Q$ and $-Q$, the total is zero, so the outer faces are bare and all the charge sits
+on the inner faces, as
+Figure~\ref{fig:cap-ppgauss} assumed.
+
+\begin{exbox}{Two plates with unequal charges}\label{ex:cap-unequal}
+Two large parallel plates of area $A$, a distance $d$ apart, carry charges $+5q$ and $-3q$. Find the
+charge on each face and the potential difference between the plates.
+
+\stepn{1} \textbf{Outer faces.} The total is $2q$, so each outer face carries $+q$.
+
+\stepn{2} \textbf{Inner faces.} The first plate holds $5q$ in all, so its inner face has $5q-q=+4q$; the
+facing inner face of the second plate then has $-4q$, and the second plate's total is $-4q+q=-3q$. Correct.
+
+\stepn{3} \textbf{Field and $V$.} Between the plates, the outer faces' fields cancel and the inner pair gives
+$E=4q/(\varepsilon_0A)$, so $V=Ed=4qd/(\varepsilon_0A)$. Only the \emph{difference} of the two charges,
+halved, $\frac12(5q-(-3q))=4q$, acts as the capacitor's $Q$, with $V=Q/C$ as usual.
+\ans{faces $q,4q,-4q,q$; $V=4qd/\varepsilon_0A$}
+\end{exbox}
+
+\subsection{Joining charged capacitors: charge sharing}\label{sec:cap-sharing}
+
+Suppose capacitor $C_1$ has been charged to $V_1$ and $C_2$ to $V_2$, and then, with the battery removed,
+the two are joined plate to plate, positive to positive. Charge flows until both have the same potential
+difference, because the two joined top plates and their wire now form one conductor, which must be an
+equipotential. What decides the final state is charge conservation: the joined top plates form an island
+whose total charge cannot change.
+
+\begin{derivbox}{The common potential and the energy lost}
+\stepn{1} \textbf{Conservation.} Before joining, the top plates carry $C_1V_1$ and $C_2V_2$. Afterwards
+both capacitors have the common potential difference $V$, so the island carries $(C_1+C_2)V$. Hence
+\[
+V=\frac{C_1V_1+C_2V_2}{C_1+C_2},
+\]
+the capacitance-weighted average of the two starting voltages.
+
+\stepn{2} \textbf{Energy.} Using the stored energy $\tfrac12CV^2$ (derived in Section~\ref{sec:cap-energy}; it is the $\tfrac12QV$ already
+found for a charged sphere in \chref{ch:potential}),
+the energy before is $\tfrac12C_1V_1^2+\tfrac12C_2V_2^2$ and after is
+$\tfrac12(C_1+C_2)V^2=\tfrac12(C_1V_1+C_2V_2)^2/(C_1+C_2)$. Subtracting, and collecting over the
+common denominator $2(C_1+C_2)$,
+\[
+\Delta U=\frac{(C_1+C_2)(C_1V_1^2+C_2V_2^2)-(C_1V_1+C_2V_2)^2}{2(C_1+C_2)}
+=\frac{C_1C_2\,(V_1-V_2)^2}{2(C_1+C_2)} .
+\]
+\stepn{3} \textbf{Opposite polarity.} If the positive plate of one is joined to the negative plate of the
+other, the island holds $C_1V_1-C_2V_2$, and the same algebra with $V_2\to-V_2$ gives
+$V=|C_1V_1-C_2V_2|/(C_1+C_2)$ and a loss $C_1C_2(V_1+V_2)^2/2(C_1+C_2)$.
+\end{derivbox}
+
+\begin{keybox}{Charge sharing}
+Joined like plate to like plate, two charged capacitors reach the common potential difference
+$V=(C_1V_1+C_2V_2)/(C_1+C_2)$, and the stored energy falls by
+\[
+\Delta U=\frac{C_1C_2}{2(C_1+C_2)}\,(V_1-V_2)^2\ \ge0 .
+\]
+The loss is zero only if the voltages were already equal. Charge is conserved; electrical energy is not.
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_share}
+\figcaption{fig:cap-share}{Charge sharing (Example~\ref{ex:cap-share}). When $S$ closes, the joined top
+plates hold \SI{240}{\micro\coulomb} in total on \SI{6}{\micro\farad}, so both capacitors settle at
+\SI{40}{V}. The bars compare the stored energy before and after: notice that \SI{0.6}{mJ}, a ninth of it,
+has gone, and the charge has not.}
+\end{figure}
+
+\begin{exbox}{Sharing charge}\label{ex:cap-share}
+A \SI{4}{\micro\farad} capacitor charged to \SI{50}{V} and a \SI{2}{\micro\farad} capacitor charged to
+\SI{20}{V} are joined, positive plate to positive plate (Figure~\ref{fig:cap-share}). Find the final
+potential difference, the final charges, and the energy lost.
+
+\stepn{1} \textbf{Charge before.} $Q_1=4\times50=\SI{200}{\micro\coulomb}$, $Q_2=2\times20=\SI{40}{\micro\coulomb}$.
+
+\stepn{2} \textbf{Common $V$.} $V=240/6=\SI{40}{V}$. Final charges $4\times40=\SI{160}{\micro\coulomb}$ and
+$2\times40=\SI{80}{\micro\coulomb}$: \SI{40}{\micro\coulomb} has flowed from the first to the second.
+
+\stepn{3} \textbf{Energy.} Before:
+$\tfrac12(4\times10^{-6})(50)^2+\tfrac12(2\times10^{-6})(20)^2=5.0+0.4=\SI{5.4}{mJ}$. After:
+$\tfrac12(6\times10^{-6})(40)^2=\SI{4.8}{mJ}$. Lost: \SI{0.6}{mJ}. The formula agrees:
+$\frac{4\times2}{2\times6}\times10^{-6}\times(50-20)^2=\SI{0.6}{mJ}$.
+\ans{\SI{40}{V}; \SI{160}{\micro\coulomb}, \SI{80}{\micro\coulomb}; \SI{0.6}{mJ}}
+\end{exbox}
+
+\begin{remarkbox}{Where the lost energy goes}
+The loss in the charge-sharing formula contains no resistance, yet energy must go somewhere. It goes into
+the connecting wires as heat while the charge flows, and, if the circuit has very little resistance, into
+electromagnetic radiation from the brief surge of current (\chref{ch:emwaves}). That the amount does not
+depend on the resistance seems paradoxical, but it is natural: a small resistance lets a large current
+flow for a short time, a large one a small current for a long time, and the heat $\int I^2R\,dt$ comes out
+the same. Following the current in time confirms this: Section~\ref{sec:rc} does it for a capacitor charged from a battery,
+and Challenge~\ref{chal:circ-share} of \chref{ch:circuits} for charge sharing itself. The loss is exactly
+analogous to a perfectly inelastic collision (\chref{ch:collisions}): there, momentum is conserved and
+kinetic energy is lost; here, charge is conserved and electrical energy is lost, by the same algebra with
+$C$ in place of mass and $V$ in place of velocity.
+\end{remarkbox}
+
+\section{Energy Stored in a Capacitor}\label{sec:cap-energy}
+
+A charged capacitor can light a flash or stop a heart, so it holds energy. Where does the energy come
+from, how much is there, and where, physically, is it kept? The first two questions are answered by
+counting the work done in charging; the third has a surprising answer that will matter for the rest of
+the volume.
+
+\subsection{The work of charging}
+
+Charging a capacitor means carrying charge from one plate to the other against the growing field
+between them. The first bit of charge goes across for free, because the plates are uncharged; every
+later bit must be pushed against the charge already moved. This is the electrical twin of stretching a
+spring, where the first millimetre is easy and each later one is harder.
+
+\begin{derivbox}{Energy stored in a capacitor}
+\stepn{1} \textbf{One step.} Partway through charging, the plates carry $\pm q$ and the potential difference
+is $V(q)=q/C$. Moving a further small charge $dq$ from the negative to the positive plate raises its
+potential energy by $dq$ times the potential difference it crosses (Section~\ref{sec:potential-def}), so the
+work needed is
+\[
+dW=V(q)\,dq=\frac{q}{C}\,dq .
+\]
+\stepn{2} \textbf{Add the steps.} Charging from $0$ to $Q$ (Section~\ref{sec:integration}):
+\[
+W=\int_0^Q\frac qC\,dq=\frac{Q^2}{2C}.
+\]
+This is the area under the straight line $V(q)=q/C$ of Figure~\ref{fig:cap-vq}: a triangle of base $Q$ and
+height $V$.
+
+\stepn{3} \textbf{Stored.} The electric force is conservative, so this work is stored as potential energy
+$U$ and can be recovered in full when the capacitor discharges. Using $Q=CV$, it can be written in three
+equivalent ways.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_vq}
+\figcaption{fig:cap-vq}{The potential difference of a capacitor rises in proportion to its charge. Moving
+the strip $dq$ across the potential difference $V(q)$ costs $V(q)\,dq$, the area of the strip; the strips
+add to the shaded triangle, $U=\tfrac12QV$. Notice the half: the average potential difference during
+charging is half the final one.}
+\end{figure}
+
+\begin{keybox}{Energy stored in a capacitor}
+\[
+U=\frac{Q^2}{2C}=\frac12CV^2=\frac12QV .
+\]
+\end{keybox}
+
+Which form to use depends on what is held fixed. For an isolated capacitor, $Q$ cannot change, so
+$Q^2/2C$ is the natural form; for one joined to a battery, $V$ is fixed, and $\tfrac12CV^2$ is. The
+analogy with a spring is exact: $Q\leftrightarrow x$, $1/C\leftrightarrow k$, and
+$U=Q^2/2C\leftrightarrow\tfrac12kx^2$. A ``stiff'' capacitor (small $C$) needs a large potential difference
+for a small charge, as a stiff spring needs a large force for a small stretch.
+
+\begin{exbox}{A camera flash}\label{ex:cap-flash}
+A flash unit charges a \SI{100}{\micro\farad} capacitor to \SI{300}{V} and empties it through the flash
+tube in about \SI{1}{ms}. Find the energy stored, the charge, and the average power of the flash.
+
+\stepn{1} \textbf{Energy.} $U=\tfrac12CV^2=\tfrac12(100\times10^{-6})(300)^2=\SI{4.5}{J}$.
+
+\stepn{2} \textbf{Charge.} $Q=CV=\SI{0.030}{C}$.
+
+\stepn{3} \textbf{Power.} The average power is the energy divided by the duration, $4.5/10^{-3}=\SI{4.5}{kW}$. The two AA cells that charged it can deliver only
+a few watts, so they take a few seconds (the whine while the flash ``charges'') to supply what the flash
+spends in a millisecond. The capacitor is a reservoir that converts a slow trickle into a burst. A
+defibrillator does the same with about \SI{100}{\micro\farad} at \SI{2.0}{kV}, which is
+$\tfrac12(10^{-4})(2000)^2=\SI{200}{J}$.
+\ans{\SI{4.5}{J}; \SI{0.030}{C}; \SI{4.5}{kW}}
+\end{exbox}
+
+\begin{trapbox}{The battery does twice the work the capacitor stores}
+A battery of emf $V$ that charges a capacitor moves charge $Q=CV$ through a potential difference $V$, so it
+does work $QV=CV^2$. The capacitor stores only $\tfrac12CV^2$. The other half is turned into heat in the
+connecting wires and the battery's internal resistance (and a little radiation), whatever their resistance (Section~\ref{sec:rc} proves it):
+the battery pushes every bit of charge across the full $V$ from the start, while the capacitor's potential
+difference only catches up at the end. Writing ``energy supplied by the battery $=\tfrac12CV^2$'' is the
+commonest error in capacitor energy problems.
+\end{trapbox}
+
+\subsection{Where the energy is: the field}\label{sec:cap-energydensity}
+
+The formula $U=Q^2/2C$ says how much energy there is but not where it is. In the language of
+\chref{ch:potential} it is the potential energy of the charges, a property of their arrangement
+(Section~\ref{sec:pe-systems}). There is another way to see it, which looks first like mere bookkeeping
+and turns out to be physics: the energy is stored in the electric field, spread through the space where
+the field is.
+
+\begin{derivbox}{Energy density of the electric field}
+In a parallel-plate capacitor the field $E=V/d$ is uniform in the volume $Ad$ between the plates and zero
+elsewhere. Write the stored energy in terms of $E$:
+\[
+U=\frac12CV^2=\frac12\,\frac{\varepsilon_0A}{d}\,(Ed)^2=\frac12\varepsilon_0E^2\,(Ad).
+\]
+The energy is proportional to the volume that holds the field, as if each cubic metre of field held energy
+\[
+u=\frac{U}{Ad}=\frac12\varepsilon_0E^2 .
+\]
+Check the units: $\varepsilon_0E^2$ has units of $(\si{C^2.N^{-1}.m^{-2}})(\si{N^2.C^{-2}})=\si{N/m^2}=\si{J/m^3}$,
+an energy per unit volume.
+\end{derivbox}
+
+\begin{keybox}{Energy density of the electric field}
+Wherever there is an electric field of strength $E$ in vacuum, it stores energy with density (energy per
+unit volume, \si{J/m^3})
+\[
+u=\tfrac12\varepsilon_0E^2,\qquad U=\int u\,d\Vol .
+\]
+\end{keybox}
+
+The derivation used a uniform field, but the result is general: \emph{any} electric field, uniform or
+not, stores energy $\tfrac12\varepsilon_0E^2$ per unit volume, and the total energy of any arrangement of
+charges equals the integral of $u$ over all space. This is stated without a general proof, because the
+proof needs vector calculus beyond the syllabus. Example~\ref{ex:cap-fieldenergy} checks it in a case with
+a non-uniform field. Why say the energy is \emph{in the field} rather than in the charges, when both
+descriptions give the same total? For static charges the choice is a matter of taste. But
+\chref{ch:emwaves} will meet fields that have left their charges behind, travelling through empty space as
+light, and the energy they carry from the Sun to the Earth has to be somewhere on the way. The energy
+density $\tfrac12\varepsilon_0E^2$ is the first half of that story; its magnetic twin,
+$B^2/2\mu_0$, is found in Section~\ref{sec:self-inductance}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_sphereenergy}
+\figcaption{fig:cap-sphereenergy}{The energy of a charged conducting sphere, found in its field. A thin
+shell of radius $r$ and thickness $dr$ holds energy $u\,4\pi r^2dr$. Notice from the graph that $u$ is
+zero inside the conductor and falls as $1/r^4$ outside, so most of the energy lies close to the sphere:
+half of it within $r=2R$.}
+\end{figure}
+
+\begin{exbox}{The energy of a charged sphere, found in its field}\label{ex:cap-fieldenergy}
+A conducting sphere of radius $R$ carries charge $Q$. Find its stored energy by integrating the energy
+density over space, and compare with $Q^2/2C$.
+
+\stepn{1} \textbf{Field.} Inside the conductor $E=0$; outside, $E=Q/(4\pi\varepsilon_0r^2)$.
+
+\stepn{2} \textbf{Slice into shells} (Figure~\ref{fig:cap-sphereenergy}). The shell between $r$ and $r+dr$ has
+volume $4\pi r^2dr$ and the same $u$ throughout, so
+\[
+dU=\frac12\varepsilon_0\left(\frac{Q}{4\pi\varepsilon_0r^2}\right)^2 4\pi r^2\,dr=\frac{Q^2}{8\pi\varepsilon_0}\,\frac{dr}{r^2}.
+\]
+\stepn{3} \textbf{Add the shells.} $U=\dfrac{Q^2}{8\pi\varepsilon_0}\displaystyle\int_R^\infty\frac{dr}{r^2}=\dfrac{Q^2}{8\pi\varepsilon_0R}$.
+
+\stepn{4} \textbf{Compare.} With $C=4\pi\varepsilon_0R$, $Q^2/2C=Q^2/(8\pi\varepsilon_0R)$. The two agree exactly,
+although the field here is far from uniform. The same integral from $R$ to $2R$ gives
+$\frac{Q^2}{8\pi\varepsilon_0}(\frac1R-\frac1{2R})$, exactly half the total, as the caption claims.
+\ans{$U=Q^2/8\pi\varepsilon_0R$}
+\end{exbox}
+
+\begin{exbox}{How much energy can air hold?}\label{ex:cap-airenergy}
+Air breaks down (sparks) at a field of about \SI{3}{MV/m}. Find the largest energy density a capacitor
+with air between its plates can hold, and compare with petrol, which releases about \SI{3.4e10}{J/m^3}
+when burnt.
+
+\stepn{1} \textbf{Energy density at breakdown.}
+$u=\tfrac12\varepsilon_0E^2=\tfrac12(8.85\times10^{-12})(3\times10^{6})^2=\SI{40}{J/m^3}$.
+
+\stepn{2} \textbf{Compare.} Petrol holds about $10^9$ times more per cubic metre. This is why electric cars
+carry batteries (which store energy chemically) rather than capacitors, and why capacitors are used where
+energy must be delivered \emph{fast} rather than in quantity. Better insulators than air raise the
+breakdown field and multiply $u$ (Section~\ref{sec:dielectric}), and supercapacitors close much of the gap,
+but none comes near a fuel.
+\ans{about \SI{40}{J/m^3}}
+\end{exbox}
+
+\subsection{The force between the plates}\label{sec:cap-plateforce}
+
+The plates of a charged capacitor carry opposite charges, so they attract. How strongly? The tempting
+answer, ``charge times field'', $QE=Q\cdot Q/(\varepsilon_0A)$, is wrong by a factor of two, and seeing why
+is one of the most useful lessons in electrostatics.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_force}
+\figcaption{fig:cap-force}{Why the force on a plate is $Q\sigma/2\varepsilon_0$. (a) A charge cannot push
+itself, so the charge on the positive plate feels only the field of the negative plate, which is
+$\sigma/2\varepsilon_0$; the plates attract. (b) A closer look at the thin layer of charge on the positive
+plate: the field rises from zero in the metal to $\sigma/\varepsilon_0$ in the gap across the layer, so the
+charge in it feels, on average, half the gap field. Notice that both pictures give the same factor
+$\tfrac12$.}
+\end{figure}
+
+\begin{derivbox}{The force between the plates, two ways}
+\stepn{1} \textbf{From the field of the other plate.} The field $\sigma/\varepsilon_0$ in the gap is produced by
+\emph{both} plates. The charge on the positive plate is acted on only by the field of the other plate,
+because a charge distribution exerts no net force on itself (the forces between its parts cancel in pairs by
+Newton's third law). The negative plate alone produces $\sigma/2\varepsilon_0$
+(Figure~\ref{fig:cap-force}(a)), so
+\[
+F=Q\cdot\frac{\sigma}{2\varepsilon_0}=\frac{Q^2}{2\varepsilon_0A}.
+\]
+\stepn{2} \textbf{From energy.} Hold the charge fixed (disconnect the battery) and let the plates move
+apart slowly by $dx$, with an external force balancing their attraction $F$. The external force does work
+$F\,dx$, and with no battery attached this all goes into stored energy. With separation $x$,
+$U=Q^2/2C=Q^2x/(2\varepsilon_0A)$, so
+\[
+F=\frac{dU}{dx}=\frac{Q^2}{2\varepsilon_0A}.
+\]
+The two routes agree. The second also explains the first: pulling the plates apart by $dx$ creates a new
+volume $A\,dx$ of field with energy density $\tfrac12\varepsilon_0E^2$, and the work needed is exactly that
+energy.
+\end{derivbox}
+
+\begin{keybox}{Force between the plates of a capacitor}
+\[
+F=\frac{Q^2}{2\varepsilon_0A}=\frac12\varepsilon_0E^2A=\frac{\varepsilon_0AV^2}{2d^2}\quad\text{(attractive)}.
+\]
+The force per unit area on a charged conducting surface is $\sigma^2/2\varepsilon_0=\tfrac12\varepsilon_0E^2$,
+numerically equal to the energy density just outside it.
+\end{keybox}
+
+\begin{trapbox}{A charge does not feel its own field}
+Writing $F=QE$ with $E=\sigma/\varepsilon_0$ the field between the plates double-counts: half of that field is
+the plate's own. This \emph{self-field} trap appears whenever a charged body sits in a field it helps to
+make: the outward pressure on a charged soap bubble or conductor surface is $\sigma^2/2\varepsilon_0$, not
+$\sigma^2/\varepsilon_0$, for the same reason. A second trap: at fixed $V$ the force $\varepsilon_0AV^2/2d^2$
+grows as the plates approach, but the energy argument at fixed $V$ must include the battery's work (see
+Challenge~\ref{chal:cap-pullapart}); differentiating $\tfrac12CV^2$ with $V$ held fixed gives the right size of
+force but the wrong sign.
+\end{trapbox}
+
+\begin{exbox}{How strong is the pull?}\label{ex:cap-plateforce}
+Square plates \SI{10}{cm} on a side are \SI{1.0}{mm} apart and held at \SI{1000}{V}. Find the force between
+them.
+
+\stepn{1} \textbf{Use the fixed-$V$ form.} $A=\SI{0.010}{m^2}$:
+$F=\varepsilon_0AV^2/2d^2=(8.85\times10^{-12})(0.010)(10^{6})/(2\times10^{-6})=\SI{0.044}{N}$.
+
+\stepn{2} \textbf{Interpret.} About the weight of a \SI{4.5}{g} coin, from a kilovolt. The field,
+\SI{1}{MV/m}, is a third of the breakdown field of air, so electrostatic forces on everyday objects stay small.
+Small but measurable: Kelvin's \emph{absolute electrometer} measured voltages by weighing exactly this force,
+and microscopic capacitor plates in phones (MEMS accelerometers and microphones) are moved and sensed by it.
+\ans{\SI{0.044}{N}}
+\end{exbox}
+
+\section{Dielectrics}\label{sec:dielectric}
+
+In 1837 Michael Faraday charged a capacitor, isolated it, and then slid a slab of glass, sulphur or shellac
+between its plates. The potential difference fell, while the charge, with nowhere to go, stayed the same.
+So $C=Q/V$ had risen, by a factor that depended on the material but not on the size of the capacitor; for
+shellac and sulphur he found factors of about $2$. (Modern measurements give somewhat larger values for many of
+his materials, and $4$ to $10$ for glass.) Every practical capacitor exploits this. Insulators used
+this way are called \emph{dielectrics}, and the questions are why an insulator, which carries no current,
+should change the field at all, and by how much.
+
+\subsection{Polar and non-polar molecules}
+
+An insulator has no free charges, but it is made of charges: positive nuclei and their bound electrons. A
+field cannot drive them through the material, but it can move them slightly within each molecule, and
+that is enough. Molecules come in two kinds (Figure~\ref{fig:cap-molecules}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_molecules}
+\figcaption{fig:cap-molecules}{How a dielectric polarises. (a) A non-polar molecule has its electron cloud
+centred on its nuclei; a field pulls the two apart slightly and creates an induced dipole $\vp$ along
+$\vE$. (b) Polar molecules have permanent dipoles, randomly oriented with no field; a field twists each
+towards its own direction, against the jostling of thermal motion. Notice that in both cases the result
+is a net dipole moment along $\vE$.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Non-polar molecules} ($\mathrm{O_2}$, $\mathrm{N_2}$, $\mathrm{CO_2}$, the noble gases, most hydrocarbons) have the
+centre of their negative charge at the centre of their positive charge, so no dipole moment. In a field
+the nuclei are pushed along $\vE$ and the electron cloud against it, until the restoring attraction
+between them balances the field. The result is an \emph{induced} dipole moment along $\vE$, proportional to
+$E$ for any field much weaker than the field inside an atom (about \SI{e11}{V/m}).
+\item \textbf{Polar molecules} ($\mathrm{H_2O}$, HCl, $\mathrm{NH_3}$) have a permanent dipole moment because of their
+shape. With no field, thermal motion keeps them randomly oriented, so their moments cancel on average. A
+field exerts a torque $\vp\times\vE$ on each (Section~\ref{sec:dipole-uniform}) that turns it towards the
+field, while collisions keep knocking it back. The result is a partial alignment, and a net moment along
+$\vE$ that is, again, proportional to $E$ in ordinary fields, and smaller at higher temperature.
+\end{itemize}
+
+Either way the material acquires many small dipoles all pointing roughly along the field. The material is
+said to be \emph{polarised}, and the measure of how much is the dipole moment per unit volume.
+
+\begin{defbox}{Polarisation}
+The \emph{polarisation} $\vP$ of a material is its electric dipole moment per unit volume. If a small
+volume $\Delta\Vol$ contains molecules with dipole moments $\vp_1,\vp_2,\dots$,
+\[
+\vP=\frac{\sum\vp_i}{\Delta\Vol}.
+\]
+$\vP$ is a vector, with units $\si{C.m}/\si{m^3}=\si{C/m^2}$, the units of a surface charge density, and
+the next derivation shows that this is no coincidence.
+\end{defbox}
+
+\subsection{Bound charge and the reduced field}
+
+Inside a uniformly polarised slab, the positive end of each little dipole sits next to the negative end of
+its neighbour, and they cancel. Only at the surfaces is there anything left over: a layer of uncancelled
+negative ends on the face the field enters, and of positive ends on the face it leaves
+(Figure~\ref{fig:cap-slab}). These surface charges are called \emph{bound} charges, because they cannot
+leave their molecules; the charges put on the plates by the battery are called \emph{free} charges.
+
+\begin{derivbox}{Bound surface charge}
+Take a slab of area $A$ and thickness $t$, uniformly polarised with $\vP$ perpendicular to its faces. Its
+total dipole moment is the polarisation times its volume, $PAt$. Seen from outside, the slab is equivalent to
+two sheets of charge $\pm\sigma_bA$ on its faces, a distance $t$ apart, whose dipole moment is
+$(\sigma_bA)t$. Equating the two,
+\[
+\sigma_b=P .
+\]
+The bound surface charge density equals the polarisation (more generally, its component along the outward
+normal of the surface). Inside a uniformly polarised material there is no net bound charge.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_slab}
+\figcaption{fig:cap-slab}{A dielectric slab ($\varepsilon_r=3$) between charged plates. The aligned
+molecular dipoles (small arrows) leave bound charge $-\sigma_b$ on the face nearer the positive plate and
+$+\sigma_b$ on the far face. The field lines, drawn at a density proportional to $E$, show the
+consequence: two of every three lines from the plate end on the bound charge, so inside the slab the field
+is a third of $E_0$. Notice that the field outside the slab is unchanged.}
+\end{figure}
+
+The bound charges act back on the field. In a capacitor whose plates carry free charge $\pm\sigma$, a slab
+that fills the gap carries bound charge $\mp\sigma_b$ on the faces next to them, and inside the slab the two
+pairs of sheets together give
+\[
+E=\frac{\sigma-\sigma_b}{\varepsilon_0}=E_0-\frac{P}{\varepsilon_0},
+\]
+where $E_0=\sigma/\varepsilon_0$ is the field the free charge alone would produce. The polarisation always
+\emph{opposes} the applied field, because the bound charge it creates sits next to the free charge of the
+opposite sign. To go further we need to know how $P$ depends on $E$, and for most materials the answer is
+the simplest possible.
+
+\begin{defbox}{Linear dielectric and relative permittivity}
+In a \emph{linear} dielectric the polarisation is proportional to the field inside it. The constant of
+proportionality is written so as to define the \emph{relative permittivity} (or \emph{dielectric constant})
+$\varepsilon_r$, a pure number:
+\[
+\vP=\varepsilon_0(\varepsilon_r-1)\,\vE .
+\]
+Vacuum has $\varepsilon_r=1$ (no polarisation); every material has $\varepsilon_r>1$. The product
+$\varepsilon_0\varepsilon_r$ is the \emph{permittivity} of the material.
+\end{defbox}
+
+\begin{derivbox}{The field is reduced by $\varepsilon_r$}
+Substitute the linear law into $E=E_0-P/\varepsilon_0$:
+\[
+E=E_0-(\varepsilon_r-1)E\quad\Longrightarrow\quad \varepsilon_rE=E_0\quad\Longrightarrow\quad E=\frac{E_0}{\varepsilon_r}.
+\]
+The bound charge is then $\sigma_b=P=\varepsilon_0(\varepsilon_r-1)E=\sigma(1-1/\varepsilon_r)$: a fraction
+$1-1/\varepsilon_r$ of the free charge is cancelled. For $\varepsilon_r=3$ that fraction is two thirds, as
+Figure~\ref{fig:cap-slab} shows.
+\end{derivbox}
+
+\begin{keybox}{Capacitor filled with a dielectric}
+A linear dielectric filling the space between the plates reduces the field, at given free charge, by the
+factor $\varepsilon_r$, and so multiplies the capacitance by $\varepsilon_r$:
+\[
+E=\frac{E_0}{\varepsilon_r},\qquad C=\varepsilon_rC_0,\qquad\text{parallel plates: } C=\frac{\varepsilon_r\varepsilon_0A}{d}.
+\]
+Every formula of Section~\ref{sec:capacitor} holds with $\varepsilon_0\to\varepsilon_r\varepsilon_0$ when the
+dielectric fills all the space where there is field. In particular two point charges embedded in a large
+body of a fluid dielectric repel or attract with $F=q_1q_2/(4\pi\varepsilon_0\varepsilon_rr^2)$
+(Remark~\ref{rem:cap-gaussdiel} derives it), which is why salt dissolves in water ($\varepsilon_r\approx80$; \chref{ch:charge}): the
+attraction between its ions falls eightyfold.
+\end{keybox}
+
+Why does the dielectric raise the capacitance? At given charge on the plates, the bound charge cancels part
+of the free charge's field, so the potential difference $V=Ed$ is smaller, and $C=Q/V$ is larger.
+Equivalently, at given $V$ the plates can hold $\varepsilon_r$ times more charge, because most of their field
+is cancelled by the bound charge they attract. The dielectric has a second, equally important benefit: it
+stands a far higher field than air before breaking down, and it holds the plates apart mechanically, so
+the gap can be made tiny.
+
+\begin{defbox}{Dielectric strength}
+The \emph{dielectric strength} of an insulator is the largest field it can withstand before it breaks
+down: the field tears electrons from molecules, the freed electrons are accelerated and ionise more, and
+an avalanche of charge (a spark, or a burnt path through a solid) conducts through it. A capacitor's
+maximum working voltage is the dielectric strength times the gap, reduced by a safety margin.
+\end{defbox}
+
+\begin{tablebox}{Relative permittivity and dielectric strength (typical values at room temperature)}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcc@{}}\toprule
+Material & $\varepsilon_r$ & dielectric strength (\si{MV/m})\\\midrule
+Vacuum & $1$ exactly & (no breakdown)\\
+Air (dry, at sea level) & $1.0006$ & $3$\\
+Teflon (PTFE) & $2.1$ & $60$\\
+Polyethylene & $2.3$ & about $20$ to $50$ (thin films more)\\
+Polystyrene & $2.6$ & $24$\\
+Paper & $3.7$ & $16$\\
+Transformer oil & $2.2$ to $2.5$ & $10$ to $15$\\
+Glass (Pyrex) & $4.7$ to $5.6$ & $14$\\
+Mica & $5.4$ & $100$ to $160$\\
+Water (pure, static fields) & $80$ & (conducts if impure)\\
+Barium titanate ceramic & $1000$ to several thousand & a few to about $10$\\\bottomrule
+\end{tabular}\label{tab:cap-dielectrics}
+\end{tablebox}
+
+The values in Table~\ref{tab:cap-dielectrics} vary from sample to sample, with temperature, and with
+frequency. Water's $80$ is the value for static or slowly varying fields: its permanent dipoles can follow
+a slow field but not the field of light, which oscillates about \num{5e14} times a second, and at optical
+frequencies water's relative permittivity is only $1.8$ (it is the square of the refractive index,
+$1.33^2$, as \chref{ch:emwaves} will explain).
+
+\begin{exbox}{Designing a paper capacitor}\label{ex:cap-paper}
+A \SI{0.10}{\micro\farad} capacitor is to be made from two aluminium foils separated by paper
+\SI{20}{\micro\metre} thick ($\varepsilon_r=3.7$, dielectric strength \SI{16}{MV/m}). Find the foil area
+and the largest voltage the capacitor can stand.
+
+\stepn{1} \textbf{Area.} $A=Cd/(\varepsilon_r\varepsilon_0)=(1.0\times10^{-7})(2.0\times10^{-5})/(3.7\times8.85\times10^{-12})=\SI{0.061}{m^2}$.
+As a strip \SI{2.0}{cm} wide this is \SI{3.1}{m} long, which is why such capacitors are rolled up into a
+cylinder.
+
+\stepn{2} \textbf{Maximum voltage.} $V_{\max}=E_{\max}d=(16\times10^{6})(2.0\times10^{-5})=\SI{320}{V}$. A
+manufacturer would rate it lower, perhaps \SI{200}{V}.
+
+\stepn{3} \textbf{Without the paper.} With air in the same gap the capacitance would be $3.7$ times smaller and
+the breakdown voltage about $5$ times smaller, \SI{60}{V}. The dielectric wins on both counts.
+\ans{\SI{0.061}{m^2}; \SI{320}{V}}
+\end{exbox}
+
+\begin{trapbox}{A dielectric reduces the field; it does not block it}
+Inside a conductor the field is zero, because free charges move until it is (Section~\ref{sec:conductors-field}).
+Inside a dielectric the field is reduced by $\varepsilon_r$, not removed: bound charges can shift only a
+little. A conductor behaves like a dielectric with $\varepsilon_r\to\infty$, which is a useful limiting
+check on every slab formula below. A second trap concerns symbols: this book writes the dielectric
+constant $\varepsilon_r$; many texts write $K$, which here is reserved for kinetic energy.
+\end{trapbox}
+
+\begin{remarkbox}{Gauss's law inside dielectrics}
+Gauss's law counts \emph{all} charge, free and bound. In a dielectric the bound charge is usually unknown
+until the field is known, which seems circular.\label{rem:cap-gaussdiel} For a linear dielectric that fills
+the region of interest the circle closes neatly, as it did for the slab: the bound charge enclosed by a closed
+surface lying wholly in the dielectric is the fraction $1-1/\varepsilon_r$ of the free charge enclosed, with
+opposite sign, so the total enclosed is $q_{\text{free}}/\varepsilon_r$ and Gauss's law becomes
+\[
+\oiint\varepsilon_r\varepsilon_0\,\vE\cdot d\A=q_{\text{free,enclosed}},
+\]
+which involves only the free charge. Applied to a sphere of radius $r$ round a point charge $q$ in a large
+body of fluid dielectric, it gives $\varepsilon_r\varepsilon_0E\cdot4\pi r^2=q$, so $E=q/(4\pi\varepsilon_0\varepsilon_rr^2)$
+and a second charge $q_2$ feels $q_2E$: this is Coulomb's law in a medium, stated in \chref{ch:charge}. The
+molecules nearest $q$ turn their opposite ends towards it and screen all but $q/\varepsilon_r$ of it. (In a solid
+the charges would sit in cavities, and the answer depends on their shape; that is why the result is stated
+for a fluid.) Advanced texts give $\varepsilon_0\vE+\vP$ its own name, the electric displacement; only the
+qualitative idea and the form above are needed here.
+\end{remarkbox}
+
+\paragraph{Where the model stops.} The linear law $P\propto E$ is an excellent approximation for gases,
+liquids and most solids at ordinary fields. It fails in three ways. At fields approaching the dielectric
+strength the material breaks down. In polar materials at low temperature or very high field the dipoles
+approach full alignment and $P$ stops growing (saturation). And a class of crystals called
+\emph{ferroelectrics} (barium titanate is one) have huge, field-dependent $\varepsilon_r$ and keep a
+polarisation after the field is removed, much as iron keeps its magnetisation (\chref{ch:magmatter}). Crystals
+can also be \emph{anisotropic}, polarising more easily along some directions than others, so that $\vP$ is
+not parallel to $\vE$. This book treats only linear, isotropic dielectrics.
+
+\section{Capacitors with Dielectric Slabs}\label{sec:cap-dielectric}
+
+With the reduced field in hand, every arrangement of dielectric slabs in a parallel-plate capacitor reduces
+to the series and parallel rules of Section~\ref{sec:cap-combos}. The one idea to carry is this: a slab
+that fills the gap only partly can always be seen as a separate capacitor, joined to the rest in series or
+in parallel depending on whether the charge crosses it or goes round it.
+
+\subsection{A slab thinner than the gap}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_partial}
+\figcaption{fig:cap-partial}{A slab of thickness $t$ in a gap $d$. Below, the field across the gap: $E_0$ in
+the air and $E_0/\varepsilon_r$ in the slab (drawn to scale for $\varepsilon_r=3$). The potential difference
+is the area under this graph. Notice that sliding the slab left or right changes nothing, so its position
+does not matter.}
+\end{figure}
+
+\begin{derivbox}{A slab of thickness $t<d$}
+The plates carry $\pm Q$, so $\sigma=Q/A$ and the field in the air is $E_0=\sigma/\varepsilon_0$, unaffected by
+the slab, whose bound charges are equal and opposite and so cancel outside it. Inside the slab the field is
+$E_0/\varepsilon_r$ (Figure~\ref{fig:cap-partial}). The potential difference is the sum over the path across
+the gap: air for a total distance $d-t$, slab for $t$,
+\[
+V=E_0(d-t)+\frac{E_0}{\varepsilon_r}\,t=\frac{Q}{\varepsilon_0A}\left(d-t+\frac t{\varepsilon_r}\right),
+\qquad
+C=\frac{\varepsilon_0A}{d-t+t/\varepsilon_r}.
+\]
+The same result follows by treating the air gap (thickness $d-t$, wherever it is) and the slab as two
+capacitors in series.
+\end{derivbox}
+
+\begin{keybox}{Capacitance with a partial slab}
+\[
+C=\frac{\varepsilon_0A}{d-t\left(1-\dfrac1{\varepsilon_r}\right)} .
+\]
+The slab acts as if it shortened the gap by $t(1-1/\varepsilon_r)$. Limits: $t=0$ gives $\varepsilon_0A/d$;
+$t=d$ gives $\varepsilon_r\varepsilon_0A/d$; a metal slab ($\varepsilon_r\to\infty$) gives $\varepsilon_0A/(d-t)$, the
+gap simply shortened by the metal's thickness.
+\end{keybox}
+
+\begin{exbox}{A slab in the gap}\label{ex:cap-partialslab}
+A capacitor has plates of area \SI{0.020}{m^2} and a gap of \SI{5.0}{mm}. A slab \SI{3.0}{mm} thick with
+$\varepsilon_r=6.0$ is placed between the plates. Find the capacitance with and without the slab, and with a
+metal slab of the same thickness instead.
+
+\stepn{1} \textbf{Without.} $C_0=\varepsilon_0A/d=(8.85\times10^{-12})(0.020)/(5.0\times10^{-3})=\SI{35.4}{\pico\farad}$.
+
+\stepn{2} \textbf{With the dielectric.} Effective gap $d-t+t/\varepsilon_r=5.0-3.0+0.5=\SI{2.5}{mm}$, half the
+original, so $C=2C_0=\SI{70.8}{\pico\farad}$.
+
+\stepn{3} \textbf{With metal.} Effective gap $5.0-3.0=\SI{2.0}{mm}$, so $C=\tfrac52C_0=\SI{88.5}{\pico\farad}$. The
+metal does better, as the limit $\varepsilon_r\to\infty$ says it must, but it cannot fill the whole gap (it
+would short the plates); a dielectric can.
+\ans{\SI{35.4}{\pico\farad}, \SI{70.8}{\pico\farad}, \SI{88.5}{\pico\farad}}
+\end{exbox}
+
+\subsection{Layers and side-by-side filling}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_fill}
+\figcaption{fig:cap-fill}{Two ways to fill a capacitor with two dielectrics. (a) In layers: the field lines
+cross both, the same charge serves both layers, and their potential differences add: \emph{series}. (b) Side
+by side: each half spans the whole gap between the same two plates, so both have the same $V$ and their
+charges add: \emph{parallel}. Notice that the boundary between the dielectrics is parallel to the plates in
+(a) and perpendicular to them in (b).}
+\end{figure}
+
+When the boundary between two dielectrics is parallel to the plates (Figure~\ref{fig:cap-fill}(a)), imagine
+a thin metal foil slipped along it. The foil sits on an equipotential and changes nothing, but it shows
+that the capacitor is two capacitors in series, of gaps $d_1$ and $d_2$. When the boundary is perpendicular
+to the plates (Figure~\ref{fig:cap-fill}(b)), the plates themselves are common to both halves, which are
+therefore in parallel, with areas $A_1$ and $A_2$.
+
+\begin{keybox}{Layered and side-by-side dielectrics}
+\[
+\text{layers (series):}\ \ \frac1C=\frac{d_1}{\varepsilon_{r1}\varepsilon_0A}+\frac{d_2}{\varepsilon_{r2}\varepsilon_0A};
+\qquad
+\text{side by side (parallel):}\ \ C=\frac{\varepsilon_0(\varepsilon_{r1}A_1+\varepsilon_{r2}A_2)}{d}.
+\]
+\end{keybox}
+
+\begin{exbox}{A capacitor filled three ways}\label{ex:cap-threefill}
+A parallel-plate capacitor with plate area $A$ and gap $d$ has capacitance $C_0=\varepsilon_0A/d$ when empty.
+The left half of its area is filled with a dielectric of $\varepsilon_r=2$ across the whole gap. The right half
+is filled with two layers, each $d/2$ thick, of $\varepsilon_r=3$ and $\varepsilon_r=6$. Find the capacitance.
+
+\stepn{1} \textbf{Spot the structure.} The two halves share the plates: in parallel. The right half is two
+layers: in series.
+
+\stepn{2} \textbf{Left half.} Area $A/2$, gap $d$, $\varepsilon_r=2$: $C_L=2\varepsilon_0(A/2)/d=C_0$.
+
+\stepn{3} \textbf{Right half.} Each layer has area $A/2$ and gap $d/2$: $C_3=3\varepsilon_0(A/2)/(d/2)=3C_0$ and
+$C_6=6C_0$. In series: $C_R=3\times6/(3+6)\,C_0=2C_0$.
+
+\stepn{4} \textbf{Total.} $C=C_L+C_R=3C_0$. Check a limit: if all three dielectrics were replaced by air,
+the same steps give $\tfrac12C_0+\tfrac12C_0=C_0$, as they should.
+\ans{$3C_0$}
+\end{exbox}
+
+\subsection{Inserting a slab: battery connected or not}
+
+What happens when a slab is slid into a charged capacitor depends on one thing: whether the capacitor is
+still joined to its battery. If it has been disconnected, its charge $Q$ is fixed; if it is still connected,
+its potential difference $V$ is fixed. Everything else follows from $C\to\varepsilon_rC_0$ and the two forms of
+the energy.
+
+\begin{tablebox}{Inserting a dielectric that fills the gap}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}\toprule
+Quantity & battery disconnected ($Q$ fixed) & battery connected ($V$ fixed)\\\midrule
+Capacitance $C$ & $\varepsilon_rC_0$ & $\varepsilon_rC_0$\\
+Charge $Q$ & $Q_0$ (unchanged) & $\varepsilon_rQ_0$\\
+Potential difference $V$ & $V_0/\varepsilon_r$ & $V_0$ (unchanged)\\
+Field $E$ between the plates & $E_0/\varepsilon_r$ & $E_0$ (unchanged)\\
+Stored energy $U$ & $U_0/\varepsilon_r$ (falls) & $\varepsilon_rU_0$ (rises)\\
+Work done by the battery & none & $(\varepsilon_r-1)Q_0V_0=2(\varepsilon_r-1)U_0$\\
+Work done on the slab by the field & $U_0(1-1/\varepsilon_r)$ & $(\varepsilon_r-1)U_0$\\\bottomrule
+\end{tabular}\label{tab:cap-insert}
+\end{tablebox}
+
+The two energy rows in Table~\ref{tab:cap-insert} look contradictory, the stored energy falling in one case and
+rising in the other, but in both the slab is pulled \emph{in}. With $Q$ fixed, the field does positive work on
+the slab out of the stored energy, which falls. With $V$ fixed, the battery pushes extra charge
+$(\varepsilon_r-1)Q_0$ through $V_0$; half of that work raises the stored energy and the other half is the work
+done on the slab. (If the slab is inserted slowly, held back by a hand, that work is done on the hand; if it is
+let go, it becomes the slab's kinetic energy.) The field inside the plates is unchanged at fixed $V$ because
+$E=V/d$; at fixed $Q$ it drops because the bound charge cancels part of the free charge's field.
+
+\begin{exbox}{The same slab, two ways}\label{ex:cap-twoways}
+A \SI{20}{\pico\farad} air capacitor is charged to \SI{100}{V}. A slab with $\varepsilon_r=4$ that fills the gap is
+then inserted (a) after the battery has been disconnected, (b) with the battery still connected. In each case
+find $Q$, $V$, $U$, and the work done on the slab.
+
+\stepn{1} \textbf{Start.} $Q_0=C_0V_0=\SI{2.0}{\nano\coulomb}$; $U_0=\tfrac12C_0V_0^2=\SI{100}{\nano\joule}$. After
+insertion $C=\SI{80}{\pico\farad}$.
+
+\stepn{2} \textbf{(a) $Q$ fixed.} $Q=\SI{2.0}{\nano\coulomb}$; $V=Q/C=\SI{25}{V}$; $U=Q^2/2C=\SI{25}{\nano\joule}$. The
+stored energy falls by \SI{75}{\nano\joule}, all of it work done by the field on the slab.
+
+\stepn{3} \textbf{(b) $V$ fixed.} $V=\SI{100}{V}$; $Q=CV=\SI{8.0}{\nano\coulomb}$; $U=\tfrac12CV^2=\SI{400}{\nano\joule}$.
+The battery moved $\SI{6.0}{\nano\coulomb}$ through \SI{100}{V}, doing \SI{600}{\nano\joule} of work: \SI{300}{\nano\joule}
+went into stored energy and \SI{300}{\nano\joule} into work on the slab.
+
+\stepn{4} \textbf{Check with the table.} (a) $U_0(1-1/\varepsilon_r)=100\times\tfrac34=\SI{75}{\nano\joule}$. (b)
+$(\varepsilon_r-1)U_0=\SI{300}{\nano\joule}$. Both agree.
+\ans{(a) \SI{2.0}{\nano\coulomb}, \SI{25}{V}, \SI{25}{\nano\joule}, \SI{75}{\nano\joule}; (b) \SI{8.0}{\nano\coulomb}, \SI{100}{V}, \SI{400}{\nano\joule}, \SI{300}{\nano\joule}}
+\end{exbox}
+
+\begin{trapbox}{Energy is not always conserved inside the capacitor}
+At fixed $V$ the stored energy \emph{rises} as the slab goes in, and students then argue that the slab must be
+pushed in by an outside agent. It is not: the battery supplies twice the rise, and the excess pulls the slab.
+In any capacitor problem with a battery attached, write the energy balance in full,
+\[
+W_{\text{battery}}=\Delta U+W_{\text{on slab or plates}}+\text{heat},
+\]
+and never assume $W_{\text{battery}}=0$ or $\Delta U=0$.
+\end{trapbox}
+
+\subsection{The force that pulls a slab in}\label{sec:cap-slabforce}
+
+The table says the field does work on a slab as it enters, so there must be a force pulling it in. Where
+does it come from? In the ideal capacitor the field is perpendicular to the plates, and a perpendicular
+field acting on the slab's bound charges pushes the top face down and the bottom face up, with no
+sideways component at all. The sideways pull comes from the place the ideal model ignores: the fringe field
+at the edge of the plates (Figure~\ref{fig:cap-slabforce}). There the field lines bulge outwards and have a
+component along the plates; it acts on the bound charges of the part of the slab near the edge, and the net
+effect is to draw the slab in. Computing that force directly would need the detailed fringe field. The
+energy method sidesteps it completely.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_slabforce}
+\figcaption{fig:cap-slabforce}{A dielectric slab ($\varepsilon_r=4$) partly inside a capacitor (the right-hand end;
+the plates continue to the left), with the field lines computed for the plates and slab together. The lines are seeded in proportion to the charge on the top
+plate, so they crowd where the slab is: at a given potential difference the plates hold $\varepsilon_r$ times more
+charge there. Notice the fringe field at the edge of the plates, bulging out and turning to run along the
+slab: this sideways field, acting on the slab's bound charge, is what pulls it in.}
+\end{figure}
+
+\begin{derivbox}{Force on a partly inserted slab}
+Plates of length $\ell$ (in the direction of insertion) and width $w$, gap $d$; a slab that fills the gap has
+gone a distance $x$ in. The filled part and the empty part are side by side, so in parallel:
+\[
+C(x)=\frac{\varepsilon_0w}{d}\big[\varepsilon_rx+(\ell-x)\big],\qquad
+\frac{dC}{dx}=\frac{\varepsilon_0w(\varepsilon_r-1)}{d}.
+\]
+\stepn{1} \textbf{Fixed $V$.} Let the slab move in by $dx$, with an inward force $F$ from the field. The
+battery moves charge $dQ=V\,dC$ and does work $V^2dC$; the stored energy rises by $\tfrac12V^2dC$; the rest is
+the work $F\,dx$ done on the slab:
+\[
+F\,dx=V^2dC-\tfrac12V^2dC=\tfrac12V^2dC\quad\Longrightarrow\quad F=\frac12V^2\frac{dC}{dx}=\frac{\varepsilon_0w(\varepsilon_r-1)V^2}{2d}.
+\]
+\stepn{2} \textbf{Fixed $Q$.} No battery: the work on the slab comes out of the stored energy,
+$F\,dx=-dU=-d(Q^2/2C)=(Q^2/2C^2)\,dC$, so $F=\tfrac12V^2\,dC/dx$ again, with $V=Q/C(x)$ the potential difference
+at that moment.
+\end{derivbox}
+
+\begin{keybox}{Force pulling a dielectric slab in}
+\[
+F=\frac12V^2\frac{dC}{dx}=\frac{\varepsilon_0w\,(\varepsilon_r-1)\,V^2}{2d},
+\]
+directed into the capacitor. With the battery connected ($V$ fixed) the force is constant, independent of how
+far the slab has gone in, as long as its leading edge is inside and its trailing edge is outside. With the
+battery disconnected ($Q$ fixed) the same formula holds with the instantaneous $V=Q/C(x)$, so the force weakens
+as the slab enters.
+\end{keybox}
+
+\begin{exbox}{The pull on a slab}\label{ex:cap-slabpull}
+Square plates \SI{10}{cm} on a side, \SI{1.0}{mm} apart, are held at \SI{500}{V}. A slab with $\varepsilon_r=3$
+that fills the gap is partly inserted. Find the force on it.
+
+\stepn{1} \textbf{Substitute.} $w=\SI{0.10}{m}$:
+$F=\varepsilon_0w(\varepsilon_r-1)V^2/2d=(8.85\times10^{-12})(0.10)(2)(500)^2/(2\times10^{-3})=\SI{2.2e-4}{N}$.
+
+\stepn{2} \textbf{Interpret.} About the weight of \SI{22}{mg}: small, and independent of the plate length $\ell$.
+Doubling $V$ quadruples it. Notice the factor $\varepsilon_r-1$: the force comes from the \emph{difference}
+between slab and air, and vanishes if the ``slab'' is just more air.
+\ans{\SI{2.2e-4}{N}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_liquid}
+\figcaption{fig:cap-liquid}{Two vertical plates dipped into an insulating liquid and held at a potential
+difference $V$. The liquid between them rises a height $h$, pulled up by the same fringe-field force that
+pulls a slab in, until the weight of the raised column balances it. Notice that the force depends on the width
+of the plates but not on how deep they dip.}
+\end{figure}
+
+\begin{exbox}{A liquid climbs between the plates}\label{ex:cap-liquid}
+Two vertical plates of width $w$, \SI{2.0}{mm} apart, dip into transformer oil ($\varepsilon_r=2.5$, mass density
+$\rho_m=\SI{900}{kg/m^3}$; the subscript keeps it apart from the charge density $\rho$) and are held at
+\SI{5.0}{kV} (Figure~\ref{fig:cap-liquid}). How high does the oil rise between them?
+
+\stepn{1} \textbf{Force up.} The oil is a slab being drawn in vertically. With $V$ fixed the upward force is
+$F=\varepsilon_0w(\varepsilon_r-1)V^2/2d$, independent of the height already risen.
+
+\stepn{2} \textbf{Balance.} The raised column has volume $wdh$ and weight $\rho_mgwdh$. Setting it equal to
+$F$, the width $w$ cancels:
+\[
+h=\frac{\varepsilon_0(\varepsilon_r-1)V^2}{2\rho_mgd^2}
+=\frac{(8.85\times10^{-12})(1.5)(5.0\times10^{3})^2}{2(900)(9.8)(2.0\times10^{-3})^2}=\SI{4.7e-3}{m}.
+\]
+\stepn{3} \textbf{Interpret.} About \SI{5}{mm} at a field of \SI{2.5}{MV/m}, close to the breakdown field of the air
+above the oil, which limits how far the voltage can be raised. Measuring $h$ is a classic way to find
+$\varepsilon_r$ for a liquid. The oil must be a good insulator: a conducting liquid would simply short the plates.
+\ans{$h\approx\SI{4.7}{mm}$}
+\end{exbox}
+
+\section{Summary}\label{sec:summary-cap}
+
+A capacitor is two conductors holding equal and opposite charges. Its capacitance, the charge stored per volt,
+is fixed by geometry and by the insulator between the plates, and every formula for it comes from the same
+four steps: charge, field by Gauss's law, potential difference by integration, divide. The energy it stores is
+the work of charging; that energy is located in the field, with density $\tfrac12\varepsilon_0E^2$; and an
+insulator between the plates raises the capacitance because its bound charge cancels part of the field.
+
+\begin{itemize}
+\item \textbf{Capacitance:} $C=Q/V$, in farads ($\SI{1}{F}=\SI{1}{C/V}$), independent of $Q$ and $V$. Isolated sphere
+      $4\pi\varepsilon_0R$ (the Earth: about \SI{710}{\micro\farad}). The farad is huge; practical values are
+      \si{\micro\farad}, \si{\nano\farad}, \si{\pico\farad}.
+\item \textbf{Shapes:} parallel plates $\varepsilon_0A/d$ ($d\ll\sqrt A$; fringe fields ignored); spherical
+      $4\pi\varepsilon_0ab/(b-a)$; cylindrical $2\pi\varepsilon_0\ell/\ln(b/a)$. Each reduces to area over gap
+      for a thin gap.
+\item \textbf{Combinations:} parallel $C_1+C_2+\cdots$ (same $V$, adds area); series $1/C=1/C_1+1/C_2+\cdots$ (same
+      $Q$, adds gap); the smallest capacitor in a series chain takes the largest voltage. A bridge is balanced
+      when $C_1/C_2=C_3/C_4$. On a stack of plates the outer faces each carry half the total charge.
+\item \textbf{Charge sharing:} $V=(C_1V_1+C_2V_2)/(C_1+C_2)$; energy lost $C_1C_2(V_1-V_2)^2/2(C_1+C_2)$, as heat
+      and radiation, whatever the resistance.
+\item \textbf{Energy:} $U=Q^2/2C=\tfrac12CV^2=\tfrac12QV$, the area under the $V$--$q$ line. A battery charging a
+      capacitor does work $CV^2$: half stored, half dissipated.
+\item \textbf{Field energy:} $u=\tfrac12\varepsilon_0E^2$ per unit volume, for any electric field.
+\item \textbf{Force between plates:} $Q^2/2\varepsilon_0A=\tfrac12\varepsilon_0E^2A$, not $QE$: a plate does not
+      feel its own field.
+\item \textbf{Dielectrics:} induced (non-polar) or aligned (polar) molecular dipoles give a polarisation $\vP$;
+      bound surface charge $\sigma_b=P$; linear dielectric $\vP=\varepsilon_0(\varepsilon_r-1)\vE$; the field is
+      reduced to $E_0/\varepsilon_r$ and $C\to\varepsilon_rC$. Dielectric strength limits the field.
+\item \textbf{Slabs:} thickness $t$: $C=\varepsilon_0A/(d-t+t/\varepsilon_r)$; layers are in series, side-by-side
+      regions in parallel. Inserting a slab at fixed $Q$: $V$, $E$, $U$ fall by $\varepsilon_r$; at fixed $V$:
+      $Q$ and $U$ rise by $\varepsilon_r$. Either way the slab is pulled in, with force
+      $\tfrac12V^2\,dC/dx=\varepsilon_0w(\varepsilon_r-1)V^2/2d$ for plates of width $w$, which comes from the fringe field.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-cap}
+
+Ten types follow, in the order of the chapter. In almost every capacitor problem the first decision is what is
+held fixed: is the capacitor still joined to its battery (fixed $V$) or isolated (fixed $Q$)? Settle that before
+writing any formula.
+
+\archq{Capacitance of an isolated conductor}
+{``A sphere of radius $R$ is charged to a potential $V$; find its charge'', or the capacitance of the Earth.}
+{$C=4\pi\varepsilon_0R=R/(9.0\times10^{9})$ with $R$ in metres; then $Q=CV$.}
+{Leaving $R$ in centimetres, or using $R^2$ (confusing the capacitance with the field, which has $1/R^2$).}
+{A conducting sphere of radius \SI{4.5}{cm} is charged to a potential of \SI{900}{V}. The charge on it is:}
+{\SI{4.5}{\nano\coulomb}}{\SI{2.25}{\nano\coulomb}}{\SI{450}{\nano\coulomb}}{\SI{0.20}{\nano\coulomb}\archans{A}{$C=0.045/(9.0\times10^{9})=\SI{5.0}{\pico\farad}$,
+so $Q=CV=\SI{4.5}{\nano\coulomb}$. Option (B) halves this, as if $U=\tfrac12CV$ had been used for the charge;
+(C) reads the radius as \SI{4.5}{m}, centimetres taken for metres; (D) uses $4\pi\varepsilon_0R^2V$,
+which has the wrong dimensions.}}
+
+\archq{Scaling a parallel-plate capacitor}
+{``The area is doubled, the gap changed, and a dielectric added: find the new capacitance.''}
+{Use $C=\varepsilon_r\varepsilon_0A/d$ as a product of ratios: multiply by each factor that rises and divide by
+each that falls.}
+{Treating the gap as a multiplier rather than a divisor, or forgetting the dielectric's $\varepsilon_r$.}
+{A parallel-plate capacitor has capacitance $C$. Its plate area is doubled, its separation is tripled, and the
+gap is then filled with a dielectric of $\varepsilon_r=3$. The new capacitance is:}
+{$6C$}{$2C/9$}{$2C$}{$2C/3$\archans{C}{$C'=3\times2\times\tfrac13\,C=2C$. Option (A) multiplies by the gap factor
+instead of dividing; (B) divides by $\varepsilon_r$ as well; (D) forgets the dielectric.}}
+
+\archq{Voltage division in series}
+{``Two capacitors in series across a battery: find the voltage on one.''}
+{The charge is common, so $V_i=Q/C_i$: the voltages are in the inverse ratio of the capacitances. For two,
+$V_1=VC_2/(C_1+C_2)$.}
+{Dividing the voltage in direct proportion to $C$, as one would divide charge in parallel.}
+{Capacitors of \SI{2}{\micro\farad} and \SI{6}{\micro\farad} are joined in series across a \SI{160}{V} supply.
+The potential difference across the \SI{2}{\micro\farad} capacitor is:}
+{\SI{40}{V}}{\SI{120}{V}}{\SI{80}{V}}{\SI{160}{V}\archans{B}{$C_s=\SI{1.5}{\micro\farad}$, $Q=\SI{240}{\micro\coulomb}$,
+$V=240/2=\SI{120}{V}$. Option (A) is the voltage on the \SI{6}{\micro\farad} capacitor (direct proportion); (C)
+splits equally; (D) gives each the full supply, as in parallel.}}
+
+\archq{A symmetric bridge}
+{A network with a capacitor bridging two branches, and the ratios of the branches equal.}
+{Check $C_1/C_2=C_3/C_4$. If it holds, the bridging capacitor has no charge: remove it and reduce.}
+{Adding all five, or treating the bridging capacitor as in parallel with the rest.}
+{Five equal capacitors $C$ form a bridge: $C$ from $A$ to $X$, $X$ to $B$, $A$ to $Y$, $Y$ to $B$, and $X$ to $Y$.
+The capacitance between $A$ and $B$ is:}
+{$5C$}{$2C$}{$C/2$}{$C$\archans{D}{The bridge is balanced ($C/C=C/C$), so the $XY$ capacitor carries no charge; each
+branch is $C/2$, and two in parallel give $C$. Option (A) adds all five; (B) adds the two branches as if each
+were $C$; (C) is one branch alone.}}
+
+\archq{Energy lost in charge sharing}
+{``A charged capacitor is joined to an uncharged one; how much energy is lost?''}
+{Conserve charge for the common $V$; compare $\tfrac12CV^2$ before and after, or use
+$C_1C_2(V_1-V_2)^2/2(C_1+C_2)$.}
+{Assuming energy is conserved because the wires are ideal. The loss does not depend on the resistance.}
+{A capacitor $C$ charged to $V$ is connected across an identical uncharged capacitor. The fraction of the
+original stored energy that is lost is:}
+{zero}{one half}{one quarter}{three quarters\archans{B}{The common voltage is $V/2$; the energy after is
+$2\times\tfrac12C(V/2)^2=\tfrac14CV^2$, half of $\tfrac12CV^2$. Option (A) assumes ideal wires conserve energy;
+(C) is the energy left in each capacitor as a fraction of the original; (D) confuses the fraction remaining in
+one with the fraction lost.}}
+
+\archq{The work of a battery}
+{``A battery stays connected while the capacitor is changed; how much work does the battery do?''}
+{The battery moves the extra charge $\Delta Q$ through its emf: $W_{\text{bat}}=V\,\Delta Q$. Compare it with the change in
+stored energy; at constant $V$ the battery always supplies twice the increase, and the other half goes to the agent (or to
+heat).}
+{Equating the battery's work with the change in stored energy, or thinking a battery does no work when $V$ does not change.}
+{A parallel-plate capacitor $C$ is kept connected to a battery of emf $V$ while a slab of dielectric constant $3$, which
+just fills the gap, is slowly pushed in. The work done by the battery during the insertion is:}
+{$2CV^2$}{$CV^2$}{zero, since $V$ does not change}{$3CV^2$\archans{A}{The capacitance rises to $3C$, so the charge rises
+from $CV$ to $3CV$ and the battery moves $\Delta Q=2CV$ through $V$: $W_{\text{bat}}=2CV^2$. The stored energy rises only from
+$\tfrac12CV^2$ to $\tfrac32CV^2$, by $CV^2$; the other $CV^2$ is work done on the hand, since the field pulls the slab in.
+Option (B) is the increase in stored energy, not the battery's work; (C) forgets that charge flows at constant $V$; (D) uses
+the final charge $3CV$ instead of the change.}}
+
+\archq{Force between the plates}
+{``Find the force of attraction between the plates'' at given $Q$ or given $V$.}
+{$F=Q^2/2\varepsilon_0A=\tfrac12\varepsilon_0E^2A$: the charge on one plate in the field $\sigma/2\varepsilon_0$ of
+the other.}
+{$F=QE$ with the full gap field, which counts the plate's own field and doubles the answer.}
+{The plates of an isolated parallel-plate capacitor each have area $A$ and carry charges $\pm Q$. The force
+between them is:}
+{$Q^2/\varepsilon_0A$}{$Q^2/4\varepsilon_0A$}{$Q/2\varepsilon_0A$}{$Q^2/2\varepsilon_0A$\archans{D}{Each plate sits in the
+field $Q/2\varepsilon_0A$ of the other, so $F=Q^2/2\varepsilon_0A$. Option (A) uses the whole gap field (the self-field
+trap); (B) halves twice; (C) has the dimensions of a field, not a force.}}
+
+\archq{Inserting a slab: what stays fixed}
+{``A dielectric is inserted with the battery disconnected (or connected); which quantities change?''}
+{Disconnected: $Q$ fixed; connected: $V$ fixed. Then $C\to\varepsilon_rC$ fixes the rest (Table~\ref{tab:cap-insert}).}
+{Thinking the field between the plates is always reduced by $\varepsilon_r$; at fixed $V$ it is unchanged, because
+$E=V/d$.}
+{A parallel-plate capacitor is charged by a battery, which is then disconnected. A dielectric slab is then
+inserted to fill the gap. Which quantity is unchanged?}
+{the potential difference}{the field between the plates}{the charge on the plates}{the stored energy\archans{C}{The
+plates are isolated, so $Q$ cannot change. $V$ and $E$ fall by $\varepsilon_r$, as stated in (A) and (B), and so does
+$U=Q^2/2C$, ruling out (D).}}
+
+\archq{A slab thinner than the gap}
+{A slab of thickness $t<d$ between the plates.}
+{$C=\varepsilon_0A/(d-t+t/\varepsilon_r)$: the slab shortens the effective gap by $t(1-1/\varepsilon_r)$. Its
+position does not matter.}
+{Multiplying the whole capacitance by $\varepsilon_r$, or by the fraction filled.}
+{A slab of thickness $d/2$ and relative permittivity $2$ is placed between the plates of a capacitor of gap $d$
+and capacitance $C_0$. The new capacitance is:}
+{$4C_0/3$}{$3C_0/2$}{$2C_0$}{$3C_0/4$\archans{A}{Effective gap $d/2+d/4=3d/4$, so $C=4C_0/3$. Option (B) averages
+$\varepsilon_r$ over the gap, as if the halves were in parallel; (C) multiplies by $\varepsilon_r$ as if the slab
+filled the gap; (D) inverts the ratio.}}
+
+\archq{Force on a slab with the battery connected}
+{A slab is partly inside a capacitor held at fixed $V$; how does the force on it vary?}
+{$F=\tfrac12V^2\,dC/dx=\varepsilon_0w(\varepsilon_r-1)V^2/2d$ (plate width $w$), with $V$ and $dC/dx$ both constant.}
+{Arguing that the field is perpendicular to the plates and so cannot pull sideways (the fringe field does), or
+that the force must grow as more slab goes in.}
+{A dielectric slab is partly inserted between the plates of a capacitor that remains connected to a battery.
+While the slab is only partly inside, the electric force on it:}
+{grows as it goes further in}{falls as it goes further in}{is zero, because the field is perpendicular to the
+plates}{is constant and directed into the capacitor\archans{D}{$C(x)$ is linear in $x$, so $dC/dx$ is constant, and
+$V$ is fixed: the force is constant and inward. Option (B) is the behaviour at fixed $Q$; (A) has the trend
+backwards; (C) ignores the fringe field at the edge.}}
+
+\section{Practice Problems}\label{sec:practice-cap}
+
+The problems follow the order of the chapter and grow harder towards the end. Use
+$\varepsilon_0=\SI{8.85e-12}{F/m}$ and $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:cap-sphere} An isolated conducting sphere has radius \SI{9.0}{cm}. Find its capacitance, the charge
+      needed to raise it to \SI{3.0}{kV}, and the field just outside its surface.
+\item\label{pp:cap-pp} A parallel-plate capacitor has plates of area \SI{200}{cm^2} \SI{2.0}{mm} apart in air and is
+      connected to \SI{50}{V}. Find $C$, $Q$, the field between the plates and the surface charge density.
+\item\label{pp:cap-double} The plate separation of a parallel-plate capacitor is doubled. State what happens to
+      $C$, $Q$, $V$, $E$ and $U$ (a) with the battery connected, (b) after the battery has been disconnected.
+\item\label{pp:cap-sph} A spherical capacitor has an inner sphere of radius \SI{5.0}{cm} and an outer shell of inner
+      radius \SI{6.0}{cm}. Find its capacitance and compare it with that of the inner sphere alone.
+\item\label{pp:cap-cyl} A cylindrical capacitor is \SI{20}{cm} long, with radii \SI{1.0}{mm} and \SI{3.0}{mm}. Find
+      its capacitance.
+\item\label{pp:cap-236} Capacitors of \SI{2}{\micro\farad}, \SI{3}{\micro\farad} and \SI{6}{\micro\farad} are joined
+      (a) in series, (b) in parallel. Find the equivalent capacitance in each case. For the series chain across
+      \SI{12}{V}, find the charge and the voltage on each.
+\item\label{pp:cap-rating} A \SI{2}{\micro\farad} capacitor rated at \SI{200}{V} and a \SI{4}{\micro\farad} capacitor
+      rated at \SI{150}{V} are joined in series. What is the largest voltage the combination can safely take?
+\item\label{pp:cap-bank} Identical capacitors of \SI{1}{\micro\farad}, each rated at \SI{400}{V}, are to be combined
+      into a \SI{2}{\micro\farad} capacitor that can stand \SI{1000}{V}, using identical rows of capacitors in
+      series joined in parallel. What is the smallest number needed, and how are they arranged?
+\item\label{pp:cap-triangle} Three capacitors, each $C$, form a triangle with corners $A$, $B$ and $D$. Find the
+      capacitance between $A$ and $B$.
+\item\label{pp:cap-batterywork} A \SI{10}{\micro\farad} capacitor is charged from a \SI{12}{V} battery. Find the work
+      done by the battery, the energy stored, and the heat produced in the circuit.
+\item\label{pp:cap-share} A \SI{3}{\micro\farad} capacitor charged to \SI{100}{V} is joined to an uncharged
+      \SI{6}{\micro\farad} capacitor. Find the common voltage, the energies before and after, and the energy lost.
+\item\label{pp:cap-opposite} A \SI{2}{\micro\farad} capacitor charged to \SI{100}{V} and a \SI{3}{\micro\farad}
+      capacitor charged to \SI{50}{V} are joined with the positive plate of each to the negative plate of the other.
+      Find the final voltage and the energy lost.
+\item\label{pp:cap-density} A parallel-plate capacitor with plates of area \SI{0.010}{m^2} \SI{1.0}{mm} apart holds a
+      field of \SI{2.0}{MV/m}. Find the energy density, and the energy stored by integrating it; check against
+      $\tfrac12CV^2$.
+\item\label{pp:cap-force} The plates of an isolated capacitor have area \SI{0.040}{m^2} and carry $\pm\SI{1.0}{\micro\coulomb}$.
+      Find the force between them and the field in the gap.
+\item\label{pp:cap-pull} The plates of an isolated capacitor (charge $Q$, area $A$) are pulled apart slowly from
+      separation $d$ to $2d$. Find the work done by the external agent, and show that it equals the increase in
+      stored energy.
+\item\label{pp:cap-fill5} An isolated capacitor charged to \SI{100}{V} is filled with a dielectric of
+      $\varepsilon_r=5$. Find the new potential difference. If instead the battery had stayed connected, by what
+      factor would the charge have changed?
+\item\label{pp:cap-halfslab} A slab of thickness $d/2$ is placed in a capacitor of gap $d$ and capacitance $C_0$. Find
+      the new capacitance (a) for a dielectric with $\varepsilon_r=4$, (b) for a metal slab.
+\item\label{pp:cap-slabenergy} A \SI{50}{\pico\farad} capacitor is charged to \SI{200}{V} and isolated. A slab with
+      $\varepsilon_r=5$ that fills the gap is inserted. Find the new voltage, the stored energy before and after,
+      and the work done by the field on the slab.
+\item\label{pp:cap-twolayers} The gap of a capacitor ($C_0$ when empty) is filled with dielectrics of $\varepsilon_r=2$
+      and $\varepsilon_r=4$ (a) as two layers each $d/2$ thick, (b) side by side, each filling half the area. Find the
+      capacitance in each case.
+\item\label{pp:cap-graded} The dielectric between the plates of a capacitor (area $A$, gap $d$) has a relative
+      permittivity that rises linearly from $\varepsilon_1$ at one plate to $\varepsilon_2$ at the other. Show that
+      $C=\varepsilon_0A(\varepsilon_2-\varepsilon_1)/[d\ln(\varepsilon_2/\varepsilon_1)]$, and check the limit
+      $\varepsilon_2\to\varepsilon_1$.
+\item\label{pp:cap-earthed} A conducting sphere of radius $a$ is surrounded by a concentric thin conducting shell of
+      radius $b$. The inner sphere is earthed, and charge is given to the outer shell. Show that the capacitance of
+      the system (charge on the shell divided by its potential) is $4\pi\varepsilon_0b^2/(b-a)$.
+\item\label{pp:cap-unbalanced} In the bridge of Figure~\ref{fig:cap-bridge} take instead $C_1=\SI{1}{\micro\farad}$,
+      $C_2=\SI{2}{\micro\farad}$, $C_3=\SI{2}{\micro\farad}$, $C_4=\SI{1}{\micro\farad}$ and $C_5=\SI{1}{\micro\farad}$, with
+      \SI{10}{V} between $A$ and $B$. Use node charges to find the potentials of $X$ and $Y$ (with $B$ at zero), the
+      capacitance between $A$ and $B$, and the charge on $C_5$.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $C=0.090/(9.0\times10^{9})=\SI{10}{\pico\farad}$; $Q=CV=\SI{30}{\nano\coulomb}$; $E=V/R=3000/0.090=\SI{33}{kV/m}$.
+\item $C=\SI{88.5}{\pico\farad}$; $Q=\SI{4.4}{\nano\coulomb}$; $E=V/d=\SI{25}{kV/m}$; $\sigma=Q/A=\SI{2.2e-7}{C/m^2}$.
+\item (a) $V$ fixed: $C$ halves, $Q$ halves, $E=V/d$ halves, $U=\tfrac12CV^2$ halves. (b) $Q$ fixed: $C$ halves, $V$
+      doubles, $E=Q/\varepsilon_0A$ is unchanged, $U=Q^2/2C$ doubles.
+\item $C=(0.050\times0.060/0.010)/(9.0\times10^{9})=\SI{33}{\pico\farad}$, six times the \SI{5.6}{\pico\farad} of the
+      sphere alone ($b/(b-a)=6$).
+\item $C=2\pi\varepsilon_0(0.20)/\ln3=\SI{10}{\pico\farad}$.
+\item (a) $1/C=\tfrac12+\tfrac13+\tfrac16=1$, so \SI{1}{\micro\farad}; (b) \SI{11}{\micro\farad}. In series each carries
+      \SI{12}{\micro\coulomb}, with \SI{6}{V}, \SI{4}{V} and \SI{2}{V}.
+\item Same charge; the \SI{2}{\micro\farad} capacitor has twice the voltage of the other. It reaches \SI{200}{V} at
+      $Q=\SI{400}{\micro\coulomb}$, when the other has \SI{100}{V}, within its rating. Maximum: \SI{300}{V}.
+\item Each row in series must share \SI{1000}{V} with at most \SI{400}{V} each, so $3$ in series (\SI{333}{V} each),
+      giving $\tfrac13\ \si{\micro\farad}$ per row; $6$ such rows in parallel give \SI{2}{\micro\farad}. Total $18$.
+\item The capacitor $AB$ is in parallel with the chain $A$--$D$--$B$ ($C/2$): $3C/2$.
+\item $W=QV=CV^2=\SI{1.44}{mJ}$; $U=\SI{0.72}{mJ}$; heat \SI{0.72}{mJ}.
+\item $V=300/9=\SI{33}{V}$; before \SI{15}{mJ}, after $\tfrac12(9\times10^{-6})(33.3)^2=\SI{5.0}{mJ}$; lost
+      \SI{10}{mJ}, two thirds (formula: $\frac{3\times6}{2\times9}\times10^{-6}\times100^2=\SI{10}{mJ}$).
+\item Net charge $200-150=\SI{50}{\micro\coulomb}$ on \SI{5}{\micro\farad}: \SI{10}{V}. Before $10+3.75=\SI{13.75}{mJ}$,
+      after \SI{0.25}{mJ}: lost \SI{13.5}{mJ} $=\frac{2\times3}{2\times5}\times10^{-6}\times150^2$.
+\item $u=\tfrac12\varepsilon_0E^2=\SI{17.7}{J/m^3}$; volume \SI{1.0e-5}{m^3}, so $U=\SI{1.77e-4}{J}$. Check:
+      $C=\SI{88.5}{\pico\farad}$, $V=\SI{2000}{V}$, $\tfrac12CV^2=\SI{1.77e-4}{J}$.
+\item $F=Q^2/2\varepsilon_0A=\SI{1.4}{N}$; $E=Q/\varepsilon_0A=\SI{2.8}{MV/m}$, close to the breakdown of air.
+\item The force $Q^2/2\varepsilon_0A$ is constant, so $W=Q^2d/2\varepsilon_0A$. The stored energy $Q^2x/2\varepsilon_0A$
+      rises from $Q^2d/2\varepsilon_0A$ to twice that: the increase equals $W$.
+\item $V=100/5=\SI{20}{V}$. With the battery connected, $Q$ would rise by a factor of $5$.
+\item (a) $C=\varepsilon_0A/(d/2+d/8)=\tfrac85C_0=1.6C_0$; (b) $\varepsilon_0A/(d/2)=2C_0$.
+\item $V=\SI{40}{V}$; $U$ falls from $\tfrac12(50\times10^{-12})(200)^2=\SI{1.0}{\micro\joule}$ to \SI{0.20}{\micro\joule};
+      the field does \SI{0.80}{\micro\joule} of work on the slab.
+\item (a) Layers in series, $4C_0$ and $8C_0$: $\tfrac83C_0\approx2.7C_0$. (b) In parallel, $C_0+2C_0=3C_0$.
+\item Slices of thickness $dx$ are in series: $1/C=\int_0^d dx/[\varepsilon_0A\varepsilon_r(x)]$ with
+      $\varepsilon_r=\varepsilon_1+(\varepsilon_2-\varepsilon_1)x/d$, giving $1/C=d\ln(\varepsilon_2/\varepsilon_1)/[\varepsilon_0A(\varepsilon_2-\varepsilon_1)]$.
+      As $\varepsilon_2\to\varepsilon_1$, the logarithm is approximately
+      $(\varepsilon_2-\varepsilon_1)/\varepsilon_1$, and $C\to\varepsilon_1\varepsilon_0A/d$.
+\item With charge $Q$ on the shell, the earthed sphere takes the charge $q'$ that makes its potential zero:
+      $q'/a+Q/b=0$, so $q'=-Qa/b$. The shell's potential is then
+      $(Q+q')/(4\pi\varepsilon_0b)=Q(b-a)/(4\pi\varepsilon_0b^2)$, and $C=Q/V=4\pi\varepsilon_0b^2/(b-a)$. Equivalently, the
+      shell has $4\pi\varepsilon_0ab/(b-a)$ to the sphere in parallel with $4\pi\varepsilon_0b$ to infinity.
+\item Node $X$: $1(V_X-10)+2V_X+1(V_X-V_Y)=0$; node $Y$: $2(V_Y-10)+1V_Y+1(V_Y-V_X)=0$. So $4V_X-V_Y=10$ and
+      $4V_Y-V_X=20$: $V_X=\SI{4}{V}$, $V_Y=\SI{6}{V}$. Charge from $A$: $1(10-4)+2(10-6)=\SI{14}{\micro\coulomb}$, so
+      $C_{AB}=\SI{1.4}{\micro\farad}$. $C_5$ carries $1\times(6-4)=\SI{2}{\micro\coulomb}$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-cap}
+
+These problems combine the chapter's ideas with mechanics and with each other, in the style of JEE Advanced. Each
+has a full solution.
+
+\begin{challengebox}{A slab that oscillates}\label{chal:cap-oscill}
+A capacitor has square plates of side $\ell$ and gap $d$ and is kept connected to a battery of emf $V$. A
+dielectric slab of mass $m$, relative permittivity $\varepsilon_r$, length $\ell$, width $\ell$ and thickness just
+under $d$ rests at the edge of the plates, just touching the gap, and is released. Friction is negligible.
+(a) Describe the motion and find its period. (b) Is it simple harmonic? (c) Evaluate the period for
+$\ell=\SI{10}{cm}$, $m=\SI{10}{g}$ and the force of Example~\ref{ex:cap-slabpull}.
+
+\challengeans{(a) While the slab is partly inside, the force on it is constant and inward,
+$F=\varepsilon_0\ell(\varepsilon_r-1)V^2/2d$ (Section~\ref{sec:cap-slabforce}). It accelerates uniformly over the
+distance $\ell$, until it is exactly inside. It then starts to emerge from the far side; now the overlap
+decreases as it moves, so the same constant force points back, and it decelerates uniformly over a further
+$\ell$, stopping when it has just left the plates on the other side. It then returns. Each quarter of the
+motion covers $\ell$ from rest under acceleration $F/m$, taking $\sqrt{2m\ell/F}$, so
+\[
+T_{\text{per}}=4\sqrt{\frac{2m\ell}{F}}=4\sqrt{\frac{4m\,d}{\varepsilon_0(\varepsilon_r-1)V^2}} .
+\]
+(b) No. The restoring force has constant size and simply reverses direction at the centre; it is not
+proportional to the displacement, and the period depends on the amplitude ($\ell$ here), unlike simple harmonic
+motion. The position against time is a chain of parabolas. (c) $T_{\text{per}}=4\sqrt{2(0.010)(0.10)/(2.2\times10^{-4})}=\SI{12}{s}$.
+The battery supplies energy while the slab enters and takes it back while the slab leaves; with no resistance
+the motion would go on for ever. In practice the currents heat the wires and the oscillation dies away.}
+\end{challengebox}
+
+\begin{challengebox}{Plates that are not quite parallel}\label{chal:cap-tilt}
+Two rectangular plates of length $\ell$ and width $w$ face each other. Across the width the gap is constant, but
+along the length it grows from $d$ at one end to $d+\ell\theta$ at the other, where $\theta\ll d/\ell$ is a small
+angle. Find the capacitance, and show that to first order in $\theta$ it is
+$\frac{\varepsilon_0\ell w}d\left(1-\frac{\ell\theta}{2d}\right)$.
+
+\challengeans{Slice the plates into strips of length $dx$ running across the width. Each strip is a small
+parallel-plate capacitor of area $w\,dx$ and gap $d+\theta x$; all share the same two plates, so they are in
+parallel (the field lines are nearly perpendicular because $\theta$ is small):
+\[
+C=\int_0^\ell\frac{\varepsilon_0w\,dx}{d+\theta x}=\frac{\varepsilon_0w}{\theta}\ln\!\left(1+\frac{\ell\theta}{d}\right).
+\]
+With $\ln(1+y)\approx y-\tfrac12y^2$ for small $y=\ell\theta/d$ (Section~\ref{sec:approx}),
+$C\approx\frac{\varepsilon_0w}{\theta}\left(\frac{\ell\theta}d-\frac{\ell^2\theta^2}{2d^2}\right)=\frac{\varepsilon_0\ell w}d\left(1-\frac{\ell\theta}{2d}\right)$.
+To first order this is the capacitance of parallel plates at the \emph{average} gap $d+\ell\theta/2$, as one might
+guess. As $\theta\to0$ it reduces to $\varepsilon_0\ell w/d$.}
+\end{challengebox}
+
+\begin{challengebox}{Charging gently}\label{chal:cap-steps}
+A capacitor $C$ is charged to $V$ not by one battery but in $N$ stages: first from a battery of emf $V/N$, then
+from one of $2V/N$, and so on up to $V$, each stage being completed before the next begins. Find the total heat
+produced, and comment on the limit $N\to\infty$.
+
+\challengeans{In stage $k$ the capacitor goes from $(k-1)V/N$ to $kV/N$ while connected to a battery of emf $kV/N$.
+The charge moved is $CV/N$, so the battery does work $(CV/N)(kV/N)=kCV^2/N^2$. The stored energy rises by
+$\tfrac12C(V/N)^2[k^2-(k-1)^2]=(2k-1)CV^2/2N^2$. The heat in stage $k$ is the difference,
+$CV^2/2N^2$, the same in every stage (it is the charge-sharing loss for a voltage step $V/N$). Over $N$ stages the
+heat is $N\times CV^2/2N^2=\tfrac12CV^2/N$. One step ($N=1$) wastes half the battery's work, as in
+Section~\ref{sec:cap-energy}; many small steps waste almost nothing, and as $N\to\infty$ the charging becomes
+reversible. Energy-saving ``adiabatic'' circuits charge their capacitors with slowly ramped voltages for exactly
+this reason.}
+\end{challengebox}
+
+\begin{challengebox}{The pull-in instability}\label{chal:cap-pullin}
+One plate of a parallel-plate capacitor (area $A$) is fixed; the other hangs on a spring of spring constant $k$
+(the $k$ of \chref{ch:energy}), so that with no voltage the gap is $d_0$. A potential difference $V$ is applied and
+held fixed. (a) Write the condition for the movable plate to be in equilibrium at gap $x$. (b) Show that an
+equilibrium is stable only if $x>2d_0/3$. (c) Find the voltage above which the plates snap together.
+
+\challengeans{(a) The spring, compressed by $d_0-x$, pushes the plate back with force $k(d_0-x)$; the plates attract
+with $\varepsilon_0AV^2/2x^2$ (Section~\ref{sec:cap-plateforce}). Equilibrium: $k(d_0-x)=\varepsilon_0AV^2/2x^2$.
+(b) Let the net force tending to open the gap be $G(x)=k(d_0-x)-\varepsilon_0AV^2/2x^2$. The equilibrium is
+stable if a small closing of the gap produces a net opening force, that is, if $dG/dx<0$:
+$-k+\varepsilon_0AV^2/x^3<0$. Using the equilibrium condition, $\varepsilon_0AV^2=2kx^2(d_0-x)$, this becomes
+$2k(d_0-x)/x<k$, or $x>2d_0/3$. The spring force grows linearly as the gap closes but the electric force grows as
+$1/x^2$, so below two thirds of the original gap the electric force wins. (c) At the limit $x=2d_0/3$:
+$V^2=2kx^2(d_0-x)/\varepsilon_0A=8kd_0^3/27\varepsilon_0A$, so
+\[
+V_{\text{pull-in}}=\sqrt{\frac{8kd_0^3}{27\varepsilon_0A}} .
+\]
+Above it there is no equilibrium and the plates snap shut. This is a real design limit for the microscopic
+capacitor actuators (MEMS) in phones and projectors, and the same stability test as for the potential-energy
+curves of \chref{ch:energy}.}
+\end{challengebox}
+
+\begin{challengebox}{Pulling the plates apart with the battery connected}\label{chal:cap-pullapart}
+A parallel-plate capacitor of capacitance $C_0$ (gap $d$) stays connected to a battery of emf $V$ while its plates
+are pulled apart slowly to a gap of $2d$. Find (a) the change in stored energy, (b) the work done by the battery,
+(c) the work done by the external agent, by an energy balance and, independently, by integrating the force.
+
+\challengeans{(a) $C$ halves at fixed $V$: $\Delta U=\tfrac12(C_0/2)V^2-\tfrac12C_0V^2=-\tfrac14C_0V^2$. (b) The charge
+falls from $C_0V$ to $C_0V/2$: charge $C_0V/2$ is driven back into the battery against its emf, so the battery's
+work is $W_b=\Delta Q\,V=-\tfrac12C_0V^2$ (the battery is recharged). (c) Energy balance:
+$W_{\text{agent}}+W_b=\Delta U$, so $W_{\text{agent}}=-\tfrac14C_0V^2+\tfrac12C_0V^2=+\tfrac14C_0V^2$. Directly: at gap
+$x$ the attraction is $\varepsilon_0AV^2/2x^2$, so
+$W_{\text{agent}}=\int_d^{2d}\frac{\varepsilon_0AV^2}{2x^2}dx=\frac{\varepsilon_0AV^2}{2}\left(\frac1d-\frac1{2d}\right)=\frac{\varepsilon_0AV^2}{4d}=\tfrac14C_0V^2$.
+The agent does positive work against the attraction, yet the stored energy falls: the agent's work and the energy
+released by the capacitor both go into the battery. Treating $\tfrac12CV^2$ as a potential energy at fixed $V$ and
+writing $F=-dU/dx$ would give a repulsion, which is the sign error flagged in
+Section~\ref{sec:cap-plateforce}.}
+\end{challengebox}
+
+\section*{Looking Back on Part A}
+\addcontentsline{toc}{section}{Looking Back on Part A}
+
+\textbf{Part A built electrostatics from a single force law, in five steps, each answering a question the step
+before it raised.}
+\begin{itemize}
+\item \textbf{Charge (\chref{ch:charge}).} Charge comes in two kinds, is quantised in units of $e$, and is conserved.
+Conductors let it move; insulators hold it in place. Between two point charges acts Coulomb's force,
+$q_1q_2/(4\pi\varepsilon_0r^2)$, and the forces of many charges add as vectors. Everything after rests on these two
+facts: the inverse-square law and superposition.
+\item \textbf{Field (\chref{ch:efield}).} Asking what one charge does to the space around it, before a second
+arrives, gave the field $\vE$, the force per unit charge. Field lines made it visible; integration over rods,
+rings and discs found it for continuous charge; and the dipole, a pair of opposite charges, turned out to be the
+model of every polarised molecule, as this chapter's dielectrics showed.
+\item \textbf{Flux and Gauss's law (\chref{ch:gauss}).} Because the field falls as $1/r^2$ while the area of a sphere
+grows as $r^2$, the flux out of any closed surface counts the charge inside. With symmetry this found in one line
+the fields of a line, a sheet and a sphere, and it showed that a conductor in equilibrium has no field inside and
+its charge on its surface.
+\item \textbf{Potential (\chref{ch:potential}).} Because the electrostatic force is conservative, the field can be
+summarised by a scalar, the potential, whose differences are work per unit charge. It turned a vector sum into a
+scalar one, made every conductor an equipotential, and gave the energy of any arrangement of charges.
+\item \textbf{Capacitance (this chapter).} Putting all four together: two conductors close together store charge in
+proportion to their potential difference, with a capacitance fixed by geometry and found by Gauss's law and the
+potential. The work of charging is stored, and the energy turned out to live in the field itself, with density
+$\tfrac12\varepsilon_0E^2$. Matter entered through its molecular dipoles, which reduce the field and raise the
+capacitance.
+\end{itemize}
+In Part A the charges that made the fields sat still, or moved only until they reached equilibrium; a charge that
+moved, like the electron in a deflecting field, was a visitor that did not change the field. A capacitor discharging
+through a wire breaks that rule: charge flows, and keeps flowing as long as something maintains a potential difference.
+Part B, beginning with \chref{ch:current}, follows charge in steady motion: what a current is, why a wire resists
+it, how a battery drives it, and how circuits of resistors and capacitors share it out, including the charging
+and discharging of a capacitor in time that this chapter has pointed to more than once.

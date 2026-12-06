@@ -1,0 +1,25 @@
+% cap_vq: the energy stored in a capacitor as the area under the V-q graph (Ch 5, fig:cap-vq)
+% While the charge grows from 0 to Q the potential difference is V(q) = q/C, a straight line.
+% Moving dq across V(q) costs dW = V(q) dq, one thin strip; the strips add to the triangle
+%   U = (1/2) Q V = Q^2/(2C) = (1/2) C V^2.   Units: C = 1, Q = 1.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=8.6cm, height=5.4cm,
+    xmin=0, xmax=1.22, ymin=0, ymax=1.2,
+    xlabel={charge on the plates, $q$}, ylabel={$V(q)$},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xtick={1}, xticklabels={$Q$},
+    ytick={1}, yticklabels={$V$}]
+  \addplot[area fill,domain=0:1,samples=2] {x} \closedcycle;
+  \def\qs{0.56}\def\dq{0.06}
+  \draw[strip,fill=cPrim!40] (axis cs:\qs,0) rectangle (axis cs:\qs+\dq,{\qs+0.5*\dq});
+  \addplot[cPlum,domain=0:1,samples=2] {x};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1) -- (axis cs:0,1);
+  \node[cPlum,anchor=south east] at (axis cs:0.62,0.70) {$V(q)=q/C$};
+  \draw[leader] (axis cs:\qs+0.5*\dq,0.32) -- (axis cs:0.84,0.42)
+    node[anchor=west,inner sep=1pt] {strip: $dW=V(q)\,dq$};
+  \draw[dim] (axis cs:\qs,-0.07) -- (axis cs:\qs+\dq,-0.07);
+  \node[cSteel,anchor=north] at (axis cs:\qs+0.5*\dq,-0.08) {$dq$};
+  \node[cPrim,align=left] at (axis cs:0.40,0.12) {$U=\frac12QV$};
+\end{axis}
+\end{tikzpicture}

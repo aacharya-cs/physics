@@ -1,0 +1,36 @@
+% sup_two_sources: two loudspeakers driven in phase (Vol V Ch 6, fig:sup-two-sources)
+% S1 = (0, 1.2), S2 = (0, -1.2) cm; wavelength 0.8 cm.  Thin arcs are crests at one instant
+% (radius n*lambda; S1 primary, S2 teal).  Points with path difference r2 - r1 = D lie on the
+% hyperbola y = a sqrt(1 + x^2/b^2), a = D/2, b = sqrt(1.2^2 - a^2).
+% Loud lines (ink): D = 0, +-lambda, +-2lambda (a = 0, 0.4, 0.8).
+% Quiet lines (grey dashed): D = +-lambda/2, +-3lambda/2, +-5lambda/2 (a = 0.2, 0.6, 1.0).
+% The listener P = (6, 2.159) lies on D = lambda: r1 = 6.076, r2 = 6.876, r2 - r1 = 0.800.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \clip (0,-2.9) rectangle (8.6,2.9);
+    \foreach \n in {1,...,12}{
+      \draw[hair line,cPrim!55] (0,1.2) circle[radius=0.8*\n];
+      \draw[hair line,cTeal!55] (0,-1.2) circle[radius=0.8*\n];}
+    \draw[construction] (0,0) -- (8.6,0);
+    \foreach \a/\b in {0.4/1.1314, 0.8/0.8944}{
+      \draw[construction,domain=0:8.6,samples=80] plot (\x,{\a*sqrt(1+\x*\x/(\b*\b))});
+      \draw[construction,domain=0:8.6,samples=80] plot (\x,{-\a*sqrt(1+\x*\x/(\b*\b))});}
+    \foreach \a/\b in {0.2/1.1832, 0.6/1.0392, 1.0/0.6633}{
+      \draw[guide,domain=0:8.6,samples=80] plot (\x,{\a*sqrt(1+\x*\x/(\b*\b))});
+      \draw[guide,domain=0:8.6,samples=80] plot (\x,{-\a*sqrt(1+\x*\x/(\b*\b))});}
+  \end{scope}
+  % the speakers
+  \foreach \y/\n in {1.2/1,-1.2/2}{
+    \draw[outline,fill=cMoon] (-0.5,\y-0.18) rectangle (-0.2,\y+0.18);
+    \draw[outline,fill=cMoon] (-0.2,\y-0.12) -- (0,\y-0.28) -- (0,\y+0.28) -- (-0.2,\y+0.12) -- cycle;
+    \node[anchor=east] at (-0.55,\y) {$S_\n$};}
+  % the listener and the two paths
+  \coordinate (P) at (6,2.159);
+  \draw[cSteel,thin line] (0,1.2) -- (P) node[pos=0.55,anchor=south,knockout,text=cSteel] {$r_1$};
+  \draw[cSteel,thin line] (0,-1.2) -- (P) node[pos=0.62,anchor=north west,knockout,text=cSteel] {$r_2$};
+  \node[dot] at (P) {};
+  \node[anchor=south,knockout] at ($(P)+(0,0.08)$) {$P$};
+  % key
+  \draw[construction] (9.0,1.0) -- ++(0.6,0) node[anchor=west,align=left,font=\footnotesize] {loud: $r_2-r_1=0,\pm\lambda,\dots$};
+  \draw[guide] (9.0,0.3) -- ++(0.6,0) node[anchor=west,align=left,font=\footnotesize,text=cInk] {quiet: $r_2-r_1=\pm\tfrac{\lambda}{2},\dots$};
+\end{tikzpicture}

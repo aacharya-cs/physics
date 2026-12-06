@@ -1,0 +1,18 @@
+% emw_pattern: radiation pattern of a short dipole antenna (Vol IV Ch 13, fig:emw-pattern)
+% Polar plot, in a plane containing the antenna (vertical), of the intensity radiated in each
+% direction: I(theta) proportional to sin^2(theta), theta measured from the antenna axis.
+% (Stated without proof in the text: the kink argument of fig:emw-kink gives a transverse
+% field proportional to sin theta, and intensity goes as field squared.)
+% The radius of each point is drawn as 2.0 sin^2(theta) cm.
+\begin{tikzpicture}
+  \draw[guide] (-2.4,0) -- (2.4,0);
+  \fill[cAcc!15,draw=cAcc,curve,domain=0:360,samples=145,variable=\t]
+     plot ({2.0*sin(\t)^2*sin(\t)},{2.0*sin(\t)^2*cos(\t)}) -- cycle;
+  \draw[outline] (0,-1.1) -- (0,1.1);
+  \node[anchor=south] at (0,1.1) {antenna};
+  \draw[guide] (0,0) -- ({2.2*sin(50)},{2.2*cos(50)});
+  \draw[angle arc] (0,0.6) arc[start angle=90,end angle=40,radius=0.6];
+  \node at ({0.8*sin(22)},{0.8*cos(22)}) {$\theta$};
+  \node[anchor=west,font=\footnotesize] at (2.05,0.25) {strongest at $90^\circ$};
+  \node[anchor=west,font=\footnotesize] at (0.15,-1.0) {none along the axis};
+\end{tikzpicture}

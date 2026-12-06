@@ -1,0 +1,26 @@
+% sys_springmass: the kinetic energy of a spring that has mass (Vol V Ch 2, fig:sys-springmass)
+% Spring of length l_s = 5.0 cm fixed at the wall (s = 0), block at s = l_s moving with
+% speed v (arrow 1.5 cm).  Assuming the spring stretches uniformly, the coil at distance s
+% moves at v s / l_s: arrows at s = 1, 2, 3, 4 cm have lengths 0.3, 0.6, 0.9, 1.2 cm.
+% The highlighted element ds at s = 3 cm has mass (m_s/l_s) ds.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Ls{5.0}
+  \path[ground,draw=none] (-0.18,-0.45) rectangle (0,0.55);
+  \draw[outline] (0,-0.45) -- (0,0.55);
+  \fill[ground strip] (0,-0.45) rectangle (6.4,-0.57);
+  \draw[outline] (0,-0.45) -- (6.4,-0.45);
+  \pgfmathsetmacro\p{(\Ls-0.3)/12}
+  \draw[cInk,thin line] (0,0) -- ++(0.15,0)
+    plot[domain=0:24*pi,samples=400,smooth,variable=\t]
+      ({0.15+\p*\t/(2*pi)+0.04*(1-cos(\t r))},{0.17*sin(\t r)}) -- (\Ls,0);
+  \fill[slice,opacity=0.6] (2.9,-0.22) rectangle (3.1,0.22);
+  \draw[body] (\Ls,-0.45) rectangle ({\Ls+0.9},0.45);
+  \foreach \s in {1,2,3,4}{
+    \draw[velocity] (\s,0.45) -- ++({1.5*\s/\Ls},0);}
+  \draw[velocity] ({\Ls+0.45},0.6) -- ++(1.5,0) node[anchor=west] {$v$};
+  \node[anchor=south,text=cFor] at (3.45,0.5) {$v\,s/\ell_s$};
+  % s and ds
+  \draw[dim] (0,-1.05) -- node[anchor=north,cSteel] {$s$} (3.0,-1.05);
+  \draw[dim] (0,-1.65) -- node[anchor=north,cSteel] {$\ell_s$} (\Ls,-1.65);
+  \draw[leader] (3.05,-0.2) -- (3.45,-0.72) node[anchor=west,inner sep=1pt] {$ds$};
+\end{tikzpicture}

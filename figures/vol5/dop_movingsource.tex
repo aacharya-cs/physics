@@ -1,0 +1,27 @@
+% dop_movingsource: wavefronts of a source moving to the right (fig:dop-movingsource)
+% Computed from the emission points.  The source moves at v_s = 0.5 v and emits a crest every
+% period T.  Now (t = 0) it is at x = 0; the crest emitted n periods ago was emitted at
+% x = -n v_s T and has spread into a circle of radius n v T.  Units: v T = 0.5 cm.
+% Ahead the crests are (v - v_s)T = 0.25 cm apart; behind, (v + v_s)T = 0.75 cm.
+\begin{tikzpicture}
+\def\lam{0.5}\def\b{0.5}
+\foreach \n in {1,...,6}{
+  \draw[cPrim,construction] (-\n*\b*\lam,0) circle[radius=\n*\lam];
+  \fill[cSteel] (-\n*\b*\lam,0) circle[radius=1.1pt];}
+\draw[guide] (-5.0,0) -- (2.1,0);
+\pic at (0,0) {particle};
+\draw[velocity] (0.15,0) -- (0.85,0);
+\node[cFor,knockout,anchor=south] at (0.7,0.08) {$v_s$};
+% wavelength ahead and behind (between the n=5 and n=6 crests)
+\pgfmathsetmacro{\ra}{5*\lam-5*\b*\lam}\pgfmathsetmacro{\rb}{6*\lam-6*\b*\lam}
+\draw[thin line,cSteel] (\ra,-0.15) -- (\ra,-0.4) (\rb,-0.15) -- (\rb,-0.4) (\ra,-0.3) -- (\rb,-0.3);
+\draw[leader,cSteel] ({(\ra+\rb)/2},-0.35) -- (2.0,-0.9);
+\node[anchor=north west,cSteel] at (1.9,-0.85) {$\lambda'=(v-v_s)T$};
+\pgfmathsetmacro{\la}{-5*\b*\lam-5*\lam}\pgfmathsetmacro{\lb}{-6*\b*\lam-6*\lam}
+\draw[dim] (\lb,-0.3) -- (\la,-0.3);
+\draw[leader,cSteel] ({(\la+\lb)/2},-0.35) -- (-4.9,-0.9);
+\node[anchor=north east,cSteel] at (-4.7,-0.85) {$\lambda''=(v+v_s)T$};
+\node[anchor=west,align=left] at (1.9,1.1) {ahead: crests\\crowded, higher\\frequency};
+\node[anchor=east,align=right] at (-4.7,1.1) {behind: crests\\spread, lower\\frequency};
+\node[anchor=north,cSteel,font=\footnotesize] at (-1.5,-3.1) {steel dots: where each crest was emitted};
+\end{tikzpicture}

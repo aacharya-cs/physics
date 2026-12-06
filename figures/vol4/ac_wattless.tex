@@ -1,0 +1,15 @@
+% ac_wattless: active and wattless components of the current (fig:ac-wattless)
+% Voltage phasor V_rms along the reference axis; current I_rms lagging by phi = 50 deg.
+% Component along V: I_rms cos(phi) (carries the power); component at 90 deg to V:
+% I_rms sin(phi) (wattless: it carries no average power).
+\begin{tikzpicture}
+  \def\ph{50}\def\I{2.4}
+  \draw[vector,cPlum] (0,0) -- (3.6,0) node[anchor=west] {$V_{\text{rms}}$};
+  \draw[vector,cPrim] (0,0) -- (-\ph:\I) node[anchor=north] {$I_{\text{rms}}$};
+  \draw[component,cPrim] (0,0) -- ({\I*cos(\ph)},0);
+  \draw[component,cPrim] ({\I*cos(\ph)},0) -- ({\I*cos(\ph)},{-\I*sin(\ph)});
+  \node[cPrim,anchor=south] at ({\I*cos(\ph)/2},0.05) {$I_{\text{rms}}\cos\phi$};
+  \node[cPrim,anchor=west,align=left] at ({\I*cos(\ph)+0.05},{-\I*sin(\ph)/2}) {$I_{\text{rms}}\sin\phi$\\(wattless)};
+  \draw[angle arc] (0.7,0) arc[start angle=0,end angle=-\ph,radius=0.7];
+  \node at (-\ph/2:0.95) {$\phi$};
+\end{tikzpicture}

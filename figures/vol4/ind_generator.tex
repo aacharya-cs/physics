@@ -1,0 +1,40 @@
+% ind_generator: a simple AC generator (Vol IV Ch 11, fig:ind-generator)
+% A rectangular coil turns about a vertical axle in the uniform field between two pole
+% pieces.  Coil corners (+-w cos p, +-h, +-w sin p), p = 35 deg, in the oblique projection
+% (x, y, z) -> (x - 0.3 z, y - 0.22 z), w = 1.0, h = 0.8.  Its two ends go down the axle
+% to two slip rings; fixed brushes press on the rings and carry the current to the load R.
+\begin{tikzpicture}
+  \pgfmathsetmacro\cx{cos(35)}\pgfmathsetmacro\sz{sin(35)}
+  % pole pieces
+  \draw[north pole] (-3.0,-0.9) rectangle (-2.2,0.9); \node at (-2.6,0) {N};
+  \draw[south pole] (2.2,-0.9) rectangle (3.0,0.9); \node at (2.6,0) {S};
+  \foreach \y in {-0.65,0.65}{\draw[B line=0.2] (-2.2,\y) -- (2.2,\y);}
+  \draw[B line=0.2] (-2.2,0.0) -- (-1.25,0.0);
+  \draw[B line=0.7] (1.25,0.0) -- (2.2,0.0);
+  \node[cTeal,anchor=south] at (-1.75,0.65) {$\B$};
+  % axle
+  \draw[rotation axis] (0,1.25) -- (0,-2.5);
+  % coil (front edge drawn last)
+  \coordinate (P1) at ({\cx-0.3*\sz},{0.8-0.22*\sz});
+  \coordinate (P2) at ({-\cx+0.3*\sz},{0.8+0.22*\sz});
+  \coordinate (P3) at ({-\cx+0.3*\sz},{-0.8+0.22*\sz});
+  \coordinate (P4) at ({\cx-0.3*\sz},{-0.8-0.22*\sz});
+  \fill[cMoon,opacity=0.6] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \draw[cAcc!80!cInk,construction] (-0.08,-0.8) -- (P3) -- (P2) -- (P1) -- (P4) -- (0.08,-0.8-0.03);
+  % leads to slip rings
+  \draw[cAcc!80!cInk,construction] (-0.08,-0.8) -- (-0.08,-1.55);
+  \draw[cAcc!80!cInk,construction] (0.08,-0.83) -- (0.08,-2.05);
+  \draw[thin line,fill=cMoon] (0,-1.55) ellipse[x radius=0.32,y radius=0.08];
+  \draw[thin line,fill=cMoon] (0,-2.05) ellipse[x radius=0.32,y radius=0.08];
+  % brushes and load
+  \fill[cInk] (0.32,-1.62) rectangle (0.48,-1.48);
+  \fill[cInk] (0.32,-2.12) rectangle (0.48,-1.98);
+  \draw[circuit] (0.48,-1.55) -- (1.8,-1.55) to[R,l=$R$] (1.8,-2.6) -- (0.9,-2.6) -- (0.9,-2.05) -- (0.48,-2.05);
+  \node[anchor=east] at (-0.35,-1.8) {slip rings};
+  \node[anchor=west] at (0.55,-1.28) {brushes};
+  % rotation and area vector
+  \draw[rotation] (-0.45,1.15) arc[start angle=200,end angle=340,x radius=0.48,y radius=0.14];
+  \node[anchor=east] at (-0.5,1.2) {$\omega$};
+  \draw[moment] (0,0) -- ({-1.2*\sz-0.3*1.2*\cx},{-0.22*1.2*\cx}) node[anchor=north east,inner sep=1pt] {$\A$};
+  \node[anchor=south west,inner sep=1pt] at ($(P1)+(0.05,0.3)$) {coil, $N$ turns};
+\end{tikzpicture}

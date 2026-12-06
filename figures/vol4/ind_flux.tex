@@ -1,0 +1,21 @@
+% ind_flux: flux of a uniform field through a flat loop (Vol IV Ch 11, fig:ind-flux)
+% The loop is a disc of radius 1.1 with unit normal n = (sin t, cos t, 0), t = 35 deg,
+% drawn in an oblique projection (x, y, z) -> (x - 0.32 z, y - 0.22 z).
+% Its edge is c + a (cos s u + sin s w) with u = (cos t, -sin t, 0), w = (0, 0, 1).
+\begin{tikzpicture}
+  \def\t{35}\def\a{1.1}
+  % field lines (uniform B, upwards)
+  \foreach \x in {-2.0,-1.3,-0.6,0.6,1.3,2.0}{\draw[B line=0.85] (\x,-1.5) -- (\x,1.7);}
+  % the loop
+  \fill[cMoon,opacity=0.8] plot[domain=0:360,samples=73,smooth]
+     ({\a*cos(\x)*cos(\t) - 0.32*\a*sin(\x)},{-\a*cos(\x)*sin(\t) - 0.22*\a*sin(\x)});
+  \draw[outline] plot[domain=0:360,samples=73,smooth]
+     ({\a*cos(\x)*cos(\t) - 0.32*\a*sin(\x)},{-\a*cos(\x)*sin(\t) - 0.22*\a*sin(\x)});
+  \draw[B line=0.85] (0,-1.5) -- (0,1.7) node[above,cTeal] {$\B$};
+  % area vector
+  \draw[moment] (0,0) -- ({1.45*sin(\t)},{1.45*cos(\t)}) node[above right=-1pt] {$\A$};
+  \draw[angle arc] (0,0.62) arc[start angle=90,end angle=90-\t,radius=0.62];
+  \node at ({0.82*sin(\t/2)},{0.82*cos(\t/2)}) {$\theta$};
+  \node[anchor=west] at (1.1,-0.85) {area $A$};
+  \node[cTeal,anchor=west,align=left] at (2.2,0.6) {$\Phi_B=BA\cos\theta$};
+\end{tikzpicture}

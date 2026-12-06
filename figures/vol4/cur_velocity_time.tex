@@ -1,0 +1,29 @@
+% cur_velocity_time: the velocity an electron gains from the field, against time
+% (Vol IV Ch 6, fig:cur-velocity-time).
+% Between collisions the field gives every electron the same acceleration a = eE/m
+% (directed against E), so the velocity gained grows as a*s, s = time since the last
+% collision.  A collision randomises the direction of motion, so on average the gain
+% is lost: the gained velocity drops back to zero (the thermal part, random in
+% direction, is left out of this plot).
+% Computed (python3, seed 11): 12 free times drawn from an exponential distribution
+% and rescaled so that their time-average of a*s is exactly a*tau, with tau = 1:
+% average = sum(t_i^2) / (2 sum t_i) = 1.  For memoryless collisions this is the
+% general result: the average gained velocity is a*tau = v_d.
+% Units: time in tau, velocity in a*tau.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=10.5cm, height=4.6cm,
+    xmin=0, xmax=16.2, ymin=0, ymax=4.3,
+    xlabel={time $t$}, ylabel={velocity gained},
+    ytick={1}, yticklabels={$a\tau$}]
+  \addplot[cPrim,thin line] coordinates {(0,0) (0.905,0.905) (0.905,0) (2.139,1.233) (2.139,0)
+    (6.017,3.878) (6.017,0) (6.959,0.942) (6.959,0) (8.025,1.066) (8.025,0) (9.356,1.331)
+    (9.356,0) (9.663,0.307) (9.663,0) (10.741,1.078) (10.741,0) (12.235,1.494) (12.235,0)
+    (14.603,2.368) (14.603,0) (14.752,0.149) (14.752,0) (15.295,0.544) (15.295,0)};
+  \addplot[cFor,construction,dash pattern=on 4pt off 2pt,domain=0:15.4,samples=2] {1};
+  \node[cFor,anchor=south west] at (axis cs:6.4,1.02) {average $=a\tau=v_d$};
+  \node[anchor=west,align=left] (sl) at (axis cs:0.15,3.62) {slope $a=eE/m$};
+  \draw[leader] (sl.east) -- (axis cs:5.0,2.85);
+  \draw[leader] (axis cs:6.017,2.0) -- (axis cs:7.4,2.8)
+    node[anchor=west,inner sep=1pt] {collision: the gain is lost};
+\end{axis}
+\end{tikzpicture}

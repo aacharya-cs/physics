@@ -1,0 +1,17 @@
+% ef_dipole_nonuniform: a dipole in a non-uniform field is pulled into the stronger field
+% (Vol IV Ch 2, fig:ef-dipole-nonuniform).  A point charge +Q at the origin; a dipole lined
+% up with the field, its -q end at 2.6 cm and +q end at 3.6 cm.  Forces scale as 1/r^2:
+% attraction on -q ~ 1/2.6^2 = 0.148, repulsion on +q ~ 1/3.6^2 = 0.0772 (ratio 1.92);
+% drawn 1.15 cm and 0.60 cm.  Net force towards +Q.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \t in {-24,-12,0,12,24} \draw[E line=0.75] (\t:0.25) -- (\t:4.9);
+  \foreach \t in {150,180,210} \draw[E line=0.6] (\t:0.25) -- (\t:1.2);
+  \pic at (0,0) {pos charge};
+  \node[knockout,anchor=north] at (0,-0.2) {$+Q$};
+  \draw[outline] (2.6,0) -- (3.6,0);
+  \pic at (2.6,0) {neg charge}; \pic at (3.6,0) {pos charge};
+  \draw[force] (2.6,0.3) -- ++(-1.15,0) node[knockout,anchor=south,text=cCrim] {pull on $-q$};
+  \draw[force] (3.6,0.3) -- ++(0.60,0) node[knockout,anchor=south west,text=cCrim] {push on $+q$};
+  \node[knockout,anchor=north,align=center] at (3.1,-0.95) {nearer end wins:\\net force towards $+Q$};
+  \draw[moment] (2.75,-0.35) -- (3.45,-0.35) node[anchor=west,inner sep=1pt] {$\vp$};
+\end{tikzpicture}

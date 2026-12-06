@@ -1,0 +1,22 @@
+% ef_disc: a charged disc sliced into rings (Vol IV Ch 2, fig:ef-disc)
+% Disc of radius R = 1.9 cm, seen obliquely, in the plane x = 0; axis along x; P at z = 2.8 cm.
+% The ring of radius r = 1.15 cm and width dr carries dq = sigma (2 pi r) dr
+% and gives an axial field at P by the ring result.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{1.9}\def\z{2.8}\def\rr{1.15}
+  \draw[guide] (-0.9,0) -- (4.6,0);
+  \fill[cAcc!18] (0,0) ellipse[x radius={\persp*\R},y radius=\R];
+  \draw[cAcc,thin line] (0,0) ellipse[x radius={\persp*\R},y radius=\R];
+  \fill[cAcc!70] (0,0) ellipse[x radius={\persp*(\rr+0.09)},y radius={\rr+0.09}];
+  \fill[cAcc!18] (0,0) ellipse[x radius={\persp*(\rr-0.09)},y radius={\rr-0.09}];
+  \draw[dim] (0,0) -- node[pos=0.55,left,text=cSteel,inner sep=1pt] {$r$} (0,\rr);
+  \draw[dim] (0.75,0) -- node[pos=0.8,right,text=cSteel] {$R$} ($(0,0)+(0.75,\R)$);
+  \draw[dimtick] (0,\R) -- (0.85,\R);
+  \draw[leader] ({\persp*\rr*0.7},{-\rr*0.72}) -- (1.2,-1.75) node[anchor=west,cAcc] {ring: $dq=\sigma\,2\pi r\,dr$};
+  \draw[guide] (0,\rr) -- (\z,0); \draw[guide] (0,-\rr) -- (\z,0);
+  \fill[cInk] (\z,0) circle[radius=0.04];
+  \node[anchor=north east,inner sep=3pt] at (\z,0) {$P$};
+  \draw[efield] (\z,0) -- ++(1.0,0) node[anchor=south,inner sep=2pt] {$d\vE$};
+  \draw[dim] (0,-2.35) -- node[below,text=cSteel] {$z$} (\z,-2.35);
+  \draw[dimtick] (\z,-0.1) -- (\z,-2.45);
+\end{tikzpicture}

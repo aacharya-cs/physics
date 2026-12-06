@@ -1,0 +1,26 @@
+% ac_power: instantaneous power when current lags voltage (Vol IV Ch 12, fig:ac-power)
+% v = sin(omega t), i = 0.8 sin(omega t - 60 deg); p = v i = 0.4[cos 60 - cos(2 omega t - 60)]
+% oscillates at twice the frequency about its mean 0.4 cos 60 = 0.2 (= V_rms I_rms cos phi).
+% Where p < 0 (shaded grey) the circuit returns energy to the source.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=0.5cm},
+    bookplot, width=9.4cm, scale only axis, xmin=0, xmax=800, domain=0:720, samples=200,
+    axis x line=middle, xtick={180,360,540}, xticklabels={$\pi$,$2\pi$,$3\pi$},
+    x tick label style={anchor=north west,inner sep=1pt,fill=white}, axis on top,
+    xlabel style={at={(axis cs:800,0)},anchor=north east}]
+\nextgroupplot[height=2.2cm, ymin=-1.2, ymax=1.25, xlabel={$\omega t$}]
+  \addplot[cPlum] {sin(x)};
+  \addplot[cPrim] {0.8*sin(x-60)};
+  \node[cPlum,anchor=south] at (axis cs:90,1.0) {$v$};
+  \node[cPrim,anchor=south west] at (axis cs:150,0.75) {$i$, lagging by $\phi=60^\circ$};
+\nextgroupplot[height=2.2cm, ymin=-0.35, ymax=0.75, xlabel={$\omega t$}, xticklabels={}]
+  \addplot[draw=none,fill=cGrey!45,domain=0:60,samples=30] {sin(x)*0.8*sin(x-60)} \closedcycle;
+  \addplot[draw=none,fill=cGrey!45,domain=180:240,samples=30] {sin(x)*0.8*sin(x-60)} \closedcycle;
+  \addplot[draw=none,fill=cGrey!45,domain=360:420,samples=30] {sin(x)*0.8*sin(x-60)} \closedcycle;
+  \addplot[draw=none,fill=cGrey!45,domain=540:600,samples=30] {sin(x)*0.8*sin(x-60)} \closedcycle;
+  \addplot[cAcc] {sin(x)*0.8*sin(x-60)};
+  \draw[cAcc,thin line,dash pattern=on 4pt off 2pt] (axis cs:0,0.2) -- (axis cs:720,0.2);
+  \node[cAcc,anchor=south west] at (axis cs:722,0.2) {mean};
+  \node[cAcc,anchor=south] at (axis cs:150,0.6) {$p=vi$};
+\end{groupplot}
+\end{tikzpicture}

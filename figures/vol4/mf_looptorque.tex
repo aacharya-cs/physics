@@ -1,0 +1,53 @@
+% mf_looptorque: forces on a rectangular loop in a uniform field (Ch 8, fig:mf-looptorque)
+% Right-handed axes: x to the right (along B), y up (the axis of rotation), z
+% towards the reader, drawn down and to the left.  Loop: vertical sides of
+% length a, horizontal sides of length b along u = (-sin th, 0, cos th); its
+% normal n = (cos th, 0, sin th) makes angle th = 35 deg with B.  Current runs
+% P1 -> P4 -> P3 -> P2 (so that n follows the right-hand rule).
+% Vertical side at +b/2 u carries current down: F = I a (-y) x B x = +IaB z
+% (towards the reader); the other vertical side gets -IaB z.  These two form a
+% couple, torque IabB sin(th) along +y, turning mu towards B.  Top side (current
+% along +u): F = IbB cos(th) y, up; bottom side down; collinear, so no torque.
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.5cm,-0.36cm)}]
+  \def\th{35}
+  \def\a{2.4}
+  \def\b{2.8}
+  \pgfmathsetmacro\ux{-sin(\th)}
+  \pgfmathsetmacro\uz{cos(\th)}
+  \coordinate (P1) at ({-\b/2*\ux},{-\a/2},{-\b/2*\uz});
+  \coordinate (P2) at ({\b/2*\ux},{-\a/2},{\b/2*\uz});
+  \coordinate (P3) at ({\b/2*\ux},{\a/2},{\b/2*\uz});
+  \coordinate (P4) at ({-\b/2*\ux},{\a/2},{-\b/2*\uz});
+  % field lines behind
+  \foreach \yy/\zz in {2.0/-1.5,-2.0/-1.5,0.4/-2.3} \draw[bfield] (-3.0,\yy,\zz) -- (3.6,\yy,\zz);
+  \node[cTeal,anchor=west] at (3.6,2.0,-1.5) {$\B$};
+  % rotation axis
+  \draw[rotation axis] (0,-2.3,0) -- (0,3.2,0);
+  % the loop
+  \fill[cGrey!15] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \draw[cInk,construction] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \draw[current arrow=0.25] (P1) -- (P4);
+  \draw[current arrow=0.25] (P4) -- (P3);
+  \draw[current arrow=0.25] (P3) -- (P2);
+  \draw[current arrow=0.25] (P2) -- (P1);
+  \node[cPrim,anchor=east,inner sep=3pt] at ($(P2)!0.3!(P3)$) {$I$};
+  % normal / magnetic moment, and the angle with B
+  \draw[moment] (0,0,0) -- ({1.7*cos(\th)},0,{1.7*sin(\th)}) node[anchor=north,inner sep=3pt] {$\vmu$};
+  \draw[guide] (0,0,0) -- (2.0,0,0);
+  \draw[angle arc] (0.85,0,0) arc[start angle=0,end angle=-21,radius=0.85];
+  \node at (-10:1.12) {$\theta$};
+  % forces on the vertical sides (a couple)
+  \coordinate (M23) at ($(P2)!0.5!(P3)$);
+  \coordinate (M14) at ($(P1)!0.5!(P4)$);
+  \draw[force] (M23) -- ++(0,0,1.5) node[anchor=north east,inner sep=1pt] {$IaB$};
+  \draw[force] (M14) -- ++(0,0,-1.5) node[anchor=south west,inner sep=1pt] {$IaB$};
+  % forces on the horizontal sides (collinear, cancel)
+  \draw[force] (0,\a/2,0) -- (0,\a/2+0.75,0) node[anchor=west,inner sep=2pt,font=\footnotesize] {$IbB\cos\theta$};
+  \draw[force] (0,-\a/2,0) -- (0,-\a/2-0.75,0) node[anchor=west,inner sep=2pt,font=\footnotesize] {$IbB\cos\theta$};
+  % sense of rotation about the axis
+  \draw[rotation,cInk] (0.55,2.95,0) arc[start angle=-20,end angle=200,x radius=0.55,y radius=0.2];
+  \node[anchor=south,font=\footnotesize,inner sep=1pt] at (0,3.15,0) {turns $\vmu$ towards $\B$};
+  % side labels
+  \node[anchor=west,inner sep=2pt] at ($(P2)!0.3!(P3)$) {$a$};
+  \node[anchor=north,inner sep=2pt] at ($(P1)!0.75!(P2)$) {$b$};
+\end{tikzpicture}

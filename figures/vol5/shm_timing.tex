@@ -1,0 +1,30 @@
+% shm_timing: times in SHM are angles on the reference circle (Vol V Ch 1, fig:shm-timing)
+% Circle of radius A = 1.6 cm; P moves anticlockwise, so its shadow moves towards +x on the lower
+% half and towards -x on the upper half.  The guide at x = A/2 meets the circle at 60 deg and 300 deg.
+% Lower sector (accent): from x = 0 (P at 270 deg) to x = A/2 (P at 300 deg): 30 deg = T/12.
+% Upper sector (teal): from x = A (P at 0 deg) to x = A/2 (P at 60 deg): 60 deg = T/6.
+% The same distance A/2 takes twice as long next to the extreme, where the shadow is slow.
+\begin{tikzpicture}
+  \def\A{1.6}
+  \fill[cAcc!18] (0,0) -- (270:\A) arc[start angle=270,end angle=300,radius=\A] -- cycle;
+  \fill[cTeal!18] (0,0) -- (0:\A) arc[start angle=0,end angle=60,radius=\A] -- cycle;
+  \draw[orbitpath] (0,0) circle[radius=\A];
+  \draw[thin line,cInk,-smallhead] ({-\A-0.4},0) -- ({\A+0.7},0) node[anchor=west] {$x$};
+  \draw[guide] ({\A/2},{-\A-0.25}) -- ({\A/2},{\A+0.25});
+  \foreach \u/\lab in {0/0,0.5/{\tfrac12A},1/A}{
+    \draw[thin line,cInk] ({\u*\A},-0.07) -- ({\u*\A},0.07);}
+  \node[anchor=north east,inner sep=1.5pt] at (0,0) {$0$};
+  \node[anchor=north west,inner sep=1.5pt] at ({\A/2},0) {$\tfrac12A$};
+  \node[anchor=north west,inner sep=1.5pt] at (\A,0) {$A$};
+  \draw[thin line,cSteel] (0,0) -- (270:\A) (0,0) -- (300:\A) (0,0) -- (60:\A);
+  \foreach \a in {0,60,270,300}{\node[dot] at (\a:\A) {};}
+  \draw[angle arc] (0,-0.5) arc[start angle=270,end angle=300,radius=0.5];
+  \draw[leader] (283:0.52) -- (-0.15,-0.8); \node[anchor=east,inner sep=1pt] at (-0.15,-0.8) {$30^\circ$};
+  \draw[angle arc] (0.5,0) arc[start angle=0,end angle=60,radius=0.5];
+  \node[anchor=south west,inner sep=1pt] at (28:0.5) {$60^\circ$};
+  \draw[rotation] (200:{\A+0.25}) arc[start angle=200,end angle=240,radius={\A+0.25}];
+  \node[anchor=north east] at (220:{\A+0.3}) {$\omega$};
+  % annotations
+  \node[anchor=west,align=left,cTeal] at ({\A+0.45},1.05) {$x$: $A\to\tfrac12A$\\ angle $60^\circ$, time $\tfrac16T$};
+  \node[anchor=west,align=left,cAcc] at ({\A+0.45},-1.05) {$x$: $0\to\tfrac12A$\\ angle $30^\circ$, time $\tfrac1{12}T$};
+\end{tikzpicture}

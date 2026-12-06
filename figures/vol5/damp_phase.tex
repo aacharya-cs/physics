@@ -1,0 +1,27 @@
+% damp_phase: phase lag of the displacement behind the driving force (fig:damp-phase)
+% Equation eq:damp-phase: tan delta = (2 beta r/omega0)/(1 - r^2), r = omega_d/omega0, delta from
+% 0 to 180 degrees (atan2, since sin delta > 0), for beta/omega0 = 0.1, 0.25, 0.5, 0.8 as in
+% fig:damp-resonance.  Every curve passes through 90 degrees at r = 1; the lighter the damping,
+% the more abrupt the switch from "in step" to "opposite".  Values at r = 2: 172.4, 161.6,
+% 146.3, 133.2 degrees.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=4.4cm, scale only axis,
+    xmin=0, xmax=2.0, ymin=0, ymax=195, domain=0.001:2, samples=400,
+    xlabel={$\omega_d/\omega_0$}, xlabel style={at={(axis description cs:1,0)},anchor=north west},
+    ylabel={phase lag $\delta$}, ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt},
+    xtick={0,0.5,1,1.5}, ytick={0,90,180}, yticklabels={$0$,$90^\circ$,$180^\circ$}]
+  \addplot[cPrim] {atan2(0.2*x,1-x^2)};
+  \addplot[cTeal] {atan2(0.5*x,1-x^2)};
+  \addplot[cAcc] {atan2(1.0*x,1-x^2)};
+  \addplot[cPlum] {atan2(1.6*x,1-x^2)};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,180);
+  \draw[guide] (axis cs:0,90) -- (axis cs:2,90);
+  \draw[guide] (axis cs:0,180) -- (axis cs:2,180);
+  \node[cPrim,anchor=west] at (axis cs:2.02,180) {$\beta=0.1\,\omega_0$};
+  \node[cTeal,anchor=west] at (axis cs:2.02,163) {$\beta=0.25\,\omega_0$};
+  \node[cAcc,anchor=west] at (axis cs:2.02,146) {$\beta=0.5\,\omega_0$};
+  \node[cPlum,anchor=west] at (axis cs:2.02,129) {$\beta=0.8\,\omega_0$};
+  \node[anchor=west,font=\footnotesize,text=cSteel] at (axis cs:0.05,40) {in step};
+  \node[anchor=south east,font=\footnotesize,text=cSteel] at (axis cs:1.6,181) {opposite};
+\end{axis}
+\end{tikzpicture}

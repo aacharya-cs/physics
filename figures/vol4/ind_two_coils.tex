@@ -1,0 +1,22 @@
+% ind_two_coils: Faraday's ring experiment of 1831 (Vol IV Ch 11, fig:ind-two-coils)
+% An iron ring carries coil A (battery and switch) and coil B (galvanometer G).
+% The coils are not connected; the iron only guides the magnetic flux of A through B.
+\begin{tikzpicture}
+  % iron ring
+  \fill[cRock!45,even odd rule] (0,0) circle[radius=1.35] circle[radius=0.95];
+  \draw[thin line] (0,0) circle[radius=1.35] (0,0) circle[radius=0.95];
+  % coil A on the left (windings across the ring)
+  \foreach \a in {145,152,...,215}{\draw[thin line,cPrim!70!cInk] (\a:0.88) -- (\a:1.42);}
+  \foreach \a in {-35,-28,...,35}{\draw[thin line,cPrim!70!cInk] (\a:0.88) -- (\a:1.42);}
+  \node at (180:0.55) {A}; \node at (0:0.55) {B};
+  % flux in the ring
+  \draw[B line,-] (0,0) circle[radius=1.15];
+  \draw[cTeal,-bookhead,construction] (95:1.15) arc[start angle=95,end angle=80,radius=1.15];
+  \draw[cTeal,-bookhead,construction] (-85:1.15) arc[start angle=-85,end angle=-100,radius=1.15];
+  \node[cTeal,anchor=south] at (0,1.38) {flux in the iron};
+  % circuit of coil A
+  \draw[circuit] (145:1.42) -- (-2.2,0.81) to[battery1,l_=$\emf$] (-3.6,0.81) -- (-3.6,-0.81);
+  \draw[circuit] (-3.6,-0.81) to[nos,l_=switch] (-2.2,-0.81) -- (215:1.42);
+  % circuit of coil B
+  \draw[circuit] (35:1.42) -- (2.4,0.81) to[rmeter,t=G] (2.4,-0.81) -- (-35:1.42);
+\end{tikzpicture}

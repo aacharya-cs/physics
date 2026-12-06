@@ -1,0 +1,38 @@
+% sys_restoring: a block on a spring at x = -A, 0, +A (Vol V Ch 2, fig:sys-restoring)
+% The spring force F = -kx is drawn to scale (length 0.9 cm for |x| = A), above the block, and always
+% points back to the equilibrium position x = 0 (dashed guide).  The displacement x
+% (ink dimension arrow, measured from x = 0) and the force are always opposite.
+% Wall at x = 0 cm of the drawing; equilibrium left face of the block at 3.4 cm; A = 1.1 cm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % horizontal coil spring from (#1,#2) to (#3,#2): leads 0.15 cm, 9 turns
+  \def\hspring(#1,#2,#3){%
+    \pgfmathsetmacro\p{((#3)-(#1)-0.3)/9}%
+    \draw[cInk,thin line] (#1,#2) -- ++(0.15,0)
+      plot[domain=0:18*pi,samples=300,smooth,variable=\t]
+        ({#1+0.15+\p*\t/(2*pi)+0.05*(1-cos(\t r))},{#2+0.17*sin(\t r)})
+      -- (#3,#2);}
+  \def\A{1.1}
+  \foreach \row/\s/\lab/\flab in {0/-1/{$x=-A$}/{$F=+kA$},1/0/{$x=0$}/{$F=0$},2/1/{$x=+A$}/{$F=-kA$}}{
+    \begin{scope}[yshift={-\row*1.75cm}]
+      % wall and floor
+      \path[ground,draw=none] (-0.18,-0.32) rectangle (0,0.62);
+      \draw[outline] (0,-0.32) -- (0,0.62);
+      \fill[ground strip] (0,-0.32) rectangle (6.4,-0.44);
+      \draw[outline] (0,-0.32) -- (6.4,-0.32);
+      \draw[guide] (3.8,-0.42) -- (3.8,0.95);
+      % spring and block (block 0.8 wide, its centre at 3.8 + s*A)
+      \pgfmathsetmacro\xc{3.8+\s*\A}
+      \hspring(0,0,{\xc-0.4})
+      \draw[body] ({\xc-0.4},-0.32) rectangle ({\xc+0.4},0.32);
+      \node[anchor=west] at (6.6,0.14) {\lab};
+      \node[anchor=west,text=cCrim] at (6.6,-0.30) {\flab};
+    \end{scope}
+  }
+  % row 0: x = -A, force to the right
+  \draw[dim,{}-{smallhead},cInk] (3.8,0.82) -- (3.8-\A,0.82) node[anchor=south,pos=0.5] {$x$};
+  \draw[force] (3.8-\A,0.5) -- ++(0.9,0);
+  % row 2: x = +A, force to the left
+  \draw[dim,{}-{smallhead},cInk] (3.8,0.82-3.5) -- (3.8+\A,0.82-3.5) node[anchor=south,pos=0.5] {$x$};
+  \draw[force] (3.8+\A,0.5-3.5) -- ++(-0.9,0);
+  \node[anchor=north,text=cSteel,font=\footnotesize] at (3.8,-4.0) {equilibrium};
+\end{tikzpicture}

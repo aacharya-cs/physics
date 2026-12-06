@@ -1,0 +1,19 @@
+% ef_dipole_plot: how good is the far-field dipole formula? (Vol IV Ch 2, fig:ef-dipole-plot)
+% Ratio of the exact field to the ideal-dipole formula, against distance in units of a:
+%   axis:    E/(2p/4 pi eps0 z^3) = 1/(1 - (a/z)^2)^2        (from above)
+%   equator: E/(p/4 pi eps0 y^3)  = 1/(1 + (a/y)^2)^(3/2)    (from below)
+% At 10a: axis 1.020, equator 0.985 (errors of 2 and 1.5 percent).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.2cm, height=5.0cm,
+    xmin=0, xmax=10.5, ymin=0, ymax=2.1,
+    xtick={1,2,4,6,8,10}, ytick={0,1,2},
+    xlabel={distance from the centre, in units of $a$},
+    ylabel={exact $\div$ far-field formula},
+    ylabel style={at={(axis description cs:-0.06,0.5)}}]
+  \addplot[guide,domain=0:10.3,samples=2] {1};
+  \addplot[cAcc,domain=1.8:10.3,samples=150] {1/(1-1/x^2)^2};
+  \addplot[cPrim,domain=0:10.3,samples=150] {1/(1+1/x^2)^1.5};
+  \node[cAcc,anchor=west] at (axis cs:2.2,1.75) {on the axis};
+  \node[cPrim,anchor=west] at (axis cs:2.6,0.55) {on the equator};
+\end{axis}
+\end{tikzpicture}

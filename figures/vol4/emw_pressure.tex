@@ -1,0 +1,24 @@
+% emw_pressure: momentum delivered by light (Vol IV Ch 13, fig:emw-pressure)
+% (a) Absorbed: energy U arrives carrying momentum U/c, all given to the surface.
+% (b) Reflected (normal incidence): U/c arrives and U/c leaves the other way, so the surface
+%     receives 2U/c; the radiation pressure on a perfect mirror is twice that on an absorber.
+\begin{tikzpicture}
+% (a)
+\begin{scope}
+  \fill[cInk!75] (1.6,-0.9) rectangle (1.85,0.9);
+  \draw[photon,-smallhead] (-0.6,0) -- (1.55,0);
+  \node[anchor=south] at (0.4,0.15) {$U$, momentum $U/c$};
+  \draw[force] (1.95,0) -- (2.75,0) node[anchor=west] {$U/c$};
+  \node[anchor=north] at (0.9,-1.05) {(a) absorbed: $P_{\text{rad}}=\Inten/c$};
+\end{scope}
+% (b)
+\begin{scope}[shift={(5.6,0)}]
+  \fill[conductor] (1.6,-0.9) rectangle (1.85,0.9);
+  \draw[photon,-smallhead] (-0.6,0.25) -- (1.55,0.25);
+  \draw[photon,-smallhead] (1.55,-0.25) -- (-0.6,-0.25);
+  \node[anchor=south] at (0.4,0.4) {in: $U/c$};
+  \node[anchor=north] at (0.4,-0.4) {out: $U/c$ back};
+  \draw[force] (1.95,0) -- (3.55,0) node[anchor=west] {$2U/c$};
+  \node[anchor=north] at (1.2,-1.05) {(b) reflected: $P_{\text{rad}}=2\Inten/c$};
+\end{scope}
+\end{tikzpicture}

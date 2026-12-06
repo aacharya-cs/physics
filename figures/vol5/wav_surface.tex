@@ -1,0 +1,49 @@
+% wav_surface: y(x,t) mapped on the (x,t) plane; snapshot and history as cuts (Vol V Ch 4, fig:wav-surface)
+% y = A sin(kx - omega t) with k = omega = 1 (so v = 1), 0 <= x <= 4 pi, 0 <= t <= 2 pi.
+% One unit (one radian of x or of t) is drawn as \u = 0.6366 cm, so 4 pi -> 8 cm and 2 pi -> 4 cm,
+% and the crest lines x - t = pi/2 + 2 pi n run at 45 degrees (slope dt/dx = 1/v).
+% Troughs: x - t = 3 pi/2 + 2 pi n (dashed).
+% Snapshot cut at t0 = 0.8 (primary), drawn below as y(x, t0) = sin(x - 0.8).
+% History cut at x0 = 9.0 (teal), drawn at the right as y(x0, t) = sin(9.0 - t), with t upwards.
+% Consistency: the history's crest is at t = 9.0 - 5 pi/2 = 1.146, where the n = 1 crest line meets x = x0;
+% the snapshot's crests are at x = 0.8 + pi/2 = 2.371 and 0.8 + 5 pi/2 = 8.654.
+\begin{tikzpicture}[bookfigure]
+\def\u{0.6366}
+\def\amp{0.55}
+% ---- main panel: the (x,t) plane
+\begin{scope}
+  \clip (0,0) rectangle ({4*pi*\u},{2*pi*\u});
+  \foreach \n in {-1,0,1} {
+    \draw[thin line,cInk] ({(pi/2+2*pi*\n)*\u},0) -- ++({2*pi*\u},{2*pi*\u});
+    \draw[guide] ({(3*pi/2+2*pi*\n)*\u},0) -- ++({2*pi*\u},{2*pi*\u});
+  }
+\end{scope}
+\draw[thin line,cGrey] (0,0) rectangle ({4*pi*\u},{2*pi*\u});
+\draw[thin line,-smallhead] (0,0) -- ({4*pi*\u+0.5},0) node[anchor=west] {$x$};
+\draw[thin line,-smallhead] (0,0) -- (0,{2*pi*\u+0.5}) node[anchor=south] {$t$};
+% labels on one crest and one trough line
+\path ({(pi/2+2.2)*\u},{2.2*\u}) node[knockout,rotate=45,font=\footnotesize] {crest};
+\path ({(3*pi/2+3.6)*\u},{3.6*\u}) node[knockout,rotate=45,font=\footnotesize,text=cGrey] {trough};
+% the two cuts
+\draw[curve,cPrim] (0,{0.8*\u}) -- ({4*pi*\u},{0.8*\u});
+\draw[curve,cTeal] ({9.0*\u},0) -- ({9.0*\u},{2*pi*\u});
+\node[point mass] at ({9.0*\u},{0.8*\u}) {};
+\node[anchor=east,cPrim] at (-0.05,{0.8*\u}) {$t_0$};
+\node[anchor=north west,cTeal] at ({9.0*\u+0.03},-0.02) {$x_0$};
+% ---- bottom panel: the snapshot y(x, t0)
+\begin{scope}[yshift=-1.55cm]
+  \draw[thin line,cGrey] (0,0) -- ({4*pi*\u},0);
+  \draw[curve,cPrim,domain=0:12.566,samples=120,smooth] plot ({\x*\u},{\amp*sin(deg(\x-0.8))});
+  \draw[guide] ({9.0*\u},{1.55}) -- ({9.0*\u},{\amp*sin(deg(9.0-0.8))});
+  \node[point mass] at ({9.0*\u},{\amp*sin(deg(9.0-0.8))}) {};
+  \node[anchor=north,cPrim] at ({2*pi*\u},{-\amp-0.08}) {snapshot $y(x,t_0)$: its slope is $\partial y/\partial x$};
+\end{scope}
+% ---- right panel: the history y(x0, t), t upwards, y to the right
+\begin{scope}[xshift={4*pi*\u cm+1.75cm}]
+  \draw[thin line,cGrey] (0,0) -- (0,{2*pi*\u});
+  \draw[curve,cTeal,domain=0:6.283,samples=80,smooth] plot ({\amp*sin(deg(9.0-\x))},{\x*\u});
+  \draw[guide] (-1.75,{0.8*\u}) -- ({\amp*sin(deg(9.0-0.8))},{0.8*\u});
+  \node[point mass] at ({\amp*sin(deg(9.0-0.8))},{0.8*\u}) {};
+  \node[anchor=south,cTeal,align=center] at (0,{2*pi*\u+0.12}) {history $y(x_0,t)$:\\ its slope is $\partial y/\partial t$};
+\end{scope}
+\end{tikzpicture}

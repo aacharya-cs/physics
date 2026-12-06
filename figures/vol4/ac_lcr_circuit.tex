@@ -1,0 +1,12 @@
+% ac_lcr_circuit: the series LCR circuit (Vol IV Ch 12, fig:ac-lcr-circuit)
+% One current i flows through every element; the source voltage is the sum of the
+% instantaneous voltages v_R + v_L + v_C.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[sV,l={$v=V_0\sin\omega t$}] (0,2.2) -- (0.4,2.2)
+     to[R,l=$R$] (2.0,2.2) to[L,l=$L$] (3.6,2.2) to[C,l=$C$] (5.2,2.2) -- (5.2,0) -- (0,0);
+  \draw[current arrow] (3.2,0) -- (2.2,0);
+  \node[cPrim,anchor=north] at (2.7,-0.05) {$i$};
+  \foreach \a/\b/\l in {0.4/2.0/v_R,2.0/3.6/v_L,3.6/5.2/v_C}{
+    \draw[dim,cPlum] (\a+0.1,1.75) -- (\b-0.1,1.75);
+    \node[cPlum,anchor=north] at ({(\a+\b)/2},1.72) {$\l$};}
+\end{tikzpicture}

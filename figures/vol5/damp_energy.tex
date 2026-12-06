@@ -1,0 +1,27 @@
+% damp_energy: amplitude and energy of a lightly damped oscillator (fig:damp-energy)
+% Released from rest at x = A0:  x = A0 e^{-beta t}(cos w't + (beta/w') sin w't),
+% v = -(w0^2/w') A0 e^{-beta t} sin w't, with w0 = 1, beta = b/2m = 0.06, w' = sqrt(1-beta^2).
+% Exact energy E/E0 = (x^2 + v^2/w0^2)/A0^2 (accent: it is lost through the damping force,
+% fastest where v is greatest, not at all at the turning points, hence the steps),
+% compared with the smooth e^{-bt/m} = e^{-2 beta t} (plum, dashed) and the amplitude
+% envelope e^{-bt/2m} (ink, dashed).  Half-times: amplitude ln2/beta = 11.55, energy 5.78.
+\begin{tikzpicture}
+\pgfmathsetmacro\be{0.06}
+\pgfmathsetmacro\wp{sqrt(1-\be*\be)}
+\begin{axis}[bookplot, width=10.5cm, height=4.0cm, scale only axis,
+    xmin=0, xmax=40, ymin=0, ymax=1.12, domain=0:38, samples=500,
+    xlabel={$t$}, xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ytick={0.5,1}, yticklabels={$\tfrac12$,$1$},
+    xtick={5.78,11.55}, xticklabels={$\dfrac{m\ln2}{b}$,$\dfrac{2m\ln2}{b}$},
+    xticklabel style={font=\footnotesize}]
+  \addplot[cInk,thin line,dash pattern=on 4pt off 2pt] {exp(-\be*x)};
+  \addplot[cPlum,thin line,dash pattern=on 4pt off 2pt] {exp(-2*\be*x)};
+  \addplot[cAcc] {exp(-2*\be*x)*((cos(deg(\wp*x))+\be/\wp*sin(deg(\wp*x)))^2+(sin(deg(\wp*x))/\wp)^2)};
+  \draw[guide] (axis cs:0,0.5) -- (axis cs:11.55,0.5);
+  \draw[guide] (axis cs:5.78,0) -- (axis cs:5.78,0.5);
+  \draw[guide] (axis cs:11.55,0) -- (axis cs:11.55,0.5);
+  \node[anchor=south west] at (axis cs:19,0.37) {amplitude $A/A_0=e^{-\beta t}$};
+  \node[cPlum] at (axis cs:15.5,0.31) {$e^{-bt/m}$};
+  \node[cAcc,knockout,anchor=south west] at (axis cs:1.2,0.06) {energy $E/E_0$};
+\end{axis}
+\end{tikzpicture}

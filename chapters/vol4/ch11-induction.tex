@@ -1,0 +1,1480 @@
+\partdivider{D}{Electromagnetic Induction and Waves}{A changing magnetic field makes an electric field and a changing electric field makes a magnetic one, and from that pair come the generator, the transformer, the alternating current of every mains socket, and light itself.}{\chref{ch:induction} Electromagnetic Induction\\[1.2mm]
+\chref{ch:ac} Alternating Current\\[1.2mm]
+\chref{ch:emwaves} Electromagnetic Waves}
+
+\ncertchapter{11}{Electromagnetic Induction}\chlabel{ch:induction}
+
+Parts A to C dealt with fields that do not change in time. Part D lets them change, and it starts from a question
+left open in Part C.
+
+In 1820 Hans Christian Oersted saw a compass needle swing when a current flowed in a nearby wire:
+electric currents make magnetic fields. That discovery is the foundation of \chsref{ch:magforce}{ch:magsources}.
+It raised an obvious question, and for eleven years nobody could answer it. If a current makes a magnetic
+field, can a magnetic field make a current? Many people put strong magnets next to coils of wire and
+saw nothing. Michael Faraday found the answer in 1831, and it was not the one anyone expected. A steady
+magnetic field makes no current at all. A \emph{changing} one does.
+
+That single observation is behind almost all the electrical power in the world. Every power station
+turns a coil in a magnetic field (or a magnet inside a coil) and collects the current that the changing
+field drives. Every transformer, every induction cooker, every electric guitar pickup, every card reader
+and every wireless phone charger works by the same effect. This chapter is about that effect, which is
+called \emph{electromagnetic induction}.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+It starts from Faraday's experiments and extracts from them one law: the emf round a loop equals the
+rate at which the magnetic flux through it falls. Flux is the idea of \chref{ch:toolkit}
+(Section~\ref{sec:fields}), applied to the magnetic field of \chref{ch:magsources}; the emf is the
+quantity of \chref{ch:current}. Lenz's law then fixes the direction, and turns out to be energy
+conservation (\chref{ch:energy}) in disguise. For a moving conductor the law is \emph{derived}, from the
+magnetic force on moving charges of \chref{ch:magforce}. For a fixed loop in a changing field it is not,
+and it forces a new idea: a changing magnetic field creates an electric field, of a kind
+electrostatics never met. The chapter then turns the law on a coil's own current (self-inductance),
+on a pair of coils (mutual inductance), and on circuits, where it adds an inductor to the resistor and
+capacitor of \chref{ch:circuits}. Its growth and decay of current are solved with the first-order
+equations of Section~\ref{sec:explog}. It ends with the generator, which hands over to alternating
+current in \chref{ch:ac}.
+\end{motivbox}
+
+One limit applies throughout. The fields are taken to change slowly enough that the time light takes to
+cross the circuit is negligible (the \emph{quasi-static} approximation). Light crosses a circuit a metre
+across in about \SI{3}{ns}, so the approximation needs changes that take much longer than that: it covers
+mains power, audio and most electronics, though not aerials and the fastest circuits. When it fails, the changing fields detach from their sources and travel as waves, which is
+the subject of \chref{ch:emwaves}.
+
+\section{Faraday's Experiments}\label{sec:ind-experiments}
+
+Faraday's notebooks record a sequence of experiments, each simple enough to repeat with a magnet, a coil
+and a sensitive current meter (a galvanometer, \chref{ch:magforce}). They are worth following one at a
+time, because each rules out a tempting wrong idea about what causes the current.
+
+\smallskip
+\textbf{A magnet and a coil.} Join a coil to a galvanometer and push the north pole of a bar magnet
+towards it (Figure~\ref{fig:ind-magnet-coil}a). The needle kicks. Hold the magnet still, even deep inside
+the coil, and the needle returns to zero (b). Pull the magnet out and the needle kicks the other way (c).
+Push faster and the kick is larger; push the south pole in instead and every deflection reverses.
+Holding the magnet still and moving the coil gives exactly the same results. So the current depends
+on \emph{relative motion}, on its direction, and on its speed, and not at all on how strong the field at the
+coil happens to be at a given instant.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_magnet_coil}
+\figcaption{fig:ind-magnet-coil}{A magnet and a coil. Current flows only while the magnet moves; its
+direction reverses when the motion reverses, and a stationary magnet, however strong, gives nothing.
+What matters is change, not field.}
+\end{figure}
+
+\textbf{Two coils and no motion.} Faraday's first success, on 29 August 1831, used no magnet at all. He
+wound two separate coils on an iron ring (Figure~\ref{fig:ind-two-coils}): coil A joined to a battery
+through a switch, coil B to a galvanometer. The two circuits share no wire. Closing the switch made the
+galvanometer kick and settle back to zero; while the current in A was steady nothing happened; opening
+the switch gave a kick the other way. Figure~\ref{fig:ind-two-coils-graph} shows the record. Nothing
+moves here. The magnetic field of coil A, guided round the ring by the iron, simply \emph{grows} through
+coil B when A is switched on and \emph{dies away} when it is switched off.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_two_coils}
+\figcaption{fig:ind-two-coils}{Faraday's ring. Coil A is driven by a cell; coil B, wound on the same iron
+ring, is joined only to a galvanometer. The iron carries the magnetic field of A through B, but no charge
+can pass from one circuit to the other.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_two_coils_graph}
+\figcaption{fig:ind-two-coils-graph}{What the galvanometer in coil B records. The emf in B appears only
+while the current in A is changing: a kick one way as A switches on, nothing while A is steady (however
+large its field), and a kick the other way as A switches off.}
+\end{figure}
+
+\textbf{What the experiments have in common.} In the first experiment the field through the coil changes
+because the magnet moves; in the second it changes because the current that makes it changes. Faraday
+found two further ways to get a current: changing the area of a circuit in a fixed field (a sliding wire,
+Section~\ref{sec:motional}), and turning a coil so that it faces the field at a changing angle (the
+generator, Section~\ref{sec:generator}). In every case the galvanometer responds to how fast the
+\emph{amount of field passing through the circuit} is changing. That amount needs a precise definition,
+which is the next step.
+
+\section{Magnetic Flux and Faraday's Law}\label{sec:faraday}
+
+\subsection*{Magnetic flux}
+
+The idea of the flux of a vector field through a surface was set up in Section~\ref{sec:fields}: tile the
+surface with small area vectors $d\A$ (each perpendicular to its patch, with magnitude equal to the patch's
+area) and add up $\B\cdot d\A$. It counts how much field passes \emph{through} the surface, so a field
+skimming along the surface contributes nothing.
+
+\begin{defbox}{Magnetic flux}
+The \emph{magnetic flux} through a surface $S$ is
+\[
+\Phi_B=\int_S \B\cdot d\A .
+\]
+For a flat loop of area $A$ in a uniform field $\B$ whose direction makes an angle $\theta$ with the area
+vector $\A$ (Figure~\ref{fig:ind-flux}), this is
+\[
+\Phi_B=\B\cdot\A=BA\cos\theta .
+\]
+Flux is a scalar. Its SI unit is the \emph{weber}, $\SI{1}{\weber}=\SI{1}{\tesla\metre\squared}$. If a coil has
+$N$ turns that each enclose the same flux $\Phi_B$, the total $N\Phi_B$ is called the \emph{flux linkage}.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_flux}
+\figcaption{fig:ind-flux}{The flux of a uniform field through a flat loop. Only the component of $\B$ along
+the area vector passes through the loop, so $\Phi_B=BA\cos\theta$: largest when the loop faces the field
+($\theta=0$), zero when the field skims along it ($\theta=90^\circ$).}
+\end{figure}
+
+Two points need care. First, the area vector of a loop has two possible directions; the choice is tied to a
+sense of going round the loop by the right-hand rule (curl the fingers along the chosen sense, and the
+thumb gives $\A$). That pairing is what lets the sign of the flux be connected to the direction of the emf.
+Second, which surface? A loop of wire bounds many surfaces, flat ones and bulging ones. Because magnetic
+field lines never begin or end (Gauss's law for magnetism, Section~\ref{sec:gauss-magnetism}), every line
+that crosses one of these surfaces must cross every other, so the flux depends only on the loop and not
+on the surface chosen. ``The flux through a loop'' therefore makes sense.
+
+\subsection*{Faraday's law}
+
+Faraday's experiments, made quantitative by measuring the induced emf for known rates of change, give one
+law.
+
+\begin{keybox}{Faraday's law of induction}
+The emf induced round a closed loop equals minus the rate of change of the magnetic flux through it:
+\[
+\emf=-\frac{d\Phi_B}{dt}.
+\]
+For a coil of $N$ turns, each linking the same flux, the turns are in series and their emfs add:
+\[
+\emf=-N\frac{d\Phi_B}{dt}.
+\]
+The sign is fixed by the right-hand rule: $\emf$ is counted positive in the sense round the loop that is
+paired with the direction of $\A$. Its meaning is spelled out by Lenz's law (Section~\ref{sec:lenz}).
+\end{keybox}
+
+Check the units: a weber per second is $\si{\tesla\metre\squared\per\second}$, and since a tesla is
+$\si{\newton\per(\ampere\metre)}$ (from $F=I\ell B$, \chref{ch:magforce}), this is
+$\si{\newton\metre\per(\ampere\second)}=\si{\joule\per\coulomb}=\si{\volt}$, as an emf must be.
+
+At this stage Faraday's law is \emph{stated from experiment}, not derived. For a moving conductor it
+will be derived from the magnetic force (Section~\ref{sec:motional}); for a stationary loop in a changing
+field no derivation from earlier laws is possible, because it is a new law of nature
+(Section~\ref{sec:induced-efield}). Recall what an emf is (\chref{ch:current},
+Section~\ref{sec:emf}): the work done per unit charge by a non-electrostatic agency in taking a charge once
+round the circuit. Here the agency is the changing magnetic field. If the loop has resistance $R$, the
+induced current is $I=\emf/R$; but the emf is there whether or not a current flows, even in an open loop or
+a loop of insulating material.
+
+\inwords{A steady magnetic field, however strong, induces nothing. The emf measures how fast the flux
+changes, and the flux can change in three ways, because $\Phi_B=BA\cos\theta$: change $B$ (Faraday's
+ring, a moving magnet), change $A$ (a sliding rod), or change $\theta$ (a rotating coil).}
+
+\begin{trapbox}{Flux and rate of change of flux are different things}
+A large flux does not mean a large emf. In Figure~\ref{fig:ind-generator-emf} the emf of a rotating coil is
+largest at the instants the flux through it is zero, and zero when the flux is largest. Look at the slope
+of $\Phi_B(t)$, not its height.
+\end{trapbox}
+
+\begin{exbox}{A coil in a growing field}\label{ex:ind-coil-growing}
+A flat coil of $200$ turns, each a square of side \SI{10}{cm}, lies with its plane perpendicular to a uniform
+magnetic field. The field rises steadily from zero to \SI{0.50}{T} in \SI{0.10}{s}. The coil's ends are joined
+through a resistor so that the whole circuit has resistance \SI{20}{\ohm}. Find the emf, the current and the
+charge that passes.
+
+\emph{Flux.} The area of one turn is $A=(0.10)^2=\SI{0.010}{m^2}$, and $\theta=0$, so each turn's flux rises from
+$0$ to $BA=\SI{5.0e-3}{\weber}$.
+
+\emph{Emf.} The rate is steady, so $d\Phi_B/dt=\SI{5.0e-3}{\weber}/\SI{0.10}{s}=\SI{0.050}{\weber\per\second}$, and
+$|\emf|=N\,d\Phi_B/dt=200\times0.050=\SI{10}{V}$.
+
+\emph{Current and charge.} $I=\emf/R=\SI{0.50}{A}$ for \SI{0.10}{s}, so the charge is $Q=\SI{0.050}{C}$.
+
+\emph{Check.} If the field had risen in \SI{0.010}{s} instead, the emf and current would be ten times larger
+but would last a tenth as long: the same charge. The next example shows that this is no accident.
+\end{exbox}
+
+\begin{derivbox}{The charge driven by a flux change does not depend on how fast it happens}
+Let the flux through each of the $N$ turns of a coil of total resistance $R$ change from $\Phi_1$ to
+$\Phi_2$ in any manner. At each instant $I=\emf/R=-(N/R)\,d\Phi_B/dt$. The charge that passes is
+\[
+Q=\int I\,dt=-\frac{N}{R}\int\frac{d\Phi_B}{dt}\,dt=-\frac{N}{R}\left(\Phi_2-\Phi_1\right),
+\qquad |Q|=\frac{N\,|\Delta\Phi_B|}{R}.
+\]
+The duration has cancelled. (The coil's own inductance, Section~\ref{sec:self-inductance}, does not alter
+this, since its current is zero at the start and at the end.)
+\end{derivbox}
+
+\begin{exbox}{Measuring a field with a flip coil}\label{ex:ind-flip-coil}
+A small search coil of $50$ turns and area \SI{2.0}{cm^2} sits with its plane perpendicular to an unknown
+uniform field. It is joined to a charge-measuring meter (a ballistic galvanometer), the whole circuit having
+resistance \SI{25}{\ohm}. The coil is quickly turned over through $180^\circ$, and the meter records
+\SI{4.0}{\micro\coulomb}. Find $B$.
+
+Turning the coil over reverses its flux, from $+BA$ to $-BA$, so $|\Delta\Phi_B|=2BA$. Then
+$Q=2NBA/R$ and
+\[
+B=\frac{QR}{2NA}=\frac{(4.0\times10^{-6})(25)}{2(50)(2.0\times10^{-4})}=\SI{5.0e-3}{T}.
+\]
+Because the charge does not depend on how fast the coil is turned, a hand flip is good enough. This is how
+fields were measured before the Hall probe.
+\end{exbox}
+
+\section{Lenz's Law}\label{sec:lenz}
+
+Faraday's law has a minus sign, and the sign carries physics. Heinrich Lenz stated it in words in 1834.
+
+\begin{keybox}{Lenz's law}
+The induced current flows in the direction that \emph{opposes the change} in flux that produces it. When
+the flux through a loop is growing, the induced current makes a field through the loop opposite to the
+existing one; when the flux is falling, the induced current makes a field in the same direction, trying to
+keep it up.
+\end{keybox}
+
+Figure~\ref{fig:ind-lenz} applies it to a magnet and a single loop. As the north pole approaches (a), the
+flux through the loop towards the right grows; the induced current makes the loop a small magnet whose
+moment $\vmu$ points back at the magnet, so the near face of the loop is a north pole and it repels the
+approaching north pole. As the magnet is pulled away (b), the flux falls; the induced current reverses, the
+near face becomes a south pole, and it attracts the retreating magnet. Either way, the loop pushes against
+the motion.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_lenz}
+\figcaption{fig:ind-lenz}{Lenz's law for a magnet and a loop, seen in section ($\odot$ current out of the
+page, $\otimes$ into it). The induced current always makes the loop push back against the motion of the
+magnet: it repels an approaching pole (a) and attracts a retreating one (b).}
+\end{figure}
+
+\subsection*{Why it must be so: energy conservation}
+
+Suppose the induced current went the other way, so that the loop's near face became a south pole as the
+north pole approached. The loop would then \emph{attract} the magnet, which would speed up, which would
+increase the rate of change of flux, which would increase the current and the attraction. A tiny nudge
+would make the magnet accelerate into the coil while the current heated the wire: kinetic energy and heat
+from nothing. Energy conservation (\chref{ch:energy}) forbids this. Since the induced current must exert
+some force, it must be a force that opposes the motion, so that whoever moves the magnet does work against
+it, and that work is what appears as heat in the coil. Lenz's law is therefore not an extra law but a
+consequence of energy conservation; the minus sign in Faraday's law is its mathematical form.
+
+\begin{methodbox}{Finding the direction of an induced current}
+\begin{enumerate}[nosep,leftmargin=*]
+\item Find the direction of the existing field through the loop.
+\item Decide whether the flux through the loop is increasing or decreasing.
+\item The induced field inside the loop is opposite to the existing field if the flux is increasing, along
+it if decreasing.
+\item Use the right-hand rule for a loop (thumb along the induced field inside, fingers curl along the
+current) to read off the current's direction.
+\item Check: the force on the loop, or on the magnet, should oppose the relative motion.
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{A loop beside a wire whose current is growing}\label{ex:ind-wire-loop}
+A long straight wire carries an upward current $I$ that is increasing. A rectangular loop lies in the same
+plane, to the right of the wire (Figure~\ref{fig:ind-wire-loop}). Find the direction of the induced current
+and of the net force on the loop.
+
+\emph{Field.} By the right-hand rule for a straight wire (\chref{ch:magsources}), an upward current makes a
+field into the page on its right, falling off as $1/r$.
+
+\emph{Change.} $I$ grows, so the inward flux through the loop grows.
+
+\emph{Induced current.} It must make an outward field inside the loop, so it is anticlockwise.
+
+\emph{Force.} The near side of the loop now carries a downward current, antiparallel to the wire's, and is
+repelled; the far side carries an upward current and is attracted (Section~\ref{sec:parallel-wires}). The near
+side is in the stronger field, so the repulsion wins: the loop is pushed away from the wire, out of the
+region of growing field. This is Lenz's law seen as a force: the loop moves so as to reduce the flux change.
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_wire_loop}
+\figcaption{fig:ind-wire-loop}{A loop beside a long wire whose current is growing. The growing inward flux
+drives an anticlockwise induced current $i$; the near side, carrying current opposite to the wire's and
+sitting in the stronger field, is repelled more strongly than the far side is attracted.}
+\end{figure}
+
+\subsection*{Two demonstrations}
+
+\textbf{A magnet falling through a copper tube.} Drop a strong magnet down a vertical copper tube and it
+takes several seconds to emerge, drifting down at a steady slow speed; an unmagnetised piece of iron the
+same size falls through in a fraction of a second. Copper is not magnetic. Think of the tube as a stack of
+rings (Figure~\ref{fig:ind-tube}). Below the falling magnet the flux through each ring is growing, and the
+induced current makes the ring repel the magnet's lower pole; above it the flux is falling, and the induced
+current makes the ring attract the upper pole. Both forces point up. The faster the magnet falls, the larger
+the rate of change of flux and the larger the drag, so the magnet quickly reaches a terminal speed at which the drag equals
+its weight, exactly as a rod reaches terminal speed on rails (Section~\ref{sec:motional}). The magnet's lost
+gravitational potential energy goes into heating the tube.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_tube}
+\figcaption{fig:ind-tube}{A magnet falling through a copper tube, in section. The induced currents in the
+rings of copper below and above the magnet both push it up. The drag grows with speed until it balances the
+weight, so the magnet falls slowly at a steady speed.}
+\end{figure}
+
+\textbf{Thomson's jumping ring.} Stand a coil on a bench with an iron core sticking up out of it, and put an
+aluminium ring loosely over the core (Figure~\ref{fig:ind-ring}). When the coil is switched on the ring leaps
+up, sometimes to the ceiling. As the coil's current rises, the flux through the ring grows, and the ring's
+induced current is opposite in direction to the coil's current. Antiparallel currents repel, so the ring is
+thrown off. (On AC the ring is pushed up continually and can be made to hover. If the ring had resistance but no
+inductance, its current would be a quarter of a cycle out of step with the coil's, repelled half the time
+and attracted half the time, with no net force. The ring's own inductance delays its current further,
+towards half a cycle, where the two currents are always opposite, so on average the ring is repelled.
+The phase language is that of \chref{ch:ac}.) A ring
+with a cut in it does not move: the emf is still induced, but no current can flow.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_ring}
+\figcaption{fig:ind-ring}{Thomson's jumping ring, in section. While the coil's current rises, the current
+induced in the ring circulates the opposite way, and opposite currents repel. A split ring feels the emf but
+carries no current and stays put.}
+\end{figure}
+
+\begin{trapbox}{Lenz's law opposes the change, not the field}
+The induced field does not always oppose the existing field. It opposes the \emph{change}: when the flux is
+falling, the induced field points the same way as the existing one. In Figure~\ref{fig:ind-lenz}b the loop's
+induced moment points along the magnet's field. Decide first whether the flux is increasing or decreasing.
+\end{trapbox}
+
+\section{Motional EMF}\label{sec:motional}
+
+When a conductor moves through a magnetic field, Faraday's law need not be taken on trust: the emf can be
+traced to the magnetic force on the charges inside the conductor, which is already known from
+\chref{ch:magforce}. Doing so shows where the emf comes from, and it gives a second way to compute it that is
+often quicker than finding the flux.
+
+\begin{derivbox}{The emf of a rod moving through a field}
+A straight rod of length $\ell$ moves with velocity $\vv$ perpendicular to its length through a uniform field
+$\B$ that is perpendicular to both (Figure~\ref{fig:ind-rod-force}).
+\stepn{1} Each free charge $q$ in the rod moves with the rod, so it feels the magnetic force
+$q\vv\times\B$ (Section~\ref{sec:lorentz}), of size $qvB$, directed along the rod.
+\stepn{2} Charge therefore drifts along the rod: positive charge collects at one end and negative at the
+other. The separated charges set up an electric field $\vE$ inside the rod, opposing further drift.
+\stepn{3} Drift stops when the two forces balance, $qE=qvB$, so $E=vB$. The rod is then like a battery on
+open circuit: the potential difference between its ends is $E\ell=vB\ell$.
+\stepn{4} The emf is the work per unit charge done by the non-electrostatic force (here the magnetic one) in
+carrying a charge from one end to the other: $\emf=(qvB)\ell/q$. So
+\[
+\emf=B\ell v ,
+\]
+and in general, for any orientation, $\emf=\int(\vv\times\B)\cdot d\vl$ along the conductor.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_rod_force}
+\figcaption{fig:ind-rod-force}{Where motional emf comes from. The magnetic force $q\vv\times\B$ pushes positive
+carriers to the top of the moving rod; the separated charge sets up a field $\vE$ that stops further drift when
+$qE=qvB$. The rod is then a source of emf $B\ell v$ with its top as the positive terminal.}
+\end{figure}
+
+The three vectors matter. If the rod moves along its own length, or parallel to $\B$, then $\vv\times\B$ is
+either zero or perpendicular to the rod, and there is no emf. The general rule is that the emf is $B\ell v$
+times the product of the sines of the relevant angles; in practice, use the component of $\vv$ perpendicular
+to both the rod and $\B$.
+
+\subsection*{A rod on rails: current, force and energy}
+
+Now let the rod slide on two parallel conducting rails joined at one end by a resistor $R$
+(Figure~\ref{fig:ind-rails}). This closes the circuit, and it also lets us check the derivation against
+Faraday's law.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_rails}
+\figcaption{fig:ind-rails}{A rod sliding on rails in a field into the page. The induced current runs up the
+rod and anticlockwise round the circuit; the force $I\ell B$ on the rod points back against the motion,
+so a steady speed needs an applied force $\vF$, whose power all appears as heat in $R$.}
+\end{figure}
+
+\begin{derivbox}{Rod on rails: Faraday's law, current, force and the energy balance}
+Let the rod be a distance $x$ from the resistor, moving at $v=dx/dt$. Neglect the resistance of the rod and
+rails and any friction.
+\stepn{1} \textbf{Flux.} The circuit encloses area $\ell x$, so $\Phi_B=B\ell x$ and
+$|\emf|=d\Phi_B/dt=B\ell v$, agreeing with the force derivation. The two routes are the same physics.
+\stepn{2} \textbf{Current.} $I=\emf/R=B\ell v/R$. By Lenz (the inward flux grows) it is anticlockwise,
+up the rod, which matches the direction of $q\vv\times\B$ in Figure~\ref{fig:ind-rod-force}.
+\stepn{3} \textbf{Force on the rod.} A current-carrying rod in a field feels $I\vl\times\B$
+(Section~\ref{sec:force-wire}); with $I$ up the rod and $\B$ into the page this points backwards, opposing
+$\vv$, with size
+\[
+F_B=I\ell B=\frac{B^2\ell^2v}{R}.
+\]
+It is a drag force proportional to speed, like the viscous drag of \chref{ch:fluids}.
+\stepn{4} \textbf{Energy.} To keep the rod moving at constant $v$ an external agent must push with
+$F=F_B$, delivering mechanical power
+\[
+P_{\text{mech}}=Fv=\frac{B^2\ell^2v^2}{R}.
+\]
+The power dissipated in the resistor is $I^2R=(B\ell v/R)^2R=B^2\ell^2v^2/R$ (\chref{ch:current},
+Section~\ref{sec:power}). The two are equal: every joule of work done on the rod becomes a joule of heat. The
+magnetic field does no work itself (the magnetic force is always perpendicular to the velocity of the
+charges); it is the go-between that converts mechanical work into electrical energy. This is the
+work--energy accounting of \chref{ch:energy}, with Joule heating as the sink.
+\end{derivbox}
+
+\begin{exbox}{Numbers for a rod on rails}\label{ex:ind-rails-numbers}
+In Figure~\ref{fig:ind-rails} let $B=\SI{0.50}{T}$, $\ell=\SI{0.40}{m}$, $R=\SI{2.0}{\ohm}$, and let the rod be pushed at a
+steady \SI{5.0}{m/s}. Then $\emf=B\ell v=\SI{1.0}{V}$, $I=\SI{0.50}{A}$, and the drag is
+$F_B=I\ell B=(0.50)(0.40)(0.50)=\SI{0.10}{N}$. The pushing power is $Fv=\SI{0.50}{W}$ and the heating is
+$I^2R=(0.25)(2.0)=\SI{0.50}{W}$, as the energy balance demands. Doubling the speed doubles the current and the
+force, and quadruples the power.
+\end{exbox}
+
+\subsection*{Approach to terminal speed}
+
+Suppose instead a constant force $F$ is applied to a rod of mass $m$ that starts from rest. Newton's second
+law gives
+\[
+m\frac{dv}{dt}=F-\frac{B^2\ell^2}{R}\,v .
+\]
+This is the first-order equation of Section~\ref{sec:explog}: the speed grows at a constant rate ($F/m$) minus a rate
+proportional to the speed itself ($B^2\ell^2v/mR$).
+Its solution starting from $v=0$ is
+\[
+v(t)=v_t\left(1-e^{-t/\tau_m}\right),\qquad v_t=\frac{FR}{B^2\ell^2},\qquad \tau_m=\frac{mR}{B^2\ell^2}.
+\]
+The rod speeds up until the magnetic drag balances $F$ (Figure~\ref{fig:ind-terminal}). The time constant
+$\tau_m$ has the units of time: $B^2\ell^2/R$ has units
+$\si{\tesla\squared\metre\squared\per\ohm}=\si{\newton\second\per\metre}=\si{\kilogram\per\second}$, so
+$mR/(B^2\ell^2)$ is in seconds. Limiting cases behave: with no field ($B\to0$) the time constant and the terminal
+speed become infinite and the rod simply accelerates at $F/m$ forever, and with an open circuit
+($R\to\infty$) the same happens, because no current means no drag.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_terminal}
+\figcaption{fig:ind-terminal}{Speed of a rod pulled by a constant force on rails joined by a resistor. It starts
+with acceleration $F/m$ and approaches the terminal speed $v_t$ exponentially, reaching $63$ percent of it after one
+time constant $\tau_m=mR/B^2\ell^2$.}
+\end{figure}
+
+\begin{exbox}{A rod falling on vertical rails}\label{ex:ind-falling-rod}
+A horizontal rod of mass \SI{20}{g} and length \SI{0.50}{m} slides without friction down two vertical rails joined
+at the top by a \SI{1.0}{\ohm} resistor. A horizontal field of \SI{0.80}{T} is perpendicular to the plane of the
+rails. Find the terminal speed, the time constant, and check the energy balance at terminal speed. Take
+$g=\SI{9.8}{m/s^2}$.
+
+Here gravity plays the part of $F$: $F=mg=\SI{0.196}{N}$, and $B^2\ell^2=(0.64)(0.25)=\SI{0.16}{T^2.m^2}$. So
+\[
+v_t=\frac{mgR}{B^2\ell^2}=\frac{0.196\times1.0}{0.16}=\SI{1.23}{m/s},\qquad \tau_m=\frac{mR}{B^2\ell^2}=\SI{0.125}{s}.
+\]
+(Note $\tau_m=v_t/g$: the rod would reach $v_t$ in one time constant if it kept its initial acceleration $g$.) At
+terminal speed $I=B\ell v_t/R=\SI{0.49}{A}$, so $I^2R=\SI{0.24}{W}$; and gravity does work at the rate
+$mgv_t=0.196\times1.225=\SI{0.24}{W}$. Once the rod moves steadily, all the lost gravitational potential energy
+becomes heat and none becomes kinetic energy.
+\end{exbox}
+
+\subsection*{A rod rotating about one end}
+
+Different parts of a rotating rod move at different speeds, so the emf must be added up piece by piece.
+
+\begin{derivbox}{The emf of a rotating rod}
+A conducting rod of length $\ell$ turns with angular velocity $\omega$ about a fixed axis through O, in a
+plane perpendicular to a uniform field $\B$ (Figure~\ref{fig:ind-rotating-rod}).
+\stepn{1} The element $dr$ at distance $r$ from O moves at speed $\omega r$, perpendicular to the rod and to
+$\B$. It is a short moving rod with emf $d\emf=B(\omega r)\,dr$.
+\stepn{2} The elements are in series along the rod, so their emfs add:
+\[
+\emf=\int_0^{\ell}B\omega r\,dr=\tfrac12B\omega\ell^2 .
+\]
+\stepn{3} \textbf{Check by flux.} In one revolution, time $2\pi/\omega$, the rod sweeps the area $\pi\ell^2$ and so cuts
+flux $B\pi\ell^2$; the rate is $B\pi\ell^2\omega/2\pi=\tfrac12B\omega\ell^2$. The same.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_rotating_rod}
+\figcaption{fig:ind-rotating-rod}{A rod rotating about one end O in a field into the page. An element $dr$ at
+distance $r$ moves at $\omega r$, so the outer parts contribute most of the emf; adding the elements gives
+$\tfrac12B\omega\ell^2$. With $\omega$ anticlockwise and $\B$ into the page, $q\vv\times\B$ drives positive charge
+towards O.}
+\end{figure}
+
+The answer is the emf of a rod moving at its average speed $\omega\ell/2$, as it should be, since the speed grows
+linearly along the rod. For the direction in Figure~\ref{fig:ind-rotating-rod}, an element on the rod moves
+upwards (anticlockwise rotation), and $\vv\times\B$ with $\B$ into the page points towards O, so O is the positive
+end.
+
+\begin{exbox}{Emf across a helicopter blade}\label{ex:ind-helicopter}
+A helicopter's rotor blades are \SI{5.0}{m} long and turn at $2.0$ revolutions per second in a horizontal plane.
+The vertical component of the Earth's field there is \SI{4.0e-5}{T}. Find the emf between the hub and a blade tip.
+
+$\omega=2\pi\times2.0=\SI{12.6}{rad/s}$, and only the vertical component of the field is perpendicular to the plane
+of rotation, so
+$\emf=\tfrac12B_V\omega\ell^2=\tfrac12(4.0\times10^{-5})(12.6)(25)=\SI{6.3e-3}{V}$. A few millivolts: motional emfs
+in the Earth's field are real but small, and no current flows unless a circuit is closed through something that
+is not itself moving with the blade.
+\end{exbox}
+
+\begin{remarkbox}{Faraday's disc dynamo}
+A copper disc turning between the poles of a magnet, with sliding contacts (brushes) at its axle and its rim, is
+a set of rotating rods, one along every radius, all connected in parallel between the centre and the rim
+(Figure~\ref{fig:ind-disc}). Parallel sources of equal emf give that same emf, so the disc delivers
+$\emf=\tfrac12B\omega a^2$ for a disc of radius $a$. Faraday built this in 1831; it was the first electric
+generator, and it gives a steady (not alternating) emf. It is a poor practical machine (the emf is small and the
+current spreads wastefully through the disc), but disc machines of this kind, called homopolar generators, are
+used where a very large current at a low voltage is needed. A self-exciting version, in which the disc's own current
+feeds the magnet, is the simplest model for how the Earth's liquid iron core sustains the Earth's magnetic field.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_disc}
+\figcaption{fig:ind-disc}{Faraday's disc. Each radius is a rotating rod, and all the radii are in parallel
+between axle and rim, so the emf is $\tfrac12B\omega a^2$. With the rotation and field shown the axle is the
+positive terminal: current flows inwards through the disc and out through the load $R$.}
+\end{figure}
+
+\subsection*{A loop crossing a field region}
+
+\begin{exbox}{A square loop through a strip of field}\label{ex:ind-loop-strip}
+A square loop of side $a=\SI{10}{cm}$ and resistance \SI{0.50}{\ohm} is pulled at a steady \SI{2.0}{m/s} through a region
+of width $3a$ where a field of \SI{0.50}{T} points into the page (Figure~\ref{fig:ind-loop-entering}). Sketch the
+flux and emf against time, and find the current, the force needed, and the heat produced.
+
+\emph{Entering} ($0<t<a/v=\SI{0.050}{s}$): only the front side is in the field and cutting field lines, so
+$\emf=Bav=(0.50)(0.10)(2.0)=\SI{0.10}{V}$ and $I=\SI{0.20}{A}$. The inward flux grows, so the current is
+anticlockwise. The force on the front side is $IaB=(0.20)(0.10)(0.50)=\SI{0.010}{N}$, backwards, so the puller
+must supply \SI{0.010}{N}.
+
+\emph{Wholly inside} ($a/v<t<3a/v$): both vertical sides cut field lines and their emfs cancel round the loop.
+In flux language the flux is constant at $Ba^2$. No current, no force: the loop coasts at constant speed with no
+push needed.
+
+\emph{Leaving} ($3a/v<t<4a/v$): only the rear side is in the field; the flux falls, the emf is again
+\SI{0.10}{V} but the current is clockwise, and the force still opposes the motion. Every change in flux is
+resisted.
+
+\emph{Heat.} While entering, $I^2Rt=(0.04)(0.50)(0.050)=\SI{1.0e-3}{J}$, equal to the work $Fa=(0.010)(0.10)$. Leaving
+gives the same, so crossing the strip costs \SI{2.0e-3}{J}, all turned into heat.
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_loop_entering}
+\figcaption{fig:ind-loop-entering}{A square loop crossing a strip of field. The flux rises, stays flat and falls;
+the emf, minus its slope, is a pulse of one sign while the loop enters (anticlockwise current), zero while
+it is wholly inside, and a pulse of the other sign as it leaves (clockwise current). Positive $\emf$ here means
+clockwise.}
+\end{figure}
+
+\begin{trapbox}{A loop wholly inside a uniform field has no net emf}
+Both sides of a loop moving through a uniform field have motional emfs, but they act in opposite senses round
+the loop and cancel. Each side's emf is still there: a voltmeter connected across one side, moving with it,
+reads $B\ell v$. The net emf round the loop is zero because the flux is not changing, and only a net emf drives a
+current.
+\end{trapbox}
+
+\section{The Induced Electric Field}\label{sec:induced-efield}
+
+Motional emf is explained by the magnetic force on moving charges. But in Faraday's ring nothing moves. The
+charges in coil B start at rest, and a magnetic field exerts no force on a charge at rest. Yet they begin to
+flow. Some force must act on them, and the only force that acts on a charge at rest is an electric one. So a
+changing magnetic field must create an electric field.
+
+This is a genuinely new law, not a consequence of anything earlier. Faraday's law, applied to a stationary
+loop, says the work per unit charge done round the loop by this electric field is
+\[
+\emf=\oint\vE\cdot d\vl=-\frac{d\Phi_B}{dt}.
+\]
+The loop does not have to be a wire. The equation holds for any closed path in space, conductor or not; the wire
+merely lets charge move in response. The electric field exists in empty space wherever the magnetic flux is
+changing.
+
+\begin{keybox}{Faraday's law for the induced electric field}
+A changing magnetic field produces an electric field $\vE$ such that, round any fixed closed path,
+\[
+\oint\vE\cdot d\vl=-\frac{d}{dt}\int\B\cdot d\A .
+\]
+Its field lines form closed loops round the region where $\B$ is changing.
+\end{keybox}
+
+\subsection*{Why it is not an electrostatic field}
+
+The electric field of charges at rest (\chref{ch:potential}) is \emph{conservative}: the work it does round any
+closed path is zero, which is exactly why it has a potential $V$ with $\oint\vE\cdot d\vl=0$. The induced field does
+nonzero work round a closed path, and that work is the emf. So the induced field is non-conservative, and there is no
+potential from which it can be derived. Its field lines do not start on positive charges and end on negative ones;
+they close on themselves (Figure~\ref{fig:ind-induced-E}). One consequence surprises people: in a region where
+$\B$ is changing, ``the voltage between two points'' has no single meaning, because the work done carrying a charge
+from one point to the other depends on the path. A voltmeter's reading then depends on how its leads are routed.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_induced_E}
+\figcaption{fig:ind-induced-E}{The induced electric field round a long solenoid whose field (out of the page) is
+growing. The field lines are closed circles, clockwise by Lenz's law, with no beginning or end: unlike any
+electrostatic field, this one does work round a closed path. It exists outside the solenoid too, where $\B$ itself is
+zero.}
+\end{figure}
+
+\begin{derivbox}{The induced field inside and outside a long solenoid}
+A long solenoid of radius $r_0$ has a uniform field $B(t)$ inside, along its axis, and none outside. By symmetry the
+induced field lines are circles about the axis, and $E$ has the same size all round each circle (no direction round the
+axis is special). Take a circle of radius $r$ as the path.
+\stepn{1} \textbf{Inside} ($r<r_0$): $\oint\vE\cdot d\vl=E(2\pi r)$ and the flux enclosed is $B\pi r^2$, so
+\[
+E(2\pi r)=\pi r^2\frac{dB}{dt}\quad\Rightarrow\quad E=\frac{r}{2}\,\frac{dB}{dt}.
+\]
+\stepn{2} \textbf{Outside} ($r>r_0$): the flux enclosed is $B\pi r_0^2$, whatever $r$ is, so
+\[
+E(2\pi r)=\pi r_0^2\frac{dB}{dt}\quad\Rightarrow\quad E=\frac{r_0^2}{2r}\,\frac{dB}{dt}.
+\]
+(Magnitudes only; the sense is fixed by Lenz's law.) The two agree at $r=r_0$. Figure~\ref{fig:ind-E-vs-r} shows the
+graph. The striking fact is the second line: there is an electric field outside, at points where $\B$ is zero
+at every instant. The induced field is tied to the changing flux enclosed by a path, not to the field at the point.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_E_vs_r}
+\figcaption{fig:ind-E-vs-r}{Size of the induced electric field against distance from the axis of a long solenoid
+with a steadily changing field. It grows linearly inside, peaks at the winding, and falls as $1/r$ outside, where
+there is no magnetic field at all.}
+\end{figure}
+
+\begin{exbox}{Induced field and emf near a solenoid}\label{ex:ind-solenoid-field}
+A long solenoid of radius \SI{5.0}{cm} has its field increasing at \SI{0.10}{T/s}. Find the induced field at
+\SI{2.0}{cm} and at \SI{10}{cm} from the axis, and the emf in a circular ring of radius \SI{10}{cm} round the solenoid.
+
+Inside: $E=\tfrac12(0.020)(0.10)=\SI{1.0e-3}{V/m}$. Outside: $E=(0.050)^2(0.10)/(2\times0.10)=\SI{1.25e-3}{V/m}$. The ring
+encloses all the flux, so $|\emf|=\pi r_0^2\,dB/dt=\pi(0.050)^2(0.10)=\SI{7.9e-4}{V}$, and indeed
+$E(2\pi r)=(1.25\times10^{-3})(2\pi)(0.10)=\SI{7.9e-4}{V}$. A larger ring would have a weaker field round it but the
+same emf, because it encloses the same flux.
+\end{exbox}
+
+\begin{remarkbox}{The betatron}
+The betatron (Donald Kerst, 1940) accelerates electrons using nothing but an induced electric field. Electrons
+circle in a doughnut-shaped vacuum tube between the poles of an electromagnet. As the magnet's current rises, the
+growing flux through the orbit induces a tangential electric field along it, which speeds the electrons up, while
+the field at the orbit itself bends them into the circle. The orbit stays at a fixed radius only if the field at
+the orbit is exactly half the average field over the area inside it (the ``two-to-one'' condition; it follows from
+equating the momentum gained from the induced $E$ with $p=eBr$ of \chref{ch:magforce}). Each electron goes round
+hundreds of thousands of times while the field rises, gaining a little energy every lap, and betatrons reached
+several hundred \si{\mega\electronvolt}. Their X-rays were used for radiotherapy and industrial radiography for decades.
+\end{remarkbox}
+
+\begin{trapbox}{The induced field does not need a conductor, and is not caused by charges}
+The induced electric field is produced by the changing magnetic field alone. Put a wire loop there and a current
+flows; take the wire away and the field remains. Its lines encircle the changing flux; they do not begin or end
+on charges, and no potential can describe it.
+\end{trapbox}
+
+\section{Eddy Currents}\label{sec:eddy}
+
+So far the induced currents have run along wires. In a solid piece of metal the induced electric field drives
+currents too, swirling in closed loops through the bulk wherever the flux is changing. These are \emph{eddy
+currents} (from their resemblance to eddies in a stream). By Lenz's law they always oppose the change that makes
+them, and because a lump of metal has a low resistance they can be large. Sometimes that is exactly what is wanted,
+and sometimes it is a costly nuisance.
+
+\textbf{Damping.} A copper plate swinging as a pendulum through the gap of a strong magnet stops within a swing or
+two (Figure~\ref{fig:ind-eddy-pendulum}a). Metal entering the field has growing flux and metal leaving it has falling
+flux, so eddies circulate in opposite senses on the two sides, and the force on both opposes the motion, exactly
+as for the loop of Example~\ref{ex:ind-loop-strip}. Cut slots in the plate and it swings almost freely (b): the slots break
+the large current paths into narrow ones, whose emfs are smaller and whose resistance is larger. The kinetic energy of
+the pendulum ends up as heat in the plate.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_eddy_pendulum}
+\figcaption{fig:ind-eddy-pendulum}{Eddy-current damping. A solid copper plate swinging through a magnet's field
+(dashed circle) carries large eddies, anticlockwise where it enters the field and clockwise where it leaves; the
+force on them drags it to rest. Slots cut the current paths short, and the slotted plate swings on.}
+\end{figure}
+
+\begin{remarkbox}{Eddy currents at work}
+\textbf{Electromagnetic braking.} Trains, roller coasters and heavy lorries use eddy-current brakes: magnets near
+a metal rail or disc induce eddies whose drag slows the vehicle, with no contact and no wear. The braking force is
+proportional to speed (like the rod on rails), so it is strong at speed and fades smoothly to nothing as the vehicle
+stops; a friction brake must finish the job and hold it still.\\
+\textbf{Damping meters.} Moving-coil meters wind their coil on an aluminium frame, so that eddies in the frame bring
+the needle to rest at its reading without oscillating (\chref{ch:magforce}, Section~\ref{sec:galvanometer}).\\
+\textbf{Induction cooking.} A coil under the glass top carries a current alternating at tens of kilohertz. Its
+rapidly changing field induces eddy currents in the base of an iron or steel pan, which heat the pan directly while
+the glass stays cool. An aluminium or copper pan barely warms on many hobs: it is not ferromagnetic and its
+resistivity is very low, and together these make the eddy-current heating small for the field the hob produces.\\
+\textbf{Metal detectors.} A coil carrying a pulsed or alternating current induces eddies in any buried metal; their
+own field induces a small emf back in a receiving coil, which the detector senses. Airport walk-through detectors
+and the loops that detect cars at traffic lights work the same way.\\
+\textbf{Induction furnaces} melt metal by eddy-current heating, with no flame and no contact.
+\end{remarkbox}
+
+\textbf{Losses, and laminated cores.} In a transformer or motor the iron core sits in an alternating field, and eddy
+currents in it waste energy as heat. The cure is to build the core from thin sheets (laminations) of iron, each
+coated with an insulating film, stacked parallel to the field (Figure~\ref{fig:ind-lamination}). An eddy current
+cannot cross from one sheet to the next, so it is confined to a narrow loop within a single sheet. A scaling argument
+shows how effective this is. In a sheet of thickness $d$ the eddy loops enclose an area proportional to $d$ (for a
+given length), so the emf round them is proportional to $d$, and the induced field in the metal, $E$, is also proportional
+to $d$. The power dissipated per unit volume in a conductor of resistivity $\rho$ is $E^2/\rho$
+(\chref{ch:current}), proportional to $d^2$. Splitting a core into ten sheets therefore cuts the eddy loss per unit
+volume about a hundredfold. Transformer laminations are typically \SIrange{0.3}{0.5}{mm} thick, and the iron is
+alloyed with silicon to raise its resistivity further.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_lamination}
+\figcaption{fig:ind-lamination}{Why transformer cores are laminated. In a solid core (a) a growing field drives one
+large eddy current round the whole section. Insulated sheets (b) confine the eddies to thin loops that enclose little
+flux, so the loss, which scales as the square of the sheet thickness, is much smaller.}
+\end{figure}
+
+\begin{trapbox}{Eddy currents are not always a loss}
+In a transformer core they are pure waste, which is why the core is laminated. In a brake, a cooker, a furnace or a
+meter's damping they are the whole point. In every case they convert some other form of energy into heat, and in
+every case they oppose the change that drives them.
+\end{trapbox}
+
+\section{Self-Inductance}\label{sec:self-inductance}
+
+A current in a coil produces a magnetic field, and that field passes through the coil's own turns. So when the
+current in a coil changes, the flux through the coil itself changes, and Faraday's law says an emf is induced in the
+very coil that carries the current. By Lenz's law this emf opposes the change of current: it fights a rise and
+props up a fall. The effect is called \emph{self-induction}, and it gives a coil a kind of electrical inertia.
+
+\begin{defbox}{Self-inductance}
+For a coil with no magnetic material nearby, the field it produces, and so its flux linkage, is proportional to its
+current $I$. The constant of proportionality is the coil's \emph{self-inductance} $L$:
+\[
+N\Phi_B=LI .
+\]
+By Faraday's law, a changing current then induces in the coil itself the emf
+\[
+\emf=-L\frac{dI}{dt},
+\]
+called the \emph{back emf}. The SI unit of inductance is the \emph{henry}: $\SI{1}{\henry}=\SI{1}{\weber\per\ampere}=\SI{1}{\volt\second\per\ampere}=\SI{1}{\ohm\second}$.
+A coil has an inductance of \SI{1}{H} if a current changing at \SI{1}{A/s} induces \SI{1}{V} in it. A component
+designed for its inductance is an \emph{inductor}.
+\end{defbox}
+
+$L$ depends only on the geometry of the coil (its size, shape and number of turns) and on the material around it,
+not on the current, just as a capacitance depends only on the geometry of the plates (\chref{ch:capacitance}). In
+a circuit the inductor's back emf appears as a potential difference $L\,dI/dt$ across it, with the end the current
+enters at the higher potential when the current is growing. The sign rule to remember is that an inductor opposes
+changes in current: it does nothing at all to a steady current (apart from the resistance of its wire).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_solenoid}
+\figcaption{fig:ind-solenoid}{A long solenoid of length $\ell$, cross-section $A$ and $n$ turns per metre. Inside it,
+away from the ends, the field is uniform, $\mu_0nI$; outside it is nearly zero. Every one of its $N=n\ell$ turns
+links the flux $\mu_0nIA$.}
+\end{figure}
+
+\begin{derivbox}{Self-inductance of a long solenoid}
+Take a solenoid of length $\ell$, cross-sectional area $A$ and $n$ turns per unit length, so $N=n\ell$ turns in all
+(Figure~\ref{fig:ind-solenoid}), with $\ell$ much larger than its radius.
+\stepn{1} The field inside, from Amp\`ere's law (Section~\ref{sec:solenoid}), is $B=\mu_0nI$, uniform over the
+cross-section.
+\stepn{2} Each turn links the flux $\Phi_B=BA=\mu_0nIA$.
+\stepn{3} The flux linkage is $N\Phi_B=(n\ell)(\mu_0nIA)=\mu_0n^2A\ell\,I$. Dividing by $I$,
+\[
+L=\mu_0n^2A\ell=\frac{\mu_0N^2A}{\ell}.
+\]
+\stepn{4} \textbf{Check.} The units are those of $\mu_0$ times a length,
+$\si{\tesla\metre\per\ampere}\cdot\si{\metre}=\si{\weber\per\ampere}=\si{\henry}$, so $\mu_0$ can be quoted as
+$4\pi\times10^{-7}\,\si{\henry\per\metre}$. $L$ grows as $N^2$: doubling the turns doubles both the field and the
+number of turns it threads.
+\stepn{5} \textbf{With a core.} Filling the solenoid with a material of relative permeability $\mu_r$
+(\chref{ch:magmatter}) multiplies $B$, and so $L$, by $\mu_r$: $L=\mu_0\mu_rn^2A\ell$. For an iron core $\mu_r$ runs to
+thousands, which is why practical inductors have iron or ferrite cores; but then $\mu_r$ depends on the current
+(Section~\ref{sec:hysteresis}) and $L$ is no longer strictly constant.
+\end{derivbox}
+
+The derivation ignores the weaker field near the ends, where the field lines spread out; for a solenoid ten times
+longer than its diameter the true inductance is a few percent below $\mu_0n^2A\ell$.
+
+\begin{exbox}{An air-cored solenoid}\label{ex:ind-solenoid-L}
+Take the solenoid of Example~\ref{ex:ms-solenoid}: \SI{50}{cm} long, \SI{2.0}{cm} in radius, $1000$ turns. Find its inductance, the back emf when its
+current grows at \SI{20}{A/s}, and the direction of that emf.
+
+$n=1000/0.50=\SI{2000}{m^{-1}}$ and $A=\pi(0.020)^2=\SI{1.26e-3}{m^2}$, so
+\[
+L=\mu_0n^2A\ell=(4\pi\times10^{-7})(2000)^2(1.26\times10^{-3})(0.50)=\SI{3.2e-3}{H}=\SI{3.2}{mH}.
+\]
+The back emf is $L\,dI/dt=\SI{0.063}{V}$, acting against the growing current: the end at which the current enters is
+\SI{63}{mV} above the end it leaves.
+\end{exbox}
+
+\subsection*{Inductance as inertia}
+
+The equation $\emf=-L\,dI/dt$ has the same shape as Newton's second law written as a resistance to change of motion,
+$F=m\,dv/dt$: inductance plays the part of mass, and current the part of velocity. An inductor lets a steady current
+through freely, as a frictionless surface lets a body coast, but resists any change, as a mass resists acceleration.
+The analogy goes further: the energy stored is $\tfrac12LI^2$, like $\tfrac12mv^2$. \chref{ch:ac} builds it into a complete
+table of electrical and mechanical analogues.
+
+\subsection*{Energy stored in an inductor}
+
+Building up a current in an inductor takes work, because the back emf opposes the growth. That work is not lost: it
+is stored, and it comes back out when the current falls.
+
+\begin{derivbox}{Energy stored in an inductor}
+While the current in an inductor grows at the rate $dI/dt$, the source driving it must push charge through against
+the back emf $L\,dI/dt$. In a time $dt$ a charge $dq=I\,dt$ passes, and the work done on it is
+\[
+dW=\left(L\frac{dI}{dt}\right)I\,dt=LI\,dI .
+\]
+Building the current from $0$ to $I$:
+\[
+U=\int_0^{I}LI'\,dI'=\tfrac12LI^2 .
+\]
+This energy is stored in the inductor and is returned when the current falls to zero.
+\end{derivbox}
+
+Where is it stored? For a capacitor the energy turned out to live in the electric field, with energy density
+$\tfrac12\varepsilon_0E^2$ (\chref{ch:capacitance}, Section~\ref{sec:cap-energy}). The solenoid gives the magnetic
+counterpart.
+
+\begin{derivbox}{Energy density of a magnetic field}
+For a long solenoid, $L=\mu_0n^2A\ell$ and $B=\mu_0nI$, so $I=B/(\mu_0n)$ and
+\[
+U=\tfrac12LI^2=\tfrac12\mu_0n^2A\ell\cdot\frac{B^2}{\mu_0^2n^2}=\frac{B^2}{2\mu_0}\,(A\ell).
+\]
+The field is uniform inside and zero outside, and $A\ell$ is the volume it fills. The energy per unit volume is
+therefore
+\[
+u_B=\frac{B^2}{2\mu_0}.
+\]
+\end{derivbox}
+
+\begin{keybox}{Energy in an inductor and in a magnetic field}
+An inductor $L$ carrying current $I$ stores energy $U=\tfrac12LI^2$. The energy is located in the magnetic field, with
+energy density
+\[
+u_B=\frac{B^2}{2\mu_0}\qquad\text{(in vacuum or air).}
+\]
+This is derived here for a solenoid but holds for any magnetic field (stated without the general proof, which needs
+vector calculus). Together with $u_E=\tfrac12\varepsilon_0E^2$ it gives the energy carried by an electromagnetic wave
+(\chref{ch:emwaves}).
+\end{keybox}
+
+\begin{exbox}{Why motors are magnetic machines}\label{ex:ind-energy-density}
+Compare the energy densities of a \SI{1.0}{T} magnetic field, easy to make with an iron-cored electromagnet, and of
+the strongest electric field that air can hold before it sparks, about \SI{3e6}{V/m}.
+
+$u_B=B^2/2\mu_0=1/(2\times4\pi\times10^{-7})=\SI{4.0e5}{J/m^3}$, and
+$u_E=\tfrac12\varepsilon_0E^2=\SI{40}{J/m^3}$, as Example~\ref{ex:cap-airenergy} found. The magnetic field stores
+ten thousand times more energy per unit volume. Forces in a machine are set by the energy that can be packed into
+its gaps, which is why practical motors and generators are magnetic, while electrostatic motors exist only at the
+micrometre scale.
+\end{exbox}
+
+\begin{trapbox}{An inductor does not oppose current, only its change}
+The back emf is $L\,dI/dt$, not $LI$. An inductor carrying a large steady current has no voltage across it (if its wire
+has no resistance), and one carrying zero current can have a large voltage across it at the instant the current starts
+to change.
+\end{trapbox}
+
+\section{Mutual Inductance}\label{sec:mutual-inductance}
+
+Faraday's ring had two coils, and a changing current in one induced an emf in the other. Self-inductance describes a
+coil acting on itself; the same idea for two coils is \emph{mutual inductance}, and it is the principle of the
+transformer.
+
+\begin{defbox}{Mutual inductance}
+If a current $I_1$ in coil 1 produces a flux linkage $N_2\Phi_{21}$ in coil 2, then (with no magnetic material
+present) $N_2\Phi_{21}$ is proportional to $I_1$:
+\[
+N_2\Phi_{21}=M_{21}I_1 .
+\]
+$M_{21}$ is the \emph{mutual inductance} of coil 2 with respect to coil 1, measured in henries. A changing current in
+coil 1 induces in coil 2 the emf
+\[
+\emf_2=-M_{21}\frac{dI_1}{dt}.
+\]
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_coaxial}
+\figcaption{fig:ind-coaxial}{Two coaxial solenoids in section. A current in the inner solenoid 1 makes a field only
+inside radius $r_1$ (shaded), so each turn of the outer solenoid 2 links the flux $B_1\pi r_1^2$, not $B_1\pi r_2^2$. A
+current in the outer solenoid fills the whole interior, but only the area $\pi r_1^2$ of it threads solenoid 1. Both
+routes give the same $M$.}
+\end{figure}
+
+\begin{derivbox}{Mutual inductance of two coaxial solenoids, both ways}
+Solenoid 1 (radius $r_1$, $n_1$ turns per metre) lies inside solenoid 2 (radius $r_2$, $n_2$ turns per metre), both of
+length $\ell$ (Figure~\ref{fig:ind-coaxial}).
+\stepn{1} \textbf{Current in the inner one.} $B_1=\mu_0n_1I_1$ inside radius $r_1$ and zero between $r_1$ and $r_2$. Each of
+the $n_2\ell$ turns of solenoid 2 links $B_1\pi r_1^2$, so
+\[
+M_{21}=\frac{(n_2\ell)\,\mu_0n_1I_1\,\pi r_1^2}{I_1}=\mu_0n_1n_2\,\pi r_1^2\,\ell .
+\]
+\stepn{2} \textbf{Current in the outer one.} $B_2=\mu_0n_2I_2$ fills the whole interior, but each of the $n_1\ell$ turns
+of solenoid 1 encloses only $\pi r_1^2$ of it, so
+\[
+M_{12}=\frac{(n_1\ell)\,\mu_0n_2I_2\,\pi r_1^2}{I_2}=\mu_0n_1n_2\,\pi r_1^2\,\ell .
+\]
+\stepn{3} The two agree. Writing $A=\pi r_1^2$ for the cross-section of the \emph{inner} solenoid,
+\[
+M=\mu_0n_1n_2A\ell .
+\]
+\end{derivbox}
+
+The equality $M_{12}=M_{21}$ is not a coincidence of this geometry. It holds for any two circuits, whatever their shapes
+and positions (the \emph{reciprocity theorem}). It is stated here without proof, because the general proof needs a
+formula for the flux through one arbitrary loop due to another (Neumann's formula), which is beyond this book; the
+coaxial solenoids are a check. Because of it, one speaks simply of ``the mutual inductance $M$'' of a pair of coils.
+Like $L$, $M$ depends only on geometry and on any magnetic material.
+
+\begin{exbox}{A pick-up coil inside a solenoid}\label{ex:ind-pickup}
+A long solenoid with \num{1000} turns per metre has a small coil of $100$ turns and radius \SI{1.0}{cm} placed inside it,
+coaxially. Find $M$, and the emf in the small coil when the solenoid's current changes at \SI{50}{A/s}.
+
+The solenoid's field $\mu_0n_1I_1$ fills the small coil, whose area is $\pi(0.010)^2=\SI{3.14e-4}{m^2}$. So
+\[
+M=\frac{N_2\,\mu_0n_1I_1A_2}{I_1}=\mu_0n_1N_2A_2=(4\pi\times10^{-7})(1000)(100)(3.14\times10^{-4})=\SI{3.9e-5}{H},
+\]
+and the emf is $M\,dI_1/dt=\SI{2.0e-3}{V}$. Neither the solenoid's own radius nor its length enters (provided the coil
+sits well inside, away from the ends): only the field it makes and the area of the small coil.
+\end{exbox}
+
+\subsection*{The coefficient of coupling}
+
+Not all of the flux of one coil need pass through the other. For two coils of self-inductances $L_1$ and $L_2$, the
+mutual inductance can never exceed $\sqrt{L_1L_2}$ (stated without the general proof, which rests on the energy stored by two
+coupled coils never being negative; the coaxial solenoids below illustrate it), and one writes
+\[
+M=\kappa\sqrt{L_1L_2},\qquad 0\le\kappa\le1 ,
+\]
+where $\kappa$ is the \emph{coefficient of coupling}. (Many books write it $k$; here $k$ is kept for the wave number of
+\chref{ch:emwaves}.) The coaxial solenoids show what $\kappa$ measures. With
+$L_1=\mu_0n_1^2\pi r_1^2\ell$ and $L_2=\mu_0n_2^2\pi r_2^2\ell$,
+\[
+\kappa=\frac{M}{\sqrt{L_1L_2}}=\frac{\mu_0n_1n_2\pi r_1^2\ell}{\mu_0n_1n_2\pi r_1r_2\ell}=\frac{r_1}{r_2}.
+\]
+When the solenoids have the same radius every line of one's flux threads the other and $\kappa=1$; when the inner one is
+thin, most of the outer one's flux misses it. Tightly wound transformers on a closed iron core reach $\kappa\approx0.99$;
+two coils on separate formers a few centimetres apart may have $\kappa$ of a few percent.
+
+\subsection*{Inductors in series and parallel}
+
+Two inductors $L_1$ and $L_2$ far enough apart that neither's field reaches the other ($M=0$) combine like resistors.
+In series the same current flows through both and the back emfs add:
+$L_1\,dI/dt+L_2\,dI/dt=(L_1+L_2)\,dI/dt$, so $L_{\text{series}}=L_1+L_2$. In parallel they share the same voltage $V$
+and their currents add, $dI/dt=V/L_1+V/L_2$, so $1/L_{\text{par}}=1/L_1+1/L_2$. If two coils in series are coupled,
+each also induces $M\,dI/dt$ in the other, and $L_{\text{series}}=L_1+L_2\pm2M$, with the plus sign when their
+fluxes add and the minus sign when they oppose.
+
+\begin{remarkbox}{Mutual inductance at work}
+The transformer (\chref{ch:ac}, Section~\ref{sec:transformer}) is two coils on one iron core with $\kappa$ close to $1$.
+Wireless phone chargers and electric toothbrushes use two flat coils, one in the base and one in the device, with
+$\kappa$ well below $1$, which is one reason they are less efficient than a cable. The coil in a car's ignition system is a
+mutual inductor that turns a \SI{12}{V} battery into the tens of kilovolts that jump a spark plug's gap
+(Section~\ref{sec:lr}).
+\end{remarkbox}
+
+\section{LR Circuits}\label{sec:lr}
+
+A resistor obeys Ohm's law instantly, and a capacitor stores charge and so makes voltages build up gradually
+(\chref{ch:circuits}, Section~\ref{sec:rc}). An inductor makes \emph{currents} build up gradually. Putting one in a
+circuit with a resistor gives the simplest circuit in which this shows, and the mathematics is the same first-order
+equation as for the capacitor.
+
+\scopebox{LR circuits (like the RC circuits of \chref{ch:circuits}) are named in the JEE Advanced syllabus, ``RC, LR,
+LC and LCR (in series) circuits with d.c. and a.c. sources'', but not in the current JEE Main or NEET syllabi.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_lr_circuit}
+\figcaption{fig:ind-lr-circuit}{An LR circuit. With the switch at $a$ the cell drives a current that grows through $R$
+and $L$; with the switch moved to $b$ (making contact before breaking it, so the current is never interrupted) the cell
+is cut out and the current decays round the loop of $R$ and $L$.}
+\end{figure}
+
+\begin{derivbox}{Growth of current in an LR circuit}
+At $t=0$ the switch in Figure~\ref{fig:ind-lr-circuit} is moved to $a$, connecting a cell of emf $\emf$ (with
+negligible internal resistance) to a resistor $R$ and an ideal inductor $L$ in series.
+\stepn{1} \textbf{Kirchhoff's loop rule} (Section~\ref{sec:kirchhoff}). Going round the loop in the direction of the
+current, the cell raises the potential by $\emf$, the resistor lowers it by $IR$, and the inductor lowers it by
+$L\,dI/dt$ (the back emf opposes the growing current):
+\[
+\emf-IR-L\frac{dI}{dt}=0\quad\Rightarrow\quad \frac{dI}{dt}=\frac{\emf}{L}-\frac{R}{L}\,I .
+\]
+\stepn{2} This is the first-order equation of Section~\ref{sec:explog}: a constant rate $\emf/L$ minus a rate proportional
+to $I$, with constant of proportionality $R/L$. Its steady value, where the two rates balance, is $\emf/R$, and the solution with
+$I(0)=0$ is
+\[
+I(t)=\frac{\emf}{R}\left(1-e^{-t/\tau}\right),\qquad \tau=\frac{L}{R}.
+\]
+\stepn{3} \textbf{The voltage across the inductor} is $V_L=L\,dI/dt=\emf\,e^{-t/\tau}$: the whole of $\emf$ at the first instant,
+falling to zero as the current approaches its final value $I_{\max}=\emf/R$ (Figure~\ref{fig:ind-lr-curves}a).
+\stepn{4} \textbf{Checks.} $L/R$ has units $\si{\ohm\second}/\si{\ohm}=\si{s}$. At $t=0$, $I=0$ and $dI/dt=\emf/L$:
+the current starts from zero, rising at the rate set by the inductor alone. As $t\to\infty$, $I\to\emf/R$, the current
+with no inductor at all. If $L\to0$, $\tau\to0$ and the current jumps at once to $\emf/R$, as in a plain resistor.
+\end{derivbox}
+
+\begin{derivbox}{Decay of current in an LR circuit}
+When the current has reached $I_0$, the switch is moved to $b$. The cell is now out of the circuit, and the loop rule
+gives
+\[
+-IR-L\frac{dI}{dt}=0\quad\Rightarrow\quad\frac{dI}{dt}=-\frac{R}{L}\,I ,
+\]
+the decay equation of Section~\ref{sec:explog}, with solution $I(t)=I_0\,e^{-t/\tau}$ and the same $\tau=L/R$
+(Figure~\ref{fig:ind-lr-curves}b). The inductor now acts as
+the source: its back emf, $-L\,dI/dt=RI$, keeps the current flowing in its original direction through $R$.
+
+\emph{Energy check.} The heat produced in $R$ during the decay is
+\[
+\int_0^\infty I^2R\,dt=I_0^2R\int_0^\infty e^{-2t/\tau}dt=I_0^2R\cdot\frac{\tau}{2}=\tfrac12LI_0^2 ,
+\]
+exactly the energy that was stored in the inductor.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_lr_curves}
+\figcaption{fig:ind-lr-curves}{Current in an LR circuit. (a) Growth: the current rises to $63$ percent of its final
+value $\emf/R$ in one time constant $\tau=L/R$, while the voltage across the inductor falls from $\emf$ to zero. (b)
+Decay: the current falls to $37$ percent of its initial value in one time constant. The current never jumps; the
+inductor's voltage does, at the instant of switching.}
+\end{figure}
+
+\begin{keybox}{Growth and decay of current through an inductor}
+In a circuit of resistance $R$ and inductance $L$, the current changes exponentially with time constant $\tau=L/R$:
+\[
+\text{growth: } I=\frac{\emf}{R}\left(1-e^{-t/\tau}\right),\qquad\text{decay: } I=I_0\,e^{-t/\tau}.
+\]
+The current through an inductor cannot change suddenly; the voltage across it can. After about $5\tau$ the current is
+within one percent of its final value.
+\end{keybox}
+
+Table~\ref{tab:ind-rc-lr} sets the LR circuit beside the RC circuit of \chref{ch:circuits}. The two are mirror images:
+what a capacitor does to voltage, an inductor does to current.
+
+\begin{tablebox}{RC and LR circuits compared}
+\centering
+\begin{tabular}{@{}lll@{}}\toprule
+ & \textbf{RC circuit} & \textbf{LR circuit}\\\midrule
+quantity that cannot jump & charge $q$, so voltage $q/C$ & current $I$\\
+time constant & $RC$ & $L/R$\\
+at the instant of switching & uncharged capacitor acts as a wire & inductor with no current acts as a break\\
+after a long time & capacitor acts as a break & inductor acts as a plain wire\\
+energy stored & $\tfrac12CV^2$ in the electric field & $\tfrac12LI^2$ in the magnetic field\\\bottomrule
+\end{tabular}
+\label{tab:ind-rc-lr}
+\end{tablebox}
+
+\begin{methodbox}{Inductors in DC circuits: the first instant and the long run}
+\begin{enumerate}[nosep,leftmargin=*]
+\item Just after a switch is thrown, every inductor carries the same current as just before. An inductor that was
+carrying no current behaves as an open circuit.
+\item After a long time (many time constants) every current is steady, so $L\,dI/dt=0$: an ideal inductor behaves as a plain
+wire.
+\item Solve the two resistive circuits that result. The current through each inductor moves exponentially from its
+first value to its final value with $\tau=L/R_{\text{eq}}$, where $R_{\text{eq}}$ is the resistance the inductor sees
+with the cells replaced by their internal resistances.
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{Switching on an LR circuit}\label{ex:ind-lr-numbers}
+A coil of inductance \SI{0.50}{H} and resistance \SI{10}{\ohm} is connected to a \SI{5.0}{V} cell of negligible internal
+resistance. Find the time constant, the final current, the time to reach $90$ percent of it, and the energy finally
+stored.
+
+$\tau=L/R=\SI{0.050}{s}$ and $I_{\max}=\emf/R=\SI{0.50}{A}$. Setting $1-e^{-t/\tau}=0.90$ gives $e^{-t/\tau}=0.10$, so
+$t=\tau\ln10=\SI{0.115}{s}$. The stored energy is $\tfrac12LI_{\max}^2=\tfrac12(0.50)(0.25)=\SI{0.0625}{J}$. (The resistance
+here is the coil's own; a real coil is an ideal inductor in series with its wire's resistance.)
+\end{exbox}
+
+\begin{exbox}{An inductor in parallel with a resistor}\label{ex:ind-lr-branch}
+In Figure~\ref{fig:ind-lr-branch} a \SI{12}{V} cell, a \SI{4.0}{\ohm} resistor $R_1$, and a \SI{6.0}{\ohm} resistor $R_2$ in
+parallel with an ideal inductor $L=\SI{0.60}{H}$ are connected when the switch S closes. Find the current from the cell
+just after closing and long after, and the time constant.
+
+\emph{First instant.} The inductor carries no current, so it is an open circuit, and the current goes through
+$R_1$ and $R_2$ in series: $I=12/(4.0+6.0)=\SI{1.2}{A}$.
+
+\emph{Long after.} The inductor is a plain wire and shorts out $R_2$: $I=12/4.0=\SI{3.0}{A}$, all of it through $L$.
+
+\emph{Time constant.} Replace the cell by a wire; the inductor then sees $R_1$ and $R_2$ in parallel,
+$R_{\text{eq}}=2.4\,\si{\ohm}$, so $\tau=0.60/2.4=\SI{0.25}{s}$. The cell's current rises from \SI{1.2}{A} to \SI{3.0}{A}
+with this time constant.
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_lr_branch}
+\figcaption{fig:ind-lr-branch}{An ideal inductor in parallel with $R_2$. At the instant S closes the inductor blocks
+current, so $R_1$ and $R_2$ carry it in series; long afterwards the inductor short-circuits $R_2$.}
+\end{figure}
+
+\subsection*{The spark when a switch is opened}
+
+The two-way switch of Figure~\ref{fig:ind-lr-circuit} gives the current a path when the cell is removed. An ordinary
+switch does not. Open a switch in a circuit carrying current through an inductor and the current is asked to fall to
+zero in the microseconds the contacts take to part. The back emf $L\,dI/dt$ is then enormous: a \SI{2}{H} coil carrying
+\SI{1}{A} that is broken in \SI{1}{ms} produces an average of $2\times1/10^{-3}=\SI{2000}{V}$. That is enough to ionise the
+air between the opening contacts, and a spark jumps across, carrying the current on for a moment and dumping the
+stored energy $\tfrac12LI^2$ as light, heat and noise.
+
+\begin{remarkbox}{Sparks wanted and unwanted}
+A car's ignition coil exploits this: the battery drives a current through the coil's primary winding, a switch breaks
+it suddenly, and the collapsing flux induces tens of kilovolts in a secondary winding of many more turns, enough to fire
+the spark plug. The same effect destroys switches and transistors that control motors and relays, so a diode is wired
+across the inductor (a ``flyback'' diode) to give the current a harmless path when the switch opens, exactly as
+position $b$ does in Figure~\ref{fig:ind-lr-circuit}. Large electromagnets, such as those of an MRI scanner, store
+megajoules and must be run down slowly for the same reason.
+\end{remarkbox}
+
+\begin{trapbox}{The current through an inductor is continuous}
+At the instant of switching, the current through an inductor keeps its old value; only its rate of change jumps. A common
+error is to set the inductor current to its final value $\emf/R$ immediately, or to assume the voltage across an inductor
+cannot change suddenly. It is the other way round, opposite to the capacitor's behaviour.
+\end{trapbox}
+
+\section{The AC Generator}\label{sec:generator}
+
+The rotating rod and the disc of Section~\ref{sec:motional} give a steady emf, but a small one. The practical way to
+turn mechanical work into electrical energy on a large scale is to rotate a coil of many turns in a magnetic field (or,
+in a power station, to rotate the field inside fixed coils). The flux through the coil then changes periodically, and so
+does the emf.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_generator}
+\figcaption{fig:ind-generator}{A simple AC generator. A coil of $N$ turns turns at angular velocity $\omega$ in the
+uniform field between two pole pieces. Each end of the coil is joined to its own slip ring on the axle, and fixed brushes
+pressing on the rings connect the turning coil to the stationary load $R$.}
+\end{figure}
+
+\begin{derivbox}{The emf of a rotating coil}
+A flat coil of $N$ turns, each of area $A$, turns at constant angular velocity $\omega$ about an axis perpendicular to a
+uniform field $\B$ (Figures~\ref{fig:ind-generator} and~\ref{fig:ind-generator-end}).
+\stepn{1} The angle between the area vector and $\B$ is $\theta=\omega t$, taking $\theta=0$ at $t=0$. The flux linkage is
+\[
+N\Phi_B=NBA\cos\omega t .
+\]
+\stepn{2} By Faraday's law,
+\[
+\emf=-\frac{d}{dt}\left(NBA\cos\omega t\right)=NBA\omega\sin\omega t .
+\]
+\stepn{3} The emf is sinusoidal with amplitude (peak value) $\emf_0=NBA\omega$, and frequency $f=\omega/2\pi$ equal to the
+number of revolutions per second.
+\stepn{4} \textbf{Check by motional emf.} For a rectangular coil of sides $a$ (along the axis) and $b$, the two sides of
+length $a$ move at speed $\omega b/2$ on a circle. The component of their velocity perpendicular to $\B$ is
+$(\omega b/2)\sin\omega t$, so each has emf $Ba(\omega b/2)\sin\omega t$, and the two act in the same sense round the coil
+(they move in opposite directions on opposite sides). The total per turn is $Bab\,\omega\sin\omega t=BA\omega\sin\omega t$,
+as before. The sides of length $b$ contribute nothing, since $\vv\times\B$ is perpendicular to them.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_generator_end}
+\figcaption{fig:ind-generator-end}{The rotating coil seen along its axle. The area vector $\A$ turns with the coil and
+makes the angle $\omega t$ with the field, so the flux through each turn is $BA\cos\omega t$.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_generator_emf}
+\figcaption{fig:ind-generator-emf}{Flux linkage and emf of the rotating coil. The emf is largest when the coil's plane lies
+along the field and the flux through it is zero (it is then cutting field lines fastest), and zero when the coil faces the
+field and the flux is largest. Each curve is drawn to its own peak ($NBA$ for the flux linkage, $NBA\omega$ for the
+emf). The icons show the coil edge-on, with its area vector, at each quarter turn.}
+\end{figure}
+
+\begin{keybox}{The AC generator}
+A coil of $N$ turns of area $A$ rotating at angular velocity $\omega$ in a uniform field $B$ produces
+\[
+\emf=\emf_0\sin\omega t,\qquad \emf_0=NBA\omega .
+\]
+The emf alternates in sign every half turn. Connected to a load through slip rings, the coil drives an alternating
+current, the subject of \chref{ch:ac}.
+\end{keybox}
+
+Figure~\ref{fig:ind-generator-emf} answers a question that puzzles many readers: why the emf is greatest when the flux is
+zero. At that instant the coil's plane lies along the field, and its long sides are moving straight across the field
+lines, cutting them at the greatest rate; when the coil faces the field its sides move along the field lines and cut
+none. The emf follows the slope of the flux, not its size.
+
+\begin{exbox}{A laboratory generator}\label{ex:ind-generator}
+A coil of $100$ turns, each of area \SI{0.020}{m^2}, rotates at $50$ revolutions per second in a field of \SI{0.50}{T}.
+Find the peak emf, and the peak current and the average power if the coil drives a \SI{100}{\ohm} load (neglect the coil's own
+resistance and inductance).
+
+$\omega=2\pi(50)=\SI{314}{rad/s}$, so $\emf_0=NBA\omega=(100)(0.50)(0.020)(314)=\SI{314}{V}$, and the peak current is
+$\SI{3.14}{A}$. The instantaneous power is $\emf^2/R=(\emf_0^2/R)\sin^2\omega t$, and the average of $\sin^2$ over a cycle is
+$\tfrac12$ (Section~\ref{sec:f-average}), so the average power is $\emf_0^2/2R=(314)^2/200=\SI{493}{W}$. That power has to be
+supplied by whatever turns the coil: the current in the coil feels a torque from the field that opposes the rotation
+(Lenz again), and the turbine, engine or hand must work against it.
+\end{exbox}
+
+\begin{remarkbox}{Real generators, DC generators and motors}
+\textbf{Power stations.} A power station's alternator turns the magnet (an electromagnet fed through slip rings with a
+small current) and keeps the heavy output coils fixed in the stator, so that the large current never passes through
+sliding contacts. Three sets of coils spaced round the stator give three emfs a third of a cycle apart (three-phase
+supply). A two-pole machine on a \SI{50}{Hz} grid turns at $50$ revolutions per second, \SI{3000}{rpm}.\\
+\textbf{DC generators.} Replace the two slip rings by a single split ring (a commutator) that reverses the coil's
+connections every half turn, and the output becomes a series of same-sign humps, smoothed by using many coils at
+different angles: a direct-current dynamo.\\
+\textbf{Motors and back emf.} A motor is a generator run backwards: a current is fed into the coil and the torque on it
+(Section~\ref{sec:loop-torque}) turns it. But a turning coil is a generator, so the motor produces an emf that opposes the
+current supplied, the motor's back emf. When the motor is switched on, the back emf is zero and the current is large; as
+it speeds up, the back emf grows and the current falls. That is why a motor that is jammed and cannot turn overheats,
+and why the lights can dim for a moment when a large motor starts. The back emf is also how the source pays for the motor's
+work: the source drives the current $I$ against the back emf, doing work at the rate $\emf_{\text{back}}I$, and that is the
+mechanical power the motor delivers.
+\end{remarkbox}
+
+\begin{trapbox}{Slip rings do not rectify}
+Slip rings simply keep each end of the coil connected to its own brush; the current in the load alternates exactly as
+the emf does. A commutator is a different device, which reverses the connections each half turn.
+\end{trapbox}
+
+\section{Summary}\label{sec:summary-induction}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Faraday's experiments:} a current is induced in a circuit only while the magnetic flux through it changes,
+whether by motion of a magnet, a change of current in another coil, a change of area or a change of orientation.
+\item \textbf{Flux} $\Phi_B=\int\B\cdot d\A$, $=BA\cos\theta$ for a flat loop in a uniform field; unit the weber,
+$\si{\tesla\metre\squared}$. \textbf{Faraday's law:} $\emf=-N\,d\Phi_B/dt$. The charge driven by a flux change is
+$Q=N|\Delta\Phi_B|/R$, independent of the rate.
+\item \textbf{Lenz's law:} the induced current opposes the change in flux that produces it; it is energy conservation.
+\item \textbf{Motional emf:} $\emf=B\ell v$ for a rod, derived from $q\vv\times\B$. On rails: $I=B\ell v/R$, drag $B^2\ell^2v/R$,
+mechanical power $=$ Joule heating, terminal speed $v_t=FR/B^2\ell^2$ reached with $\tau_m=mR/B^2\ell^2$. Rotating rod
+$\tfrac12B\omega\ell^2$; Faraday disc $\tfrac12B\omega a^2$.
+\item \textbf{Induced electric field:} $\oint\vE\cdot d\vl=-d\Phi_B/dt$; non-conservative, closed field lines, no potential.
+Near a solenoid of radius $r_0$, $E=(r/2)\,dB/dt$ inside and $(r_0^2/2r)\,dB/dt$ outside.
+\item \textbf{Eddy currents} in bulk metal: damping, brakes, induction cooking, metal detectors; losses cut by laminating,
+loss per volume $\propto d^2$.
+\item \textbf{Self-inductance} $N\Phi_B=LI$, back emf $-L\,dI/dt$, unit the henry; solenoid $L=\mu_0n^2A\ell$. Energy $\tfrac12LI^2$,
+energy density $u_B=B^2/2\mu_0$.
+\item \textbf{Mutual inductance} $N_2\Phi_{21}=MI_1$, $\emf_2=-M\,dI_1/dt$; coaxial solenoids $M=\mu_0n_1n_2A\ell$ ($A$ of the inner);
+$M_{12}=M_{21}$; $M=\kappa\sqrt{L_1L_2}$ with $\kappa\le1$. Series $L_1+L_2\pm2M$.
+\item \textbf{LR circuits:} $\tau=L/R$; growth $I=(\emf/R)(1-e^{-t/\tau})$, decay $I_0e^{-t/\tau}$; inductor current never jumps;
+open at first, a wire in the long run.
+\item \textbf{AC generator:} $\emf=NBA\omega\sin\omega t$, largest when the flux is zero.
+\end{itemize}
+
+\smallskip\noindent\textbf{What to carry forward.} One law, $\emf=-d\Phi_B/dt$, with its sign fixed by energy conservation, covers every case: for moving conductors it is
+the magnetic force on their charges, and for fixed circuits it is a new fact, that a changing magnetic field makes a
+non-conservative electric field. Applied to a coil's own current it gives inductance, the electrical counterpart of
+mass, and the energy $B^2/2\mu_0$ stored in the field. The generator's sinusoidal emf leads directly to the alternating
+current of \chref{ch:ac}; the induced electric field is half of the story of electromagnetic waves, whose other half
+(a changing electric field making a magnetic one) waits in \chref{ch:emwaves}.
+
+\section{Problem Types}\label{sec:types-induction}
+
+Each type below names the clue in a question, the method, and the trap examiners set, followed by an exam-style
+question with one correct option.
+
+\archq{Flux change and induced charge}
+{``A coil is turned over, pulled out of a field, or the field is switched off; how much charge flows?''}
+{$Q=N|\Delta\Phi_B|/R$. Find the initial and final flux with signs: turning a coil over changes its flux by $2BA$, not $BA$.}
+{Using $\Delta\Phi_B=BA$ for a flip, or trying to use the time taken, which cancels.}
+{A coil of $100$ turns and area \SI{5.0e-3}{m^2} lies perpendicular to a field of \SI{0.20}{T}. It is turned over through
+$180^\circ$ in \SI{0.10}{s}. The circuit's resistance is \SI{4.0}{\ohm}. The charge that flows is:}
+{\SI{5.0e-4}{C}}{\SI{5.0e-2}{C}}{\SI{2.5e-2}{C}}{\SI{0.50}{C}\archans{B}{$Q=N(2BA)/R=100\times2\times0.20\times5.0\times10^{-3}/4.0=\SI{0.050}{C}$.
+Option (A) leaves out the $100$ turns; (C) uses $\Delta\Phi_B=BA$, forgetting that turning the coil over reverses its flux; (D) is the
+average current $Q/t$ in amperes, mistaken for the charge.}}
+
+\archq{Direction by Lenz's law}
+{``A magnet approaches, or a current grows, or a loop moves; which way does the induced current flow, and is there attraction or repulsion?''}
+{Existing field, increasing or decreasing, induced field opposite or along, right-hand rule for the current. Check that the force opposes the motion.}
+{Making the induced field always opposite to the existing one, even when the flux is falling.}
+{A bar magnet held vertically with its south pole downwards falls through a horizontal ring. Viewed from above, the induced current in the
+ring while the magnet approaches from above, and while it moves away below, is:}
+{anticlockwise, then clockwise}{clockwise, then anticlockwise}{clockwise both times}{anticlockwise both times\archans{B}{Field lines
+enter a south pole, so below the falling S pole the field through the ring points up, and throughout the fall the flux through the ring is
+upward (inside the magnet the field runs from S up to N). While the magnet approaches, this upward flux grows, the induced field points down,
+and a downward field means a clockwise current seen from above. While it moves away the upward flux shrinks, the induced field points up, and
+the current is anticlockwise. Option (A) is the answer for a magnet falling north pole first; (C) and (D) miss the reversal as the flux
+stops growing and starts to fall.}}
+
+\archq{Rod on rails with a resistor}
+{``A rod slides on rails joined by $R$ in a field $B$; find the current, the force, the terminal speed, or the power.''}
+{$\emf=B\ell v$, $I=B\ell v/R$, drag $B^2\ell^2v/R$; at terminal speed the drag balances the driving force (an applied force, or $mg$, or
+$mg\sin\alpha$ on an incline, using the component of $\B$ perpendicular to the rails' plane).}
+{Using the full $B$ when the field is not perpendicular to the plane of the rails, or forgetting the square in $B^2\ell^2$.}
+{A rod of mass \SI{0.10}{kg} and length \SI{1.0}{m} slides down smooth vertical rails joined by a \SI{2.0}{\ohm} resistor, in a horizontal
+field of \SI{0.50}{T} perpendicular to the rails' plane. Its terminal speed is ($g=\SI{10}{m/s^2}$):}
+{\SI{4.0}{m/s}}{\SI{0.13}{m/s}}{\SI{0.80}{m/s}}{\SI{8.0}{m/s}\archans{D}{$v_t=mgR/(B^2\ell^2)=0.10\times10\times2.0/(0.25\times1.0)=\SI{8.0}{m/s}$.
+Option (A) uses $B$ in place of $B^2$; (B) inverts the ratio; (C) is $mR/B^2\ell^2$, the time constant in seconds, not a speed.}}
+
+\archq{Rotating rod or disc}
+{``A rod pivoted at one end, a wheel with spokes, or a disc rotates in a field; find the emf between centre and rim.''}
+{$\emf=\tfrac12B\omega\ell^2$ for each radius; spokes and the radii of a disc are in parallel, so the number of spokes does not change the emf.}
+{Using $B\omega\ell^2$ (forgetting that the average speed is half the tip speed), or multiplying by the number of spokes.}
+{A wheel with $8$ metal spokes, each \SI{0.50}{m} long, rotates at \SI{120}{rev/min} in a plane perpendicular to a uniform field of
+\SI{0.40}{T}. The emf between the axle and the rim is about:}
+{\SI{0.63}{V}}{\SI{1.3}{V}}{\SI{5.0}{V}}{\SI{0.10}{V}\archans{A}{$\omega=2\pi\times2.0=\SI{12.6}{rad/s}$, so
+$\emf=\tfrac12(0.40)(12.6)(0.50)^2=\SI{0.63}{V}$; the spokes are in parallel, so their number is irrelevant. Option (B) omits the
+$\tfrac12$; (C) multiplies by the $8$ spokes as though they were in series; (D) uses $2.0$ revolutions per second in place of $\omega$.}}
+
+\archq{Induced electric field near a solenoid}
+{``The field in a long solenoid changes at a given rate; find the induced $E$ (or the force on a charge) at distance $r$.''}
+{$E(2\pi r)=$ rate of change of the flux \emph{enclosed}: $E=(r/2)\,dB/dt$ inside, $(r_0^2/2r)\,dB/dt$ outside a solenoid of radius $r_0$.}
+{Taking $E=0$ outside because $B=0$ there, or using the inside formula at a point outside.}
+{A long solenoid of radius \SI{2.0}{cm} has its field increasing at \SI{0.50}{T/s}. The induced electric field at \SI{4.0}{cm} from its
+axis is:}
+{\SI{1.0e-2}{V/m}}{zero, since $B=0$ there}{\SI{5.0e-3}{V/m}}{\SI{2.5e-3}{V/m}\archans{D}{Outside, only the area $\pi r_0^2$ carries flux, so
+$E=r_0^2(dB/dt)/2r=(0.020)^2(0.50)/(2\times0.040)=\SI{2.5e-3}{V/m}$. Option (A) applies the inside formula $(r/2)\,dB/dt$ at $r=\SI{4.0}{cm}$; (B)
+confuses the field at a point with the flux enclosed by the path; (C) drops the $2$ in $2\pi r$.}}
+
+\archq{Self-inductance and stored energy}
+{``Find $L$ of a solenoid, the back emf for a given $dI/dt$, or the energy stored; or compare two coils.''}
+{$L=\mu_0N^2A/\ell$; back emf $L\,dI/dt$; $U=\tfrac12LI^2$. For comparisons write $L\propto N^2r^2/\ell$ and track every factor.}
+{Thinking $L\propto N$, or forgetting that the area changes with the radius.}
+{The wire of a long solenoid is unwound and rewound, all of it, into a solenoid of the same length but half the radius. Its self-inductance
+(neglecting end effects) becomes:}
+{unchanged}{four times as large}{half as large}{twice as large\archans{A}{The same wire makes turns half as long, so there are $2N$ of them,
+and $L\propto N^2r^2$ becomes $(2N)^2(r/2)^2=N^2r^2$: unchanged. Option (B) counts the extra turns but forgets the smaller area; (C) takes
+$L\propto N$; (D) takes the flux proportional to the radius instead of the area.}}
+
+\archq{LR circuit: first instant and long run}
+{``A switch closes in a circuit with an inductor; find a current just after closing and long after.''}
+{Inductor current cannot jump: an inductor carrying no current is an open circuit at $t=0^+$, and a plain wire as $t\to\infty$.}
+{Treating the inductor as a wire at $t=0^+$, which is the capacitor's behaviour.}
+{In Figure~\ref{fig:ind-lr-branch} let the cell be \SI{10}{V}, $R_1=\SI{2.0}{\ohm}$ and $R_2=\SI{3.0}{\ohm}$, with an ideal inductor. The
+current through $R_2$ just after S closes, and long after, is:}
+{\SI{2.0}{A} both times}{\SI{2.0}{A}, then \SI{5.0}{A}}{\SI{2.0}{A}, then zero}{zero, then \SI{2.0}{A}\archans{C}{At first the
+inductor blocks current, so $R_1$ and $R_2$ are in series: $10/5.0=\SI{2.0}{A}$ through $R_2$. Long after, the inductor short-circuits $R_2$,
+whose current falls to zero while the cell drives \SI{5.0}{A} through $L$. Option (A) ignores the inductor altogether; (B) gives the cell's final
+current, not $R_2$'s; (D) treats the inductor as a wire at the start and as a break at the end, the capacitor's rules.}}
+
+\archq{Generator peak emf}
+{``A coil of $N$ turns and area $A$ rotates at so many revolutions per second (or per minute) in a field $B$; find the peak emf.''}
+{$\emf_0=NBA\omega$ with $\omega=2\pi f$ and $f$ in revolutions per second.}
+{Using $f$ for $\omega$ (losing $2\pi$), or putting in revolutions per minute without converting.}
+{A coil of $50$ turns and area \SI{0.010}{m^2} rotates at \SI{600}{rev/min} about an axis perpendicular to a field of \SI{0.20}{T}. The
+peak emf is about:}
+{\SI{0.10}{V}}{\SI{60}{V}}{\SI{6.3}{V}}{\SI{0.13}{V}\archans{C}{$f=\SI{10}{rev/s}$, $\omega=2\pi f=\SI{62.8}{rad/s}$, so
+$\emf_0=50\times0.20\times0.010\times62.8=\SI{6.3}{V}$. Option (A) uses $f=10$ in place of $\omega$, losing the $2\pi$; (B) uses $600$ as though it were $\omega$;
+(D) forgets the $50$ turns.}}
+
+\section{Practice Problems}\label{sec:practice-induction}
+
+The problems follow the order of the chapter and rise from routine to demanding. Use $\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$ and
+$g=\SI{9.8}{m/s^2}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:ind-flux} A circular loop of radius \SI{5.0}{cm} lies in a uniform field of \SI{0.40}{T} whose direction makes $60^\circ$ with
+the loop's plane. Find the flux through it.
+\item\label{pp:ind-linear} The field through a $50$-turn coil of area \SI{4.0e-3}{m^2} (perpendicular to the coil) varies as
+$B=0.20+0.30t$ tesla, with $t$ in seconds. Find the emf.
+\item\label{pp:ind-quadratic} The flux through a loop is $\Phi_B=(2t^2-4t+1)\times10^{-3}\,\si{\weber}$. Find the emf at $t=\SI{3}{s}$, and the
+instant at which it is momentarily zero.
+\item\label{pp:ind-pull} A $20$-turn coil of area \SI{0.010}{m^2} and resistance \SI{5.0}{\ohm} is pulled out of a \SI{0.50}{T} field (perpendicular to
+it) to a field-free region. What charge flows? Does the answer depend on whether it is pulled out in \SI{0.1}{s} or \SI{1}{s}? Does the heat produced?
+\item\label{pp:ind-lenz-two} Two coaxial loops face each other. The current in the first is switched on. Do they attract or repel while the current
+rises? Explain with Lenz's law, and say what happens when it is switched off.
+\item\label{pp:ind-aircraft} An aircraft with a wingspan of \SI{40}{m} flies horizontally at \SI{250}{m/s} where the vertical component of the Earth's
+field is \SI{4.0e-5}{T}. Find the emf between its wingtips. Why can it not be used to power anything on board?
+\item\label{pp:ind-incline} A rod of mass $m$ and length $\ell$ slides without friction down rails inclined at $\alpha$ to the horizontal, joined at the
+bottom by a resistor $R$. A uniform vertical field $B$ acts. Show that the terminal speed is $mgR\sin\alpha/(B^2\ell^2\cos^2\alpha)$.
+\item\label{pp:ind-coast} A rod of mass \SI{0.20}{kg} on horizontal rails \SI{0.50}{m} apart, joined by a \SI{0.10}{\ohm} resistor in a vertical field of
+\SI{1.0}{T}, is given a speed of \SI{2.0}{m/s} and released. Find the time constant of its slowing, how far it travels before stopping, and the
+total heat produced.
+\item\label{pp:ind-semicircle} A semicircular wire of radius $a$ moves with velocity $v$ perpendicular to the diameter joining its ends, in its own plane,
+in a field $B$ perpendicular to the plane. Find the emf between its ends.
+\item\label{pp:ind-ring-solenoid} A long solenoid has $2000$ turns per metre and radius \SI{3.0}{cm}; its current rises at \SI{100}{A/s}. A ring of radius
+\SI{6.0}{cm} and resistance \SI{0.020}{\ohm} encircles it coaxially. Find the induced current in the ring and the induced electric field at the ring.
+\item\label{pp:ind-toroid} A toroid of $500$ turns has a square cross-section of side \SI{2.0}{cm} and a mean radius of \SI{10}{cm}. Estimate its
+self-inductance, treating the field as uniform over the cross-section at its value at the mean radius.
+\item\label{pp:ind-energy-mri} The magnet of an MRI scanner has a field of \SI{1.5}{T} in a bore of volume about \SI{1.0}{m^3}. Estimate the energy stored,
+and the inductance if the current is \SI{400}{A}.
+\item\label{pp:ind-mutual-two} Two coils have self-inductances \SI{40}{mH} and \SI{90}{mH} and coupling coefficient $\kappa=0.50$. Find $M$, and the
+inductance of the pair in series with fluxes adding and with fluxes opposing.
+\item\label{pp:ind-lr-time} An inductor of \SI{2.0}{H} and resistance \SI{4.0}{\ohm} is connected to a \SI{12}{V} battery. Find the current and the rate of
+change of current at $t=\SI{0.50}{s}$, and the time at which the energy stored is a quarter of its final value.
+\item\label{pp:ind-lr-power} In an LR circuit being switched on, show that the rate at which energy is stored in the inductor is greatest at
+$t=\tau\ln2$, when the current is half its final value.
+\item\label{pp:ind-generator-design} A generator is to give a peak emf of \SI{325}{V} at \SI{50}{Hz} with a coil of area \SI{0.050}{m^2} in a field of
+\SI{0.40}{T}. How many turns are needed?
+\end{enumerate}
+
+\subsection*{Answers}
+
+\begin{enumerate}[itemsep=2pt]
+\item $\Phi_B=BA\cos30^\circ$ (the angle with the normal is $30^\circ$) $=0.40\times\pi(0.050)^2\times0.866=\SI{2.7e-3}{\weber}$.
+\item $\emf=NA\,dB/dt=50\times4.0\times10^{-3}\times0.30=\SI{0.060}{V}$, constant.
+\item $\emf=-(4t-4)\times10^{-3}$; at $t=\SI{3}{s}$, $|\emf|=\SI{8.0e-3}{V}$; zero at $t=\SI{1}{s}$, where the flux is at its minimum.
+\item $Q=NBA/R=20\times0.50\times0.010/5.0=\SI{0.020}{C}$, the same either way. The heat is not: $\int I^2R\,dt$ is ten times larger for the pull ten
+times faster (for a steady pull), because the current is ten times larger for a tenth of the time.
+\item They repel while the current rises (the induced current in the second loop opposes the first's, and antiparallel currents repel); they
+attract while it falls. When it is steady there is no force.
+\item $\emf=B_Vv\ell=4.0\times10^{-5}\times250\times40=\SI{0.40}{V}$. Any circuit on board moves with the aircraft, so its wires have the same
+motional emf, which cancels round any closed loop.
+\item The component of $\B$ perpendicular to the rails' plane is $B\cos\alpha$ (equivalently, the component of velocity perpendicular to $\B$ is
+$v\cos\alpha$), so $\emf=B\ell v\cos\alpha$ and $I=B\ell v\cos\alpha/R$. The horizontal force $I\ell B$ has component $I\ell B\cos\alpha$ along the
+rails. Setting $B^2\ell^2v\cos^2\alpha/R=mg\sin\alpha$ gives the result.
+\item $\tau_m=mR/(B^2\ell^2)=0.20\times0.10/(1.0\times0.25)=\SI{0.080}{s}$; $v=v_0e^{-t/\tau_m}$, distance $v_0\tau_m=\SI{0.16}{m}$;
+heat $=\tfrac12mv_0^2=\SI{0.40}{J}$.
+\item The emf equals that of the straight diameter joining the ends: $\emf=2aBv$ (the flux swept depends only on the end points).
+\item The ring encloses the solenoid's whole flux: $|\emf|=\mu_0n\,(dI/dt)\,\pi r_0^2=4\pi\times10^{-7}\times2000\times100\times\pi(0.030)^2
+=\SI{7.1e-4}{V}$, $I=\SI{0.036}{A}$; $E=\emf/(2\pi r)=\SI{1.9e-3}{V/m}$.
+\item $B=\mu_0NI/(2\pi r)$ at the mean radius, flux per turn $BA$: $L=\mu_0N^2A/(2\pi r)=4\pi\times10^{-7}\times500^2\times4.0\times10^{-4}/(2\pi\times0.10)
+=\SI{2.0e-4}{H}$.
+\item $U=B^2\Vol/2\mu_0=(1.5)^2(1.0)/(2\times4\pi\times10^{-7})=\SI{9.0e5}{J}$; $L=2U/I^2=\SI{11}{H}$.
+\item $M=0.50\sqrt{0.040\times0.090}=\SI{30}{mH}$; series aiding $40+90+60=\SI{190}{mH}$, opposing $40+90-60=\SI{70}{mH}$.
+\item $\tau=\SI{0.50}{s}$, $I_{\max}=\SI{3.0}{A}$; $I=3.0(1-e^{-1})=\SI{1.9}{A}$, $dI/dt=(\emf/L)e^{-1}=\SI{2.2}{A/s}$. $U\propto I^2$, so a quarter of the final
+energy means $I=I_{\max}/2$: $t=\tau\ln2=\SI{0.35}{s}$.
+\item $dU/dt=LI\,dI/dt=(\emf^2/R)(1-e^{-t/\tau})e^{-t/\tau}$; with $x=e^{-t/\tau}$ this is proportional to $x(1-x)$, greatest at $x=\tfrac12$, that is,
+$t=\tau\ln2$, where $I=I_{\max}/2$.
+\item $N=\emf_0/(BA\omega)=325/(0.40\times0.050\times314)=51.7$, so $52$ turns.
+\end{enumerate}
+
+\section{Challenge Problems}\label{sec:challenge-induction}
+
+These combine the chapter's ideas with mechanics and need several steps. Each solution is given in full.
+
+\begin{challengebox}{A rod on rails with a capacitor}
+A rod of mass $m$ and length $\ell$ can slide without friction on horizontal rails joined at one end by an uncharged capacitor
+$C$ instead of a resistor (resistance negligible everywhere). A vertical field $B$ acts. A constant horizontal force $F$ is applied
+to the rod from rest. Show that the rod moves with constant acceleration, find it, and account for the work done by $F$.
+\challengeans{With no resistance, the capacitor's voltage always equals the emf: $q=CB\ell v$. The current is
+$I=dq/dt=CB\ell\,dv/dt$, and the drag is $I\ell B=CB^2\ell^2\,dv/dt$. Newton's second law, $F-CB^2\ell^2\,dv/dt=m\,dv/dt$, gives
+\[
+\frac{dv}{dt}=\frac{F}{m+CB^2\ell^2},
+\]
+a constant: the circuit simply adds an effective mass $CB^2\ell^2$ to the rod. Since $F=(m+CB^2\ell^2)\,dv/dt$, the work done by $F$ while the rod
+reaches speed $v$ is, by the work--energy theorem applied to this effective mass, $\tfrac12(m+CB^2\ell^2)v^2$. Of this, $\tfrac12mv^2$ is the rod's kinetic energy and
+$\tfrac12CB^2\ell^2v^2=\tfrac12C(B\ell v)^2$ is the energy stored in the capacitor. Nothing is dissipated, since there is no
+resistance.}
+\end{challengebox}
+
+\begin{challengebox}{The betatron condition}
+Electrons of charge $-e$ circle at a fixed radius $r$ in a betatron. The field at the orbit is $B_{\text{orb}}$ and the average field over
+the area inside the orbit is $\bar B$, so the flux through the orbit is $\Phi_B=\pi r^2\bar B$. Both fields rise together. Show that
+the orbit radius stays constant only if $B_{\text{orb}}=\tfrac12\bar B$ at every instant.
+\challengeans{The induced field along the orbit has size $E=(1/2\pi r)\,d\Phi_B/dt=\tfrac12r\,d\bar B/dt$, and it pushes the electron
+along the orbit, so the momentum grows as $dp/dt=eE=\tfrac12er\,d\bar B/dt$. Starting from rest with zero field, $p=\tfrac12er\bar B$.
+For a circular orbit of fixed radius the magnetic force must supply the centripetal force: $p=eB_{\text{orb}}r$
+(\chref{ch:magforce}). Equating, $eB_{\text{orb}}r=\tfrac12er\bar B$, so $B_{\text{orb}}=\tfrac12\bar B$. The field at the orbit must be
+half the average field inside it, which is arranged by shaping the pole pieces so the field is stronger near the centre.}
+\end{challengebox}
+
+\begin{challengebox}{A square loop falling out of a field}
+A square loop of side $a$, mass $m$ and resistance $R$ hangs in a vertical plane with its upper part in a region of uniform horizontal
+field $B$ (perpendicular to the loop) whose lower boundary is horizontal, and its lower part below the boundary in no field. It is released
+from rest. (a) Find the terminal speed it would reach if the loop were long enough. (b) For $m=\SI{10}{g}$, $a=\SI{10}{cm}$, $R=\SI{0.020}{\ohm}$,
+$B=\SI{1.0}{T}$, find the terminal speed and the time constant, and decide whether a loop that starts with its top edge \SI{5.0}{cm} above the
+boundary reaches terminal speed before leaving the field.
+\challengeans{(a) As the loop falls, the area of it inside the field shrinks at the rate $av$, so $|\emf|=Bav$ and $I=Bav/R$. The forces
+on the two vertical sides cancel; the top side carries current $I$ in the field and feels $IaB=B^2a^2v/R$, upwards (Lenz: the loop is
+losing flux, and the force resists its leaving). So $m\,dv/dt=mg-B^2a^2v/R$, with $v_t=mgR/(B^2a^2)$ and $\tau_m=mR/(B^2a^2)$.
+(b) $B^2a^2=\SI{0.010}{T^2.m^2}$, so $v_t=0.010\times9.8\times0.020/0.010=\SI{0.196}{m/s}$ and $\tau_m=\SI{0.020}{s}$. Starting from rest, the
+distance fallen is $x=v_t\left[t-\tau_m(1-e^{-t/\tau_m})\right]$. After $3\tau_m=\SI{0.060}{s}$, $v=0.95v_t$ and $x=0.196\,[0.060-0.020(0.950)]=\SI{8.0e-3}{m}$,
+well under \SI{5.0}{cm}. So it reaches (practically) terminal speed within about a centimetre and leaves the field drifting at about
+\SI{0.20}{m/s}, then accelerates freely at $g$ once the top edge crosses the boundary.}
+\end{challengebox}
+
+\begin{challengebox}{An inductor switched from one resistor to another}
+An inductor $L=\SI{0.40}{H}$ of negligible resistance carries a steady current of \SI{2.0}{A} from a cell through a resistor $R_1$. At $t=0$ the cell is
+disconnected and, at the same instant, the inductor is connected across a resistor $R_2=\SI{8.0}{\ohm}$ (the switch makes before it breaks). (a)
+Find the voltage across $R_2$ just after switching, and compare it with the voltage of the cell if $R_1=\SI{6.0}{\ohm}$. (b) Find the time for the
+current to fall to \SI{0.50}{A} and the heat produced in $R_2$ in that time.
+\challengeans{(a) The cell's emf was $I R_1=\SI{12}{V}$. Just after switching the inductor still carries \SI{2.0}{A}, now through $R_2$, so the voltage
+across $R_2$ is $2.0\times8.0=\SI{16}{V}$, more than the cell's: an inductor forces its current through whatever resistance it meets, and
+the voltage needed can exceed any in the original circuit. With $R_2\to\infty$ (an opening switch) the voltage would be unbounded, which is
+the spark of Section~\ref{sec:lr}. (b) $\tau=L/R_2=\SI{0.050}{s}$; $0.50=2.0e^{-t/\tau}$ gives $t=\tau\ln4=\SI{0.069}{s}$. The heat is the fall in
+stored energy, $\tfrac12L(2.0^2-0.50^2)=\tfrac12(0.40)(3.75)=\SI{0.75}{J}$.}
+\end{challengebox}

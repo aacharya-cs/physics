@@ -1,0 +1,28 @@
+% cap_partial: a slab of thickness t < d between the plates, and the field across the gap (Ch 5, fig:cap-partial)
+% Plates at x = 0 (+Q) and x = d (-Q); slab (eps_r = 3) of thickness t somewhere in between.
+% E = E0 = sigma/eps0 in the air, E0/eps_r in the slab (drawn to scale, d = 4, t = 1.6 units).
+% V = E0 (d - t) + (E0/eps_r) t, so C = eps0 A / (d - t + t/eps_r).  The slab's position does not matter.
+\begin{tikzpicture}
+\def\d{4.0}\def\sa{1.1}\def\sb{2.7}
+% capacitor
+\begin{scope}[yshift=2.2cm]
+\fill[dielectric] (\sa,0) rectangle (\sb,2.0);
+\fill[conductor] (-0.1,-0.1) rectangle (0,2.1);
+\fill[conductor] (\d,-0.1) rectangle (\d+0.1,2.1);
+\node[cCrim,anchor=south] at (-0.05,2.1) {$+Q$};
+\node[cPrim,anchor=south] at (\d+0.05,2.1) {$-Q$};
+\foreach \y in {0.4,1.0,1.6} {\draw[efield] (0.15,\y) -- (0.95,\y); \draw[efield] (2.85,\y) -- (3.85,\y);
+   \draw[efield] (1.55,\y) -- ({1.55+0.8/3},\y);}
+\node at (2.3,1.3) {$\varepsilon_r$};
+\draw[dim] (\sa,2.3) -- (\sb,2.3) node[midway,above,cSteel] {$t$};
+\draw[dim] (0,-0.55) -- (\d,-0.55) node[midway,below,cSteel] {$d$};
+\end{scope}
+% E profile
+\draw[-bookhead,thin line] (0,0) -- (\d+0.6,0) node[anchor=north] {$x$};
+\draw[-bookhead,thin line] (0,0) -- (0,1.55) node[anchor=east] {$E$};
+\draw[curve,cAcc] (0,1.2) -- (\sa,1.2) -- (\sa,0.4) -- (\sb,0.4) -- (\sb,1.2) -- (\d,1.2);
+\node[anchor=east,font=\small] at (0,1.2) {$E_0$};
+\node[anchor=east,font=\small] at (0,0.4) {$E_0/\varepsilon_r$};
+\draw[guide] (0,0.4) -- (\sa,0.4);
+\draw[guide] (\sa,0) -- (\sa,0.4) (\sb,0) -- (\sb,0.4) (\d,0) -- (\d,1.2);
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% gauss_cube_corner: a charge at the corner of a cube (Vol IV Ch 3, fig:gauss-cubecorner)
+% Oblique projection, depth axis (0.5,0.35).  Eight cubes of side a (1.3 cm) meet at q and together
+% form a cube of side 2a with q at its centre, so each small cube takes q/(8 eps0).  Of the shaded
+% cube's six faces, the three that meet at q contain the radial field (zero flux); the three far faces
+% share q/(8 eps0) equally, q/(24 eps0) each.
+\begin{tikzpicture}[z={(0.5,0.35)}]
+\def\a{1.3}
+% the big cube (side 2a) centred on q at the origin, dashed
+\foreach \x in {-1,1}{\foreach \y in {-1,1}{\draw[guide] (\x*\a,\y*\a,-\a) -- (\x*\a,\y*\a,\a);}}
+\foreach \z in {-1,1}{\draw[guide] (-\a,-\a,\z*\a) rectangle (\a,\a,\z*\a);}
+\draw[guide] (-\a,0,-\a) -- (\a,0,-\a) (0,-\a,-\a) -- (0,\a,-\a);
+\draw[guide] (0,\a,-\a) -- (0,\a,\a) (\a,0,-\a) -- (\a,0,\a);
+% the shaded small cube: x 0..a, y 0..a, z -a..0 (front upper right)
+\fill[cSteel!14] (0,0,-\a) -- (\a,0,-\a) -- (\a,\a,-\a) -- (0,\a,-\a) -- cycle;
+\fill[cSteel!22] (\a,0,-\a) -- (\a,0,0) -- (\a,\a,0) -- (\a,\a,-\a) -- cycle;
+\fill[cSteel!8] (0,\a,-\a) -- (\a,\a,-\a) -- (\a,\a,0) -- (0,\a,0) -- cycle;
+\draw[gaussian] (0,0,-\a) -- (\a,0,-\a) -- (\a,\a,-\a) -- (0,\a,-\a) -- cycle;
+\draw[gaussian] (\a,0,-\a) -- (\a,0,0) -- (\a,\a,0) -- (\a,\a,-\a);
+\draw[gaussian] (0,\a,-\a) -- (0,\a,0) -- (\a,\a,0);
+\draw[gaussian,hidden] (0,0,0) -- (\a,0,0) (0,0,0) -- (0,\a,0) (0,0,0) -- (0,0,-\a);
+\pic[scale=0.8] at (0,0,0) {pos charge};
+\node[anchor=south east] at (-0.1,0.1,0) {$q$};
+\node[anchor=west,font=\footnotesize,align=left] at (\a+0.95,0.65,-\a) {three far faces:\\ $q/24\varepsilon_0$ each};
+\draw[leader] (\a+0.95,0.65,-\a) -- (\a,0.65,-0.55);
+\node[anchor=north,font=\footnotesize,align=center] at (0,-\a-0.15,-\a) {eight such cubes surround $q$};
+\end{tikzpicture}

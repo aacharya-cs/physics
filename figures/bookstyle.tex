@@ -35,6 +35,23 @@
 %       proton   pale accent disc (style `proton')   neutron  cMoon disc (`neutron')
 %       alpha    plum      beta-minus, electron  primary      beta-plus, positron  crimson
 %       neutrino teal, dashed      gamma, photon  accent, always a wavy line (`photon')
+%     Electromagnetism (Volume IV):
+%       accent   electric field E: vectors (`efield') and field lines (`E line')
+%       teal     magnetic field B: vectors (`bfield') and field lines (`B line');
+%                B into/out of the page: the `into page'/`out of page' pics
+%       crimson  forces, as everywhere (electric, magnetic, Lorentz)
+%       forest   velocity, as everywhere
+%       primary  current I (`current', `current arrow'), current density J
+%       plum     potential V and equipotentials (`equipotential'), energies U
+%       ink      dipole moments p and mu, area vectors dA (`moment')
+%       charges  positive: crimson disc with +  (`pos charge' pic)
+%                negative: primary disc with -  (`neg charge' pic), matching
+%                positron/electron in Volume III
+%       steel dashed outline: Gaussian surfaces and Amperian loops (`gaussian')
+%       conductors cMoon fill (`conductor'); dielectrics pale amber (`dielectric');
+%       magnets: N pole pale crimson, S pole pale primary (`north pole', `south pole')
+%       circuits: circuitikz, american symbols, drawn in ink at circuit size
+%                 (\ctikzset below); current arrows and labels as above
 %   * Labels sit beside what they name, in the colour of what they name.
 % -----------------------------------------------------------------------------
 
@@ -158,6 +175,32 @@
   neutron/.style={draw=cSteel,fill=cMoon,thin line},
   photon/.style={cAcc,decorate,decoration={snake,amplitude=1.3pt,
     segment length=5pt,post length=2.5mm}},
+  % ------------------------------------------------------ electromagnetism ---
+  efield/.style={vector,cAcc},
+  bfield/.style={vector,cTeal},
+  current/.style={vector,cPrim},
+  % field lines carry a mid-line arrowhead: \draw[E line] ... or [E line=0.3]
+  E line/.style={construction,cAcc,mid arrow=#1},
+  E line/.default=0.5,
+  B line/.style={construction,cTeal,mid arrow=#1},
+  B line/.default=0.5,
+  % a current direction marked on a wire: \draw[current arrow] (a) -- (b);
+  current arrow/.style={draw=none,postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow[cPrim]{bookhead}}}},
+  current arrow/.default=0.5,
+  equipotential/.style={thin line,cPlum,dash pattern=on 4pt off 2pt},
+  moment/.style={vector,cInk},
+  gaussian/.style={thin line,draw=cSteel,dash pattern=on 3pt off 2pt},
+  conductor/.style={fill=cMoon,draw=cInk,line width=0.7pt},
+  dielectric/.style={fill=cAmber!28,draw=cAmber!80!cInk,thin line},
+  north pole/.style={fill=cCrim!28,draw=cInk,line width=0.7pt},
+  south pole/.style={fill=cPrim!22,draw=cInk,line width=0.7pt},
+  % point charges, drawn (not typeset) so they scale cleanly:
+  % \pic at (P) {pos charge};   \pic[scale=0.7] at (P) {neg charge};
+  pos charge/.pic={\draw[cCrim,thin line,fill=cCrim!22] (0,0) circle[radius=0.15];
+    \draw[cCrim,line width=0.8pt] (-0.085,0) -- (0.085,0) (0,-0.085) -- (0,0.085);},
+  neg charge/.pic={\draw[cPrim,thin line,fill=cPrim!20] (0,0) circle[radius=0.15];
+    \draw[cPrim,line width=0.8pt] (-0.085,0) -- (0.085,0);},
   % ---------------------------------------------------------------- text ----
   % every figure starts from \small (9.6pt; subscripts 6.7pt); \footnotesize (8.75pt)
   % is the floor, for plain words only
@@ -172,6 +215,22 @@
 }
 
 \def\persp{0.25}
+% ---------------------------------------------------------------- circuits --
+% circuitikz (loaded with the american option) in the book's ink and weights;
+% components a little smaller than the package default so circuits sit at text size
+\ctikzset{
+  color=cInk,
+  bipoles/thickness=1,
+  bipoles/length=1.1cm,
+  resistors/scale=0.85,
+  capacitors/scale=0.85,
+  inductors/scale=0.85,
+  csources/scale=0.85,
+  monopoles/ground/width=0.2,
+  current/distance=0.5,
+  label/align=smart,
+}
+\tikzset{circuit/.style={line width=0.8pt,font=\small}}
 % ----------------------------------------------------------------- plots ----
 \usepgfplotslibrary{groupplots}
 \pgfplotsset{

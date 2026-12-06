@@ -1,0 +1,43 @@
+% shm_refcircle: SHM as the shadow of uniform circular motion (Vol V Ch 1, fig:shm-refcircle)
+% Top: the reference particle P moves anticlockwise round a circle of radius A (1.5 cm drawn) at
+%   constant angular speed omega.  At t = 0 it was at angle phi = 30 deg (grey ghost P0); it is drawn
+%   at angle omega t + phi = 120 deg, a quarter period later.  Its foot Q on the x-axis is at
+%   x = A cos(omega t + phi) = A cos 120 deg = -0.75 cm.
+% Below: the history x(t) = A cos(omega t + phi), with time running DOWN the page (one period =
+%   3.6 cm), so the dashed guide drops straight from Q to the matching point of the graph, at
+%   t = T/4 (3.6/4 = 0.9 cm below the start of the time axis).
+\begin{tikzpicture}
+  \def\A{1.5}\def\ph{30}\def\th{120}\def\Lp{3.6}\def\yo{-2.0}
+  \draw[thin line,cInk,-smallhead] ({-\A-0.6},0) -- ({\A+0.7},0) node[anchor=west] {$x$};
+  \draw[thin line,cGrey] (0,{-\A-0.3}) -- (0,{\A+0.3});
+  \draw[orbitpath] (0,0) circle[radius=\A];
+  % ghost at t = 0
+  \draw[thin line,cSteel,ghost] (0,0) -- (\ph:\A);
+  \node[dot,ghost] at (\ph:\A) {};
+  \node[anchor=south west,inner sep=1pt,text=cSteel] at (\ph:\A) {$P_0$ ($t=0$)};
+  % P at time t
+  \draw[thin line,cSteel] (0,0) -- (\th:\A) node[pos=0.72,anchor=south west,inner sep=1pt,text=cSteel] {$A$};
+  \node[dot] (P) at (\th:\A) {};
+  \node[anchor=south east,inner sep=1.5pt] at (\th:\A) {$P$};
+  \draw[angle arc] (0.38,0) arc[start angle=0,end angle=\th,radius=0.38];
+  \node[anchor=south,inner sep=1pt] at (60:0.42) {$\omega t{+}\phi$};
+  \draw[rotation] (-30:{\A+0.25}) arc[start angle=-30,end angle=10,radius={\A+0.25}];
+  \node[anchor=west] at (-10:{\A+0.35}) {$\omega$};
+  % foot Q and its shadow line
+  \pgfmathsetmacro\xq{\A*cos(\th)}
+  \draw[guide] (\th:\A) -- (\xq,0);
+  \node[dot,cCrim] at (\xq,0) {};
+  \node[anchor=north east,inner sep=1.5pt,cCrim] at (\xq,0) {$Q$};
+  % ------------------------------------------------------------ x(t) below, t downwards
+  \draw[thin line,cInk,-smallhead] ({-\A-0.6},\yo) -- ({\A+0.7},\yo) node[anchor=west] {$x$};
+  \draw[thin line,cInk,-smallhead] (0,\yo) -- (0,{\yo-1.18*\Lp}) node[anchor=north] {$t$};
+  \foreach \u/\lab in {-1/{-A},1/A}{\draw[dimtick] ({\u*\A},\yo) -- ({\u*\A},{\yo-1.1*\Lp});
+    \node[anchor=south,inner sep=2pt] at ({\u*\A},\yo) {$\lab$};}
+  \draw[curve,cCrim,domain=0:1.1,samples=120] plot ({\A*cos(\ph+360*\x)},{\yo-\Lp*\x});
+  \pgfmathsetmacro\ut{(\th-\ph)/360}
+  \draw[guide] (\xq,0) -- (\xq,{\yo-\Lp*\ut});
+  \node[dot,cCrim] at (\xq,{\yo-\Lp*\ut}) {};
+  \draw[thin line,cInk] (-0.08,{\yo-\Lp}) -- (0.08,{\yo-\Lp});
+  \node[anchor=west,fill=white,inner sep=1pt] at (0.1,{\yo-\Lp}) {$T$};
+  \node[anchor=west,cCrim,align=left] at ({\A+0.15},{\yo-0.55*\Lp}) {$x=A\cos(\omega t+\phi)$};
+\end{tikzpicture}

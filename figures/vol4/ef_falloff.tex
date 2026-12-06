@@ -1,0 +1,18 @@
+% ef_falloff: how the field falls with distance for a point, a line and a sheet
+% (Vol IV Ch 2, fig:ef-falloff).  Each normalised to 1 at r = r0:
+%   point charge 1/r^2,  infinite line 1/r,  infinite sheet constant.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.6cm, height=5.0cm,
+    xmin=0, xmax=4.3, ymin=0, ymax=2.3,
+    xtick={1,2,3,4}, xticklabels={$r_0$,$2r_0$,$3r_0$,$4r_0$},
+    ytick={1}, yticklabels={$E_0$},
+    xlabel={distance}, ylabel={$E$},
+    ylabel style={at={(axis description cs:-0.09,0.75)}}]
+  \addplot[cAcc,domain=0.66:4.1,samples=120] {1/x^2};
+  \addplot[cPrim,domain=0.44:4.1,samples=120] {1/x};
+  \addplot[cFor,domain=0:4.1,samples=2] {1};
+  \draw[leader,cAcc] (axis cs:0.82,1.487) -- (axis cs:1.4,1.75) node[anchor=west,font=\footnotesize] {point: $1/r^2$};
+  \node[cPrim,anchor=west,font=\footnotesize] at (axis cs:2.6,0.55) {line: $1/r$};
+  \node[cFor,anchor=south west,font=\footnotesize] at (axis cs:2.6,1.0) {sheet: constant};
+\end{axis}
+\end{tikzpicture}

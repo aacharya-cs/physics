@@ -1,0 +1,72 @@
+% found_solidangle: solid angle (Foundations, fig:found-solidangle)
+% Left: a small patch dA at distance r from O, tilted so that its normal makes the angle
+%   theta = 40 degrees with the line of sight.  What O "sees" is its projection
+%   dA cos(theta) across the line of sight, which fits on the sphere of radius r; so
+%   dOmega = dA cos(theta) / r^2.  (r = 3.1 cm, patch 1.1 cm, edge-on.)
+% Right: a cone of half-angle alpha = 34 degrees from O cuts a cap from the sphere of
+%   radius r = 2.9 cm.  The ring between polar angles theta and theta + dtheta
+%   (theta = 13, dtheta = 9 degrees) has radius r sin(theta) and width r dtheta, so area
+%   2 pi r^2 sin(theta) dtheta; summing from 0 to alpha gives Omega = 2 pi (1 - cos alpha).
+%   The view is turned by beta (sin beta = 0.45) from side-on, so each circle of the
+%   sphere about the axis is an ellipse inside the sphere's silhouette.
+\begin{tikzpicture}
+  % ------------------------------------------------------------ left
+  \begin{scope}
+    \def\r{3.1}\def\ph{12}\def\th{40}\def\h{0.7}
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (\ph:\r);
+    \draw[guide] (\ph-14:\r) arc[start angle=\ph-14,end angle=\ph+14,radius=\r];
+    \node[cGrey,anchor=north west,font=\footnotesize] at (\ph-14:\r) {sphere, radius $r$};
+    % the patch, edge-on: normal at angle theta to OP
+    \pgfmathsetmacro\nd{\ph+\th}
+    \coordinate (P1) at ($(P)+(\nd+90:\h)$);
+    \coordinate (P2) at ($(P)+(\nd-90:\h)$);
+    % cone from O to the patch ends
+    \draw[thin line,cSteel] (O) -- (P1) (O) -- (P2);
+    \fill[cAcc!25] (O) -- (P1) -- (P2) -- cycle;
+    \draw[curve,cAcc] (P1) -- (P2);
+    % projection across the line of sight
+    \draw[construction,cInk,hidden] ($(P)+(\ph+90:{\h*cos(\th)})$) -- ($(P)+(\ph-90:{\h*cos(\th)})$);
+    \draw[guide] (O) -- ($(P)+(\ph:1.3)$);
+    \draw[moment] (P) -- ++(\nd:1.0) node[anchor=south west,inner sep=1pt] {$d\A$};
+    \draw[angle arc] (P) ++(\ph:0.55) arc[start angle=\ph,end angle=\nd,radius=0.55];
+    \node at ($(P)+({\ph+\th/2}:0.78)$) {$\theta$};
+    \node[dot] at (O) {};
+    \node[anchor=east] at (O) {$O$};
+    \node[anchor=north,cSteel] at ($(O)!0.5!(P2)$) {$r$};
+    \node[anchor=north,align=center] at (1.9,-1.1) {$d\Omega=\dfrac{dA\cos\theta}{r^2}$};
+  \end{scope}
+  % ------------------------------------------------------------ right
+  \begin{scope}[xshift=7.4cm]
+    \def\sbeta{0.45}\def\r{2.9}\def\al{34}\def\th{13}\def\dth{9}
+    \coordinate (O) at (0,0);
+    % viewing direction turned by beta from side-on, sin(beta) = 0.45: a circle of
+    % polar angle t on the sphere projects to an ellipse centred at (r cos t cos beta, 0)
+    % with semi-axes r sin t sin beta (x) and r sin t (y), inside the silhouette.
+    \pgfmathsetmacro\cb{sqrt(1-\sbeta*\sbeta)}
+    \draw[guide] (-\al-12:\r) arc[start angle=-\al-12,end angle=\al+12,radius=\r];
+    \pgfmathsetmacro\rx{\r*cos(\al)*\cb}\pgfmathsetmacro\ry{\r*sin(\al)}
+    \fill[cAcc!18] (O) -- (\rx,-\ry) arc[start angle=-90,end angle=90,x radius={\sbeta*\ry},y radius=\ry] -- cycle;
+    \draw[thin line,cSteel] (O) -- (\rx,\ry) (O) -- (\rx,-\ry);
+    \draw[thin line,cAcc] (\rx,-\ry) arc[start angle=-90,end angle=90,x radius={\sbeta*\ry},y radius=\ry];
+    \draw[thin line,cAcc,hidden] (\rx,\ry) arc[start angle=90,end angle=270,x radius={\sbeta*\ry},y radius=\ry];
+    % the ring strip between theta and theta + dtheta (front halves)
+    \pgfmathsetmacro\ax{\r*cos(\th)*\cb}\pgfmathsetmacro\ay{\r*sin(\th)}
+    \pgfmathsetmacro\bx{\r*cos(\th+\dth)*\cb}\pgfmathsetmacro\by{\r*sin(\th+\dth)}
+    \draw[slice] (\ax,-\ay) arc[start angle=-90,end angle=90,x radius={\sbeta*\ay},y radius=\ay]
+      -- (\bx,\by) arc[start angle=90,end angle=-90,x radius={\sbeta*\by},y radius=\by] -- cycle;
+    \draw[guide] (O) -- ({\ax+\sbeta*\ay},0) (O) -- (\ax,\ay) (O) -- (\bx,\by);
+    % axis
+    \draw[rotation axis] (0,0) -- (\r+0.7,0);
+    % angles
+    \draw[angle arc] (0.75,0) arc[start angle=0,end angle=\al,radius=0.75];
+    \node at ({\al/2}:1.0) {$\alpha$};
+    \draw[angle arc] (1.55,0) arc[start angle=0,end angle=\th,radius=1.55];
+    \node at ({\th/2}:1.8) {$\theta$};
+    \node[dot] at (O) {}; \node[anchor=east] at (O) {$O$};
+    \node[anchor=west,cAcc,align=left,font=\footnotesize] at (\r+0.25,1.3)
+      {ring: radius $r\sin\theta$,\\ width $r\,d\theta$};
+    \draw[leader,cAcc] (\r+0.25,1.15) -- ({\ax+0.1},{\ay+0.3});
+    \node[anchor=north,align=center] at (1.8,-1.85) {$\Omega=2\pi(1-\cos\alpha)$};
+  \end{scope}
+\end{tikzpicture}

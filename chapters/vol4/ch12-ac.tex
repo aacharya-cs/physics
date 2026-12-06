@@ -1,0 +1,947 @@
+\ncertchapter{12}{Alternating Current}\chlabel{ch:ac}
+
+The supply at a wall socket in India is ``\SI{230}{V}, \SI{50}{Hz}''. Neither number means what it seems to. The
+voltage is not \SI{230}{V} at any steady moment: it swings from about $+\SI{325}{V}$ to $-\SI{325}{V}$ and back fifty
+times every second, passing through zero a hundred times. Yet a kettle on it boils exactly as it would on a steady
+\SI{230}{V}, and that is what the label promises. The whole electrical grid of the world, apart from a few special
+links, runs on such alternating current, and this chapter explains why, and how circuits behave when the current in
+them keeps reversing.
+
+There are two reasons the grid alternates. First, generators produce it naturally: a coil turning in a magnetic field
+gives an emf $NBA\omega\sin\omega t$ (\chref{ch:induction}, Section~\ref{sec:generator}), and it takes extra machinery
+to make it steady. Second, and decisively, a transformer can raise or lower an alternating voltage with almost no loss,
+because it works by mutual induction, which needs a changing current. High voltages make long-distance transmission
+cheap, and low voltages make use safe; only alternating current lets one network have both. In the late 1880s and
+early 1890s Thomas Edison's direct-current system lost to the alternating system of Nikola Tesla and George Westinghouse for precisely
+this reason.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+It describes alternating voltages and currents with the sinusoids, averages and rms values of the Foundations
+(Section~\ref{sec:oscill}), and explains the ``\SI{230}{V}'' on the label. It then puts a resistor, an inductor
+(\chref{ch:induction}) and a capacitor (\chref{ch:capacitance}) on AC one at a time, deriving how each relates current to
+voltage, and combines them in the series LCR circuit using phasors, the rotating arrows of the Foundations. Resonance
+in that circuit is how a radio picks one station from hundreds. Power in AC circuits, the power factor, and the
+oddity of a current that carries no power come next. The LC circuit is then shown to be an exact electrical twin of a
+mass on a spring, oscillating by the equation $d^2x/dt^2=-\omega^2x$ of the Foundations. The chapter ends with the
+transformer and the reason power lines run at hundreds of kilovolts, which closes the account of Joule heating begun
+in \chref{ch:current}.
+\end{motivbox}
+
+Three idealisations run through the chapter, and each is flagged where it matters. Components are taken to be pure: a
+resistor has no inductance, an inductor no resistance (unless its resistance is drawn as a separate resistor), and a
+capacitor no leakage. Circuits are analysed in the \emph{steady state}, after the switching transients of
+Section~\ref{sec:lr} and of the RC circuit (Section~\ref{sec:rc}) have died away. And the quasi-static approximation of
+\chref{ch:induction} holds: the circuit is small compared with the wavelength $c/f$, which at \SI{50}{Hz} is
+\SI{6000}{km} and even at \SI{100}{MHz} is three metres.
+
+\section{Alternating Voltage and Current: rms Values}\label{sec:ac-basics}
+
+An \emph{alternating} voltage is one that reverses direction periodically. The simplest and by far the most important
+is the sinusoid
+\[
+v=V_0\sin\omega t ,
+\]
+where $v$ is the instantaneous voltage (lower-case letters are instantaneous values throughout this chapter), $V_0$ the
+peak value or amplitude, $\omega$ the angular frequency in \si{rad/s}, $f=\omega/2\pi$ the frequency in hertz and
+$T=1/f$ the period (Figure~\ref{fig:ac-sinusoid}). This vocabulary is that of the Foundations
+(Section~\ref{sec:f-sinusoid}). An alternating current $i=I_0\sin(\omega t+\phi)$ is described the same way.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_sinusoid}
+\figcaption{fig:ac-sinusoid}{An alternating voltage. It averages to zero over each cycle, so its size is described
+instead by its peak value $V_0$, by its rms value $V_0/\sqrt2$ (the steady voltage that would heat a resistor equally),
+or occasionally by its mean over a half cycle, $2V_0/\pi$.}
+\end{figure}
+
+\subsection*{Measuring the size of something that averages to zero}
+
+Over a whole cycle a sinusoid spends as long positive as negative, so its average is zero
+(Section~\ref{sec:f-average}). The average is therefore useless as a measure of how big an alternating voltage is. Two
+other measures are used.
+
+\begin{derivbox}{The mean over a half cycle}
+Over the positive half cycle, $0<t<T/2$, the average of $v=V_0\sin\omega t$ is
+\[
+\bar v_{\text{half}}=\frac{1}{T/2}\int_0^{T/2}V_0\sin\omega t\,dt=\frac{2V_0}{T}\left[-\frac{\cos\omega t}{\omega}\right]_0^{T/2}
+=\frac{2V_0}{\omega T}\left(1-\cos\pi\right)=\frac{2V_0}{\pi},
+\]
+using $\omega T=2\pi$. So $\bar v_{\text{half}}=0.637V_0$. It is the quantity that sets how much charge passes in one
+direction during a half cycle, and it matters for rectifiers and for electrolysis, where the direction of current
+counts.
+\end{derivbox}
+
+The measure that matters for heating is different. The power dissipated in a resistor is $i^2R$, which depends on the
+square of the current and does not care about its sign.
+
+\begin{derivbox}{The rms current: the steady current that heats equally}
+A current $i=I_0\sin\omega t$ in a resistor $R$ dissipates power $p=i^2R=I_0^2R\sin^2\omega t$ at each instant. The
+average of $\sin^2\omega t$ over a cycle is $\tfrac12$ (Section~\ref{sec:f-average}), so the average power is
+\[
+\bar P=\tfrac12I_0^2R .
+\]
+A steady current $I$ would dissipate $I^2R$. The two heat equally if $I^2=\tfrac12I_0^2$, that is, if
+\[
+I=\sqrt{\langle i^2\rangle}=\frac{I_0}{\sqrt2}.
+\]
+This is the root mean square (rms) value of the Foundations (Section~\ref{sec:f-average}), now with its physical meaning: square it, average the square, take the root. The same
+reasoning for $\bar P=\langle v^2\rangle/R$ gives the rms voltage $V_0/\sqrt2$.
+\end{derivbox}
+
+\begin{keybox}{rms values of a sinusoid}
+For a sinusoidal current and voltage of amplitudes $I_0$ and $V_0$,
+\[
+I_{\text{rms}}=\frac{I_0}{\sqrt2}=0.707\,I_0,\qquad V_{\text{rms}}=\frac{V_0}{\sqrt2}=0.707\,V_0 .
+\]
+The rms value is the steady (DC) value that gives the same average power in a resistor, so all the DC formulas for
+power in a resistor hold with rms values: $\bar P=I_{\text{rms}}^2R=V_{\text{rms}}^2/R=V_{\text{rms}}I_{\text{rms}}$.
+AC voltmeters and ammeters are calibrated to read rms values (a bare moving-coil meter, \chref{ch:magforce}, would read the
+zero average, so AC meters add a rectifier or use the heating effect), and quoted mains voltages are rms values.
+\end{keybox}
+
+The factor $1/\sqrt2$ belongs to the sinusoid. A square wave that switches between $+V_0$ and $-V_0$ has $v^2=V_0^2$
+at every instant, so its rms value is $V_0$ itself; other waveforms have other factors (practice
+problem~\ref{pp:ac-triangle}).
+
+\begin{exbox}{What ``230 volts'' means}\label{ex:ac-mains}
+The mains supply is \SI{230}{V} rms at \SI{50}{Hz}. Find its peak value, the time between successive peaks, and the rms and
+peak currents in a \SI{60}{W} filament lamp, treating the filament as a fixed resistance.
+
+\emph{Peak.} $V_0=\sqrt2\times230=\SI{325}{V}$. Insulation and capacitors on the mains must withstand \SI{325}{V}, not \SI{230}{V}.
+
+\emph{Timing.} $T=1/50=\SI{20}{ms}$ between positive peaks; the voltage passes through zero every \SI{10}{ms}.
+
+\emph{Lamp.} $\bar P=V_{\text{rms}}I_{\text{rms}}$ gives $I_{\text{rms}}=60/230=\SI{0.26}{A}$, so $I_0=\SI{0.37}{A}$; the
+resistance is $V_{\text{rms}}^2/\bar P=\SI{880}{\ohm}$. (A real filament's resistance rises steeply as it heats
+(Section~\ref{sec:resistivity-temp}), so the current at switch-on is several times larger.)
+\end{exbox}
+
+\begin{trapbox}{rms is neither the peak nor the average}
+For a sinusoid the rms value $0.707V_0$ lies between the half-cycle mean $0.637V_0$ and the peak $V_0$, and the full-cycle
+average is zero. Use rms values for power and for meter readings, peak values for insulation and breakdown, and never add
+rms values of voltages that are out of phase (Section~\ref{sec:lcr}).
+\end{trapbox}
+
+\section{Resistor, Inductor and Capacitor on AC}\label{sec:ac-elements}
+
+Before combining components, take each one alone across a source $v=V_0\sin\omega t$ and find the current. The tool is
+the phasor (Section~\ref{sec:f-phasor}): a sinusoid $A\sin(\omega t+\phi)$ is the vertical projection of an arrow of length
+$A$ turning anticlockwise at angular velocity $\omega$, which made the angle $\phi$ with the horizontal at $t=0$.
+Differentiating a sinusoid multiplies its amplitude by $\omega$ and turns its phasor a quarter turn forward. Phasor
+diagrams below are drawn at one instant; all the arrows turn together, so the angles between them, which carry the
+physics, never change.
+
+\subsection*{A resistor}
+
+The current through a resistor obeys Ohm's law at every instant: $i=v/R=(V_0/R)\sin\omega t$. Current and voltage are
+\emph{in phase}, reaching their peaks together, and $I_0=V_0/R$ (Figure~\ref{fig:ac-R}). The resistance does not depend
+on frequency.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_R}
+\figcaption{fig:ac-R}{A resistor on AC. Voltage $v$ and current $i$ rise and fall together; their phasors point the same
+way.}
+\end{figure}
+
+\subsection*{An inductor}
+
+\begin{derivbox}{Current and voltage in a pure inductor}
+An ideal inductor $L$ (no resistance) is connected across the source. By Kirchhoff's loop rule the source voltage equals
+the voltage across the inductor, $L\,di/dt$ (Section~\ref{sec:self-inductance}):
+\[
+L\frac{di}{dt}=V_0\sin\omega t .
+\]
+\stepn{1} Integrate: $i=-\dfrac{V_0}{\omega L}\cos\omega t+\text{constant}$. In the steady state the current has no DC part
+(any such part dies away through the small resistance every real circuit has), so the constant is zero.
+\stepn{2} Since $-\cos\omega t=\sin(\omega t-\pi/2)$,
+\[
+i=\frac{V_0}{\omega L}\sin\!\left(\omega t-\frac{\pi}{2}\right).
+\]
+\stepn{3} The current \emph{lags} the voltage by $\pi/2$ (a quarter cycle), and its amplitude is $I_0=V_0/X_L$ with
+\[
+X_L=\omega L .
+\]
+\stepn{4} \textbf{Why the lag?} The voltage across an inductor is proportional to the \emph{rate of change} of current. The
+voltage is greatest when the current is changing fastest, which is as the current passes through zero; when the current
+is at its peak it is momentarily not changing, and the voltage is zero.
+\end{derivbox}
+
+Figure~\ref{fig:ac-L} shows the two waveforms and their phasors. $X_L$ is the \emph{inductive reactance}. It plays the part of a resistance in $V_0=I_0X_L$ (and equally $V_{\text{rms}}=I_{\text{rms}}X_L$),
+and it is measured in ohms: $\omega L$ has units $\si{s^{-1}}\cdot\si{\ohm\second}=\si{\ohm}$. Unlike a resistance, it grows with
+frequency. Faster changes mean a larger back emf. At $\omega=0$ (DC) an ideal inductor is a plain wire, which is the
+``long run'' behaviour of Section~\ref{sec:lr}; at very high frequency it blocks current completely.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_L}
+\figcaption{fig:ac-L}{An inductor on AC. The voltage peaks a quarter cycle before the current (it is the curve shifted to
+the left): $v$ leads $i$ by $90^\circ$, and the voltage phasor is a quarter turn ahead of the current phasor.}
+\end{figure}
+
+\subsection*{A capacitor}
+
+\begin{derivbox}{Current and voltage in a capacitor}
+A capacitor $C$ is connected across the source. Its charge follows the voltage at every instant, $q=Cv=CV_0\sin\omega t$
+(\chref{ch:capacitance}), and the current is the rate at which charge arrives on its plate:
+\[
+i=\frac{dq}{dt}=\omega CV_0\cos\omega t=\frac{V_0}{1/\omega C}\sin\!\left(\omega t+\frac{\pi}{2}\right).
+\]
+The current \emph{leads} the voltage by $\pi/2$, and $I_0=V_0/X_C$ with the \emph{capacitive reactance}
+\[
+X_C=\frac{1}{\omega C}.
+\]
+\textbf{Why the lead?} Current flows fastest onto the capacitor when the voltage is changing fastest, as it passes through
+zero; when the voltage is at its peak it is momentarily steady and no charge flows. No charge ever crosses the gap between
+the plates; charge simply surges onto one plate and off it again, so a current flows in the wires round the circuit.
+\end{derivbox}
+
+Figure~\ref{fig:ac-C} shows the result. $X_C$ is in ohms ($1/(\si{s^{-1}}\cdot\si{\coulomb\per\volt})=\si{\volt\per\ampere}$), and it falls with frequency. At
+$\omega=0$ a capacitor blocks a steady current completely (the steady state of the RC circuit, Section~\ref{sec:rc}); at high
+frequency it passes current freely, because only a little charge has to move in each short half cycle. Figure~\ref{fig:ac-reactance} sets the three kinds of opposition side by side.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_C}
+\figcaption{fig:ac-C}{A capacitor on AC. The current peaks a quarter cycle before the voltage: $i$ leads $v$ by $90^\circ$.
+Compare Figure~\ref{fig:ac-L}, where the roles are swapped.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_reactance}
+\figcaption{fig:ac-reactance}{How the opposition to current depends on frequency. A resistance is constant, an inductive
+reactance rises in proportion to $\omega$, and a capacitive reactance falls as $1/\omega$. The two reactances are equal at
+one frequency $\omega_0$, which is about to become important.}
+\end{figure}
+
+\begin{keybox}{R, L and C on AC}
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+element & opposition (ohms) & phase of $i$ relative to $v$ & as $\omega$ rises\\\midrule
+resistor & $R$ & in phase & unchanged\\
+inductor & $X_L=\omega L$ & lags by $90^\circ$ & $X_L$ grows\\
+capacitor & $X_C=1/\omega C$ & leads by $90^\circ$ & $X_C$ falls\\\bottomrule
+\end{tabular}
+\end{center}
+In each case $V_0=I_0\times(\text{opposition})$ and $V_{\text{rms}}=I_{\text{rms}}\times(\text{opposition})$. A mnemonic: in an
+inductor (L) the emf (E) comes before the current (I), ``ELI''; in a capacitor (C) the current comes first, ``ICE''.
+\end{keybox}
+
+
+\begin{exbox}{Reactances at two frequencies}\label{ex:ac-reactances}
+A \SI{0.10}{H} inductor and, separately, a \SI{10}{\micro\farad} capacitor are connected to a \SI{230}{V}, \SI{50}{Hz} supply.
+Find each current. What happens at \SI{5.0}{kHz}?
+
+At \SI{50}{Hz}, $\omega=\SI{314}{rad/s}$. Inductor: $X_L=\omega L=\SI{31.4}{\ohm}$, so $I_{\text{rms}}=230/31.4=\SI{7.3}{A}$. Capacitor:
+$X_C=1/\omega C=1/(314\times10^{-5})=\SI{318}{\ohm}$, so $I_{\text{rms}}=\SI{0.72}{A}$.
+
+At \SI{5.0}{kHz} (a hundred times higher) $X_L=\SI{3.1}{k\ohm}$ and the inductor's current drops to \SI{73}{mA}, while
+$X_C=\SI{3.2}{\ohm}$ and the capacitor's current would rise a hundredfold. This is the basis of filters: a capacitor in
+series passes high frequencies and blocks low ones, and an inductor (a ``choke'') does the opposite, which is how a
+loudspeaker's crossover sends treble to the small speaker and bass to the large one.
+\end{exbox}
+
+\begin{trapbox}{Reactance is not resistance}
+Both are measured in ohms and both limit current, but a reactance dissipates no energy: an ideal inductor or capacitor
+stores energy for a quarter cycle and hands it back in the next (Section~\ref{sec:ac-power}). And reactance depends on
+frequency, so a statement such as ``the inductor has \SI{31}{\ohm}'' is meaningless without the frequency.
+\end{trapbox}
+
+\section{The Series LCR Circuit}\label{sec:lcr}
+
+Real circuits combine the three elements, and the simplest combination puts them in series with an alternating source
+(Figure~\ref{fig:ac-lcr-circuit}). This one circuit contains most of what an examination asks about AC, and the special
+cases (RL, RC, LC) follow by deleting elements.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_lcr_circuit}
+\figcaption{fig:ac-lcr-circuit}{The series LCR circuit. The same current $i$ flows through every element at every instant,
+and at every instant the source voltage is the sum $v_R+v_L+v_C$. The three voltages are out of phase with one another,
+so their peaks do not add.}
+\end{figure}
+
+Because the elements are in series, the same current $i=I_0\sin(\omega t-\phi)$ flows through each, where $\phi$, the phase by
+which the current lags the source voltage, is still to be found. Take the current phasor as the reference direction. Then, from
+Section~\ref{sec:ac-elements}, the voltage phasor of each element is fixed: $V_{R0}=I_0R$ along the current, $V_{L0}=I_0X_L$ a
+quarter turn ahead, and $V_{C0}=I_0X_C$ a quarter turn behind. Kirchhoff's loop rule says $v=v_R+v_L+v_C$ at every instant.
+Each instantaneous voltage is the projection of its phasor, and the projection of a sum of arrows is the sum of their
+projections, so the source's phasor is the \emph{vector sum} of the three element phasors (Section~\ref{sec:f-phasor}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_lcr_phasor}
+\figcaption{fig:ac-lcr-phasor}{Phasor diagram of the series LCR circuit, drawn with the current as reference. $V_{L0}$ and $V_{C0}$
+point in opposite directions and partly cancel; what is left, $V_{L0}-V_{C0}$, combines at right angles with $V_{R0}$. Here
+$X_L>X_C$, so the source voltage leads the current by $\phi$.}
+\end{figure}
+
+\begin{derivbox}{Impedance and phase of the series LCR circuit}
+\stepn{1} In Figure~\ref{fig:ac-lcr-phasor}, $V_{L0}$ and $V_{C0}$ are antiparallel, so their sum has length $V_{L0}-V_{C0}=I_0(X_L-X_C)$,
+perpendicular to $V_{R0}$.
+\stepn{2} By Pythagoras, the source amplitude is
+\[
+V_0=\sqrt{V_{R0}^2+(V_{L0}-V_{C0})^2}=I_0\sqrt{R^2+(X_L-X_C)^2}.
+\]
+\stepn{3} Defining the \emph{impedance} $Z$ by $V_0=I_0Z$,
+\[
+Z=\sqrt{R^2+(X_L-X_C)^2}=\sqrt{R^2+\left(\omega L-\frac{1}{\omega C}\right)^2}.
+\]
+\stepn{4} The source voltage leads the current by the angle $\phi$ with
+\[
+\tan\phi=\frac{X_L-X_C}{R},\qquad \cos\phi=\frac{R}{Z}.
+\]
+\stepn{5} \textbf{Checks.} With $L$ and $C$ removed (a wire in place of the inductor means $X_L=0$; a wire in place of the
+capacitor means $C\to\infty$, so $X_C=0$), $Z=R$ and $\phi=0$. With only $R$ and $L$, $Z=\sqrt{R^2+\omega^2L^2}$, which tends to $R$
+as $\omega\to0$; with only $R$ and $C$, $Z=\sqrt{R^2+1/\omega^2C^2}$, infinite as $\omega\to0$ because the capacitor blocks DC.
+\end{derivbox}
+
+Dividing every side of the voltage triangle by $I_0$ gives the \emph{impedance triangle}
+(Figure~\ref{fig:ac-impedance-triangle}), a quick way to remember both $Z$ and $\phi$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_impedance_triangle}
+\figcaption{fig:ac-impedance-triangle}{The impedance triangle: the voltage phasor triangle with every side divided by $I_0$. Its
+hypotenuse is the impedance and its angle is the phase by which the voltage leads the current.}
+\end{figure}
+
+\begin{keybox}{The series LCR circuit}
+\[
+I_0=\frac{V_0}{Z},\qquad Z=\sqrt{R^2+(X_L-X_C)^2},\qquad \tan\phi=\frac{X_L-X_C}{R}.
+\]
+If $X_L>X_C$ the circuit is \emph{inductive} and the current lags the voltage ($\phi>0$); if $X_L<X_C$ it is
+\emph{capacitive} and the current leads ($\phi<0$). The same relations hold with rms values throughout. They describe the
+steady state, reached once the transient part of the current (which, when $R$ is small, decays with time constant $2L/R$;
+see Figure~\ref{fig:ac-damped}) has died away.
+\end{keybox}
+
+\begin{exbox}{A series circuit with given reactances}\label{ex:ac-lcr}
+A \SI{30}{\ohm} resistor, an inductor of reactance \SI{80}{\ohm} and a capacitor of reactance \SI{40}{\ohm} are in series across a
+\SI{100}{V} rms supply. Find the current, the phase angle and the rms voltage across each element.
+
+$Z=\sqrt{30^2+(80-40)^2}=\SI{50}{\ohm}$, so $I_{\text{rms}}=100/50=\SI{2.0}{A}$. $\tan\phi=40/30$, so $\phi=53^\circ$, with the current
+lagging (the circuit is inductive). The element voltages are $V_R=\SI{60}{V}$, $V_L=\SI{160}{V}$ and $V_C=\SI{80}{V}$.
+
+These add to \SI{300}{V}, three times the supply, and the inductor alone has \SI{160}{V} across it. Nothing is wrong: the three
+voltages peak at different times, and they must be added as phasors, $\sqrt{60^2+(160-80)^2}=\SI{100}{V}$.
+\end{exbox}
+
+\begin{exbox}{Finding the inductance and resistance of a coil}\label{ex:ac-coil}
+A coil draws \SI{4.0}{A} when connected to a \SI{12}{V} battery, and \SI{2.4}{A} when connected to a \SI{12}{V} rms, \SI{50}{Hz}
+supply. Find its resistance, its inductance and the phase angle on AC.
+
+On DC the inductance has no effect, so $R=12/4.0=\SI{3.0}{\ohm}$. On AC, $Z=12/2.4=\SI{5.0}{\ohm}$, and the coil is $R$ and $L$ in series, so
+$X_L=\sqrt{Z^2-R^2}=\SI{4.0}{\ohm}$ and $L=X_L/\omega=4.0/314=\SI{12.7}{mH}$. The phase angle is $\phi=\cos^{-1}(R/Z)=\cos^{-1}0.60=53^\circ$, current
+lagging. (A real coil is exactly this: an ideal inductor in series with the resistance of its wire.)
+\end{exbox}
+
+\begin{trapbox}{Do not add voltages across series elements as plain numbers}
+In a series AC circuit the rms voltages across the elements do not add up to the supply voltage, and any one of them can exceed
+it. Only the phasors add. The current, being common, is the natural reference.
+\end{trapbox}
+
+\section{Resonance}\label{sec:resonance}
+
+The impedance $Z=\sqrt{R^2+(\omega L-1/\omega C)^2}$ depends on frequency through the reactances, and the two reactances pull in
+opposite directions (Figure~\ref{fig:ac-reactance}). At one frequency they cancel exactly. There the circuit behaves as a pure
+resistance and the current is as large as it can be. This is \emph{resonance}, and it is how a circuit can be made to respond
+strongly to one frequency and weakly to all others.
+
+\begin{keybox}{Series resonance}
+The current amplitude $I_0=V_0/Z$ is greatest when $X_L=X_C$, that is, $\omega L=1/\omega C$, at the \emph{resonant angular
+frequency}
+\[
+\omega_0=\frac{1}{\sqrt{LC}},\qquad f_0=\frac{1}{2\pi\sqrt{LC}}.
+\]
+At resonance $Z=R$, $I_0=V_0/R$, and the current is in phase with the source voltage ($\phi=0$).
+\end{keybox}
+
+Check the units: $LC$ has units $\si{\ohm\second}\cdot\si{\second\per\ohm}=\si{s^2}$, since $C$ has units $\si{s/\ohm}$ (the time constant
+$RC$ is a time), so $1/\sqrt{LC}$ is a rate. Figure~\ref{fig:ac-resonance} plots $I_0$ against $\omega$ for three resistances. All
+three curves peak at the same $\omega_0$, which depends only on $L$ and $C$. The resistance sets the height of the peak, $V_0/R$, and
+its width. Far from resonance the curves merge, because there the large net reactance, not $R$, limits the current.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_resonance}
+\figcaption{fig:ac-resonance}{Current amplitude against angular frequency in a series LCR circuit, for the same $L$ and $C$ and
+three resistances (computed from $I_0=V_0/Z$). Every curve peaks at $\omega_0=1/\sqrt{LC}$; the smaller the resistance, the higher and
+narrower the peak.}
+\end{figure}
+
+\subsection*{Sharpness: bandwidth and quality factor}
+
+How narrow is the peak? The standard measure uses the \emph{half-power points}, the two frequencies at which the average power
+$I_{\text{rms}}^2R$ falls to half its value at resonance, so that the current falls to $1/\sqrt2$ of its peak
+(Figure~\ref{fig:ac-bandwidth}).
+
+\begin{derivbox}{Bandwidth of a series resonant circuit}
+\stepn{1} Half power means $I_0=V_0/(\sqrt2R)$, so $Z=\sqrt2R$, so $(\omega L-1/\omega C)^2=R^2$:
+\[
+\omega L-\frac{1}{\omega C}=\pm R .
+\]
+\stepn{2} Multiply by $\omega/L$ and use $1/LC=\omega_0^2$: $\omega^2\mp(R/L)\,\omega-\omega_0^2=0$. The positive roots are
+\[
+\omega_{2}=\frac{R}{2L}+\sqrt{\frac{R^2}{4L^2}+\omega_0^2},\qquad \omega_{1}=-\frac{R}{2L}+\sqrt{\frac{R^2}{4L^2}+\omega_0^2}.
+\]
+\stepn{3} Their difference, the \emph{bandwidth}, is exact and simple:
+\[
+\Delta\omega=\omega_2-\omega_1=\frac{R}{L}.
+\]
+(Their product is $\omega_1\omega_2=\omega_0^2$, so $\omega_0$ is the geometric mean of the two half-power frequencies, and the curve is not quite
+symmetric.)
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_bandwidth}
+\figcaption{fig:ac-bandwidth}{Half-power points. The current falls to $1/\sqrt2$ of its peak, and the power to half, at $\omega_1$ and
+$\omega_2$. The bandwidth $\omega_2-\omega_1=R/L$; the sharper the peak, the more selective the circuit.}
+\end{figure}
+
+\begin{defbox}{Quality factor}
+The \emph{quality factor} $\Qf$ of a series resonant circuit is the resonant frequency divided by the bandwidth:
+\[
+\Qf=\frac{\omega_0}{\Delta\omega}=\frac{\omega_0L}{R}=\frac{1}{\omega_0CR}=\frac{1}{R}\sqrt{\frac{L}{C}} .
+\]
+It is a pure number. A high $\Qf$ means a tall, narrow resonance.
+\end{defbox}
+
+$\Qf$ has a second meaning that explains its name. At resonance the current is $V_0/R$, so the voltage amplitude across the inductor
+is $I_0X_L=V_0\,\omega_0L/R=\Qf V_0$, and the same across the capacitor. The resonant circuit \emph{magnifies} the source voltage by
+$\Qf$ across each reactive element (the two are antiphase and cancel round the loop). A third meaning, beyond the scope of the
+examinations, is that $\Qf$ is $2\pi$ times the energy stored divided by the energy lost per cycle.
+
+\begin{exbox}{A sharp resonance at mains frequency}\label{ex:ac-resonance}
+A \SI{10}{\ohm} resistor, a \SI{0.50}{H} inductor and a \SI{20}{\micro\farad} capacitor are in series with a variable-frequency source of
+\SI{100}{V} rms. Find the resonant frequency, the current and the voltage across the inductor at resonance, $\Qf$, and the bandwidth.
+
+$\omega_0=1/\sqrt{(0.50)(20\times10^{-6})}=1/\sqrt{10^{-5}}=\SI{316}{rad/s}$, so $f_0=\SI{50.3}{Hz}$. At resonance $I_{\text{rms}}=100/10=\SI{10}{A}$,
+and $V_L=I_{\text{rms}}\omega_0L=10\times158=\SI{1.58}{kV}$, with the same across the capacitor. $\Qf=\omega_0L/R=15.8$, and
+$\Delta\omega=R/L=\SI{20}{rad/s}$ ($\Delta f=\SI{3.2}{Hz}$).
+
+A \SI{100}{V} supply puts \SI{1.6}{kV} across the inductor. Resonance is useful, and dangerous: a capacitor rated for the supply voltage
+would fail in this circuit.
+\end{exbox}
+
+\begin{remarkbox}{Tuning a radio}
+Every broadcast station's wave induces a tiny emf in a radio's aerial, all at once and at many frequencies. The aerial coil is coupled by
+mutual inductance (Section~\ref{sec:mutual-inductance}) to a series circuit of a coil $L$ and a variable capacitor $C$
+(Figure~\ref{fig:ac-radio}). Only the station whose frequency matches $1/(2\pi\sqrt{LC})$ drives a large current, and the voltage across $C$,
+magnified by $\Qf$, goes on to the amplifier; stations a little off resonance give much smaller voltages. Turning the tuning knob changes
+$C$ and so moves the resonance across the band. With $L=\SI{200}{\micro\henry}$, a station at \SI{1.0}{MHz} needs
+$C=1/(4\pi^2f^2L)=\SI{127}{pF}$. Too low a $\Qf$ and two neighbouring stations are heard together; too high, and the band of frequencies that
+carries the sound itself is cut off. Medium-wave stations are spaced \SI{9}{kHz} apart, so at \SI{1}{MHz} a $\Qf$ of order $100$ separates them.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_radio}
+\figcaption{fig:ac-radio}{The tuning circuit of a radio. The aerial coil induces emfs at every station's frequency in the series LCR
+circuit, but only the frequency at which it resonates builds up a large voltage across the variable capacitor $C$.}
+\end{figure}
+
+\begin{scopebox}{Only series resonance is in the syllabus. In a \emph{parallel} LC circuit the behaviour is reversed: at
+$\omega_0$ the currents in the two branches cancel and the circuit draws almost no current from the source, so its impedance is greatest.
+Parallel resonant circuits are used where a large impedance at one frequency is wanted.}
+\end{scopebox}
+
+\begin{trapbox}{Resonance does not depend on R}
+The resonant frequency $1/\sqrt{LC}$ contains no $R$. Changing the resistance changes the height and width of the peak, not its position.
+Note also that at resonance the voltages across $L$ and $C$ are not zero; only their sum is.
+\end{trapbox}
+
+\section{Power in AC Circuits}\label{sec:ac-power}
+
+In a DC circuit the power delivered is $VI$. In an AC circuit both $v$ and $i$ swing, and if they are out of phase their product is
+sometimes negative: during those intervals the circuit is handing energy back to the source. The average power is therefore less than
+$V_{\text{rms}}I_{\text{rms}}$, and by how much depends on the phase angle.
+
+\begin{derivbox}{Average power in an AC circuit}
+Let $v=V_0\sin\omega t$ and $i=I_0\sin(\omega t-\phi)$. The instantaneous power is
+\[
+p=vi=V_0I_0\sin\omega t\,\sin(\omega t-\phi).
+\]
+Using $\sin A\sin B=\tfrac12[\cos(A-B)-\cos(A+B)]$,
+\[
+p=\tfrac12V_0I_0\left[\cos\phi-\cos(2\omega t-\phi)\right].
+\]
+The first term is constant; the second oscillates at twice the source frequency and averages to zero over a cycle
+(Figure~\ref{fig:ac-power}). So
+\[
+\bar P=\tfrac12V_0I_0\cos\phi=V_{\text{rms}}I_{\text{rms}}\cos\phi .
+\]
+This is the result of Section~\ref{sec:f-average} for the average of a product of two sinusoids.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_power}
+\figcaption{fig:ac-power}{Power when the current lags the voltage by $60^\circ$. The product $p=vi$ oscillates at twice the source frequency
+about its mean $V_{\text{rms}}I_{\text{rms}}\cos\phi$. In the shaded intervals $v$ and $i$ have opposite signs, $p$ is negative, and the circuit
+returns energy to the source.}
+\end{figure}
+
+\begin{keybox}{Power factor}
+The average power delivered to an AC circuit is
+\[
+\bar P=V_{\text{rms}}I_{\text{rms}}\cos\phi ,
+\]
+where $\cos\phi$ is the \emph{power factor}. For a series LCR circuit $\cos\phi=R/Z$, and then
+$\bar P=I_{\text{rms}}^2Z\cdot R/Z=I_{\text{rms}}^2R$: all the power is dissipated in the resistance. The product $V_{\text{rms}}I_{\text{rms}}$ is
+called the \emph{apparent power} and is quoted in volt-amperes (\si{VA}) to distinguish it from the true power in watts.
+\end{keybox}
+
+Three cases follow at once. A pure resistance has $\phi=0$, power factor $1$, and $\bar P=V_{\text{rms}}I_{\text{rms}}$. A pure inductor or capacitor
+has $\phi=\pm90^\circ$ and takes no average power at all: it stores energy for a quarter cycle and returns it the next. And a series LCR circuit at
+resonance has power factor $1$.
+
+\subsection*{Wattless current}
+
+When the current lags the voltage by $\phi$, split its phasor into a part along the voltage, $I_{\text{rms}}\cos\phi$, and a part at right angles to
+it, $I_{\text{rms}}\sin\phi$ (Figure~\ref{fig:ac-wattless}). The first part is in phase with the voltage and carries all the power. The second is a
+quarter cycle out of step, and by the result above it carries no average power: it is the \emph{wattless current}. A circuit with a low power
+factor draws a large current, most of it wattless, to deliver a modest power.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_wattless}
+\figcaption{fig:ac-wattless}{The current phasor split along and across the voltage. Only the component $I_{\text{rms}}\cos\phi$ in phase with the
+voltage delivers power; the component $I_{\text{rms}}\sin\phi$ at right angles is wattless, although it flows in the wires just the same.}
+\end{figure}
+
+\begin{exbox}{A choke instead of a resistor}\label{ex:ac-choke}
+A lamp rated \SI{100}{V}, \SI{1.0}{A} is to be run from the \SI{230}{V}, \SI{50}{Hz} mains. Compare a series resistor with a series inductor (a
+choke) of negligible resistance.
+
+\emph{Resistor.} The lamp's resistance is \SI{100}{\ohm}, and the total must be $230/1.0=\SI{230}{\ohm}$, so the series resistor is \SI{130}{\ohm}
+and wastes $I^2R=\SI{130}{W}$, more than the lamp's \SI{100}{W}.
+
+\emph{Choke.} Now $Z=\sqrt{100^2+X_L^2}=\SI{230}{\ohm}$, so $X_L=\SI{207}{\ohm}$ and $L=207/314=\SI{0.66}{H}$. The choke dissipates nothing: the
+power drawn from the mains is just the lamp's \SI{100}{W}, and the power factor is $100/230=0.43$. The voltages, \SI{100}{V} across the lamp and
+\SI{207}{V} across the choke, add as phasors to \SI{230}{V}. Chokes once ran every fluorescent tube for this reason.
+\end{exbox}
+
+\begin{exbox}{Correcting a power factor}\label{ex:ac-pf-correction}
+A motor on the \SI{230}{V}, \SI{50}{Hz} mains draws \SI{10}{A} at a power factor of $0.60$ (lagging, as for any motor, since its windings are
+inductive). Find the power it takes, and the capacitor that, connected in parallel, would bring the power factor to $1$.
+
+$\bar P=230\times10\times0.60=\SI{1.38}{kW}$. The current splits into $10\times0.60=\SI{6.0}{A}$ in phase and $10\times0.80=\SI{8.0}{A}$ wattless,
+lagging. A capacitor in parallel draws a current leading the voltage by $90^\circ$; if it draws exactly \SI{8.0}{A} it cancels the wattless part.
+Its reactance must be $230/8.0=\SI{28.8}{\ohm}$, so $C=1/(\omega X_C)=\SI{111}{\micro\farad}$. The supply now carries only \SI{6.0}{A} for the same
+\SI{1.38}{kW}: the heating in the supply cables, proportional to the square of the current, falls to $0.36$ of its former value.
+\end{exbox}
+
+\begin{remarkbox}{Why industry pays for a poor power factor}
+The supply company must generate and carry the whole current, wattless part included, and it loses $I^2R$ in its cables and transformers on all
+of it, while the meter that bills a customer records only the true power. Large customers whose motors drag the power factor down are therefore
+charged a penalty, and factories install banks of capacitors to correct it, as in Example~\ref{ex:ac-pf-correction}.
+\end{remarkbox}
+
+\begin{trapbox}{Power factor is not efficiency}
+A circuit with power factor $0.5$ does not waste half its energy. The wattless current carries energy back and forth without consuming it; the
+cost is the extra heating in the wires that carry it. And the average power is $V_{\text{rms}}I_{\text{rms}}\cos\phi$, not $V_{\text{rms}}I_{\text{rms}}$, except
+in a purely resistive circuit.
+\end{trapbox}
+
+\section{LC Oscillations}\label{sec:lc-osc}
+
+So far a source has driven the current. Now take the source away. Charge a capacitor, then connect it across an inductor
+(Figure~\ref{fig:ac-lc-cycle}). The capacitor starts to discharge through the coil, but the coil's back emf prevents the current from
+rising instantly. Once the current is flowing, the coil keeps it flowing after the capacitor is empty, charging it up the other way. The charge
+sloshes back and forth, and energy passes from the electric field of the capacitor to the magnetic field of the coil and back again.
+
+\scopebox{LC circuits are named in the JEE Advanced syllabus (with RC, LR and series LCR circuits) but not in the current JEE Main
+or NEET syllabi.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_lc_cycle}
+\figcaption{fig:ac-lc-cycle}{One cycle of an LC circuit. The energy starts in the capacitor's electric field; a quarter period later the
+capacitor is empty, the current is greatest and all the energy is in the coil's magnetic field; then the capacitor charges the other way, and the
+current reverses. The bars show the two stores, whose total is constant.}
+\end{figure}
+
+\begin{derivbox}{The equation of an LC circuit}
+Let $q$ be the charge on the capacitor's upper plate and $i$ the current leaving that plate through the inductor, so $i=-dq/dt$.
+\stepn{1} \textbf{Loop rule.} Going round in the direction of $i$: the capacitor raises the potential by $q/C$, the inductor lowers it by
+$L\,di/dt$, so
+\[
+\frac{q}{C}-L\frac{di}{dt}=0 .
+\]
+\stepn{2} With $di/dt=-d^2q/dt^2$:
+\[
+\frac{d^2q}{dt^2}=-\frac{1}{LC}\,q .
+\]
+\stepn{3} This is the equation $d^2x/dt^2=-\omega^2x$ of the Foundations (Section~\ref{sec:f-shm}), with $\omega^2=1/LC$. Its solution starting
+with charge $Q_0$ and no current is
+\[
+q=Q_0\cos\omega_0t,\qquad i=-\frac{dq}{dt}=\omega_0Q_0\sin\omega_0t,\qquad \omega_0=\frac{1}{\sqrt{LC}} .
+\]
+\stepn{4} \textbf{Energy.} The capacitor stores $U_E=q^2/2C=(Q_0^2/2C)\cos^2\omega_0t$ (Section~\ref{sec:cap-energy}) and the coil
+$U_B=\tfrac12Li^2=\tfrac12L\omega_0^2Q_0^2\sin^2\omega_0t=(Q_0^2/2C)\sin^2\omega_0t$, using $L\omega_0^2=1/C$. Their sum is $Q_0^2/2C$ at every
+instant: energy is conserved, only moving between the two fields.
+\end{derivbox}
+
+The natural frequency is the resonant frequency of Section~\ref{sec:resonance}. That is no coincidence: a driven LCR circuit responds most
+strongly when it is driven at the frequency at which it would oscillate by itself, just as a child on a swing goes highest when pushed in time
+with the swing. Figure~\ref{fig:ac-lc-graphs} shows $q$, $i$ and the two energies. The current is a quarter cycle out of step with the charge,
+and the energies oscillate at \emph{twice} the frequency of the charge, since each store fills twice per cycle.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_lc_graphs}
+\figcaption{fig:ac-lc-graphs}{Charge and current (top) and the two energies (bottom) in an LC circuit. The current is greatest when the charge is
+zero. The energy in each store swings between zero and the total twice in every period $T$ of the charge, and their sum is constant.}
+\end{figure}
+
+\subsection*{The mechanical twin}
+
+The equation $L\,d^2q/dt^2=-q/C$ has exactly the form of a mass on a spring, $m\,d^2x/dt^2=-kx$ (here $k$ is the spring constant of Volume~I),
+and the analogy runs through every quantity (Table~\ref{tab:ac-analogy}). Inductance resists changes of current as mass resists changes of
+velocity; $1/C$ measures how hard it is to push charge onto a capacitor, as $k$ measures how hard it is to stretch a spring. The energy in the
+capacitor is the spring's potential energy and the energy in the coil is the kinetic energy (\chref{ch:energy}): this is why the bars in
+Figure~\ref{fig:ac-lc-cycle} use the book's colours for potential and kinetic energy.
+
+\begin{tablebox}{An LC circuit and a mass on a spring}
+\centering
+\begin{tabular}{@{}ll@{}}\toprule
+\textbf{LC circuit} & \textbf{mass on a spring}\\\midrule
+charge $q$ & displacement $x$\\
+current $i=dq/dt$ (up to sign) & velocity $v=dx/dt$\\
+inductance $L$ & mass $m$\\
+$1/C$ & spring constant $k$\\
+resistance $R$ & damping (friction) coefficient\\
+$L\,d^2q/dt^2=-q/C$ & $m\,d^2x/dt^2=-kx$\\
+$\omega_0=1/\sqrt{LC}$ & $\omega_0=\sqrt{k/m}$\\
+electric energy $q^2/2C$ & potential energy $\tfrac12kx^2$\\
+magnetic energy $\tfrac12Li^2$ & kinetic energy $\tfrac12mv^2$\\
+driving source $V_0\sin\omega t$ & driving force $F_0\sin\omega t$\\\bottomrule
+\end{tabular}
+\label{tab:ac-analogy}
+\end{tablebox}
+
+\begin{exbox}{An LC circuit}\label{ex:ac-lc}
+A \SI{10}{\micro\farad} capacitor charged to \SI{100}{V} is connected across a \SI{0.10}{H} inductor. Find the frequency of oscillation, the greatest
+current, and the time at which the capacitor is first empty.
+
+$\omega_0=1/\sqrt{(0.10)(10^{-5})}=\SI{1000}{rad/s}$, $f_0=\SI{159}{Hz}$. $Q_0=CV=\SI{1.0e-3}{C}$, so $I_0=\omega_0Q_0=\SI{1.0}{A}$. Check by energy:
+$\tfrac12CV^2=\SI{0.050}{J}$ and $\tfrac12LI_0^2=\tfrac12(0.10)(1.0)^2=\SI{0.050}{J}$. The capacitor is first empty a quarter period after the start,
+at $t=\pi/(2\omega_0)=\SI{1.57}{ms}$.
+\end{exbox}
+
+\begin{remarkbox}{Damped oscillations in an LCR circuit}
+A real circuit has resistance, which turns some energy into heat every cycle, so the oscillation dies away (Figure~\ref{fig:ac-damped}). Adding
+$-iR$ to the loop rule gives $L\,d^2q/dt^2+R\,dq/dt+q/C=0$, the electrical form of a mass on a spring with friction proportional to speed. Stated
+without its derivation (solving the equation needs more mathematics than the examinations ask for): for small resistance,
+$q=Q_0e^{-Rt/2L}\cos\omega't$ with $\omega'=\sqrt{\omega_0^2-(R/2L)^2}$, slightly below $\omega_0$. The amplitude decays with time constant $2L/R$,
+which is the time over which the transients of Section~\ref{sec:lcr} die away. If $R>2\sqrt{L/C}$ there is no oscillation at all, and the charge
+simply leaks away. An oscillator in a radio transmitter or a quartz watch replaces the lost energy every cycle from a battery, through an
+amplifier, so that the oscillation keeps a steady amplitude.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_damped}
+\figcaption{fig:ac-damped}{Damped oscillation of the charge in an LCR circuit with small resistance. The oscillation keeps nearly the frequency
+$\omega_0$, while its amplitude shrinks inside the exponential envelope $Q_0e^{-Rt/2L}$.}
+\end{figure}
+
+\begin{trapbox}{The energy oscillates at twice the frequency of the charge}
+If the charge oscillates at $\omega_0$, each energy oscillates at $2\omega_0$: the capacitor's energy is greatest both when $q=+Q_0$ and when
+$q=-Q_0$. And the current is greatest when the charge is zero, not when it is greatest.
+\end{trapbox}
+
+\section{The Transformer}\label{sec:transformer}
+
+The reason the world's grid runs on AC is the transformer, a device with no moving parts that changes an alternating voltage from one value
+to another while losing only one or two percent of the power. It is the mutual inductance of \chref{ch:induction}
+(Section~\ref{sec:mutual-inductance}) put to work.
+
+A transformer is two coils wound on one closed core of laminated soft iron (Figure~\ref{fig:ac-transformer}). The \emph{primary} coil, of $N_p$
+turns, is connected to the AC supply; the \emph{secondary}, of $N_s$ turns, to the load. The iron, with its large relative permeability, guides
+almost all the magnetic flux made by either coil round the core, so the same alternating flux threads every turn of both.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_transformer}
+\figcaption{fig:ac-transformer}{A transformer. The primary and secondary coils share one laminated iron core, which carries the same alternating
+flux through every turn of both. Each turn therefore has the same emf, and the voltages are in the ratio of the numbers of turns.}
+\end{figure}
+
+\begin{derivbox}{The ideal transformer}
+An \emph{ideal} transformer has windings of no resistance, a core with no losses, and no flux leakage (every line of flux links every turn).
+\stepn{1} \textbf{Same emf per turn.} The flux $\Phi_B$ through each turn is the same for both coils, so each turn of either coil has emf
+$-d\Phi_B/dt$. The secondary's emf is $\emf_s=-N_s\,d\Phi_B/dt$; on open circuit (or with an ideal winding) this is the secondary voltage $v_s$.
+\stepn{2} \textbf{Primary.} The primary winding has no resistance, so by the loop rule the applied voltage is exactly balanced by the back emf of
+its $N_p$ turns: $v_p=N_p\,d\Phi_B/dt$ (in magnitude). The supply voltage sets the rate of change of flux in the core.
+\stepn{3} \textbf{Voltage ratio.} Dividing,
+\[
+\frac{V_s}{V_p}=\frac{N_s}{N_p},
+\]
+in rms values or in amplitudes. A \emph{step-up} transformer has $N_s>N_p$, a \emph{step-down} transformer $N_s<N_p$.
+\stepn{4} \textbf{Current ratio.} With no losses, the power delivered to the primary equals the power taken from the secondary,
+$V_pI_p=V_sI_s$, so
+\[
+\frac{I_s}{I_p}=\frac{N_p}{N_s}=\frac{V_p}{V_s}.
+\]
+Stepping the voltage up steps the current down in the same ratio. Energy is not created.
+\end{derivbox}
+
+How does the primary ``know'' to draw more current when a load is connected? With the secondary open, the primary is simply a large inductor: it
+draws a small \emph{magnetising current} lagging the voltage by $90^\circ$, which is wattless (Section~\ref{sec:ac-power}) and takes almost no power.
+When a load is connected, the secondary current, by Lenz's law, makes a flux opposing the core's flux. The flux cannot change, since it is fixed by
+the supply voltage (step 2), so the primary draws extra current whose flux cancels the secondary's. The extra primary current is in phase with the
+load's demand, and power flows.
+
+\begin{exbox}{A mains adaptor}\label{ex:ac-adaptor}
+A transformer steps \SI{230}{V} down to \SI{12}{V} to run a \SI{24}{W} lamp. Its primary has $2300$ turns. Find the turns on the secondary, the
+secondary current, and the primary current if the transformer is ideal and if its efficiency is $90$ percent.
+
+$N_s=N_pV_s/V_p=2300\times12/230=120$ turns. $I_s=24/12=\SI{2.0}{A}$. Ideal: $I_p=24/230=\SI{0.10}{A}$, which is $I_s\times N_s/N_p$. At $90$ percent
+efficiency the input power is $24/0.90=\SI{26.7}{W}$ and $I_p=\SI{0.12}{A}$; the missing \SI{2.7}{W} warms the transformer.
+\end{exbox}
+
+\subsection*{Losses in a real transformer}
+
+Large transformers reach efficiencies of $99$ percent, but never $100$. The losses are four, and each has its remedy.
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Copper loss:} $I^2R$ heating in the resistance of the windings. Reduced by thick copper wire, especially for the
+high-current (low-voltage) winding.
+\item \textbf{Eddy-current loss:} the alternating flux induces eddy currents in the core (Section~\ref{sec:eddy}). Reduced by laminating the core,
+with insulated sheets, since the loss per unit volume scales as the square of the sheet thickness.
+\item \textbf{Hysteresis loss:} the core's magnetisation is reversed every half cycle, and each cycle round the B--H loop dissipates energy per unit volume equal to the
+area of the loop (Section~\ref{sec:hysteresis}). Reduced by using a soft magnetic material (silicon steel) with a narrow loop.
+\item \textbf{Flux leakage:} some flux of the primary misses the secondary (coupling coefficient below $1$, Section~\ref{sec:mutual-inductance}).
+Reduced by winding the coils on top of one another on a closed core.
+\end{itemize}
+
+\subsection*{Power transmission: why high voltage}
+
+\chref{ch:current} showed why power is sent at high voltage (Section~\ref{sec:power}, Example~\ref{ex:cur-transmission}): for
+a power $P$ sent at voltage $V$ through lines of resistance $R_{\text{line}}$, the current is $P/V$ and the loss is
+$P_{\text{loss}}=P^2R_{\text{line}}/V^2$, falling as the square of the voltage. What that chapter could not say is how to
+change the voltage. The transformer does it, with almost no loss, and only for AC; that is the whole case for transformers,
+and for AC (Figure~\ref{fig:ac-transmission}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_transmission}
+\figcaption{fig:ac-transmission}{From power station to home. Transformers step the generator's voltage up for the long-distance lines, where a small
+current keeps the $I^2R$ loss small, and then down in stages to the safe \SI{230}{V} of a home.}
+\end{figure}
+
+\begin{exbox}{Stepping up for the line}\label{ex:ac-transmission}
+A generator delivers \SI{10}{MW} at \SI{25}{kV}. An ideal transformer steps this up to \SI{400}{kV} for a line of total resistance
+\SI{10}{\ohm}. Find the turns ratio, the current in each winding, and the line loss, and compare the loss with sending the power at
+the generator's own voltage.
+
+\stepn{1} \textbf{Turns ratio.} $N_s/N_p=V_s/V_p=400/25=16$.
+
+\stepn{2} \textbf{Currents.} Power in equals power out, so the current falls in the ratio the voltage rises:
+$I_p=10^7/(2.5\times10^4)=\SI{400}{A}$ in the primary and $I_s=400/16=\SI{25}{A}$ in the secondary and the line.
+
+\stepn{3} \textbf{Losses.} At \SI{400}{kV}: $P_{\text{loss}}=25^2\times10=\SI{6.3}{kW}$, about $0.06$ percent of the power sent. At
+\SI{25}{kV} the line would carry \SI{400}{A} and lose $400^2\times10=\SI{1.6}{MW}$, $16$ percent. Sixteen times the voltage,
+$16^2=256$ times less loss; the thick primary winding carries the large current only over a few metres.
+\ans{$16$; \SI{400}{A} and \SI{25}{A}; \SI{6.3}{kW} against \SI{1.6}{MW}}
+\end{exbox}
+
+\begin{remarkbox}{The limits of high voltage, and DC returns}
+Voltage cannot be raised without limit: higher voltages need taller pylons, longer insulators and wider clearances, and the higher the voltage the more charge leaks into the air round the
+conductors (corona discharge, the effect of sharp points in Section~\ref{sec:conductors-potential}), which is why lines above about \SI{1}{MV} are rare. Very
+long links, and undersea cables (whose capacitance would draw a huge wattless charging current on AC), now use high-voltage direct current,
+converted from and back to AC at each end by power electronics that did not exist in Edison's day.
+\end{remarkbox}
+
+\begin{trapbox}{A transformer does not work on DC, and does not make energy}
+A steady current makes a steady flux, which induces nothing in the secondary; connected to a DC supply, the primary's only opposition is its
+small resistance, and it overheats. A step-up transformer raises the voltage but lowers the current in the same ratio, so the power out is never more
+than the power in.
+\end{trapbox}
+
+\section{Summary}\label{sec:summary-ac}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Why AC:} generators make it, and transformers, which need changing flux, let one network use high voltage for transmission and low voltage
+for use.
+\item \textbf{rms values:} $I_{\text{rms}}=I_0/\sqrt2$, $V_{\text{rms}}=V_0/\sqrt2$, the steady values that heat a resistor equally; mains \SI{230}{V} rms is
+\SI{325}{V} peak. Half-cycle mean $2V_0/\pi$.
+\item \textbf{Single elements:} resistor in phase, $R$; inductor, $i$ lags by $90^\circ$, $X_L=\omega L$; capacitor, $i$ leads by $90^\circ$, $X_C=1/\omega C$.
+\item \textbf{Series LCR:} phasors add; $Z=\sqrt{R^2+(X_L-X_C)^2}$, $\tan\phi=(X_L-X_C)/R$; element voltages can exceed the supply.
+\item \textbf{Resonance:} $\omega_0=1/\sqrt{LC}$, $Z=R$, $\phi=0$; bandwidth $\Delta\omega=R/L$; $\Qf=\omega_0/\Delta\omega=\omega_0L/R=(1/R)\sqrt{L/C}$; $V_L=V_C=\Qf V$ at
+resonance.
+\item \textbf{Power:} $\bar P=V_{\text{rms}}I_{\text{rms}}\cos\phi=I_{\text{rms}}^2R$; power factor $\cos\phi=R/Z$; the component $I_{\text{rms}}\sin\phi$ is wattless;
+industry corrects a lagging power factor with parallel capacitors.
+\item \textbf{LC oscillations:} $d^2q/dt^2=-q/LC$, $\omega_0=1/\sqrt{LC}$; energy passes between $q^2/2C$ and $\tfrac12Li^2$ at $2\omega_0$; the twin of a mass on a
+spring with $L\leftrightarrow m$, $1/C\leftrightarrow k$. With resistance the oscillation decays as $e^{-Rt/2L}$.
+\item \textbf{Transformer:} $V_s/V_p=N_s/N_p$, $I_s/I_p=N_p/N_s$ (ideal); losses copper, eddy, hysteresis, leakage; transmission loss $P^2R/V^2$, hence high voltage.
+\end{itemize}
+
+\smallskip\noindent\textbf{What to carry forward.} Two ideas from this chapter outlast it. The phasor, a rotating arrow, turns every AC circuit into
+geometry; and the LC circuit is a harmonic oscillator, in which energy passes back and forth between an electric field and a magnetic field. In
+\chref{ch:emwaves} that exchange will break free of the circuit altogether: changing electric and magnetic fields sustaining each other through empty
+space are an electromagnetic wave, and an LC circuit driving an aerial is how radio waves are made.
+
+\section{Problem Types}\label{sec:types-ac}
+
+Each type gives the clue, the method and the trap, followed by an exam-style question with one correct option.
+
+\archq{Peak, rms and average}
+{``A voltage $v=V_0\sin\omega t$ is given, or a meter reading; find the peak, the rms, or the mean over a half cycle.''}
+{Meters and labels give rms. Peak $=\sqrt2\times$ rms; half-cycle mean $=2V_0/\pi$; full-cycle mean $=0$.}
+{Confusing the half-cycle mean $0.637V_0$ with the rms $0.707V_0$, or quoting rms for insulation ratings.}
+{The voltage of a supply is $v=311\sin(100\pi t)$ volts. A voltmeter connected to it reads, and the frequency is:}
+{\SI{311}{V}, \SI{100}{Hz}}{\SI{198}{V}, \SI{50}{Hz}}{\SI{220}{V}, \SI{100}{Hz}}{\SI{220}{V}, \SI{50}{Hz}\archans{D}{The meter reads rms,
+$311/\sqrt2=\SI{220}{V}$, and $\omega=100\pi$ gives $f=\omega/2\pi=\SI{50}{Hz}$. Option (A) gives the peak and takes $\omega/\pi$ as $f$; (B) gives the
+half-cycle mean $2V_0/\pi$; (C) has the right voltage but the wrong frequency.}}
+
+\archq{Reactance and frequency}
+{``The frequency is doubled (or halved); what happens to the current through an inductor or capacitor?''}
+{$X_L\propto\omega$, $X_C\propto1/\omega$; for a pure element $I=V/X$.}
+{Treating reactance as a fixed resistance, or swapping the frequency dependences of $L$ and $C$.}
+{A capacitor connected to a \SI{50}{Hz} supply carries \SI{2.0}{A}. Connected to a supply of the same rms voltage at \SI{200}{Hz}, it carries:}
+{\SI{8.0}{A}}{\SI{0.50}{A}}{\SI{2.0}{A}}{\SI{4.0}{A}\archans{A}{$X_C=1/\omega C$ falls to a quarter when the frequency is four times higher, so the
+current is four times larger, \SI{8.0}{A}. Option (B) is the inductor's behaviour; (C) treats the reactance as frequency-independent; (D) takes
+$X_C\propto1/\sqrt\omega$.}}
+
+\archq{Impedance and phase}
+{``$R$, $X_L$ and $X_C$ (or $L$, $C$ and $\omega$) are given in series; find $Z$, the current, $\phi$, or a voltage across one element.''}
+{$Z=\sqrt{R^2+(X_L-X_C)^2}$, $\tan\phi=(X_L-X_C)/R$, current common; element voltages $IR$, $IX_L$, $IX_C$.}
+{Adding $R+X_L+X_C$, or adding element voltages arithmetically to get the supply voltage.}
+{In a series circuit $R=\SI{6}{\ohm}$, $X_L=\SI{12}{\ohm}$ and $X_C=\SI{4}{\ohm}$, across \SI{50}{V} rms. The rms voltage across the inductor is:}
+{\SI{60}{V}}{\SI{27}{V}}{\SI{30}{V}}{\SI{17}{V}\archans{A}{$Z=\sqrt{6^2+(12-4)^2}=\SI{10}{\ohm}$, $I=\SI{5.0}{A}$, $V_L=5.0\times12=\SI{60}{V}$, more than the
+supply. Option (B) uses $Z=R+X_L+X_C=\SI{22}{\ohm}$; (C) is the resistor's voltage $IR$; (D) shares the supply equally among the three elements, as though
+their voltages added arithmetically.}}
+
+\archq{Resonance and quality factor}
+{``Find the resonant frequency, the current or an element voltage at resonance, the bandwidth or $\Qf$.''}
+{$\omega_0=1/\sqrt{LC}$; at resonance $Z=R$; $\Qf=\omega_0L/R$; $V_L=V_C=\Qf V$; $\Delta\omega=R/L$.}
+{Thinking the voltages across $L$ and $C$ vanish at resonance (only their sum does), or putting $R$ into $\omega_0$.}
+{A series circuit has $L=\SI{2.0}{mH}$, $C=\SI{5.0}{\micro\farad}$ and $R=\SI{4.0}{\ohm}$, driven by \SI{10}{V} rms at its resonant frequency. The rms
+voltage across the capacitor is:}
+{\SI{10}{V}}{zero}{\SI{50}{V}}{\SI{2.0}{V}\archans{C}{$\omega_0=1/\sqrt{(2\times10^{-3})(5\times10^{-6})}=\SI{1.0e4}{rad/s}$, $\Qf=\omega_0L/R=20/4.0=5.0$, so
+$V_C=\Qf V=\SI{50}{V}$. Option (A) assumes the capacitor takes the supply voltage; (B) confuses the cancelling sum $v_L+v_C$ with each voltage; (D) divides
+by $\Qf$.}}
+
+\archq{Average power and power factor}
+{``Find the power taken by a circuit, the power factor, or the wattless current.''}
+{$\bar P=V_{\text{rms}}I_{\text{rms}}\cos\phi=I_{\text{rms}}^2R$, $\cos\phi=R/Z$; wattless current $I_{\text{rms}}\sin\phi$.}
+{Using $V_{\text{rms}}I_{\text{rms}}$, or $V_0I_0$ without the $\tfrac12$.}
+{A circuit draws a current $i=10\sin(\omega t-\pi/3)$ amperes from a supply $v=200\sin\omega t$ volts. The average power is:}
+{\SI{2000}{W}}{\SI{1000}{W}}{\SI{866}{W}}{\SI{500}{W}\archans{D}{$\bar P=\tfrac12V_0I_0\cos\phi=\tfrac12(200)(10)\cos60^\circ=\SI{500}{W}$. Option (A) uses $V_0I_0$; (B)
+is $V_{\text{rms}}I_{\text{rms}}$, the apparent power; (C) uses $\sin60^\circ$ in place of $\cos60^\circ$.}}
+
+\archq{LC oscillations}
+{``A charged capacitor is connected to an inductor; find the frequency, the greatest current, or the charge when the energy is shared in a given way.''}
+{$\omega_0=1/\sqrt{LC}$, $I_0=\omega_0Q_0$; energy $Q_0^2/2C=q^2/2C+\tfrac12Li^2$. Equal sharing means $q=Q_0/\sqrt2$.}
+{Setting $q=Q_0/2$ for equal energies (energy goes as $q^2$), or forgetting that the energies oscillate at $2\omega_0$.}
+{In an LC circuit the capacitor's maximum charge is $Q_0$. When the energy is shared equally between the capacitor and the inductor, the charge on the
+capacitor is:}
+{$Q_0/2$}{$Q_0/\sqrt2$}{$Q_0/4$}{$Q_0$\archans{B}{Equal sharing means $q^2/2C=\tfrac12\cdot Q_0^2/2C$, so $q=Q_0/\sqrt2$. Option (A) halves the charge
+instead of the energy; (C) quarters it; (D) is the instant when all the energy is in the capacitor.}}
+
+\archq{Transformer ratios}
+{``Turns ratio, input or output voltage, current, or efficiency of a transformer.''}
+{$V_s/V_p=N_s/N_p$; ideal $V_pI_p=V_sI_s$; with efficiency $\eta$, $V_sI_s=\eta V_pI_p$.}
+{Taking the current ratio equal to the turns ratio instead of its inverse.}
+{A step-down transformer with turns ratio $N_p:N_s=20:1$ supplies \SI{11.5}{V} to a load drawing \SI{4.0}{A}. If it is $92$ percent efficient, the primary
+current is:}
+{\SI{0.20}{A}}{\SI{80}{A}}{\SI{0.22}{A}}{\SI{0.18}{A}\archans{C}{$V_p=20\times11.5=\SI{230}{V}$; output power \SI{46}{W}, input $46/0.92=\SI{50}{W}$, so
+$I_p=50/230=\SI{0.22}{A}$. Option (A) is the ideal value; (B) multiplies the current by the turns ratio; (D) multiplies by the efficiency instead of
+dividing.}}
+
+\archq{Transmission losses}
+{``Power is sent at a higher voltage through the same line; how does the loss change?''}
+{$P_{\text{loss}}=P^2R_{\text{line}}/V^2$ for a fixed delivered power.}
+{Using $V^2/R_{\text{line}}$ with the transmission voltage, which is not the voltage across the line, and concluding that the loss rises.}
+{The same power is sent through the same line first at \SI{11}{kV} and then at \SI{33}{kV}. The ratio of the second loss to the first is:}
+{$3$}{$1/9$}{$9$}{$1/3$\archans{B}{$P_{\text{loss}}\propto1/V^2$, so tripling the voltage divides the loss by $9$. Option (C) uses $V^2/R$ with the transmission
+voltage; (A) and (D) take the loss proportional to $V$ or to $1/V$.}}
+
+\section{Practice Problems}\label{sec:practice-ac}
+
+The problems follow the order of the chapter and rise from routine to demanding.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:ac-peak} An AC ammeter reads \SI{5.0}{A}. What are the peak current and the mean current over a half cycle?
+\item\label{pp:ac-triangle} Find the rms value of (a) a square wave switching between $+V_0$ and $-V_0$, (b) a triangular wave rising linearly from $-V_0$ to $+V_0$
+and falling back, (c) a half-wave rectified sinusoid (the positive halves only).
+\item\label{pp:ac-time} For the \SI{50}{Hz} mains, how long after the voltage passes through zero does it first reach its rms value?
+\item\label{pp:ac-heater} A \SI{1.0}{kW} heater is designed for \SI{230}{V} rms. What is its peak power? What DC voltage would give the same heating?
+\item\label{pp:ac-inductor-current} A \SI{50}{mH} inductor of negligible resistance is connected to a \SI{220}{V}, \SI{50}{Hz} supply. Find the rms current and the
+peak current, and write $i(t)$ if $v=V_0\sin\omega t$.
+\item\label{pp:ac-cap-freq} At what frequency does a \SI{2.0}{\micro\farad} capacitor have the same reactance as a \SI{0.50}{H} inductor? What is that reactance?
+\item\label{pp:ac-rc} A \SI{100}{\ohm} resistor and a \SI{10}{\micro\farad} capacitor are in series across \SI{220}{V}, \SI{50}{Hz}. Find the current, the phase angle,
+and the voltages across each.
+\item\label{pp:ac-lcr-L} In a series LCR circuit at \SI{50}{Hz}, $R=\SI{20}{\ohm}$ and $C=\SI{100}{\micro\farad}$. What inductance makes the current lag the voltage by
+$45^\circ$?
+\item\label{pp:ac-resonance-radio} A radio's tuning coil has $L=\SI{1.0}{\micro\henry}$. What capacitance tunes it to an FM station at \SI{100}{MHz}?
+\item\label{pp:ac-q} A series circuit has $L=\SI{10}{mH}$, $C=\SI{1.0}{\micro\farad}$ and $R=\SI{10}{\ohm}$. Find $f_0$, $\Qf$ and the bandwidth in hertz. By what factor
+must $R$ change to double $\Qf$?
+\item\label{pp:ac-power-lcr} For the circuit of Example~\ref{ex:ac-lcr}, find the power factor and the average power two ways.
+\item\label{pp:ac-lc-time} In an LC circuit with $L=\SI{40}{mH}$ and $C=\SI{10}{\micro\farad}$, the capacitor initially holds \SI{0.20}{mC}. Find the greatest current,
+and the charge and current when $t=T/8$.
+\item\label{pp:ac-transformer-turns} A transformer has $500$ primary turns and $25$ secondary turns. The primary is connected to \SI{230}{V} rms and the secondary to a
+\SI{5.75}{\ohm} load. Assuming it ideal, find the secondary voltage, both currents and the power.
+\item\label{pp:ac-transmission-v} A \SI{50}{kW} supply reaches a village through lines of total resistance \SI{0.50}{\ohm}. Find the loss if the line voltage is
+\SI{230}{V}, and if it is \SI{11}{kV}.
+\end{enumerate}
+
+\subsection*{Answers}
+
+\begin{enumerate}[itemsep=2pt]
+\item $I_0=5.0\sqrt2=\SI{7.1}{A}$; half-cycle mean $2I_0/\pi=\SI{4.5}{A}$.
+\item (a) $V_0$. (b) $v$ is uniformly spread between $-V_0$ and $V_0$, so $\langle v^2\rangle=V_0^2/3$ and $V_{\text{rms}}=V_0/\sqrt3$. (c) $\langle v^2\rangle$ is half that of the
+full sinusoid, $V_0^2/4$, so $V_{\text{rms}}=V_0/2$.
+\item $\sin\omega t=1/\sqrt2$ at $\omega t=\pi/4$, an eighth of a period: $t=T/8=\SI{2.5}{ms}$.
+\item The power $p=(V_0^2/R)\sin^2\omega t$ peaks at twice the average, \SI{2.0}{kW}; \SI{230}{V} DC heats equally.
+\item $X_L=\SI{15.7}{\ohm}$, $I_{\text{rms}}=\SI{14.0}{A}$, $I_0=\SI{19.8}{A}$; $i=19.8\sin(100\pi t-\pi/2)$ amperes.
+\item $\omega_0=1/\sqrt{LC}=\SI{1000}{rad/s}$, $f=\SI{159}{Hz}$; $X=\omega L=\SI{500}{\ohm}$.
+\item $X_C=\SI{318}{\ohm}$, $Z=\SI{334}{\ohm}$, $I=\SI{0.66}{A}$; current leads by $\tan^{-1}(318/100)=72.6^\circ$; $V_R=\SI{66}{V}$, $V_C=\SI{210}{V}$ (adding as phasors to \SI{220}{V}).
+\item $X_C=\SI{31.8}{\ohm}$; need $X_L-X_C=R=\SI{20}{\ohm}$, so $X_L=\SI{51.8}{\ohm}$ and $L=\SI{0.165}{H}$.
+\item $C=1/(4\pi^2f^2L)=\SI{2.5}{pF}$.
+\item $\omega_0=\SI{1.0e4}{rad/s}$, $f_0=\SI{1.59}{kHz}$; $\Qf=\omega_0L/R=10$; $\Delta\omega=R/L=\SI{1000}{rad/s}$, $\Delta f=\SI{159}{Hz}$. Halve $R$.
+\item $\cos\phi=R/Z=30/50=0.60$; $\bar P=V_{\text{rms}}I_{\text{rms}}\cos\phi=100\times2.0\times0.60=\SI{120}{W}$, and $I_{\text{rms}}^2R=4.0\times30=\SI{120}{W}$.
+\item $\omega_0=\SI{1581}{rad/s}$; $I_0=\omega_0Q_0=\SI{0.32}{A}$. At $T/8$, $\omega_0t=\pi/4$: $q=Q_0\cos45^\circ=\SI{0.14}{mC}$, $|i|=I_0\sin45^\circ=\SI{0.22}{A}$ (the energy
+is then shared equally).
+\item $V_s=230\times25/500=\SI{11.5}{V}$; $I_s=11.5/5.75=\SI{2.0}{A}$; $I_p=2.0\times25/500=\SI{0.10}{A}$; $P=\SI{23}{W}$.
+\item At \SI{230}{V}: $I=\SI{217}{A}$, loss $217^2\times0.50=\SI{23.6}{kW}$, nearly half the power (and the village would get far less than \SI{230}{V}). At
+\SI{11}{kV}: $I=\SI{4.5}{A}$, loss \SI{10}{W}.
+\end{enumerate}
+
+\section{Challenge Problems}\label{sec:challenge-ac}
+
+These need several ideas from the chapter together; full solutions follow each.
+
+\begin{challengebox}{Maximum power to a resistor in a series LR circuit}
+A coil of inductance $L$ and negligible resistance is in series with a variable resistor $R$ across a supply of rms voltage $V$ and angular frequency
+$\omega$. (a) For what value of $R$ is the average power greatest, and what is it? (b) What is the power factor then?
+\challengeans{(a) $Z=\sqrt{R^2+\omega^2L^2}$, so $\bar P=I_{\text{rms}}^2R=V^2R/(R^2+\omega^2L^2)$. Differentiating with respect to $R$:
+$d\bar P/dR\propto(R^2+\omega^2L^2)-2R^2=0$, so $R=\omega L$. Then $\bar P_{\max}=V^2\omega L/(2\omega^2L^2)=V^2/(2\omega L)$. (b) With $R=X_L$, $\tan\phi=1$:
+$\phi=45^\circ$ and the power factor is $1/\sqrt2=0.71$. Large $R$ chokes the current; small $R$ leaves the current limited by $X_L$ but dissipating little;
+the best is where resistance equals reactance, the AC version of the matching rule of Section~\ref{sec:max-power}.}
+\end{challengebox}
+
+\begin{challengebox}{Resonance found by the voltages}
+In a series LCR circuit driven at a frequency below resonance, rms voltmeters read $V_R=\SI{40}{V}$, $V_L=\SI{30}{V}$ and $V_C=\SI{60}{V}$. (a) Find the supply
+voltage and the power factor. (b) The frequency is now raised to resonance, the supply voltage being unchanged. Find the new readings, given that
+$\omega_0$ is $\sqrt2$ times the original frequency.
+\challengeans{(a) $V=\sqrt{40^2+(30-60)^2}=\SI{50}{V}$; $\cos\phi=40/50=0.80$, current leading. (b) Let $I$ be the original current. Then
+$R=40/I$, $X_L=30/I$, $X_C=60/I$. Raising $\omega$ by $\sqrt2$ multiplies $X_L$ by $\sqrt2$ and divides $X_C$ by $\sqrt2$: both become $42.4/I$, equal, which
+confirms resonance. Now $Z=R$, so the new current is $I'=50/R=50I/40=1.25I$, and $V_R=\SI{50}{V}$ (the whole supply), $V_L=V_C=1.25I\times42.4/I=\SI{53}{V}$. The
+reactive voltages, cancelling each other, both exceed the supply.}
+\end{challengebox}
+
+\begin{challengebox}{An LC circuit started by a switch}
+A cell of emf $\emf$ has charged a capacitor $C$ fully through a resistor. At $t=0$ the capacitor is disconnected from the cell and connected across an
+ideal inductor $L$. (a) Write $q(t)$ and $i(t)$. (b) Find the time at which the energy in the inductor first equals three times the energy in the
+capacitor. (c) If instead the inductor has a small resistance $R$, roughly how many oscillations occur before the amplitude of the charge falls to
+$1/e$ of its starting value? Evaluate for $L=\SI{10}{mH}$, $C=\SI{1.0}{\micro\farad}$, $R=\SI{1.0}{\ohm}$.
+\challengeans{(a) $Q_0=C\emf$; $q=C\emf\cos\omega_0t$ and $|i|=\omega_0C\emf\sin\omega_0t=\emf\sqrt{C/L}\sin\omega_0t$, with $\omega_0=1/\sqrt{LC}$. (b) $U_B=3U_E$ means
+$\sin^2\omega_0t=3\cos^2\omega_0t$, $\tan\omega_0t=\sqrt3$, $\omega_0t=\pi/3$, so $t=\tfrac{\pi}{3}\sqrt{LC}$, a sixth of a period. (c) The envelope is
+$e^{-Rt/2L}$, reaching $1/e$ at $t=2L/R$. The number of oscillations is $(2L/R)/T=(2L/R)\,\omega_0/2\pi=\omega_0L/(\pi R)=\Qf/\pi$. Here $\omega_0=\SI{1.0e4}{rad/s}$,
+$\Qf=\omega_0L/R=100$, so about $32$ oscillations. A high-$\Qf$ circuit rings for many cycles; this is a consequence of the third meaning of $\Qf$, the energy lost per cycle.}
+\end{challengebox}

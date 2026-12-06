@@ -1,0 +1,37 @@
+% sys_floating: a floating cylinder bobbing up and down (Vol V Ch 2, fig:sys-floating)
+% Cylinder of height 1.8 cm and cross-section A floats with depth h = 1.0 cm submerged:
+% buoyancy rho A h g = mg (arrows 1.0 cm each).  Pushed a further y = 0.35 cm down, the
+% buoyancy grows to rho A (h + y) g (arrow 1.35 cm) while the weight stays mg: the
+% excess rho A g y points back up, proportional to y.  The water level is taken as fixed
+% (a wide tank).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\h{1.0}\def\yy{0.35}\def\H{1.8}
+  \foreach \sx/\d/\lab in {0/0/{(a) floating at rest},4.2/1/{(b) pushed down by $y$}}{
+    \begin{scope}[xshift=\sx cm]
+      % water and tank
+      \fill[cPrim!22] (-1.5,-2.2) rectangle (1.5,0);
+      \draw[cPrim,construction] (-1.5,0) -- (1.5,0);
+      \draw[outline] (-1.5,0.9) -- (-1.5,-2.2) -- (1.5,-2.2) -- (1.5,0.9);
+      % the cylinder, its bottom at -h (or -h-y)
+      \pgfmathsetmacro\bot{-\h-\d*\yy}
+      \draw[body] (-0.45,\bot) rectangle (0.45,{\bot+\H});
+      \node[anchor=north] at (0,-2.3) {\lab};
+    \end{scope}
+  }
+  % (a) forces and depth
+  \draw[force] (-0.12,{-\h+0.9}) -- ++(0,-1.0) node[anchor=east,pos=0.3,inner sep=1pt] {$mg$};
+  \draw[force] (0.2,-\h) -- ++(0,1.0);
+  \node[anchor=north west,text=cCrim,inner sep=1pt] at (0.22,-1.05) {$\rho\mathcal{A}hg$};
+  \draw[dim] (-0.7,0) -- node[anchor=east,cSteel] {$h$} (-0.7,-\h);
+  \draw[dimtick] (-0.45,-\h) -- (-0.85,-\h);
+  % (b)
+  \begin{scope}[xshift=4.2cm]
+    \draw[hidden,cSteel,thin line] (-0.45,-\h) rectangle (0.45,{-\h+\H});
+    \draw[force] (-0.12,{-\h-\yy+0.9}) -- ++(0,-1.0) node[anchor=east,pos=0.3,inner sep=1pt] {$mg$};
+    \draw[force] (0.2,{-\h-\yy}) -- ++(0,{\h+\yy});
+    \node[anchor=north west,text=cCrim,inner sep=1pt] at (0.22,{-1.05-\yy}) {$\rho\mathcal{A}(h{+}y)g$};
+    \draw[dim] (-0.7,-\h) -- node[anchor=east,cSteel] {$y$} (-0.7,{-\h-\yy});
+    \draw[dimtick] (-0.45,{-\h-\yy}) -- (-0.85,{-\h-\yy});
+    \draw[dimtick] (-0.45,-\h) -- (-0.85,-\h);
+  \end{scope}
+\end{tikzpicture}

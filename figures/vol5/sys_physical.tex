@@ -1,0 +1,32 @@
+% sys_physical: a physical (compound) pendulum (Vol V Ch 2, fig:sys-physical)
+% A rigid lamina pivoted at P on a horizontal axis (out of the page), its centre of mass G
+% a distance d = 2.0 cm below P when hanging at rest; drawn turned through theta = 22 deg.
+% The weight mg (1.4 cm) acts at G; its lever arm about P is d sin(theta) = 0.749 cm
+% (steel dimension), so the torque about P is -mg d sin(theta), back towards the vertical.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\d{2.0}\def\th{22}
+  \coordinate (P) at (0,0);
+  \coordinate (G) at ({\d*sin(\th)},{-\d*cos(\th)});
+  % the lamina, drawn in its own frame (P at the origin, G at (0,-d)) and turned by theta
+  \begin{scope}[rotate=\th]
+    \draw[body] plot[smooth cycle,tension=0.8] coordinates
+      {(0,0.45) (0.75,0.1) (1.15,-1.1) (0.95,-2.6) (0.1,-3.15) (-0.95,-2.75) (-1.25,-1.6) (-0.7,-0.3)};
+    \draw[guide] (0,0) -- (0,-\d);
+  \end{scope}
+  % support bracket
+  \fill[cRock] (-0.6,0.25) rectangle (0.6,0.45);
+  \draw[outline] (-0.6,0.25) -- (0.6,0.25);
+  \draw[cInk,thin line] (-0.15,0.25) -- (0,0) -- (0.15,0.25);
+  \draw[guide] (P) -- (0,-3.5);
+  \draw[angle arc] (0,-0.8) arc[start angle=-90,end angle={-90+\th},radius=0.8];
+  \node at ({1.05*sin(\th/2)},{-1.05*cos(\th/2)}) {$\theta$};
+  \node[anchor=west,inner sep=2pt] at ($(P)!0.55!(G)+(0.06,0)$) {$d$};
+  \pic at (P) {out of page};
+  \node[anchor=east,inner sep=2pt] at (-0.12,0.0) {$P$};
+  \pic at (G) {cm};
+  \node[anchor=south west,inner sep=2pt] at ($(G)+(0.08,0)$) {CM};
+  \draw[force] (G) -- ++(0,-1.4) node[anchor=north] {$mg$};
+  % lever arm
+  \draw[dimtick] (G) ++(0,-0.15) -- ++(0,-2.25);
+  \draw[dim] (0,{-\d*cos(\th)-2.15}) -- node[anchor=north,cSteel] {$d\sin\theta$} ({\d*sin(\th)},{-\d*cos(\th)-2.15});
+\end{tikzpicture}

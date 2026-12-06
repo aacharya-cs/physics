@@ -1,0 +1,32 @@
+% dop_ultrasound: measuring blood flow with Doppler ultrasound (fig:dop-ultrasound)
+% A probe on the skin sends ultrasound of frequency f along a beam making angle alpha with a
+% blood vessel.  Blood cells moving at u have component u cos(alpha) along the beam; they receive
+% and re-emit the sound (double Doppler), so Df = 2 f u cos(alpha)/v, v = 1540 m/s in tissue.
+% Beam from the probe at (0,1.3) to (2.2,-0.9), at 45 deg; flow towards -x, so alpha = 45 deg.
+\begin{tikzpicture}
+\fill[cSlope] (-2.3,-2.0) rectangle (5.3,1.3);
+\draw[outline] (-2.3,1.3) -- (5.3,1.3);
+\node[anchor=south west] at (2.6,1.32) {skin};
+% vessel
+\fill[cCrim!10] (-2.3,-1.25) rectangle (5.3,-0.55);
+\draw[thin line,cInk] (-2.3,-0.55) -- (5.3,-0.55) (-2.3,-1.25) -- (5.3,-1.25);
+\node[anchor=north west] at (-2.2,-1.3) {blood vessel};
+\foreach \x in {-1.6,-0.5,0.7,2.2,3.4,4.6}{\draw[cCrim,thin line,fill=cCrim!30] (\x,-0.9) ellipse[x radius=0.16,y radius=0.09];}
+% probe
+\begin{scope}[shift={(0,1.3)},rotate=45]
+  \draw[outline,fill=cMoon] (-0.3,0) rectangle (0.3,0.75);
+\end{scope}
+\node[anchor=south east] at (-0.35,1.5) {probe};
+% beam
+\draw[cPrim,construction] (0,1.3) -- (2.2,-0.9);
+\foreach \s in {0.25,0.45,0.65}{\draw[cPrim,thin line] ($(0,1.3)!\s!(2.2,-0.9)+(-0.18,-0.18)$) -- ++(0.36,0.36);}
+\node[cPrim,anchor=west] at (1.15,0.5) {beam, $f$};
+% velocity of a cell and its component along the beam
+\coordinate (B) at (2.2,-0.9);
+\draw[velocity] (B) -- ++(-1.5,0);
+\node[cFor,anchor=north] at (1.45,-0.95) {$u$};
+\draw[velocity,component] (B) -- ++(135:{1.5*0.7071});
+\node[cFor,anchor=west] at ($(B)+(135:1.06)+(0.3,0.0)$) {$u\cos\alpha$};
+\draw[angle arc] ($(B)+(-0.7,0)$) arc[start angle=180,end angle=135,radius=0.7];
+\node at ($(B)+(157.5:0.95)$) {$\alpha$};
+\end{tikzpicture}

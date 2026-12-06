@@ -1,0 +1,22 @@
+% spd_sonometer: a wire tensioned by a hanging block (Vol V Ch 5, fig:spd-sonometer)
+% Wire from a clamp at x = 0 to a pulley (radius 0.35 cm) at x = 8; block of mass M hangs 1.6 cm
+% below.  Tension F_T = Mg everywhere in the light wire; a small pulse travels at sqrt(Mg/mu).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[cRock] (-0.35,-0.4) rectangle (0,1.0);
+  \draw[outline] (0,-0.4) -- (0,1.0);
+  \draw[cInk,thin line] (0,0.6) -- (5.0,0.6);
+  \draw[cPrim,curve,domain=5.0:6.6,samples=60,smooth] plot (\x,{0.6+0.25*exp(-((\x-5.8)/0.3)^2)});
+  \draw[cInk,thin line] (6.6,0.6) -- (8.0,0.6);
+  \draw[cInk,thin line] (5.0,0.6) -- (5.0,0.6);
+  % pulley
+  \draw[moon] (8.0,0.25) circle (0.35);
+  \node[dot,cInk] at (8.0,0.25) {};
+  \draw[outline] (8.0,0.25) -- (7.7,-0.45) -- (8.3,-0.45) -- cycle;
+  \draw[cInk,thin line] (8.35,0.25) -- (8.35,-1.3);
+  \draw[body] (8.0,-1.3) rectangle (8.7,-2.0);
+  \node at (8.35,-1.65) {$m_b$};
+  \draw[force] (8.35,-2.0) -- (8.35,-2.7) node[anchor=west] {$m_bg$};
+  \draw[force] (3.6,0.6) -- (4.6,0.6) node[anchor=south,pos=0.5] {$F_T$};
+  \draw[force] (2.6,0.6) -- (1.6,0.6) node[anchor=south,pos=0.5] {$F_T$};
+  \draw[velocity] (6.2,1.15) -- (7.0,1.15) node[anchor=west,font=\footnotesize] {$v=\sqrt{m_bg/\mu}$};
+\end{tikzpicture}

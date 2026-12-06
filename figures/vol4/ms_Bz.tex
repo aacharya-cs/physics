@@ -1,0 +1,23 @@
+% ms_Bz: the field on the axis of a loop, and its dipole tail (Ch 9, fig:ms-Bz)
+% B/B0 = (1 + u^2)^(-3/2), u = z/R, B0 = mu0 I/(2R) at the centre.  Far away
+% B ~ mu0 I R^2/(2|z|^3), that is B/B0 ~ 1/|u|^3 (dashed), the dipole field
+% 2 mu0 mu/(4 pi z^3) with mu = I pi R^2.  At u = 1, B/B0 = 2^(-3/2) = 0.354;
+% at u = 3 the dipole form is 17% high (exact 0.0316, dipole 0.0370).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=5.0cm, scale only axis=false,
+    xmin=-3.3, xmax=3.6, ymin=0, ymax=1.25,
+    xtick={-2,-1,1,2,3}, xticklabels={$-2R$,$-R$,$R$,$2R$,$3R$},
+    ytick={0.354,1}, yticklabels={$0.35B_0$,$B_0$},
+    axis x line=bottom, axis y line=middle,
+    xlabel={$z$}, ylabel={$B$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    y tick label style={anchor=east,inner sep=1pt,xshift=-1pt}]
+  \addplot[cTeal,domain=-3.3:3.3,samples=160] {(1+x^2)^(-1.5)};
+  \addplot[cSteel,thin line,dash pattern=on 4pt off 2pt,domain=1.05:3.3] {1/x^3};
+  \addplot[cSteel,thin line,dash pattern=on 4pt off 2pt,domain=-3.3:-1.05] {-1/x^3};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,0.354) -- (axis cs:0,0.354);
+  \node[anchor=west,font=\footnotesize,align=left,cSteel] at (axis cs:1.75,0.62) {dipole form\\ $\mu_0 IR^2/(2|z|^3)$};
+  \draw[leader,cSteel] (axis cs:1.8,0.55) -- (axis cs:1.32,0.44);
+  \node[anchor=south west,font=\footnotesize,cTeal] at (axis cs:0.3,1.0) {exact};
+\end{axis}
+\end{tikzpicture}

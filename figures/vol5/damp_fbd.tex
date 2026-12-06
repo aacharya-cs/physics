@@ -1,0 +1,46 @@
+% damp_fbd: a damped oscillator and its free-body diagram (fig:damp-fbd)
+% Left: a block of mass m on a frictionless floor, joined to a wall by a spring k and,
+% in parallel, a dashpot b (a piston in a cylinder of oil), shown right of equilibrium
+% (x > 0) and moving right (v > 0).  Right: the block's free-body diagram.  Both
+% horizontal forces point left here: spring force -kx (crimson, a force) and damping
+% force -bv (accent, the friction-like force of the legend).  Velocity forest.
+% Weight and normal force cancel and are drawn thin.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % wall and floor
+  \fill[cRock] (-0.35,-0.25) rectangle (0,1.85);
+  \draw[outline] (0,-0.25) -- (0,1.85);
+  \fill[cSlope] (-0.35,-0.45) rectangle (5.2,-0.25);
+  \draw[outline] (0,-0.25) -- (5.2,-0.25);
+  % spring, upper line y = 1.2, from the wall to the block face at x = 3.3
+  \draw[cInk,thin line] (0,1.2) -- (0.35,1.2)
+    plot[domain=0:12*pi,samples=240,smooth,variable=\t]
+      ({0.35+2.55*\t/(12*pi)},{1.2+0.17*sin(\t r)}) -- (3.3,1.2);
+  \node[anchor=south] at (1.6,1.4) {$k$};
+  % dashpot, lower line y = 0.35: cylinder fixed to the wall, piston rod to the block
+  \draw[cInk,thin line] (0,0.35) -- (0.7,0.35);
+  \draw[outline,fill=cAmber!25] (2.0,0.63) -- (0.7,0.63) -- (0.7,0.07) -- (2.0,0.07);
+  \draw[cInk,curve] (1.55,0.12) -- (1.55,0.58);
+  \draw[cInk,thin line] (1.55,0.35) -- (3.3,0.35);
+  \node[font=\footnotesize,text=cSteel] at (1.12,0.35) {oil};
+  \node[anchor=south] at (2.5,0.35) {$b$};
+  % block
+  \draw[body] (3.3,-0.25) rectangle (4.5,1.55);
+  \node at (3.9,0.65) {$m$};
+  % equilibrium position of the block's left face, and the displacement x
+  \draw[guide] (2.6,-0.25) -- (2.6,2.3);
+  \node[anchor=south,text=cSteel,font=\footnotesize] at (2.6,2.3) {equilibrium};
+  \draw[dim] (2.6,1.95) -- node[anchor=south,cSteel] {$x$} (3.3,1.95);
+  \draw[velocity] (3.6,1.95) -- ++(0.9,0) node[anchor=west,text=cFor] {$v$};
+  % ------------------------------------------------ free-body diagram ---
+  \begin{scope}[xshift=8.3cm]
+    \draw[body] (-0.6,-0.25) rectangle (0.6,1.55);
+    \node at (0,0.65) {$m$};
+    \draw[force] (-0.6,1.1) -- ++(-1.5,0) node[anchor=south,pos=0.5,text=cCrim] {$-kx$};
+    \draw[applied] (-0.6,0.2) -- ++(-1.1,0) node[anchor=north,pos=0.5,text=cAcc] {$-bv$};
+    \draw[velocity] (-0.3,2.15) -- ++(0.9,0) node[anchor=west,text=cFor] {$v$};
+    \draw[cCrim,-bookhead,thin line] (0,1.55) -- ++(0,0.3);
+    \draw[cCrim,-bookhead,thin line] (0,-0.25) -- ++(0,-0.3) node[anchor=north,font=\footnotesize] {weight and normal force cancel};
+    \node[anchor=west,text=cCrim,font=\footnotesize,align=left] at (0.75,1.1) {spring: towards\\ equilibrium};
+    \node[anchor=west,text=cAcc,font=\footnotesize,align=left] at (0.75,0.2) {damping: against\\ the velocity};
+  \end{scope}
+\end{tikzpicture}

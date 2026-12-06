@@ -1,0 +1,24 @@
+% sys_ring: a ring swinging on a nail through its rim (Vol V Ch 2, fig:sys-ring)
+% Redrawn from the source's ch_osc5_ring.pdf.  Ring of radius R = 1.2 cm hung on a nail P
+% at its rim, drawn turned through theta = 18 deg.  Centre (and CM) G at distance d = R
+% from P.  I_P = I_cm + m R^2 = 2 m R^2 (parallel-axis theorem), so
+% T = 2 pi sqrt(I_P/(m g d)) = 2 pi sqrt(2R/g): the equivalent simple pendulum is 2R long.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{1.2}\def\th{18}
+  \coordinate (P) at (0,0);
+  \coordinate (G) at ({\R*sin(\th)},{-\R*cos(\th)});
+  \draw[guide] (P) -- (0,-2.9);
+  \draw[curve,cBlock!70!cSteel] (G) circle[radius=\R];
+  \draw[cInk,thin line] (P) -- (G);
+  \node[anchor=west,inner sep=2pt] at ($(P)!0.4!(G)$) {$R$};
+  \draw[angle arc] (0,-0.75) arc[start angle=-90,end angle={-90+\th},radius=0.75];
+  \node[inner sep=1pt] at ({1.0*sin(\th/2)},{-1.0*cos(\th/2)}) {$\theta$};
+  % the nail
+  \fill[cRock] (-0.7,0.18) rectangle (0.7,0.32);
+  \draw[outline] (-0.7,0.18) -- (0.7,0.18);
+  \draw[cInk,thin line,fill=cInk] (P) circle[radius=0.05];
+  \node[anchor=south east,inner sep=1pt] at (-0.08,-0.02) {$P$};
+  \pic at (G) {cm};
+  \node[anchor=west,inner sep=3pt] at (G) {CM};
+  \draw[force] (G) -- ++(0,-1.0) node[anchor=west,pos=0.75] {$mg$};
+\end{tikzpicture}

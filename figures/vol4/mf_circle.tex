@@ -1,0 +1,35 @@
+% mf_circle: circular orbits in a uniform B into the page (Ch 8, fig:mf-circle)
+% F = q v x B is perpendicular to v and of constant size qvB, so the path is a
+% circle of radius r = mv/(|q|B).  Positive charge: at the lowest point v = +x,
+% F = q x cross(-z) = +y towards the centre, so it goes round ANTICLOCKWISE.
+% A negative charge (right) goes round CLOCKWISE.  Velocity forest, force crimson.
+\begin{tikzpicture}
+  % field grid
+  \foreach \x in {-1.8,-0.9,...,7.2} \foreach \y in {-1.8,-0.9,...,1.8}
+    \pic at (\x,\y) {into page};
+  \node[anchor=south west,fill=white,inner sep=1pt] at (-1.95,1.95) {$\B$ into the page (uniform)};
+  % positive charge: anticlockwise
+  \def\r{1.45}
+  \draw[cSteel,construction,mid arrow=0.125,mid arrow=0.625] (0,0) circle[radius=\r];
+  \node[dot,cInk,minimum size=2.4pt] at (0,0) {};
+  \draw[dim] (0,0) -- (150:\r) node[pos=0.55,anchor=south west,inner sep=1pt,fill=white] {$r$};
+  \foreach \a in {-90,30} {
+    \draw[velocity] (\a:\r) -- ++(\a+90:0.95);
+    \draw[force] (\a:\r) -- ($(\a:\r)!0.85cm!(0,0)$);
+    \pic[scale=0.85] at (\a:\r) {pos charge};}
+  \node[cFor,anchor=north] at ($(-90:\r)+(0.55,-0.02)$) {$\vv$};
+  \node[cCrim,anchor=west,inner sep=2pt] at ($(-90:\r)+(0,0.55)$) {$\vF$};
+  \node[anchor=north,fill=white,inner sep=1pt] at (0,-2.05) {positive: anticlockwise};
+  % negative charge: clockwise
+  \begin{scope}[shift={(5.4,0)}]
+    \def\r{1.1}
+    \draw[cSteel,construction,mid arrow=0.375,mid arrow=0.875] (\r,0) arc[start angle=0,end angle=-360,radius=\r];
+    \foreach \a in {-90} {
+      \draw[velocity] (\a:\r) -- ++(\a-90:0.85);
+      \draw[force] (\a:\r) -- ($(\a:\r)!0.75cm!(0,0)$);
+      \pic[scale=0.85] at (\a:\r) {neg charge};}
+    \node[cFor,anchor=north] at ($(-90:\r)+(-0.5,-0.02)$) {$\vv$};
+    \node[cCrim,anchor=west,inner sep=2pt] at ($(-90:\r)+(0,0.5)$) {$\vF$};
+    \node[anchor=north,fill=white,inner sep=1pt] at (0,-2.05) {negative: clockwise};
+  \end{scope}
+\end{tikzpicture}

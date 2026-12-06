@@ -1,0 +1,16 @@
+% ac_damped: damped oscillation in an LCR circuit (fig:ac-damped)
+% q = Q0 exp(-R t/2L) cos(omega' t), drawn with R/2L = 0.1 omega0, so
+% omega' = sqrt(1 - 0.01) omega0 = 0.995 omega0; envelope +-Q0 exp(-Rt/2L) dashed.
+% Units Q0 = 1, x = omega0 t in radians.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.0cm, height=3.0cm, scale only axis,
+    xmin=0, xmax=33, ymin=-1.15, ymax=1.2, domain=0:31.4, samples=300,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis description cs:1,0.5)},anchor=north east},
+    ytick={1}, yticklabels={$Q_0$}]
+  \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {exp(-0.1*x)};
+  \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {-exp(-0.1*x)};
+  \addplot[cPlum] {exp(-0.1*x)*cos(deg(0.995*x))};
+  \node[cSteel,anchor=south west] at (axis cs:8,0.48) {envelope $Q_0e^{-Rt/2L}$};
+\end{axis}
+\end{tikzpicture}

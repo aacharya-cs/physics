@@ -1,0 +1,32 @@
+% mf_selector: the velocity selector, crossed E and B (Ch 8, fig:mf-selector)
+% Top plate positive, bottom negative, so E points down; B into the page.
+% A positive ion moving along +x feels qE down and q v x B = qvB up (x cross
+% (-z) = +y).  Only ions with v = E/B go straight through the exit slit;
+% faster ones (qvB > qE) curve up, slower ones curve down.
+\begin{tikzpicture}
+  % plates
+  \draw[conductor] (0,1.0) rectangle (4.6,1.18);
+  \draw[conductor] (0,-1.18) rectangle (4.6,-1.0);
+  \foreach \x in {0.4,1.3,...,4.2} {\node[cCrim,font=\footnotesize] at (\x,1.36) {$+$};
+                                     \node[cPrim,font=\footnotesize] at (\x,-1.36) {$-$};}
+  % E and B
+  \foreach \x in {0.55,3.95} \draw[efield] (\x,0.88) -- (\x,-0.88);
+  \node[cAcc,anchor=east,inner sep=2pt] at (3.95,-0.5) {$\vE$};
+  \foreach \x/\y in {1.2/0.6,3.0/0.6,1.2/-0.6,3.0/-0.6} \pic at (\x,\y) {into page};
+  \node[anchor=south west,font=\footnotesize,inner sep=1pt] at (4.6,1.25) {$\B$ into page};
+  % entrance and exit slits
+  \draw[outline] (-0.9,0.12) -- (-0.9,0.9) (-0.9,-0.12) -- (-0.9,-0.9);
+  \draw[outline] (5.4,0.12) -- (5.4,0.9) (5.4,-0.12) -- (5.4,-0.9);
+  % beams
+  \draw[cSteel,construction,mid arrow=0.9] (-1.6,0) -- (6.3,0);
+  \draw[cSteel,thin line,dash pattern=on 3pt off 1.5pt] (0,0) .. controls (2.5,0) and (4.0,0.35) .. (4.6,0.75);
+  \draw[cSteel,thin line,dash pattern=on 3pt off 1.5pt] (0,0) .. controls (2.5,0) and (4.0,-0.35) .. (4.6,-0.75);
+  \node[anchor=west,font=\footnotesize,align=left] at (5.5,0.7) {$v>E/B$};
+  \node[anchor=west,font=\footnotesize,align=left] at (5.5,-0.7) {$v<E/B$};
+  \node[anchor=south west,font=\footnotesize,inner sep=2pt] at (5.5,0.0) {$v=E/B$};
+  % forces on one ion
+  \draw[force] (2.1,0) -- (2.1,0.7) node[anchor=west,inner sep=1pt] {$qvB$};
+  \draw[force] (2.1,0) -- (2.1,-0.7) node[anchor=west,inner sep=1pt] {$qE$};
+  \draw[velocity] (2.1,0) -- (2.85,0) node[anchor=south,inner sep=2pt,pos=0.8] {$\vv$};
+  \pic[scale=0.75] at (2.1,0) {pos charge};
+\end{tikzpicture}

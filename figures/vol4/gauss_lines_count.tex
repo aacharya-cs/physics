@@ -1,0 +1,20 @@
+% gauss_lines_count: the flux of a point charge is the same through every closed surface around it
+% (Vol IV Ch 3, fig:gauss-linescount).  Sixteen radial field lines (exact for a point charge, equally
+% spaced in angle in this cross-section) cross a sphere of radius 0.8 cm, a sphere of radius 1.6 cm and
+% an irregular star-shaped surface (a closed hobby curve) exactly once each (arrowheads placed
+% explicitly: the mid-arrow decoration dropped some heads on these short straight paths): the count of lines out,
+% hence the flux, does not depend on the size or shape of the surface.
+\begin{tikzpicture}
+\foreach \b in {0,...,15}{\pgfmathsetmacro{\a}{22.5*\b}\draw[thin line,cAcc] (\a:0.2) -- (\a:2.45); \draw[thin line,cAcc,-bookhead] (\a:1.5) -- (\a:1.95);}
+\draw[gaussian] (0,0) circle[radius=0.8];
+\draw[gaussian] (0,0) circle[radius=1.6];
+\draw[gaussian,use Hobby shortcut,closed=true] (0:1.15) .. (50:2.05) .. (110:1.3) .. (170:2.1) .. (230:1.05) .. (300:1.9);
+\pic at (0,0) {pos charge};
+\node[anchor=west,fill=white,inner sep=1pt,font=\footnotesize] at (2.5,1.2) {sphere, radius $r_2$};
+\draw[leader] (35:1.6) -- (2.5,1.2);
+\node[anchor=west,fill=white,inner sep=1pt,font=\footnotesize] at (2.5,-1.3) {sphere, radius $r_1$};
+\draw[leader] (-40:0.8) -- (2.5,-1.3);
+\node[anchor=west,fill=white,inner sep=1pt,font=\footnotesize,] at (2.5,0.1) {any closed surface};
+\draw[leader] (5:1.25) -- (2.5,0.1);
+\node[anchor=north,align=center,font=\footnotesize] at (0,-2.5) {16 lines leave through each surface};
+\end{tikzpicture}

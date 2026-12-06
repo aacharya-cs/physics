@@ -1,0 +1,48 @@
+% sup_junction: a pulse meeting the junction of two strings (Vol V Ch 6, fig:sup-junction)
+% Junction at x = 6.  Equal tension, mu_heavy = 4 mu_light, so v_heavy = v_light/2.
+% Amplitude ratios (derived in the text): r = (v2 - v1)/(v1 + v2), tau = 2 v2/(v1 + v2).
+% (a) light -> heavy (v2/v1 = 1/2): r = -1/3, tau = 2/3; transmitted pulse half as wide.
+% (b) heavy -> light (v2/v1 = 2):   r = +1/3, tau = 4/3; transmitted pulse twice as wide.
+% Incident f = 0.5 exp(-((x-3.6)/0.6)^2).  After the incident pulse would have moved 2.4 cm
+% past the junction: reflected centre 3.6 (same width 0.6), transmitted centre 6 + 2.4 v2/v1.
+% Light string: construction weight; heavy string: curve weight.
+\begin{tikzpicture}[x=1cm,y=1cm,declare function={g(\u)=exp(-(\u)*(\u));}]
+  % ---------------- (a) light to heavy
+  \node[anchor=west] at (-0.6,1.0) {(a) light string to heavy string};
+  \begin{scope}
+    \draw[construction,domain=0:6,samples=150] plot (\x,{0.5*g((\x-3.6)/0.6)});
+    \draw[curve] (6,0) -- (13.8,0);
+    \node[dot] at (6,0) {};
+    \draw[velocity] (3.1,0.75) -- ++(1.0,0);
+    \node[anchor=east] at (-0.15,0.15) {before};
+  \end{scope}
+  \begin{scope}[yshift=-1.25cm]
+    \draw[construction,domain=0:6,samples=150] plot (\x,{-0.5/3*g((\x-3.6)/0.6)});
+    \draw[curve,domain=6:13.8,samples=200] plot (\x,{0.5*2/3*g((\x-7.2)/0.3)});
+    \node[dot] at (6,0) {};
+    \draw[velocity] (4.1,-0.45) -- ++(-1.0,0);
+    \draw[velocity] (6.9,0.6) -- ++(0.6,0);
+    \node[anchor=north,font=\footnotesize] at (3.6,-0.55) {reflected, inverted, $-\tfrac13$};
+    \node[anchor=west,font=\footnotesize] at (8.0,0.25) {transmitted, $\tfrac23$, narrower};
+    \node[anchor=east] at (-0.15,0.15) {after};
+  \end{scope}
+  % ---------------- (b) heavy to light
+  \begin{scope}[yshift=-3.95cm]
+    \node[anchor=west] at (-0.6,1.0) {(b) heavy string to light string};
+    \draw[curve,domain=0:6,samples=150] plot (\x,{0.5*g((\x-3.6)/0.6)});
+    \draw[construction] (6,0) -- (13.8,0);
+    \node[dot] at (6,0) {};
+    \draw[velocity] (3.1,0.75) -- ++(1.0,0);
+    \node[anchor=east] at (-0.15,0.15) {before};
+  \end{scope}
+  \begin{scope}[yshift=-5.3cm]
+    \draw[curve,domain=0:6,samples=150] plot (\x,{0.5/3*g((\x-3.6)/0.6)});
+    \draw[construction,domain=6:13.8,samples=200] plot (\x,{0.5*4/3*g((\x-10.8)/1.2)});
+    \node[dot] at (6,0) {};
+    \draw[velocity] (4.1,0.45) -- ++(-1.0,0);
+    \draw[velocity] (10.3,0.9) -- ++(1.0,0);
+    \node[anchor=north,font=\footnotesize] at (3.6,-0.12) {reflected, upright, $+\tfrac13$};
+    \node[anchor=east,font=\footnotesize,align=right] at (9.1,0.5) {transmitted, $\tfrac43$,\\ wider};
+    \node[anchor=east] at (-0.15,0.15) {after};
+  \end{scope}
+\end{tikzpicture}

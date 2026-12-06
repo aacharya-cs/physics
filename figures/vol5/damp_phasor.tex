@@ -1,0 +1,35 @@
+% damp_phasor: the steady state as a sum of phasors (fig:damp-phasor)
+% x = A cos(omega_d t - delta).  Each term of m x'' + b x' + k x = F0 cos(omega_d t) is
+% a phasor turning at omega_d:  kx has length kA along the x phasor (crimson);
+% b x' has length b omega_d A, a quarter turn ahead (accent); m x'' has length
+% m omega_d^2 A, half a turn round, pointing back (primary).  Head to tail they must
+% add to the F0 phasor (ink), which is ahead of x by delta.  Drawn below resonance:
+% kA = 4.0, m w^2 A = 1.6, b w A = 1.6 (cm), so F0 = sqrt(2.4^2+1.6^2) = 2.88,
+% tan delta = 1.6/2.4, delta = 33.7 deg.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (O) at (0,0);
+  % reference: the displacement phasor's direction
+  \draw[guide] (-0.6,0) -- (5.0,0);
+  \node[anchor=west,text=cSteel,font=\footnotesize] at (5.0,0) {direction of the $x$ phasor};
+  % k A along x
+  \draw[force] (O) -- (4.0,0);
+  \node[anchor=north,text=cCrim] at (2.0,-0.05) {$kA$};
+  % m w^2 A back along x, drawn slightly below for clarity then up
+  \draw[accel] (4.0,-0.55) -- (2.4,-0.55);
+  \draw[guide] (4.0,0) -- (4.0,-0.55);
+  \draw[guide] (2.4,-0.55) -- (2.4,1.6);
+  \node[anchor=north,text=cPrim] at (3.2,-0.6) {$m\omega_d^2A$};
+  % b w A a quarter turn ahead
+  \draw[applied] (2.4,0) -- (2.4,1.6);
+  \node[anchor=west,text=cAcc] at (2.45,0.85) {$b\omega_dA$};
+  % resultant F0
+  \draw[vector,cInk] (O) -- (2.4,1.6);
+  \node[anchor=south east] at (1.2,0.85) {$F_0$};
+  % angle delta
+  \draw[angle arc] (1.1,0) arc[start angle=0,end angle=33.7,radius=1.1];
+  \node at (1.45,0.32) {$\delta$};
+  % net (k - m w^2) A
+  \draw[dim] (0,-1.25) -- node[anchor=north,cSteel] {$(k-m\omega_d^2)A$} (2.4,-1.25);
+  \draw[dimtick] (0,0) -- (0,-1.4);
+  \draw[dimtick] (2.4,-0.6) -- (2.4,-1.4);
+\end{tikzpicture}

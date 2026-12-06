@@ -1,0 +1,40 @@
+% chg_electroscope: the gold-leaf electroscope (Vol IV Ch 1, fig:chg-electroscope)
+% Left: construction.  Right: a negative rod held near the cap (not touching) pushes
+% electrons down to the leaves; the cap becomes +, the leaves -, and the two leaves,
+% carrying like charge, repel and diverge.  Total charge on the electroscope is zero.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \newcommand{\escopefig}[1]{%
+    % glass case
+    \draw[outline,fill=cMoon!40] (-1.2,0) -- (-1.2,2.2) arc[start angle=180,end angle=0,x radius=1.2,y radius=0.35] -- (1.2,0) -- cycle;
+    \draw[ground strip] (-1.5,-0.15) rectangle (1.5,0);
+    \draw[outline] (-1.5,0) -- (1.5,0);
+    % stopper, rod, cap
+    \draw[outline,fill=cAmber!40] (-0.25,2.35) rectangle (0.25,2.7);
+    \draw[conductor] (-0.05,1.2) rectangle (0.05,3.05);
+    \draw[conductor] (-0.55,3.05) rectangle (0.55,3.2);
+    % leaves
+    \draw[outline,fill=cAmber] (0,1.2) -- ++(-90+#1:0.95) -- ++(#1:0.06) -- cycle;
+    \draw[outline,fill=cAmber] (0,1.2) -- ++(-90-#1:0.95) -- ++(180-#1:0.06) -- cycle;}
+  % ---- construction
+  \begin{scope}
+    \escopefig{3}
+    \draw[leader] (0.55,3.12) -- (1.55,3.4) node[anchor=west] {metal cap};
+    \draw[leader] (0.25,2.55) -- (1.55,2.75) node[anchor=west] {insulating stopper};
+    \draw[leader] (0.05,1.75) -- (1.55,1.85) node[anchor=west] {metal rod};
+    \draw[leader] (0.1,0.6) -- (1.55,0.75) node[anchor=west] {gold leaves};
+    \draw[leader] (-1.1,1.5) -- (-1.75,1.9) node[anchor=east] {glass case};
+  \end{scope}
+  % ---- in use
+  \begin{scope}[xshift=7.6cm]
+    \escopefig{22}
+    \draw[outline,fill=cGrey!30] (-0.7,3.6) rectangle (0.9,3.8);
+    \foreach \x in {-0.4,0,0.4} \pic[scale=0.5] at (\x,3.7) {neg charge};
+    \node[anchor=west,font=\footnotesize] at (0.95,3.7) {charged rod};
+    \foreach \x in {-0.3,0.3} \pic[scale=0.45] at (\x,3.12) {pos charge};
+    \pic[scale=0.45] at ($(0,1.2)+(-68:0.7)+(0.13,0)$) {neg charge};
+    \pic[scale=0.45] at ($(0,1.2)+(-112:0.7)+(-0.13,0)$) {neg charge};
+    \draw[force] ($(0,1.2)+(-68:0.9)+(0.1,0)$) -- ++(0.55,0);
+    \draw[force] ($(0,1.2)+(-112:0.9)+(-0.1,0)$) -- ++(-0.55,0);
+    \node[anchor=north,align=center] at (0,-0.25) {cap $+$, leaves $-$:\\the leaves repel};
+  \end{scope}
+\end{tikzpicture}

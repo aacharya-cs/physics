@@ -1,0 +1,1000 @@
+\partdivider{A}{Oscillations}{One law, an acceleration proportional to the displacement and directed back towards equilibrium, governs every spring, pendulum, tuning fork and vibrating atom. This part finds the motion it produces, the systems that obey it, and what friction and a periodic push do to it.}{\chref{ch:shm} Simple Harmonic Motion\\[1.2mm]
+\chref{ch:shmsystems} Systems Executing Simple Harmonic Motion\\[1.2mm]
+\chref{ch:damped} Damped, Forced and Resonant Oscillations}
+
+\ncertchapter{1}{Simple Harmonic Motion}\chlabel{ch:shm}
+
+Inside almost every wristwatch is a sliver of quartz cut into the shape of a tiny tuning fork. Squeezed by a
+pulse of voltage, it rings, and it rings at $32\,768$ vibrations a second (to within a few parts in a million), a number
+chosen because halving it fifteen times gives one tick per second. The watch keeps time to within seconds a month
+because the fork's rate barely drifts and, above all, does not depend on how strongly or weakly it happens to be ringing. A heavy pendulum clock does the same with one swing
+every second or two, a guitar string does it hundreds of times a second, and an atom in a crystal does it ten million
+million times a second. These are wildly different objects, yet each one moves in exactly the same way: it is pulled
+back towards a home position with a strength proportional to how far it has strayed. This chapter is about that one
+motion, \emph{simple harmonic motion}, and why it has the shape it has.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+It first draws a careful line between motion that merely repeats and motion that swings to and fro, and fixes the
+words used to describe any repetition: period, frequency and angular frequency. It then defines simple harmonic
+motion by its acceleration, $a=-\omega^{2}x$, explains why that motion is far more common than springs and pendulums
+suggest, and shows that the displacement must be a sinusoid, using the mathematics of the Foundations
+(Section~\ref{sec:f-shm}) for the solution. A second, geometric view follows: simple harmonic motion is the shadow of
+the uniform circular motion of \chref{ch:circkin}, a picture that turns many problems into reading angles.
+Finally it derives the velocity and acceleration, their phase relations, and the graphs that examinations test most.
+The chapter is the \emph{kinematics} of simple harmonic motion: it describes the motion without asking what force
+causes it. The forces, the energy and the real systems are the business of \chref{ch:shmsystems}.
+\end{motivbox}
+
+The idealisations are worth stating at the start. The motion is along one straight line (or one angle); the
+oscillator loses no energy, so it swings for ever with the same amplitude, which no real oscillator does
+(\chref{ch:damped} admits friction); and the restoring effect is taken to be exactly proportional to the
+displacement, which for real springs and pendulums is true only when the displacement is small
+(\chref{ch:shmsystems}). Each place where these assumptions matter is flagged as it arises.
+
+\section{Periodic and Oscillatory Motion}\label{sec:periodic}
+
+Every subject has to start by drawing a line around what it will study, and here the line falls between two kinds of
+repeating motion that everyday language lumps together. A planet circling the Sun repeats, but it never turns back
+on itself. A pendulum also repeats, but it does turn back, swinging \emph{through} a central resting point again and
+again. The second kind, the to-and-fro about a home position, is the one a spring, a tuning fork, a vibrating atom and
+the air carrying a sound wave all share, and it is the one this part of the volume studies. So we begin by separating
+the two words precisely.
+
+\subsection{Two words that are not synonyms}
+
+\begin{defbox}{Periodic and oscillatory motion}
+\begin{itemize}
+\item \textbf{Periodic motion} is any motion that repeats itself exactly at equal intervals of time.
+\item \textbf{Oscillatory motion} is periodic motion that is \emph{to and fro} about a fixed equilibrium position,
+the position where the body could rest with no net force on it.
+\end{itemize}
+\end{defbox}
+
+Every oscillation is periodic; not every periodic motion is an oscillation. The Earth's orbit repeats each year, so
+it is periodic, but the Earth never reverses and returns through a mean position, so it is not an oscillation
+(Figure~\ref{fig:shm-kinds}). A pendulum and a block on a spring both swing back and forth through the position where
+they would hang or rest undisturbed, so both oscillate. An arrow shot upwards is neither: it does not repeat.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_kinds}
+\figcaption{fig:shm-kinds}{(a) A planet repeats its orbit every year but never reverses, so its motion is periodic
+and not oscillatory. (b) and (c) A pendulum and a block on a spring swing to and fro through the dashed equilibrium
+position (ghosts mark the extremes): these are oscillations.}
+\end{figure}
+
+\subsection{Periodic functions}
+
+A quantity $g(t)$ that repeats is described by a \textbf{periodic function}: there is a time $T$ for which
+\[
+g(t+T)=g(t)\qquad\text{for every }t,
+\]
+and the smallest such positive $T$ is the \textbf{period}. The sine and cosine are the simplest periodic functions:
+$\sin\omega t$ repeats when $\omega t$ grows by $2\pi$, so its period is $2\pi/\omega$. But many other shapes repeat
+too. Figure~\ref{fig:shm-periodic} shows three motions with the same period: a sinusoid, the height of a ball
+bouncing elastically on a floor, and the sum of two sinusoids. All three are periodic; whether each is the special
+motion of this chapter is settled in Section~\ref{sec:shm-def}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_periodic}
+\figcaption{fig:shm-periodic}{Three periodic motions with the same period $T$. Only (a), a single sinusoid, is
+simple harmonic. (b) A bouncing ball rises and falls with constant acceleration $-g$ between bounces, so its graph
+is a chain of parabolas with a kink at each bounce. (c) Adding two sinusoids of periods $T$ and $\tfrac12T$ gives a
+shape that repeats with the longer period but is not a sinusoid.}
+\end{figure}
+
+Two rules find the period of a combination. A function of a sinusoid, such as $\sin^{2}\omega t$, may repeat sooner
+than the sinusoid itself; and a sum of two periodic functions repeats only when \emph{both} have completed a whole
+number of their own periods, so its period is the smallest common multiple of the two periods (if one exists).
+
+\begin{exbox}{Finding the period of a periodic function}\label{ex:shm-period-functions}
+Find the period of (a) $\sin^{2}\omega t$, (b) $\sin\omega t+\cos\omega t$, (c) $\sin(2\pi t)+\sin(3\pi t)$, with
+$t$ in seconds.
+
+\emph{(a)} Using $\sin^{2}\theta=\tfrac12(1-\cos2\theta)$ (Section~\ref{sec:f-average}),
+$\sin^{2}\omega t=\tfrac12-\tfrac12\cos2\omega t$. The cosine of $2\omega t$ repeats when $2\omega t$ grows by $2\pi$,
+so the period is $\pi/\omega$: \emph{half} that of $\sin\omega t$. The square makes the negative half-cycle look like
+the positive one.
+
+\emph{(b)} Both terms have period $2\pi/\omega$, so the sum does too. In fact, by the phasor addition of the
+Foundations (Section~\ref{sec:f-phasor}), $\sin\omega t+\cos\omega t=\sqrt2\sin(\omega t+\tfrac{\pi}{4})$: a single
+sinusoid of amplitude $\sqrt2$.
+
+\emph{(c)} $\sin(2\pi t)$ has period $\SI{1}{s}$ and $\sin(3\pi t)$ has period $\tfrac23\,\si{s}$. The sum repeats
+when both have completed whole cycles: after $\SI{2}{s}$ the first has done two cycles and the second three. The
+period is \SI{2}{s}, the smallest common multiple of $1$ and $\tfrac23$.
+\ans{$\pi/\omega$; $2\pi/\omega$; \SI{2}{s}}
+\end{exbox}
+
+There is a deeper reason why sinusoids are the right starting point. A theorem of Joseph Fourier (stated here without
+proof, because it needs mathematics beyond this book) says that \emph{any} periodic function of period $T$, however
+jagged, can be built as a constant plus a sum of sinusoids of periods $T$, $T/2$, $T/3$, and so on. The bouncing ball and the curve of
+Figure~\ref{fig:shm-periodic}(c) are such sums. So the sinusoid is the alphabet from which every periodic motion is
+spelled, and understanding it first is not a simplification but a foundation.
+
+\subsection{Period, frequency and angular frequency}
+
+Three quantities describe how fast a periodic motion repeats, and they carry the same information in three
+different units.
+
+\begin{defbox}{The three time descriptors}
+\[
+T=\text{period (s)},\qquad f=\frac1T\ \ (\text{hertz, }\si{Hz}),\qquad \omega=2\pi f=\frac{2\pi}{T}\ \ (\si{rad/s}).
+\]
+The \textbf{period} $T$ is the time for one complete cycle. The \textbf{frequency} $f$ is the number of cycles per
+second; one hertz is one cycle per second. The \textbf{angular frequency} $\omega$ is the number of radians of phase
+per second, as in the Foundations (Section~\ref{sec:f-sinusoid}). NCERT and many other books write the frequency as
+$\nu$ (the Greek letter nu); this book writes $f$, which cannot be misread as a speed $v$.
+\end{defbox}
+
+\inwords{$f$ counts \emph{cycles} per second; $\omega$ counts \emph{radians} per second. One full cycle is $2\pi$
+radians of phase, and that is the whole content of $\omega=2\pi f$.}
+
+\begin{exbox}{A watch crystal and a heartbeat}\label{ex:shm-quartz}
+Find the period and angular frequency of (a) a quartz crystal vibrating at $f=\SI{32768}{Hz}$, (b) a heart beating
+$72$ times a minute.
+
+\emph{(a)} $T=1/f=1/32768=\SI{3.05e-5}{s}$, about \SI{30.5}{\micro\second}; $\omega=2\pi f=\SI{2.06e5}{rad/s}$.
+
+\emph{(b)} $72$ beats in \SI{60}{s} is $f=\SI{1.2}{Hz}$, so $T=\SI{0.833}{s}$ and $\omega=2\pi(1.2)=\SI{7.54}{rad/s}$.
+A heartbeat is periodic but not a single sinusoid (an ECG trace is sharply peaked), so its $\omega$ is a measure of
+the rate only; the shape needs the Fourier sum above.
+\ans{\SI{30.5}{\micro\second}, \SI{2.06e5}{rad/s}; \SI{0.833}{s}, \SI{7.54}{rad/s}}
+\end{exbox}
+
+\begin{trapbox}{$f$ and $\omega$ are not interchangeable}
+Both are called ``frequency'' in speech, and they differ by a factor of $2\pi$. A pendulum with $f=\SI{2}{Hz}$ has
+$\omega=\SI{12.6}{rad/s}$. Substituting $f$ where $\omega$ belongs, as in $a=-\omega^{2}x$, gives an answer wrong by a
+factor of $4\pi^{2}\approx39.5$. Check the units: $\omega$ is in \si{rad/s}, $f$ in \si{Hz}.
+\end{trapbox}
+
+\section{Simple Harmonic Motion}\label{sec:shm-def}
+
+Of all oscillations, one is special: the one in which the acceleration back towards equilibrium is
+\emph{proportional} to the displacement from it. It is special for two reasons, which this section develops in turn.
+It is the only oscillation whose motion is a single sinusoid; and, for small displacements, almost every
+oscillation in nature reduces to it.
+
+\begin{defbox}{Simple harmonic motion}
+A particle moving along a line executes \textbf{simple harmonic motion} (SHM) about the point $x=0$ if its
+acceleration is proportional to its displacement $x$ from that point and opposite to it:
+\[
+\boxed{\;a=\frac{d^{2}x}{dt^{2}}=-\omega^{2}x\;}
+\]
+where $\omega$ is a positive constant (in \si{rad/s}) fixed by the system. Two equivalent statements are often used
+as definitions instead:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{kinematic:} the displacement is a sinusoid in time, $x=A\cos(\omega t+\phi)$ (Equation~\eqref{eq:shm-x}
+below);
+\item \textbf{force law:} the net force on the particle of mass $m$ is $F=-kx$ with $k>0$, a restoring force
+proportional to the displacement, so that $\omega^{2}=k/m$ (\chref{ch:shmsystems}).
+\end{enumerate}
+\end{defbox}
+
+The acceleration form is the one to test against, because it is what Newton's second law delivers and because it can
+be checked at a glance. Figure~\ref{fig:shm-restoring} shows what it means: at every position the acceleration
+points back towards O, it grows in proportion to the distance from O, and it vanishes at O itself. The graph of $a$
+against $x$ is a straight line through the origin with slope $-\omega^{2}$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_restoring}
+\figcaption{fig:shm-restoring}{The defining property of SHM. Left: the acceleration (blue) always points towards the
+equilibrium point O, with a size proportional to the distance from it, so the arrow at $A$ is twice the arrow at
+$\tfrac12A$, and there is none at O. Right: $a$ against $x$ is a straight line of slope $-\omega^{2}$ through the
+origin; any other shape of graph means the motion is not simple harmonic.}
+\end{figure}
+
+\why{``Is this motion SHM?'' is never answered by looking at a picture of something swinging. It is answered by
+checking whether $a\propto-x$. A ball bouncing elastically on a floor (Figure~\ref{fig:shm-periodic}(b)) is periodic,
+and it does go up and down about a mean height, but between bounces its acceleration is $-g$, constant, whatever the
+height. It is \emph{not} SHM.}
+
+\begin{exbox}{Is it simple harmonic?}\label{ex:shm-test}
+In SI units, a particle's acceleration is given by (a) $a=-4x+8$, (b) $a=-2x^{3}$, (c) $a=+9x$. Decide in each case
+whether the motion is SHM, and if so find the equilibrium point and the period.
+
+\emph{(a)} Write $a=-4(x-2)$. Measured from $x=2$, the displacement is $X=x-2$, and since $d^{2}X/dt^{2}=d^{2}x/dt^{2}$,
+$\ddot X=-4X$. This is SHM about $x=\SI{2}{m}$, with $\omega=\SI{2}{rad/s}$ and $T=2\pi/\omega=\pi\approx\SI{3.14}{s}$.
+A constant added to the force only moves the centre; it does not spoil the simple harmonic character.
+
+\emph{(b)} The acceleration is restoring (opposite to $x$) but proportional to $x^{3}$, not $x$. The particle
+oscillates about $x=0$, but not simple harmonically: the ``effective $\omega^{2}$'', $2x^{2}$, depends on how far out the
+particle goes, so the period depends on the amplitude (large swings are faster here).
+
+\emph{(c)} The acceleration points \emph{away} from $x=0$. A particle displaced slightly runs away exponentially; there
+is no oscillation at all. The sign is the whole story.
+\ans{(a) SHM about $x=2$, $T=\pi$\,s; (b) oscillatory, not SHM; (c) not oscillatory}
+\end{exbox}
+
+\begin{trapbox}{``every oscillation is SHM''}
+Simple harmonic motion is a special oscillation, not a synonym for oscillation. A bouncing ball, a pendulum swung
+through a large angle and a particle with $a=-2x^{3}$ all oscillate, and none of them is simple harmonic. The test is
+the straight-line graph of $a$ against $x$ (Figure~\ref{fig:shm-restoring}), measured from the equilibrium point,
+which need not be at $x=0$.
+\end{trapbox}
+
+\subsection{Why almost everything oscillates simple-harmonically}
+
+If SHM were only the motion of ideal springs, it would hardly deserve a part of a book. Its importance comes from a
+general fact about equilibrium. Take \emph{any} system resting in a stable equilibrium at $x_0$: a ball at the bottom of
+a bowl, an atom in a crystal, two atoms bound in a molecule, a bridge deck. The net force on it, $F(x)$, is zero at
+$x_0$. Close to $x_0$, the graph of any smooth function $F(x)$ is very nearly its tangent line there (that is what the
+derivative means, \chref{ch:toolkit}), so
+\[
+F(x)\approx F(x_0)+F'(x_0)\,(x-x_0)=F'(x_0)\,(x-x_0),
+\]
+because $F(x_0)=0$. Stability means that a displacement produces a force back towards $x_0$, so $F'(x_0)$ is negative.
+Writing $k_{\text{eff}}=-F'(x_0)>0$,
+\[
+F\approx-k_{\text{eff}}\,(x-x_0),\qquad a=\frac{F}{m}\approx-\frac{k_{\text{eff}}}{m}\,(x-x_0).
+\]
+That is SHM about $x_0$ with $\omega^{2}=k_{\text{eff}}/m$. In the language of energy (\chref{ch:energy}), where
+$F=-dU/dx$, the equilibrium is a minimum of the potential energy $U(x)$, and $k_{\text{eff}}=U''(x_0)$, the curvature of
+the energy valley at its bottom. Every smooth valley looks like a parabola close enough to its floor
+(Figure~\ref{fig:shm-potential}), and a parabolic valley is exactly the energy $\tfrac12k_{\text{eff}}(x-x_0)^{2}$ of a spring.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_potential}
+\figcaption{fig:shm-potential}{A lopsided potential-energy valley (purple), like the energy of two atoms in a
+molecule, and the parabola (dashed) with the same curvature at the bottom. In the shaded band of small displacements
+the two cannot be told apart, so small oscillations are simple harmonic; farther out the valley's asymmetry shows, and
+large oscillations are not.}
+\end{figure}
+
+\begin{keybox}{Small oscillations about any stable equilibrium are simple harmonic}
+Near a stable equilibrium $x_0$, the net force is approximately $F=-k_{\text{eff}}(x-x_0)$, with
+$k_{\text{eff}}=-F'(x_0)=U''(x_0)$, so the motion is SHM with
+\begin{equation}\label{eq:shm-keff}
+\omega=\sqrt{\frac{k_{\text{eff}}}{m}},\qquad k_{\text{eff}}=U''(x_0) .
+\end{equation}
+The approximation holds while the displacement is small enough that the force graph is still close to its tangent
+line. It fails for large displacements, and it gives nothing when $k_{\text{eff}}=0$ (a valley flat at the bottom, as for
+$a=-2x^{3}$).
+\end{keybox}
+
+\why{This is the real reason SHM is worth a whole chapter. It is not that springs and pendulums are common; it is that
+\emph{every} stable equilibrium in the universe is approximately a simple harmonic oscillator for small disturbances.
+Vibrating molecules (and hence the infrared spectra chemists use to identify substances), atoms in solids (and hence
+the heat capacity of crystals and the speed of sound in them), the charge in an LC circuit (\chref{ch:ac}): all are
+simple harmonic oscillators near equilibrium.}
+
+\begin{exbox}{Small oscillations in a potential valley}\label{ex:shm-valley}
+A bead of mass $m=\SI{0.050}{kg}$ slides without friction along a straight wire, where its potential energy is
+$U(x)=U_0\big[1-\cos(x/a)\big]$ with $U_0=\SI{0.020}{J}$ and $a=\SI{0.10}{m}$. Find the period of small oscillations about
+$x=0$.
+
+\emph{Force.} $F=-dU/dx=-(U_0/a)\sin(x/a)$. It vanishes at $x=0$ and is restoring on both sides, so $x=0$ is a stable
+equilibrium.
+
+\emph{Small displacements.} For $|x|\ll a$, $\sin(x/a)\approx x/a$ (the small-angle approximation,
+Section~\ref{sec:approx}), so $F\approx-(U_0/a^{2})\,x$, and $k_{\text{eff}}=U_0/a^{2}=0.020/0.010=\SI{2.0}{N/m}$. (Equally,
+$U''(0)=U_0/a^{2}$.)
+
+\emph{Period.} $\omega=\sqrt{k_{\text{eff}}/m}=\sqrt{2.0/0.050}=\SI{6.3}{rad/s}$ and $T=2\pi/\omega=\SI{0.99}{s}$.
+
+\emph{Limit.} The approximation is good to one percent while $x/a$ is below about $0.25$, that is, for $|x|$ up to about
+\SI{2.5}{cm}. A bead sent out farther takes longer than \SI{0.99}{s}, because the true force $(U_0/a)\sin(x/a)$ is
+weaker than its straight-line approximation.
+\ans{$T=\SI{0.99}{s}$}
+\end{exbox}
+
+\subsection{Why the solution must be a sinusoid}
+
+The definition says only how the acceleration depends on position. The shape of the motion must be \emph{derived} from
+$\ddot x=-\omega^{2}x$, not guessed, and the Foundations (Section~\ref{sec:f-shm}) has already done it, as pure mathematics.
+Multiplying the equation by $\dot x$ makes both sides exact time derivatives; one integration gives
+$\tfrac12\dot x^{2}+\tfrac12\omega^{2}x^{2}=\text{constant}$; a second, with the substitution $x=A\sin u$, shows that the
+\emph{only} solutions are sinusoids of angular frequency $\omega$, $x=A\sin(\omega t+\phi_s)$, with any amplitude $A$ and
+phase constant $\phi_s$. Nothing in that argument depends on what $x$ is, so it holds for every system of this part. Since
+$\sin(\theta+\tfrac{\pi}{2})=\cos\theta$, the same family is written as cosines by putting $\phi=\phi_s-\tfrac{\pi}{2}$.
+
+\begin{keybox}{The solution of the SHM equation}
+\begin{equation}\label{eq:shm-x}
+\frac{d^{2}x}{dt^{2}}=-\omega^{2}x\qquad\Longrightarrow\qquad x(t)=A\cos(\omega t+\phi),
+\end{equation}
+with the amplitude $A$ and the phase constant $\phi$ free. Two constants, from two integrations, are exactly right for an
+equation with a second derivative; they are fixed by the starting position and velocity (Derivation~\ref{der:shm-initial}). The
+constant $\omega$ comes from the equation itself. \textbf{This volume writes every oscillation in the cosine form}; the
+convention is set out in Section~\ref{sec:shm-constants}.
+\end{keybox}
+
+\inwords{The sine is not a lucky guess that happens to work: it is forced. Any system whose acceleration is
+proportional to its displacement and opposite to it is compelled to move as a sinusoid, which is why one curve
+describes pendulums, springs, tuning forks and the charge in an LC circuit alike. The first integration has a physical
+meaning of its own, the conservation of energy; it returns in Section~\ref{sec:shm-phase} as the speed at each position.}
+
+\subsection{The displacement equation and its three constants}\label{sec:shm-constants}
+
+\textbf{The convention of this volume.} Every oscillation in Part~A (this chapter, \chref{ch:shmsystems} and
+\chref{ch:damped}) is written in the cosine form
+\[
+x=A\cos(\omega t+\phi),
+\]
+so that $\phi=0$ means a start from rest at $x=+A$, the commonest way to set an oscillator going. The Foundations
+(Section~\ref{sec:f-sinusoid}), written for alternating current, uses the sine form $A\sin(\omega t+\phi)$, and so do
+the travelling waves of Part~B, $y=A\sin(kx-\omega t)$ (\chref{ch:travelling}). The two forms describe exactly the same
+motions; only the value of $\phi$ for a given motion differs, by $\tfrac{\pi}{2}$ (the last caution of this section).
+Problems may use either, so always note which form a phase constant belongs to.
+
+The equation $x=A\cos(\omega t+\phi)$ contains three constants, and each has a different physical origin.
+\begin{itemize}
+\item $A$, the \textbf{amplitude}, is the greatest magnitude of the displacement, in metres. It is positive and is set
+by how much energy the oscillator was given.
+\item $\omega$, the \textbf{angular frequency}, is fixed by the \emph{system} (for a spring, its stiffness and the
+mass, \chref{ch:shmsystems}), never by how the motion was started.
+\item $\phi$, the \textbf{phase constant} (or initial phase), in radians, is fixed by \emph{when} the clock was
+started. The whole argument $\omega t+\phi$ is the \textbf{phase}: it says where in its cycle the oscillator is.
+\end{itemize}
+Because $A$ and $\phi$ are constants of integration, they are fixed by the starting conditions; $\omega$ is not.
+Figure~\ref{fig:shm-phases} shows the same oscillator started with four different phase constants: the curves have the
+same height and the same period, and each is the others slid along the time axis.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_phases}
+\figcaption{fig:shm-phases}{One oscillator, four phase constants. With $x=A\cos(\omega t+\phi)$, $\phi=0$ starts the
+motion at rest at $+A$; $\phi=\tfrac{\pi}{2}$ starts it at the centre moving towards $-x$; $\phi=\pi$ at rest at $-A$;
+$\phi=-\tfrac{\pi}{2}$ at the centre moving towards $+x$. The dot marks $t=0$. The phase constant only slides the curve
+along the time axis.}
+\end{figure}
+
+\begin{derivbox}{Amplitude and phase from the starting conditions}\label{der:shm-initial}
+Suppose that at $t=0$ the displacement is $x_0$ and the velocity is $v_0$. Differentiating $x=A\cos(\omega t+\phi)$, with the
+chain rule bringing out the factor $\omega$ (\chref{ch:toolkit}), gives the velocity
+\begin{equation}\label{eq:shm-v}
+v=\frac{dx}{dt}=-A\omega\sin(\omega t+\phi),
+\end{equation}
+whose meaning is the subject of Section~\ref{sec:shm-phase}. At $t=0$,
+\[
+x_0=A\cos\phi,\qquad v_0=-A\omega\sin\phi .
+\]
+Squaring and adding, using $\cos^{2}\phi+\sin^{2}\phi=1$,
+\[
+\boxed{\;A=\sqrt{x_0^{2}+\Big(\frac{v_0}{\omega}\Big)^{2}}\;},\qquad
+\cos\phi=\frac{x_0}{A},\qquad \sin\phi=-\frac{v_0}{\omega A}.
+\]
+The amplitude is the one the Foundations found in the sine form; only the phase constant differs. Both $\cos\phi$ and
+$\sin\phi$ are needed to place $\phi$ in the right quadrant. The ratio alone,
+$\tan\phi=-v_0/(\omega x_0)$, cannot tell $\phi$ from $\phi+\pi$.
+
+\emph{Check.} Released from rest at $x_0$ ($v_0=0$): $A=|x_0|$, as it must be, since the release point is an extreme.
+Started from the centre ($x_0=0$) with speed $v_0$: $A=|v_0|/\omega$, so a harder kick gives a bigger swing but the same
+period. Dimensions: $v_0/\omega$ is $(\si{m/s})/(\si{s^{-1}})=\si{m}$, a length, as an amplitude must be.
+\end{derivbox}
+
+\begin{exbox}{Writing $x(t)$ from the starting conditions}\label{ex:shm-initial}
+An oscillator with $\omega=\SI{4.0}{rad/s}$ is at $x_0=\SI{-3.0}{cm}$ at $t=0$, moving with velocity
+$v_0=\SI{-16}{cm/s}$ (away from the centre). Write $x(t)$.
+
+\emph{Amplitude.} $v_0/\omega=\SI{-4.0}{cm}$, so $A=\sqrt{3.0^{2}+4.0^{2}}=\SI{5.0}{cm}$.
+
+\emph{Phase.} $\cos\phi=x_0/A=-0.60$ and $\sin\phi=-v_0/(\omega A)=16/20=+0.80$. The cosine is negative and the sine
+positive, so $\phi$ is in the second quadrant: $\phi=\pi-0.927=\SI{2.21}{rad}$ ($126.9^\circ$).
+
+\emph{The trap avoided.} A calculator asked for $\tan^{-1}\!\big(-v_0/(\omega x_0)\big)=\tan^{-1}(16/(-12))$ returns
+$-0.927$\,rad ($-53.1^\circ$), which has the right tangent but describes a particle at $+3.0$\,cm moving towards $+x$:
+the wrong place and the wrong direction.
+
+\emph{Answer.} $x=5.0\cos(4.0t+2.21)$ in centimetres, with $t$ in seconds. Check: at $t=0$, $5.0\cos(2.21)=-3.0$ and
+$v=-5.0(4.0)\sin(2.21)=-16$.
+\ans{$x=5.0\cos(4.0t+2.21)$\,cm}
+\end{exbox}
+
+The independence of $\omega$ from the starting conditions has a famous consequence, shown in
+Figure~\ref{fig:shm-isochron}: two identical oscillators started with different amplitudes keep exactly in step.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_isochron}
+\figcaption{fig:shm-isochron}{Isochronism. The same oscillator started with amplitude $A$ (dark) and with amplitude
+$\tfrac12A$ (teal): the larger swing moves twice as fast, covers twice the distance and takes exactly the same time, so
+the two reach their extremes and cross zero together, period after period.}
+\end{figure}
+
+\begin{trapbox}{amplitude does not affect the period}
+In SHM, $T=2\pi/\omega$ and $\omega$ depends only on the system. Pull a spring twice as far and the block takes exactly as
+long to return, because it moves twice as fast. This is \textbf{isochronism} (``equal time''), and it is what made
+pendulum clocks possible. It holds only while the motion is truly simple harmonic: a pendulum swinging through
+$\pm60^\circ$ takes about $7$ percent longer per swing than one swinging through $\pm5^\circ$ (\chref{ch:shmsystems}).
+\end{trapbox}
+
+\begin{trapbox}{sine form or cosine form?}
+$x=A\sin(\omega t+\phi_s)$ and $x=A\cos(\omega t+\phi_c)$ describe the same motion when $\phi_c=\phi_s-\tfrac{\pi}{2}$. So a
+phase constant means nothing until the form is stated: ``$\phi=0$'' is a start at the centre in the sine form and a start
+at an extreme in the cosine form. When comparing two oscillations, write both in the same form first.
+\end{trapbox}
+
+\section{SHM as the Shadow of Uniform Circular Motion}\label{sec:shm-circle}
+
+The calculus delivered $x=A\cos(\omega t+\phi)$ (Equation~\eqref{eq:shm-x}). There is a picture hiding behind that formula which makes the motion
+visible and turns many problems into geometry: simple harmonic motion is exactly the \emph{projection} of uniform
+circular motion onto a diameter. Uniform circular motion is the subject of \chref{ch:circkin}, where a particle on a
+circle of radius $r$ turning at constant angular velocity $\omega$ was shown to have speed $\omega r$ along the tangent
+and a centripetal acceleration $\omega^{2}r$ towards the centre. Those two results, projected, give everything.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_refcircle}
+\figcaption{fig:shm-refcircle}{The reference circle. $P$ moves anticlockwise round a circle of radius $A$ at constant
+angular velocity $\omega$, starting from angle $\phi$ at $t=0$ ($P_0$). Its foot $Q$ on the $x$-axis is at
+$x=A\cos(\omega t+\phi)$. Below, time runs down the page, and the dashed line drops from $Q$ to the matching point of
+$x(t)$: the shadow of the circling point traces the sinusoid.}
+\end{figure}
+
+\begin{derivbox}{The projection of uniform circular motion is SHM}\label{der:shm-projection}
+\stepn{1} Let a point $P$, the \textbf{reference particle}, move anticlockwise on a circle of radius $A$ centred at O with
+constant angular velocity $\omega$ (Figure~\ref{fig:shm-refcircle}). If its angle from the $x$-axis was $\phi$ at $t=0$,
+then at time $t$ the angle is $\theta=\omega t+\phi$.
+
+\stepn{2} \textbf{Position.} The foot $Q$ of the perpendicular from $P$ to the $x$-axis is at
+\[
+x=A\cos(\omega t+\phi),
+\]
+identically the displacement equation derived above.
+
+\stepn{3} \textbf{Velocity.} $P$ moves along the tangent with speed $A\omega$ (\chref{ch:circkin}). For anticlockwise
+motion the tangent at angle $\theta$ points at angle $\theta+90^\circ$, so the $x$-component of $P$'s velocity, which is
+the velocity of $Q$, is
+\[
+v=A\omega\cos(\theta+90^\circ)=-A\omega\sin(\omega t+\phi)
+\]
+(Figure~\ref{fig:shm-circleva}a), the velocity found by differentiation in Equation~\eqref{eq:shm-v}, now seen as a shadow.
+
+\stepn{4} \textbf{Acceleration.} $P$ has centripetal acceleration $\omega^{2}A$ towards O, at angle $\theta+180^\circ$. Its
+$x$-component, the acceleration of $Q$, is
+\[
+a=\omega^{2}A\cos(\theta+180^\circ)=-\omega^{2}A\cos(\omega t+\phi)=-\omega^{2}x
+\]
+(Figure~\ref{fig:shm-circleva}b). The defining equation of SHM appears with no calculus at all: the shadow of a
+centripetal acceleration is a restoring acceleration proportional to the displacement.
+
+\stepn{5} \textbf{Reading the constants.} The amplitude is the radius of the circle, the angular frequency is the
+angular velocity of $P$, the phase is the angle of $P$, and the period of $Q$ is the time for $P$ to go once round.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_circleva}
+\figcaption{fig:shm-circleva}{Velocity and acceleration from the reference circle. (a) $P$'s velocity, of size
+$A\omega$ along the tangent, has the $x$-component $v=-A\omega\sin\theta$, which is the velocity of the shadow $Q$ (drawn
+at $Q$). (b) $P$'s centripetal acceleration $\omega^{2}A$ has the $x$-component $a=-\omega^{2}A\cos\theta=-\omega^{2}x$: the
+shadow's acceleration always points towards O and is proportional to its distance from O.}
+\end{figure}
+
+The reference particle is a calculating device, not a real object: nothing in a spring--block system goes round a
+circle. But the picture is exact, and it explains the sinusoid physically. A point moving steadily round a circle
+covers equal angles in equal times; seen edge on, it seems to move fastest as it crosses the middle and to linger near
+the ends, where its motion is almost along the line of sight. That lingering is visible in
+Figure~\ref{fig:shm-strobe} in Section~\ref{sec:shm-phase}.
+
+\why{The reference circle converts every timing question about SHM into a question about angles. ``How long does the
+particle take to go from $x=0$ to $x=\tfrac12A$?'' becomes ``through what angle does $P$ turn?'', and the answer,
+$30^\circ$, that is, $\tfrac1{12}$ of a turn, is read off the circle in seconds (Figure~\ref{fig:shm-timing}).}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_timing}
+\figcaption{fig:shm-timing}{Times are angles. From the centre to $x=\tfrac12A$ the reference particle turns through
+$30^\circ$, a twelfth of the period; from the extreme $x=A$ to $x=\tfrac12A$ it turns through $60^\circ$, a sixth of the
+period. The same distance takes twice as long next to the extreme, where the oscillator is slow.}
+\end{figure}
+
+\begin{methodbox}{Timing problems with the reference circle}
+\begin{enumerate}
+\item Draw the circle of radius $A$ and mark the two positions on the $x$-axis.
+\item Raise a perpendicular from each to the circle. Use the lower half of the circle if the particle is moving
+towards $+x$, the upper half if it is moving towards $-x$ (the reference particle goes anticlockwise).
+\item Find the angle $\Delta\theta$ turned between the two points, going anticlockwise.
+\item The time is $\Delta t=\dfrac{\Delta\theta}{2\pi}\,T=\dfrac{\Delta\theta}{\omega}$.
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{Time between two positions}\label{ex:shm-timing}
+A particle performs SHM of period \SI{2.4}{s}. Find the shortest time it takes to go from $x=+\tfrac12A$ to
+$x=-\tfrac12A$, and the shortest time from $x=+\tfrac12A$ out to $x=+A$ and back to $x=+\tfrac12A$.
+
+\emph{First journey.} Moving towards $-x$, use the upper half. $x=+\tfrac12A$ is at $\theta=60^\circ$ and $x=-\tfrac12A$ at
+$\theta=120^\circ$: $\Delta\theta=60^\circ$, a sixth of a turn, so $\Delta t=T/6=\SI{0.40}{s}$. The particle covers a whole
+amplitude in a sixth of a period because it is passing through the fast middle.
+
+\emph{Second journey.} Moving towards $+x$ from $\tfrac12A$, the reference particle is at $\theta=300^\circ$; it reaches
+$x=A$ at $360^\circ$ and returns to $x=\tfrac12A$ at $420^\circ$, that is, $60^\circ$ on the upper half. $\Delta\theta=120^\circ$, a
+third of a turn: $\Delta t=T/3=\SI{0.80}{s}$. The out-and-back trip of total length $A$ takes twice as long as the dash
+across the middle, which is also of length $A$.
+\ans{\SI{0.40}{s}; \SI{0.80}{s}}
+\end{exbox}
+
+\begin{trapbox}{half the distance is not half the time}
+The speed in SHM changes continually, so times are not proportional to distances. From the centre to $\tfrac12A$ takes
+$T/12$; from $\tfrac12A$ to $A$ takes $T/6$, twice as long for the same distance. Never divide a distance by the maximum
+speed, or by any single speed, to find a time; use the reference circle or $x(t)$.
+\end{trapbox}
+
+\begin{exbox}{Average speed and average velocity}\label{ex:shm-average}
+Find, for SHM of amplitude $A$ and period $T$, the average speed over a whole cycle and the average velocity, and
+compare the average speed with the greatest speed $A\omega$.
+
+In one cycle the particle travels $A$ out, $2A$ across and $A$ back: a distance $4A$ in time $T$. The average speed is
+\[
+\bar v_{\text{speed}}=\frac{4A}{T}=\frac{4A\omega}{2\pi}=\frac{2}{\pi}\,A\omega\approx0.64\,A\omega .
+\]
+The displacement over a whole cycle is zero, so the average velocity is zero. The average speed is not the mean of the
+greatest and least speeds, $\tfrac12A\omega$, because the particle spends more of its time near the slow ends than in the
+fast middle.
+\ans{$2A\omega/\pi$; zero}
+\end{exbox}
+
+The projection works along any diameter: the shadow on the $y$-axis, $y=A\sin(\omega t+\phi)$, is also SHM, a quarter
+cycle behind the shadow on the $x$-axis. Read the other way, two perpendicular simple harmonic motions of the same
+amplitude and frequency, a quarter cycle apart, combine into uniform circular motion. Other combinations draw the
+Lissajous figures of the challenge problems (Figure~\ref{fig:shm-lissajous}). A charge circling in a uniform magnetic field
+is a real reference particle: its projection on any line in the plane of its circle executes SHM (\chref{ch:magforce}).
+
+\section{Velocity, Acceleration and their Phase Relations}\label{sec:shm-phase}
+
+Knowing \emph{where} an oscillator is at each instant is only half the story. An engineer designing a vibrating
+machine part, or a doctor reading a pulse, needs to know how \emph{fast} it moves and how hard it is
+\emph{accelerated}, because those set the forces and stresses. In SHM these are not new unknowns: they follow from the
+displacement by differentiation, and they turn out to be sinusoids too, shifted in time. How they are shifted, the
+\emph{phase relations}, is the most tested idea in the kinematics of SHM, and it explains everyday facts such as a swing
+moving fastest as it passes the bottom and being momentarily still at the top. The reference circle has already drawn
+the answers; here they are put in a form ready for use.
+
+\begin{derivbox}{Position, then velocity, then acceleration}\label{der:shm-xva}
+\stepn{1} \textbf{Position.} $x=A\cos(\omega t+\phi)$.
+
+\stepn{2} \textbf{Velocity.} Equation~\eqref{eq:shm-v}, the first derivative, written as a shifted cosine:
+\[
+v=-A\omega\sin(\omega t+\phi)=A\omega\cos\big(\omega t+\phi+\tfrac{\pi}{2}\big).
+\]
+
+\stepn{3} \textbf{Acceleration.} Differentiating again,
+\[
+a=\frac{dv}{dt}=-A\omega^{2}\cos(\omega t+\phi)=A\omega^{2}\cos(\omega t+\phi+\pi).
+\]
+
+\stepn{4} \textbf{The loop closes.} Since $A\cos(\omega t+\phi)$ is $x$, the last line is $a=-\omega^{2}x$, the definition we
+started from. Each differentiation multiplies the amplitude by $\omega$ and advances the phase by a quarter cycle,
+which is the phasor rule of the Foundations (Section~\ref{sec:f-phasor}).
+\end{derivbox}
+
+\begin{keybox}{The three sinusoids of SHM}
+\[
+\begin{aligned}
+x&=A\cos(\omega t+\phi) &&\text{greatest magnitude } A, \text{ at the extremes}\\
+v&=-A\omega\sin(\omega t+\phi) &&\text{greatest magnitude } A\omega, \text{ at the centre}\\
+a&=-A\omega^{2}\cos(\omega t+\phi)=-\omega^{2}x &&\text{greatest magnitude } A\omega^{2}, \text{ at the extremes}
+\end{aligned}
+\]
+The peak speed is $\omega$ times the amplitude and the peak acceleration $\omega^{2}$ times it. So a fast oscillator
+(large $\omega$) produces violent accelerations even at a tiny amplitude.
+\end{keybox}
+
+\begin{keybox}{The centre and the extremes}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & displacement & speed $|v|$ & acceleration $|a|$\\\midrule
+at the centre, $x=0$ & $0$ & $A\omega$ (greatest) & $0$\\
+at an extreme, $x=\pm A$ & $A$ (greatest) & $0$ & $A\omega^{2}$ (greatest)\\\bottomrule
+\end{tabular}
+\end{center}
+The two places trade roles exactly: where the speed is greatest the acceleration vanishes, and where the acceleration
+is greatest the particle is momentarily at rest.
+\end{keybox}
+
+\begin{exbox}{Reading an SHM equation}\label{ex:shm-read}
+A particle moves as $x=5\sin(20t+\pi/3)$, with $x$ in centimetres and $t$ in seconds. Find the amplitude, period,
+frequency, greatest speed and greatest acceleration, and the phase constant in the cosine form.
+
+\emph{Match to a standard form.} $A=\SI{5}{cm}=\SI{0.05}{m}$, $\omega=\SI{20}{rad/s}$. A sine is a cosine shifted by a quarter
+cycle, so this is still SHM: $\sin(\theta)=\cos(\theta-\tfrac{\pi}{2})$ gives $x=5\cos(20t-\pi/6)$, so in the cosine form
+$\phi=-\pi/6$.
+
+\emph{Period and frequency.} $T=2\pi/\omega=2\pi/20=\SI{0.314}{s}$ and $f=1/T=\SI{3.18}{Hz}$.
+
+\emph{Peaks.} $v_{\max}=A\omega=0.05\times20=\SI{1.0}{m/s}$; $a_{\max}=A\omega^{2}=0.05\times400=\SI{20}{m/s^2}$, about twice $g$.
+\ans{\SI{5}{cm}, \SI{0.314}{s}, \SI{3.18}{Hz}, \SI{1.0}{m/s}, \SI{20}{m/s^2}, $-\pi/6$}
+\end{exbox}
+
+\begin{exbox}{A loudspeaker cone}\label{ex:shm-speaker}
+A loudspeaker cone vibrates in SHM at \SI{1.0}{kHz} with an amplitude of \SI{0.10}{mm}. Find its greatest speed and
+greatest acceleration.
+
+$\omega=2\pi f=\SI{6.28e3}{rad/s}$. Then $v_{\max}=A\omega=(1.0\times10^{-4})(6.28\times10^{3})=\SI{0.63}{m/s}$, a walking pace,
+but $a_{\max}=A\omega^{2}=(1.0\times10^{-4})(6.28\times10^{3})^{2}=\SI{3.9e3}{m/s^2}$, about $400g$. A movement too small to
+see needs forces four hundred times the cone's weight, because the acceleration grows as $\omega^{2}$. Conversely, given
+both peaks, $\omega=a_{\max}/v_{\max}$ and $A=v_{\max}^{2}/a_{\max}$.
+\ans{\SI{0.63}{m/s}; \SI{3.9e3}{m/s^2}}
+\end{exbox}
+
+\subsection{Eliminating time: \texorpdfstring{$v$}{v} in terms of \texorpdfstring{$x$}{x}}
+
+Many questions give a position and ask for the speed there, with no mention of time. Eliminating $t$ between the
+displacement and the velocity gives it at once; it is the first integral of the Foundations' solution
+(Section~\ref{sec:f-shm}), written in terms of the amplitude.
+
+\begin{derivbox}{The velocity--displacement relation}\label{der:shm-vx}
+From the displacement, $\cos(\omega t+\phi)=x/A$; from the velocity, $\sin(\omega t+\phi)=-v/(A\omega)$. Squaring and adding,
+with $\sin^{2}+\cos^{2}=1$,
+\[
+\frac{x^{2}}{A^{2}}+\frac{v^{2}}{A^{2}\omega^{2}}=1
+\qquad\Longrightarrow\qquad
+v^{2}=\omega^{2}\big(A^{2}-x^{2}\big),
+\]
+that is,
+\begin{equation}\label{eq:shm-vx}
+v=\pm\,\omega\sqrt{A^{2}-x^{2}} .
+\end{equation}
+\emph{Check.} At $x=0$, $|v|=A\omega$; at $x=\pm A$, $v=0$, matching the table above. Dimensions: $\omega\times$ length is a
+speed.
+\end{derivbox}
+
+The first form is the equation of an ellipse in the $x$--$v$ plane (Figure~\ref{fig:shm-vx}), with semi-axes $A$ and
+$A\omega$; as the motion proceeds, the state point goes round it clockwise once per period.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_vx}
+\figcaption{fig:shm-vx}{Velocity against displacement is an ellipse with semi-axes $A$ and $\omega A$, traced clockwise
+once per period (starting at the dot, at rest at $+A$). Every position between the extremes is passed twice in each
+cycle, once each way, which is the meaning of the $\pm$ in $v=\pm\omega\sqrt{A^{2}-x^{2}}$.}
+\end{figure}
+
+\inwords{The particle is fastest at the centre and momentarily at rest at the extremes. The $\pm$ sign is not
+sloppiness: the particle passes through every interior point twice per cycle, once going each way. This one formula
+answers almost every ``find the speed at displacement $x$'' question.}
+
+\why{The relation $v^{2}=\omega^{2}(A^{2}-x^{2})$ is more than a convenience. Multiply it by $\tfrac12m$ and it reads
+$\tfrac12mv^{2}=\tfrac12m\omega^{2}A^{2}-\tfrac12m\omega^{2}x^{2}$: kinetic energy equals a fixed total minus a potential
+energy that grows as $x^{2}$. It is the conservation of energy in disguise, and \chref{ch:shmsystems} builds the energy of
+an oscillator from it.}
+
+\begin{exbox}{Speed at half the amplitude}\label{ex:shm-half}
+At a displacement of half the amplitude, what fraction of its greatest speed does the particle have?
+
+With $x=\tfrac12A$, $v=\omega\sqrt{A^{2}-\tfrac14A^{2}}=\tfrac{\sqrt3}{2}\,\omega A$. Since $v_{\max}=\omega A$, the ratio is
+$\sqrt3/2\approx0.87$. Half-way out, the particle still has \SI{87}{\percent} of its top speed: it slows down sharply
+only near the ends.
+\ans{$\sqrt3/2\approx0.87$}
+\end{exbox}
+
+\begin{exbox}{Amplitude and period from two snapshots}\label{ex:shm-twopoints}
+A particle in SHM has speed \SI{8.0}{cm/s} at $x=\SI{3.0}{cm}$ and speed \SI{6.0}{cm/s} at $x=\SI{4.0}{cm}$. Find the amplitude and
+the period.
+
+Write $v^{2}=\omega^{2}(A^{2}-x^{2})$ at both points: $64=\omega^{2}(A^{2}-9)$ and $36=\omega^{2}(A^{2}-16)$. Subtracting
+eliminates $A$: $28=7\omega^{2}$, so $\omega=\SI{2.0}{rad/s}$ and $T=2\pi/\omega=\pi\approx\SI{3.1}{s}$. Then
+$A^{2}=9+64/4=25$, so $A=\SI{5.0}{cm}$. In general $\omega^{2}=(v_1^{2}-v_2^{2})/(x_2^{2}-x_1^{2})$; the speed is lower at
+the point farther out, as it must be.
+\ans{$A=\SI{5.0}{cm}$, $T=\SI{3.1}{s}$}
+\end{exbox}
+
+\subsection{Phase relations: the most tested graph}
+
+Plotting the three sinusoids one above the other (Figure~\ref{fig:shm-xva}) shows their relations at a glance. Read
+any vertical line: where $x$ is at an extreme, $v$ crosses zero and $a$ is at its opposite extreme; where $x$ crosses
+zero, $v$ is greatest and $a$ is zero.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_xva}
+\figcaption{fig:shm-xva}{Displacement, velocity and acceleration for $\phi=0$, each drawn to its own amplitude. The
+velocity reaches each stage of its cycle a quarter period before the displacement does: it leads by $\tfrac{\pi}{2}$.
+The acceleration is the displacement turned upside down: they are in antiphase. On every dashed line one quantity is
+zero and another is at an extreme.}
+\end{figure}
+
+\begin{keybox}{Phase differences in SHM}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+pair & phase difference & meaning\\\midrule
+$v$ ahead of $x$ & $\tfrac{\pi}{2}$ ($90^\circ$) & $v$ peaks a quarter period before $x$\\
+$a$ ahead of $v$ & $\tfrac{\pi}{2}$ ($90^\circ$) & $a$ peaks a quarter period before $v$\\
+$a$ and $x$ & $\pi$ ($180^\circ$) & always opposite: $a=-\omega^{2}x$\\\bottomrule
+\end{tabular}
+\end{center}
+On a graph against time, the quantity that \emph{leads} is the one whose peaks come first, that is, further to the
+\emph{left} (the Foundations, Section~\ref{sec:f-sinusoid}).
+\end{keybox}
+
+\begin{trapbox}{``at the extreme the particle stops, so nothing acts on it''}
+At $x=\pm A$ the velocity is zero but the acceleration has its \emph{largest} magnitude, $\omega^{2}A$, directed back
+towards the centre. It is the mirror image of the error at the top of a projectile's flight: zero velocity never
+implies zero acceleration. Equally, at the centre the acceleration is zero but the speed is greatest; zero acceleration
+does not mean rest.
+\end{trapbox}
+
+The uneven speed has a visible consequence. Photograph an oscillator at equal intervals of time and the images crowd
+together near the ends and spread out across the middle (Figure~\ref{fig:shm-strobe}). A pendulum spends most of its
+time near its turning points, which is why a long-exposure photograph of one is brightest at the ends of its arc.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_strobe}
+\figcaption{fig:shm-strobe}{An oscillator photographed every sixteenth of a period. The images are widely spaced
+across the middle, where it is fast, and crowded near $\pm A$, where it is slow; over a whole cycle it spends two
+thirds of its time farther than $\tfrac12A$ from the centre (challenge problem~\ref{chal:shm-fractions}).}
+\end{figure}
+
+\textbf{How the examinations test SHM kinematics.} Almost every question is built from three relations,
+$|a|=\omega^{2}|x|$, $v=\pm\omega\sqrt{A^{2}-x^{2}}$ and $T=2\pi/\omega$, together with the reference circle for times and
+phases. The whole game is extracting $\omega$ (and then $A$ and $\phi$) from whatever the problem supplies: an
+acceleration at a displacement, two speeds at two positions, the two peak values, or a starting position and velocity.
+
+\textbf{Where the description stops working.} Everything in this chapter assumes that $a=-\omega^{2}x$ holds exactly and
+for ever. Real oscillators lose energy, so their amplitude shrinks while $\omega$ stays nearly fixed
+(\chref{ch:damped}); real restoring forces are proportional to $x$ only for small displacements, so a large swing has
+a period that depends on its amplitude (\chref{ch:shmsystems}); and real bodies move in three dimensions, where two or
+three independent oscillations can combine. Within those limits, the description is exact.
+
+\section{Summary}\label{sec:summary-shm}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Periodic versus oscillatory:} periodic motion repeats at equal intervals; oscillatory motion is periodic
+motion to and fro about an equilibrium. A periodic function satisfies $g(t+T)=g(t)$; a sum repeats at the smallest common
+multiple of the periods; by Fourier's theorem any periodic motion is a sum of sinusoids.
+\item \textbf{Time descriptors:} $f=1/T$ in hertz, $\omega=2\pi f=2\pi/T$ in \si{rad/s}. NCERT writes $\nu$ for $f$.
+\item \textbf{SHM:} $a=-\omega^{2}x$, acceleration proportional to displacement and opposite to it, measured from the
+equilibrium point. Near any stable equilibrium, small oscillations are simple harmonic with
+$\omega=\sqrt{k_{\text{eff}}/m}$, $k_{\text{eff}}=U''(x_0)$.
+\item \textbf{Solution} (derived in the Foundations): $x=A\cos(\omega t+\phi)$, the only solution of $\ddot x=-\omega^{2}x$. $A$ and $\phi$ come
+from the starting conditions, $A=\sqrt{x_0^{2}+(v_0/\omega)^{2}}$, $\cos\phi=x_0/A$, $\sin\phi=-v_0/(\omega A)$; $\omega$ comes from
+the system. The period does not depend on the amplitude (isochronism).
+\item \textbf{Reference circle:} SHM is the projection of uniform circular motion of radius $A$ and angular velocity
+$\omega$; times are angles, $\Delta t=\Delta\theta/\omega$. From the centre to $\tfrac12A$ takes $T/12$; from $A$ to $\tfrac12A$, $T/6$.
+\item \textbf{Velocity and acceleration:} $v=-A\omega\sin(\omega t+\phi)$, $a=-A\omega^{2}\cos(\omega t+\phi)$; $v_{\max}=A\omega$ at the
+centre, $a_{\max}=A\omega^{2}$ at the extremes; $v^{2}=\omega^{2}(A^{2}-x^{2})$. $v$ leads $x$ by $\tfrac{\pi}{2}$; $a$ is in antiphase with $x$. The $v$--$x$ graph is
+an ellipse, the $a$--$x$ graph a straight line of slope $-\omega^{2}$.
+\item \textbf{Averages:} average speed over a cycle $2A\omega/\pi$; average velocity zero.
+\end{itemize}
+
+\smallskip\noindent\textbf{What to carry forward.} This chapter described the motion; it never asked what causes
+it. \chref{ch:shmsystems} supplies the cause: Newton's second law with a restoring force $F=-kx$ gives
+$a=-(k/m)x$, so $\omega=\sqrt{k/m}$, and the relation $v^{2}=\omega^{2}(A^{2}-x^{2})$ becomes the conservation of energy. The
+same three sinusoids, with their quarter-cycle shifts, return in Part~B as the motion of every particle of a medium
+carrying a wave (\chref{ch:travelling}).
+
+\section{Problem Types}\label{sec:types-shm}
+
+Each type gives the clue that identifies it, the method and the trap, followed by an exam-style question with one
+correct option.
+
+\archq{Acceleration at a known displacement gives the period}
+{``The acceleration of a particle in SHM is $a$ when it is a distance $x$ from the mean position; find the period.''}
+{$|a|=\omega^{2}|x|$, so $\omega=\sqrt{a/x}$ and $T=2\pi/\omega=2\pi\sqrt{x/a}$. Magnitudes are all that is needed.}
+{Writing $a=\omega x$ (no square), or inverting the ratio to $2\pi\sqrt{a/x}$.}
+{A particle in SHM has an acceleration of magnitude \SI{20}{m/s^2} when it is \SI{5.0}{m} from its mean position. Its
+period is:}
+{$\pi/2$\,s}{$\pi$\,s}{$4\pi$\,s}{\SI{2}{s}\archans{B}{$\omega=\sqrt{20/5.0}=\SI{2.0}{rad/s}$, so $T=2\pi/\omega=\pi\approx\SI{3.1}{s}$.
+Option (A) uses $a=\omega x$, giving $\omega=4$; (C) inverts the ratio, $T=2\pi\sqrt{a/x}$; (D) quotes $\omega$ as though it
+were the period.}}
+
+\archq{The point where two SHM quantities are equal}
+{``At what displacement (or for what period) is the speed equal in magnitude to the acceleration?'', and other
+``set two quantities equal'' questions.}
+{Write both as functions of $x$ and equate: $\omega\sqrt{A^{2}-x^{2}}=\omega^{2}x$. Solve for the unknown ($\omega$, hence $T$; or $x$).}
+{The condition compares quantities of different kinds, so it holds only for the given numbers; it is an equation to
+solve, not a special point to memorise. Using the peak values $A\omega$ or $A\omega^{2}$ instead of the values at $x$.}
+{A particle in SHM has amplitude \SI{3.0}{cm}. When it is \SI{2.0}{cm} from the mean position, the magnitude of its velocity
+(in \si{cm/s}) equals the magnitude of its acceleration (in \si{cm/s^2}). The period is:}
+{\SI{5.6}{s}}{\SI{2.5}{s}}{\SI{4.2}{s}}{\SI{8.4}{s}\archans{A}{$\omega\sqrt{9-4}=\omega^{2}(2)$ gives $\omega=\sqrt5/2=\SI{1.12}{rad/s}$ and
+$T=4\pi/\sqrt5=\SI{5.6}{s}$. Option (B) drops the square root, $\omega(9-4)=2\omega^{2}$; (C) uses the greatest speed $A\omega$ for
+the speed; (D) uses the greatest acceleration $A\omega^{2}$ for the acceleration.}}
+
+\archq{Phase constant from the starting state}
+{``At $t=0$ the particle is at $x_0$, moving towards $\pm x$; find $\phi$'' in a stated form.}
+{From $x=A\cos(\omega t+\phi)$: $\cos\phi=x_0/A$ fixes $\phi$ up to sign; the direction of motion, through
+$v_0=-A\omega\sin\phi$, fixes the sign. Or place $P$ on the reference circle: lower half for motion towards $+x$.}
+{Ignoring the direction of motion, which leaves two answers, or mixing the sine and cosine forms.}
+{A particle moves as $x=A\cos(\omega t+\phi)$. At $t=0$ it is at $x=-\tfrac12A$, moving towards $+x$. The phase constant $\phi$
+is:}
+{$2\pi/3$}{$-\pi/3$}{$-2\pi/3$}{$-\pi/6$\archans{C}{$\cos\phi=-\tfrac12$ allows $\phi=\pm2\pi/3$; motion towards $+x$ means
+$v_0>0$, so $\sin\phi<0$ and $\phi=-2\pi/3$ (on the lower half of the reference circle). Option (A) has the right position
+but the particle moving towards $-x$; (B) has $\cos\phi=+\tfrac12$, the wrong side of the centre; (D) is the correct phase constant for
+the sine form $A\sin(\omega t+\phi)$, not the cosine form asked for.}}
+
+\archq{Time between two positions}
+{``Find the shortest time to go from $x_1$ to $x_2$.''}
+{Reference circle: find the angle of each point, take the anticlockwise angle $\Delta\theta$ between them, and use
+$\Delta t=(\Delta\theta/2\pi)T$.}
+{Dividing the distance by a speed, or measuring the angle from the wrong extreme.}
+{A particle performs SHM of period \SI{1.2}{s} and amplitude $A$. The shortest time it takes to go from $x=+\tfrac12A$ to
+$x=-A/\sqrt2$ is:}
+{\SI{0.10}{s}}{\SI{0.15}{s}}{\SI{0.45}{s}}{\SI{0.25}{s}\archans{D}{On the upper half of the circle, $x=\tfrac12A$ is at $60^\circ$ and
+$x=-A/\sqrt2$ at $135^\circ$: $\Delta\theta=75^\circ$, so $\Delta t=(75/360)(1.2)=\SI{0.25}{s}$. Option (A) is only the part from
+$\tfrac12A$ to the centre ($30^\circ$); (B) only the part from the centre to $-A/\sqrt2$ ($45^\circ$); (C) measures the $135^\circ$ from
+$x=+A$.}}
+
+\archq{Two speeds at two positions}
+{``The speed is $v_1$ at $x_1$ and $v_2$ at $x_2$; find $A$, $\omega$ or $T$.''}
+{Write $v^{2}=\omega^{2}(A^{2}-x^{2})$ twice and subtract: $\omega^{2}=(v_1^{2}-v_2^{2})/(x_2^{2}-x_1^{2})$; then
+$A^{2}=x_1^{2}+v_1^{2}/\omega^{2}$.}
+{Treating $v\propto(A-x)$ as if speed fell linearly with distance, or adding the displacements.}
+{A particle in SHM has speed \SI{4.0}{cm/s} at $x=\SI{3.0}{cm}$ and \SI{3.0}{cm/s} at $x=\SI{4.0}{cm}$. Its amplitude is:}
+{\SI{7.0}{cm}}{\SI{5.0}{cm}}{\SI{3.5}{cm}}{\SI{2.6}{cm}\archans{B}{$\omega^{2}=(16-9)/(16-9)=1$, so $\omega=\SI{1.0}{rad/s}$, and
+$A^{2}=9+16=25$: $A=\SI{5.0}{cm}$. Option (A) adds the two displacements; (C) averages them; (D) is $\sqrt{4^{2}-3^{2}}=\sqrt7$, a
+difference of squared displacements, not an amplitude.}}
+
+\archq{SHM about a shifted centre}
+{``The acceleration is $a=-px+q$''; find the mean position and the period.}
+{Write $a=-p(x-q/p)$: SHM about $x=q/p$ with $\omega=\sqrt p$.}
+{Assuming the centre is always $x=0$, or taking $\omega=p$ instead of $\sqrt p$.}
+{A particle moves along the $x$-axis with acceleration $a=-9x+18$ (SI units). Its mean position and period are:}
+{$x=0$, $2\pi/3$\,s}{$x=\SI{2}{m}$, $2\pi/9$\,s}{$x=\SI{-2}{m}$, $2\pi/3$\,s}{$x=\SI{2}{m}$, $2\pi/3$\,s\archans{D}{$a=-9(x-2)$: SHM
+about $x=\SI{2}{m}$ with $\omega=3$\,rad/s, $T=2\pi/3=\SI{2.1}{s}$. Option (A) puts the centre at the origin; (B) takes $\omega=9$;
+(C) gets the sign of the shift wrong.}}
+
+\archq{Amplitude and period from the two peaks}
+{``The greatest speed and greatest acceleration are given; find $A$, $\omega$ or $T$.''}
+{$v_{\max}=A\omega$ and $a_{\max}=A\omega^{2}$, so $\omega=a_{\max}/v_{\max}$ and $A=v_{\max}^{2}/a_{\max}$.}
+{Dividing the wrong way, or taking $\omega$ as $\sqrt{a_{\max}/v_{\max}}$.}
+{A particle in SHM has greatest speed \SI{0.40}{m/s} and greatest acceleration \SI{3.2}{m/s^2}. Its amplitude is:}
+{\SI{2.5}{cm}}{\SI{12.5}{cm}}{\SI{5.0}{cm}}{\SI{8.0}{cm}\archans{C}{$\omega=3.2/0.40=\SI{8.0}{rad/s}$ and $A=v_{\max}/\omega=\SI{0.050}{m}$.
+Option (A) halves $v_{\max}^{2}/a_{\max}$ as though an energy formula were needed; (B) is $v_{\max}/a_{\max}$ in metres, with no
+$\omega$; (D) reads the value of $\omega$ as the amplitude.}}
+
+\archq{Reading the phase relations}
+{``At an extreme (or at the centre), which of $x$, $v$, $a$ is zero and which is greatest, and in which direction?''}
+{At $x=\pm A$: $v=0$, $a=\mp\omega^{2}A$ (towards the centre). At $x=0$: $a=0$, $|v|=\omega A$.}
+{Thinking that zero velocity means zero acceleration, or giving the acceleration the sign of the displacement.}
+{A particle in SHM is at $x=-A$. At that instant:}
+{$v=0$ and $a=+\omega^{2}A$}{$v=0$ and $a=0$}{$|v|=\omega A$ and $a=0$}{$v=0$ and $a=-\omega^{2}A$\archans{A}{At an extreme the particle is
+momentarily at rest and $a=-\omega^{2}x=+\omega^{2}A$, towards the centre. Option (B) is the ``it has stopped, so nothing acts''
+error; (C) describes the centre; (D) gives the acceleration the sign of the displacement.}}
+
+\section{Practice Problems}\label{sec:practice-shm}
+
+The problems follow the order of the chapter and rise from routine to demanding.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:shm-classify} Which of these are periodic, and which are oscillatory? (a) the Earth orbiting the Sun,
+(b) a swinging pendulum, (c) a ball bouncing elastically on a floor, (d) an arrow shot upwards. For each oscillatory
+case, say whether it is SHM.
+\item\label{pp:shm-functions} Find the period of (a) $\sin^{2}(\pi t)$, (b) $\sin(\pi t)+\cos(2\pi t)$, (c) $|\sin\omega t|$. Which of
+the three motions $x(t)$ is simple harmonic?
+\item\label{pp:shm-fork} A tuning fork vibrates at \SI{256}{Hz}; the tip of a prong has an amplitude of \SI{0.50}{mm}. Find the
+period, the angular frequency, and the greatest speed and acceleration of the tip.
+\item\label{pp:shm-read} A particle moves as $x=3\sin(2\pi t)$, with $x$ in centimetres and $t$ in seconds. Find $A$, $T$,
+$f$, $v_{\max}$ and $a_{\max}$.
+\item\label{pp:shm-a16} A particle's acceleration is $a=-16x$ (SI units). Find $\omega$ and $T$.
+\item\label{pp:shm-tunnel} Explain why a body dropped into a straight tunnel through the centre of a uniform Earth executes
+SHM, whereas a ball bouncing on the floor does not, although both motions are periodic. (Inside a uniform Earth,
+$g$ at distance $r$ from the centre is $gr/R$, from Volume~I, Section~\ref{sec:shell}.) The period works out at
+\SI{84}{min} (\chref{ch:shmsystems} derives it). Using the reference circle, find how long the body takes to fall from the
+surface to a point halfway to the centre, and how long from there to the centre.
+\item\label{pp:shm-shift} A particle has acceleration $a=-4x-8$ in SI units and is released from rest at $x=\SI{1}{m}$.
+Find its mean position, amplitude, period, and the two turning points.
+\item\label{pp:shm-initial} An oscillator with $\omega=\SI{5.0}{rad/s}$ is at $x=\SI{3.0}{cm}$ at $t=0$ with velocity $\SI{-20}{cm/s}$. Write
+$x(t)$ in the cosine form.
+\item\label{pp:shm-time} A particle in SHM starts from the mean position. Find, as a fraction of $T$, the time it takes to
+first reach $x=\tfrac12A$. Repeat for a particle starting from an extreme.
+\item\label{pp:shm-time2} Find the shortest time, as a fraction of $T$, to go (a) from $x=A/\sqrt2$ to $x=A$, (b) from
+$x=A/\sqrt2$ to $x=-A/\sqrt2$.
+\item\label{pp:shm-xvaT} For $x=4\cos(\tfrac{\pi}{2}t+\tfrac{\pi}{3})$ (centimetres, seconds), find $x$, $v$ and $a$ at $t=\SI{1}{s}$, and say
+whether the particle is speeding up or slowing down.
+\item\label{pp:shm-va} A particle in SHM has amplitude \SI{5}{cm} and period \SI{0.2}{s}. Find its speed and acceleration when it
+is \SI{3}{cm} from the mean position.
+\item\label{pp:shm-peaks} The greatest speed of an oscillator is \SI{0.50}{m/s} and its greatest acceleration \SI{2.5}{m/s^2}. Find
+$\omega$, $A$ and $T$.
+\item\label{pp:shm-twospeeds} A particle in SHM has speed \SI{10}{cm/s} at $x=\SI{2.0}{cm}$ and \SI{8.0}{cm/s} at $x=\SI{4.0}{cm}$. Find
+$\omega$, $T$ and $A$.
+\item\label{pp:shm-fraction} The greatest speed of a particle in SHM is \SI{2.0}{m/s}. Find its speed at $x=0.6A$, and the
+displacement at which its speed is half the greatest.
+\item\label{pp:shm-avg} Find, in terms of $v_{\max}=A\omega$, the average speed (a) over the half cycle from $x=-A$ to $x=+A$,
+(b) over the journey from $x=0$ to $x=\tfrac12A$. Why is (b) the larger?
+\item\label{pp:shm-antiphase} Two particles perform SHM along the same line with the same amplitude and period. At one
+instant the first is at $x=\tfrac12A$ moving towards $+x$ and the second at $x=-\tfrac12A$ moving towards $-x$. Find their
+phase difference.
+\item\label{pp:shm-perp} A particle moves in a plane with $x=3\sin\omega t$ and $y=4\sin\omega t$ (centimetres). Describe its
+path and motion. Repeat for $x=3\sin\omega t$, $y=3\cos\omega t$.
+\end{enumerate}
+
+\subsection*{Answers}
+
+\begin{enumerate}[itemsep=2pt]
+\item (a) Periodic, not oscillatory. (b) Periodic and oscillatory; SHM only for small angles. (c) Periodic and
+oscillatory, but not SHM: $a=-g$ is constant, not proportional to $-x$. (d) Neither: it does not repeat.
+\item (a) $\sin^{2}\pi t=\tfrac12-\tfrac12\cos2\pi t$: period \SI{1}{s}; it is SHM of amplitude $\tfrac12$ about the centre $\tfrac12$. (b) The
+periods are \SI{2}{s} and \SI{1}{s}: period \SI{2}{s}; not SHM (two frequencies). (c) $\pi/\omega$; not SHM (a kink at each zero).
+\item $T=\SI{3.9}{ms}$; $\omega=\SI{1.61e3}{rad/s}$; $v_{\max}=\SI{0.80}{m/s}$; $a_{\max}=\SI{1.3e3}{m/s^2}$, about $130g$.
+\item $A=\SI{3}{cm}$; $\omega=2\pi$\,rad/s, so $T=\SI{1}{s}$ and $f=\SI{1}{Hz}$; $v_{\max}=6\pi=\SI{18.8}{cm/s}$;
+$a_{\max}=12\pi^{2}=\SI{118}{cm/s^2}$.
+\item $\omega=\SI{4}{rad/s}$; $T=2\pi/4=\SI{1.57}{s}$.
+\item In the tunnel the acceleration at distance $r$ from the centre is $-(g/R)r$, proportional to $r$ and directed
+towards the centre: the SHM condition, with $\omega^{2}=g/R$. The bouncing ball has constant $a=-g$ between impacts, not
+proportional to $-x$. Released from rest at the surface, the body starts at the extreme $r=R$; $r=\tfrac12R$ is $60^\circ$ round the
+reference circle, so it takes $T/6=\SI{14}{min}$, and the remaining half of the distance, to the centre, takes only $T/12=\SI{7}{min}$.
+(The model needs a uniform Earth and no friction or air.)
+\item $a=-4(x+2)$: mean position $x=\SI{-2}{m}$; released from rest \SI{3}{m} from it, so $A=\SI{3}{m}$; $\omega=\SI{2}{rad/s}$,
+$T=2\pi/2=\pi\approx\SI{3.1}{s}$; it turns at $x=\SI{1}{m}$ and $x=\SI{-5}{m}$.
+\item $A=\sqrt{9+16}=\SI{5.0}{cm}$; $\cos\phi=0.60$, $\sin\phi=+0.80$, $\phi=\SI{0.93}{rad}$: $x=5.0\cos(5.0t+0.93)$\,cm.
+\item From the mean position, $x=A\sin\omega t$ reaches $\tfrac12A$ at $\omega t=\pi/6$: $t=T/12$. From an extreme, $x=A\cos\omega t$
+reaches $\tfrac12A$ at $\omega t=\pi/3$: $t=T/6$.
+\item (a) $45^\circ$: $T/8$. (b) From $45^\circ$ to $135^\circ$, $90^\circ$: $T/4$.
+\item The phase is $\tfrac{\pi}{2}+\tfrac{\pi}{3}=\tfrac{5\pi}{6}$: $x=4\cos150^\circ=\SI{-3.46}{cm}$; $v=-4(\tfrac{\pi}{2})\sin150^\circ=\SI{-3.14}{cm/s}$;
+$a=-\omega^{2}x=+\SI{8.55}{cm/s^2}$. It is moving away from the centre (towards $-x$) while $a$ points towards the centre,
+so it is slowing down.
+\item $\omega=2\pi/0.2=\SI{31.4}{rad/s}$; $v=31.4\sqrt{0.05^{2}-0.03^{2}}=31.4(0.04)=\SI{1.26}{m/s}$; $|a|=\omega^{2}x=986\times0.03=\SI{29.6}{m/s^2}$.
+\item $\omega=2.5/0.50=\SI{5.0}{rad/s}$, $A=0.50/5.0=\SI{0.10}{m}$, $T=\SI{1.26}{s}$.
+\item $\omega^{2}=(100-64)/(16-4)=3$: $\omega=\SI{1.73}{rad/s}$, $T=\SI{3.63}{s}$; $A^{2}=4+100/3=37.3$, $A=\SI{6.11}{cm}$.
+\item $v=2.0\sqrt{1-0.36}=\SI{1.6}{m/s}$. Half speed: $\sqrt{1-x^{2}/A^{2}}=\tfrac12$, so $x=\pm\tfrac{\sqrt3}{2}A=\pm0.87A$.
+\item (a) Distance $2A$ in $T/2$: $4A/T=(2/\pi)v_{\max}=0.64v_{\max}$. (b) Distance $\tfrac12A$ in $T/12$: $6A/T=(3/\pi)v_{\max}=0.95v_{\max}$,
+larger because this stretch is the fast middle of the swing.
+\item With $x=A\cos\theta$: the first has $\cos\theta_1=\tfrac12$ and $v>0$, so $\theta_1=-\pi/3$; the second has $\cos\theta_2=-\tfrac12$ and $v<0$,
+so $\theta_2=2\pi/3$. The phase difference is $\pi$: they move in antiphase, mirror images through the centre.
+\item $y=\tfrac43x$: a straight line through O; along it the particle performs SHM of amplitude $\sqrt{3^{2}+4^{2}}=\SI{5}{cm}$ with
+the same $\omega$. In the second case $x^{2}+y^{2}=9$: uniform circular motion of radius \SI{3}{cm}, clockwise (at $t=0$ it is
+at $(0,3)$ moving towards $+x$), the reference circle made real.
+\end{enumerate}
+
+\section{Challenge Problems}\label{sec:challenge-shm}
+
+These need several ideas from the chapter together; full solutions follow each.
+
+\begin{challengebox}{Combining two perpendicular SHMs}\label{chal:shm-lissajous}
+A particle executes simultaneously $x=A\sin\omega t$ and $y=A\sin(\omega t+\phi)$. Find the equation of its path and describe it
+for $\phi=0$, $\phi=\pi/2$ and a general $\phi$. What changes if the two frequencies differ, as in $x=A\sin3\omega t$,
+$y=A\sin2\omega t$?
+\challengeans{Eliminate $t$. From the first, $\sin\omega t=x/A$ and $\cos\omega t=\pm\sqrt{1-x^{2}/A^{2}}$. Expanding the second,
+$y/A=\sin\omega t\cos\phi+\cos\omega t\sin\phi$, so $(y/A-(x/A)\cos\phi)^{2}=(1-x^{2}/A^{2})\sin^{2}\phi$, which simplifies to
+\[
+x^{2}-2xy\cos\phi+y^{2}=A^{2}\sin^{2}\phi .
+\]
+For $\phi=0$: $(x-y)^{2}=0$, the straight line $y=x$, along which the particle performs SHM of amplitude $\sqrt2A$. For $\phi=\pi$:
+the line $y=-x$. For $\phi=\pi/2$: $x^{2}+y^{2}=A^{2}$, a circle traversed uniformly, the reference circle of
+Section~\ref{sec:shm-circle} made real (clockwise: at $t=0$ the particle is at $(0,A)$ moving towards $+x$). For other $\phi$ the
+path is an ellipse inscribed in the $2A\times2A$ square, tilted along $y=x$ when $\cos\phi>0$ and along $y=-x$ when $\cos\phi<0$
+(Figure~\ref{fig:shm-lissajous}). These are \emph{Lissajous figures}; an oscilloscope fed with two sinusoids draws them, and
+the shape reveals the phase difference. With unequal frequencies the path no longer closes after one cycle of either; for
+a ratio $3:2$ it closes after $2\pi/\omega$ and touches each vertical side of the square three times and each horizontal side
+twice, so the frequency ratio can be read from those counts.}
+\end{challengebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{shm_lissajous}
+\figcaption{fig:shm-lissajous}{Lissajous figures. Left five: $x=A\sin\omega t$, $y=A\sin(\omega t+\phi)$ for $\phi=0$ to $\pi$:
+a line, an ellipse, a circle, an ellipse tilted the other way, and the opposite line; arrows give the sense of motion.
+Right: frequencies in the ratio $3:2$ ($x=A\sin3\omega t$, $y=A\sin2\omega t$); the curve touches each side of its square
+three times and the top and the bottom twice each.}
+\end{figure}
+
+\begin{challengebox}{Three snapshots at equal intervals}\label{chal:shm-snapshots}
+A particle in SHM is seen at displacements $x_1$, $x_2$, $x_3$ at three instants separated by equal intervals $\Delta t$. Show
+that $x_1+x_3=2x_2\cos\omega\Delta t$. Given $x_1=\SI{9.85}{cm}$, $x_2=\SI{3.42}{cm}$, $x_3=\SI{-6.43}{cm}$ and $\Delta t=\SI{0.50}{s}$ (with
+$\omega\Delta t<\pi$), find the period and the amplitude.
+\challengeans{Let the phase at the middle instant be $\theta$. Then $x_1=A\cos(\theta-\omega\Delta t)$, $x_2=A\cos\theta$, $x_3=A\cos(\theta+\omega\Delta t)$,
+and the identity $\cos(\theta-\alpha)+\cos(\theta+\alpha)=2\cos\theta\cos\alpha$ gives $x_1+x_3=2x_2\cos\omega\Delta t$. Here
+$\cos\omega\Delta t=(9.85-6.43)/(2\times3.42)=0.50$, so $\omega\Delta t=\pi/3$, $\omega=\SI{2.09}{rad/s}$ and $T=2\pi/\omega=6\,\Delta t=\SI{3.0}{s}$. For the
+amplitude, subtract instead: $x_1-x_3=2A\sin\theta\sin\omega\Delta t$, so $A\sin\theta=16.28/(2\times0.866)=\SI{9.40}{cm}$, while
+$A\cos\theta=x_2=\SI{3.42}{cm}$. Hence $A=\sqrt{3.42^{2}+9.40^{2}}=\SI{10.0}{cm}$. The method needs no knowledge of when the clock
+started: three equally spaced snapshots fix $\omega$, and with it the amplitude.}
+\end{challengebox}
+
+\begin{challengebox}{How long is the oscillator fast, and how long far out?}\label{chal:shm-fractions}
+For a particle in SHM, find the fraction of each period during which (a) its speed exceeds half its greatest speed,
+(b) it is farther than $\tfrac12A$ from the centre, (c) both are true at once.
+\challengeans{Use the phase $\theta=\omega t+\phi$, which advances uniformly, so fractions of time are fractions of $360^\circ$.
+(a) $|v|>\tfrac12A\omega$ means $|\sin\theta|>\tfrac12$: $\theta$ between $30^\circ$ and $150^\circ$ or between $210^\circ$ and $330^\circ$,
+$240^\circ$ in all: two thirds of the period. (b) $|x|>\tfrac12A$ means $|\cos\theta|>\tfrac12$: within $60^\circ$ of $0^\circ$ or of $180^\circ$,
+again $240^\circ$: two thirds. (c) Both: $|\sin\theta|>\tfrac12$ and $|\cos\theta|>\tfrac12$, that is, $\theta$ between $30^\circ$ and $60^\circ$ in each
+quadrant: $4\times30^\circ=120^\circ$, one third. The answers to (a) and (b) are equal although they describe different regions,
+because the speed condition is the position condition shifted by a quarter cycle; and the particle spends two thirds of
+its time in the outer half of its range (Figure~\ref{fig:shm-strobe}), although it covers that range at speeds up to
+$\tfrac{\sqrt3}{2}A\omega$.}
+\end{challengebox}
+
+\begin{challengebox}{Two oscillators that pass each other}\label{chal:shm-passing}
+Two particles perform SHM along the same line about the same centre, with the same amplitude $A$ and period $T$. They
+pass each other at $x=\tfrac12A$, moving in opposite directions. Find their phase difference, and when and where they next meet.
+\challengeans{With $x=A\cos\theta$: at the crossing both have $\cos\theta=\tfrac12$; the one moving towards $-x$ has $\sin\theta>0$, so
+$\theta_1=\pi/3$, and the one moving towards $+x$ has $\theta_2=-\pi/3$. The phase difference is $2\pi/3$, and stays so, since both
+phases grow at the same rate $\omega$. Later, $x_1=A\cos(\pi/3+\omega t)$ and $x_2=A\cos(-\pi/3+\omega t)$ are equal when the two
+angles are equal or opposite (modulo $2\pi$); they are never equal, so $\pi/3+\omega t=-(-\pi/3+\omega t)+2\pi n$, that is,
+$\omega t=\pi n$. The next meeting is at $\omega t=\pi$, half a period later, at $x=A\cos(4\pi/3)=-\tfrac12A$, again moving in opposite
+directions. On the reference circle the two reference particles sit $120^\circ$ apart, and they share a shadow whenever they
+are mirror images in the $x$-axis, which happens twice per turn.}
+\end{challengebox}

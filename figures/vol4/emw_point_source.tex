@@ -1,0 +1,16 @@
+% emw_point_source: the inverse-square law for a point source (Vol IV Ch 13, fig:emw-point-source)
+% A source radiating power P equally in all directions: the same P crosses every sphere
+% round it, of area 4 pi r^2, so the intensity is P/(4 pi r^2).  Doubling r spreads the same
+% power over four times the area (the two patches subtend the same solid angle).
+\begin{tikzpicture}
+  \draw[guide] (0,0) circle[radius=1.1];
+  \draw[guide] (0,0) circle[radius=2.2];
+  \node[dot,cAcc,minimum size=5pt] at (0,0) {};
+  \foreach \a in {0,45,...,315}{\draw[photon] ({0.15*cos(\a)},{0.15*sin(\a)}) -- ({0.9*cos(\a)},{0.9*sin(\a)});}
+  \draw[cAcc,curve] ({1.1*cos(17)},{1.1*sin(17)}) arc[start angle=17,end angle=31,radius=1.1];
+  \draw[cAcc,curve] ({2.2*cos(17)},{2.2*sin(17)}) arc[start angle=17,end angle=31,radius=2.2];
+  \draw[thin line,cSteel] (0,0) -- ({2.2*cos(17)},{2.2*sin(17)}) (0,0) -- ({2.2*cos(31)},{2.2*sin(31)});
+  \draw[dim] (0,0) -- ({1.1*cos(-60)},{1.1*sin(-60)}) node[midway,anchor=west] {$r$};
+  \draw[dim] (0,0) -- ({2.2*cos(-110)},{2.2*sin(-110)}) node[pos=0.75,anchor=east] {$2r$};
+  \node[anchor=west,font=\footnotesize,align=left] at (2.35,0.95) {same power through\\four times the area:\\intensity $\div4$};
+\end{tikzpicture}

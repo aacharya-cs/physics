@@ -1,0 +1,35 @@
+% circ_reduction: reducing a network step by step (Vol IV Ch 7, fig:circ-reduction).
+% (a) the network between A and B: A-4-C; from C to B the branches 6 and (1 + 2);
+%     a 3-ohm resistor straight from A to B.
+% (b) 1 + 2 = 3 in series; 6 || 3 = 2 in parallel.
+% (c) 4 + 2 = 6 in series; 6 || 3 = 2 ohm.  Checked by nodal analysis (python3).
+% Resistances in ohms.
+\begin{tikzpicture}
+  % (a)
+  \draw[circuit] (0,0) to[R,l=$4$] (1.4,0) -- (1.4,0.55) to[R,l=$6$] (4.0,0.55) -- (4.0,0);
+  \draw[circuit] (1.4,0) -- (1.4,-0.55) to[R,l_=$1$] (2.7,-0.55) to[R,l_=$2$] (4.0,-0.55) -- (4.0,0);
+  \draw[circuit] (0,0) -- (0,1.5) to[R,l=$3$] (4.0,1.5) -- (4.0,0.55);
+  \node[dot] at (0,0) {}; \node[anchor=east] at (0,0) {A};
+  \node[dot] at (4.0,0) {}; \node[anchor=west] at (4.0,0) {B};
+  \node[dot] at (1.4,0) {}; \node[anchor=south east,inner sep=1pt] at (1.4,0) {C};
+  \node[anchor=north] at (2.0,-1.25) {(a)};
+  \draw[-bookhead,thin line,cGrey] (4.6,0.3) -- (5.3,0.3);
+  % (b)
+  \begin{scope}[xshift=5.9cm]
+  \draw[circuit] (0,0) to[R,l_=$4$] (1.4,0) to[R,l_=$2$] (2.8,0);
+  \draw[circuit] (0,0) -- (0,1.5) to[R,l=$3$] (2.8,1.5) -- (2.8,0);
+  \node[dot] at (0,0) {}; \node[anchor=east] at (0,0) {A};
+  \node[dot] at (2.8,0) {}; \node[anchor=west] at (2.8,0) {B};
+  \node[anchor=north] at (1.4,-1.25) {(b)};
+  \node[anchor=north,font=\footnotesize,align=center] at (1.4,-0.5) {$1+2=3$;\ \ $6\parallel3=2$};
+  \end{scope}
+  \draw[-bookhead,thin line,cGrey] (9.3,0.3) -- (10.0,0.3);
+  % (c)
+  \begin{scope}[xshift=10.6cm]
+  \draw[circuit] (0,0.75) to[R,l=$2$] (1.6,0.75);
+  \node[dot] at (0,0.75) {}; \node[anchor=east] at (0,0.75) {A};
+  \node[dot] at (1.6,0.75) {}; \node[anchor=west] at (1.6,0.75) {B};
+  \node[anchor=north] at (0.8,-1.25) {(c)};
+  \node[anchor=north,font=\footnotesize,align=center] at (0.8,-0.1) {$4+2=6$;\\$6\parallel3=2$};
+  \end{scope}
+\end{tikzpicture}

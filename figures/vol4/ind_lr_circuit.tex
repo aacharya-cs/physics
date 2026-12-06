@@ -1,0 +1,17 @@
+% ind_lr_circuit: the LR circuit with a two-way switch (Vol IV Ch 11, fig:ind-lr-circuit)
+% Switch at a: the cell drives current through R and L (growth).  Switch at b: the cell
+% is cut out and R and L form a closed loop (decay).  A make-before-break switch is
+% assumed, so the inductor's current is never interrupted.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,l=$\emf$] (0,2) -- (1.2,2);
+  \draw[circuit] (1.2,0.9) -- (1.2,0);
+  \draw[circuit] (2.0,2) -- (2.3,2) to[R,l=$R$] (4.4,2) to[L,l=$L$] (4.4,0) -- (0,0);
+  \fill[cInk] (1.2,2) circle[radius=0.055] node[above left,inner sep=1pt] {$a$};
+  \fill[cInk] (1.2,0.9) circle[radius=0.055] node[left] {$b$};
+  \fill[cInk] (2.0,2) circle[radius=0.055];
+  \draw[circuit] (2.0,2) -- (1.26,2.18);
+  \draw[circuit,cGrey,dash pattern=on 2pt off 1.5pt] (2.0,2) -- (1.25,0.98);
+  \draw[current arrow] (2.5,0) -- (1.6,0);
+  \node[cPrim,anchor=north] at (2.05,-0.05) {$I$};
+  \node[anchor=south west] at (2.0,2.05) {S};
+\end{tikzpicture}

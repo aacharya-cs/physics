@@ -1,0 +1,27 @@
+% mm_tangent: the tangent galvanometer, top view (Vol IV Ch 10, fig:mm-tangent)
+% The coil (N turns, radius R) stands vertically in the magnetic meridian, so its field at
+% the centre, B = mu0 N I/(2R), is horizontal and perpendicular to B_H.  A small compass
+% needle at the centre settles along the resultant, at theta from the meridian:
+% tan(theta) = B/B_H.  Drawn with B = 0.8 B_H, so theta = atan(0.8) = 38.7 deg.
+\begin{tikzpicture}
+  % coil seen edge-on: a thick line along the meridian
+  \draw[cPrim,line cap=round,construction] (0,-1.7) -- (0,1.7);
+  \fill[cPrim!15] (-0.06,-1.7) rectangle (0.06,1.7);
+  \draw[cPrim,thin line] (-0.06,-1.7) rectangle (0.06,1.7);
+  \node[anchor=north,align=center,font=\footnotesize] at (0,-1.75) {coil, edge-on, in the\\magnetic meridian};
+  % fields at the centre
+  \draw[bfield] (0,0) -- (0,1.5) node[anchor=south east] {$\B_H$};
+  \draw[bfield] (0,0) -- (1.2,0) node[anchor=north] {$\B_{\text{coil}}$};
+  \draw[parallelogram] (1.2,0) -- (1.2,1.5) -- (0,1.5);
+  \draw[bfield,resultant] (0,0) -- (1.2,1.5) node[anchor=south west] {$\B_{\text{net}}$};
+  % needle along the resultant
+  \begin{scope}[rotate={-38.66}]
+    \fill[north pole] (-0.1,0) -- (0,0.7) -- (0.1,0) -- cycle;
+    \fill[south pole] (-0.1,0) -- (0,-0.7) -- (0.1,0) -- cycle;
+    \draw[thin line] (0,0.7) -- (0.1,0) -- (0,-0.7) -- (-0.1,0) -- cycle;
+  \end{scope}
+  \draw[angle arc] (0,0.95) arc[start angle=90,end angle={90-38.66},radius=0.95];
+  \node at ({1.15*sin(19)},{1.15*cos(19)}) {$\theta$};
+  \node[point mass] at (0,0) {};
+  \draw[-smallhead,thin line] (-1.4,0.8) -- (-1.4,1.4) node[anchor=south] {N};
+\end{tikzpicture}

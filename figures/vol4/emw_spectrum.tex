@@ -1,0 +1,61 @@
+% emw_spectrum: the electromagnetic spectrum on a logarithmic scale (Vol IV Ch 13, fig:emw-spectrum)
+% Position along the bar: x = 0.78 (3 - log10(lambda/m)) cm, so wavelength falls (and
+% frequency rises) to the right; one decade = 0.78 cm.  Frequencies on the top scale are
+% f = c/lambda with c = 3.0e8 m/s, so log10 f = 8.477 - log10 lambda.
+% Band edges (log10 lambda): radio > -1; microwave -1 to -3; infrared -3 to -6.155 (700 nm);
+% visible -6.155 to -6.398 (400 nm); ultraviolet -6.398 to -9; X-rays -9 to -12;
+% gamma rays below about -11 (the X-ray and gamma ranges overlap: they are named by their
+% source, atomic electrons or nuclei, not by wavelength).  The visible band is expanded below
+% (700 nm on the left, as in the bar), coloured approximately with the palette.
+\begin{tikzpicture}
+  \def\u{0.78}
+  \pgfmathsetmacro{\xir}{\u*(3+6.155)}
+  \pgfmathsetmacro{\xuv}{\u*(3+6.398)}
+  % bands
+  \fill[cSteel!30] (0,0) rectangle ({\u*4},0.7);
+  \fill[cTeal!30] ({\u*4},0) rectangle ({\u*6},0.7);
+  \fill[cCrim!22] ({\u*6},0) rectangle (\xir,0.7);
+  \fill[cAmber!80] (\xir,0) rectangle (\xuv,0.7);
+  \fill[cPlum!25] (\xuv,0) rectangle ({\u*12},0.7);
+  \fill[cPrim!22] ({\u*12},0) rectangle ({\u*15},0.7);
+  \fill[cGrey!55] ({\u*15},0) rectangle ({\u*16},0.7);
+  \fill[cGrey!55] ({\u*14},0.35) rectangle ({\u*15},0.7);
+  \draw[outline] (0,0) rectangle ({\u*16},0.7);
+  \node[font=\footnotesize] at ({\u*2},0.35) {radio};
+  \node[font=\footnotesize] at ({\u*5},0.35) {microwave};
+  \node[font=\footnotesize] at ({\u*7.6},0.35) {infrared};
+  \node[font=\footnotesize] at ({\u*10.7},0.35) {ultraviolet};
+  \node[font=\footnotesize] at ({\u*13.2},0.17) {X-rays};
+  \node[font=\footnotesize,align=center] at ({\u*15.5},0.35) {$\gamma$};
+  % wavelength scale (bottom)
+  \foreach \L/\lab in {3/{1 km},0/{1 m},-3/{1 mm},-6/{1 \si{\micro m}},-9/{1 nm},-12/{1 pm}}{
+    \draw[thin line] ({\u*(3-\L)},0) -- ({\u*(3-\L)},-0.12);
+    \node[anchor=north,font=\footnotesize] at ({\u*(3-\L)},-0.12) {\lab};
+  }
+  \node[anchor=north east,font=\footnotesize] at ({\u*16},-0.5) {wavelength $\lambda$};
+  % frequency scale (top)
+  \foreach \F/\lab in {6/{1 MHz},9/{1 GHz},12/{1 THz},15/{$10^{15}$ Hz},18/{$10^{18}$ Hz},21/{$10^{21}$ Hz}}{
+    \pgfmathsetmacro{\xf}{\u*(3-(8.477-\F))}
+    \draw[thin line] (\xf,0.7) -- (\xf,0.82);
+    \node[anchor=south,font=\footnotesize] at (\xf,0.82) {\lab};
+  }
+  \node[anchor=south west,font=\footnotesize] at (0,1.25) {frequency $f$};
+  % expanded visible band
+  \begin{scope}[shift={(4.6,-2.3)}]
+    \fill[cCrim!70] (0,0) rectangle (1.07,0.5);
+    \fill[cAcc!80] (1.07,0) rectangle (1.6,0.5);
+    \fill[cAmber!90] (1.6,0) rectangle (1.95,0.5);
+    \fill[cFor!65] (1.95,0) rectangle (3.29,0.5);
+    \fill[cPrim!70] (3.29,0) rectangle (4.11,0.5);
+    \fill[cPlum!70] (4.11,0) rectangle (5.0,0.5);
+    \draw[outline] (0,0) rectangle (5.0,0.5);
+    \foreach \w in {700,600,500,400}{
+      \pgfmathsetmacro{\xw}{(700-\w)/60}
+      \draw[thin line] (\xw,0) -- (\xw,-0.1);
+      \node[anchor=north,font=\footnotesize] at (\xw,-0.1) {\w\,nm};
+    }
+    \node[anchor=west,font=\footnotesize] at (5.1,0.25) {visible light};
+  \end{scope}
+  \draw[guide] (\xir,0) -- (4.6,-1.8);
+  \draw[guide] (\xuv,0) -- (9.6,-1.8);
+\end{tikzpicture}

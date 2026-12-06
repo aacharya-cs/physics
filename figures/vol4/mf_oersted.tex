@@ -1,0 +1,37 @@
+% mf_oersted: Oersted's experiment seen from above (Ch 8, fig:mf-oersted)
+% North is up the page.  A straight wire runs north-south a little ABOVE a
+% compass needle.  (a) No current: the needle points north along the wire.
+% (b) Current northwards: the wire's field below it points west (field of a
+% straight wire circles it by the right-hand grip rule: current along +y,
+% point below the wire, B along y x (-z) = -x, west), so the needle's north
+% end swings west, settling between north and west where the wire's field
+% and the Earth's horizontal field combine.  Needle: N half pale crimson,
+% S half pale primary (north pole / south pole styles).
+\begin{tikzpicture}
+  \tikzset{needle/.pic={
+      \fill[cCrim!28,draw=cInk,thin line] (0,0) -- (0.17,0) -- (0,0.95) -- (-0.17,0) -- cycle;
+      \fill[cPrim!22,draw=cInk,thin line] (0,0) -- (0.17,0) -- (0,-0.95) -- (-0.17,0) -- cycle;
+      \fill[cInk] (0,0) circle[radius=0.04];}}
+  \foreach \px/\ang/\lab/\cur in {0/0/{(a) no current}/0, 5.2/38/{(b) current northwards}/1}{
+    \begin{scope}[shift={(\px,0)}]
+      % compass card
+      \draw[cSteel,thin line,fill=white] (0,0) circle[radius=1.2];
+      \foreach \t/\c in {0/E,180/W}
+        \node[cSteel,font=\footnotesize] at (\t:1.45) {\c};
+      \node[cSteel,font=\footnotesize] at (-0.32,1.38) {N};
+      \node[cSteel,font=\footnotesize] at (-0.32,-1.38) {S};
+      \pic[rotate=\ang] at (0,0) {needle};
+      % the wire, above the needle (drawn over it, semi-transparent)
+      \fill[cGrey,opacity=0.4] (-0.07,-1.9) rectangle (0.07,1.9);
+      \draw[cInk,thin line] (-0.07,-1.9) -- (-0.07,1.9) (0.07,-1.9) -- (0.07,1.9);
+      \node[anchor=north,align=center] at (0,-2.05) {\lab};
+    \end{scope}}
+  % current arrow on the wire of panel (b)
+  \draw[current] (5.45,-1.75) -- (5.45,-0.75) node[midway,right,cPrim] {$I$};
+  % the deflection
+  \draw[angle arc,-smallhead] (5.2,1.0) arc[start angle=90,end angle=128,radius=1.0];
+  \node[anchor=east,align=right,font=\footnotesize] at (3.85,1.55) {north end\\ swings west};
+  \draw[leader] (3.9,1.4) -- (4.55,0.95);
+  % label the wire
+  \node[anchor=west,font=\footnotesize,align=left] at (0.25,1.75) {wire above\\ the needle};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% wav_transverse: a transverse wave on a string (Vol V Ch 4, fig:wav-transverse)
+% y = 0.6 sin(2 pi x / 4) cm on 0 <= x <= 10 cm, travelling to the right.  Particles every
+% 0.5 cm; particle velocity v_p = -v dy/dx (scaled 0.22 cm per unit of -dy/dx * lambda/2pi),
+% drawn as forest arrows on four particles.  Crest at x = 1, 5, 9; trough at 3, 7.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[guide] (-0.2,0) -- (10.2,0);
+  \draw[cPrim,curve,domain=0:10,samples=200,smooth] plot (\x,{0.6*sin(90*\x)});
+  \foreach \x in {0,0.5,...,10}{\node[dot,cInk] at (\x,{0.6*sin(90*\x)}) {};}
+  % particle velocities: v_p proportional to -cos(90 x)
+  \foreach \x in {2,4,6,8}{
+    \pgfmathsetmacro\vy{-0.55*cos(90*\x)}
+    \draw[velocity] (\x+0.14,{0.6*sin(90*\x)}) -- ++(0,\vy);}
+  \draw[cInk,thin line,<->,>=smallhead] (5,0.85) -- (5,1.35);
+  \node[anchor=west,font=\footnotesize] at (5.1,1.1) {each particle moves only up and down};
+  \node[anchor=south] at (1,0.65) {crest};
+  \node[anchor=north] at (3,-0.65) {trough};
+  \draw[cSteel,-bookhead,construction] (10.5,0) -- (11.6,0) node[anchor=south,pos=0.5,font=\footnotesize] {wave};
+  \node[cFor,anchor=north,font=\footnotesize] at (6.3,-0.75) {particle velocities};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% pot_sphere_VE: potential and field of a uniformly charged solid sphere (Vol IV Ch 4, fig:pot-sphereVE)
+% r in units of R; V in units Q/(4 pi eps0 R), E in units Q/(4 pi eps0 R^2).
+% Inside V = (3 - r^2)/2 (a parabola, 1.5 at the centre, 1 at the surface), outside 1/r; E = r inside, 1/r^2 outside.
+% V is smooth at r = R (no surface charge), and its slope there, -1, is minus E(R).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=0.7cm},
+    bookplot, width=6.6cm, height=3.6cm, xmin=0, xmax=3.3,
+    xtick={1}, xticklabels={$R$},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+    xlabel style={at={(axis description cs:1,0)},anchor=north west}]
+\nextgroupplot[ymin=0, ymax=1.95, ylabel={$V$}, ytick={1},yticklabels={$V_R$}]
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1);
+  \addplot[cPlum,domain=0:1] {(3-x^2)/2};
+  \addplot[cPlum,domain=1:3.25] {1/x};
+  \node[cPlum,anchor=south west,font=\footnotesize] at (axis cs:0.02,1.52) {$\tfrac32V_R$ at the centre};
+  \node[cPlum,anchor=west,font=\footnotesize] at (axis cs:1.8,0.75) {$V\propto1/r$};
+\nextgroupplot[ymin=0, ymax=1.3, ylabel={$E$}, xlabel={$r$}, ytick={1},yticklabels={$E_R$}]
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1);
+  \addplot[cAcc,domain=0:1,samples=2] {x};
+  \addplot[cAcc,domain=1:3.25] {1/x^2};
+  \node[cAcc,anchor=west,font=\footnotesize] at (axis cs:0.5,0.25) {$E\propto r$};
+  \node[cAcc,anchor=west,font=\footnotesize] at (axis cs:1.6,0.6) {$E\propto1/r^2$};
+\end{groupplot}
+\end{tikzpicture}

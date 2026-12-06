@@ -1,0 +1,37 @@
+% sys_pendulum: the simple pendulum and the resolution of its weight (Vol V Ch 2, fig:sys-pendulum)
+% String length l = 3.4 cm, drawn at angle theta = 28 deg (at a turning point, where v = 0
+% and the tension equals mg cos(theta)).  Weight mg = 1.5 cm, straight down.
+% Unit vector along the string (pivot to bob) u = (sin th, -cos th); tangent towards
+% larger theta t = (cos th, sin th).  Components: mg cos th along u (1.324 cm),
+% mg sin th along -t (0.704 cm), pointing back towards the lowest point.  Tension F_T
+% = mg cos th along -u.  Arc displacement x = l theta: the solid part of the dashed path.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\l{3.4}\def\th{28}\def\W{1.5}
+  \coordinate (P) at (0,0);
+  \coordinate (B) at ({\l*sin(\th)},{-\l*cos(\th)});
+  % support
+  \path[ground,draw=none] (-1.0,0) rectangle (1.0,0.16);
+  \draw[outline] (-1.0,0) -- (1.0,0);
+  % the path of the bob and the vertical
+  \draw[orbitpath] ({\l*sin(-\th)},{-\l*cos(-\th)}) arc[start angle={-90-\th},end angle={-90+\th},radius=\l];
+  \draw[guide] (P) -- (0,{-\l-0.35});
+  % arc displacement x along the path (from the lowest point to the bob)
+  \draw[construction,cInk] (0,-\l) arc[start angle=-90,end angle={-90+\th},radius=\l];
+  \node[anchor=north] at ({(\l+0.12)*sin(\th*0.42)},{-(\l+0.12)*cos(\th*0.42)}) {$x=\ell\theta$};
+  % string and angle
+  \draw[cInk,thin line] (P) -- (B);
+  \node[anchor=east] at ($(P)!0.55!(B)$) {$\ell$};
+  \draw[angle arc] (0,-0.9) arc[start angle=-90,end angle={-90+\th},radius=0.9];
+  \node at ({1.15*sin(\th/2)},{-1.15*cos(\th/2)}) {$\theta$};
+  % forces at the bob
+  \draw[guide] ($(B)+(0,-\W)$) -- ($(B)+({\W*cos(\th)*sin(\th)},{-\W*cos(\th)*cos(\th)})$);
+  \draw[guide] ($(B)+(0,-\W)$) -- ($(B)+({-\W*sin(\th)*cos(\th)},{-\W*sin(\th)*sin(\th)})$);
+  \draw[force] (B) -- ++(0,-\W) node[anchor=north] {$mg$};
+  \draw[force,component] (B) -- ++({\W*cos(\th)*sin(\th)},{-\W*cos(\th)*cos(\th)})
+    node[anchor=west,inner sep=2pt] {$mg\cos\theta$};
+  \draw[force,component] (B) -- ++({-\W*sin(\th)*cos(\th)},{-\W*sin(\th)*sin(\th)})
+    node[anchor=south east,inner sep=1pt] {$mg\sin\theta$};
+  \draw[force] (B) -- ($(B)!{\W*cos(\th)/\l}!(P)$) node[anchor=west,inner sep=3pt] {$F_T$};
+  \pic at (B) {particle};
+  \node[note,anchor=west,align=left] at (2.3,-0.9) {$F_T$ balances $mg\cos\theta$;\\ only $mg\sin\theta$ restores};
+\end{tikzpicture}

@@ -1,0 +1,1314 @@
+\partdivider{C}{Magnetism}{Moving charges push on other moving charges: the magnetic field is defined by the force it exerts on a moving charge, it is produced by currents, and the magnetism of matter is the same physics at the scale of atoms.}{\chref{ch:magforce} The Magnetic Force\\[1.2mm]
+\chref{ch:magsources} Magnetic Fields of Currents\\[1.2mm]
+\chref{ch:magmatter} Magnetism and Matter}
+
+\ncertchapter{8}{The Magnetic Force}\chlabel{ch:magforce}
+
+In the spring of 1820 Hans Christian Oersted, lecturing in Copenhagen, placed a compass needle under a wire
+and closed a circuit. The needle swung round. For two thousand years magnetism had been a property of
+lodestones and compass needles, and electricity a matter of rubbed amber, sparks and, more recently,
+batteries; nobody had found a link between them. Oersted's needle showed that an electric \emph{current}
+pushes on a magnet. Within weeks of hearing the news, Amp\`ere in Paris had shown the converse that matters most for this chapter:
+two wires carrying currents push on each other, with no magnet anywhere. Magnetism, it turned out, is what
+electric charges do to one another when they \emph{move}.
+
+\begin{motivbox}{What this chapter does}
+Part~A of this volume built the electric field $\vE$ from the force $q\vE$ on a charge at rest, and Part~B
+set charges flowing in circuits. This chapter adds the second field of electromagnetism. It defines the
+magnetic field $\B$ by the force it exerts on a moving charge, $\vF=q\vv\ex\B$, a force that is
+perpendicular to the velocity. That one fact explains everything that follows: why a charged particle in a
+uniform field goes round a circle at a rate that does not depend on its speed (the circular motion of
+\chref{ch:circkin} and \chref{ch:circdyn}), how a velocity selector, a mass spectrometer and a cyclotron work,
+why a wire carrying a current is pushed sideways, and why a current loop feels a torque (the torque of
+\chref{ch:rotation}). The torque drives electric motors and the moving-coil galvanometer, the instrument
+inside the ammeters and voltmeters that \chref{ch:circuits} treated as black boxes. The cross product of
+\chref{ch:toolkit} (Section~\ref{sec:vecalg}) is the essential mathematical tool; it is worth rereading
+before starting. Where the field $\B$ comes from (currents) is the subject of \chref{ch:magsources}.
+\end{motivbox}
+
+The limits are stated at the start. Fields will be steady and, unless said otherwise, uniform. Speeds
+will be small compared with the speed of light, so that the momentum of a particle is $m\vv$; the
+section on the cyclotron shows what goes wrong when this fails. Gravity on electrons and ions will be
+neglected, and the first worked example shows why that is safe.
+
+\section{Oersted's Discovery and the Idea of a Magnetic Field}\label{sec:oersted}
+
+Figure~\ref{fig:mf-oersted} shows Oersted's experiment from above. A straight wire runs north--south a
+little above a compass. With no current, the needle points north along the wire. When a current flows
+northwards, the north end of the needle swings towards the west; reverse the current and it swings east;
+move the wire below the needle and the swing reverses again. The push is not along the wire, and not
+towards or away from it: it is \emph{across}. This sideways character is the signature of every magnetic
+force in this chapter.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_oersted}
+\figcaption{fig:mf-oersted}{Oersted's experiment seen from above, with north up the page. (a) With no
+current the needle lies along the wire. (b) A current flowing north in a wire just above the needle swings
+its north end towards the west. The needle settles between north and west, where the wire's field and the
+Earth's field combine. The push is sideways to the wire, a first sign that magnetic forces act across.}
+\end{figure}
+
+Oersted's needle is itself a magnet, and a magnet is a complicated object (\chref{ch:magmatter} shows that
+it is a vast number of atomic current loops). To define a field cleanly one needs a simpler probe, just as
+the electric field of \chref{ch:efield} was defined with a small test charge. The probe for magnetism
+turns out to be a test charge that is \emph{moving}. A beam of electrons in an evacuated tube, the tool of
+J.\,J.~Thomson and of every old television, bends near a magnet; a stationary charge beside the same magnet
+feels nothing at all. So the strategy is the one already used twice in this book, for gravity in
+\chref{ch:gravitation} and for electricity in \chref{ch:efield}: describe the influence of the magnet (or of
+a current) by a \emph{field} that fills space, and define that field by the force it exerts on a probe.
+
+\section{The Force on a Moving Charge}\label{sec:lorentz}
+
+\subsection{What experiment shows}
+
+Suppose that at some point near a magnet the electric field has been removed (or measured and subtracted)
+and a small test charge $q$ is fired through the point with velocity $\vv$ in various directions and at
+various speeds. Careful measurement of the force $\vF$ on it gives five facts.
+\begin{enumerate}[label=\arabic*.,itemsep=1pt]
+\item $\vF$ is proportional to $q$, and reverses when the sign of $q$ is reversed.
+\item $\vF$ is zero if the charge is at rest, and proportional to the speed $v$ for a fixed direction of
+      motion.
+\item There is one line through the point along which the charge can move without any force at all.
+\item For any other direction, making an angle $\theta$ with that line, the size of the force is
+      proportional to $\sin\theta$: largest for motion across the line, zero along it.
+\item The force is always perpendicular both to $\vv$ and to that special line.
+\end{enumerate}
+The special line is the direction of the magnetic field at the point. Facts 2, 4 and 5 together describe
+a cross product: a vector of size $vB\sin\theta$ perpendicular to both $\vv$ and the field direction, which
+is exactly what $\vv\ex\B$ is (\chref{ch:toolkit}, Section~\ref{sec:vecalg}).
+
+\begin{defbox}{Magnetic field}
+The \emph{magnetic field} $\B$ at a point is the vector for which a charge $q$ passing through the point
+with velocity $\vv$ experiences the force
+\[
+\vF=q\,\vv\ex\B,\qquad F=qvB\sin\theta,
+\]
+where $\theta$ is the angle between $\vv$ and $\B$. The direction of $\B$ is along the force-free line of
+fact~3, with the sense chosen so that the force on a positive charge is along $\vv\ex\B$; this is the
+direction in which the north end of a small compass needle points. The size is $B=F_{\max}/(qv)$, the force
+per unit charge per unit speed for motion perpendicular to the field. $\B$ is a vector field, defined
+at every point, and is independent of the probe used to measure it.
+\end{defbox}
+
+\textbf{Units.} From $B=F/(qv)$, the SI unit of magnetic field is the newton per (coulomb metre per second),
+named the \emph{tesla}:
+\[
+\SI{1}{\tesla}=\SI{1}{N.s.C^{-1}.m^{-1}}=\SI{1}{N.A^{-1}.m^{-1}}=\SI{1}{kg.s^{-2}.A^{-1}}.
+\]
+A tesla is a large field. An older unit, still common, is the \emph{gauss}: $\SI{1}{\gauss}=\SI{e-4}{\tesla}$.
+Table~\ref{tab:mf-fields} gives a sense of scale.
+
+\begin{tablebox}{Typical magnetic fields}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.55\linewidth}p{0.38\linewidth}@{}}\toprule
+Source & $B$ (tesla)\\\midrule
+Human brain, measured outside the skull & about $10^{-12}$\\
+Interstellar space in our galaxy & about $10^{-10}$\\
+Earth's surface & $(2.5\text{ to }6.5)\times10^{-5}$ (about \SI{0.5}{\gauss})\\
+Refrigerator magnet & about $5\times10^{-3}$\\
+Strong neodymium magnet, at its face & about $0.5$\\
+Hospital MRI scanner & $1.5$ to $3$\\
+Strongest steady laboratory fields & about $45$\\
+Surface of a neutron star & $10^{8}$ and more\\\bottomrule
+\end{tabular}\label{tab:mf-fields}
+\end{tablebox}
+
+\subsection{The right-hand rule}
+
+The direction of $\vv\ex\B$ is the one fact in this chapter that must become automatic.
+Figure~\ref{fig:mf-rhr} shows it in three dimensions. Place $\vv$ and $\B$ tail to tail; they define a
+plane. The force is perpendicular to that plane. To decide which of the two perpendicular directions, curl
+the fingers of the right hand from $\vv$ towards $\B$ through the smaller angle $\theta$ between them; the
+thumb points along $\vv\ex\B$. For a negative charge the force is the other way.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_rhr}
+\figcaption{fig:mf-rhr}{The force on a positive charge, $\vF=q\vv\ex\B$, drawn in perspective. $\vv$
+and $\B$ lie in the shaded plane; the force stands perpendicular to it, so it is perpendicular to both. Its
+size is $qvB\sin\theta$, largest when $\vv\perp\B$ and zero when $\vv$ is along $\B$.}
+\end{figure}
+
+Most problems are drawn on the flat page with $\B$ either in the page or perpendicular to it. A field
+\emph{into} the page is drawn as a grid of crosses (the tail feathers of a receding arrow), and a field
+\emph{out of} the page as dots (an approaching arrow tip). Figure~\ref{fig:mf-forcedirs} works through four
+cases; it is worth covering the forces and predicting each one.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_forcedirs}
+\figcaption{fig:mf-forcedirs}{Four cases of $\vF=q\vv\ex\B$ on the page. (a) A positive charge moving
+right in a field into the page is pushed up the page. (b) A negative charge with the same velocity is
+pushed down. (c) A positive charge moving up the page in a field out of the page is pushed to the right.
+(d) A charge moving along the field feels no magnetic force.}
+\end{figure}
+
+\begin{trapbox}{the magnetic force is not along the field}
+The electric force $q\vE$ points along the electric field, and it is tempting to draw the magnetic force
+along $\B$ too. It never is: it is perpendicular to $\B$ and to $\vv$. A charge moving \emph{along} a
+magnetic field feels no magnetic force at all, however strong the field. A second common slip is to forget
+to reverse the answer for a negative charge such as an electron.
+\end{trapbox}
+
+\begin{exbox}{Why gravity can be ignored}\label{ex:mf-gravity}
+An electron moves at \SI{2.0e7}{m/s} perpendicular to a field of \SI{0.50}{\milli\tesla} (a modest field,
+ten times the Earth's). Compare the magnetic force on it with its weight.
+
+\emph{Reasoning.} With $\theta=90^\circ$, $F=evB=(\num{1.6e-19})(\num{2.0e7})(\num{5.0e-4})=\SI{1.6e-15}{N}$.
+The weight is $m_eg=(\num{9.1e-31})(9.8)=\SI{8.9e-30}{N}$. The magnetic force is about $2\times10^{14}$ times
+larger. For electrons and ions in the fields of this chapter, gravity is utterly negligible, and it will not
+be mentioned again. (For a dust grain or a charged oil drop the comparison can go the other way.)
+\end{exbox}
+
+\begin{exbox}{A force from components}\label{ex:mf-components}
+A particle of charge $q=+\SI{2.0}{\micro\coulomb}$ moves with $\vv=(2.0\,\ihat+3.0\,\jhat)\times10^{4}\,\si{m/s}$
+through a field $\B=(0.50\,\ihat+0.20\,\khat)\,\si{\tesla}$. Find the force.
+
+\emph{Reasoning.} With several components the right-hand rule is clumsy, so use the determinant form of
+the cross product (\chref{ch:toolkit}, Section~\ref{sec:vecalg}):
+\[
+\vv\ex\B=10^{4}\begin{vmatrix}\ihat&\jhat&\khat\\2.0&3.0&0\\0.50&0&0.20\end{vmatrix}
+=10^{4}\big[(0.60-0)\,\ihat-(0.40-0)\,\jhat+(0-1.5)\,\khat\big]\,\si{T.m/s}.
+\]
+Multiplying by $q$: $\vF=(1.2\,\ihat-0.80\,\jhat-3.0\,\khat)\times10^{-2}\,\si{N}$, of size
+$\sqrt{1.2^2+0.80^2+3.0^2}\times10^{-2}=\SI{0.033}{N}$.
+\emph{Check.} $\vF\cdot\vv\propto(0.60)(2.0)+(-0.40)(3.0)=0$ and $\vF\cdot\B\propto(0.60)(0.50)+(-1.5)(0.20)=0$:
+the force is perpendicular to both, as it must be. This check catches most sign errors in a determinant.
+\end{exbox}
+
+\subsection{The Lorentz force}
+
+When both fields are present the forces simply add, because each field acts on the charge independently
+(the superposition principle of \chref{ch:charge} holds for magnetic forces too).
+
+\begin{keybox}{The Lorentz force}
+A charge $q$ moving with velocity $\vv$ through an electric field $\vE$ and a magnetic field $\B$
+experiences
+\[
+\vF=q\big(\vE+\vv\ex\B\big).
+\]
+This single law, together with Newton's second law, describes the motion of every charged particle in
+this volume.
+\end{keybox}
+
+\begin{remarkbox}{Moving relative to what?}
+The velocity in $q\vv\ex\B$ is measured in the observer's frame, so the split of a force into ``electric''
+and ``magnetic'' depends on who is watching. A charge at rest beside a current-carrying wire feels no
+magnetic force; an observer running past sees it move and so sees a magnetic force, yet both must agree
+on what happens. The resolution, found by Einstein in 1905, is that observers in relative motion also
+disagree about $\vE$, in exactly the way that keeps the total force consistent: electric and magnetic
+fields are two aspects of one electromagnetic field. That is special relativity, beyond this book; the
+practical rule here is to work in one frame, the laboratory's, throughout.
+\end{remarkbox}
+
+\subsection{The magnetic force does no work}
+
+Because $\vv\ex\B$ is perpendicular to $\vv$, the magnetic force has a remarkable property.
+
+\begin{derivbox}{No work, constant speed}
+The rate at which a force does work on a particle is $P=\vF\cdot\vv$ (\chref{ch:energy}). For the magnetic
+force,
+\[
+P=q(\vv\ex\B)\cdot\vv=0,
+\]
+because a cross product is perpendicular to each of its factors. So the magnetic force does no work, and
+by the work--energy theorem the kinetic energy $K=\tfrac12mv^2$, and hence the speed, cannot change while
+the magnetic force alone acts. The field changes only the \emph{direction} of the velocity.
+\end{derivbox}
+
+Three consequences recur throughout the chapter. A magnetic field can bend a beam but cannot speed it up
+or slow it down; a particle accelerator must use an electric field to add energy, and the cyclotron of
+Section~\ref{sec:cyclotron} is built on exactly this division of labour. A particle's speed on entering a
+field region is its speed on leaving it. And there is no ``magnetic potential energy'' for a single
+charge in a static field, unlike the electric potential energy of \chref{ch:potential}.
+
+\begin{trapbox}{``but magnets do work: they lift paper clips''}
+The statement is about the force $q\vv\ex\B$ on a moving point charge. When a magnetic field acts on a
+wire carrying a current, or on a magnetised clip, the energy comes from somewhere else: from the battery
+driving the current, or from the internal energy of the magnet's atomic currents. The magnetic force
+redirects energy without supplying it, much as the normal force of a smooth curved track turns a sliding
+block without doing work on it. \chref{ch:induction} shows how the battery pays for a motor's work.
+\end{trapbox}
+
+\section{Circular and Helical Motion in a Uniform Field}\label{sec:circular-motion-B}
+
+The simplest question one can ask about the new force is the first one asked of gravity: how does a
+particle move under it alone? In a uniform field the answer is strikingly clean, and it underlies the mass
+spectrometer, the cyclotron and the trapping of particles in the Earth's magnetic field.
+
+\subsection{Motion perpendicular to the field}
+
+Take a particle of mass $m$ and charge $q$ moving with velocity $\vv$ perpendicular to a uniform field
+$\B$. The force has constant size $qvB$ (the speed never changes) and is always perpendicular to the
+velocity. A force of constant size that always acts at right angles to the motion is exactly the centripetal
+force of uniform circular motion (\chref{ch:circkin}, \chref{ch:circdyn}). Figure~\ref{fig:mf-circle}
+shows the orbits.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_circle}
+\figcaption{fig:mf-circle}{Charges moving perpendicular to a uniform field into the page. At every point
+the force is perpendicular to the velocity and of constant size, so the path is a circle. A positive
+charge goes round anticlockwise; a negative charge clockwise. The field does no work, so the speed is the
+same all the way round.}
+\end{figure}
+
+\begin{derivbox}{Radius, period and angular frequency}
+Newton's second law for uniform circular motion, with the magnetic force supplying the centripetal force
+$mv^2/r$, gives (taking $q$ as the magnitude of the charge)
+\[
+qvB=\frac{mv^2}{r}\qquad\Longrightarrow\qquad r=\frac{mv}{qB}.
+\]
+The time for one revolution is the circumference divided by the speed,
+\[
+T=\frac{2\pi r}{v}=\frac{2\pi m}{qB},\qquad f=\frac1T=\frac{qB}{2\pi m},\qquad \omega=2\pi f=\frac{qB}{m}.
+\]
+The speed has cancelled from $T$, $f$ and $\omega$. \emph{Dimensions:} $qB$ has units
+$\si{C}\times\si{N.s.C^{-1}.m^{-1}}=\si{kg.s^{-1}}$, so $m/(qB)$ is a time and $mv/(qB)$ a length, as required.
+\end{derivbox}
+
+\begin{keybox}{A charge in a uniform magnetic field}
+A particle of mass $m$ and charge $q$ moving perpendicular to a uniform field $B$ moves on a circle of
+radius
+\[
+r=\frac{mv}{qB}=\frac{\sqrt{2mK}}{qB},
+\]
+with period and angular frequency (the \emph{cyclotron frequency})
+\[
+T=\frac{2\pi m}{qB},\qquad \omega=\frac{qB}{m},
+\]
+both \emph{independent of the speed}. If the particle was accelerated from rest through a potential
+difference $V$, then $K=qV$ and $r=\dfrac1B\sqrt{\dfrac{2mV}{q}}$.
+\end{keybox}
+
+\inwords{A faster particle swings round a bigger circle, in exact proportion, so it takes the same time to
+get round. The period depends only on the particle's charge-to-mass ratio $q/m$ and on the field.}
+
+The form $r=\sqrt{2mK}/(qB)$ follows from $mv=\sqrt{2mK}$ and is the useful one when energies are given.
+Two limiting cases check the radius formula: as $B\to0$ the radius grows without bound (no force, straight
+line), and as $v\to0$ it shrinks to zero (a charge at rest feels no magnetic force and stays put).
+
+\begin{exbox}{A proton in a laboratory magnet}\label{ex:mf-proton}
+A proton of kinetic energy \SI{1.0}{\MeV} moves perpendicular to a field of \SI{0.50}{\tesla}. Find its speed,
+the radius of its orbit and its frequency of revolution. Would an $\alpha$ particle and a deuteron of the
+same kinetic energy move on bigger or smaller circles?
+
+\emph{Reasoning.} $K=\SI{1.0e6}{eV}\times\SI{1.6e-19}{J/eV}=\SI{1.6e-13}{J}$, small beside the proton's rest
+energy of about \SI{938}{\MeV}, so non-relativistic formulas are fine.
+$v=\sqrt{2K/m}=\sqrt{2(\num{1.6e-13})/(\num{1.67e-27})}=\SI{1.38e7}{m/s}$, and
+\[
+r=\frac{mv}{eB}=\frac{(\num{1.67e-27})(\num{1.38e7})}{(\num{1.6e-19})(0.50)}=\SI{0.29}{m},\qquad
+f=\frac{eB}{2\pi m}=\SI{7.6}{\mega\hertz}.
+\]
+For the comparison use $r=\sqrt{2mK}/(qB)\propto\sqrt m/q$ at fixed $K$ and $B$. A deuteron ($2m_p$, charge
+$e$) has $r\propto\sqrt2$; an $\alpha$ particle ($4m_p$, charge $2e$) has $r\propto\sqrt4/2=1$. So the deuteron's
+circle is $\sqrt2$ times bigger, and the $\alpha$ particle's is the \emph{same} as the proton's. A
+magnetic field sorts particles by $\sqrt{m}/q$ at fixed energy, not by mass alone.
+\end{exbox}
+
+\begin{trapbox}{period independent of speed, not of the particle}
+``The period does not depend on the speed'' is often misremembered as ``the period is the same for every
+particle''. It depends on $q/m$: an electron goes round about \num{1836} times faster than a proton in the same
+field. And it is independent of speed only while $v\ll c$; Section~\ref{sec:cyclotron} shows the
+consequences when that fails.
+\end{trapbox}
+
+\subsection{Velocity at an angle to the field: the helix}
+
+If the velocity makes an angle $\alpha$ with $\B$, split it into a part along the field and a part across
+it, $v_\parallel=v\cos\alpha$ and $v_\perp=v\sin\alpha$. The cross product ignores $v_\parallel$
+(since $\vv_\parallel\ex\B=0$), so the motion along the field is uniform. The perpendicular part is turned
+round a circle exactly as before, with radius $r=mv_\perp/(qB)$ and the same period $T=2\pi m/(qB)$.
+Uniform drift along the axis plus uniform circling about it is a \emph{helix} (Figure~\ref{fig:mf-helix}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_helix}
+\figcaption{fig:mf-helix}{A positive charge whose velocity makes an angle $\alpha$ with a uniform field.
+The component $v_\parallel$ along $\B$ is untouched; the component $v_\perp$ is turned round a circle. The
+path is a helix of radius $r=mv_\perp/(qB)$ wound round a field line, advancing one pitch $h=v_\parallel T$
+per revolution. Near halves of each turn are solid, far halves dashed; the figure is drawn to scale for
+$\alpha=74^\circ$.}
+\end{figure}
+
+\begin{keybox}{Helical motion}
+For a velocity at angle $\alpha$ to a uniform field $B$, the path is a helix with
+\[
+r=\frac{mv\sin\alpha}{qB},\qquad T=\frac{2\pi m}{qB},\qquad
+\text{pitch } h=v_\parallel T=\frac{2\pi mv\cos\alpha}{qB}.
+\]
+The limits check the result: $\alpha=90^\circ$ gives a circle (zero pitch), $\alpha=0$ a straight line along
+the field (zero radius).
+\end{keybox}
+
+\begin{exbox}{An electron spiralling round a field line}\label{ex:mf-helix}
+An electron moving at \SI{3.0e6}{m/s} enters a uniform field of \SI{1.0}{\milli\tesla} at $60^\circ$ to the
+field. Find the radius and pitch of its helix.
+
+\emph{Reasoning.} Only $v_\perp=v\sin60^\circ=\SI{2.6e6}{m/s}$ enters the radius:
+\[
+r=\frac{m_ev_\perp}{eB}=\frac{(\num{9.1e-31})(\num{2.6e6})}{(\num{1.6e-19})(\num{1.0e-3})}=\SI{1.5}{cm}.
+\]
+The period uses neither component: $T=2\pi m_e/(eB)=\SI{3.6e-8}{s}$. In that time the electron advances
+$h=v\cos60^\circ\times T=(\num{1.5e6})(\num{3.6e-8})=\SI{5.4}{cm}$ along the field. Notice that the pitch is
+more than three times the radius: $h/r=2\pi v_\parallel/v_\perp=2\pi\cot60^\circ=3.6$. Even at $60^\circ$ to the field
+the helix is drawn out, not tightly coiled; only for angles close to $90^\circ$ is it a tight coil.
+\end{exbox}
+
+\begin{remarkbox}{Auroras and radiation belts}
+Charged particles from the Sun that reach the Earth spiral along the Earth's field lines. Where the lines
+crowd together near the poles the field grows stronger, and a spiralling particle is pushed back (the
+reason needs a non-uniform field and is beyond this chapter). Particles bounce between the polar regions,
+trapped in the Van Allen radiation belts, and those that reach the upper atmosphere near the poles make it
+glow: the aurora.
+\end{remarkbox}
+
+\subsection{Entering a region of field}
+
+In devices, the field usually fills only a limited region, and a particle enters it, turns part of a
+circle and leaves in a new direction. Figure~\ref{fig:mf-region} shows a positive charge entering
+perpendicular to the edge of a strip of field of width $d$. Inside the strip it moves on a circle of
+radius $r=mv/(qB)$ whose centre $C$ lies on the entry edge.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_region}
+\figcaption{fig:mf-region}{A positive charge crossing a strip of uniform field (into the page) of width
+$d<r$. It follows an arc of a circle centred at $C$ on the entry edge and leaves deflected through the angle
+$\theta$, with $\sin\theta=d/r$. The angle the velocity turns through equals the angle swept at the centre,
+because the velocity stays perpendicular to the radius. Its speed on leaving equals its speed on entering.}
+\end{figure}
+
+The geometry gives the result. The velocity is always perpendicular to the radius, so the angle the
+velocity turns through equals the angle the radius sweeps at $C$. In the triangle formed by $C$, the exit
+point and the foot of the perpendicular from the exit point to $C$'s line, the side opposite $\theta$ is
+$d$ and the hypotenuse is $r$. Hence
+\[
+\sin\theta=\frac dr=\frac{qBd}{mv}\qquad(d<r),\qquad t_{\text{field}}=\frac{\theta}{\omega}=\frac{\theta m}{qB}.
+\]
+If $d\ge r$ the particle never reaches the far edge: it turns through a half circle and leaves through the
+entry edge, travelling backwards, a distance $2r$ from where it entered, after a time $T/2=\pi m/(qB)$.
+
+\begin{exbox}{Bending a proton beam}\label{ex:mf-strip}
+Protons moving at \SI{2.0e6}{m/s} enter a strip of uniform field \SI{0.10}{\tesla} and \SI{10}{cm} wide,
+perpendicular to its edge. Through what angle are they deflected, and for how long are they in the field?
+What field would turn them back?
+
+\emph{Reasoning.} $r=m_pv/(eB)=(\num{1.67e-27})(\num{2.0e6})/[(\num{1.6e-19})(0.10)]=\SI{0.209}{m}$. This
+exceeds $d=\SI{0.10}{m}$, so the protons get through, deflected by $\theta=\sin^{-1}(0.10/0.209)=28.6^\circ$, or
+\SI{0.50}{rad}. With $\omega=eB/m_p=\SI{9.6e6}{rad/s}$, the time is $\theta/\omega=\SI{5.2e-8}{s}$.
+They are turned back if $r\le d$, that is, $B\ge m_pv/(ed)=\SI{0.21}{\tesla}$. Doubling the field roughly does
+it, which shows how sharply the outcome changes near $r=d$.
+\end{exbox}
+
+\begin{remarkbox}{The mass spectrometer}\label{rem:mf-spectrometer}
+Figure~\ref{fig:mf-spectrometer} shows the idea of the magnetic mass spectrometer, developed by
+F.\,W.~Aston and A.\,J.~Dempster around 1919. Ions of charge $q$ are accelerated from rest through a potential
+difference $V$, enter a uniform field, and land after a half circle at a distance
+$2r=(2/B)\sqrt{2mV/q}$ from the entry slit. Ions of different mass land at different places, so a single
+photograph (today, an electronic detector) sorts a sample by mass. Singly charged chlorine ions accelerated
+through \SI{1000}{V} in a field of \SI{0.20}{\tesla} give $2r=\SI{26.9}{cm}$ for chlorine-35 and \SI{27.7}{cm} for
+chlorine-37, a separation of nearly \SI{8}{mm}: this is how isotopes were discovered and their masses
+measured to the precision that \chref{ch:nucleus} relies on. A velocity selector (the next section) is
+often placed before the field, so that all the ions enter at the same speed.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_spectrometer}
+\figcaption{fig:mf-spectrometer}{A magnetic mass spectrometer. Ions accelerated through $V$ enter a field
+into the page moving up the page; the force $q\vv\ex\B$ bends them to the left on semicircles. The heavier
+ion lands farther away, at $2r\propto\sqrt m$. The separation is exaggerated here.}
+\end{figure}
+
+\textbf{Where the model stops working.} The circle and the helix assume a field that is uniform over the
+whole orbit; in a non-uniform field the radius changes along the path and the guiding centre drifts. They
+assume $v\ll c$. And an accelerated charge radiates electromagnetic waves (\chref{ch:emwaves}), losing
+energy; for ions and slow electrons in laboratory fields this loss is utterly negligible, but for electrons
+near the speed of light in a synchrotron it is the main design limit.
+
+\section{Crossed Electric and Magnetic Fields}\label{sec:crossed-fields}
+
+A magnetic field alone sorts particles by momentum per charge, $mv/q$. Adding an electric field
+perpendicular to both the beam and $\B$ gives a much sharper tool: a filter that passes particles of one
+\emph{speed} only, whatever their mass or charge.
+
+\subsection{The velocity selector}
+
+In Figure~\ref{fig:mf-selector}, parallel plates make a uniform field $\vE$ pointing down, and a magnetic
+field $\B$ points into the page. A positive ion moving to the right feels an electric force $qE$ down
+(along $\vE$, as in \chref{ch:efield}) and a magnetic force $qvB$ up (by the right-hand rule, as in
+Figure~\ref{fig:mf-forcedirs}a). The two are opposite, and they balance when
+\[
+qE=qvB\qquad\Longrightarrow\qquad v=\frac EB .
+\]
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_selector}
+\figcaption{fig:mf-selector}{The velocity selector. The electric force $qE$ (down) and the magnetic force
+$qvB$ (up) on a positive ion moving right are opposite; they cancel for $v=E/B$, and only those ions pass
+straight through to the exit slit. Faster ions bend towards the magnetic force, slower ones towards the
+electric force. For a negative ion both forces reverse, and the same speed passes.}
+\end{figure}
+
+\begin{keybox}{Velocity selector}
+In perpendicular fields $\vE$ and $\B$, with the beam perpendicular to both and the forces opposed,
+particles of speed
+\[
+v=\frac EB
+\]
+pass undeflected, whatever their charge (sign or size) and mass. Faster particles are deflected towards the
+side of the magnetic force, slower ones towards the electric force.
+\end{keybox}
+
+The independence of charge and mass is the point: $q$ cancels between $qE$ and $qvB$, and $m$ never
+entered because there is no acceleration. A negative ion has both forces reversed, so it too passes at
+$v=E/B$. The selector is inside every mass spectrometer that needs ions of known speed.
+
+\begin{trapbox}{the selector is one-way}
+A selector passes speed $E/B$ only in one direction of travel. Fire the same particle through from the
+other end: the magnetic force reverses with $\vv$, but the electric force does not, so the two now act the
+same way and the particle is deflected with force $2qE$. And the selector selects \emph{speed}, not
+momentum or kinetic energy: two ions of different mass leaving it have the same $v$ but different $mv$.
+\end{trapbox}
+
+\subsection{Thomson's measurement of \texorpdfstring{$e/m$}{e/m}}
+
+In 1897 J.\,J.~Thomson used crossed fields to show that cathode rays are streams of identical particles,
+much lighter than atoms: the discovery of the electron. Electrons from a hot cathode are accelerated
+through a potential difference $V$, so that $\tfrac12mv^2=eV$. They then pass between plates where $\vE$ and
+$\B$ are adjusted until the beam is undeflected, giving $v=E/B$. Eliminating $v$,
+\[
+\frac em=\frac{v^2}{2V}=\frac{E^2}{2VB^2}.
+\]
+Every quantity on the right is measured on laboratory meters. Thomson found the same value whatever the
+cathode metal or the gas in the tube, and a value about two thousand times larger than for the lightest ion
+known (hydrogen), which, if the charges were comparable, meant a particle about two thousand times lighter.
+
+\begin{exbox}{Thomson's experiment with modern numbers}\label{ex:mf-thomson}
+Electrons accelerated through \SI{500}{V} pass undeflected between plates \SI{1.0}{cm} apart when the field
+between them is \SI{1.33e4}{V/m} and the magnetic field is \SI{1.0}{\milli\tesla}. Find $e/m$, the speed of the
+electrons, and the potential difference across the plates.
+
+\emph{Reasoning.} $e/m=E^2/(2VB^2)=(\num{1.33e4})^2/[2(500)(\num{1.0e-3})^2]=\SI{1.77e11}{C/kg}$, within one
+percent of the accepted \SI{1.76e11}{C/kg} (the difference comes from rounding $E$). The speed is
+$v=E/B=\SI{1.33e7}{m/s}$, about $4\%$ of the speed of light, so the non-relativistic kinetic energy is
+adequate. The plate potential difference is $Ed=(\num{1.33e4})(0.010)=\SI{133}{V}$.
+\emph{Sense check.} Dividing $e/m$ into $e=\SI{1.6e-19}{C}$ gives $m\approx\SI{9.0e-31}{kg}$ (accepted value \SI{9.109e-31}{kg}), once Millikan had
+measured $e$ (\chref{ch:charge}).
+\end{exbox}
+
+\begin{remarkbox}{Crossed fields without the balance}
+If a charge starts from rest in crossed fields, it neither stays put nor runs off along $\vE$: it moves on a
+cycloid, the curve traced by a point on the rim of a rolling wheel, and drifts on average at speed $E/B$
+perpendicular to both fields. Challenge~\ref{ch-mf-cycloid} derives this with a change of frame.
+\end{remarkbox}
+
+\section{The Cyclotron}\label{sec:cyclotron}
+
+\scopebox{The cyclotron is not named in the current JEE Main (2027), NEET UG (2026) or JEE Advanced (2026) syllabi. It is kept
+because it is the most direct use of the speed-independent period, and its problems need nothing beyond
+Section~\ref{sec:circular-motion-B}.}
+
+\subsection{The problem and the idea}
+
+Nuclear physics in the 1920s needed protons of several million electronvolts, and the only obvious way to
+give a proton \SI{5}{\MeV} is to let it fall through \SI{5}{\mega\volt}. Such voltages spark across any
+laboratory. Around 1930 Ernest Lawrence saw how to get the energy in many small steps, using the one property of
+circular motion found above: the period $2\pi m/(qB)$ does not depend on the speed.
+
+Figure~\ref{fig:mf-cyclotron} shows the machine from above. Two hollow, D-shaped copper electrodes (the
+\emph{dees}) sit in a vacuum between the poles of a large magnet, with a narrow gap between them. An
+oscillator connects the dees, so that an alternating potential difference of amplitude $V$ appears across
+the gap. Inside a dee there is no electric field (the dee is a hollow conductor, as in \chref{ch:gauss}), so
+an ion there moves on a semicircle under the magnetic force alone. Each time it reaches the gap, the
+potential difference happens to point the right way, and it gains energy $qV$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_cyclotron}
+\figcaption{fig:mf-cyclotron}{The cyclotron seen from above (path computed for constant energy gain per
+crossing). Inside each dee the ion moves on a semicircle; each crossing of the gap adds energy $qV$, so the
+radius grows as $\sqrt j$ after $j$ half-turns. Because every half-turn takes the same time $\pi m/(qB)$,
+an oscillator of fixed frequency $qB/(2\pi m)$ keeps step with the ion all the way out.}
+\end{figure}
+
+\subsection{Resonance and maximum energy}
+
+\begin{derivbox}{The cyclotron condition and the final energy}
+Each half-turn takes $T/2=\pi m/(qB)$, the same at every radius. The field in the gap must reverse in exactly
+that time, so the oscillator's period must equal the orbital period:
+\[
+f_{\text{osc}}=\frac{qB}{2\pi m}\qquad\text{(the resonance condition).}
+\]
+The ion spirals outwards until its orbit reaches the radius $R$ of the dees, where it is led out by a
+deflector. There $R=mv_{\max}/(qB)$, so $v_{\max}=qBR/m$ and
+\[
+K_{\max}=\tfrac12mv_{\max}^2=\frac{q^2B^2R^2}{2m}.
+\]
+\end{derivbox}
+
+The gap voltage $V$ is absent from $K_{\max}$. A larger $V$ gives more energy per crossing and so fewer turns,
+but the final energy is set by the size of the magnet and the strength of its field alone. The energy gain
+per revolution is $2qV$ (two crossings), so the number of revolutions is $K_{\max}/(2qV)$.
+
+\begin{exbox}{A proton cyclotron}\label{ex:mf-cyclotron}
+A cyclotron for protons has a field of \SI{1.5}{\tesla} and dees of radius \SI{0.50}{m}; the peak gap voltage is
+\SI{20}{kV}. Find the oscillator frequency, the final kinetic energy, the number of revolutions and the time
+spent in the machine.
+
+\emph{Reasoning.} $f=eB/(2\pi m_p)=(\num{1.6e-19})(1.5)/[2\pi(\num{1.67e-27})]=\SI{22.9}{\mega\hertz}$, a radio
+frequency. $K_{\max}=(eBR)^2/(2m_p)=[(\num{1.6e-19})(1.5)(0.50)]^2/[2(\num{1.67e-27})]=\SI{4.31e-12}{J}$, which is
+$\SI{4.31e-12}{J}/\SI{1.6e-13}{J/MeV}=\SI{26.9}{\MeV}$. Each revolution gives $2\times\SI{20}{keV}=\SI{40}{keV}$,
+so the proton makes $26.9\times10^{6}/(4.0\times10^{4})\approx670$ revolutions, taking
+$670/(\num{2.29e7}\,\si{s^{-1}})=\SI{29}{\micro s}$. A path of hundreds of turns in a few tens of microseconds:
+the vacuum must be good enough that the protons do not hit a gas molecule on the way. (This treats the proton
+non-relativistically, as examination problems do; the next subsection shows that relativity would in fact throw it out of
+step long before its 670th turn.)
+\end{exbox}
+
+\begin{trapbox}{the final energy does not depend on the gap voltage}
+Doubling the gap voltage does not double the energy: it halves the number of turns. Only $B$ and $R$ (and the
+particle's $q^2/m$) set $K_{\max}$. Note too that an $\alpha$ particle and a proton reach the same
+$K_{\max}$ in the same machine, since $q^2/m$ is $(2e)^2/(4m_p)=e^2/m_p$, although the $\alpha$ particle
+needs the oscillator at half the frequency.
+\end{trapbox}
+
+\subsection{Why the cyclotron fails at high energy}
+
+The resonance rests on the period being independent of speed, which is true only while $v\ll c$. Special
+relativity (stated here without proof, because its derivation is beyond this book) replaces $m$ in the
+period by $\gamma m$, with $\gamma=1+K/(mc^2)$:
+\[
+T=\frac{2\pi\gamma m}{qB}.
+\]
+As the ion gains energy its period grows, it arrives at the gap later and later, and eventually it meets the
+field pointing the wrong way and is slowed down. In Example~\ref{ex:mf-cyclotron}, $K/(m_pc^2)=26.9/938=2.9\%$
+at the end, so the last turns each take $2.9\%$ longer than the first. The small delays add up. After $N_{\text{rev}}$ turns of
+\SI{40}{keV} each, the $j$th turn is late by the fraction $j\times\SI{40}{keV}/\SI{938}{MeV}$ of a period, and the
+total lag is about $(\SI{40}{keV}/\SI{938}{MeV})\,N_{\text{rev}}^2/2$ periods. That reaches a quarter of a period, where the gap
+field stops helping, after only about 110 turns (near \SI{4}{MeV}), and would be nearly ten periods by the 670th turn.
+So the machine of the example could not really reach \SI{26.9}{MeV}: its non-relativistic answer is an upper limit
+that relativity prevents. A larger gap voltage helps (fewer turns, less accumulated lag), and in practice a
+fixed-frequency proton cyclotron is limited to energies of order \SI{10}{MeV} to \SI{20}{MeV}. For electrons, whose rest energy is only \SI{0.511}{\MeV}, the period is already wrong at a few
+tens of keV, which is why cyclotrons are never used for electrons. Lowering the oscillator frequency as the
+ions speed up (the \emph{synchrocyclotron}), or raising $B$ in step with the energy on a ring of fixed radius
+(the \emph{synchrotron}), restores the timing; the Large Hadron Collider is a synchrotron.
+
+\begin{remarkbox}{Cyclotrons today}
+Hospitals use compact cyclotrons to make short-lived positron emitters such as fluorine-18 for PET imaging
+(\chref{ch:nucapps}), and larger ones to accelerate protons for cancer therapy, where the protons deposit
+most of their energy at a depth set by their energy.
+\end{remarkbox}
+
+\section{The Force on a Current-Carrying Wire}\label{sec:force-wire}
+
+A current in a wire is a stream of moving charges, so a wire carrying a current in a magnetic field must
+feel a force: the sum of the forces on all its carriers. This is how Amp\`ere's wires pushed on each other,
+and it is the force that turns every electric motor.
+
+\begin{derivbox}{From one carrier to the whole wire}
+Take a straight piece of wire of length $\ell$ and cross-sectional area $A$ in a uniform field $\B$
+(Figure~\ref{fig:mf-wireforce}). Suppose it contains $n$ mobile carriers per unit volume, each of charge $q$,
+drifting with velocity $\vv_d$ (\chref{ch:current}, Section~\ref{sec:drift}). Each carrier feels
+$q\vv_d\ex\B$, and there are $nA\ell$ of them, so the total force is
+\[
+\vF=(nA\ell)\,q\vv_d\ex\B .
+\]
+The current is $I=nqAv_d$ (\chref{ch:current}). Define the vector $\vl$ of length $\ell$ pointing along the
+wire in the direction of the conventional current; then $nA\ell\,q\vv_d=(nqAv_d)\vl=I\vl$, and
+\[
+\vF=I\vl\ex\B,\qquad F=I\ell B\sin\theta,
+\]
+with $\theta$ the angle between the wire and the field. For a short element $d\vl$ of a wire of any shape,
+or in a field that varies along the wire, $d\vF=I\,d\vl\ex\B$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_wireforce}
+\figcaption{fig:mf-wireforce}{The force on a wire as the sum of forces on its carriers. Each of the $nA\ell$
+carriers drifting with $\vv_d$ in a field into the page is pushed up by $q\vv_d\ex\B$; together they give
+$\vF=I\vl\ex\B$. The forces act on the carriers, which pass them to the metal lattice.}
+\end{figure}
+
+\begin{keybox}{Force on a current-carrying wire}
+A straight wire of length $\ell$ carrying current $I$ in a uniform field $\B$ feels
+\[
+\vF=I\vl\ex\B,
+\]
+with $\vl$ along the current. A wire element feels $d\vF=I\,d\vl\ex\B$. The force is zero for a wire along
+the field and largest, $I\ell B$, for a wire perpendicular to it.
+\end{keybox}
+
+Two remarks. First, the sign of the carriers does not matter: negative carriers drifting the opposite way
+give the same $q\vv_d$, so electrons in copper and holes in a semiconductor give the same force for the same
+current. (The \emph{Hall effect} at the end of the chapter is one place where the sign does show.) Second,
+the force acts on the moving carriers, but they cannot leave the wire; they push sideways on the metal, and
+it is the wire that moves.
+
+\begin{exbox}{Floating a wire}\label{ex:mf-float}
+A horizontal metal rod of mass \SI{50}{g} and length \SI{0.40}{m} lies perpendicular to a horizontal field of
+\SI{0.25}{\tesla}, with flexible leads at its ends. What current makes the magnetic force support its weight,
+and which way must it flow if the field points north?
+
+\emph{Reasoning.} For balance $I\ell B=mg$, so $I=mg/(\ell B)=(0.050)(9.8)/[(0.40)(0.25)]=\SI{4.9}{A}$. The force
+must point up. With $\B$ north, $\vl\ex\B$ is up when $\vl$ points east: east $\times$ north $=$ up in a
+right-handed set (east, north, up), like $\ihat\ex\jhat=\khat$. So the current flows east. Reversing the current
+would pull the rod down with the same force.
+\end{exbox}
+
+\subsection{Curved wires in a uniform field}
+
+For a wire that is not straight, add the forces on its elements. In a \emph{uniform} field this sum
+collapses to something simple.
+
+\begin{derivbox}{Only the chord counts}
+For a wire running from point $a$ to point $b$ along any path in a uniform field, $\B$ and $I$ are the same
+for every element and can be taken out of the sum:
+\[
+\vF=\int_a^b I\,d\vl\ex\B=I\Big(\int_a^b d\vl\Big)\ex\B=I\vl_{ab}\ex\B,
+\]
+where $\vl_{ab}=\int_a^b d\vl$, the sum of the small displacement vectors laid head to tail, is the straight
+vector from $a$ to $b$, the \emph{chord}. If the wire is a closed loop, $a=b$, so $\vl_{ab}=0$ and the
+net force vanishes.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_curved}
+\figcaption{fig:mf-curved}{A curved wire from $a$ to $b$ in a uniform field out of the page. Each element
+feels $d\vF=I\,d\vl\ex\B$, perpendicular to the wire there; the forces on all the elements add up to the
+force on a straight wire along the chord $\vl_{ab}$, here pointing down the page.}
+\end{figure}
+
+Figure~\ref{fig:mf-curved} shows the result: however the wire wanders, it feels the force of a straight wire
+joining its ends. In particular, \emph{a closed current loop in a uniform field feels no net force}. It
+can still feel a torque, which is the subject of the next section.
+
+\begin{exbox}{A semicircular wire}\label{ex:mf-semicircle}
+A wire bent into a semicircle of radius \SI{10}{cm} carries \SI{5.0}{A}. It lies in a plane perpendicular to a
+uniform field of \SI{0.20}{\tesla}. Find the net force.
+
+\emph{Reasoning.} The chord is the diameter, $\ell_{ab}=2R=\SI{0.20}{m}$, perpendicular to $\B$, so
+$F=I\ell_{ab}B=(5.0)(0.20)(0.20)=\SI{0.20}{N}$, perpendicular to the diameter in the plane of the semicircle.
+\emph{Check by integration.} An element at angle $\beta$ on the arc has length $R\,d\beta$ and feels $IBR\,d\beta$
+along the radius. The components along the diameter cancel in pairs; the perpendicular components add to
+$IBR\int_0^\pi\sin\beta\,d\beta=2IBR$, the same answer. (The arc's length $\pi R$ would give the wrong
+$\pi IBR$.)
+\end{exbox}
+
+\subsection{A rod on rails}
+
+Figure~\ref{fig:mf-rails} shows a standard arrangement: a conducting rod lies across two horizontal rails
+joined at one end by a battery, in a vertical field. The current crosses the rod, and the rod feels a force
+$I\ell B$ along the rails. This is the simplest electric motor, and the principle of the railgun.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_rails}
+\figcaption{fig:mf-rails}{A rod on horizontal rails in a vertical field, in perspective. The current flows
+along one rail, across the rod and back along the other. The force $I\vl\ex\B$ on the rod points along the
+rails, here towards the reader and away from the battery. The rails carry current too, but parallel forces
+on them are taken by their supports.}
+\end{figure}
+
+\begin{trapbox}{the current in a moving rod does not stay constant}
+In problems the current through a rod on rails is usually taken as fixed. As soon as the rod moves, it
+generates an emf of its own that opposes the battery (motional emf, \chref{ch:induction}), the current falls,
+and the rod approaches a terminal speed. ``Constant current'' is a model for the first instant, or for a
+supply that adjusts itself to hold the current fixed.
+\end{trapbox}
+
+\section{Torque on a Current Loop}\label{sec:loop-torque}
+
+A closed loop in a uniform field feels no net force, but the forces on its sides act along different lines,
+so they can twist it. That twist is the working principle of the electric motor and of the galvanometer,
+and it is the key to understanding magnets themselves.
+
+\subsection{A rectangular loop}
+
+\begin{derivbox}{Torque on a rectangle}
+A rectangular loop with sides $a$ and $b$ carries current $I$ in a uniform field $\B$
+(Figure~\ref{fig:mf-looptorque}). It can turn about an axis through its centre, parallel to the sides of
+length $a$ and perpendicular to $\B$. Let $\theta$ be the angle between the field and the \emph{normal} to
+the loop, the normal's sense fixed by the right-hand rule (fingers round the loop with the current, thumb
+along the normal).
+
+The sides of length $a$ are always perpendicular to $\B$, so each feels a force $IaB$. Their currents are
+opposite, so the forces are opposite: equal, opposite and, unless $\theta=0$, not along the same line, a
+couple. Seen from above (Figure~\ref{fig:mf-loopside}), their lines of action are a distance $b\sin\theta$
+apart, so the torque is
+\[
+\tau=IaB\times b\sin\theta=IAB\sin\theta,\qquad A=ab .
+\]
+The sides of length $b$ feel forces $IbB\cos\theta$, equal and opposite, both acting along the axis
+through the centre: they add nothing to the force or the torque. With $N$ turns, each carrying $I$, the torque
+is $N$ times larger.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_looptorque}
+\figcaption{fig:mf-looptorque}{A rectangular loop in a uniform field, in perspective. The vertical sides,
+always perpendicular to $\B$, feel equal and opposite forces $IaB$ along different lines: a couple that turns
+the loop's moment $\vmu$ towards $\B$. The forces on the horizontal sides are equal, opposite and in one line,
+so they cancel completely.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_loopside}
+\figcaption{fig:mf-loopside}{The same loop seen from above, looking down the axis. The loop is edge-on; the
+current goes into the page on one side and out on the other. The two forces $IaB$ are a distance
+$b\sin\theta$ apart, so the couple is $IAB\sin\theta$. It vanishes when $\vmu$ is along $\B$ ($\theta=0$) and is
+largest when the plane of the loop is along the field.}
+\end{figure}
+
+\subsection{Any flat loop: the magnetic moment}
+
+The torque depends on the loop only through the product $NIA$ and the direction of its normal. That
+combination deserves a name.
+
+\begin{defbox}{Magnetic dipole moment of a current loop}
+A flat loop of $N$ turns, each of area $A$, carrying current $I$, has magnetic dipole moment
+\[
+\vmu=NIA\,\uhat{n},
+\]
+where $\uhat{n}$ is the unit normal given by the right-hand rule: curl the fingers of the right hand round
+the loop in the direction of the current; the thumb points along $\uhat{n}$. The unit is the ampere square
+metre, \si{A.m^2}. Equivalently $\vmu=NI\A$, with $\A$ the area vector.
+\end{defbox}
+
+The rectangle gave $\tau=\mu B\sin\theta$, perpendicular to both $\vmu$ and $\B$, in the sense that turns $\vmu$
+towards $\B$. That is the cross product $\vmu\ex\B$. The result holds for a flat loop of any shape, by an
+argument shown in Figure~\ref{fig:mf-tiling}: cover the loop with a mesh of small rectangles, each carrying the
+current $I$ round in the same sense. On every interior side two neighbouring rectangles carry equal and
+opposite currents, so their forces cancel and the mesh behaves exactly like the original boundary. Each small
+rectangle feels the torque $I\,dA\,B\sin\theta$ about its own centre; in a uniform field the net force on each
+is zero, so its torque is the same about any axis, and the torques add to $IAB\sin\theta$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_tiling}
+\figcaption{fig:mf-tiling}{Why the torque formula holds for any flat loop. (a) Cover the loop with a mesh of
+small rectangles, each carrying the same current in the same sense. (b) On a side shared by two cells the
+currents are opposite, so those forces cancel; only the outer boundary, the original loop, is left. The cells'
+torques add to $IAB\sin\theta$.}
+\end{figure}
+
+\begin{keybox}{Torque and energy of a current loop}
+A current loop of moment $\vmu=NIA\,\uhat{n}$ in a uniform field $\B$ feels zero net force and a torque
+\[
+\vtau=\vmu\ex\B,\qquad \tau=\mu B\sin\theta,
+\]
+which turns $\vmu$ towards $\B$. Its potential energy is
+\[
+U=-\vmu\cdot\B=-\mu B\cos\theta,
+\]
+lowest ($-\mu B$, stable) with $\vmu$ along $\B$ and highest ($+\mu B$, unstable) with $\vmu$ opposite to $\B$.
+\end{keybox}
+
+\begin{derivbox}{The orientation energy}
+Turning the loop slowly from angle $\theta_1$ to $\theta_2$ against the magnetic torque, an external agent
+does work equal to the increase in potential energy (\chref{ch:energy}); the torque $\mu B\sin\theta$ tends to
+decrease $\theta$, so
+\[
+W=\int_{\theta_1}^{\theta_2}\mu B\sin\theta\,d\theta=\mu B(\cos\theta_1-\cos\theta_2)=U(\theta_2)-U(\theta_1),
+\]
+which is satisfied by $U(\theta)=-\mu B\cos\theta$, with the zero chosen at $\theta=90^\circ$. Conversely,
+$\tau=-dU/d\theta=-\mu B\sin\theta$: the minus sign says the torque pushes $\theta$ towards zero.
+\end{derivbox}
+
+Figure~\ref{fig:mf-ugraph} shows $U(\theta)$. This $U$ is energy of orientation: it refers to turning the
+loop, with the current held fixed by whatever supplies it, and it does not contradict the statement that the
+magnetic force on a free charge does no work.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_ugraph}
+\figcaption{fig:mf-ugraph}{The energy $U=-\mu B\cos\theta$ of a current loop in a uniform field against the
+angle between $\vmu$ and $\B$. The minimum at $\theta=0$ is stable: tilt the loop and the torque brings it back.
+The maximum at $\theta=\pm\pi$ is unstable. Turning the loop from stable to unstable takes work $2\mu B$.}
+\end{figure}
+
+\begin{trapbox}{which angle?}
+In $\tau=\mu B\sin\theta$ the angle is between the field and the \emph{normal} to the loop, not the plane of
+the loop. A loop whose plane is \emph{parallel} to $\B$ has $\theta=90^\circ$ and the largest torque; a loop
+whose plane is perpendicular to $\B$ has $\theta=0$ or $180^\circ$ and no torque at all. Many errors come from
+using the angle with the plane, which turns $\sin$ into $\cos$.
+\end{trapbox}
+
+\begin{exbox}{Torque and work on a coil}\label{ex:mf-coil}
+A circular coil of 50 turns and radius \SI{4.0}{cm} carries \SI{2.0}{A} in a uniform field of \SI{0.30}{\tesla}.
+The plane of the coil makes $30^\circ$ with the field. Find the torque, the work needed to turn the coil
+from this position until its moment points opposite to the field, and the work to go from the stable
+position to the unstable one.
+
+\emph{Reasoning.} $\mu=NI\pi r^2=(50)(2.0)\pi(0.040)^2=\SI{0.503}{A.m^2}$. The plane is at $30^\circ$ to
+$\B$, so the normal is at $\theta=60^\circ$ (the trap above). Then $\tau=\mu B\sin60^\circ=(0.503)(0.30)(0.866)
+=\SI{0.13}{N.m}$. From $\theta=60^\circ$ to $180^\circ$: $W=\mu B(\cos60^\circ-\cos180^\circ)=(0.503)(0.30)(1.5)
+=\SI{0.23}{J}$. From $0$ to $180^\circ$: $W=2\mu B=\SI{0.30}{J}$.
+\end{exbox}
+
+\subsection{The loop as a magnetic dipole}
+
+The formulas $\vtau=\vmu\ex\B$ and $U=-\vmu\cdot\B$ have exactly the form of the electric results
+$\vtau=\vp\ex\vE$ and $U=-\vp\cdot\vE$ for an electric dipole (\chref{ch:efield},
+Section~\ref{sec:dipole-uniform}, and \chref{ch:potential}, Section~\ref{sec:dipole-energy}). A small current
+loop behaves in a uniform magnetic field just as an electric dipole behaves in a uniform electric field,
+which is why $\vmu$ is called a \emph{magnetic dipole moment}. The parallel goes further: \chref{ch:magsources}
+will show that the field produced by a small loop, far away, has the same shape as the field of an electric
+dipole, and \chref{ch:magmatter} builds bar magnets, compass needles and magnetic materials out of atomic
+current loops. A compass needle aligns with the Earth's field for the same reason that a loop's $\vmu$
+turns towards $\B$.
+
+\textbf{Where the model stops working.} In a \emph{non-uniform} field the forces on opposite sides of a loop no
+longer cancel, and a dipole feels a net force as well as a torque, towards stronger field if $\vmu$ is along
+$\B$. That is how a magnet attracts a paper clip; it is described in \chref{ch:magmatter}.
+
+\begin{remarkbox}{The DC motor}
+A loop free to turn in a magnetic field turns until $\vmu$ lies along $\B$ and then stops. To keep it turning,
+a DC motor reverses the current in the loop every half turn, just as $\vmu$ swings past $\B$, using a
+\emph{commutator}: a split ring on the axle, with fixed carbon brushes pressing on its two halves. Each
+reversal flips $\vmu$, so the torque always acts in the same rotational sense. Practical motors use many coils
+at different angles, so that the torque hardly varies through a turn, and iron cores to strengthen the field.
+\end{remarkbox}
+
+\section{The Moving-Coil Galvanometer}\label{sec:galvanometer}
+
+\chref{ch:circuits} (Section~\ref{sec:meters}) used ammeters and voltmeters as black boxes and asked only how
+an ideal or a real meter changes the circuit it measures. The torque on a current loop opens the box. The
+moving-coil galvanometer, perfected by d'Arsonval around 1880, turns a small current into a steady
+deflection of a pointer, and with a resistor added it becomes either an ammeter or a voltmeter.
+
+\subsection{Construction: making the scale linear}
+
+The coil of the galvanometer, of $N$ turns and area $A$, hangs in a magnetic field and is held by a
+fine phosphor-bronze suspension or a pair of hairsprings that resist twisting (Figure~\ref{fig:mf-galvo}b).
+With a uniform field the torque would be $NIAB\sin\theta$, which changes as the coil turns, so the
+deflection would not be proportional to the current. The galvanometer avoids this with concave pole pieces
+and a fixed soft-iron cylinder inside the coil (Figure~\ref{fig:mf-galvo}a). The iron draws the field
+lines into it (iron's behaviour is explained in \chref{ch:magmatter}), and in the narrow gap the field is
+\emph{radial}, of the same size $B$ all round. Whatever the coil's angle, its plane contains the radial
+field lines, so its sides always move across the field and the torque is $NIAB$, with $\sin\theta=1$
+throughout the working range.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_galvo}
+\figcaption{fig:mf-galvo}{The moving-coil galvanometer. (a) Seen from above, concave poles and a soft-iron core
+make the field in the gap radial and of constant size, so the forces on the coil's sides are always
+tangential and the torque $NIAB$ does not depend on the coil's angle. (b) The coil hangs from a suspension
+and is restrained by a hairspring; a pointer or a mirror shows its deflection.}
+\end{figure}
+
+\begin{derivbox}{Deflection proportional to current}
+Twisting the suspension through an angle $\phi$ produces a restoring torque $k\phi$, where $k$ is the
+\emph{torsion constant} (in \si{N.m/rad}) of the suspension or springs, the rotational version of Hooke's
+law. In equilibrium the magnetic and restoring torques balance:
+\[
+NIAB=k\phi\qquad\Longrightarrow\qquad \phi=\frac{NAB}{k}\,I .
+\]
+The deflection is proportional to the current, so the scale is linear.
+\end{derivbox}
+
+\begin{keybox}{Galvanometer sensitivity}
+For a moving-coil galvanometer of $N$ turns, area $A$, radial field $B$, torsion constant $k$ and
+resistance $R_G$, the \emph{current sensitivity} and \emph{voltage sensitivity} are
+\[
+\frac{\phi}{I}=\frac{NAB}{k},\qquad \frac{\phi}{V}=\frac{\phi}{IR_G}=\frac{NAB}{kR_G}.
+\]
+\end{keybox}
+
+\begin{trapbox}{more turns do not always mean more sensitivity}
+Doubling $N$ doubles the current sensitivity, but if it is done by winding twice the length of the same wire
+it also doubles $R_G$, so the voltage sensitivity $NAB/(kR_G)$ is unchanged. To raise both, increase $B$ or
+$A$, or use a weaker suspension (smaller $k$), at the price of a fragile instrument that is slow to settle.
+\end{trapbox}
+
+\begin{exbox}{Designing a galvanometer}\label{ex:mf-galvo}
+A coil of 100 turns, \SI{2.0}{cm} by \SI{1.5}{cm}, sits in a radial field of \SI{0.20}{\tesla}; the springs have
+$k=\SI{4.0e-6}{N.m/rad}$, and the coil's resistance is \SI{60}{\ohm}. Find the current and voltage sensitivities
+and the current that deflects the pointer through $90^\circ$.
+
+\emph{Reasoning.} $NAB/k=(100)(\num{3.0e-4})(0.20)/(\num{4.0e-6})=\SI{1.5e3}{rad/A}$, that is
+\SI{1.5}{rad/mA}. A $90^\circ$ deflection is $\pi/2=\SI{1.57}{rad}$, reached at $I=1.57/1500=\SI{1.05}{mA}$. The voltage
+sensitivity is $1500/60=\SI{25}{rad/V}$, so the full-scale potential difference across the coil is only
+$(\num{1.05e-3})(60)=\SI{63}{mV}$. This is a sensitive instrument: it cannot carry amperes, and it cannot be
+connected across volts. The next subsection fixes both.
+\end{exbox}
+
+\subsection{Conversion to an ammeter and a voltmeter}
+
+A galvanometer of resistance $R_G$ gives full-scale deflection at a small current $I_G$. To measure a
+larger current $I$, most of the current must bypass the coil through a low resistance, the \emph{shunt} $S$,
+connected in parallel (Figure~\ref{fig:mf-meters}a). To measure a potential difference $V$, a large
+resistance $R_{\text{ser}}$ is put in series, so that the meter draws only $I_G$ at full scale (Figure~\ref{fig:mf-meters}b).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_meters}
+\figcaption{fig:mf-meters}{(a) A galvanometer becomes an ammeter with a small shunt $S$ in parallel: of the
+current $I$, only $I_G$ passes through the coil at full scale. (b) It becomes a voltmeter with a large
+resistance $R_{\text{ser}}$ in series, so that full scale corresponds to $V=I_G(R_G+R_{\text{ser}})$.}
+\end{figure}
+
+\begin{derivbox}{Shunt and series resistance}
+\emph{Ammeter.} The galvanometer and shunt are in parallel, so they share the same potential difference. At
+full scale $I_G$ flows through the coil and $I-I_G$ through the shunt:
+\[
+I_GR_G=(I-I_G)S\qquad\Longrightarrow\qquad S=\frac{I_GR_G}{I-I_G}.
+\]
+The ammeter's resistance is $R_A=R_GS/(R_G+S)$, smaller than $S$.
+
+\emph{Voltmeter.} The full-scale current $I_G$ must flow when the potential difference $V$ is across the series
+combination: $V=I_G(R_G+R_{\text{ser}})$, so
+\[
+R_{\text{ser}}=\frac{V}{I_G}-R_G .
+\]
+The voltmeter's resistance is $R_V=R_G+R_{\text{ser}}=V/I_G$. In the language of \chref{ch:circuits}
+(Section~\ref{sec:meters}), these are the meter resistances $R_A$ and $R_V$: the shunt makes $R_A$ small, and the series
+resistance makes $R_V$ large.
+\end{derivbox}
+
+\begin{methodbox}{Converting a galvanometer}
+\begin{enumerate}[label=\arabic*.,itemsep=1pt]
+\item Note $R_G$ and the full-scale current $I_G$ (or compute $I_G$ from a sensitivity).
+\item Ammeter of range $I$: shunt $S=I_GR_G/(I-I_G)$ in parallel. Check that $S\ll R_G$ when $I\gg I_G$.
+\item Voltmeter of range $V$: series resistance $R_{\text{ser}}=V/I_G-R_G$. Check that $R_{\text{ser}}\gg R_G$ when $V\gg I_GR_G$.
+\item Ask what the meter does to the circuit (\chref{ch:circuits}, Section~\ref{sec:meters}): a good ammeter
+      has a small resistance, a good voltmeter a large one.
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{One galvanometer, two meters}\label{ex:mf-meters}
+A galvanometer has resistance \SI{50}{\ohm} and gives full-scale deflection at \SI{2.0}{mA}. Convert it into
+(a) an ammeter reading up to \SI{5.0}{A}, (b) a voltmeter reading up to \SI{10}{V}. Find each meter's resistance.
+
+\emph{Reasoning.} (a) $S=I_GR_G/(I-I_G)=(\num{2.0e-3})(50)/(5.0-0.002)=\SI{0.0200}{\ohm}$, a short thick strip of
+metal. The ammeter's resistance is $(50)(0.0200)/(50.02)=\SI{0.0200}{\ohm}$, essentially the shunt alone. (b)
+$R_{\text{ser}}=V/I_G-R_G=10/(\num{2.0e-3})-50=\SI{4950}{\ohm}$, and the voltmeter's resistance is \SI{5000}{\ohm}, often quoted
+as ``\SI{500}{\ohm} per volt'' of range. A good laboratory voltmeter, at \SI{20}{k\ohm} per volt or more, needs a
+more sensitive galvanometer.
+\end{exbox}
+
+\textbf{Where the model stops working.} The galvanometer measures the average torque. With alternating current
+the torque reverses many times a second and the pointer reads zero, so AC meters use rectifiers or a
+different principle (\chref{ch:ac}). A galvanometer coil also oscillates about its equilibrium; it is brought
+to rest quickly by currents induced in its metal frame (eddy-current damping, \chref{ch:induction}).
+
+\begin{remarkbox}{The Hall effect}\label{rem:mf-hall}
+In 1879 Edwin Hall found that a current-carrying strip in a magnetic field develops a small potential
+difference \emph{across} its width (Figure~\ref{fig:mf-hall}). The magnetic force $q\vv_d\ex\B$ pushes the
+carriers towards one face, which charges until the transverse electric field $E_H$ it creates balances the
+magnetic force: $qE_H=qv_dB$. With $I=nqAv_d$ and the strip's cross-section $A=wt$ (width $w$ across which the
+voltage appears, thickness $t$ along $\B$), the Hall voltage is
+\[
+V_H=E_Hw=v_dBw=\frac{IB}{nqt}.
+\]
+Unlike the force on the wire, $V_H$ depends on the \emph{sign} of the carriers, so it shows that the carriers
+in copper are negative and those in some semiconductors positive (holes), and it measures their density $n$.
+In copper ($n=\SI{8.5e28}{m^{-3}}$) a current of \SI{10}{A} in a strip \SI{1.0}{mm} thick in a field of \SI{1.0}{\tesla}
+gives only $V_H=\SI{0.74}{\micro\volt}$; semiconductors, with far fewer carriers, give millivolts, which is why
+Hall probes for measuring magnetic fields, and the sensors in phones and car engines, are semiconductor
+chips.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_hall}
+\figcaption{fig:mf-hall}{The Hall effect, in perspective, for electron carriers. The electrons drift against
+the current; the force $\vF$ on them pushes them to the front face, which becomes negative and leaves the back
+face positive. A voltmeter across the width reads $V_H=IB/(nqt)$, whose sign reveals the sign of the carriers.}
+\end{figure}
+
+\section{Summary}\label{sec:summary-magforce}
+
+A moving charge in a magnetic field feels a force perpendicular to its velocity; every result in this
+chapter follows from that one fact and from Newton's laws.
+
+\begin{itemize}
+\item The magnetic field is defined by $\vF=q\vv\ex\B$; $F=qvB\sin\theta$. Unit: the tesla,
+      $\SI{1}{\tesla}=\SI{1}{N.A^{-1}.m^{-1}}$; $\SI{1}{\gauss}=\SI{e-4}{\tesla}$. Direction by the right-hand rule,
+      reversed for negative charges. The Lorentz force is $\vF=q(\vE+\vv\ex\B)$.
+\item The magnetic force does no work: speed and kinetic energy are constant in a magnetic field alone.
+\item In a uniform field: circle of radius $r=mv/(qB)=\sqrt{2mK}/(qB)$, period $T=2\pi m/(qB)$ and
+      $\omega=qB/m$, independent of speed (for $v\ll c$). At angle $\alpha$: helix with $r=mv\sin\alpha/(qB)$ and
+      pitch $h=2\pi mv\cos\alpha/(qB)$. Crossing a strip of width $d<r$: deflection $\sin\theta=d/r$.
+\item Crossed fields: velocity selector passes $v=E/B$ for any $q$ and $m$; Thomson's
+      $e/m=E^2/(2VB^2)$.
+\item Cyclotron: $f=qB/(2\pi m)$; $K_{\max}=q^2B^2R^2/(2m)$, independent of the gap voltage; fails when the
+      relativistic increase of the period throws the ions out of step.
+\item Wire: $\vF=I\vl\ex\B$, $d\vF=I\,d\vl\ex\B$. In a uniform field a curved wire feels the force on its
+      chord, and a closed loop feels no net force.
+\item Loop: $\vmu=NIA\,\uhat n$ (right-hand rule); $\vtau=\vmu\ex\B$; $U=-\vmu\cdot\B$; stable with $\vmu$ along
+      $\B$; work $2\mu B$ to reverse it. A loop is a magnetic dipole.
+\item Galvanometer: radial field gives $\phi=(NAB/k)I$. Ammeter: shunt $S=I_GR_G/(I-I_G)$. Voltmeter: series
+      $R_{\text{ser}}=V/I_G-R_G$.
+\end{itemize}
+\chref{ch:magsources} now asks where $\B$ comes from, and finds that currents produce it.
+
+
+\section{Problem Types}\label{sec:types-magforce}
+
+The ten types below cover what examinations ask about the magnetic force. In each, first fix the
+directions (draw $\vv$, $\B$ and the force with the right-hand rule, and flip for negative charges), then use
+the one relation that the question is built on.
+
+\archq{Direction of the magnetic force}
+{``A charge moves in a given direction in a given field; which way is the force?''}
+{Write the directions as unit vectors (east $\ihat$, north $\jhat$, up $\khat$), form $\vv\ex\B$, and multiply by
+the sign of $q$.}
+{Forgetting to reverse for an electron, or pointing the force along $\B$.}
+{An electron moves due north through a magnetic field that points vertically upwards. The magnetic force on
+it points:}
+{east}{west}{vertically upwards}{south\archans{B}{North $\times$ up $=\jhat\ex\khat=\ihat$, east, which is the force
+on a positive charge; the electron's is reversed, so west. Option (A) forgets the reversal; (C) puts the
+force along $\B$; (D) puts it along $-\vv$, as if the field slowed the electron, which a magnetic force
+cannot do.}}
+
+\archq{Radius at equal kinetic energy}
+{``Particles of different mass and charge with the same kinetic energy (or accelerated through the same
+potential difference) enter the same field.''}
+{Use $r=\sqrt{2mK}/(qB)\propto\sqrt m/q$ at fixed $K$, or $r\propto\sqrt{m/q}$ if all were accelerated through
+the same $V$ (then $K=qV$).}
+{Using $r\propto m$ (true only at equal speed), or forgetting that the $\alpha$ particle's charge is $2e$.}
+{A proton, a deuteron and an $\alpha$ particle, each accelerated from rest through the same potential difference, move
+perpendicular to the same uniform field. The ratio of their radii $r_p:r_d:r_\alpha$ is:}
+{$1:2:2$}{$1:\sqrt2:2$}{$1:\sqrt2:\sqrt2$}{$1:\sqrt2:1$\archans{C}{With $K=qV$, $r=\sqrt{2mqV}/(qB)\propto\sqrt{m/q}$: $1$,
+$\sqrt{2/1}$, $\sqrt{4/2}=\sqrt2$. Option (A) uses $m/q$, the equal-speed rule; (B) uses $\sqrt m$ and forgets the charges;
+(D) uses $\sqrt m/q$, the rule for equal kinetic energy (Example~\ref{ex:mf-proton}).}}
+
+\archq{Period and frequency}
+{``How long does a revolution take; how does it change with speed?''}
+{$T=2\pi m/(qB)$, independent of speed and radius for $v\ll c$.}
+{Assuming a faster particle, going round a bigger circle, takes longer.}
+{Two electrons are projected perpendicular to a uniform field, one at speed $v$ and the other at $3v$. The
+ratio of the times they take to complete one revolution is:}
+{$1:1$}{$1:3$}{$3:1$}{$1:9$\archans{A}{$T=2\pi m/(eB)$ contains no speed. Option (B) assumes the time grows with the
+radius alone; (C) inverts that; (D) squares a speed ratio, perhaps from $K\propto v^2$.}}
+
+\archq{Helix and pitch}
+{``The velocity makes an angle with the field; find the radius, pitch or number of turns.''}
+{Split $\vv$ into $v\cos\alpha$ along $\B$ and $v\sin\alpha$ across it; radius from $v\sin\alpha$, period from
+$2\pi m/(qB)$, pitch $h=v\cos\alpha\,T$.}
+{Using the full speed for the radius, or $v\sin\alpha$ for the pitch.}
+{A proton enters a uniform field at $30^\circ$ to it. Its helix has radius $r$. The pitch is:}
+{$2\pi r$}{$\pi r$}{$2\sqrt3\,\pi r$}{$2\pi r/\sqrt3$\archans{C}{$h=2\pi mv\cos30^\circ/(eB)$ and $r=mv\sin30^\circ/(eB)$, so
+$h/r=2\pi\cot30^\circ=2\sqrt3\,\pi$. Option (A) treats the path as if $v_\parallel=v_\perp$; (B) halves the period;
+(D) uses $\tan30^\circ$ in place of $\cot30^\circ$, swapping the components.}}
+
+\archq{Crossing a field region}
+{``A charge enters a strip of field of width $d$; does it cross, and through what angle is it deflected?''}
+{Find $r=mv/(qB)$; if $r>d$, $\sin\theta=d/r$; if $r\le d$, it turns back after a half circle.}
+{Using $\tan\theta$ or $\theta=d/r$, or forgetting the case $r\le d$.}
+{A charged particle enters perpendicularly into a strip of uniform field of width $d$, and the radius of its
+circular path in the field is $2d$. It leaves the strip deflected from its original direction by:}
+{$30^\circ$}{$60^\circ$}{$90^\circ$}{$180^\circ$\archans{A}{$\sin\theta=d/r=\tfrac12$, so $\theta=30^\circ$. Option (B) takes
+$\cos\theta=\tfrac12$; (C) would need $r=d$ exactly; (D) is the case $r\le d$, when the particle turns back.}}
+
+\archq{Velocity selector}
+{``Crossed fields; which particles pass undeflected?''}
+{Balance $qE=qvB$: $v=E/B$, for any charge and mass. Reverse $\vv$ and the magnetic force reverses but the
+electric force does not.}
+{Thinking that a different charge or mass changes the selected speed.}
+{In a velocity selector, protons of speed $v$ pass undeflected. Which of the following, entering in the same
+direction, are \emph{deflected}?}
+{electrons of speed $v$}{$\alpha$ particles of speed $v$}{protons of speed $v$ entering from the exit end}{deuterons of speed $v$\archans{C}{Speed $E/B$
+passes for any $q$ and $m$, so (A), (B) and (D) all pass. Entering from the far end reverses $\vv$ and hence
+the magnetic force but not the electric force: the two now add and the protons are deflected.}}
+
+\archq{Cyclotron energy}
+{``A cyclotron of radius $R$ and field $B$; find the frequency or the final energy, or compare particles.''}
+{$f=qB/(2\pi m)$; $K_{\max}=q^2B^2R^2/(2m)$, independent of the gap voltage.}
+{Making $K_{\max}$ depend on the gap voltage, or assuming the heavier particle gets less energy.}
+{A cyclotron accelerates protons to a final kinetic energy $K$. With the same field and dees, but the
+oscillator frequency retuned, it accelerates $\alpha$ particles. Their final kinetic energy is:}
+{$K/4$}{$K/2$}{$2K$}{$K$\archans{D}{$K_{\max}\propto q^2/m$: $(2e)^2/(4m_p)=e^2/m_p$, the same as for protons. Option (A) uses
+$1/m$ only; (B) uses $q/m$; (C) uses $q^2/m$ but takes the $\alpha$ mass as $2m_p$.}}
+
+\archq{Force on a bent wire}
+{``A wire of some shape in a uniform field; find the net force.''}
+{Replace the wire by the straight chord from its start to its end: $\vF=I\vl_{ab}\ex\B$. A closed loop gives zero.}
+{Using the length of the wire instead of the chord.}
+{A wire in the shape of a quarter circle of radius $R$ carries current $I$ in a uniform field $B$ perpendicular to
+its plane. The net force on it has magnitude:}
+{$\tfrac12\pi IRB$}{$\sqrt2\,IRB$}{$IRB$}{zero\archans{B}{The chord joins the ends of the arc, a length $\sqrt2R$, perpendicular
+to $\B$: $F=\sqrt2\,IRB$. Option (A) uses the arc length; (C) uses the radius; (D) is right only for a closed loop.}}
+
+\archq{Torque and energy of a loop}
+{``A coil in a field; find the torque, or the work to turn it.''}
+{$\mu=NIA$; $\tau=\mu B\sin\theta$ with $\theta$ from the \emph{normal}; $W=\mu B(\cos\theta_1-\cos\theta_2)$.}
+{Measuring $\theta$ from the plane of the coil.}
+{A coil of magnetic moment \SI{0.40}{A.m^2} lies with its plane parallel to a uniform field of \SI{0.50}{\tesla}.
+The torque on it, and the work needed to turn it until its plane is perpendicular to the field with $\vmu$
+opposite to $\B$, are:}
+{\SI{0.20}{N.m} and \SI{0.20}{J}}{zero and \SI{0.20}{J}}{\SI{0.20}{N.m} and \SI{0.40}{J}}{\SI{0.20}{N.m} and zero\archans{A}{Plane parallel to
+$\B$ means $\theta=90^\circ$, so $\tau=\mu B=\SI{0.20}{N.m}$. Going to $\theta=180^\circ$:
+$W=\mu B(\cos90^\circ-\cos180^\circ)=\mu B=\SI{0.20}{J}$. Option (B) measures $\theta$ from the plane; (C) uses
+$2\mu B$, the work from $0$ to $180^\circ$; (D) forgets that the energy changes.}}
+
+\archq{Galvanometer conversion}
+{``Convert a galvanometer of given $R_G$ and $I_G$ into an ammeter or voltmeter.''}
+{Ammeter: shunt $S=I_GR_G/(I-I_G)$ in parallel. Voltmeter: $R_{\text{ser}}=V/I_G-R_G$ in series.}
+{Putting the shunt in series, or forgetting to subtract $R_G$.}
+{A galvanometer of resistance \SI{100}{\ohm} gives full-scale deflection at \SI{1.0}{mA}. To use it as a
+voltmeter of range \SI{10}{V}, one should connect:}
+{\SI{10}{k\ohm} in series}{\SI{0.01}{\ohm} in parallel}{\SI{10.1}{k\ohm} in series}{\SI{9.9}{k\ohm} in series\archans{D}{$R_{\text{ser}}=V/I_G-R_G=10\,000-100
+=\SI{9900}{\ohm}$, in series. Option (A) forgets to subtract $R_G$; (C) adds it; (B) is a shunt, which would make an
+ammeter.}}
+
+\section{Practice Problems}\label{sec:practice-magforce}
+
+The problems follow the order of the chapter and grow harder towards the end. Use $e=\SI{1.6e-19}{C}$,
+$m_e=\SI{9.1e-31}{kg}$, $m_p=\SI{1.67e-27}{kg}$, $\SI{1}{u}=\SI{1.66e-27}{kg}$ and $g=\SI{9.8}{m/s^2}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:mf-alpha} An $\alpha$ particle moves at \SI{2.0e6}{m/s} at $30^\circ$ to a field of \SI{0.40}{\tesla}.
+      Find the magnetic force on it.
+\item\label{pp:mf-east} An electron moves east at \SI{5.0e6}{m/s} in a field of \SI{0.20}{\milli\tesla} pointing
+      vertically down. Find the size and direction of the force.
+\item\label{pp:mf-units} Show that $\SI{1}{\tesla}=\SI{1}{kg.s^{-2}.A^{-1}}$, and express the Earth's field of
+      \SI{0.50}{\gauss} in teslas.
+\item\label{pp:mf-vector} A charge of $-\SI{3.0}{\micro\coulomb}$ moves with $\vv=\SI{2.0e5}{m/s}\,\jhat$ in the field
+      $\B=(0.30\,\ihat+0.40\,\khat)\,\si{\tesla}$. Find $\vF$ and its size.
+\item\label{pp:mf-eorbit} An electron moves at \SI{1.0e7}{m/s} perpendicular to a field of \SI{2.0}{\milli\tesla}.
+      Find the radius, the period and the frequency of its orbit.
+\item\label{pp:mf-pe} A proton and an electron move perpendicular to the same field. Find the ratio of their
+      radii if they have (a) the same speed, (b) the same kinetic energy.
+\item\label{pp:mf-neon} Show that a particle of charge $q$ and mass $m$ accelerated from rest through $V$ moves
+      in a field $B$ on a circle of radius $(1/B)\sqrt{2mV/q}$. Evaluate it for a singly charged neon-22 ion
+      ($m=\SI{22}{u}$), $V=\SI{2000}{V}$, $B=\SI{0.30}{\tesla}$.
+\item\label{pp:mf-helixp} A proton moves at \SI{4.0e5}{m/s} at $30^\circ$ to a field of \SI{0.050}{\tesla}. Find the
+      radius, period and pitch of its helix.
+\item\label{pp:mf-halfspace} A proton moving at \SI{3.0e5}{m/s} along $+x$ enters, at the origin, a region $x>0$
+      filled with a uniform field $\B=\SI{0.050}{\tesla}\,\khat$. Where and when does it leave the region?
+\item\label{pp:mf-selector} In a velocity selector $E=\SI{3.0e4}{V/m}$ and $B=\SI{0.15}{\tesla}$. Which speed passes?
+      If the plates are \SI{5.0}{mm} apart, what potential difference is across them?
+\item\label{pp:mf-deut} A cyclotron for deuterons ($m=\SI{3.34e-27}{kg}$, charge $e$) has $B=\SI{1.2}{\tesla}$ and
+      dee radius \SI{0.60}{m}. Find the oscillator frequency and the final kinetic energy in MeV.
+\item\label{pp:mf-wire60} A \SI{0.50}{m} wire carrying \SI{8.0}{A} makes $60^\circ$ with a field of \SI{0.30}{\tesla}. Find
+      the force on it.
+\item\label{pp:mf-Lwire} A wire bent into an L, with legs of \SI{30}{cm} and \SI{40}{cm}, carries \SI{2.0}{A} in a
+      uniform field of \SI{0.50}{\tesla} perpendicular to its plane. Find the net force.
+\item\label{pp:mf-rod} A rod of mass \SI{0.20}{kg} and length \SI{0.25}{m} lies across smooth horizontal rails in a
+      vertical field of \SI{0.50}{\tesla} and carries \SI{4.0}{A}. Find its initial acceleration. Why does the
+      acceleration fall once it moves (if the battery's emf is fixed)?
+\item\label{pp:mf-rect} A rectangular coil of 200 turns, \SI{10}{cm} by \SI{5.0}{cm}, carries \SI{0.50}{A} in a field
+      of \SI{0.40}{\tesla}. Find the torque when its plane is (a) parallel, (b) perpendicular to the field.
+\item\label{pp:mf-work} A loop of magnetic moment \SI{0.60}{A.m^2} is in a field of \SI{0.25}{\tesla}. Find the work
+      needed to turn it from the stable position through (a) $90^\circ$, (b) $180^\circ$.
+\item\label{pp:mf-conv} A galvanometer of resistance \SI{50}{\ohm} gives full-scale deflection at \SI{2.0}{mA}.
+      Find the shunt that makes it an ammeter of range \SI{1.0}{A} and the series resistance that makes it a
+      voltmeter of range \SI{20}{V}.
+\item\label{pp:mf-sens} A galvanometer coil has 50 turns of area \SI{4.0}{cm^2} in a radial field of
+      \SI{0.25}{\tesla}; its suspension has $k=\SI{1.0e-7}{N.m/rad}$. Find the current sensitivity in degrees per
+      microampere.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $F=(2e)vB\sin30^\circ=(\num{3.2e-19})(\num{2.0e6})(0.40)(0.50)=\SI{1.3e-13}{N}$.
+\item $F=evB=(\num{1.6e-19})(\num{5.0e6})(\num{2.0e-4})=\SI{1.6e-16}{N}$. East $\times$ down $=\ihat\ex(-\khat)=\jhat$,
+      north, for a positive charge; so south for the electron.
+\item $\si{N.A^{-1}.m^{-1}}=\si{kg.m.s^{-2}.A^{-1}.m^{-1}}=\si{kg.s^{-2}.A^{-1}}$. $\SI{0.50}{\gauss}=\SI{5.0e-5}{\tesla}$.
+\item $\vv\ex\B=\num{2.0e5}\,[0.30(\jhat\ex\ihat)+0.40(\jhat\ex\khat)]=(\num{8.0e4}\,\ihat-\num{6.0e4}\,\khat)\,\si{T.m/s}$;
+      $\vF=q\vv\ex\B=(-0.24\,\ihat+0.18\,\khat)\,\si{N}$, of size \SI{0.30}{N}.
+\item $r=m_ev/(eB)=\SI{2.8}{cm}$; $T=2\pi m_e/(eB)=\SI{1.8e-8}{s}$; $f=\SI{56}{\mega\hertz}$.
+\item (a) $r\propto m$: $r_p/r_e=1835$. (b) $r\propto\sqrt m$: $\sqrt{1835}=43$.
+\item $\tfrac12mv^2=qV$ gives $mv=\sqrt{2mqV}$, so $r=mv/(qB)=(1/B)\sqrt{2mV/q}$. For neon-22,
+      $m=\SI{3.65e-26}{kg}$, so $2mV/q=\SI{9.1e-4}{m^2.T^2}$ and $r=\sqrt{\num{9.1e-4}}/0.30=\SI{0.10}{m}$.
+\item $r=m_pv\sin30^\circ/(eB)=\SI{4.2}{cm}$; $T=2\pi m_p/(eB)=\SI{1.3e-6}{s}$;
+      $h=v\cos30^\circ\,T=\SI{0.45}{m}$.
+\item The force $e\vv\ex\B=evB(\ihat\ex\khat)=-evB\,\jhat$ starts towards $-y$: a half circle of radius
+      $r=m_pv/(eB)=\SI{6.3}{cm}$ brings the proton back to the $y$ axis at $y=-2r=-\SI{12.5}{cm}$, moving along
+      $-x$, after $T/2=\pi m_p/(eB)=\SI{6.6e-7}{s}$.
+\item $v=E/B=\SI{2.0e5}{m/s}$; $V=Ed=\SI{150}{V}$.
+\item $f=eB/(2\pi m)=\SI{9.1}{\mega\hertz}$; $K_{\max}=(eBR)^2/(2m)=\SI{2.0e-12}{J}=\SI{12.4}{\MeV}$.
+\item $F=I\ell B\sin60^\circ=\SI{1.04}{N}$.
+\item Chord $=\sqrt{0.30^2+0.40^2}=\SI{0.50}{m}$, perpendicular to $\B$: $F=I\ell_{ab}B=\SI{0.50}{N}$, perpendicular to the
+      chord in the plane of the L.
+\item $a=I\ell B/m=(4.0)(0.25)(0.50)/0.20=\SI{2.5}{m/s^2}$. Once the rod moves it develops a motional emf
+      opposing the battery (\chref{ch:induction}), so the current and the force fall.
+\item $NIAB=(200)(0.50)(\num{5.0e-3})(0.40)=\SI{0.20}{N.m}$ when the plane is parallel to $\B$; zero when it is
+      perpendicular.
+\item (a) $\mu B=\SI{0.15}{J}$; (b) $2\mu B=\SI{0.30}{J}$.
+\item $S=(\num{2.0e-3})(50)/(1-0.002)=\SI{0.100}{\ohm}$ (more precisely \SI{0.1002}{\ohm}); $R_{\text{ser}}=20/\num{2.0e-3}-50
+      =\SI{9950}{\ohm}$.
+\item $NAB/k=(50)(\num{4.0e-4})(0.25)/(\num{1.0e-7})=\SI{5.0e4}{rad/A}=\SI{0.050}{rad/\micro A}$, about
+      $2.9^\circ$ per microampere.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-magforce}
+
+These problems combine the chapter's ideas with mechanics from Volume~I, in the style of JEE Advanced.
+
+\begin{challengebox}{Released from rest in crossed fields}\label{ch-mf-cycloid}
+A particle of mass $m$ and positive charge $q$ is released from rest at the origin in uniform fields
+$\vE=E\,\jhat$ and $\B=B\,\khat$. (a) Show that in a frame moving with velocity $\vc{u}=(E/B)\,\ihat$ the
+particle feels only a magnetic force. (b) Hence describe its motion in the laboratory, and find the greatest
+distance it reaches from the $x$ axis and its greatest speed. (c) Check the greatest speed using energy.
+\challengeans{(a) At speeds small compared with $c$ the force is the same in both frames. Write the lab
+velocity as $\vv=\vc{u}+\vv'$, with $\vv'$ the velocity in the moving frame. Then
+$\vF=q(\vE+\vc{u}\ex\B+\vv'\ex\B)$, and $\vc{u}\ex\B=(E/B)B\,(\ihat\ex\khat)=-E\,\jhat$ cancels $\vE$. So
+$\vF=q\vv'\ex\B$: a pure magnetic force in the moving frame. (b) In that frame the particle starts with
+$\vv'=-\vc{u}$, speed $E/B$, and so moves on a circle of radius $r=m(E/B)/(qB)=mE/(qB^2)$ at angular frequency
+$qB/m$. In the lab the centre of that circle moves along $x$ at $E/B$: the particle traces a cycloid, like a
+point on the rim of a wheel rolling along the $x$ axis, coming to rest momentarily on the axis once per
+period $2\pi m/(qB)$. Its greatest distance from the axis is the diameter, $2mE/(qB^2)$, reached when its
+velocity in the moving frame is $+\vc{u}$, so its greatest lab speed is $2E/B$. (c) The magnetic force does no
+work, so $\tfrac12mv^2=qEy$; at $y=2mE/(qB^2)$, $v^2=2qE(2mE)/(mqB^2)=4E^2/B^2$, so $v=2E/B$, as found.}
+\end{challengebox}
+
+\begin{challengebox}{Magnetic focusing and \texorpdfstring{$e/m$}{e/m}}
+Electrons accelerated from rest through \SI{1000}{V} leave a small hole as a narrow cone of small half-angle,
+travelling along a uniform field $B$. (a) Explain why the beam comes back to a point on the axis. (b) Find the
+distance $\ell_f$ from the hole to the first focus, and show that $e/m=8\pi^2V/(B^2\ell_f^2)$. (c) Evaluate $\ell_f$ for
+$B=\SI{5.0}{\milli\tesla}$, using $e/m=\SI{1.76e11}{C/kg}$.
+\challengeans{(a) Each electron spirals on a helix that starts on the axis. Whatever its small angle $\alpha$, its
+period is the same, $T=2\pi m/(eB)$, so after one period every electron is back on the axis (its circle
+passes through the starting line). (b) In that time an electron advances $v\cos\alpha\,T\approx vT$, the same for
+all to first order in $\alpha$ (the small-angle approximation, \chref{ch:toolkit}: $\cos\alpha\approx1-\alpha^2/2$). So
+$\ell_f=vT=2\pi mv/(eB)$ with $v=\sqrt{2eV/m}$: $\ell_f=(2\pi/B)\sqrt{2mV/e}$, and squaring, $e/m=8\pi^2V/(B^2\ell_f^2)$. (c)
+$\ell_f=(2\pi/\num{5.0e-3})\sqrt{2(1000)/\num{1.76e11}}=\SI{0.134}{m}$, about \SI{13}{cm}. This is Busch's method for $e/m$,
+and the idea behind magnetic lenses in electron microscopes.}
+\end{challengebox}
+
+\begin{challengebox}{A rod on inclined rails}
+Two smooth rails, \SI{0.50}{m} apart, slope at $30^\circ$ to the horizontal, in a uniform \emph{vertical} field of
+\SI{0.40}{\tesla}. A rod of mass \SI{0.10}{kg} lies across them, perpendicular to the rails. (a) What current through
+the rod keeps it at rest, and which way must the magnetic force point? (b) Find the normal force from the
+rails. (c) If the current is doubled, find the rod's initial acceleration.
+\challengeans{The rod is horizontal and $\B$ vertical, so the magnetic force $I\ell B$ is horizontal; for balance
+it must point into the slope (towards the uphill side). Resolve along and perpendicular to the incline (as in
+\chref{ch:newton}). (a) Along the slope, $I\ell B\cos30^\circ=mg\sin30^\circ$, so
+$I=mg\tan30^\circ/(\ell B)=(0.10)(9.8)(0.577)/[(0.50)(0.40)]=\SI{2.8}{A}$. (b) Perpendicular to the slope,
+$N=mg\cos30^\circ+I\ell B\sin30^\circ=0.849+0.283=\SI{1.13}{N}$, which equals $mg/\cos30^\circ$. (c) With $2I$ the
+force along the slope is $2I\ell B\cos30^\circ-mg\sin30^\circ=mg\sin30^\circ$, up the slope, so
+$a=g\sin30^\circ=\SI{4.9}{m/s^2}$ (as long as motional emf, \chref{ch:induction}, is neglected).}
+\end{challengebox}
+
+\begin{challengebox}{Entering a field at an angle}
+A uniform field $B$ (into the page) fills the half-space to the right of a straight boundary. A particle of
+charge $q$ and mass $m$ crosses the boundary with speed $v$, its velocity making an angle $\alpha$ with the
+boundary. (a) Show that it leaves through the boundary at the same angle, a distance $2r\sin\alpha$ from the
+entry point. (b) Show that the time spent in the field is $2\alpha m/(qB)$ for one sign of charge and
+$(2\pi-2\alpha)m/(qB)$ for the other, and say which is which if the velocity points into the region and up
+the page. (c) Evaluate both times and the distance for $v=\SI{1.0e6}{m/s}$, $B=\SI{0.10}{\tesla}$, $\alpha=30^\circ$ for
+a proton and for an electron.
+\challengeans{(a) Inside, the path is an arc of a circle of radius $r=mv/(qB)$. A circle crosses a straight line
+symmetrically, so the exit velocity makes the same angle with the boundary as the entry velocity, and the
+chord between entry and exit has length $2r\sin(\text{half the angle turned})$. (b) Take the boundary as the
+$y$ axis, the field in $x>0$, and $\vv=v(\sin\alpha,\cos\alpha)$. For a positive charge the force
+$q\vv\ex(-B\khat)$ is $qvB(-\cos\alpha,\sin\alpha)$, pointing back towards the boundary, so the velocity turns
+anticlockwise from direction $90^\circ-\alpha$ to $90^\circ+\alpha$: through $2\alpha$, in time
+$2\alpha/\omega=2\alpha m/(qB)$. The chord is $2r\sin\alpha$. A negative charge turns clockwise, the long way round,
+through $2\pi-2\alpha$, in time $(2\pi-2\alpha)m/(qB)$, and its chord is again $2r\sin\alpha$. (c) Proton:
+$r=\SI{0.104}{m}$, chord $=\SI{0.104}{m}$, time $(\pi/3)/(\num{9.58e6})=\SI{1.09e-7}{s}$. Electron: $r=\SI{5.7e-5}{m}$,
+chord $\SI{5.7e-5}{m}$, time $(5\pi/3)(m_e/eB)=(5.24)(\num{5.69e-11})=\SI{3.0e-10}{s}$.}
+\end{challengebox}

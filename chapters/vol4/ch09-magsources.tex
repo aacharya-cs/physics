@@ -1,0 +1,1103 @@
+\ncertchapter{9}{Magnetic Fields of Currents}\chlabel{ch:magsources}
+
+\chref{ch:magforce} took the magnetic field as given and asked what it does to moving charges and
+currents. This chapter asks the other half of the question: where does the field come from? Oersted's
+compass already gave the answer in outline. A current makes a magnetic field, and the field curls
+round the wire rather than pointing towards or away from it. Within months of Oersted's announcement in
+1820, Jean-Baptiste Biot and F\'elix Savart in Paris had measured how the field of a long wire falls off
+with distance, and Amp\`ere had shown that two currents push or pull on each other and had begun the
+experiments that led, over the next five years, to his law for the force between current elements. Between
+them they gave physics a rule for computing the magnetic field of any steady current.
+
+\begin{motivbox}{What this chapter does}
+The chapter builds the magnetic field of currents in the same two ways that Part~A built the electric
+field of charges. The first is to add up the fields of small pieces, as Coulomb's law was added up for
+rods, rings and discs in \chref{ch:efield} (Section~\ref{sec:continuous}); here the piece is a current
+element and the rule is the \emph{Biot--Savart law}. It gives the field of a straight wire, of an arc
+and of a circular loop, and it shows that far from a small loop the field has exactly the shape of the
+electric dipole's field. The second way is a law about a whole closed path, \emph{Amp\`ere's circuital
+law}, which plays the part that Gauss's law played in \chref{ch:gauss}: for currents with enough symmetry
+it gives the field in a line or two. With it come the fields of thick wires, cables, solenoids and toroids.
+The chapter ends where Amp\`ere began, with the force between two parallel currents, which once defined the
+ampere. The mathematical tools are the cross product (\chref{ch:toolkit}, Section~\ref{sec:vecalg}),
+integration (Section~\ref{sec:integration}) and the line integral and circulation of a vector field
+(Section~\ref{sec:fields}).
+\end{motivbox}
+
+Throughout, currents are \emph{steady}: they do not change in time, and they flow round closed circuits.
+That restriction matters. Amp\`ere's law in the form given here is false for changing currents, and
+repairing it, in \chref{ch:emwaves}, is the step that leads to electromagnetic waves.
+
+\section{The Biot--Savart Law}\label{sec:biot-savart}
+
+\subsection{The field of a current element}
+
+The electric field of a charged body was found by cutting the body into small charges $dq$, using
+Coulomb's law for each, and adding the results. The same plan works for a current if the right small piece
+can be found. A steady current cannot be cut into point charges at rest, but it can be cut into short
+\emph{current elements}: a length $d\vl$ of wire, pointing along the current, carrying current $I$. The
+product $I\,d\vl$ (units \si{A.m}) plays the part of $dq$.
+
+\begin{keybox}{The Biot--Savart law}
+A current element $I\,d\vl$ produces at a point $P$, displaced by $\vr$ from the element, the magnetic field
+\[
+d\B=\frac{\mu_0}{4\pi}\,\frac{I\,d\vl\ex\uhat{r}}{r^2},\qquad
+dB=\frac{\mu_0}{4\pi}\,\frac{I\,d\ell\,\sin\theta}{r^2},
+\]
+where $\uhat r=\vr/r$ and $\theta$ is the angle between $d\vl$ and $\vr$. The constant
+\[
+\mu_0=4\pi\times10^{-7}\ \si{T.m/A}
+\]
+is the \emph{permeability of free space} (accurate to better than one part in $10^{9}$; see
+Remark~\ref{rem:ms-ampere-def}). The field of a whole circuit is the vector sum, $\B=\int d\B$, over all its
+elements.
+\end{keybox}
+
+The law is stated from experiment, not derived. Biot and Savart measured the field of whole circuits, and
+the element law is the simplest rule whose sum reproduces every such measurement; a single isolated current
+element cannot exist in a steady state (where would its current go?), so the law is tested only through
+its predictions for complete circuits, which it has passed for two centuries. Figure~\ref{fig:ms-biot}
+shows the geometry. The field of the element is perpendicular to the plane containing $d\vl$ and $\vr$, with
+its sense given by the right-hand rule for $d\vl\ex\uhat r$ (\chref{ch:magforce}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_biot}
+\figcaption{fig:ms-biot}{The Biot--Savart law in perspective. A current element $I\,d\vl$ at $O$ produces at
+$P$ a field $d\B$ perpendicular to the plane containing $d\vl$ and $\vr$ (shaded), in the sense of
+$d\vl\ex\vr$. Its size falls as $1/r^2$ and is proportional to $\sin\theta$: an element produces no field
+at points along its own line.}
+\end{figure}
+
+\subsection{Coulomb and Biot--Savart compared}
+
+Set beside Coulomb's law for a charge element, $d\vE=\dfrac{1}{4\pi\varepsilon_0}\dfrac{dq}{r^2}\uhat r$
+(\chref{ch:charge}), the Biot--Savart law shows a close family resemblance and two sharp differences.
+\begin{itemize}
+\item \emph{Alike.} Both fall off as $1/r^2$, both obey superposition, and both have a constant written
+      with a $4\pi$ ($1/(4\pi\varepsilon_0)$ and $\mu_0/(4\pi)$), so that the $4\pi$ disappears from the laws for
+      whole surfaces and loops (Gauss's law, and Amp\`ere's law below).
+\item \emph{Different source.} The source of $\vE$ is a scalar, $dq$; the source of $\B$ is a vector, $I\,d\vl$.
+\item \emph{Different direction.} $d\vE$ points along $\uhat r$, away from the source; $d\B$ is perpendicular
+      to $\uhat r$ and to the element. Electric field lines start and end on charges, while the magnetic field
+      lines of a current curl round it and close on themselves.
+\end{itemize}
+The numbers are also instructive: $\mu_0/(4\pi)=10^{-7}$ in SI units, while $1/(4\pi\varepsilon_0)=9\times10^{9}$.
+Their ratio is $1/(\mu_0\varepsilon_0)=\SI{9.0e16}{m^2/s^2}=c^2$, the square of the speed of light. That
+the speed of light can be found from a capacitor and a coil was one of the great clues of the nineteenth
+century; \chref{ch:emwaves} explains it.
+
+\begin{remarkbox}{A single moving charge}
+For a charge $q$ moving slowly with velocity $\vv$, the product $I\,d\vl$ is replaced by $q\vv$ (a current
+element is just many charges moving together, and the sum of $q\vv_d$ over the carriers in it is $I\,d\vl$, as
+in the derivation of the force on a wire in \chref{ch:magforce}). The charge then produces
+$\B=\dfrac{\mu_0}{4\pi}\dfrac{q\vv\ex\uhat r}{r^2}$ at points displaced by $\vr$ from it. This is accurate only
+for $v\ll c$, and only as an approximation for the instant considered; its use in this book is to see
+that every magnetic field comes from moving charge.
+\end{remarkbox}
+
+\begin{trapbox}{the field of an element is not along $\vr$}
+Habit from electrostatics makes students draw $d\B$ along the line from the element to the point. It is
+perpendicular to that line, and to the element. And an element contributes nothing at points on its own
+line ($\theta=0$ or $180^\circ$), which is why the straight parts of many circuits drop out of problems.
+\end{trapbox}
+
+\begin{methodbox}{Using the Biot--Savart law}
+\begin{enumerate}[label=\arabic*.,itemsep=1pt]
+\item Draw the circuit and the field point $P$. Choose a typical element $d\vl$ and draw $\vr$ from it to
+      $P$.
+\item Find the direction of $d\B$ from $d\vl\ex\vr$. If every element gives the same direction, only
+      magnitudes need adding; if not, use symmetry to see which components cancel.
+\item Write $dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\ell\sin\theta}{r^2}$ in terms of one variable (a length or
+      an angle), and integrate over the circuit.
+\item Check the dimensions ($\mu_0I/\text{length}$ is a field) and a limiting case.
+\end{enumerate}
+\end{methodbox}
+
+\section{The Field of a Straight Wire}\label{sec:wire-field}
+
+The straight wire is the field Oersted saw and Biot and Savart measured. Every circuit drawn with straight
+sides is built from it, so it is worth deriving with care for a segment of any length.
+
+\begin{derivbox}{A finite straight wire}
+A straight wire carries current $I$ from $A$ to $C$ (Figure~\ref{fig:ms-finite}). Let $P$ be a point at
+perpendicular distance $d$ from the line of the wire, with $O$ the foot of the perpendicular. An element
+$d\vl$ at height $y$ above $O$ is seen from $P$ at angle $\theta$ from the perpendicular $PO$, so
+\[
+y=d\tan\theta,\qquad d\ell=dy=d\sec^2\theta\,d\theta,\qquad r=d\sec\theta .
+\]
+Every element gives a field at $P$ in the same direction (into the page in the figure), so the sizes add.
+The angle between $d\vl$ and $\vr$ is $90^\circ-\theta$, whose sine is $\cos\theta$. Then
+\[
+dB=\frac{\mu_0I}{4\pi}\,\frac{d\ell\cos\theta}{r^2}
+  =\frac{\mu_0I}{4\pi}\,\frac{d\sec^2\theta\,\cos\theta\,d\theta}{d^2\sec^2\theta}
+  =\frac{\mu_0I}{4\pi d}\cos\theta\,d\theta .
+\]
+If the ends subtend angles $\theta_1$ (below $PO$) and $\theta_2$ (above), integrate from $-\theta_1$ to
+$\theta_2$:
+\[
+B=\frac{\mu_0I}{4\pi d}\big[\sin\theta\big]_{-\theta_1}^{\theta_2}=\frac{\mu_0I}{4\pi d}\,(\sin\theta_1+\sin\theta_2).
+\]
+If both ends lie on the same side of $O$, the angle of the nearer end counts as negative, and the bracket
+becomes the difference of the two sines.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_finite}
+\figcaption{fig:ms-finite}{The field of a finite straight wire at $P$. An element at height $y$ is seen at
+angle $\theta$ from the perpendicular $PO$; the ends subtend $\theta_1$ and $\theta_2$. Every element gives a field
+into the page at $P$, so $B=\mu_0I(\sin\theta_1+\sin\theta_2)/(4\pi d)$.}
+\end{figure}
+
+\begin{keybox}{Field of a straight wire}
+A straight segment carrying current $I$ produces, at perpendicular distance $d$,
+\[
+B=\frac{\mu_0I}{4\pi d}(\sin\theta_1+\sin\theta_2),
+\]
+with $\theta_1,\theta_2$ the angles subtended by the ends, measured from the perpendicular. For a long
+(infinite) wire, $\theta_1=\theta_2=90^\circ$:
+\[
+B=\frac{\mu_0I}{2\pi d}.
+\]
+The field lines are circles centred on the wire, in planes perpendicular to it, with the sense given by
+the \emph{right-hand grip rule}: grip the wire with the right thumb along the current; the fingers curl
+the way $\B$ points.
+\end{keybox}
+
+Figure~\ref{fig:ms-wirelines} shows the field of a long wire in perspective. Its pattern is unlike any
+electric field met in Part~A: the lines neither begin nor end, but close on themselves round the current.
+The field is strongest near the wire and falls off as $1/d$, more slowly than the $1/d^2$ of a point
+charge, because a long wire is an extended source (compare the $1/d$ field of a long line of charge in
+\chref{ch:efield}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_wirelines}
+\figcaption{fig:ms-wirelines}{The field of a long straight wire. The field lines are circles round the wire
+in planes perpendicular to it; with the current upwards they circulate anticlockwise seen from above (the
+right-hand grip rule). The arrows on the near side are drawn with lengths in proportion to
+$B=\mu_0I/(2\pi r)$: at twice the distance, half the field.}
+\end{figure}
+
+\textbf{Checks and limits.} The dimensions are right: $\mu_0I/d$ has units $\si{T.m.A^{-1}}\times\si{A}/\si{m}=\si{T}$.
+For a very short segment of length $\ell$ ($\theta_1=\theta_2=\theta$ small), $\sin\theta\approx\ell/(2d)$ and
+$B\approx\mu_0I\ell/(4\pi d^2)$, the field of a single element seen broadside, as it should be. The
+``infinite'' wire is a model: it is accurate when $P$ is much closer to the wire than to either end (at a
+distance of one-tenth of the half-length, the finite formula is only $0.5\%$ below the infinite one), and
+it ignores the rest of the circuit, whose field must be added if it is nearby.
+
+\begin{exbox}{Oersted's experiment with numbers}\label{ex:ms-oersted}
+A long straight wire carrying \SI{10}{A} runs north--south \SI{5.0}{cm} above a compass. The horizontal
+component of the Earth's field there is \SI{3.5e-5}{\tesla}, pointing north. Through what angle does the needle
+turn when the current flows north?
+
+\emph{Reasoning.} The wire's field at the needle is $B=\mu_0I/(2\pi d)=(2\times10^{-7})(10)/0.050=\SI{4.0e-5}{\tesla}$,
+about the size of the Earth's field. Below a wire carrying current north, the right-hand grip rule gives a
+field pointing west (Figure~\ref{fig:mf-oersted}). The needle aligns with the resultant of \SI{3.5e-5}{\tesla}
+north and \SI{4.0e-5}{\tesla} west, at $\tan^{-1}(4.0/3.5)=49^\circ$ west of north. Oersted's effect was easy to
+see because an ordinary current makes a field comparable with the Earth's a few centimetres away.
+\end{exbox}
+
+\subsection{Semi-infinite and bent wires}
+
+Two special cases of the finite-wire result carry most of the problems on bent wires
+(Figure~\ref{fig:ms-shapes}).
+\begin{itemize}
+\item \emph{A point on the perpendicular through one end of a long wire} (a semi-infinite wire seen from its
+      end): $\theta_1=0$, $\theta_2=90^\circ$, so $B=\dfrac{\mu_0I}{4\pi d}$, half the infinite-wire value.
+\item \emph{A point on the line of the wire, or on its extension}: every element has $d\vl$ parallel to $\vr$,
+      so $d\vl\ex\uhat r=0$ and $B=0$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_shapes}
+\figcaption{fig:ms-shapes}{Three standard shapes. (a) A semi-infinite wire gives $\mu_0I/(4\pi d)$ at $P$, on
+the perpendicular through its end, and nothing at $Q$, on its own line. (b) An L-shaped wire: at $P$, on the
+line of the vertical arm, only the horizontal arm contributes. (c) A hairpin: at the centre $C$ the two
+straight wires and the semicircle all give fields into the page.}
+\end{figure}
+
+\begin{exbox}{An L-shaped wire}\label{ex:ms-L}
+A long wire carrying current $I$ is bent at a right angle at $O$ (Figure~\ref{fig:ms-shapes}b). Find the
+field at $P$, a distance $d$ from $O$ on the extension of one arm.
+
+\emph{Reasoning.} $P$ lies on the line of the vertical arm, which therefore contributes nothing. For the
+horizontal arm, $P$ is on the perpendicular through its end $O$, at distance $d$: a semi-infinite wire seen
+from its end, $B=\mu_0I/(4\pi d)$. Its direction: current along $+x$ towards $O$, point below, so
+$\ihat\ex(-\jhat)=-\khat$, into the page. The answer is half the field of a whole infinite wire at the same
+distance, a useful check.
+\end{exbox}
+
+\begin{exbox}{The centre of a square loop}\label{ex:ms-square}
+A square loop of side \SI{10}{cm} carries \SI{5.0}{A}. Find the field at its centre, and compare it with
+a circular loop made from the same length of wire.
+
+\emph{Reasoning.} Each side is a finite wire at distance $d=a/2$ from the centre, whose ends subtend
+$\theta_1=\theta_2=45^\circ$. All four sides give fields in the same direction (by symmetry, and by the
+right-hand rule), so
+\[
+B=4\times\frac{\mu_0I}{4\pi(a/2)}\,(2\sin45^\circ)=\frac{2\sqrt2\,\mu_0I}{\pi a}
+=\frac{2\sqrt2(4\pi\times10^{-7})(5.0)}{\pi(0.10)}=\SI{5.7e-5}{\tesla}.
+\]
+The same \SI{40}{cm} of wire bent into a circle has radius $R=0.40/(2\pi)=\SI{6.4}{cm}$ and, from the result of the
+next section, $B=\mu_0I/(2R)=\SI{4.9e-5}{\tesla}$. The square gives the stronger field at its centre, because its
+sides come closer to the centre than the circle does.
+\end{exbox}
+
+\begin{trapbox}{which angles?}
+In $B=\mu_0I(\sin\theta_1+\sin\theta_2)/(4\pi d)$ the angles are measured from the perpendicular to the wire.
+Many books measure them from the wire instead and write $\cos\alpha_1+\cos\alpha_2$; the two are the same
+formula. Mixing the conventions (sines with angles from the wire) is a common error, and so is taking
+$\theta_1=-90^\circ$ instead of $0$ for a point opposite the end of a semi-infinite wire.
+\end{trapbox}
+
+\section{The Field of a Circular Loop}\label{sec:loop-field}
+
+The other building block is the circle. At the centre of a circular arc the Biot--Savart integral is
+trivial; on the axis of a full loop it takes one line of symmetry; and far from the loop it reveals the
+dipole.
+
+\subsection{An arc and a loop at the centre}
+
+\begin{derivbox}{The centre of an arc}
+An arc of radius $R$ subtending angle $\phi$ (in radians) at its centre $O$ carries current $I$
+(Figure~\ref{fig:ms-arc}). Every element is at distance $R$ from $O$ and perpendicular to the radius, so
+$\sin\theta=1$, and every element gives a field in the same direction, perpendicular to the plane of the arc.
+The total arc length is $R\phi$, so
+\[
+B=\frac{\mu_0I}{4\pi R^2}\int d\ell=\frac{\mu_0I}{4\pi R^2}\,R\phi=\frac{\mu_0I\phi}{4\pi R}.
+\]
+For a full circle, $\phi=2\pi$: $B=\mu_0I/(2R)$; for a flat coil of $N$ turns, $B=\mu_0NI/(2R)$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_arc}
+\figcaption{fig:ms-arc}{The field at the centre of a circular arc. Every element is at the same distance $R$
+and perpendicular to its radius, so the contributions simply add: $B=\mu_0I\phi/(4\pi R)$. For this
+anticlockwise current the field at $O$ points out of the page.}
+\end{figure}
+
+The direction at the centre follows from the right-hand rule: curl the fingers of the right hand along the
+current, and the thumb points along $\B$ at the centre. An anticlockwise current, seen from the front, gives a
+field out of the page towards the viewer.
+
+\begin{exbox}{A hairpin}\label{ex:ms-hairpin}
+A long wire carrying \SI{10}{A} is bent into a hairpin: two parallel straight sections joined by a semicircle
+of radius \SI{2.0}{cm} (Figure~\ref{fig:ms-shapes}c). Find the field at the centre $C$ of the semicircle.
+
+\emph{Reasoning.} The three parts give fields in the same direction at $C$ (into the page in the figure;
+check each with the right-hand rule). Each straight section is a semi-infinite wire with $C$ on the
+perpendicular through its end, at distance $R$: $\mu_0I/(4\pi R)$ each. The semicircle gives
+$\mu_0I\pi/(4\pi R)=\mu_0I/(4R)$. In total
+\[
+B=2\frac{\mu_0I}{4\pi R}+\frac{\mu_0I}{4R}=\frac{\mu_0I}{4R}\Big(1+\frac2\pi\Big)
+=\frac{(4\pi\times10^{-7})(10)}{4(0.020)}(1.637)=\SI{2.6e-4}{\tesla}.
+\]
+\end{exbox}
+
+\subsection{On the axis of a loop}
+
+Off the centre, the elements of a loop no longer give parallel fields, and symmetry has to do the work.
+
+\begin{derivbox}{Field on the axis}
+A circular loop of radius $R$ carries current $I$; $P$ is on its axis at distance $z$ from the centre
+(Figure~\ref{fig:ms-loopaxis}). Every element is the same distance $r=\sqrt{R^2+z^2}$ from $P$ and
+perpendicular to the line joining it to $P$ (the element is tangent to the loop, the line lies in the plane
+through the axis), so each gives
+\[
+dB=\frac{\mu_0I}{4\pi}\frac{d\ell}{R^2+z^2},
+\]
+perpendicular to $\vr$, in the plane containing the axis and the element. Resolve it along the axis and
+across it. The element diametrically opposite gives the same size, with the cross-axis part reversed: those
+parts cancel in pairs. The axial parts, $dB\sin\alpha$ with $\sin\alpha=R/r$, all point the same way and add:
+\[
+B=\oint\frac{\mu_0I}{4\pi}\frac{d\ell}{R^2+z^2}\cdot\frac{R}{\sqrt{R^2+z^2}}
+=\frac{\mu_0IR}{4\pi(R^2+z^2)^{3/2}}\,(2\pi R)=\frac{\mu_0IR^2}{2(R^2+z^2)^{3/2}} .
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_loopaxis}
+\figcaption{fig:ms-loopaxis}{The field on the axis of a circular loop. The element at the top gives $d\B$
+perpendicular to $\vr$, in the page; the element at the bottom gives a field whose vertical part is
+opposite. The vertical parts cancel round the loop, and only the axial parts $dB\sin\alpha$ survive.}
+\end{figure}
+
+\begin{keybox}{Field on the axis of a circular loop}
+A loop of $N$ turns of radius $R$ carrying current $I$ produces on its axis, at distance $z$ from the centre,
+\[
+B=\frac{\mu_0NIR^2}{2(R^2+z^2)^{3/2}},
+\]
+directed along the axis in the sense of the loop's magnetic moment $\vmu=NI\pi R^2\,\uhat n$
+(\chref{ch:magforce}). At the centre, $B=\mu_0NI/(2R)$. Far away ($|z|\gg R$),
+\[
+B\approx\frac{\mu_0NIR^2}{2|z|^3}=\frac{\mu_0}{4\pi}\,\frac{2\mu}{|z|^3}.
+\]
+\end{keybox}
+
+Figure~\ref{fig:ms-Bz} plots the result. Two checks: at $z=0$ it gives $\mu_0I/(2R)$, the centre of a full
+circle found above; and the field is the same at $z$ and $-z$, as the symmetry of the loop demands.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_Bz}
+\figcaption{fig:ms-Bz}{The field on the axis of a circular loop, $B=B_0(1+z^2/R^2)^{-3/2}$ with $B_0=\mu_0I/(2R)$.
+It falls to $B_0/(2\sqrt2)\approx0.35B_0$ at $z=R$. Beyond about $2R$ it follows the dipole form
+$\mu_0IR^2/(2|z|^3)$ (dashed), which at $z=3R$ is $17\%$ high and becomes exact as $z\to\infty$.}
+\end{figure}
+
+\begin{exbox}{A flat coil}\label{ex:ms-coil}
+A flat circular coil of 100 turns and radius \SI{10}{cm} carries \SI{5.0}{A}. Find the field at its centre and at a
+point on its axis \SI{10}{cm} away. How far along the axis does the dipole form come within $5\%$ of the exact
+value?
+
+\emph{Reasoning.} At the centre $B_0=\mu_0NI/(2R)=(4\pi\times10^{-7})(500)/(0.20)=\SI{3.1e-3}{\tesla}$. At $z=R$,
+$(R^2+z^2)^{3/2}=2^{3/2}R^3$, so $B=B_0/2^{3/2}=\SI{1.1e-3}{\tesla}$. The ratio of the dipole form to the exact field
+is $(1+R^2/z^2)^{3/2}$; setting this equal to $1.05$ gives $R^2/z^2=1.05^{2/3}-1=0.033$, that is, $z=5.5R$, or
+about \SI{55}{cm}. (By the binomial approximation of \chref{ch:toolkit}, Section~\ref{sec:approx}, the ratio is
+about $1+\tfrac32R^2/z^2$, which gives the same answer.)
+\end{exbox}
+
+\subsection{The loop as a magnetic dipole}
+
+The far field $\dfrac{\mu_0}{4\pi}\dfrac{2\mu}{z^3}$ is the exact counterpart of the field on the axis of
+an electric dipole, $\dfrac{1}{4\pi\varepsilon_0}\dfrac{2p}{z^3}$ (\chref{ch:efield},
+Section~\ref{sec:dipole-field}), with $\mu_0/(4\pi)$ in place of $1/(4\pi\varepsilon_0)$ and $\mu$ in place of
+$p$. \chref{ch:magforce} showed that a loop in a field behaves like a dipole; here a loop \emph{makes} a field
+like a dipole's. The correspondence holds in every direction, not only on the axis. In the plane of the loop
+it can be checked directly.
+
+\begin{derivbox}{The far field in the plane of a small loop}
+Take a small square loop of side $a$, current $I$ anticlockwise (so $\vmu=Ia^2$ out of the page), and a point
+$P$ in its plane at distance $r\gg a$ from the centre, on the perpendicular bisector of two sides
+(Figure~\ref{fig:ms-square}). Use the finite-wire result for each side, keeping terms to lowest order in
+$a/r$.
+
+\emph{Sides 1 and 3}, parallel to each other at distances $r\mp a/2$, each subtend small angles, with
+$\sin\theta_1=\sin\theta_2\approx(a/2)/(r\mp a/2)$. Side~1 (nearer) gives a field into the page, side~3 out of it:
+\[
+B_{13}=\frac{\mu_0Ia}{4\pi}\Big[\frac{1}{(r-a/2)^2}-\frac{1}{(r+a/2)^2}\Big]\approx\frac{\mu_0I}{4\pi}\,\frac{2a^2}{r^3}
+\quad\text{(into the page).}
+\]
+\emph{Sides 2 and 4} lie along lines at distance $a/2$ from $P$'s line, with $P$ beyond both their ends. Each
+gives $\dfrac{\mu_0I}{4\pi(a/2)}\,(\sin\theta_{\text{far}}-\sin\theta_{\text{near}})$, and the difference of the two
+sines is $\tfrac{a^2}{8}\big[(r-a/2)^{-2}-(r+a/2)^{-2}\big]\approx a^3/(4r^3)$. Both point out of the page:
+\[
+B_{24}=2\times\frac{\mu_0I}{4\pi(a/2)}\,\frac{a^3}{4r^3}=\frac{\mu_0I}{4\pi}\,\frac{a^2}{r^3}\quad\text{(out of the page).}
+\]
+The net field is $\dfrac{\mu_0}{4\pi}\dfrac{(2-1)Ia^2}{r^3}=\dfrac{\mu_0}{4\pi}\dfrac{\mu}{r^3}$, into the page:
+opposite to $\vmu$, and half the axial field at the same distance. (A direct numerical sum of the
+Biot--Savart law for $r=50a$ agrees with this to $0.02\%$.)
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_square}
+\figcaption{fig:ms-square}{The far field in the plane of a small square loop. The nearest side gives a field
+into the page, the farthest side a slightly weaker field out of it; the other two sides give fields out of
+the page. To lowest order in $a/r$ the net field is $\mu_0\mu/(4\pi r^3)$, opposite to $\vmu$.}
+\end{figure}
+
+\begin{keybox}{The magnetic dipole field}
+Far from a small current loop of moment $\vmu$ (distance $r$ much larger than the loop),
+\[
+B_{\text{axis}}=\frac{\mu_0}{4\pi}\,\frac{2\mu}{r^3}\ \ (\text{along }\vmu),\qquad
+B_{\text{plane}}=\frac{\mu_0}{4\pi}\,\frac{\mu}{r^3}\ \ (\text{opposite to }\vmu),
+\]
+the same pattern as the electric dipole's field with $p/\varepsilon_0$ replaced by $\mu_0\mu$. The field
+depends on the loop only through $\vmu$: a square and a circle of the same $NIA$ have the same far field.
+\end{keybox}
+
+This result is the bridge to \chref{ch:magmatter}, which shows that a bar magnet has exactly this far field
+and so behaves as a current loop with some moment $\vmu$; magnetism in matter is the field of countless
+atomic loops. Here it has been derived on the axis and in the plane, which are the cases examinations use;
+\chref{ch:magmatter} combines the two to give the field in any direction.
+
+\begin{remarkbox}{Helmholtz coils}
+Two identical coaxial coils, a distance equal to their radius apart and carrying the same current in the same
+sense, make a field that is remarkably uniform near the midpoint (Figure~\ref{fig:ms-helmholtz}). At the
+midpoint, using the axial formula for each coil at $z=R/2$,
+\[
+B=2\times\frac{\mu_0NIR^2}{2(R^2+R^2/4)^{3/2}}=\Big(\frac45\Big)^{3/2}\frac{\mu_0NI}{R}=0.716\,\frac{\mu_0NI}{R}.
+\]
+The separation $R$ is chosen because it makes the second derivative of $B$ vanish at the midpoint
+(Challenge~\ref{ch-ms-helmholtz}), so the field changes only in fourth order with position. Helmholtz coils are
+used to cancel the Earth's field in delicate experiments and to calibrate magnetometers.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_helmholtz}
+\figcaption{fig:ms-helmholtz}{The field on the axis of a Helmholtz pair, in units of $B_0=\mu_0NI/(2R)$, one
+coil's field at its own centre. Each coil's field (dashed) peaks at its own plane; with separation $R$ the sum
+is flat around the midpoint.}
+\end{figure}
+
+\textbf{Where the model stops working.} The axial formula is exact on the axis only. Off the axis the field of
+a loop needs elliptic integrals (it was computed that way for Figure~\ref{fig:ms-sollines}), and examinations do
+not ask for it. The dipole forms are the first terms of an expansion in $R/r$ and are good to a few percent
+only beyond a few loop radii.
+
+\section{Amp\`ere's Circuital Law}\label{sec:ampere}
+
+\subsection{The need: a shortcut for symmetric currents}
+
+The Biot--Savart law always works, but it is laborious: the field inside a thick wire, or inside a solenoid
+of a thousand turns, needs a double or triple integral. Electrostatics met the same difficulty and solved it,
+for symmetric charges, with Gauss's law (\chref{ch:gauss}): a statement about a whole closed \emph{surface}
+that, with the right surface, gave the field in a line. Magnetism has its counterpart, a statement about a
+whole closed \emph{loop}. The quantity it uses is the circulation of $\B$ round the loop,
+\[
+\oint\B\cdot d\vl,
+\]
+the line integral of the tangential component of the field round a closed path (\chref{ch:toolkit},
+Section~\ref{sec:fields}).
+
+\subsection{The law made plausible}
+
+\begin{derivbox}{Circulation round a long straight wire}
+Take a long straight wire carrying current $I$, and first a circle of radius $r$ centred on it, traversed in
+the sense of the field. On it $\B$ is tangent, of constant size $\mu_0I/(2\pi r)$, so
+\[
+\oint\B\cdot d\vl=B\times2\pi r=\frac{\mu_0I}{2\pi r}\times2\pi r=\mu_0I,
+\]
+independent of $r$. Now take a loop of \emph{any} shape round the wire, in a plane perpendicular to it
+(Figure~\ref{fig:ms-ampere}a). Split each element $d\vl$ into a part along the radius from the wire and a part
+along the circle through it. $\B$ is along the circle, so only the second part counts, and it has length
+$r\,d\phi$, where $d\phi$ is the angle the element subtends at the wire:
+\[
+\B\cdot d\vl=\frac{\mu_0I}{2\pi r}\,r\,d\phi=\frac{\mu_0I}{2\pi}\,d\phi .
+\]
+The distance $r$ has cancelled. Going once round a loop that encloses the wire, $\phi$ increases by $2\pi$,
+so $\oint\B\cdot d\vl=\mu_0I$ again. For a loop that does \emph{not} enclose the wire
+(Figure~\ref{fig:ms-ampere}b), $\phi$ goes up and then comes back down, a net change of zero, and the
+circulation is zero. A loop that is not flat adds only steps parallel to the wire, which are perpendicular to
+$\B$ and contribute nothing. Finally, fields of several wires add, so the circulations add.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_ampere}
+\figcaption{fig:ms-ampere}{Why the circulation round a wire is $\mu_0I$ for any loop. (a) For an element of
+the loop, $\B\cdot d\vl=B\,r\,d\phi=\mu_0I\,d\phi/(2\pi)$: only the angle subtended at the wire matters, and a
+loop round the wire sweeps $2\pi$. (b) A loop that does not enclose the wire sweeps the angle out and back: a
+net circulation of zero, though $\B$ on the loop is not zero.}
+\end{figure}
+
+\begin{keybox}{Amp\`ere's circuital law}
+For steady currents, the circulation of $\B$ round any closed loop equals $\mu_0$ times the net current
+threading the loop (the current through any surface whose edge is the loop):
+\[
+\oint\B\cdot d\vl=\mu_0I_{\text{enc}}.
+\]
+A current counts as positive if it passes through the loop in the direction of the right thumb when the
+fingers curl round the loop in the direction of traversal, negative if the other way.
+\end{keybox}
+
+The derivation above covers any collection of long straight wires. That the same law holds for steady
+currents of \emph{any} shape is stated here without proof, because the proof from the Biot--Savart law needs
+vector calculus (the curl of a vector field) beyond this book; it is a theorem, not a new assumption.
+
+\begin{trapbox}{the field on the loop comes from all the currents}
+$I_{\text{enc}}$ includes only the currents threading the loop, but $\B$ in the integral is the \emph{total}
+field, due to all currents, inside and outside. Outside currents add nothing to the circulation (their
+contributions integrate to zero round the loop), but they do change $\B$ at each point of it. So
+$\oint\B\cdot d\vl=0$ does not mean $\B=0$ on the loop, and Amp\`ere's law gives $B$ itself only when symmetry
+makes $B$ constant along the parts of the loop that matter.
+\end{trapbox}
+
+\textbf{Where the law stops working.} The law holds for steady currents only, flowing round closed circuits.
+Consider a capacitor being charged (\chref{ch:circuits}). A loop round the wire leading to one plate encloses
+the current $I$; but a surface spanning the same loop could be bulged out to pass between the plates, where no
+charge flows, giving $I_{\text{enc}}=0$. The law cannot give two answers. Maxwell's repair, the
+\emph{displacement current}, is the subject of \chref{ch:emwaves} (Section~\ref{sec:displacement}); for steady
+currents it vanishes and the law stands as written.
+
+\begin{methodbox}{Using Amp\`ere's law}
+\begin{enumerate}[label=\arabic*.,itemsep=1pt]
+\item From the symmetry of the currents, decide the direction of $\B$ and on what it can depend (for a long
+      straight current with circular symmetry: tangential, depending only on the distance $r$).
+\item Choose an Amperian loop on which $\B$ is either tangent and of constant size, or perpendicular to the
+      path (contributing nothing), or zero.
+\item Evaluate $\oint\B\cdot d\vl$ in terms of the unknown $B$.
+\item Find $I_{\text{enc}}$, with signs, using the current density if the current is spread out.
+\item Solve for $B$, and check its direction with the right-hand grip rule.
+\end{enumerate}
+\end{methodbox}
+
+\subsection{Thick wires and cables}
+
+\begin{derivbox}{Inside and outside a thick wire}
+A long straight wire of radius $R$ carries current $I$ spread uniformly over its cross-section, so the current
+density is $J=I/(\pi R^2)$. By symmetry $\B$ is tangential and depends only on the distance $r$ from the axis.
+Take a circle of radius $r$ centred on the axis (Figure~\ref{fig:ms-thickwire}).
+Outside ($r\ge R$) it encloses all of $I$: $B\cdot2\pi r=\mu_0I$, so $B=\mu_0I/(2\pi r)$, exactly the thin-wire
+result. Inside ($r<R$) it encloses only the fraction $\pi r^2/(\pi R^2)$ of the current:
+\[
+B\cdot2\pi r=\mu_0I\frac{r^2}{R^2}\qquad\Longrightarrow\qquad B=\frac{\mu_0Ir}{2\pi R^2}.
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_thickwire}
+\figcaption{fig:ms-thickwire}{A long thick wire in cross-section, carrying current out of the page uniformly
+over its area. By symmetry $\B$ is tangent to circles centred on the axis, so Amp\`ere's law on such circles
+gives $B$ at once: the inner circle encloses only a fraction $r^2/R^2$ of the current.}
+\end{figure}
+
+Figure~\ref{fig:ms-Br} shows the result: the field rises linearly from zero on the axis to its largest value
+$\mu_0I/(2\pi R)$ at the surface, then falls as $1/r$. The comparison with a uniformly charged sphere or a
+planet's gravity (\chref{ch:gravitation}), which also rise linearly inside and fall outside, is close and not
+an accident: in each case only the source inside the chosen surface or loop counts. If the current flows only
+in a thin cylindrical shell (a hollow tube), a circle inside encloses nothing and $B=0$ there.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_Br}
+\figcaption{fig:ms-Br}{The field of a long thick wire with uniform current: $B\propto r$ inside, largest at the
+surface, and $B\propto1/r$ outside, where the wire acts as if all its current ran along its axis.}
+\end{figure}
+
+\begin{exbox}{A coaxial cable}\label{ex:ms-coax}
+A coaxial cable has an inner conductor of radius $a=\SI{1.0}{mm}$ and an outer conducting shell from
+$b=\SI{3.0}{mm}$ to $c=\SI{3.5}{mm}$ (Figure~\ref{fig:ms-coax}). A current of \SI{5.0}{A} flows out along the inner
+conductor and back along the outer, both spread uniformly. Find $B$ at $r=0.50$, $2.0$, $3.25$ and
+\SI{5.0}{mm}.
+
+\emph{Reasoning.} Circles centred on the axis, as for the thick wire.
+At $r=\SI{0.50}{mm}$ (inside the inner conductor): $B=\mu_0Ir/(2\pi a^2)=\SI{5.0e-4}{\tesla}$.
+At $r=\SI{2.0}{mm}$ (in the gap): the circle encloses $I$, so $B=\mu_0I/(2\pi r)=\SI{5.0e-4}{\tesla}$.
+At $r=\SI{3.25}{mm}$ (inside the outer shell): it encloses $I$ minus the part of the return current inside $r$,
+$I(r^2-b^2)/(c^2-b^2)=0.48I$, so $I_{\text{enc}}=0.52I$ and $B=\mu_0(0.52I)/(2\pi r)=\SI{1.6e-4}{\tesla}$.
+At $r=\SI{5.0}{mm}$ (outside): $I_{\text{enc}}=I-I=0$, so $B=0$.
+This is why coaxial cables are used for signals: the field is confined between the conductors, so the cable
+neither radiates nor picks up interference from outside fields.
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_coax}
+\figcaption{fig:ms-coax}{A coaxial cable in cross-section. The inner conductor carries current out of the page,
+the outer shell carries it back. A circle in the gap encloses $I$; a circle outside encloses no net current, so
+the field outside the cable is zero.}
+\end{figure}
+
+\subsection{An infinite current sheet}
+
+\begin{derivbox}{Field of a current sheet}
+A flat sheet carries current along its surface, with $J_s$ amperes per metre of width, the \emph{surface current density} (Figure~\ref{fig:ms-sheet}).
+Think of it as many parallel wires side by side. Each wire's field circles it; adding them, the components
+perpendicular to the sheet cancel between wires on either side, and what is left is parallel to the sheet and
+perpendicular to the current, pointing one way above the sheet and the opposite way below it, with the same
+size at equal distances. Take a rectangle of width $w$ straddling the sheet. Its sides perpendicular to the
+sheet contribute nothing; its sides parallel to the sheet contribute $Bw$ each; it encloses current $J_sw$:
+\[
+2Bw=\mu_0J_sw\qquad\Longrightarrow\qquad B=\frac{\mu_0J_s}{2}.
+\]
+The height of the rectangle never entered: the field is the same at every distance from the sheet.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_sheet}
+\figcaption{fig:ms-sheet}{An infinite current sheet seen edge on, current out of the page. The field is
+parallel to the sheet, opposite on the two sides, and of the same size $\mu_0J_s/2$ at every distance, just as
+the electric field of an infinite charged sheet is the same at every distance.}
+\end{figure}
+
+The parallel with electrostatics is again exact: an infinite charged sheet has a field $\sigma/(2\varepsilon_0)$ at
+every distance (\chref{ch:gauss}). Two parallel sheets with opposite currents give $\mu_0J_s$ between them and zero
+outside, just as two oppositely charged plates give a field only between them. A long solenoid, the subject of
+the next section, behaves like such a pair of sheets rolled into a tube.
+
+\section{Solenoids and Toroids}\label{sec:solenoid}
+
+A \emph{solenoid} is a long coil of wire wound as a helix. It is the magnetic equivalent of the parallel-plate
+capacitor: the device that makes a strong, uniform, controllable field in a region of space, in
+electromagnets, relays, MRI scanners and particle detectors.
+
+\subsection{The long solenoid}
+
+Figure~\ref{fig:ms-sollines} shows the field of a solenoid four times as long as its radius, computed by adding
+the exact fields of its forty turns. Inside, the field lines are nearly straight, parallel and evenly spaced: the
+field is nearly uniform. Outside, the lines spread over a much larger region, so the field there is far weaker.
+For a long solenoid these features become exact, and Amp\`ere's law gives the field.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_sollines}
+\figcaption{fig:ms-sollines}{Field lines of a solenoid of length four times its radius, computed by adding the
+exact fields of its 40 turns and tracing the lines numerically; current out of the page along the top row, into
+it along the bottom row. Inside, the lines are nearly parallel and evenly spaced (uniform field); outside they
+spread out (weak field). The lines that pass through the solenoid close round the outside far away.}
+\end{figure}
+
+\begin{derivbox}{Field inside a long solenoid}
+A long solenoid has $n$ turns per unit length, each carrying current $I$. Treat it as infinitely long and closely
+wound. By symmetry the field inside is along the axis (the field of each turn on its axis is axial, and the
+radial parts from turns on either side of any point cancel). Outside, the solenoid looks like a pair of opposite
+current sheets, and the field tends to zero. More carefully: a rectangle lying entirely outside encloses no
+current, so Amp\`ere's law makes the outside field the same at every distance from the axis; since it must vanish
+far away, it is zero everywhere outside an infinite solenoid. Take the rectangle $abcd$ of Figure~\ref{fig:ms-solenoid}, with side $ab$, of
+length $\ell$, inside and parallel to the axis, and side $cd$ outside. Then
+\[
+\oint\B\cdot d\vl=\underbrace{B\ell}_{ab}+\underbrace{0}_{bc,\,da}+\underbrace{0}_{cd}=\mu_0(n\ell)I,
+\]
+because $\B$ is perpendicular to $bc$ and $da$ where they are inside and zero where they are outside, and the
+rectangle is threaded by $n\ell$ turns. Hence
+\[
+B=\mu_0nI .
+\]
+The position of $ab$ never entered: the field is the same everywhere inside, not only on the axis.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_solenoid}
+\figcaption{fig:ms-solenoid}{Amp\`ere's law for a long solenoid, in section. The rectangle $abcd$ has one side
+inside, parallel to the uniform field, and one outside, where the field is negligible; it is threaded by $n\ell$
+turns. Moving $ab$ up or down changes nothing, so the field is uniform across the inside.}
+\end{figure}
+
+\begin{keybox}{Long solenoid}
+Inside a long, closely wound solenoid with $n$ turns per unit length carrying current $I$, the field is uniform
+and axial,
+\[
+B=\mu_0nI,
+\]
+directed by the right-hand grip rule (fingers along the current in the turns, thumb along $\B$). Outside it is
+negligible. At either end, on the axis, it is $\tfrac12\mu_0nI$.
+\end{keybox}
+
+\begin{derivbox}{The field on the axis of a finite solenoid}
+Treat the solenoid as a stack of loops: a slice of length $dz$ at axial distance $z$ from the field point $P$
+holds $n\,dz$ turns and gives, from the loop result, $dB=\mu_0n\,dz\,IR^2/[2(R^2+z^2)^{3/2}]$. With
+$z=R\cot\beta$, where $\beta$ is the angle between the axis and the line from $P$ to the edge of the slice,
+$dz=-R\csc^2\beta\,d\beta$ and $(R^2+z^2)^{3/2}=R^3\csc^3\beta$, so $dB=-\tfrac12\mu_0nI\sin\beta\,d\beta$.
+Integrating between the angles $\beta_1$ and $\beta_2$ at which the two ends are seen from $P$,
+\[
+B=\tfrac12\mu_0nI(\cos\beta_1-\cos\beta_2),
+\]
+with $\beta$ measured from the axis in one direction (so $\beta_2>\beta_1$). At the centre of a very long
+solenoid, $\beta_1\to0$ and $\beta_2\to\pi$: $B=\mu_0nI$. At one end of a long solenoid, $\beta_1\to0$ and
+$\beta_2=\pi/2$: $B=\tfrac12\mu_0nI$. At the end, half the solenoid is missing, so half the field.
+\end{derivbox}
+
+\begin{exbox}{A laboratory solenoid}\label{ex:ms-solenoid}
+A solenoid \SI{50}{cm} long and \SI{2.0}{cm} in radius has 1000 turns and carries \SI{2.0}{A}. Find the field inside,
+and at the centre of one end. How good is the ``long solenoid'' formula at its centre?
+
+\emph{Reasoning.} $n=1000/0.50=\SI{2000}{m^{-1}}$, so $B=\mu_0nI=(4\pi\times10^{-7})(2000)(2.0)=\SI{5.0e-3}{\tesla}$, about
+a hundred times the Earth's field. At the end, $B=\SI{2.5e-3}{\tesla}$. At the centre each end is seen at
+$\cos\beta=0.25/\sqrt{0.25^2+0.02^2}=0.9968$, so the finite formula gives $0.9968\,\mu_0nI$: the long-solenoid result
+is $0.3\%$ high. A length twenty-five times the radius is ``long'' for most purposes.
+\end{exbox}
+
+\begin{trapbox}{$n$ is turns per unit length}
+In $B=\mu_0nI$, $n$ is the number of turns per metre, not the total number of turns. Doubling the total number
+of turns on the same length doubles $B$; spreading the same turns over twice the length halves it. The radius of
+the solenoid does not appear at all (as long as the solenoid is long compared with its radius).
+\end{trapbox}
+
+\textbf{Where the model stops working.} The formula needs a solenoid much longer than its radius, closely wound, and
+points well inside, away from the ends. A real winding is a helix, so the coil also carries a small net current
+along its length and behaves partly like a straight wire, with a weak circular field outside. And it assumes empty
+space inside: an iron core multiplies the field by the relative permeability $\mu_r$, often by hundreds or
+thousands, which is how an electromagnet works (\chref{ch:magmatter}).
+
+\begin{remarkbox}{MRI magnets}
+The main magnet of an MRI scanner is a solenoid large enough to hold a person, wound from niobium--titanium wire
+cooled by liquid helium to about \SI{4}{K}, at which temperature the wire is superconducting and carries hundreds of
+amperes with no resistance at all. A field of \SI{1.5}{\tesla} with $n$ of a few thousand turns per metre needs
+$I=B/(\mu_0n)$ of a few hundred amperes. Once the current is set up, the ends of the winding are joined and the
+current circulates for years.
+\end{remarkbox}
+
+\subsection{The toroid}
+
+Bend a solenoid round until its ends meet and the result is a \emph{toroid}: $N$ turns wound on a ring
+(Figure~\ref{fig:ms-toroid}).
+
+\begin{derivbox}{Field of a toroid}
+By symmetry the field lines are circles centred on the axis of the ring, and $B$ depends only on the distance $r$
+from that axis. On a circle of radius $r$:
+\begin{itemize}
+\item inside the core ($a<r<b$), the circle is threaded once by each of the $N$ turns:
+      $B\cdot2\pi r=\mu_0NI$, so $B=\dfrac{\mu_0NI}{2\pi r}$;
+\item in the hole ($r<a$), it encloses no current: $B=0$;
+\item outside ($r>b$), every turn passes through it twice, once upwards and once downwards: $I_{\text{enc}}=0$ and
+      $B=0$.
+\end{itemize}
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_toroid}
+\figcaption{fig:ms-toroid}{A toroid seen from above. Each turn goes up through the hole and down outside. A circle
+inside the core is threaded by all $N$ turns, so $B=\mu_0NI/(2\pi r)$ there; a circle in the hole encloses nothing,
+and one outside encloses as much current going down as going up, so the field is zero in both places.}
+\end{figure}
+
+The toroid confines its field completely. If the ring is thin ($b-a\ll r$), $N/(2\pi r)$ is the number of turns per
+unit length and the result becomes the solenoid's $\mu_0nI$. Toroidal cores are used in transformers and inductors
+because they neither leak field nor pick it up, and the tokamak reactors of nuclear fusion research hold their
+plasma in a toroidal field.
+
+\begin{exbox}{A toroid}\label{ex:ms-toroid}
+A toroid has 500 turns, inner radius \SI{8.0}{cm} and outer radius \SI{12}{cm}, and carries \SI{1.0}{A}. Find the field at
+the mean radius and at the inner and outer edges of the core.
+
+\emph{Reasoning.} $B=\mu_0NI/(2\pi r)=(2\times10^{-7})(500)(1.0)/r$. At $r=\SI{10}{cm}$: \SI{1.0e-3}{\tesla}. At \SI{8.0}{cm}:
+\SI{1.25e-3}{\tesla}; at \SI{12}{cm}: \SI{0.83e-3}{\tesla}. The field is not uniform across a fat core: it varies by
+fifty percent from inner to outer edge here. Outside the core it is zero.
+\end{exbox}
+
+\section{The Force Between Parallel Currents}\label{sec:parallel-wires}
+
+The chapter has now produced the field of a current; \chref{ch:magforce} gave the force of a field on a current.
+Putting the two together gives the force of one current on another, the effect Amp\`ere discovered in 1820.
+
+\begin{derivbox}{Force between two long parallel wires}
+Two long straight parallel wires, a distance $d$ apart, carry currents $I_1$ and $I_2$ in the same direction
+(Figure~\ref{fig:ms-parallel}). The field of wire~1 at wire~2 has size $B_1=\mu_0I_1/(2\pi d)$ and is
+perpendicular to wire~2. The force on a length $\ell$ of wire~2 is $I_2\vl\ex\B_1$ (\chref{ch:magforce}), of size
+\[
+F=I_2\ell B_1=\frac{\mu_0I_1I_2\ell}{2\pi d},\qquad\frac F\ell=\frac{\mu_0I_1I_2}{2\pi d}.
+\]
+For the direction, take both currents upwards with wire~2 to the right of wire~1. Then $\B_1$ at wire~2 points
+away from the reader, and $I_2\vl\ex\B_1$ points towards wire~1: an attraction. By the same argument (or Newton's
+third law, which holds here) wire~1 is pulled towards wire~2 with the same force. Reversing one current reverses
+both forces.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_parallel}
+\figcaption{fig:ms-parallel}{The force between parallel currents. (a) The field of $I_1$ circles it; at wire~2 it
+points away from the reader, and the force $I_2\vl\ex\B_1$ on wire~2 points towards wire~1. Wire~1 is pulled the
+other way. (b) Seen from above, currents in the same direction attract; (c) opposite currents repel.}
+\end{figure}
+
+\begin{keybox}{Parallel currents}
+Two long parallel wires a distance $d$ apart carrying currents $I_1$ and $I_2$ exert on each other a force per unit
+length
+\[
+\frac F\ell=\frac{\mu_0I_1I_2}{2\pi d},
+\]
+attractive for currents in the same direction and repulsive for opposite currents.
+\end{keybox}
+
+\begin{trapbox}{like currents attract}
+For charges, like repels like; for currents, like attracts like. The two rules are easily swapped under pressure.
+It helps to remember a picture rather than a slogan: the field lines between two like currents point in opposite
+directions and partly cancel, leaving a weaker field between the wires than outside them, and wires are pushed from
+strong field towards weak, so they move together.
+\end{trapbox}
+
+\begin{remarkbox}{The ampere, before and after 2019}\label{rem:ms-ampere-def}
+From 1948 to 2019 the parallel-wire force \emph{defined} the ampere: one ampere was the steady current that, in two
+long thin parallel wires one metre apart in vacuum, produces a force of $2\times10^{-7}$ newton per metre of length.
+Putting $I_1=I_2=\SI{1}{A}$, $d=\SI{1}{m}$ and $F/\ell=\SI{2e-7}{N/m}$ into the formula fixes
+$\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$ exactly. Since May 2019 the SI instead fixes the elementary charge at exactly
+$e=\SI{1.602176634e-19}{C}$, so that one ampere is a flow of $1/e$ elementary charges per second, and $\mu_0$ became a
+measured quantity. Measurements agree with $4\pi\times10^{-7}\,\si{T.m/A}$ to better than one part in $10^{9}$, so the value
+used in this book is unaffected.
+\end{remarkbox}
+
+\begin{exbox}{Forces between power cables}\label{ex:ms-cables}
+Two long parallel cables \SI{10}{cm} apart each carry \SI{20}{A} in the same direction. Find the force per metre. In a
+short circuit the currents rise to \SI{20}{kA}; what then?
+
+\emph{Reasoning.} $F/\ell=\mu_0I_1I_2/(2\pi d)=(2\times10^{-7})(20)(20)/0.10=\SI{8.0e-4}{N/m}$, attractive and
+negligible. The force grows as the product of the currents, so at \SI{20}{kA} it is a million times larger,
+\SI{800}{N/m}: enough to bend busbars in a substation, which must be braced against it.
+\end{exbox}
+
+\begin{exbox}{A wire floating above another}\label{ex:ms-float}
+A long horizontal wire carrying \SI{50}{A} is fixed. Directly above it, a parallel wire of mass \SI{5.0}{g} per metre
+carries \SI{20}{A}. In which direction must the upper current flow, and at what height is the upper wire in
+equilibrium? Is the equilibrium stable against vertical displacement?
+
+\emph{Reasoning.} The upper wire must be repelled, so its current is opposite to the lower one. For balance,
+$\mu_0I_1I_2/(2\pi h)=(m/\ell)g$:
+\[
+h=\frac{\mu_0I_1I_2}{2\pi(m/\ell)g}=\frac{(2\times10^{-7})(50)(20)}{(0.0050)(9.8)}=\SI{4.1}{mm}.
+\]
+If the wire rises a little, the repulsion (proportional to $1/h$) weakens and gravity pulls it back; if it falls,
+the repulsion grows and pushes it back up. The equilibrium is stable vertically. It is unstable sideways,
+however: a sideways shift lets the repulsion push the wire further aside, so in practice it must be guided.
+\end{exbox}
+
+\textbf{Where the model stops working.} The formula is for long, thin, straight wires with $d$ much smaller than
+their length. For short wires, use the finite-wire field; for thick wires close together, the current
+distributions shift and the formula is only approximate.
+
+\section{Summary}\label{sec:summary-magsources}
+
+Steady currents make magnetic fields that curl round them. The Biot--Savart law gives the field of any current by
+adding elements; Amp\`ere's law gives it in a line for symmetric currents.
+
+\begin{itemize}
+\item Biot--Savart: $d\B=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\vl\ex\uhat r}{r^2}$, $\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$;
+      $d\B$ is perpendicular to $d\vl$ and $\vr$; no field on the line of an element. $1/(\mu_0\varepsilon_0)=c^2$.
+\item Straight wire: $B=\dfrac{\mu_0I}{4\pi d}(\sin\theta_1+\sin\theta_2)$ (angles from the perpendicular); infinite
+      $\mu_0I/(2\pi d)$; semi-infinite, from its end, $\mu_0I/(4\pi d)$. Circles round the wire, right-hand grip rule.
+\item Arc at its centre: $\mu_0I\phi/(4\pi R)$; loop $\mu_0NI/(2R)$. On the axis:
+      $B=\dfrac{\mu_0NIR^2}{2(R^2+z^2)^{3/2}}$.
+\item Dipole far field: $\dfrac{\mu_0}{4\pi}\dfrac{2\mu}{r^3}$ on the axis, $\dfrac{\mu_0}{4\pi}\dfrac{\mu}{r^3}$ in the
+      plane (opposite to $\vmu$); like the electric dipole with $p/\varepsilon_0\to\mu_0\mu$.
+\item Amp\`ere: $\oint\B\cdot d\vl=\mu_0I_{\text{enc}}$, for steady currents (displacement current in
+      \chref{ch:emwaves}).
+\item Thick wire: $\mu_0Ir/(2\pi R^2)$ inside, $\mu_0I/(2\pi r)$ outside; coaxial cable: zero outside; current sheet:
+      $\mu_0J_s/2$ at every distance.
+\item Long solenoid: $B=\mu_0nI$ inside, uniform, and $\tfrac12\mu_0nI$ at an end; negligible outside. Toroid:
+      $B=\mu_0NI/(2\pi r)$ in the core, zero in the hole and outside.
+\item Parallel wires: $F/\ell=\mu_0I_1I_2/(2\pi d)$; like currents attract. This defined the ampere until 2019.
+\end{itemize}
+\chref{ch:magmatter} shows that a bar magnet behaves as the magnetic dipole of a small current loop, and that the magnetism of matter is made by currents too.
+
+
+\section{Problem Types}\label{sec:types-magsources}
+
+The ten types below are the ones examinations set on the sources of magnetic fields. For every problem, find the
+direction of each contribution first (right-hand grip rule, or $d\vl\ex\vr$), then add sizes only for contributions
+that point the same way.
+
+\archq{Two long wires: where is the field zero?}
+{``Two parallel wires carry given currents; find the field at a point, or where it vanishes.''}
+{Each wire gives $\mu_0I/(2\pi r)$; find each direction with the grip rule and add as vectors. For currents in the
+same direction the fields cancel at a point between the wires; for opposite currents, outside them, nearer the
+smaller current.}
+{Adding magnitudes when the directions are opposite, or putting the zero-field point between wires carrying
+opposite currents.}
+{Two long parallel wires \SI{10}{cm} apart carry \SI{10}{A} and \SI{30}{A} in the same direction. The field is zero at a point
+between them at a distance from the \SI{10}{A} wire of:}
+{\SI{2.5}{cm}}{\SI{3.3}{cm}}{\SI{5.0}{cm}}{\SI{7.5}{cm}\archans{A}{Between the wires the fields are opposite; equal sizes need
+$10/x=30/(10-x)$, so $x=\SI{2.5}{cm}$. Option (B) solves $10/x=20/(10-x)$, a different current ratio; (C) is the
+midpoint, correct only for equal currents; (D) measures from the wrong wire.}}
+
+\archq{A finite segment}
+{``A straight segment of given length; find $B$ at a point near it.''}
+{Draw the perpendicular from the point to the line of the wire; find the angles of the ends from that
+perpendicular; use $B=\mu_0I(\sin\theta_1+\sin\theta_2)/(4\pi d)$.}
+{Using the infinite-wire formula, or cosines of angles measured from the perpendicular.}
+{A straight wire of length $2d$ carries current $I$. The field at a point a distance $d$ from its midpoint, on the
+perpendicular bisector, is:}
+{$\mu_0I/(2\pi d)$}{$\mu_0I/(4\pi d)$}{$\mu_0I/(2\sqrt2\,\pi d)$}{$\mu_0I/(4\sqrt2\,\pi d)$\archans{C}{Each
+end subtends $45^\circ$: $B=\mu_0I(2\sin45^\circ)/(4\pi d)=\mu_0I/(2\sqrt2\,\pi d)$. Option (A) is the infinite-wire
+value; (B) is the semi-infinite value; (D) counts only one half of the wire, $\sin45^\circ$ once.}}
+
+\archq{Points on the line of a wire}
+{``A bent wire with the field point on the extension of one straight part.''}
+{A straight part contributes nothing at points on its own line; use the semi-infinite or finite result for the
+other parts.}
+{Giving the in-line part a contribution of $\mu_0I/(4\pi d)$ by analogy.}
+{A wire bent into an L carries current $I$; one arm is very long and the other has length $d$. At a point a distance $d$
+from the corner, on the extension of the long arm, the field is:}
+{zero}{$\mu_0I/(4\pi d)$}{$\mu_0I/(4\sqrt2\,\pi d)$}{$\mu_0I/(2\pi d)$\archans{C}{The long arm's line passes through the
+point, so it contributes nothing. The short arm is at perpendicular distance $d$, with one end at the foot of the perpendicular
+($\theta_1=0$) and the other at $45^\circ$, so $B=\mu_0I\sin45^\circ/(4\pi d)=\mu_0I/(4\sqrt2\,\pi d)$. Option (A) drops both
+arms; (B) treats the short arm as semi-infinite (the L of Example~\ref{ex:ms-L}); (D) treats it as infinite.}}
+
+\archq{Arcs and straight leads together}
+{``A circuit of arcs and straight wires; find $B$ at the centre of the arcs.''}
+{Arcs: $\mu_0I\phi/(4\pi R)$. Straight parts: zero if radial (the centre is on their line), $\mu_0I/(4\pi R)$ if
+semi-infinite and tangent. Add with signs from the right-hand rule.}
+{Forgetting that radial leads contribute nothing, or using $\phi$ in degrees.}
+{A wire carrying current $I$ comes in along a radius to a circle of radius $R$, goes three-quarters of the way round
+it, and leaves along another radius. The field at the centre is:}
+{$\mu_0I/(2R)$}{$3\mu_0I/(8R)$}{$3\mu_0I/(4R)$}{$3\mu_0I/(8\pi R)$\archans{B}{The radial leads
+contribute nothing; the arc gives $\mu_0I(3\pi/2)/(4\pi R)=3\mu_0I/(8R)$. Option (A) is the full circle; (C) doubles the
+arc; (D) leaves a stray $\pi$, as from using $\phi=3/2$ instead of $3\pi/2$.}}
+
+\archq{Loop on its axis}
+{``A circular loop; compare the field at a point on its axis with the field at its centre.''}
+{$B(z)/B(0)=(1+z^2/R^2)^{-3/2}$.}
+{Using $1/z^2$ or $1/z^3$ close to the loop, where the dipole form fails.}
+{The field at the centre of a circular loop is $B_0$. At a point on its axis at a distance equal to its radius, the
+field is:}
+{$B_0/2$}{$B_0/4$}{$B_0/8$}{$B_0/(2\sqrt2)$\archans{D}{$(1+1)^{-3/2}=1/(2\sqrt2)$. Option (A) uses $(1+z^2/R^2)^{-1}$;
+(B) uses an inverse-square fall; (C) uses the dipole form $R^3/z^3$ at $z=R$, where it does not apply.}}
+
+\archq{Dipole far field}
+{``How does the field of a small loop (or a magnet) change with distance far away?''}
+{Far away $B\propto\mu/r^3$, with the axial field twice the field in the plane at the same distance.}
+{Using $1/r^2$, or forgetting the factor 2 between the axis and the plane.}
+{Far from a small current loop, the field at a point on its axis at distance $r$ is $B$. The field at a point in
+its plane at distance $2r$ is:}
+{$B/4$}{$B/8$}{$B/16$}{$B/2$\archans{C}{Moving to the plane halves the field; doubling the distance divides it by $2^3=8$;
+together $B/16$. Option (A) uses $1/r^2$ and no factor of 2; (B) forgets the factor between axis and plane; (D) keeps
+only that factor.}}
+
+\archq{Thick wire inside and outside}
+{``A long cylindrical conductor with uniform current; find $B$ inside or compare two points.''}
+{Amperian circle: inside $B=\mu_0Ir/(2\pi R^2)$, outside $\mu_0I/(2\pi r)$.}
+{Using $\mu_0I/(2\pi r)$ inside, which would make the field grow without limit towards the axis.}
+{A long straight wire of radius $R$ carries a uniformly distributed current. The ratio of the field at distance $R/2$
+from the axis to the field at $2R$ is:}
+{$1:4$}{$4:1$}{$1:2$}{$1:1$\archans{D}{Inside: $\mu_0I(R/2)/(2\pi R^2)=\mu_0I/(4\pi R)$; outside: $\mu_0I/(2\pi\cdot2R)=\mu_0I/(4\pi R)$. Equal.
+Option (B) uses $1/r$ at both points; (A) inverts that; (C) uses the inside formula at both points.}}
+
+\archq{Amp\`ere's law: what it does and does not say}
+{``A statement about the circulation of $\B$ or the field on an Amperian loop; is it right?''}
+{Circulation depends only on the current threading the loop; the field on the loop depends on all currents.}
+{Concluding $\B=0$ on a loop from zero enclosed current.}
+{A closed loop is drawn near, but not round, a long straight wire carrying current. Which statement is correct?}
+{$\B=0$ everywhere on the loop}{$\oint\B\cdot d\vl=0$, but $\B\ne0$ on the loop}{$\oint\B\cdot d\vl=\mu_0I$}{$\oint\B\cdot d\vl$ depends on the loop's shape\archans{B}{No current
+threads the loop, so the circulation is zero; but the wire's field is present on the loop. Option (A) confuses the two;
+(C) counts a current that does not thread the loop; (D) is false: the circulation depends only on the current threaded.}}
+
+\archq{Solenoid design}
+{``A solenoid's length, turns or current is changed; how does the field inside change?''}
+{$B=\mu_0nI$ with $n=N/\ell$; the radius does not enter.}
+{Using the total number of turns, or thinking a wider coil gives a weaker field.}
+{A long solenoid gives field $B$. The same length of wire is rewound into a solenoid of half the radius and the same
+length, and the current is unchanged. The new field is:}
+{$2B$}{$B/2$}{$B$}{$4B$\archans{A}{Each turn now uses half as much wire, so there are twice as many turns on the same length:
+$n$ doubles and $B$ doubles. Option (C) forgets that the number of turns changes; (B) inverts the effect; (D) assumes
+$B$ depends on the area.}}
+
+\archq{Parallel wires: force}
+{``Two parallel currents; find the force per unit length and its direction.''}
+{$F/\ell=\mu_0I_1I_2/(2\pi d)$; like currents attract, opposite currents repel.}
+{Reversing the attraction rule by analogy with charges.}
+{Two long parallel wires \SI{5.0}{cm} apart carry \SI{10}{A} each in opposite directions. The force per metre between them
+is:}
+{\SI{4.0e-4}{N}, repulsive}{\SI{4.0e-4}{N}, attractive}{\SI{2.0e-4}{N}, repulsive}{\SI{8.0e-4}{N}, repulsive\archans{A}{$F/\ell=(2\times10^{-7})(10)(10)/0.050
+=\SI{4.0e-4}{N/m}$; opposite currents repel. Option (B) has the direction backwards; (C) drops the factor 2 in
+$\mu_0/(2\pi)=2\times10^{-7}$; (D) uses $\mu_0/\pi$.}}
+
+\section{Practice Problems}\label{sec:practice-magsources}
+
+The problems follow the order of the chapter. Use $\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$ (so $\mu_0/(2\pi)=2\times10^{-7}$ and
+$\mu_0/(4\pi)=10^{-7}$ in SI units) and $g=\SI{9.8}{m/s^2}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:ms-wire} Find the field \SI{2.0}{cm} from a long straight wire carrying \SI{5.0}{A}.
+\item\label{pp:ms-two} Two long parallel wires \SI{10}{cm} apart carry \SI{10}{A} and \SI{20}{A} in the same direction. Find the
+      field midway between them, and the point where it is zero.
+\item\label{pp:ms-perp} Two long wires cross at right angles without touching, one along $x$ carrying \SI{3.0}{A} in the $+x$
+      direction and one along $y$ carrying \SI{4.0}{A} in the $+y$ direction. Find the field at the point $(\SI{2.0}{cm},\SI{2.0}{cm})$
+      in their plane.
+\item\label{pp:ms-seg} A straight wire \SI{30}{cm} long carries \SI{4.0}{A}. Find the field \SI{20}{cm} from its midpoint, on the
+      perpendicular bisector, and compare it with the infinite-wire value.
+\item\label{pp:ms-circsq} A length $L$ of wire carrying current $I$ is bent first into a circle and then into an equilateral triangle. Find the
+      ratio of the fields at their centres.
+\item\label{pp:ms-axis} A flat coil of 50 turns and radius \SI{5.0}{cm} carries \SI{2.0}{A}. Find the field at its centre and on
+      its axis \SI{12}{cm} from the centre.
+\item\label{pp:ms-arc} An arc of radius \SI{6.0}{cm} subtending $120^\circ$ at its centre carries \SI{3.0}{A}; straight leads join
+      its ends to the centre. Find the field at the centre.
+\item\label{pp:ms-concentric} Two concentric coplanar circular loops of radii \SI{10}{cm} and \SI{20}{cm} carry \SI{4.0}{A} each. Find
+      the field at the centre if the currents are (a) in the same sense, (b) in opposite senses.
+\item\label{pp:ms-thick} A long wire of radius \SI{2.0}{mm} carries \SI{10}{A} uniformly. Find the field at 1.0, 2.0 and
+      \SI{4.0}{mm} from its axis.
+\item\label{pp:ms-tube} A long thin-walled metal tube of radius \SI{1.0}{cm} carries \SI{6.0}{A} along its length. Find the field
+      at \SI{0.50}{cm} and at \SI{2.0}{cm} from the axis.
+\item\label{pp:ms-sol} A solenoid \SI{40}{cm} long has 800 turns. Find the field inside when it carries \SI{0.50}{A}, and the current
+      needed for \SI{0.010}{\tesla}.
+\item\label{pp:ms-tor} A toroid of mean radius \SI{15}{cm} has 1200 turns and carries \SI{2.0}{A}. Find the field in the core.
+\item\label{pp:ms-sheet} A wide flat strip carries a current of \SI{100}{A} per metre of its width. Find the field just above it,
+      away from its edges.
+\item\label{pp:ms-force} Two wires \SI{1.5}{m} long and \SI{4.0}{cm} apart carry \SI{8.0}{A} and \SI{12}{A} in opposite directions. Find the
+      force between them.
+\item\label{pp:ms-electron} An electron moves at \SI{1.0e6}{m/s} parallel to a long wire carrying \SI{10}{A}, \SI{2.0}{cm} from it, in the
+      same direction as the current. Find the force on it and say whether it is towards or away from the wire.
+\item\label{pp:ms-triangle} Three long parallel wires pass through the corners of an equilateral triangle of side $a$, each
+      carrying current $I$ in the same direction. Find the force per unit length on each wire.
+\item\label{pp:ms-ring} A ring of radius $R$ carries charge $Q$ spread uniformly and spins about its axis at angular speed
+      $\omega$. Find the field at its centre.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $B=(2\times10^{-7})(5.0)/0.020=\SI{5.0e-5}{\tesla}$.
+\item Midway the fields are opposite: $(2\times10^{-7})(20-10)/0.050=\SI{4.0e-5}{\tesla}$, in the direction set by the
+      \SI{20}{A} wire. Zero where $10/x=20/(0.10-x)$: $x=\SI{3.3}{cm}$ from the \SI{10}{A} wire, between them.
+\item At $(2,2)$\,cm the wire along $x$ gives $(2\times10^{-7})(3.0)/0.020=\SI{3.0e-5}{\tesla}$ out of the page
+      ($\ihat\ex\jhat=\khat$); the wire along $y$ gives \SI{4.0e-5}{\tesla} into the page ($\jhat\ex\ihat=-\khat$). Net
+      \SI{1.0e-5}{\tesla}, into the page.
+\item $\sin\theta=0.15/\sqrt{0.15^2+0.20^2}=0.60$, so $B=10^{-7}(4.0)(1.20)/0.20=\SI{2.4e-6}{\tesla}$; the infinite wire would
+      give \SI{4.0e-6}{\tesla}, so the finite wire gives $60\%$ of it.
+\item Circle: $R=L/(2\pi)$, $B=\pi\mu_0I/L$. Triangle: side $a=L/3$, each side at $d=a/(2\sqrt3)$ with ends at $60^\circ$, so
+      $B=3\mu_0I(2\sin60^\circ)/(4\pi d)=9\mu_0I/(2\pi a)=27\mu_0I/(2\pi L)$. Ratio circle\,:\,triangle $=2\pi^2/27=0.73$.
+\item Centre: $\mu_0NI/(2R)=\SI{1.26e-3}{\tesla}$. At $z=\SI{12}{cm}$, $R^2+z^2=\SI{0.0169}{m^2}$ and
+      $B=\mu_0NIR^2/[2(R^2+z^2)^{3/2}]=(4\pi\times10^{-7})(100)(0.0025)/[2(0.0169)^{3/2}]$, which is \SI{7.2e-5}{\tesla}.
+\item The leads are radial and contribute nothing; the arc gives $\mu_0I\phi/(4\pi R)=10^{-7}(3.0)(2\pi/3)/0.060
+      =\SI{1.05e-5}{\tesla}$.
+\item $\mu_0I/(2R)$: \SI{2.51e-5}{\tesla} and \SI{1.26e-5}{\tesla}. (a) \SI{3.8e-5}{\tesla}; (b) \SI{1.26e-5}{\tesla}, in the direction set by
+      the smaller loop.
+\item At \SI{1.0}{mm}: $\mu_0Ir/(2\pi R^2)=\SI{5.0e-4}{\tesla}$; at \SI{2.0}{mm}: \SI{1.0e-3}{\tesla}; at \SI{4.0}{mm}: \SI{5.0e-4}{\tesla}.
+\item Inside a thin tube no current is enclosed: $B=0$. Outside, $B=(2\times10^{-7})(6.0)/0.020=\SI{6.0e-5}{\tesla}$.
+\item $n=\SI{2000}{m^{-1}}$; $B=\mu_0nI=\SI{1.26e-3}{\tesla}$; $I=0.010/[(4\pi\times10^{-7})(2000)]=\SI{4.0}{A}$.
+\item $B=\mu_0NI/(2\pi r)=(2\times10^{-7})(1200)(2.0)/0.15=\SI{3.2e-3}{\tesla}$.
+\item $B=\mu_0J_s/2=(4\pi\times10^{-7})(100)/2=\SI{6.3e-5}{\tesla}$, parallel to the strip and perpendicular to the current.
+\item $F=\mu_0I_1I_2\ell/(2\pi d)=(2\times10^{-7})(8.0)(12)(1.5)/0.040=\SI{7.2e-4}{N}$, repulsive.
+\item $B=(2\times10^{-7})(10)/0.020=\SI{1.0e-4}{\tesla}$; $F=evB=\SI{1.6e-17}{N}$. A positive charge moving with the current
+      would be attracted (like a parallel current); the electron's negative charge reverses this, so the force is
+      away from the wire.
+\item Each pair attracts with $\mu_0I^2/(2\pi a)$ per unit length; the two forces on a wire are at $60^\circ$ to each other,
+      so the resultant is $\sqrt3\,\mu_0I^2/(2\pi a)$ per unit length, towards the centre of the triangle.
+\item The ring is a current $I=Q\omega/(2\pi)$ (charge passing a point per second), so $B=\mu_0I/(2R)=\mu_0Q\omega/(4\pi R)$,
+      along the axis.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-magsources}
+
+These problems need a combination of the chapter's tools, in the style of JEE Advanced.
+
+\begin{challengebox}{A cylindrical cavity}
+A long straight conductor of radius $R$ carries current with uniform density $J$ along its length, except in a
+cylindrical cavity of radius $b$ whose axis is parallel to the conductor's and a distance $s$ from it ($b+s<R$).
+Show that the field inside the cavity is uniform, of size $\tfrac12\mu_0Js$, and perpendicular to the line joining
+the two axes.
+\challengeans{Superposition: the conductor with the cavity is a full cylinder of density $J$ plus a cylinder of
+density $-J$ filling the cavity. Inside a uniform cylinder, Amp\`ere's law gives $B=\mu_0Jr/2$ (from
+$B\cdot2\pi r=\mu_0J\pi r^2$), directed along $\uhat J\ex\uhat r$, that is, $\B=\tfrac12\mu_0\vJ\ex\vr$, with $\vr$ measured from that
+cylinder's axis. At a point in the cavity, $\vr_1$ from the main axis and $\vr_2$ from the cavity's axis,
+$\B=\tfrac12\mu_0\vJ\ex\vr_1-\tfrac12\mu_0\vJ\ex\vr_2=\tfrac12\mu_0\vJ\ex(\vr_1-\vr_2)=\tfrac12\mu_0\vJ\ex\vc{s}$, where $\vc s$ is the
+fixed vector from the main axis to the cavity's axis. This is the same at every point of the cavity: a uniform
+field of size $\tfrac12\mu_0Js$, perpendicular to $\vc s$ (and to $\vJ$). The same superposition gives a uniform electric
+field inside a spherical cavity cut in a uniformly charged ball.}
+\end{challengebox}
+
+\begin{challengebox}{A spinning charged disc}
+A thin disc of radius $R$ carries charge $Q$ spread uniformly over its face and spins about its axis at angular
+speed $\omega$. (a) Find the field at its centre. (b) Find its magnetic moment, and check the far field on the axis
+against the loop result.
+\challengeans{(a) A ring of radius $r$ and width $dr$ carries charge $dq=Q(2\pi r\,dr)/(\pi R^2)=2Qr\,dr/R^2$ and, spinning, is a
+current $dI=dq\,\omega/(2\pi)=Q\omega r\,dr/(\pi R^2)$. At the centre it gives $\mu_0\,dI/(2r)=\mu_0Q\omega\,dr/(2\pi R^2)$; integrating
+from $0$ to $R$, $B=\mu_0Q\omega/(2\pi R)$. (b) Each ring has moment $dI\,\pi r^2=Q\omega r^3dr/R^2$; integrating,
+$\mu=Q\omega R^2/4$. Far away on the axis $B\approx\mu_0(2\mu)/(4\pi z^3)=\mu_0Q\omega R^2/(8\pi z^3)$. (Check: summing the exact
+axial fields of the rings and expanding for $z\gg R$ gives the same leading term, since every ring is then a dipole.)}
+\end{challengebox}
+
+\begin{challengebox}{Why Helmholtz chose separation \texorpdfstring{$R$}{R}}\label{ch-ms-helmholtz}
+Two coaxial coils of radius $R$, $N$ turns each, carry the same current $I$ in the same sense, with their centres at
+$z=\pm s/2$. (a) Show that $dB/dz=0$ at the midpoint for any $s$. (b) Show that $d^2B/dz^2=0$ there when $s=R$. (c) Find
+$B$ at the midpoint for $s=R$, and the fractional change in $B$ at $z=R/10$ from the midpoint.
+\challengeans{Write one coil's axial field as $f(u)=C(R^2+u^2)^{-3/2}$ with $C=\mu_0NIR^2/2$. Then $B(z)=f(z-s/2)+f(z+s/2)$.
+(a) $f$ is even, so $f'$ is odd and $B'(0)=f'(-s/2)+f'(s/2)=0$. (b) $f''(u)=3C(4u^2-R^2)(R^2+u^2)^{-7/2}$, and
+$B''(0)=2f''(s/2)$, which vanishes when $4(s/2)^2=R^2$, that is, $s=R$. (c) $B(0)=2C(R^2+R^2/4)^{-3/2}=(4/5)^{3/2}\mu_0NI/R
+=0.716\,\mu_0NI/R$. Since $B$ is even and $B''(0)=0$, the first change is of fourth order; a direct evaluation at
+$z=0.1R$ gives $B=0.99989\,B(0)$, a change of about one part in ten thousand.}
+\end{challengebox}
+
+\begin{challengebox}{From polygon to circle}
+A regular polygon of $k$ sides (written $k$ here, because $n$ is kept for turns per unit length) is inscribed in a circle of radius $R$ and carries current $I$. (a) Show that the field
+at its centre is $B_k=\dfrac{\mu_0kI}{2\pi R}\tan\dfrac{\pi}{k}$. (b) Check $k=4$ against the square of
+Example~\ref{ex:ms-square}, and show that $B_k\to\mu_0I/(2R)$ as $k\to\infty$. (c) By what percentage does a hexagon's field
+exceed the circle's?
+\challengeans{(a) Each side subtends $2\pi/k$ at the centre, so its ends are at angles $\pi/k$ on either side of the perpendicular,
+at distance $d=R\cos(\pi/k)$. One side gives $\mu_0I\,2\sin(\pi/k)/(4\pi R\cos(\pi/k))$; $k$ sides give
+$B_k=\mu_0kI\tan(\pi/k)/(2\pi R)$. (b) $k=4$: $\mu_0(4)I(1)/(2\pi R)$ with $R=a/\sqrt2$ gives $2\sqrt2\mu_0I/(\pi a)$, as before. As
+$k\to\infty$, $\tan(\pi/k)\approx\pi/k$ (\chref{ch:toolkit}, Section~\ref{sec:approx}), so $B_k\to\mu_0I/(2R)$. (c)
+$B_6/B_\infty=(6/\pi)\tan30^\circ=1.103$: the hexagon's field is $10\%$ larger, because its sides come closer to the centre than
+the circle does.}
+\end{challengebox}

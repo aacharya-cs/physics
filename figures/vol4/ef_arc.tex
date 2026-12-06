@@ -1,0 +1,26 @@
+% ef_arc: field at the centre of a charged circular arc (Vol IV Ch 2, fig:ef-arc)
+% Arc of radius R = 2.4 cm, from -60 to +60 deg about the upward y axis (total angle
+% 2 phi0 = 120 deg), uniform lambda > 0.  Element at theta = 35 deg from the axis;
+% its field at the centre O points away from it (towards 35 + 180 deg from the axis).
+% The mirror element at -35 deg cancels the sideways part; the parts along -y add.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{2.4}
+  \coordinate (O) at (0,0);
+  \draw[cAcc,curve] (30:\R) arc[start angle=30,end angle=150,radius=\R];
+  \draw[guide] (O) -- (90:\R+0.3);
+  \draw[guide] (O) -- (30:\R); \draw[guide] (O) -- (150:\R);
+  \draw[guide] (O) -- (55:\R); \draw[guide] (O) -- (125:\R);
+  \fill[cAcc] (55:\R) circle[radius=0.08]; \fill[cAcc] (125:\R) circle[radius=0.08];
+  \node[cAcc,anchor=south west,inner sep=2pt] at (55:\R) {$dq=\lambda R\,d\theta$};
+  \draw[angle arc] (90:0.8) arc[start angle=90,end angle=55,radius=0.8];
+  \node at (72.5:1.05) {$\theta$};
+  \draw[angle arc] (90:1.5) arc[start angle=90,end angle=150,radius=1.5];
+  \node at (120:1.75) {$\phi_0$};
+  \node[anchor=north west,inner sep=1pt] at ($(O)!0.75!(30:\R)$) {$R$};
+  % fields at O
+  \draw[efield] (O) -- (235:1.0) node[anchor=north east,inner sep=1pt] {$d\vE$};
+  \draw[efield] (O) -- (305:1.0) node[anchor=north west,inner sep=1pt] {$d\vE'$};
+  \draw[efield,resultant] (O) -- (0,{-2*cos(35)}) node[anchor=north,inner sep=2pt] {sum};
+  \fill[cInk] (O) circle[radius=0.04];
+  \node[anchor=east,inner sep=3pt] at (O) {$O$};
+\end{tikzpicture}

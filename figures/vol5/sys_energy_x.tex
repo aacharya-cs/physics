@@ -1,0 +1,25 @@
+% sys_energy_x: energies of a simple harmonic oscillator against displacement (Vol V Ch 2, fig:sys-energy-x)
+% In units of E = (1/2) k A^2 and A:  U/E = (x/A)^2 (plum parabola),
+% K/E = 1 - (x/A)^2 (accent, the inverted parabola), E = 1 (ink, flat).
+% They cross where K = U, at x = +-A/sqrt2 = +-0.707 A (guides), not at +-A/2.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=8.4cm, height=5.6cm,
+    xmin=-1.3, xmax=1.3, ymin=0, ymax=1.3,
+    axis x line=bottom, axis y line=middle,
+    xtick={-1,-0.7071,0,0.7071,1},
+    xticklabels={$-A$,$-\frac{A}{\sqrt2}$,$0$,$\frac{A}{\sqrt2}$,$A$},
+    ytick={0.5}, yticklabels={$\frac E2$},
+    xlabel={$x$}, ylabel={energy},
+    xlabel style={at={(axis description cs:1,0)},anchor=west},
+    ylabel style={at={(axis description cs:0.5,1)},anchor=south}]
+  \draw[guide] (axis cs:-0.7071,0) -- (axis cs:-0.7071,0.5);
+  \draw[guide] (axis cs:0.7071,0) -- (axis cs:0.7071,0.5);
+  \addplot[cInk,thin line,domain=-1:1] {1};
+  \addplot[cPlum,domain=-1:1,samples=80] {x^2};
+  \addplot[cAcc,domain=-1:1,samples=80] {1-x^2};
+  \node[anchor=south west,inner sep=2pt] at (axis cs:1,1) {$E=K+U$};
+  \node[cPlum,anchor=north west,inner sep=2pt] at (axis cs:1,0.97) {$U=\tfrac12kx^2$};
+  \node[cAcc,anchor=west] at (axis cs:0.12,0.7) {$K$};
+\end{axis}
+\end{tikzpicture}

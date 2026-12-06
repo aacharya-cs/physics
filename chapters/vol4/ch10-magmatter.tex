@@ -1,0 +1,1478 @@
+\ncertchapter{10}{Magnetism and Matter}\chlabel{ch:magmatter}
+
+Magnetism was known for two thousand years before anyone connected it with electric current. A piece
+of lodestone picks up iron; a sliver of it floated on water turns until one end points north. The
+previous two chapters started from the other end. \chref{ch:magforce} took the magnetic field $\B$ as
+given and found the force it exerts on moving charges and on currents; \chref{ch:magsources} found the
+field that currents produce, from the Biot--Savart law and Amp\`ere's law. Neither chapter studied the
+bar magnet itself. This chapter brings the old magnetism and the new together, and the result is one of the
+most satisfying unifications in physics: \emph{every} magnetic field, including that of a lump of
+lodestone, is made by moving charge.
+
+\begin{motivbox}{What this chapter does}
+It first shows that a bar magnet behaves exactly like a small current loop, the magnetic dipole of
+\chref{ch:magsources}, so that its field, the torque on it and its energy all follow from results
+already derived, by an analogy with the electric dipole of \chref{ch:efield} that we shall use with
+care. It then states the law that makes the analogy break down where it should (there are no isolated
+magnetic poles), applies the dipole to the Earth, and finally asks what happens inside matter: why
+iron is strongly magnetic, aluminium weakly, and copper slightly repelled; why a magnet loses its
+magnetism when heated; and why transformer cores and fridge magnets must be made of different kinds of
+iron. Along the way the mechanics of Volume~I returns: torque and angular momentum from
+\chref{ch:rotation}, and simple harmonic motion from the Foundations (\chref{ch:toolkit},
+Section~\ref{sec:oscill}).
+\end{motivbox}
+
+\section{The Bar Magnet}\label{sec:bar-magnet}
+
+\subsection*{What a magnet does}
+\addcontentsline{toc}{subsection}{What a magnet does}
+
+Three observations, each easy to repeat with a pair of fridge magnets and a compass, frame the whole
+section.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item A magnet's attraction for iron is concentrated near its two ends, called its \emph{poles}. A
+magnet hung freely by its middle turns until one end points roughly north; that end is called its
+\emph{north-seeking} or N pole, the other its S pole.
+\item Like poles repel and unlike poles attract.
+\item Breaking a magnet in two does not separate the poles: each half is a complete magnet with its
+own N and S ends, however small the pieces become.
+\end{enumerate}
+The third observation is the one that will matter most. Electric charges come singly; magnetic poles,
+as far as anyone has ever found, come only in pairs.
+
+The field of a magnet can be made visible. Iron filings sprinkled on a card over a bar magnet line up
+along the field, and tracing the pattern (or moving a small compass from point to point) gives the
+field lines of Figure~\ref{fig:mm-dipole-lines}(a). The lines leave the N end, sweep round, and enter
+the S end. Outside the magnet the pattern looks exactly like the field-line pattern of an electric
+dipole, drawn beside it in Figure~\ref{fig:mm-dipole-lines}(b). The difference is inside. The electric
+field lines \emph{end} on the charges: they start on $+q$ and stop on $-q$, and between the charges
+the field points from $+$ to $-$. The magnetic field lines do not stop at the ends of the magnet. They
+continue through it, from the S end to the N end, and every line is a closed loop.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_dipole_lines}
+\figcaption{fig:mm-dipole-lines}{Field lines of (a) a bar magnet and (b) an electric dipole, both
+computed (the magnet is modelled as a uniformly magnetised cylinder, that is, a short solenoid). Far
+away the two patterns are the same. Close in they differ completely: the magnetic lines pass through
+the magnet from S to N and close on themselves, so inside the magnet $\B$ points the same way as the
+magnet's moment; the electric lines end on the charges, and between the charges $\vE$ points against
+the dipole moment, from $+$ to $-$.}
+\end{figure}
+
+\subsection*{A magnet is a current loop}
+\addcontentsline{toc}{subsection}{A magnet is a current loop}
+
+Why should a bar of iron make the same field as a coil of wire? Recall what \chref{ch:magsources}
+found for a circular loop of radius $R$ carrying current $I$ (Section~\ref{sec:loop-field}). On its
+axis, at distance $z$ from the centre,
+\[
+B=\frac{\mu_0IR^2}{2(R^2+z^2)^{3/2}}\ \xrightarrow{\ z\gg R\ }\ \frac{\mu_0}{4\pi}\,\frac{2(I\pi R^2)}{z^3}
+=\frac{\mu_0}{4\pi}\,\frac{2\mu}{z^3},
+\]
+where $\mu=IA$ is the loop's magnetic moment (\chref{ch:magforce}, Section~\ref{sec:loop-torque}), with $A=\pi R^2$ its
+area, and $\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$ is the permeability of free space. A coil of $N$ turns
+has $\mu=NIA$. A solenoid is a stack of such loops, and Figure~\ref{fig:mm-equivalence}(a) and (b)
+show what the computed field lines of Figure~\ref{fig:mm-dipole-lines}(a) already said: outside, a short
+solenoid and a bar magnet of the same moment are indistinguishable.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_equivalence}
+\figcaption{fig:mm-equivalence}{Why a bar magnet is a solenoid. (a) A solenoid and (b) a bar magnet with
+the same moment $\vmu$ have the same field outside. (c) Seen end-on, a magnetised bar is a mosaic of
+atomic current loops all circulating the same way. Wherever two loops touch, their currents run in
+opposite directions and cancel, so (d) only a current round the surface survives: the bar is a
+one-turn solenoid with a sheet of current on its sides.}
+\end{figure}
+
+Amp\`ere proposed the explanation in the early 1820s, long before atoms were understood. Suppose each atom of iron
+carries a tiny circulating current, a current loop of atomic size with its own magnetic moment. In an
+unmagnetised bar these loops point every which way and their fields cancel. In a magnetised bar they
+are lined up. Figure~\ref{fig:mm-equivalence}(c) looks at such a bar end-on, with all the atomic
+currents circulating anticlockwise. Inside the bar, each loop's current is cancelled by its neighbour's
+current flowing the other way along the shared edge. Only the currents along the outer surface have
+no neighbour to cancel them, so the whole bar is equivalent to a single current sheet flowing round
+its surface (Figure~\ref{fig:mm-equivalence}(d)). That is a solenoid. Section~\ref{sec:magnetic-materials}
+will say what these atomic currents are; for now the conclusion is enough.
+
+\begin{defbox}{Magnetic moment of a magnet}
+The \emph{magnetic (dipole) moment} $\vmu$ of a magnet is the vector that plays the part of $NI\A$ for
+a coil. It points from the magnet's S end to its N end, and its magnitude is defined by the torque the
+magnet feels in a uniform field $\B$ (\chref{ch:magforce}, Section~\ref{sec:loop-torque}):
+\[
+\vtau=\vmu\times\B,\qquad \tau=\mu B\sin\theta,
+\]
+where $\theta$ is the angle between $\vmu$ and $\B$. The SI unit is the \si{A.m^2}, which equals the
+\si{J/T}. A strong neodymium fridge magnet has $\mu\sim\SI{0.1}{A.m^2}$; the Earth has
+$\mu\approx\SI{8e22}{A.m^2}$.
+\end{defbox}
+
+\inwords{A magnet is a current loop whose currents happen to be inside atoms. Everything
+\chref{ch:magforce} and \chref{ch:magsources} proved about a small loop, its field, the torque on it,
+its energy, applies to a magnet with $NIA$ replaced by $\mu$.}
+
+\scopebox{Older texts, and some examination problems, describe a magnet by two \emph{poles} of
+strength $\pm q_m$ (often written $m$) a distance $2\ell$ apart, with $\mu=q_m(2\ell)$ and a Coulomb-like
+force $(\mu_0/4\pi)q_{m1}q_{m2}/r^2$ between poles. This pole model is a calculating device: it gives
+the right field outside a long thin magnet, but it puts the wrong field inside, and the poles cannot
+be isolated. The distance $2\ell$, the \emph{magnetic length}, is somewhat shorter than the bar,
+because the surface currents of a real magnet spread its ``poles'' over regions near the ends. This
+chapter uses the moment $\mu$, and uses poles only where a problem demands them.}
+
+\subsection{The field on the axis and on the equator}\label{sec:mm-axis-equator}
+
+We want the field of a magnet at a distance $r$ large compared with its size, in two places: on its
+axis (the line through the poles) and on its equatorial line (the perpendicular bisector of the axis).
+The axial value has just been found from the loop. The equatorial value was also derived in
+\chref{ch:magsources} (Section~\ref{sec:loop-field}), by adding the Biot--Savart fields of the four
+sides of a small square loop at a distant point in its own plane: the nearest and farthest sides give
+$2\mu/r^3$ against $\vmu$, the other two sides $\mu/r^3$ along it, leaving
+$(\mu_0/4\pi)\,\mu/r^3$, half the axial value and \emph{opposite} to $\vmu$. A small loop of any
+shape is a mosaic of small squares (the shared edges cancel, as in
+Figure~\ref{fig:mm-equivalence}(c)), so the result holds for any small loop, and hence for a magnet.
+Both results match the electric dipole of \chref{ch:efield} (Section~\ref{sec:dipole-field}), whose
+field is $(1/4\pi\varepsilon_0)\,2p/r^3$ on the axis and $(1/4\pi\varepsilon_0)\,p/r^3$ on the
+equator, pointing opposite to $\vp$, once $1/\varepsilon_0$ is replaced by $\mu_0$ and $p$ by $\mu$.
+What this chapter adds is the field at any other point, which the Earth's dip will need.
+
+\begin{derivbox}{The dipole field at a general point}
+Let $P$ be at distance $r$ from a small dipole, with $OP$ at angle $\theta$ to $\vmu$
+(Figure~\ref{fig:mm-axis-equator}). A moment is a vector, and the field of a loop depends on it only
+through $\vmu$ (\chref{ch:magsources}), so the dipole can be replaced by two: one of moment
+$\mu\cos\theta$ along $OP$, and one of moment $\mu\sin\theta$ perpendicular to $OP$, in the plane of
+$\vmu$ and $OP$. Fields superpose.
+\begin{itemize}[itemsep=1pt]
+\item $P$ is on the \emph{axis} of the first, so it gives $(\mu_0/4\pi)\,2\mu\cos\theta/r^3$ along
+      $OP$, outwards: the radial component $B_r$.
+\item $P$ is on the \emph{equator} of the second, so it gives $(\mu_0/4\pi)\,\mu\sin\theta/r^3$ opposite
+      to that perpendicular component, which is the direction of increasing $\theta$: the transverse
+      component $B_\theta$.
+\end{itemize}
+The two components are perpendicular, so
+\[
+B=\sqrt{B_r^2+B_\theta^2}=\frac{\mu_0}{4\pi}\,\frac{\mu}{r^3}\sqrt{4\cos^2\theta+\sin^2\theta}
+=\frac{\mu_0}{4\pi}\,\frac{\mu}{r^3}\sqrt{1+3\cos^2\theta},
+\]
+and the resultant makes an angle $\beta$ with the radial line where
+$\tan\beta=B_\theta/B_r=\tfrac12\tan\theta$. Checks: $\theta=0$ gives the axial field along $\vmu$,
+and $\theta=90^\circ$ gives the equatorial field against $\vmu$.
+\end{derivbox}
+
+\begin{keybox}{Field of a magnetic dipole}
+At a distance $r$ from a magnetic dipole of moment $\vmu$, large compared with its size,
+\[
+B_{\text{axis}}=\frac{\mu_0}{4\pi}\,\frac{2\mu}{r^3}\ (\text{along }\vmu),\qquad
+B_{\text{eq}}=\frac{\mu_0}{4\pi}\,\frac{\mu}{r^3}\ (\text{opposite to }\vmu).
+\]
+At a general point, at angle $\theta$ from the axis, the radial and transverse components are
+\[
+B_r=\frac{\mu_0}{4\pi}\,\frac{2\mu\cos\theta}{r^3},\qquad B_\theta=\frac{\mu_0}{4\pi}\,\frac{\mu\sin\theta}{r^3},
+\qquad B=\frac{\mu_0}{4\pi}\,\frac{\mu}{r^3}\sqrt{1+3\cos^2\theta}.
+\]
+With the value $\mu_0=4\pi\times10^{-7}\,\si{T.m/A}$ used in this book, $\mu_0/4\pi=10^{-7}\,\si{T.m/A}$.
+\end{keybox}
+
+The angle $\beta$ of the field from the radial line, $\tan\beta=\tfrac12\tan\theta$, reappears, through its complement
+$90^\circ-\beta$, as the dip of the Earth's field in Section~\ref{sec:earth-field}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_axis_equator}
+\figcaption{fig:mm-axis-equator}{The dipole field at the same distance $r$ in three places. On the axis
+($P$) the field points along $\vmu$ and is twice as strong as on the equator ($Q$), where it points
+the other way. At a general point the field has a radial part $\propto2\cos\theta$ and a transverse
+part $\propto\sin\theta$ (arrows drawn to scale for $\theta=40^\circ$).}
+\end{figure}
+
+\begin{tablebox}{The electric and magnetic dipoles compared}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}\toprule
+ & Electric dipole (\chref{ch:efield}) & Magnetic dipole (this chapter)\\\midrule
+Moment & $p=q\times{}$separation, from $-q$ to $+q$ & $\vmu=NI\A$, from S to N\\
+Constant & $1/\varepsilon_0$ & $\mu_0$\\
+Field on axis & $\dfrac{1}{4\pi\varepsilon_0}\dfrac{2p}{r^3}$ & $\dfrac{\mu_0}{4\pi}\dfrac{2\mu}{r^3}$\\
+Field on equator & $-\dfrac{1}{4\pi\varepsilon_0}\dfrac{\vp}{r^3}$ & $-\dfrac{\mu_0}{4\pi}\dfrac{\vmu}{r^3}$\\
+Torque, energy in a uniform field & $\vp\times\vE$, $\ -\vp\cdot\vE$ & $\vmu\times\B$, $\ -\vmu\cdot\B$\\
+Field between the ends & opposite to $\vp$ & along $\vmu$ (lines close)\\
+Isolated ``charges'' & exist & none found\\\bottomrule
+\end{tabular}\label{tab:mm-dipoles}
+\end{tablebox}
+
+Table~\ref{tab:mm-dipoles} sets the two dipoles side by side; the analogy is exact far away and fails only in the
+last two lines. Check the result before using it. \emph{Dimensions:} $\mu_0\mu/r^3$ has units
+$(\si{T.m/A})(\si{A.m^2})/\si{m^3}=\si{T}$. \emph{Falloff:} $1/r^3$, one power faster than a point
+source, because the field is a difference of the fields of opposite ``ends''. \emph{Limit:} for a
+loop of radius $R$ the exact axial formula reduces to the dipole form only when $z\gg R$; near the
+loop the dipole formula fails. The same is true of a magnet, as the next example shows.
+
+\begin{exbox}{The field of a bar magnet, and how far out the dipole formula works}\label{ex:mm-bar-field}
+A bar magnet has moment $\mu=\SI{0.48}{A.m^2}$ and magnetic length $2\ell=\SI{4.0}{cm}$. Find the field
+\SI{10}{cm} from its centre (a) on the axis and (b) on the equator, using the dipole formulas, and
+(c) compare with the pole model, in which the field is that of two poles $\pm q_m$ at $\pm\ell$.
+
+\emph{(a), (b) Dipole.} $B_{\text{axis}}=10^{-7}\times2\times0.48/(0.10)^3=\SI{9.6e-5}{T}$, along $\vmu$;
+$B_{\text{eq}}=\SI{4.8e-5}{T}$, opposite to $\vmu$. Both are comparable with the Earth's field, which is
+why a compass a hand's breadth from a magnet is useless.
+
+\emph{(c) Poles.} On the axis the two poles are at distances $r\mp\ell$, and the pole fields
+$(\mu_0/4\pi)q_m/(r\mp\ell)^2$ subtract:
+\[
+B_{\text{axis}}=\frac{\mu_0}{4\pi}\,q_m\!\left[\frac1{(r-\ell)^2}-\frac1{(r+\ell)^2}\right]
+=\frac{\mu_0}{4\pi}\,\frac{2\mu r}{(r^2-\ell^2)^2}
+=10^{-7}\frac{2(0.48)(0.10)}{(0.0100-0.0004)^2}=\SI{1.04e-4}{T},
+\]
+using $\mu=2q_m\ell$. On the equator both poles are at distance $\sqrt{r^2+\ell^2}$, and their fields
+add to $(\mu_0/4\pi)\mu/(r^2+\ell^2)^{3/2}=\SI{4.53e-5}{T}$. The dipole formula is $8\%$ low on the
+axis and $6\%$ high on the equator at $r=5\ell$; both errors fall off as $(\ell/r)^2$, and as
+$\ell/r\to0$ the pole expressions reduce to the dipole ones. Use the dipole form only when the magnet
+is \emph{short} compared with the distance.
+\end{exbox}
+
+\begin{trapbox}{The equatorial field is not ``zero because the poles cancel''}
+On the equator the two ends are equidistant, and students conclude that their effects cancel. They
+cancel only in the direction along $OP$; the components parallel to the axis add, giving a field
+antiparallel to $\vmu$. Likewise the axial field points along $\vmu$, from S to N, on \emph{both}
+sides of the magnet: beyond the N end and beyond the S end alike.
+\end{trapbox}
+
+\subsection{Torque, energy and oscillation in a uniform field}\label{sec:mm-torque}
+
+A compass needle turns to point along the field: this is how magnetism was discovered, and it is the
+torque $\vtau=\vmu\times\B$ of \chref{ch:magforce} at work. Figure~\ref{fig:mm-torque} shows a magnet
+at angle $\theta$ to a uniform field. The torque, of magnitude $\mu B\sin\theta$, turns $\vmu$ towards
+$\B$. In a uniform field the net \emph{force} is zero (the pushes on the two ends, or on opposite
+sides of the equivalent loop, are equal and opposite), so the magnet turns but does not drift. A
+magnet pulls a nail towards itself only because its field is non-uniform; that case returns in
+Section~\ref{sec:magnetic-materials}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_torque}
+\figcaption{fig:mm-torque}{A magnet in a uniform field. The torque $\vtau=\vmu\times\B$ points into
+the page, so it turns $\vmu$ clockwise, towards $\B$. The net force is zero: a uniform field rotates a
+magnet but cannot move its centre.}
+\end{figure}
+
+Turning the magnet against this torque takes work, so it stores energy. \chref{ch:magforce} found that energy for a
+current loop (Section~\ref{sec:loop-torque}, Figure~\ref{fig:mf-ugraph}) by integrating the torque, and since a magnet acts
+on the outside world exactly as a loop of the same moment, the result carries over unchanged:
+\[
+U=-\mu B\cos\theta=-\vmu\cdot\B,
+\]
+with $U=0$ at $\theta=90^\circ$, the same form as for the electric dipole (Section~\ref{sec:dipole-energy}). Its minimum,
+$-\mu B$, is at $\theta=0$ (moment along the field: stable equilibrium) and its maximum, $+\mu B$, at $\theta=180^\circ$ (moment
+against the field: unstable). Turning a magnet slowly from $\theta_1$ to $\theta_2$ takes the work
+$\mu B(\cos\theta_1-\cos\theta_2)$, and from the stable to the unstable position $2\mu B$.
+
+\begin{exbox}{Releasing a magnet}\label{ex:mm-torque-work}
+A magnet of moment \SI{1.6}{A.m^2}, free to turn about its centre with moment of inertia $I_{\text{rot}}=\SI{2.0e-5}{kg.m^2}$
+(written $I_{\text{rot}}$ because $I$ is a current in this volume), is held at $90^\circ$ to a uniform field of \SI{0.050}{T} and
+released. Find (a) the torque at the moment of release, (b) its angular speed as it swings through alignment with the field,
+and (c) the work needed afterwards to turn it from alignment to anti-alignment.
+
+(a) $\tau=\mu B\sin90^\circ=1.6\times0.050=\SI{0.080}{N.m}$, turning it towards the field.
+(b) With no friction, the energy it loses, $U(90^\circ)-U(0)=\mu B=\SI{0.080}{J}$, becomes kinetic energy of rotation,
+$\tfrac12I_{\text{rot}}\omega^2$ (\chref{ch:rotation}), so $\omega=\sqrt{2(0.080)/(\num{2.0e-5})}=\SI{89}{rad/s}$. It overshoots,
+swings out to $90^\circ$ on the other side, and keeps oscillating, the motion the next subsection analyses.
+(c) $W=\mu B(\cos0^\circ-\cos180^\circ)=2\mu B=\SI{0.16}{J}$.
+\ans{(a) \SI{0.080}{N.m}; (b) \SI{89}{rad/s}; (c) \SI{0.16}{J}}
+\end{exbox}
+
+\subsubsection*{Oscillation of a magnet}
+\addcontentsline{toc}{subsubsection}{Oscillation of a magnet}
+
+Released at a small angle to the field, a magnet does not simply return to rest: it overshoots and
+swings to and fro, like a pendulum. The period of this swing turns out to measure $\mu B$, which is why
+the oscillating magnet was for a century the standard way to compare magnetic fields and moments.
+
+\begin{derivbox}{Period of a magnet oscillating in a uniform field}
+Let the magnet turn freely about a vertical axis through its centre, in a horizontal field $B$, with
+moment of inertia $I_{\text{rot}}$ about that axis (written $I_{\text{rot}}$ because $I$ is a current
+in this volume; for a bar of mass $m$, length $\ell_b$ and width $w$,
+$I_{\text{rot}}=m(\ell_b^2+w^2)/12$, from \chref{ch:rotation}). The magnetic torque is
+$-\mu B\sin\theta$, the minus sign saying it acts to reduce $\theta$. Newton's second law for rotation,
+$\tau=I_{\text{rot}}\,d^2\theta/dt^2$, gives
+\[
+I_{\text{rot}}\frac{d^2\theta}{dt^2}=-\mu B\sin\theta\approx-\mu B\,\theta\qquad(\theta\ll1\ \text{rad}).
+\]
+This is the equation $d^2x/dt^2=-\omega^2x$ of the Foundations (Section~\ref{sec:oscill}), with
+$\omega^2=\mu B/I_{\text{rot}}$. The motion is simple harmonic, with period
+\[
+T_{\text{per}}=2\pi\sqrt{\frac{I_{\text{rot}}}{\mu B}}.
+\]
+(The period is written $T_{\text{per}}$ because $T$ is the temperature later in this chapter.)
+\end{derivbox}
+
+The formula depends on the small-angle step $\sin\theta\approx\theta$, which is good to $1\%$ in the
+torque up to about $14^\circ$; at larger amplitudes the period grows, exactly as for a pendulum. It
+also assumes a uniform field and no damping by the air or the suspension. Within these limits the
+\emph{vibration magnetometer} of Figure~\ref{fig:mm-magnetometer} turns the result into an instrument.
+The same magnet timed at two places gives the ratio of the horizontal fields,
+$B_1/B_2=T_{\text{per},2}^2/T_{\text{per},1}^2$, because $I_{\text{rot}}$ and $\mu$ cancel. Two
+magnets timed in the same field give the ratio of $\mu/I_{\text{rot}}$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_magnetometer}
+\figcaption{fig:mm-magnetometer}{The vibration magnetometer. (a) A magnet in a light stirrup hangs from
+an untwisted thread inside a draught-proof box. (b) Seen from above, a small displacement $\theta$ from
+the magnetic meridian produces a restoring torque $\mu B_H\sin\theta$, and the magnet oscillates
+about the meridian.}
+\end{figure}
+
+\begin{exbox}{Timing a compass magnet}\label{ex:mm-oscillation}
+A bar magnet of mass \SI{0.10}{kg}, length \SI{10}{cm} and width \SI{1.0}{cm}, with $\mu=\SI{2.0}{A.m^2}$,
+hangs in a vibration magnetometer where the horizontal component of the Earth's field is
+$B_H=\SI{3.6e-5}{T}$. Find its period of small oscillations.
+
+$I_{\text{rot}}=m(\ell_b^2+w^2)/12=0.10\,(0.010+0.0001)/12=\SI{8.4e-5}{kg.m^2}$. Then
+\[
+T_{\text{per}}=2\pi\sqrt{\frac{8.4\times10^{-5}}{2.0\times3.6\times10^{-5}}}=2\pi\sqrt{1.17}=\SI{6.8}{s}.
+\]
+A slow swing, because the Earth's field is weak. Taken to a place where the period is \SI{6.0}{s}, the
+same magnet would report $B_H=3.6\times10^{-5}\times(6.8/6.0)^2=\SI{4.6e-5}{T}$.
+\end{exbox}
+
+\begin{trapbox}{Cutting a magnet changes both $\mu$ and $I_{\text{rot}}$}
+Cut a bar magnet into two equal halves across its length. Each half has half the moment (moment is
+proportional to the volume of aligned material) and, being half the mass and half the length, one-eighth
+of the moment of inertia. So $T_{\text{per}}\propto\sqrt{I_{\text{rot}}/\mu}$ becomes
+$\sqrt{(1/8)/(1/2)}=\tfrac12$ of the original. Students who halve only $\mu$ get a period that
+\emph{increases}, the wrong way.
+\end{trapbox}
+
+\section{Gauss's Law for Magnetism}\label{sec:gauss-magnetism}
+
+The analogy with the electric dipole has served well outside the magnet, and it fails inside. The
+reason is the third observation of Section~\ref{sec:bar-magnet}: the poles cannot be separated. There
+is no magnetic counterpart of a lone electric charge. This section turns that fact into a law, in the
+language of flux from \chref{ch:gauss} and the Foundations (Section~\ref{sec:fields}).
+
+Gauss's law for the electric field (\chref{ch:gauss}, Section~\ref{sec:gauss-law}) says that the flux of $\vE$ out of
+any closed surface is the enclosed charge divided by $\varepsilon_0$: field lines begin on positive
+charge and end on negative charge, so a closed surface counts the charge inside by counting the net
+number of lines that leave. Apply the same counting to a bar magnet. Draw a closed surface round its
+N end, as in Figure~\ref{fig:mm-gauss-surface}(a). Many lines leave through the outer part of the
+surface. But every one of them entered through the part of the surface that cuts through the magnet,
+because inside the magnet the lines run from S to N. Each line crosses the surface once outwards and
+once inwards, and the net flux is zero. No surface, of any shape, round any part of any magnet,
+catches a line that begins or ends inside it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_gauss_surface}
+\figcaption{fig:mm-gauss-surface}{(a) A closed surface round the N end of a magnet (same computed field
+as Figure~\ref{fig:mm-dipole-lines}). Each line that leaves through the outer part entered through the
+part inside the magnet, so the net flux is zero. (b) Cutting a magnet makes two complete magnets, never
+an isolated pole.}
+\end{figure}
+
+\begin{keybox}{Gauss's law for magnetism}
+The magnetic flux through any closed surface is zero:
+\[
+\oiint\B\cdot d\A=0 .
+\]
+There are no magnetic charges (monopoles); magnetic field lines have no beginning and no end.
+\end{keybox}
+
+The law is not derived here, and cannot be: it is a statement of experimental fact, as Coulomb's law
+is. What can be shown is that it holds for every field built from currents. The Biot--Savart field of
+a current element circles the element's line and never points away from or towards a point, and a
+field of circles has zero net flux through any closed surface; by superposition, so has the field of
+any current distribution. Amp\`ere's picture of magnetism as atomic currents therefore implies
+Gauss's law for magnetism. Every measurement so far agrees.
+
+\begin{keybox}{Three consequences}
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item Field lines of $\B$ never start or stop: they close on themselves or run off to infinity.
+\item \emph{Flux in equals flux out.} Through the part of a closed surface where $\B$ enters, the
+flux equals that through the part where it leaves.
+\item \emph{The flux through a loop is well defined.} Any two surfaces bounded by the same closed curve
+together form a closed surface, so they carry the same flux. ``The flux through a loop'' therefore does
+not depend on which surface spanning the loop is used, the fact on which Faraday's law in
+\chref{ch:induction} relies.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{Flux through a curved surface}\label{ex:mm-hemisphere}
+A hemispherical bowl of radius \SI{5.0}{cm} sits with its rim horizontal in a uniform vertical field of
+\SI{0.20}{T}. Find the magnetic flux through the curved surface of the bowl.
+
+Integrating $\B\cdot d\A$ over the curved surface directly is possible but unnecessary. The bowl and the
+flat disc across its rim together form a closed surface, so by Gauss's law the flux in through one
+equals the flux out through the other. Through the flat disc the field is uniform and perpendicular,
+so $\Phi_B=B\pi R^2=0.20\times\pi\times(0.050)^2=\SI{1.6e-3}{Wb}$. The same flux crosses the curved
+surface, in the opposite sense relative to the outward normal of the closed surface (in through the
+disc, out through the bowl, or the reverse), whatever the bowl's shape.
+\end{exbox}
+
+\begin{trapbox}{Zero flux does not mean zero field}
+$\oiint\B\cdot d\A=0$ holds for every closed surface, even one in a very strong field; it says the
+field going in matches the field coming out, not that the field is small. The same was true of a
+closed surface containing no charge in an electric field (\chref{ch:gauss}). And because the right side
+is always zero, Gauss's law for magnetism, unlike its electric twin, cannot be used to calculate a
+field; that job belongs to the Biot--Savart and Amp\`ere laws of \chref{ch:magsources}.
+\end{trapbox}
+
+\begin{remarkbox}{The search for magnetic monopoles}
+Nothing in the mathematics of electromagnetism forbids a magnetic charge, and in 1931 Paul Dirac
+showed that if even one existed anywhere, electric charge would have to come in whole multiples of a
+basic unit, which would explain why it is quantised (\chref{ch:charge}). Theories that unify the forces
+of nature predict monopoles produced in the early universe. Searches in cosmic rays, in moon rock and
+at particle accelerators have found none. (One famous candidate event, recorded by Blas Cabrera's
+superconducting loop on 14~February~1982, was never repeated.) Until one is found, Gauss's law for
+magnetism stands as written.
+\end{remarkbox}
+
+\section{The Earth's Magnetic Field}\label{sec:earth-field}
+
+The compass needle was the first scientific instrument to reveal that the Earth itself is a magnet. In
+1600 William Gilbert, physician to Elizabeth~I, carved a sphere of lodestone, moved a small needle over
+its surface, and found that it reproduced the behaviour of a compass over the Earth, including the
+downward tilt of the needle that sailors had noticed. This section applies the dipole of
+Section~\ref{sec:bar-magnet} to the planet, defines the quantities a navigator measures, and works
+through the classic laboratory arrangements built on them.
+
+\scopebox{The Earth's magnetism is not listed in the current JEE Main, JEE Advanced or NEET syllabi, though
+it is in the NCERT text and older papers use it often. It is kept here because it is the dipole field at
+work on the largest scale, and because the compass and the dip needle are how magnetism is met in practice.}
+
+\subsection*{The dipole model}
+\addcontentsline{toc}{subsection}{The dipole model}
+
+To a first approximation the Earth's field outside the planet is that of a magnetic dipole at its
+centre, of moment about \SI{8e22}{A.m^2}, whose axis is tilted by about $10^\circ$ from the axis of
+rotation (Figure~\ref{fig:mm-earth}). The tilt drifts: it was about $11^\circ$ for much of the twentieth
+century, the value many older books quote, and is a little over $9^\circ$ today. Two features of the picture trip up nearly everyone.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_earth}
+\figcaption{fig:mm-earth}{The Earth's field modelled as a tilted dipole (field lines computed from
+$r=c\sin^2\theta_m$, the field-line equation of a dipole, with $\theta_m$ measured from the magnetic
+axis). Outside the Earth the lines run from the southern hemisphere to the northern one, so the
+``magnet'' inside has its S end near geographic north. That is why the N end of a compass points
+north: it is attracted to a south magnetic pole.}
+\end{figure}
+
+First, the field lines outside the Earth run from the southern hemisphere to the northern one, so the
+end of the ``Earth magnet'' near geographic north is a \emph{south} magnetic pole: the N end of a
+compass is attracted to it. The point in the Arctic where the field is vertical is called the
+\emph{north magnetic pole} as a geographic name, and is magnetically a south pole. Second, the dipole
+is a model. The source of the field is not a magnet at all (the Earth's core is far above the Curie
+temperature of iron, Section~\ref{sec:magnetic-materials}) but electric currents in the molten iron
+of the outer core, kept going by its convection and the Earth's rotation: a self-sustaining
+\emph{geodynamo}. Its details are well beyond this book and are stated, not derived. Because the
+currents move, the field drifts: the magnetic poles wander by tens of kilometres a year, and over
+geological time the field has reversed its direction hundreds of times, as recorded in magnetised
+volcanic rocks.
+
+Check the size of the model. On the magnetic equator, at $r=R_E=\SI{6.37e6}{m}$,
+\[
+B_{\text{eq}}=\frac{\mu_0}{4\pi}\,\frac{\mu}{R_E^3}=10^{-7}\times\frac{8\times10^{22}}{(6.37\times10^{6})^3}
+=\SI{3.1e-5}{T},
+\]
+and twice that, \SI{6.2e-5}{T}, at the magnetic poles. Measured values are about \SI{3e-5}{T} near
+the equator and \SI{6e-5}{T} near the poles, so the dipole model captures the main field. Fields this
+small are often quoted in \emph{gauss}: $\SI{1}{\gauss}=\SI{e-4}{T}$, so the Earth's field is about
+half a gauss.
+
+\subsection*{Declination, dip and the components of the field}
+\addcontentsline{toc}{subsection}{Declination, dip and the components of the field}
+
+At any place the Earth's field $\B$ is a vector in three dimensions, and three numbers fix it. The
+vertical plane containing $\B$ is the \emph{magnetic meridian}; a freely pivoted compass needle
+settles in it.
+
+\begin{defbox}{The elements of the Earth's field}
+\begin{itemize}[itemsep=1pt]
+\item The \emph{declination} $D$ is the angle, in the horizontal plane, between the geographic meridian
+(true north) and the magnetic meridian.
+\item The \emph{dip} (or \emph{inclination}) $\delta$ is the angle, in the magnetic meridian, between
+$\B$ and the horizontal. It is positive where $\B$ points below the horizontal, as in the northern
+hemisphere.
+\item The \emph{horizontal component} $B_H$ and the \emph{vertical component} $B_V$ are
+\[
+B_H=B\cos\delta,\qquad B_V=B\sin\delta,\qquad \tan\delta=\frac{B_V}{B_H},\qquad B=\sqrt{B_H^2+B_V^2}.
+\]
+\end{itemize}
+\end{defbox}
+
+Figure~\ref{fig:mm-earth-angles} draws the three quantities together. A navigator corrects a compass
+bearing by $D$ to find true north. A horizontal compass responds only to $B_H$, which is why it becomes
+sluggish near the magnetic poles, where $B_H\to0$ and $\delta\to90^\circ$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_earth_angles}
+\figcaption{fig:mm-earth-angles}{The elements of the Earth's field at a place in the northern
+hemisphere. The declination $D$ lies in the horizontal plane, between geographic north and the magnetic
+meridian; the dip $\delta$ lies in the vertical plane of the magnetic meridian, between $\B$ and its
+horizontal component $\B_H$. The vertical component $\B_V$ points down.}
+\end{figure}
+
+The dipole model predicts how the dip varies with position. At \emph{magnetic latitude} $\lambda_m$
+(the angle from the magnetic equator, so that $\theta$, measured from the dipole's axis, is $90^\circ\mp\lambda_m$ in the
+key box of Section~\ref{sec:mm-axis-equator}; only magnitudes matter here), the radial component of the dipole field is vertical and the
+transverse component is horizontal, so
+\[
+\tan\delta=\frac{B_V}{B_H}=\frac{2\mu\cos\theta}{\mu\sin\theta}=2\tan\lambda_m .
+\]
+The dip is zero on the magnetic equator, $90^\circ$ at the magnetic poles, and $63^\circ$ at
+$45^\circ$ magnetic latitude. Local rocks and the field's non-dipole parts make real values differ by a
+few degrees, so the formula is a model to reason with, not a map.
+
+\begin{exbox}{From $B_H$ and dip to the whole field}\label{ex:mm-earth-elements}
+At a place the horizontal component of the Earth's field is \SI{3.5e-5}{T} and the dip is $30^\circ$.
+Find the total field, its vertical component and, in the dipole model, the magnetic latitude.
+
+$B=B_H/\cos\delta=3.5\times10^{-5}/0.866=\SI{4.0e-5}{T}$; $B_V=B_H\tan\delta=\SI{2.0e-5}{T}$. From
+$\tan\delta=2\tan\lambda_m$: $\tan\lambda_m=0.577/2=0.289$, so $\lambda_m=16^\circ$. (A dip of
+$30^\circ$ does not mean a latitude of $30^\circ$: the dip rises twice as fast in tangent.)
+\end{exbox}
+
+\subsection*{The dip circle and apparent dip}
+\addcontentsline{toc}{subsection}{The dip circle and apparent dip}
+
+The dip is measured with a \emph{dip circle} (Figure~\ref{fig:mm-dip-circle}(a)): a magnetised needle
+pivoted on a horizontal axle at the centre of a vertical graduated circle, which can itself be turned
+about a vertical axis. When the plane of the circle is the magnetic meridian the needle lies along
+$\B$ and reads the true dip. In any other plane it reads a different, larger angle, the \emph{apparent
+dip}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_dip_circle}
+\figcaption{fig:mm-dip-circle}{(a) A dip circle: the needle turns in a vertical plane and, in the
+magnetic meridian, settles at the true dip $\delta$. (b) Top view: with the circle's plane at angle
+$\alpha$ to the meridian, only $B_H\cos\alpha$ acts in that plane, while all of $B_V$ still does, so
+the needle dips more steeply.}
+\end{figure}
+
+\begin{derivbox}{Apparent dip}
+With the plane of the circle at angle $\alpha$ to the magnetic meridian, the needle can turn only in
+that plane, so only the components of $\B$ in that plane affect it. The vertical component $B_V$ lies
+in every vertical plane. The horizontal component $B_H$ splits into $B_H\cos\alpha$ in the plane and
+$B_H\sin\alpha$ along the axle, which only presses the needle against its bearings
+(Figure~\ref{fig:mm-dip-circle}(b)). The needle settles along the in-plane resultant, at the apparent
+dip $\delta'$ with
+\[
+\tan\delta'=\frac{B_V}{B_H\cos\alpha}=\frac{\tan\delta}{\cos\alpha}.
+\]
+In a second vertical plane at right angles to the first, $\cos\alpha$ becomes $\sin\alpha$, so
+$\cot\delta_1=\cot\delta\cos\alpha$ and $\cot\delta_2=\cot\delta\sin\alpha$. Squaring and adding
+removes the unknown $\alpha$:
+\[
+\cot^2\delta=\cot^2\delta_1+\cot^2\delta_2 .
+\]
+\end{derivbox}
+
+In the plane perpendicular to the meridian ($\alpha=90^\circ$) the needle stands vertical whatever the
+true dip, which is how the meridian itself is found: turn the circle until the needle is vertical, then
+turn it through $90^\circ$ more.
+
+\begin{exbox}{True dip from two apparent dips}\label{ex:mm-apparent-dip}
+In two vertical planes at right angles, a dip needle reads $45^\circ$ and $60^\circ$. Find the true
+dip.
+
+$\cot^2\delta=\cot^245^\circ+\cot^260^\circ=1+\tfrac13=\tfrac43$, so $\cot\delta=1.155$ and
+$\delta=40.9^\circ$. The true dip is smaller than either apparent dip, as it must be: every plane other
+than the meridian sees a weakened horizontal component and a full vertical one.
+\end{exbox}
+
+\subsection*{Neutral points and the tangent galvanometer}
+\addcontentsline{toc}{subsection}{Neutral points and the tangent galvanometer}
+
+Two arrangements, both from the laboratory of a century ago and both common in older examination
+papers, combine a field you make with the Earth's horizontal field $B_H$.
+
+\textbf{Neutral points.} Place a short magnet on a horizontal table with its N end pointing
+geographic north. On its equatorial line (east and west of it) the magnet's field points south,
+against $B_H$. At the distance where the two are equal the total horizontal field is zero, and a
+compass there points nowhere in particular: a \emph{neutral point}
+(Figure~\ref{fig:mm-neutral}). For a short magnet,
+\[
+\frac{\mu_0}{4\pi}\,\frac{\mu}{r^3}=B_H\qquad\text{(N end north: neutral points on the equatorial line)}.
+\]
+Turn the magnet round so that its N end points south, and the field on its \emph{axis} now opposes
+$B_H$; the neutral points move to the axis, north and south of the magnet, where
+$(\mu_0/4\pi)\,2\mu/r^3=B_H$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_neutral}
+\figcaption{fig:mm-neutral}{Computed field lines in the horizontal plane round a short magnet whose N
+end points north, in the Earth's horizontal field. Close to the magnet its own field dominates; far
+away the uniform $\B_H$ does. At the neutral points $P$ and $P'$ on the equatorial line, the magnet's
+field exactly cancels $\B_H$, and the field lines divide there.}
+\end{figure}
+
+\begin{exbox}{Locating the neutral points}\label{ex:mm-neutral}
+A short magnet of moment \SI{0.40}{A.m^2} lies on a table where $B_H=\SI{3.6e-5}{T}$. Find the neutral
+points (a) with its N end pointing north and (b) with its N end pointing south.
+
+(a) On the equatorial line: $r^3=10^{-7}\times0.40/3.6\times10^{-5}=\SI{1.11e-3}{m^3}$, so
+$r=\SI{10.4}{cm}$, east and west of the centre.
+(b) On the axis: $r^3=2\times\SI{1.11e-3}{m^3}$, so $r=2^{1/3}\times\SI{10.4}{cm}=\SI{13.0}{cm}$, north
+and south. At the neutral points of (a), the field of the magnet is \SI{3.6e-5}{T}; at the same
+distance on the axis it is twice that, and adds to $B_H$, giving \SI{1.1e-4}{T}.
+\end{exbox}
+
+\textbf{The tangent galvanometer.} Before moving-coil meters (\chref{ch:magforce},
+Section~\ref{sec:galvanometer}), currents were measured by balancing a coil's field against the
+Earth's. A vertical circular coil of $N$ turns and radius $R$ is set in the magnetic meridian, with a
+small compass needle at its centre (Figure~\ref{fig:mm-tangent}). A current $I$ produces at the centre
+the field $B=\mu_0NI/(2R)$ of \chref{ch:magsources} (Section~\ref{sec:loop-field}), horizontal and perpendicular to the
+meridian, that is, perpendicular to $B_H$. The needle turns to the resultant, at angle $\theta$ with
+\[
+\tan\theta=\frac{B}{B_H}=\frac{\mu_0NI}{2RB_H},\qquad I=\frac{2RB_H}{\mu_0N}\tan\theta=I_K\tan\theta,
+\]
+where $I_K=2RB_H/(\mu_0N)$, a current, is the \emph{reduction factor} (written $I_K$ because $K$ is kinetic energy). The current is proportional to the tangent
+of the deflection, hence the name.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_tangent}
+\figcaption{fig:mm-tangent}{The tangent galvanometer, seen from above. The coil stands in the magnetic
+meridian, so its field at the centre is perpendicular to $\B_H$; the needle settles along the resultant,
+at an angle $\theta$ with $\tan\theta=B_{\text{coil}}/B_H$ (drawn for $B_{\text{coil}}=0.8B_H$).}
+\end{figure}
+
+The instrument is most accurate near $\theta=45^\circ$. A small misreading $\Delta\theta$ produces a
+fractional error $\Delta I/I=\Delta\theta/(\sin\theta\cos\theta)=2\Delta\theta/\sin2\theta$, smallest
+when $\sin2\theta=1$. It also assumes a needle short enough to sit in the uniform central field, and a
+place free of stray iron.
+
+\begin{exbox}{Reading a tangent galvanometer}\label{ex:mm-tangent}
+A tangent galvanometer has $50$ turns of radius \SI{10}{cm}; $B_H=\SI{3.6e-5}{T}$. What current gives a
+deflection of $45^\circ$, and what deflection does twice this current give?
+
+$I=2RB_H\tan45^\circ/(\mu_0N)=2\times0.10\times3.6\times10^{-5}/(4\pi\times10^{-7}\times50)=\SI{0.11}{A}$.
+Doubling the current doubles $\tan\theta$, to $2$: $\theta=63.4^\circ$, not $90^\circ$. The scale is
+compressed at large deflections, another reason to work near $45^\circ$.
+\end{exbox}
+
+\begin{trapbox}{A compass in a combined field points along the resultant, not along either field}
+In neutral-point and tangent-galvanometer problems the needle responds to the \emph{vector sum} of the
+local field and $\B_H$. Write both as vectors at the needle, add them, and only then read off the
+direction. Two common slips: forgetting that the magnet's field reverses between axis and equator,
+and using the total Earth's field $B$ instead of $B_H$ for a needle that turns only in the horizontal
+plane.
+\end{trapbox}
+
+\section{Magnetisation and Magnetic Intensity}\label{sec:magnetisation}
+
+So far the magnets have been given. Now put a material into a field and ask how it responds. The
+experiment is simple: wind a long solenoid, measure the field inside, then slide in a rod of some
+material and measure again. With an iron rod the field rises a thousandfold; with aluminium it rises by
+a few parts in $10^5$; with copper or bismuth it \emph{falls} by a few parts in $10^5$. To describe
+these changes we need a way to say how strongly a material is magnetised, and a way to separate the
+part of the field that we control (from the current in the windings) from the part the material adds.
+
+\begin{defbox}{Magnetisation}
+The \emph{magnetisation} $\vM$ of a material is its net magnetic moment per unit volume:
+\[
+\vM=\frac{\vmu_{\text{net}}}{\Vol},
+\]
+where $\vmu_{\text{net}}$ is the vector sum of the atomic moments in a small volume $\Vol$. Its unit is
+$(\si{A.m^2})/\si{m^3}=\si{A/m}$.
+\end{defbox}
+
+The unit \si{A/m} is a clue. Return to Figure~\ref{fig:mm-equivalence}(d): a uniformly magnetised rod is
+equivalent to a current sheet round its surface. If that sheet carries a current $I_s$ round a rod
+of length $\ell_b$, the rod is a one-layer solenoid with moment $I_sA$ for cross-section $A$, so
+\[
+M=\frac{I_sA}{A\ell_b}=\frac{I_s}{\ell_b}=J_s:
+\]
+the magnetisation \emph{is} the surface current per unit length, the quantity $J_s$ of \chref{ch:magsources}. Inside a long solenoid of $n$ turns per
+unit length, \chref{ch:magsources} (Section~\ref{sec:solenoid}) gave $B_0=\mu_0nI$ from the current per unit length $nI$ in the
+windings. A long magnetised rod inside it adds a second current per unit length $M$, so
+\begin{equation}
+B=\mu_0(nI+M).\label{eq:mm-b-nim}
+\end{equation}
+The first term is set by the free current that we drive through the wire; the second is the material's
+response. It is useful to give the first its own name.
+
+\begin{defbox}{Magnetic intensity}
+The \emph{magnetic intensity} (or \emph{magnetising field}) $\vH$ is defined by
+\[
+\vH=\frac{\B}{\mu_0}-\vM,\qquad\text{so}\qquad \B=\mu_0(\vH+\vM).
+\]
+Its unit, like that of $\vM$, is the \si{A/m}. In the long solenoid, equation~\eqref{eq:mm-b-nim} gives
+$H=nI$: the intensity is fixed by the free current alone, whatever the core is made of.
+\end{defbox}
+
+The same holds in the Rowland ring of Figure~\ref{fig:mm-toroid}, a toroidal winding of $N$ turns on a
+ring of the material. Amp\`ere's law (\chref{ch:magsources}, Section~\ref{sec:ampere}) applied to $\B$ round the dashed circle
+would need to count the material's surface currents as well as the free ones; written for $\vH$, it
+counts only the free current threading the loop:
+\[
+\oint\vH\cdot d\vl=I_{\text{free}},\qquad H(2\pi r)=NI,\qquad H=\frac{NI}{2\pi r}.
+\]
+This form of Amp\`ere's law is the reason $\vH$ is useful: we know the free currents, and $\vH$ follows
+from them alone in symmetric arrangements like the ring and the long solenoid. (In general, for
+example in a short magnet, $\vH$ also depends on the shape of the sample; this book uses $\vH$ only in
+the symmetric cases, where the statement above is exact.)
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_toroid}
+\figcaption{fig:mm-toroid}{A Rowland ring: $N$ turns wound on a ring of magnetic material. Round the
+dashed circle of radius $r$, $H(2\pi r)=NI$ whatever the core, and the core adds its magnetisation, so
+$B=\mu_0(H+M)$. The ring has no ends, which is why it is the standard way to measure how a material
+responds.}
+\end{figure}
+
+\subsection*{Susceptibility and relative permeability}
+\addcontentsline{toc}{subsection}{Susceptibility and relative permeability}
+
+For most materials, and for fields that are not too strong, the magnetisation is proportional to the
+intensity that causes it.
+
+\begin{defbox}{Susceptibility and relative permeability}
+In a \emph{linear} magnetic material,
+\[
+\vM=\chi\vH,\qquad \B=\mu_0(1+\chi)\vH=\mu_0\mu_r\vH,\qquad \mu_r=1+\chi,
+\]
+where the \emph{magnetic susceptibility} $\chi$ and the \emph{relative permeability} $\mu_r$ are pure
+numbers. The product $\mu_0\mu_r$ is the \emph{permeability} of the material.
+\end{defbox}
+
+The sign and size of $\chi$ sort materials into three classes, which the next section explains:
+\emph{diamagnetic} ($\chi$ small and negative, about $-10^{-5}$), \emph{paramagnetic} ($\chi$ small
+and positive, $10^{-6}$ to $10^{-3}$), and \emph{ferromagnetic} ($\chi$ large and positive, $10^{2}$
+to $10^{5}$, and not constant). Table~\ref{tab:mm-chi} lists typical values.
+
+\begin{tablebox}{Magnetic susceptibilities at room temperature}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}\toprule
+Diamagnetic & $\chi$ & Paramagnetic & $\chi$\\\midrule
+bismuth & $-1.7\times10^{-5}$ & aluminium & $2.2\times10^{-5}$\\
+copper & $-9.7\times10^{-6}$ & sodium & $8.5\times10^{-6}$\\
+water & $-9.0\times10^{-6}$ & oxygen gas (1 atm) & $1.9\times10^{-6}$\\
+diamond & $-2.2\times10^{-5}$ & platinum & $2.7\times10^{-4}$\\
+superconductor & $-1$ & & \\\midrule
+\multicolumn{4}{@{}l@{}}{Ferromagnetic: soft iron, $\mu_r$ up to about $5000$; special alloys (permalloy), up to $10^5$; $\mu_r$ depends on $H$.}\\\bottomrule
+\end{tabular}\label{tab:mm-chi}
+\end{tablebox}
+
+\begin{exbox}{An iron-cored solenoid}\label{ex:mm-hmb}
+A long solenoid has $1200$ turns per metre and carries \SI{1.5}{A}. Its core has $\mu_r=600$ at this
+current. Find $H$, $B$ and $M$ in the core, and the share of $B$ due to the core.
+
+$H=nI=1200\times1.5=\SI{1800}{A/m}$, independent of the core. $B=\mu_0\mu_rH=4\pi\times10^{-7}\times
+600\times1800=\SI{1.36}{T}$. $M=\chi H=(\mu_r-1)H=599\times1800=\SI{1.08e6}{A/m}$. Without the core,
+$B_0=\mu_0H=\SI{2.3e-3}{T}$; the core supplies $\mu_0M$, all but one part in $600$ of the field. This
+is why electromagnets have iron cores.
+\end{exbox}
+
+\begin{trapbox}{$\vH$ is not the magnetic field}
+The field that exerts forces on moving charges is $\B$; $\vH$ is a bookkeeping quantity that isolates
+the contribution of free currents. They even have different units (\si{T} against \si{A/m}), and in
+vacuum they are related only by $\B=\mu_0\vH$. Do not write $B=\mu_rH$ (it is $\mu_0\mu_rH$), and do not
+treat $\mu_r$ of iron as a constant: for a ferromagnet $M$ is not proportional to $H$ at all, as
+Section~\ref{sec:hysteresis} shows.
+\end{trapbox}
+
+\section{Diamagnetism, Paramagnetism and Ferromagnetism}\label{sec:magnetic-materials}
+
+Why do materials respond so differently? Amp\`ere's atomic currents were a guess; with the electron
+discovered (1897) and the atom's structure known, the guess can be made concrete. This section builds
+the atomic picture in three steps: the moment of one orbiting electron, then what happens when the
+moments of an atom's electrons cancel or fail to cancel, and finally the three behaviours of bulk
+matter.
+
+\subsection*{The magnetic moment of an atom}
+\addcontentsline{toc}{subsection}{The magnetic moment of an atom}
+
+\begin{derivbox}{Orbital magnetic moment of an electron}
+Model an electron (charge $-e$, mass $m_e$) as moving at speed $v$ in a circle of radius $r$ about a
+nucleus (Figure~\ref{fig:mm-orbit}). It passes any point of the orbit once per revolution, that is, once
+every $2\pi r/v$, so the orbit is a current loop with current
+\[
+I=\frac{e}{2\pi r/v}=\frac{ev}{2\pi r},
+\]
+flowing opposite to the electron's motion because its charge is negative. The loop's moment is
+\[
+\mu=IA=\frac{ev}{2\pi r}\,\pi r^2=\frac{evr}{2}.
+\]
+The electron's orbital angular momentum about the nucleus has magnitude $L=m_evr$ (\chref{ch:rotation};
+in this chapter, and only here in this volume, $L$ means angular momentum). Hence
+\[
+\vmu=-\frac{e}{2m_e}\,\vL :
+\]
+the moment is proportional to the angular momentum and, for a negative charge, opposite to it.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_orbit}
+\figcaption{fig:mm-orbit}{An orbiting electron is a current loop. Seen from above it circles
+anticlockwise, so $\vL$ points up; the current is opposite to its motion, so $\vmu$ points down:
+$\vmu=-(e/2m_e)\vL$.}
+\end{figure}
+
+The ratio $e/2m_e=\SI{8.8e10}{C/kg}$ involves nothing about the orbit's size or speed, so it holds for
+any orbit, circular or not. The same argument, applied ring by ring, gives $\mu/L=q/2m$ for any body that spins
+with its charge $q$ and mass $m$ distributed in the same way (a uniformly charged ring or disc, for example), a
+result examination problems use often. Bohr's model of the atom (beyond this chapter; quoted, not derived)
+quantises angular momentum in units of $\hbar=h/2\pi=\SI{1.055e-34}{J.s}$, and the moment for
+$L=\hbar$ is the \emph{Bohr magneton},
+\[
+\mu_B=\frac{e\hbar}{2m_e}=\SI{9.27e-24}{A.m^2},
+\]
+the natural unit of atomic magnetism. Besides its orbital moment, every electron has an intrinsic
+moment of about one Bohr magneton, associated with an intrinsic angular momentum called \emph{spin}.
+Spin is a quantum property with no classical picture (an electron is not literally a spinning ball);
+it is stated here without derivation, because it needs quantum mechanics. In most atoms the
+electrons pair up so that their orbital and spin moments cancel. Atoms with unpaired electrons, such as
+iron, cobalt, nickel and many rare earths, keep a net permanent moment of a few Bohr magnetons.
+
+\begin{exbox}{The current of a hydrogen atom}\label{ex:mm-hydrogen}
+In the Bohr model of hydrogen the electron circles at radius \SI{0.53e-10}{m} with speed
+\SI{2.18e6}{m/s}. Find the current, the magnetic moment and the field at the nucleus.
+
+$I=ev/(2\pi r)=1.6\times10^{-19}\times2.18\times10^{6}/(2\pi\times0.53\times10^{-10})=\SI{1.05e-3}{A}$:
+a milliampere, from one electron. $\mu=evr/2=\SI{9.2e-24}{A.m^2}$, one Bohr magneton (to the precision
+of the data), as it must be since $L=m_evr=\SI{1.05e-34}{J.s}=\hbar$. At the centre of the loop
+(\chref{ch:magsources}) $B=\mu_0I/(2r)=4\pi\times10^{-7}\times1.05\times10^{-3}/(1.06\times10^{-10})
+=\SI{12}{T}$, stronger than most laboratory magnets, though confined to atomic distances.
+\end{exbox}
+
+\subsection*{The force on a sample in a non-uniform field}
+\addcontentsline{toc}{subsection}{The force on a sample in a non-uniform field}
+
+A uniform field turns a dipole but does not move it (Section~\ref{sec:mm-torque}). A non-uniform field
+does move it, and this is how the three kinds of material are told apart in the laboratory. Let a small
+dipole with moment $\mu$ along the field sit where the field $B(z)$ varies along $z$. Its energy at
+fixed moment is $U=-\mu B(z)$, so the force on it is
+\[
+F_z=-\frac{dU}{dz}=\mu\frac{dB}{dz}.
+\]
+For a small sample of volume $\Vol$ and susceptibility $\chi$ the moment is $\mu=M\Vol=\chi H\Vol$,
+which is $\chi B\Vol/\mu_0$ when $|\chi|\ll1$, so
+\[
+F_z=\frac{\chi\Vol}{\mu_0}\,B\frac{dB}{dz}.
+\]
+A sample with $\chi>0$ is pulled towards stronger field; a sample with $\chi<0$ is pushed towards
+weaker field. A rod hung between the poles of an electromagnet shows it at a glance
+(Figure~\ref{fig:mm-rod-poles}): a paramagnetic rod swings to lie along the field, so that as much of
+it as possible sits in the strong field between the pole faces; a diamagnetic rod swings to lie across
+it. Figure~\ref{fig:mm-sphere-field} shows the field lines themselves, concentrated into a sample with
+$\mu_r>1$ and pushed out of one with $\mu_r<1$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_rod_poles}
+\figcaption{fig:mm-rod-poles}{Rods hung between the pole pieces of an electromagnet, seen from above.
+(a) A paramagnetic rod is drawn into the strong field and settles along it. (b) A diamagnetic rod is
+pushed towards weaker field and settles across it.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_sphere_field}
+\figcaption{fig:mm-sphere-field}{Computed field lines round a sphere placed in a uniform field (exact
+solution for a linear magnetic sphere). (a) With $\mu_r>1$ the lines crowd into the sphere. (b) With
+$\mu_r<1$ they thin out inside. (c) A superconductor, $\mu_r\to0$, expels them entirely. The values in
+(a) and (b) are exaggerated a hundred-thousandfold; real paramagnets and diamagnets bend the lines
+imperceptibly.}
+\end{figure}
+
+\subsection*{Diamagnetism}
+\addcontentsline{toc}{subsection}{Diamagnetism}
+
+In a diamagnetic material (bismuth, copper, water, carbon, most organic matter) every atom has zero net
+moment, because its electrons' moments cancel in pairs. Switching on a field disturbs the balance. As
+the field grows it induces a small change in each electron's orbital motion, and the changes add up to
+a small moment \emph{opposite} to the field, just as the induced current in a loop opposes a change of
+flux through it (Lenz's law, \chref{ch:induction}; a full treatment needs quantum mechanics, so this
+mechanism is stated rather than derived). The result is a small negative $\chi$, about $-10^{-5}$,
+nearly independent of temperature, present in every material but hidden whenever a stronger effect is
+present.
+
+\begin{remarkbox}{A levitating frog and a perfect diamagnet}
+Diamagnetism is weak but not useless. A body of mass density $\rho_m$ floats where the upward magnetic force
+per unit volume, $(|\chi|/\mu_0)B\,dB/dz$, balances its weight per unit volume $\rho_mg$. For water,
+\[
+B\frac{dB}{dz}=\frac{\mu_0\rho_mg}{|\chi|}=\frac{4\pi\times10^{-7}\times1000\times9.8}{9.0\times10^{-6}}
+\approx\SI{1.4e3}{T^2/m},
+\]
+which the \SI{16}{T} magnets of a high-field laboratory can supply. In 1997 Andre Geim used one to float
+a live frog, which, being mostly water, is diamagnetic. A \emph{superconductor} goes much further: below
+its critical temperature it expels magnetic field from its interior altogether (the Meissner effect,
+Figure~\ref{fig:mm-sphere-field}(c)), behaving as a perfect diamagnet with $\chi=-1$. A small magnet
+placed above a cooled superconducting disc floats steadily. The superconducting coils of MRI scanners
+and particle accelerators exploit a different property of the same materials, zero electrical
+resistance, to carry huge currents without loss.
+\end{remarkbox}
+
+\subsection*{Paramagnetism and Curie's law}
+\addcontentsline{toc}{subsection}{Paramagnetism and Curie's law}
+
+In a paramagnetic material (aluminium, sodium, platinum, oxygen, many salts of iron and the rare earths)
+each atom or molecule has a permanent moment of a few Bohr magnetons, but neighbouring moments barely
+interact. With no field, thermal agitation points them at random and $M=0$. A field tries to align
+them, since the aligned state has lower energy $-\mu B$; thermal motion, with energy of order $k_BT$
+per atom (\chref{ch:kinetic}; $k_B=\SI{1.38e-23}{J/K}$ is Boltzmann's constant and $T$ the absolute
+temperature), keeps knocking them out of line. The outcome depends on the ratio of the two energies.
+At room temperature in a field of \SI{1}{T}, $\mu_BB/(k_BT)=9.27\times10^{-24}/(1.38\times10^{-23}
+\times300)\approx0.002$: alignment wins by a tiny margin, so only a small net fraction, roughly
+proportional to $\mu B/k_BT$, of the moments point along the field. The magnetisation is then
+proportional to $B$ and inversely proportional to $T$.
+
+\begin{keybox}{Curie's law}
+For a paramagnet, when $\mu B\ll k_BT$,
+\[
+M=\mathcal{C}\,\frac{B_0}{\mu_0T},\qquad\text{that is,}\qquad \chi=\frac{\mathcal{C}}{T},
+\]
+where $B_0$ is the applied field, $T$ the absolute temperature and $\mathcal{C}$ the \emph{Curie constant} of the
+material (in kelvin; calligraphic, because $C$ is a capacitance in this volume). For $n_\mu$ moments $\mu$ per unit volume, $\mathcal{C}=\mu_0n_\mu\mu^2/(3k_B)$; the factor
+$\tfrac13$ comes from averaging over all directions in three dimensions and is stated without proof,
+because the averaging needs the statistical mechanics of Volume~II carried further than that volume
+goes.
+\end{keybox}
+
+Curie's law fails when $\mu B$ becomes comparable with $k_BT$, at very low temperature or in very
+strong fields: then nearly all the moments are aligned, and $M$ saturates at $n_\mu\mu$ instead of growing
+without limit (Figure~\ref{fig:mm-curie}(a) shows the low-field law only).
+
+\begin{exbox}{Curie's law at work}\label{ex:mm-curie}
+A paramagnetic salt contains $2.0\times10^{24}$ ions, each of moment \SI{1.5e-23}{J/T}. In a field of
+\SI{0.50}{T} at \SI{6.0}{K} its magnetisation is $12\%$ of saturation. Find its total moment in a field
+of \SI{0.80}{T} at \SI{3.0}{K}, assuming Curie's law still holds.
+
+The fraction of saturation is proportional to $B/T$, so it becomes
+$12\%\times(0.80/0.50)\times(6.0/3.0)=38.4\%$. Full saturation is $2.0\times10^{24}\times1.5\times10^{-23}
+=\SI{30}{J/T}$, so the moment is $0.384\times30=\SI{11.5}{J/T}$. At $38\%$ of saturation the assumption is
+already strained: Curie's law overestimates as saturation approaches.
+\end{exbox}
+
+\subsection*{Ferromagnetism}
+\addcontentsline{toc}{subsection}{Ferromagnetism}
+
+Iron, cobalt, nickel, gadolinium and many alloys and oxides are \emph{ferromagnetic}: their susceptibility
+is millions of times larger than that of a paramagnet. Their atoms carry permanent moments,
+as in a paramagnet, but now neighbouring moments interact strongly, through a quantum-mechanical
+effect called the \emph{exchange interaction}, which lowers the energy when they are parallel. (It is
+not the magnetic dipole force between neighbours, which is a thousand times too weak; its origin is
+quantum mechanical and stated here, not derived.) Below a critical temperature this interaction beats
+thermal agitation, and the moments line up spontaneously, without any applied field.
+
+Why, then, is an ordinary iron nail not a magnet? Because the alignment is local. A ferromagnet is
+divided into \emph{domains}, regions typically \SI{e-6}{m} to \SI{e-4}{m} across, each fully
+magnetised but pointing in its own direction (Figure~\ref{fig:mm-domains}(a)). Splitting into domains
+reduces the energy stored in the field outside the sample, and the net moment of an unmagnetised piece
+is close to zero. An applied field magnetises the piece by moving the walls between domains: domains
+already pointing roughly along the field grow at the expense of the others (Figure~\ref{fig:mm-domains}(b)).
+At higher fields the remaining domains rotate, until at saturation the whole sample is one domain.
+Domains can be seen directly under a microscope, with fine magnetic powder or polarised light.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_domains}
+\figcaption{fig:mm-domains}{Domains in a ferromagnet. (a) Unmagnetised: each domain is fully
+magnetised, but the domains point in different directions and the net moment is near zero. (b) In an
+applied field the domain walls move, so that domains aligned with the field grow; the moments
+themselves need not rotate until the field is strong.}
+\end{figure}
+
+\begin{exbox}{How big can $M$ be?}\label{ex:mm-saturation}
+Iron has $8.5\times10^{28}$ atoms per cubic metre, each with a moment of about $2.2\mu_B$ in the
+ferromagnetic state. Estimate the saturation magnetisation of iron and the field $\mu_0M$ it
+corresponds to.
+
+With every moment aligned, $M_s=n_\mu\mu=8.5\times10^{28}\times2.2\times9.27\times10^{-24}=\SI{1.7e6}{A/m}$,
+and $\mu_0M_s=\SI{2.2}{T}$. Measured saturation fields of iron are about \SI{2.1}{T}. This is why iron-cored
+electromagnets stop gaining much beyond about \SI{2}{T}: once every domain is aligned, the core has
+nothing more to give, and further field comes only from $\mu_0H$.
+\end{exbox}
+
+Heat a ferromagnet and its spontaneous magnetisation falls, slowly at first and then steeply, vanishing
+at the \emph{Curie temperature} $T_C$ (Figure~\ref{fig:mm-curie}(b)): $\SI{1043}{K}$ for iron, \SI{1394}{K}
+for cobalt, \SI{631}{K} for nickel and about \SI{293}{K}, just below room temperature, for gadolinium
+(some older tables give \SI{317}{K}). Above $T_C$
+thermal agitation wins, the domains dissolve, and the material is an ordinary paramagnet obeying the
+\emph{Curie--Weiss law}
+\[
+\chi=\frac{\mathcal{C}}{T-T_C}\qquad(T>T_C),
+\]
+stated without proof (it follows from adding the exchange interaction to the paramagnet's reasoning).
+This is why a magnet dropped into a fire comes out demagnetised, and why the Earth's molten core cannot
+be a permanent magnet.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_curie}
+\figcaption{fig:mm-curie}{How temperature controls magnetism. (a) A paramagnet obeys Curie's law,
+$\chi=\mathcal{C}/T$. (b) A ferromagnet's spontaneous magnetisation $M_s$ (computed from the simplest mean-field
+model of the exchange interaction) falls to zero at the Curie temperature $T_C$; above it the material
+is paramagnetic, with $\chi=\mathcal{C}/(T-T_C)$. The two curves in (b) are different quantities sharing one
+temperature axis.}
+\end{figure}
+
+\begin{tablebox}{The three kinds of magnetic material}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.25\linewidth}@{}}\toprule
+  & \raggedright Diamagnetic & \raggedright Paramagnetic & \raggedright Ferromagnetic\tabularnewline\midrule
+\raggedright Atomic moments & \raggedright none (paired) & \raggedright permanent, independent & \raggedright permanent, aligned in domains\tabularnewline
+\raggedright $\chi$ & \raggedright small, negative ($\sim-10^{-5}$) & \raggedright small, positive ($10^{-6}$ to $10^{-3}$) & \raggedright large ($10^2$ to $10^5$), not constant\tabularnewline
+\raggedright $\mu_r$ & \raggedright slightly below $1$ & \raggedright slightly above $1$ & \raggedright $\gg1$\tabularnewline
+\raggedright Temperature & \raggedright $\chi$ nearly independent & \raggedright $\chi=\mathcal{C}/T$ & \raggedright paramagnetic above $T_C$\tabularnewline
+\raggedright Non-uniform field & \raggedright pushed to weak field & \raggedright pulled to strong field & \raggedright strongly pulled\tabularnewline
+\raggedright Field lines in sample & \raggedright thinned & \raggedright slightly crowded & \raggedright strongly crowded\tabularnewline
+\raggedright Examples & \raggedright Bi, Cu, water, superconductors & \raggedright Al, Na, Pt, O$_2$ & \raggedright Fe, Co, Ni, Gd, alnico\tabularnewline\bottomrule
+\end{tabular}\label{tab:mm-materials}
+\end{tablebox}
+
+\begin{trapbox}{``Non-magnetic'' means only ``weakly magnetic''}
+Every material responds to a field: all are diamagnetic, and some have a stronger paramagnetic or
+ferromagnetic response on top. Calling aluminium or copper ``non-magnetic'' means $|\chi|\ll1$, not
+$\chi=0$. Also, the direction of the force depends on the sign of $\chi$ and on which way the field
+\emph{strength} increases, not on the direction of $\B$: a paramagnet is attracted to an N pole and to an
+S pole alike.
+\end{trapbox}
+
+\section{Hysteresis}\label{sec:hysteresis}
+
+A paramagnet's magnetisation is a definite function of the field and the temperature: remove the
+field, and $M$ returns to zero. A ferromagnet behaves differently. Its magnetisation depends on the
+field and on what the field has been: it has a memory. That memory is what makes permanent magnets and
+magnetic data storage possible, and it is also what wastes energy in every transformer.
+
+\scopebox{Hysteresis is not listed in the current JEE Main, JEE Advanced or NEET syllabi (NEET does list
+magnetic materials, and the soft and hard materials at the end of this section belong to that topic). It is
+kept because it explains permanent magnets, transformer losses and magnetic memory.}
+
+\subsection*{The B--H loop}
+\addcontentsline{toc}{subsection}{The B--H loop}
+
+Take an unmagnetised ferromagnetic core in a Rowland ring and slowly raise the current, so that
+$H=NI/(2\pi r)$ increases from zero, measuring $B$ as you go. The result is the dashed \emph{initial
+magnetisation curve} of Figure~\ref{fig:mm-hysteresis}: $B$ rises steeply as domain walls move, then
+levels off at \emph{saturation} as the last domains rotate into line. Now reduce $H$. The curve does not
+retrace itself. Domain walls catch on impurities and grain boundaries, and the domains stay largely
+aligned, so at $H=0$ the core keeps a field $B_r$, the \emph{retentivity} (or remanence). To destroy it
+the current must be reversed, and $B$ reaches zero only at $H=-H_c$, where $H_c$ is the
+\emph{coercivity}. Driving on to negative saturation and back again traces a closed loop, the
+\emph{hysteresis loop} (Greek \emph{hysteresis}, a lagging behind).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_hysteresis}
+\figcaption{fig:mm-hysteresis}{A hysteresis loop (from a stated model, $B\propto\tanh[(H\pm H_c)/H_0]$
+plus a small $\mu_0H$ term). From the unmagnetised state the core follows the dashed initial curve to
+saturation. Reducing $H$ to zero leaves the retentivity $B_r$; a reverse intensity $H_c$, the
+coercivity, is needed to bring $B$ to zero. The arrows show the direction of travel, and the shaded
+area is the energy turned into heat per unit volume in each cycle.}
+\end{figure}
+
+\begin{keybox}{Hysteresis loss}
+Taking a ferromagnet once round its hysteresis loop converts an energy per unit volume equal to the
+area of the loop into heat:
+\[
+\frac{W}{\Vol}=\oint H\,dB .
+\]
+\end{keybox}
+
+\begin{derivbox}{Why the loop area is the energy lost}
+Let the Rowland ring have $N$ turns, mean circumference $\ell_c=2\pi r$ and cross-section $A$, so the
+core's volume is $\Vol=A\ell_c$. When $B$ in the core changes, the flux through each turn changes, and
+the coil develops an emf $\emf=NA\,dB/dt$ opposing the change (Faraday's law, quoted here from
+\chref{ch:induction}, Section~\ref{sec:faraday}, where it is established). To keep the current $I$
+flowing, the source must do work against this emf at the rate $\emf I$, so in a time $dt$ it does
+\[
+dW=\emf I\,dt=NAI\,dB=(A\ell_c)\,\frac{NI}{\ell_c}\,dB=\Vol\,H\,dB ,
+\]
+using $H=NI/\ell_c$. Round a complete cycle the core returns to its starting state, so the net work
+$\Vol\oint H\,dB$ cannot be stored; it appears as heat in the core. The integral $\oint H\,dB$ is the
+area enclosed by the loop.
+\end{derivbox}
+
+The units confirm it: $(\si{A/m})(\si{T})=\si{A.T/m}=\si{J/m^3}$, since $\si{T}=\si{N/(A.m)}$. A
+core cycled $f$ times per second, as in a transformer on the mains, dissipates a power $f\Vol$ times the
+loop area.
+
+\begin{exbox}{Hysteresis heating in a transformer core}\label{ex:mm-loss}
+The \SI{8.0}{kg} iron core of a transformer (density \SI{7.8e3}{kg/m^3}) is taken round a hysteresis
+loop of area \SI{150}{J/m^3} fifty times a second. Find the power lost as heat.
+
+$\Vol=8.0/7800=\SI{1.03e-3}{m^3}$. Power $=150\times1.03\times10^{-3}\times50=\SI{7.7}{W}$, about
+\SI{1}{W} per kilogram, running day and night for as long as the transformer is connected. Hence the
+demand for core materials with thin loops (the other loss, from eddy currents, is treated in
+\chref{ch:induction}).
+\end{exbox}
+
+\subsection*{Soft and hard magnetic materials}
+\addcontentsline{toc}{subsection}{Soft and hard magnetic materials}
+
+The shape of the loop decides what a material is good for (Figure~\ref{fig:mm-soft-hard}).
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Soft} materials (soft iron, silicon steel, permalloy, soft ferrites) have a narrow loop: low
+coercivity, small loop area and high permeability. They magnetise easily and lose it easily. Use them
+where the field must follow a changing current: the cores of \emph{electromagnets} (which must release
+their load when switched off), \emph{transformers} and motors (cycled fifty times a second, so loss per
+cycle matters, \chref{ch:ac}), and relays.
+\item \textbf{Hard} materials (carbon and cobalt steels, alnico, ferrites, neodymium--iron--boron) have a
+wide loop: high retentivity and, above all, high coercivity, so that stray fields and knocks do not
+demagnetise them. Use them for \emph{permanent magnets} in motors, loudspeakers, meters and fridge doors,
+and, with a loop that is also square, for magnetic data storage.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_soft_hard}
+\figcaption{fig:mm-soft-hard}{Hysteresis loops of a soft and a hard ferromagnet, schematic and not to
+scale (real coercivities differ by a factor of $10^3$ to $10^5$). The soft material's narrow loop wastes
+little energy per cycle and suits transformer cores and electromagnets; the hard material's wide loop,
+with large $B_r$ and $H_c$, suits permanent magnets.}
+\end{figure}
+
+\begin{trapbox}{Retentivity alone does not make a good permanent magnet}
+Soft iron can have a retentivity as high as many steels, yet makes a poor permanent magnet, because
+its tiny coercivity means a small reverse field (even the field of its own ends) knocks it back to
+zero. A permanent magnet needs high coercivity. Conversely, a narrow loop, not a low retentivity, is
+what makes a good transformer core.
+\end{trapbox}
+
+\begin{remarkbox}{Hysteresis as memory}
+A ferromagnet's two remanent states, $+B_r$ and $-B_r$, are a bit of memory. Magnetic tape, floppy
+discs and the hard drives that still store most of the world's data write each bit by magnetising a
+tiny region of a hard magnetic film one way or the other; the same retentivity that pins a fridge magnet
+keeps the data. Rocks do the same on a geological scale: lava cooling through its Curie temperature
+records the direction of the Earth's field at that moment, and the striped record of reversals in the
+ocean floor was the decisive evidence for sea-floor spreading.
+\end{remarkbox}
+
+\section{Summary}\label{sec:summary-magmatter}
+
+A bar magnet is a current loop whose currents are inside atoms. Its field, the torque on it and its
+energy are those of the magnetic dipole of \chref{ch:magsources}, which looks like the electric dipole
+outside but closes its field lines through the magnet, because there are no magnetic charges. The
+Earth is such a dipole, and matter responds to a field by forming its own atomic dipoles: weakly and
+against the field (diamagnets), weakly and along it (paramagnets), or strongly and with memory
+(ferromagnets).
+
+\begin{itemize}
+\item Magnetic moment $\vmu$ ($NI\A$ for a coil): $\vtau=\vmu\times\B$, $U=-\vmu\cdot\B$; net force zero in
+a uniform field.
+\item Dipole field: $B_{\text{axis}}=(\mu_0/4\pi)2\mu/r^3$ along $\vmu$; $B_{\text{eq}}=(\mu_0/4\pi)\mu/r^3$
+against $\vmu$; general point $B=(\mu_0/4\pi)(\mu/r^3)\sqrt{1+3\cos^2\theta}$. Valid for $r$ much larger
+than the magnet.
+\item Oscillation in a uniform field: $T_{\text{per}}=2\pi\sqrt{I_{\text{rot}}/(\mu B)}$ (small angles).
+\item Gauss's law for magnetism: $\oiint\B\cdot d\A=0$; no monopoles; flux through a loop is well defined.
+\item Earth: tilted dipole, $\mu\approx\SI{8e22}{A.m^2}$, $B\approx3\times10^{-5}$ to \SI{6e-5}{T}. Declination
+$D$; dip $\delta$ with $\tan\delta=B_V/B_H$; dipole model $\tan\delta=2\tan\lambda_m$. Apparent dip
+$\tan\delta'=\tan\delta/\cos\alpha$; $\cot^2\delta=\cot^2\delta_1+\cot^2\delta_2$.
+\item Neutral points: N end north, on the equatorial line, $(\mu_0/4\pi)\mu/r^3=B_H$; N end south, on the
+axis, $(\mu_0/4\pi)2\mu/r^3=B_H$. Tangent galvanometer: $I=(2RB_H/\mu_0N)\tan\theta$.
+\item $\vM$ = moment per unit volume (\si{A/m}); $\B=\mu_0(\vH+\vM)$; $\oint\vH\cdot d\vl=I_{\text{free}}$;
+linear: $\vM=\chi\vH$, $\B=\mu_0\mu_r\vH$, $\mu_r=1+\chi$.
+\item Orbital moment $\vmu=-(e/2m_e)\vL$; Bohr magneton $\mu_B=e\hbar/2m_e=\SI{9.27e-24}{A.m^2}$.
+\item Force on a small sample: $F=(\chi\Vol/\mu_0)B\,dB/dz$, towards strong field if $\chi>0$.
+\item Dia: $\chi\sim-10^{-5}$, $T$-independent; para: $\chi=\mathcal{C}/T$ (Curie); ferro: domains, $T_C$, above it
+$\chi=\mathcal{C}/(T-T_C)$.
+\item Hysteresis: retentivity $B_r$, coercivity $H_c$; energy lost per cycle per unit volume = loop area
+$\oint H\,dB$. Soft (narrow loop): cores of electromagnets and transformers. Hard (wide loop, high $H_c$):
+permanent magnets.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-magmatter}
+
+Nine types follow, in the order of the chapter. In almost every one the first step is the same: decide
+which field acts on the magnet or needle (the magnet's own field, $B_H$, or their vector sum) and in
+which plane the needle is free to turn.
+
+\archq{Dipole field at two points}
+{``A short magnet gives a field $B_0$ at one point; find the field at another point on its axis, its
+equator or in between.''}
+{Write $B=(\mu_0/4\pi)\,(\mu/r^3)\sqrt{1+3\cos^2\theta}$, which is $2\mu/r^3$ on the axis and $\mu/r^3$ on the
+equator (times $\mu_0/4\pi$), and take ratios. Fix the direction separately: along $\vmu$ on the axis, against
+it on the equator.}
+{Using $1/r^2$ (the point-charge law) instead of $1/r^3$; forgetting the factor $2$; forgetting that
+the equatorial field is reversed.}
+{A short bar magnet produces a field of magnitude $B_0$ at a point on its equatorial line \SI{20}{cm} from its centre.
+The magnitude of the field at a point \SI{20}{cm} from its centre on a line at $60^\circ$ to its axis is:}
+{$B_0$}{$1.32\,B_0$}{$2B_0$}{$0.50\,B_0$\archans{B}{At the same $r$ the field scales as $\sqrt{1+3\cos^2\theta}$: $1$ on the
+equator ($\theta=90^\circ$) and $\sqrt{1+3/4}=1.32$ at $60^\circ$. Option (A) forgets that the field depends on direction as well
+as distance; (C) is the axial value; (D) multiplies by $\cos60^\circ$, as if only one component counted.}}
+
+\archq{Work to rotate a magnet}
+{``Find the work needed to turn a magnet from one orientation to another in a uniform field.''}
+{$W=U_2-U_1=\mu B(\cos\theta_1-\cos\theta_2)$, with $\theta$ measured from $\B$.}
+{Using $\sin\theta$ (the torque) instead of $\cos\theta$ (the energy), or thinking the work is zero
+because the net force is zero.}
+{A magnet of moment \SI{0.50}{A.m^2} is at $60^\circ$ to a uniform field of \SI{0.20}{T}. The work needed to turn
+it slowly to $120^\circ$ is:}
+{zero}{\SI{0.050}{J}}{\SI{0.10}{J}}{\SI{0.20}{J}\archans{C}{$W=\mu B(\cos60^\circ-\cos120^\circ)=\mu B(0.5+0.5)=\mu B
+=\SI{0.10}{J}$. Option (A) uses $\sin\theta$, which is the same at both angles, or assumes symmetric positions cost nothing;
+(B) counts only $\mu B\cos60^\circ$, the change from $60^\circ$ to $90^\circ$; (D) is $2\mu B$, the work for a full reversal.}}
+
+\archq{Oscillation period after cutting or combining magnets}
+{``A magnet oscillates with period $T_{\text{per}}$; it is cut, or combined with another; find the new
+period.''}
+{$T_{\text{per}}=2\pi\sqrt{I_{\text{rot}}/(\mu B)}$. Track both $\mu$ (proportional to volume of aligned
+material) and $I_{\text{rot}}=m\ell_b^2/12$ for a thin bar (mass and length both change).}
+{Changing only $\mu$, or only the mass in $I_{\text{rot}}$.}
+{A thin bar magnet oscillates in a uniform horizontal field with period $T_{\text{per}}$. It is cut into
+two equal halves by a cut \emph{along} its length, so each half is a thinner bar of the same length. The period of one half
+in the same field is:}
+{$T_{\text{per}}$}{$T_{\text{per}}/\sqrt2$}{$T_{\text{per}}/2$}{$\sqrt2\,T_{\text{per}}$\archans{A}{Each half has $\mu/2$
+and, with half the mass at the same length, $I_{\text{rot}}/2$; the ratio $I_{\text{rot}}/\mu$ is unchanged and so is the period.
+Option (C) is the answer for a cut across the length (the caution in Section~\ref{sec:mm-torque}), which also shortens the bar;
+(B) halves $\mu$ but quarters $I_{\text{rot}}$, as if the length had halved; (D) halves $\mu$ alone.}}
+
+\archq{Apparent dip}
+{``A dip circle is set in a plane at an angle to the magnetic meridian; find the reading.''}
+{Only $B_H\cos\alpha$ acts in the plane, while all of $B_V$ does: $\tan\delta'=\tan\delta/\cos\alpha$.
+For two perpendicular planes use $\cot^2\delta=\cot^2\delta_1+\cot^2\delta_2$.}
+{Multiplying by $\cos\alpha$ instead of dividing, or using $\sin\alpha$ for a plane measured from the
+meridian.}
+{At a place where the true dip is $30^\circ$, a dip circle is set in a vertical plane making $60^\circ$
+with the magnetic meridian. The needle reads:}
+{$16.1^\circ$}{$30^\circ$}{$33.7^\circ$}{$49.1^\circ$\archans{D}{$\tan\delta'=\tan30^\circ/\cos60^\circ
+=1.155$, so $\delta'=49.1^\circ$; the apparent dip always exceeds the true dip. Option (A) multiplies by
+$\cos\alpha$; (B) ignores the plane; (C) divides by $\sin60^\circ$, treating $60^\circ$ as the angle
+from the perpendicular plane.}}
+
+\archq{Neutral points}
+{``Where are the neutral points of a magnet placed on a table, with its N end north (or south)?''}
+{Find where the magnet's field is \emph{opposite} to $B_H$ (which points north). On the axis the magnet's
+field points along $\vmu$; on the equator, against it.}
+{Placing the neutral points on the equatorial line whatever the orientation.}
+{A short bar magnet lies on a horizontal table with its N pole pointing towards geographic south. The
+neutral points are:}
+{on its equatorial line, east and west of it}{on its axis, north and south of it}{at its centre only}
+{nowhere, because the fields add everywhere\archans{B}{With N pointing south, $\vmu$ points south; on the
+axis the magnet's field is along $\vmu$, opposite to $\B_H$, so they cancel at
+$(\mu_0/4\pi)2\mu/r^3=B_H$, north and south of the magnet. Option (A) is the case with N pointing north;
+(C) confuses the centre of the magnet, where the dipole formula fails, with a neutral point; (D) forgets
+that the field reverses between axis and equator.}}
+
+\archq{Curie's law}
+{``A paramagnet's susceptibility (or magnetisation) is given at one temperature and field; find it at
+another.''}
+{$\chi=\mathcal{C}/T$ does not depend on the field; $M=\chi H$ is proportional to field over temperature.}
+{Scaling $\chi$ with the field as well, or treating a paramagnet as temperature-independent.}
+{A paramagnetic material has $\chi=2.4\times10^{-5}$ at \SI{300}{K} in an applied field of \SI{0.20}{T}.
+At \SI{200}{K} in a field of \SI{0.40}{T}, its susceptibility is:}
+{$1.6\times10^{-5}$}{$7.2\times10^{-5}$}{$3.6\times10^{-5}$}{$2.4\times10^{-5}$\archans{C}{$\chi\propto1/T$:
+$2.4\times10^{-5}\times300/200=3.6\times10^{-5}$; the field does not enter (the magnetisation would double
+with the field, but $\chi$ is the ratio). Option (A) scales the wrong way; (B) also doubles for the field;
+(D) treats $\chi$ as independent of temperature, the behaviour of a diamagnet.}}
+
+\archq{Identifying a material}
+{``From the sign, size and temperature dependence of $\chi$, or from its behaviour in a non-uniform
+field, name the kind of material.''}
+{Negative $\chi$: diamagnetic (pushed to weak field, rod across the field). Small positive $\chi\propto1/T$:
+paramagnetic. Huge, field-dependent $\chi$ with hysteresis: ferromagnetic, becoming paramagnetic above $T_C$.}
+{Taking ``repelled by a magnet'' to mean ``has the same pole''; a sample's own pole plays no part.}
+{A material has $\chi=-2\times10^{-5}$ both at \SI{300}{K} and at \SI{77}{K}, and a rod of it hung between
+the poles of a strong electromagnet comes to rest across the field. The material is:}
+{diamagnetic}{paramagnetic}{ferromagnetic, below its Curie temperature}{ferromagnetic, above its Curie
+temperature\archans{A}{Negative, small, temperature-independent $\chi$ and a rod that turns across the field
+are the marks of diamagnetism. Option (B) needs $\chi>0$ and $\propto1/T$; (C) needs a huge positive $\chi$;
+(D), a ferromagnet above $T_C$, is a paramagnet with $\chi>0$.}}
+
+\archq{Choosing a magnetic material}
+{``Which material suits a permanent magnet, an electromagnet or a transformer core?''}
+{Read the loop: permanent magnets need high retentivity \emph{and} high coercivity (wide loop);
+electromagnets and transformer cores need high permeability and a narrow loop (low coercivity, small area).}
+{Choosing on retentivity alone.}
+{The material best suited to a permanent magnet has:}
+{high retentivity and low coercivity}{low retentivity, low coercivity and a narrow loop}
+{high permeability and a small loop area}{high retentivity and high coercivity\archans{D}{A permanent magnet
+must keep a large $B_r$ and resist demagnetisation, which needs a large $H_c$. Option (A) describes soft iron,
+whose remanence is destroyed by a small reverse field; (B) and (C) describe soft materials, ideal for
+transformer cores and electromagnets.}}
+
+\archq{Dip and magnetic latitude}
+{``In the dipole model, find the dip at a given magnetic latitude, or the latitude for a given dip.''}
+{$B_V$ comes from the radial component $\propto2\cos\theta=2\sin\lambda_m$, $B_H$ from the transverse component
+$\propto\sin\theta=\cos\lambda_m$: $\tan\delta=2\tan\lambda_m$.}
+{Setting the dip equal to the latitude, or putting the factor $2$ on the wrong side.}
+{Treating the Earth's field as that of a central dipole, the dip at magnetic latitude $45^\circ$ is:}
+{$45^\circ$}{$26.6^\circ$}{$63.4^\circ$}{$90^\circ$\archans{C}{$\tan\delta=2\tan45^\circ=2$, so
+$\delta=63.4^\circ$. Option (A) equates dip and latitude; (B) is $\tan^{-1}(\tfrac12\tan\lambda_m)$, the factor
+inverted; (D) is the dip at the magnetic pole only.}}
+
+\section{Practice Problems}\label{sec:practice-magmatter}
+
+The problems follow the order of the chapter and grow harder towards the end. Use
+$\mu_0/4\pi=\SI{e-7}{T.m/A}$; treat magnets as short (dipoles) unless told otherwise.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:mm-field} Find the field of a short magnet of moment \SI{0.40}{A.m^2} at \SI{20}{cm} from its
+centre (a) on its axis and (b) on its equatorial line. Give directions relative to $\vmu$.
+\item\label{pp:mm-torque} A magnet at $30^\circ$ to a uniform field of \SI{0.16}{T} feels a torque of
+\SI{0.032}{N.m}. Find its moment, and the work needed to turn it from alignment to $90^\circ$.
+\item\label{pp:mm-solenoid} A solenoid of $800$ turns, cross-section \SI{2.5}{cm^2}, carries \SI{3.0}{A}.
+Find its magnetic moment and the torque on it when its axis is at $30^\circ$ to a field of \SI{0.25}{T}.
+\item\label{pp:mm-period} A magnet oscillates in a vibration magnetometer with period \SI{2.0}{s}. At another
+place, where $B_H$ is $36\%$ smaller, what is its period?
+\item\label{pp:mm-sumdiff} Two magnets of equal size and mass, with moments $\mu_1>\mu_2$, are clamped one on
+top of the other. With like poles together their period is \SI{3.0}{s}; with unlike poles together it is
+\SI{6.0}{s}. Find $\mu_1/\mu_2$.
+\item\label{pp:mm-cube} The magnetic flux outwards through five faces of a closed box is $+3$, $-1$, $+2$, $-5$
+and $+4$ milliwebers. Find the flux through the sixth face. Would your answer change if the box contained a
+bar magnet?
+\item\label{pp:mm-elements} At a place $B_H=\SI{3.0e-5}{T}$ and $B_V=\SI{5.2e-5}{T}$ (downwards). Find the total
+field and the dip.
+\item\label{pp:mm-latitude} In the dipole model, find the dip at magnetic latitude $30^\circ$, and the ratio of
+the total field there to the field on the magnetic equator.
+\item\label{pp:mm-appdip} The true dip at a place is $45^\circ$. Find the apparent dip in a vertical plane at
+$60^\circ$ to the magnetic meridian.
+\item\label{pp:mm-neutralmu} A short magnet placed with its N end pointing south has neutral points
+\SI{20}{cm} from its centre; $B_H=\SI{3.6e-5}{T}$. Where are they, and what is the magnet's moment?
+\item\label{pp:mm-tg} A tangent galvanometer shows $30^\circ$ for a current $I$. What current gives $60^\circ$?
+\item\label{pp:mm-rowland} A Rowland ring of mean radius \SI{12}{cm} has $1500$ turns carrying \SI{0.80}{A}; its
+core has $\mu_r=900$. Find $H$, $B$ and $M$ in the core.
+\item\label{pp:mm-electron} Find the ratio $\mu/L$ for an orbiting electron, and the orbital moment of an
+electron with angular momentum $2\hbar$.
+\item\label{pp:mm-curiepp} A paramagnetic salt has $\chi=2.8\times10^{-4}$ at \SI{300}{K}. Find $\chi$ at
+\SI{200}{K} and at \SI{77}{K}, and say what would eventually happen to Curie's law on further cooling in a
+strong field.
+\item\label{pp:mm-ironbar} An iron bar \SI{5.0}{cm} $\times$ \SI{1.0}{cm} $\times$ \SI{1.0}{cm} is uniformly
+magnetised along its length with $M=\SI{1.0e6}{A/m}$. Find its moment and its field \SI{20}{cm} from its
+centre on the axis.
+\item\label{pp:mm-loss} A transformer core of volume \SI{5.0e-4}{m^3} is cycled at \SI{60}{Hz} round a loop of
+area \SI{120}{J/m^3}. Find the power lost.
+\item\label{pp:mm-coil} A magnet in a vibration magnetometer has period \SI{4.0}{s} in the Earth's field
+alone. A coil adds a steady horizontal field along $\B_H$, and the period falls to \SI{3.0}{s}. Find the
+coil's field as a multiple of $B_H$, and the period when the coil current is reversed.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item (a) $10^{-7}\times2\times0.40/0.008=\SI{1.0e-5}{T}$, along $\vmu$; (b) \SI{5.0e-6}{T}, against $\vmu$.
+\item $\mu=\tau/(B\sin\theta)=0.032/(0.16\times0.5)=\SI{0.40}{A.m^2}$; $W=\mu B=\SI{0.064}{J}$.
+\item $\mu=NIA=800\times3.0\times2.5\times10^{-4}=\SI{0.60}{A.m^2}$; $\tau=0.60\times0.25\times0.5=\SI{0.075}{N.m}$.
+\item $T_{\text{per}}\propto B_H^{-1/2}$: $2.0/\sqrt{0.64}=\SI{2.5}{s}$.
+\item The moments of inertia are equal, so $T_{\text{per}}^2\propto1/\mu_{\text{net}}$:
+$(\mu_1+\mu_2)/(\mu_1-\mu_2)=(6.0/3.0)^2=4$, so $\mu_1/\mu_2=5/3$.
+\item The total is zero: $3-1+2-5+4=3$, so the sixth face carries \SI{-3}{mWb}. No: a magnet has no net
+magnetic charge, so Gauss's law still gives zero.
+\item $B=\sqrt{3.0^2+5.2^2}\times10^{-5}=\SI{6.0e-5}{T}$; $\tan\delta=5.2/3.0$, $\delta=60^\circ$.
+\item $\tan\delta=2\tan30^\circ=1.155$, $\delta=49.1^\circ$. The field is $\propto\sqrt{1+3\sin^2\lambda_m}
+=\sqrt{1.75}=1.32$ times the equatorial value.
+\item $\tan\delta'=\tan45^\circ/\cos60^\circ=2$, $\delta'=63.4^\circ$.
+\item On the axis, north and south of the magnet. $(\mu_0/4\pi)2\mu/r^3=B_H$ gives
+$\mu=3.6\times10^{-5}\times0.008/(2\times10^{-7})=\SI{1.44}{A.m^2}$.
+\item $I\propto\tan\theta$: $\tan60^\circ/\tan30^\circ=3$, so $3I$.
+\item $H=NI/(2\pi r)=1200/(2\pi\times0.12)=\SI{1.59e3}{A/m}$; $B=\mu_0\mu_rH=\SI{1.80}{T}$;
+$M=(\mu_r-1)H=\SI{1.43e6}{A/m}$.
+\item $\mu/L=e/2m_e=\SI{8.8e10}{C/kg}$; $\mu=2\mu_B=\SI{1.85e-23}{A.m^2}$.
+\item $\chi\propto1/T$: $4.2\times10^{-4}$ at \SI{200}{K}, $1.09\times10^{-3}$ at \SI{77}{K}. When $\mu B$
+approaches $k_BT$ the magnetisation saturates at $n_\mu\mu$ and stops growing as $1/T$.
+\item $\mu=M\Vol=1.0\times10^{6}\times5.0\times10^{-6}=\SI{5.0}{A.m^2}$; $B=10^{-7}\times2\times5.0/0.008
+=\SI{1.25e-4}{T}$ (the bar is $5$ cm long and $r=20$ cm, so the dipole formula is good to a few percent).
+\item $P=120\times5.0\times10^{-4}\times60=\SI{3.6}{W}$.
+\item $T_{\text{per}}^2\propto1/B_{\text{net}}$: $(B_H+B_c)/B_H=(4.0/3.0)^2$, so $B_c=\tfrac79B_H=0.78B_H$.
+Reversed: $B_H-B_c=\tfrac29B_H$, so $T_{\text{per}}=4.0\times\sqrt{9/2}=\SI{8.5}{s}$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-magmatter}
+
+Each of these joins several ideas of the chapter, and some reach back to \chref{ch:magsources} and to
+Volume~I.
+
+\begin{challengebox}{The force between two magnets}
+Use the axial field of a small current loop (\chref{ch:magsources}). Two small magnets, of moments $\mu_1$ and $\mu_2$, lie on a common axis a distance $r$ apart (large
+compared with their size), with their moments pointing the same way. (a) Show that they attract with a force
+$F=(\mu_0/4\pi)\,6\mu_1\mu_2/r^4$. (b) Evaluate it for two neodymium cubes of side \SI{1}{cm}, each of moment
+\SI{1.0}{A.m^2}, \SI{5.0}{cm} apart. (c) Why does the force between magnets fall off so much faster with
+distance than the force between charges?
+\challengeans{(a) Magnet 2 sits on the axis of magnet 1, where $B_1=(\mu_0/4\pi)2\mu_1/r^3$ along
+$\vmu_2$. Its energy at fixed moment is $U=-\mu_2B_1=-(\mu_0/4\pi)2\mu_1\mu_2/r^3$, and the force on it is
+$F_r=-dU/dr=-(\mu_0/4\pi)6\mu_1\mu_2/r^4$; the minus sign means it points towards decreasing $r$, an
+attraction. (b) $F=10^{-7}\times6\times1.0\times1.0/(0.050)^4=\SI{0.096}{N}$, the weight of about
+\SI{10}{g}. At \SI{2.5}{cm} it would be sixteen times larger; the dipole formula is then only a rough guide,
+since the cubes are no longer small compared with $r$. (c) The field of a dipole falls as $1/r^3$ (the
+fields of its ``ends'' nearly cancel), and the force is a field \emph{gradient} times a moment, adding
+another power: $1/r^4$, against $1/r^2$ for two charges.}
+\end{challengebox}
+
+\begin{challengebox}{A compass that swings two ways}
+The needle is a rigid body turning about a fixed axis (\chref{ch:rotation}). A magnetised needle can be hung by its centre of mass so that it oscillates either in the horizontal plane
+or in the vertical plane of the magnetic meridian. (a) In the dipole model, at what magnetic latitude is the
+dip $45^\circ$, and how does the total field there compare with the field on the magnetic equator? (b) At
+that place, find the ratio of the period of small oscillations in the vertical meridian plane to that in
+the horizontal plane. (c) At what place on the Earth would the needle not oscillate at all in the horizontal
+plane?
+\challengeans{(a) $\tan\delta=2\tan\lambda_m=1$ gives $\tan\lambda_m=\tfrac12$, $\lambda_m=26.6^\circ$.
+The field is proportional to $\sqrt{1+3\sin^2\lambda_m}=\sqrt{1+3(0.2)}=1.26$ times the equatorial value.
+(b) In the horizontal plane the needle oscillates about $\B_H$ with restoring torque $\mu B_H\theta$; in the
+vertical meridian plane it oscillates about $\B$ itself, with torque $\mu B\theta$. With the same
+$I_{\text{rot}}$, $T_{\text{per,vert}}/T_{\text{per,horiz}}=\sqrt{B_H/B}=\sqrt{\cos\delta}=\sqrt{0.707}=0.84$.
+(c) At a magnetic pole, where $\B$ is vertical and $B_H=0$: there is no horizontal restoring torque, and the
+needle rests in any horizontal direction, which is why compasses fail near the magnetic poles.}
+\end{challengebox}
+
+\begin{challengebox}{Counting atomic magnets}
+(a) Estimate the susceptibility of oxygen gas at \SI{300}{K} and atmospheric pressure from Curie's law,
+$\chi=\mu_0n_\mu\mu^2/(3k_BT)$, taking each O$_2$ molecule to carry a moment of $2.8\mu_B$ and using the ideal-gas
+law $p_{\text{atm}}=n_\mu k_BT$ (\chref{ch:kinetic}). Compare with the measured value, $1.9\times10^{-6}$. (b) Check the
+condition $\mu B\ll k_BT$ for a field of \SI{1}{T}. (c) Why is liquid oxygen, poured between the poles of a
+strong magnet, held there, while liquid nitrogen runs straight through?
+\challengeans{(a) $n_\mu=p_{\text{atm}}/(k_BT)=101325/(1.38\times10^{-23}\times300)=\SI{2.45e25}{m^{-3}}$. Then
+$\chi=4\pi\times10^{-7}\times2.45\times10^{25}\times(2.8\times9.27\times10^{-24})^2/(3\times1.38\times10^{-23}
+\times300)=1.7\times10^{-6}$, within about $10\%$ of the measured value: Curie's law, with moments of a few
+Bohr magnetons, accounts for the paramagnetism of a real substance. (b)
+$\mu B/k_BT=2.8\times9.27\times10^{-24}/(4.14\times10^{-21})=0.006\ll1$, so the low-field law applies. (c)
+Liquid oxygen is nearly $900$ times denser than the gas at \SI{300}{K}, and colder ($\SI{90}{K}$); Curie's law
+scaled by these factors predicts a $\chi$ about three thousand times larger, and the measured value, about
+$3.5\times10^{-3}$, is nearly two thousand times larger (the crowded molecules of the liquid interact, so the
+simple law overestimates): large enough for the force $(\chi\Vol/\mu_0)B\,dB/dz$ to hold
+it against gravity where the field gradient is strong. Nitrogen molecules have no unpaired electrons; liquid
+nitrogen is weakly diamagnetic and is not held.}
+\end{challengebox}
+
+\begin{challengebox}{Floating on a field}
+A small body of mass density $\rho_m$ and susceptibility $\chi<0$ is placed on the axis of a vertical
+solenoid, above its centre, where the field $B(z)$ is vertical and weakens with height. (a) Show that it
+can float where $B\,dB/dz=-\mu_0\rho_mg/|\chi|$, and evaluate $|B\,dB/dz|$ for water. (b) Argue that this
+equilibrium is stable against vertical displacements if $B\,dB/dz$ becomes more negative lower down. (c)
+Suppose the field just above the centre of a \SI{16}{T} magnet falls roughly linearly to zero over
+\SI{0.10}{m}. Is levitation of water possible?
+\challengeans{(a) The force per unit volume on the body is $(\chi/\mu_0)B\,dB/dz$, which for $\chi<0$ and
+$dB/dz<0$ points upwards, with size $(|\chi|/\mu_0)|B\,dB/dz|$. Equating it to the weight per unit volume
+$\rho_mg$: $|B\,dB/dz|=\mu_0\rho_mg/|\chi|=4\pi\times10^{-7}\times1000\times9.8/(9.0\times10^{-6})
+=\SI{1.4e3}{T^2/m}$. (b) If the body drops slightly to where $|B\,dB/dz|$ is larger, the upward force exceeds
+its weight and pushes it back; if it rises, the force weakens and gravity pulls it back. (c) With
+$B=16(1-z/0.10)$, $|B\,dB/dz|=16(1-z/0.10)\times160$, which is $\SI{2.6e3}{T^2/m}$ just above the centre and
+falls to $\SI{1.4e3}{T^2/m}$ at $z=\SI{4.7}{cm}$. So yes: water (and a frog) floats about \SI{5}{cm} above
+the centre, where, as (b) requires, the force grows on moving down. This is the arrangement of Geim's 1997
+experiment.}
+\end{challengebox}
+
+\section*{Looking Back on Part C}
+\addcontentsline{toc}{section}{Looking Back on Part C}
+
+\textbf{Part C took the magnetic field from a force law to a property of matter.}
+\begin{itemize}
+\item \textbf{The magnetic force (\chref{ch:magforce}).} A charge moving through a magnetic field feels the
+magnetic force $q\vv\times\B$, perpendicular to its velocity, so the field bends paths without changing
+speeds: circles and helices in a uniform field, the velocity selector, the mass spectrometer and the
+cyclotron. On a current the same force becomes $I\vl\times\B$, and on a loop a torque $\vmu\times\B$ with
+$\mu=NIA$, which turns the moving-coil galvanometer and every electric motor.
+\item \textbf{The sources of the field (\chref{ch:magsources}).} Currents make magnetic fields. The
+Biot--Savart law adds up the contributions of current elements, giving the fields of straight wires, arcs and
+loops; Amp\`ere's law gives the fields of symmetric arrangements in a line, the solenoid and toroid among them.
+Like parallel currents attract, the effect that defined the ampere until 2019. The far field of a small loop is the dipole field.
+\item \textbf{Magnetism and matter (this chapter).} A bar magnet is that dipole, its currents inside its
+atoms. Gauss's law for magnetism says there are no magnetic charges, so field lines close. The Earth is a
+tilted dipole whose field a compass, a dip circle and a vibration magnetometer measure. Materials respond
+to a field with induced or aligned atomic moments, described by $\vM$, $\vH$ and $\chi$: diamagnets
+weakly against the field, paramagnets weakly along it and less as they warm, ferromagnets strongly, in
+domains, with hysteresis and a Curie temperature.
+\end{itemize}
+
+\textbf{Where Part D goes.} Everything in Part C has been steady: constant currents and fixed magnets. Part D
+lets the fields change. A changing magnetic flux drives an emf (\chref{ch:induction}), which is how every
+generator and transformer works, and it is the time-dependent form of the flux whose definition
+Gauss's law for magnetism guaranteed. Alternating currents follow (\chref{ch:ac}), and finally the discovery
+that a changing electric field also makes a magnetic field, which turns the separate laws of electricity
+and magnetism into a theory of light (\chref{ch:emwaves}).

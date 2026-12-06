@@ -1,0 +1,38 @@
+% chg_threads: two equal charged balls hanging from one point (Vol IV Ch 1, fig:chg-threads)
+% Threads of length l = 3.2 cm, each at theta = 20 deg to the vertical; separation
+% r = 2 l sin(theta) = 2.19 cm.  Forces on the right ball: tension T along the
+% thread, weight mg down, electric repulsion F horizontal.  Equilibrium:
+% T cos(theta) = mg, T sin(theta) = F, so tan(theta) = F/(mg).  Drawn: mg = 1.4 cm,
+% F = mg tan20 = 0.51 cm, T = mg/cos20 = 1.49 cm.  Right: the closed force triangle.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\l{3.2}\def\th{20}
+  \coordinate (P) at (0,0);
+  \coordinate (Bl) at ($(P)+(-90-\th:\l)$);
+  \coordinate (Br) at ($(P)+(-90+\th:\l)$);
+  \draw[ground strip] (-1.0,0) rectangle (1.0,0.15);
+  \draw[outline] (-1.0,0) -- (1.0,0);
+  \draw[thin line] (P) -- (Bl); \draw[thin line] (P) -- (Br);
+  \draw[guide] (P) -- (0,-\l-0.2);
+  \draw[angle arc] (0,-0.9) arc[start angle=-90,end angle=-90+\th,radius=0.9];
+  \node at (-90+\th/2:1.15) {$\theta$};
+  \node[anchor=east,inner sep=2pt] at ($(P)!0.5!(Bl)$) {$\ell$};
+  \pic at (Bl) {pos charge}; \pic at (Br) {pos charge};
+  % forces on the right ball
+  \draw[force] ($(Br)+(0,-0.17)$) -- ++(0,-1.4) node[anchor=north] {$mg$};
+  \draw[force] ($(Br)+(0.17,0)$) -- ++(0.51,0) node[anchor=west,inner sep=2pt] {$F$};
+  \draw[force] ($(Br)+(90+\th:0.17)$) -- ++(90+\th:1.49) node[anchor=west,inner sep=3pt] {$T$};
+  \draw[dim] ($(Bl)+(0,-0.5)$) -- node[below,text=cSteel] {$r=2\ell\sin\theta$} ($(Br)+(0,-0.5)$);
+  % force triangle
+  \begin{scope}[xshift=3.6cm,yshift=-1.5cm]
+    \coordinate (a) at (0,0); \coordinate (b) at (0,-1.4); \coordinate (c) at (0.51,-1.4);
+    \begin{scope}[shorten <=1.2pt,shorten >=1.2pt]
+    \draw[force] (a) -- (b); \draw[force] (b) -- (c); \draw[force] (c) -- (a);
+    \end{scope}
+    \node[anchor=east] at ($(a)!0.5!(b)$) {$mg$};
+    \node[anchor=north] at ($(b)!0.5!(c)$) {$F$};
+    \node[anchor=west] at ($(c)!0.5!(a)$) {$T$};
+    \draw[angle arc] ($(a)+(0,-0.6)$) arc[start angle=-90,end angle=-70,radius=0.6];
+    \node at ($(a)+(-80:0.82)$) {$\theta$};
+    \node[anchor=north,align=center,font=\footnotesize] at (0.25,-1.85) {force triangle:\\$\tan\theta=F/mg$};
+  \end{scope}
+\end{tikzpicture}

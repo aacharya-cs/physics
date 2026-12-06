@@ -1,0 +1,49 @@
+% found_hoop: flux of a uniform flow through a flat hoop (Foundations, fig:found-hoop)
+% Water flows with uniform velocity v to the right (forest flow lines).  A hoop of area A
+% is seen edge-on, as a narrow ellipse; its area vector (ink) is normal to it.
+% Left: three hoops with the area vector at theta = 0, 50 and 90 degrees to v; the volume
+% per second through each is v A cos(theta): vA, 0.64 vA, 0.
+% Right: why cos(theta).  In time t the water that crosses the hoop (diameter 2R = 2.4 cm,
+% theta = 40 degrees) fills a slanted cylinder of slant length v t (= 2.0 cm here); its
+% volume is base x perpendicular height = A (v t cos theta).  Equivalently, the flow sees
+% only the hoop's projected height 2R cos(theta) = 1.84 cm.
+\begin{tikzpicture}
+  % ------------------------------------------------------------ left
+  \foreach \y in {-1.2,-0.6,...,1.2} {
+    \draw[thin line,cFor!70,mid arrow=0.06,-smallhead] (-0.4,\y) -- (6.9,\y);
+  }
+  \node[cFor,anchor=east] at (-0.45,0) {$\vv$};
+  \foreach \cx/\th/\lab in {0.9/0/{$\Phi=vA$}, 3.4/50/{$\Phi=vA\cos\theta$}, 5.9/90/{$\Phi=0$}} {
+    \begin{scope}[shift={(\cx,0)}]
+      \draw[outline,fill=white,fill opacity=0.6,rotate=\th] (0,0) ellipse[x radius=0.16,y radius=1.05];
+      \draw[moment] (0,0) -- (\th:1.05);
+      \node[anchor=north] at (0,-1.75) {\lab};
+    \end{scope}
+  }
+  \node[anchor=south west,inner sep=1pt] at ($(0.9,0)+(0:1.05)+(-0.25,0.05)$) {$\A$};
+  \draw[angle arc] (3.4,0) ++(0:0.62) arc[start angle=0,end angle=50,radius=0.62];
+  \node at ($(3.4,0)+(25:0.82)$) {$\theta$};
+  \node[anchor=south west,inner sep=1pt] at ($(3.4,0)+(50:1.05)$) {$\A$};
+  \node[anchor=south,inner sep=1pt] at ($(5.9,0)+(90:1.05)$) {$\A$};
+  % ------------------------------------------------------------ right
+  \begin{scope}[xshift=9.9cm]
+    \def\R{1.2}\def\th{40}\def\vt{2.0}
+    \coordinate (T) at ({-\R*sin(\th)},{\R*cos(\th)});
+    \coordinate (Bo) at ({\R*sin(\th)},{-\R*cos(\th)});
+    \foreach \y in {-0.6,0,0.6} {\draw[thin line,cFor!70,-smallhead] (-2.0,\y) -- (-1.1,\y);}
+    \fill[cFor!14] (T) -- ++(\vt,0) -- ($(Bo)+(\vt,0)$) -- (Bo) -- cycle;
+    \draw[thin line,cFor!70,hidden] (T) -- ++(\vt,0) ($(Bo)$) -- ++(\vt,0);
+    \draw[thin line,cFor!70,hidden] ($(T)+(\vt,0)$) -- ($(Bo)+(\vt,0)$);
+    \draw[outline] (T) -- (Bo);
+    \draw[moment] (0,0) -- (\th:1.0) node[anchor=south west,inner sep=1pt] {$\A$};
+    \draw[angle arc] (0,0) ++(0:0.45) arc[start angle=0,end angle=\th,radius=0.45];
+    \node at (20:0.65) {$\theta$};
+    \draw[velocity] ($(Bo)+(0,-0.35)$) -- ++(\vt,0) node[midway,anchor=north,inner sep=2pt] {$vt$};
+    % projected height
+    \draw[dimtick] ($(T)+(\vt,0)$) -- ++({0.95+2*\R*sin(\th)},0);
+    \draw[dimtick] ($(Bo)+(\vt,0)$) -- ++(0.95,0);
+    \draw[dim] ({\R*sin(\th)+\vt+0.85},{\R*cos(\th)}) -- ({\R*sin(\th)+\vt+0.85},{-\R*cos(\th)})
+      node[midway,anchor=west,align=left] {$2R\cos\theta$};
+    \node[anchor=north,align=center] at (1.0,-1.75) {volume in time $t$\\ $=A\,(vt\cos\theta)$};
+  \end{scope}
+\end{tikzpicture}

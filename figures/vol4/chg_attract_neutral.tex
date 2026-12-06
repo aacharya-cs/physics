@@ -1,0 +1,35 @@
+% chg_attract_neutral: why a charged comb lifts a neutral scrap of paper (Vol IV Ch 1, fig:chg-attract-neutral)
+% Left: the comb (negative after combing dry hair) far away; the paper's charges are
+% evenly mixed.  Right: the comb close above; the paper's positive charge shifts up
+% towards it and an equal negative charge is left at the bottom.  The nearer positive
+% charge is attracted more strongly than the farther negative charge is repelled
+% (the force falls with distance), so the net force is upward.  Arrow lengths:
+% attraction 1.25 cm, repulsion 0.55 cm (schematic; the ratio is not computed).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---- left panel: comb far away
+  \begin{scope}
+    \draw[outline,fill=cGrey!30] (-1.3,2.6) rectangle (1.3,2.9);
+    \foreach \x in {-1.0,-0.5,0,0.5,1.0} \pic[scale=0.6] at (\x,2.75) {neg charge};
+    \node[anchor=south] at (0,2.92) {charged comb, far};
+    \draw[ground strip] (-1.4,-0.25) rectangle (1.4,0);
+    \draw[outline] (-1.4,0) -- (1.4,0);
+    \draw[outline,fill=white] (-0.55,0) rectangle (0.55,0.55);
+    \pic[scale=0.55] at (-0.3,0.4) {pos charge};\pic[scale=0.55] at (0.3,0.4) {neg charge};
+    \pic[scale=0.55] at (-0.3,0.15) {neg charge};\pic[scale=0.55] at (0.3,0.15) {pos charge};
+    \node[anchor=north,align=center] at (0,-0.3) {neutral paper:\\charges mixed};
+  \end{scope}
+  % ---- right panel: comb close
+  \begin{scope}[xshift=5.4cm]
+    \draw[outline,fill=cGrey!30] (-1.3,1.55) rectangle (1.3,1.85);
+    \foreach \x in {-1.0,-0.5,0,0.5,1.0} \pic[scale=0.6] at (\x,1.7) {neg charge};
+    \node[anchor=south] at (0,1.88) {charged comb, near};
+    \draw[ground strip] (-1.4,-0.25) rectangle (1.4,0);
+    \draw[outline] (-1.4,0) -- (1.4,0);
+    \draw[outline,fill=white] (-0.55,0) rectangle (0.55,0.55);
+    \foreach \x in {-0.3,0.3} {\pic[scale=0.55] at (\x,0.4) {pos charge};\pic[scale=0.55] at (\x,0.15) {neg charge};}
+    % forces on the paper
+    \draw[force] (0.85,0.4) -- ++(0,1.0) node[pos=0.5,anchor=west,inner sep=2pt] {pull on $+$};
+    \draw[force] (-0.85,0.52) -- ++(0,-0.45) node[pos=0.5,anchor=east,inner sep=2pt] {push on $-$};
+    \node[anchor=north,align=center] at (0,-0.4) {near side $+$, far side $-$:\\net force upward};
+  \end{scope}
+\end{tikzpicture}

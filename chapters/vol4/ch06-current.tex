@@ -1,0 +1,1090 @@
+\partdivider{B}{Current Electricity}{A battery keeps a field alive inside a conductor, charges drift through it against countless collisions, and two conservation laws, of charge and of energy, then decide every current in every circuit.}{\chref{ch:current} Electric Current and Resistance\\[1.2mm]
+\chref{ch:circuits} Direct-Current Circuits}
+
+\ncertchapter{6}{Electric Current and Resistance}\chlabel{ch:current}
+
+Part~A of this volume was about charges at rest. Its most striking result, from \chref{ch:gauss},
+was that the electric field inside a conductor in equilibrium is zero: the free charges move until
+they have cancelled any field inside, and then they stop. Yet every torch, phone and kettle depends
+on charges that do \emph{not} stop. A copper wire connected to a battery carries charge steadily
+for hours, and for that to happen there must be a field inside the metal pushing the charges along.
+How can both be true?
+
+The answer is that a conductor connected to a battery is never allowed to reach equilibrium. The
+battery keeps taking charge from one end of the circuit and delivering it to the other, so the
+charges are kept on the move. This chapter is about what happens then. It defines the electric
+current and asks how fast the charges actually travel (astonishingly slowly). It builds a simple
+model of electrons colliding their way through a metal, and from Newton's second law
+(\chref{ch:newton}) it derives Ohm's law and finds what resistance is at the level of atoms. It
+asks how resistance changes with temperature and with the shape of a conductor, where Ohm's law
+fails, what a battery actually does (the \emph{emf}), and finally where the energy goes.
+
+\begin{motivbox}{What this chapter does}
+It turns the electrostatics of Part~A into a theory of steady currents. The tools are the field and
+potential of \chsref{ch:efield}{ch:potential}, Newton's second law, the idea of a mean time between
+random events, and energy conservation (\chref{ch:energy}). Everything here is needed in
+\chref{ch:circuits}, where whole circuits are analysed, and again in Part~C, where a current turns out to
+be the source of magnetism. The model of a metal used throughout is the classical free-electron
+model; it explains a great deal, and the places where it fails are flagged as they arise.
+\end{motivbox}
+
+\section{Electric Current}\label{sec:current-def}
+
+\subsection{Why charge can flow through a conductor}
+Recall the electrostatic argument of \chref{ch:gauss}. If a field existed inside a conductor, its free
+charges would move; they would pile up on the surface until their own field cancelled the applied
+one; and then nothing would move. Figure~\ref{fig:cur-wire-field}(a) shows that final state: a field of
+zero inside, and charges at rest. The argument assumes that the charges have finished moving. It says
+nothing about a conductor in which something keeps the charges from settling.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_wire_field}
+\figcaption{fig:cur-wire-field}{(a) An isolated conductor in equilibrium has no field inside. (b) When
+its ends are held at different potentials by a battery, equilibrium is never reached: a field points
+along the bar from the high-potential end to the low, electrons drift against it, and the conventional
+current $I$ flows along it.}
+\end{figure}
+
+Now join the two ends of the bar to the terminals of a battery, as in
+Figure~\ref{fig:cur-wire-field}(b). The battery holds its terminals at different potentials, so the two
+ends of the bar are at different potentials too. A potential difference between two points means a field
+between them (\chref{ch:potential}): the field inside the metal points from the high-potential end to the
+low. The free electrons (charge $-e$) are pushed against the field and flow towards the high-potential
+end, into the battery, which carries them round to the other end and feeds them back in. Because the
+battery keeps doing this, the charges never pile up enough to cancel the field, and a \emph{steady}
+state is reached instead of an equilibrium: charge flows at a constant rate, and the field inside the
+wire stays constant in time. (What shapes the field so that it follows a bent wire is a thin layer of
+charge on the wire's surface, which arranges itself within nanoseconds of switching on. We shall not need
+its details.)
+
+\subsection{Current defined}
+To describe such a flow we need a measure of how much charge passes. The natural one is a rate.
+
+\begin{defbox}{Electric current}
+The \emph{electric current} $I$ through a surface (usually a cross-section of a wire) is the net charge
+crossing it per unit time. If a net charge $\Delta Q$ crosses in a time $\Delta t$, the average current
+is $\Delta Q/\Delta t$, and the instantaneous current is
+\[
+I=\frac{dQ}{dt}.
+\]
+The SI unit is the \emph{ampere}: $\SI{1}{A}=\SI{1}{C/s}$. A steady current of \SI{1}{A} carries
+$1/(\SI{1.6e-19}{C})=6.25\times10^{18}$ electrons across a section every second.
+\end{defbox}
+
+The ampere is an SI base unit. Since 2019 it has been defined by fixing the elementary charge at exactly
+$e=\SI{1.602176634e-19}{C}$, so that one ampere is a definite number of elementary charges per second; the
+older definition through the force between two parallel wires carrying currents is derived in
+\chref{ch:magsources}. In this volume $e=\SI{1.6e-19}{C}$ is used in calculations.
+
+\paragraph{Direction.} Current is given a direction: the \emph{conventional current} flows the way a
+positive charge would move, that is, along the field, from high potential to low outside a battery. In a
+metal the moving charges are electrons, which move the other way. As Figure~\ref{fig:cur-current-def}
+shows, the two descriptions are equivalent: positive charge moving right and negative charge moving left
+both increase the charge on the right, so both are a current to the right. The convention dates from
+before the electron was discovered (1897), and there is no reason to change it, since every effect of a
+current on a circuit is the same either way. (One experiment can tell the sign of the carriers, the
+Hall effect, met in \chref{ch:magforce}.) In electrolytes and in gases both positive and negative
+ions move, in opposite directions, and their currents add.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_current_def}
+\figcaption{fig:cur-current-def}{The same current $I$ to the right, carried (a) by positive charges
+moving right and (b) by negative charges (electrons) moving left. Either way the charge to the right of
+the section increases, so the current is to the right. In a metal, case (b) is what happens.}
+\end{figure}
+
+\begin{exbox}{Counting the charge}\label{ex:cur-charge-count}
+A phone charger delivers a steady \SI{2.0}{A} for \SI{1.5}{h}. How much charge passes, and how many
+electrons is that?
+
+\stepn{1} \textbf{Charge is current times time.} For a steady current $Q=It$, with the time in seconds:
+$Q=2.0\times(1.5\times3600)=\SI{1.08e4}{C}$.
+
+\stepn{2} \textbf{Count.} Each electron carries $e$, so the number is
+$Q/e=1.08\times10^{4}/(1.6\times10^{-19})=6.75\times10^{22}$, about a tenth of a mole of electrons. Battery
+capacities are often quoted in milliampere-hours for exactly this reason: $\SI{1}{mA.h}=\SI{3.6}{C}$ is a
+charge, not an energy. \ans{$\SI{1.1e4}{C}$; $6.8\times10^{22}$ electrons}
+\end{exbox}
+
+\begin{trapbox}{current has a direction but is not a vector}
+Currents meeting at a junction add as numbers, whatever the angles between the wires: \SI{2}{A} and
+\SI{3}{A} arriving along wires at $90^\circ$ to each other leave as \SI{5}{A}, not as
+$\sqrt{2^2+3^2}$\,A. The arrow on a current only says which way along the wire the charge goes. The
+quantity that is a vector is the current density, defined next.
+\end{trapbox}
+
+\subsection{Current density}
+The current $I$ describes a whole wire. Inside the wire, and in conductors that are not wires at all (a
+sheet of metal, the electrolyte of a cell, the Earth under a power line), we need to say how the flow is
+spread out and which way it goes at each point. That is the job of the current density.
+
+\begin{defbox}{Current density}
+The \emph{current density} $\vJ$ at a point is a vector along the direction of flow of positive charge,
+whose magnitude is the current per unit area through a small surface held perpendicular to the flow.
+Its unit is \si{A/m^2}. Through a small surface $d\A$ (area $dA$, area vector along its normal, as in the
+flux of \chref{ch:gauss}) the current is
+\[
+dI=\vJ\cdot d\A=J\,dA\cos\theta,\qquad\text{and through a whole surface}\qquad I=\iint\vJ\cdot d\A .
+\]
+\end{defbox}
+
+Figure~\ref{fig:cur-current-density} shows why the cosine appears. A tilted patch catches only as much of
+the flow as its projection perpendicular to $\vJ$, which is $dA\cos\theta$. This is the same
+bookkeeping as the electric flux of \chref{ch:gauss}: the current through a surface is the flux of $\vJ$
+through it. For a uniform current across a straight wire of cross-section $A$, this reduces to $J=I/A$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_current_density}
+\figcaption{fig:cur-current-density}{The current through a small patch is $\vJ\cdot d\A$. Tilting the
+patch by $\theta$ from face-on reduces the flow it intercepts to that through its projection
+$dA\cos\theta$. Edge-on ($\theta=90^\circ$) it catches nothing.}
+\end{figure}
+
+\begin{exbox}{A current density that varies across a wire}\label{ex:cur-nonuniform-J}
+In a wire of radius $R$ the current density is along the axis and grows from the centre outwards as
+$J=J_0\,r/R$, where $r$ is the distance from the axis. Find the current.
+
+\stepn{1} \textbf{Choose slices on which $J$ is constant.} $J$ depends only on $r$, so slice the
+cross-section into thin rings of radius $r$ and width $dr$. A ring has area $dA=2\pi r\,dr$ and is
+perpendicular to $\vJ$, so it carries $dI=J\,dA=(J_0r/R)\,2\pi r\,dr$.
+
+\stepn{2} \textbf{Add the rings.}
+\[
+I=\int_0^R\frac{2\pi J_0}{R}\,r^2\,dr=\frac{2\pi J_0}{R}\cdot\frac{R^3}{3}=\frac{2}{3}\pi R^2J_0 .
+\]
+\stepn{3} \textbf{Check.} A uniform density $J_0$ would give $\pi R^2J_0$. Ours is smaller, which is right,
+because $J$ reaches $J_0$ only at the rim. The answer is $\tfrac23$ rather than $\tfrac12$ of the uniform
+value because the outer rings, where $J$ is large, have the most area. \ans{$I=\tfrac23\pi R^2J_0$}
+\end{exbox}
+
+\section{The Drift of Electrons}\label{sec:drift}
+
+The definitions say nothing yet about \emph{why} a given field produces a given current. For that we need
+a picture of what the electrons in a metal are doing. The picture below, due to Paul Drude (1900), is
+classical and simple, and it is enough to derive Ohm's law.
+
+\subsection{Free electrons, collisions and the relaxation time}
+In a metal such as copper each atom gives up one or more outer electrons, which then belong to the
+crystal as a whole: these are the \emph{free} or \emph{conduction electrons}, $n$ of them per unit volume
+(the carrier density, unit \si{m^{-3}}; $n=\SI{8.5e28}{m^{-3}}$ for copper, one per atom). The positive
+ions they leave behind sit on a regular lattice. The free electrons move about at high speed in random
+directions, like the molecules of a gas (\chref{ch:kinetic}), and every so often a collision with the
+vibrating ions (or with an impurity) sends an electron off in a new, random direction.
+
+Without a field, these random motions go nowhere on average: there are as many electrons crossing any
+section one way as the other, and the current is zero. Figure~\ref{fig:cur-drift-path}(a) shows a
+computed path. The collisions happen at random, and the average time between successive collisions is
+called the \emph{relaxation time} $\tau$ (unit: seconds). Because collisions are random and have no memory,
+$\tau$ is also, on average, how long ago any given electron last collided (an electron looked at at a
+random moment is equally likely to be at any stage of its flight).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_drift_path}
+\figcaption{fig:cur-drift-path}{Computed path of one electron through 17 random collisions (dots).
+(a) With no field the walk goes nowhere on average. (b) The same flights with a field $\vE$ to the right:
+each flight bends into a parabola to the \emph{left}, because the electron's charge is negative, and the
+small shifts add up to a steady drift against the field. The drift is exaggerated about $10^8$ times; in a
+real wire it would be invisible on this scale.}
+\end{figure}
+
+Now switch on a field $\vE$. Between collisions every electron feels the force $-e\vE$ and accelerates with
+$\va=-e\vE/m$, where $m$ is the electron's mass. Its path is bent, as in
+Figure~\ref{fig:cur-drift-path}(b), and it gains a little velocity against the field before the next
+collision randomises its direction again. The gain is lost at each collision, but it is regained during
+each flight, so on average the electrons acquire a small steady velocity against the field, superposed on
+their fast random motion. This average is the \emph{drift velocity} $\vv_d$, of magnitude $v_d$, the drift
+speed.
+
+\begin{derivbox}{The drift velocity}
+Look at all the electrons at one instant. Electron $i$ last collided a time $s_i$ ago and left that
+collision with a random velocity $\vc{u}_i$. Since then it has accelerated, so its velocity now is
+\[
+\vv_i=\vc{u}_i+\va s_i=\vc{u}_i-\frac{e\vE}{m}\,s_i .
+\]
+Average over all the electrons. The velocities just after collisions point in random directions, so
+their average is zero. The times since the last collision average to $\tau$, as argued above. Hence
+\begin{equation}\label{eq:cur-drift}
+\vv_d=\langle\vv_i\rangle=-\frac{e\tau}{m}\,\vE,\qquad v_d=\frac{eE\tau}{m}.
+\end{equation}
+The drift velocity is proportional to the field and opposite to it. Figure~\ref{fig:cur-velocity-time}
+shows the same result for one electron followed in time: the velocity it gains from the field rises at
+the rate $a=eE/m$ between collisions and falls back at each one, and its time average is $a\tau$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_velocity_time}
+\figcaption{fig:cur-velocity-time}{The velocity one electron gains from the field, plotted against time
+(computed, with random collision times). It rises at the constant rate $a=eE/m$ between collisions and is
+lost at each collision. Long free flights contribute most, and over many collisions the time average
+approaches $a\tau$, the drift speed $v_d$ (a short stretch, like this one, scatters about it).}
+\end{figure}
+
+\begin{defbox}{Mobility}
+The drift speed per unit field is the \emph{mobility} $\mu_{\mathrm d}$ of the carriers:
+\[
+\mu_{\mathrm d}=\frac{v_d}{E}=\frac{e\tau}{m}\qquad(\text{unit } \si{m^2.V^{-1}.s^{-1}}).
+\]
+A large mobility means long free flights (large $\tau$) or light carriers (small $m$).
+\end{defbox}
+
+\subsection{Current from drift}
+How does a drift speed become a current? Count the carriers that cross a section.
+
+\begin{derivbox}{Current and drift speed: $I=nqAv_d$}
+Take carriers of charge $q$, $n$ per unit volume, all drifting with speed $v_d$ along a wire of
+cross-section $A$ (Figure~\ref{fig:cur-drift-cylinder}). In a time $dt$ each moves a distance $v_d\,dt$, so
+exactly those carriers within $v_d\,dt$ of the end face cross it: those in a slice of volume $A\,v_d\,dt$.
+There are $nAv_d\,dt$ of them, carrying charge $dQ=q\,nAv_d\,dt$. Hence
+\begin{equation}\label{eq:cur-nqav}
+I=\frac{dQ}{dt}=nqAv_d,\qquad\text{and in vector form}\qquad\vJ=nq\,\vv_d .
+\end{equation}
+For electrons $q=-e$ and $\vv_d$ is opposite to $\vE$, so $\vJ=-ne\vv_d$ points along $\vE$, as the
+conventional current should. In magnitudes, $I=neAv_d$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_drift_cylinder}
+\figcaption{fig:cur-drift-cylinder}{In a time $dt$ the carriers in the shaded slice, of length $v_d\,dt$,
+cross the end face, and no others do. The slice holds $nAv_d\,dt$ carriers, which gives $I=nqAv_d$.}
+\end{figure}
+
+\begin{exbox}{How fast do the electrons go?}\label{ex:cur-drift-speed}
+A copper wire of cross-section \SI{2.5}{mm^2} (a common household cable) carries \SI{5.0}{A}. Copper has
+$n=\SI{8.5e28}{m^{-3}}$ free electrons. Find the drift speed, and the time an electron takes to drift one
+metre.
+
+\stepn{1} \textbf{Units first.} $\SI{2.5}{mm^2}=2.5\times(10^{-3}\,\mathrm m)^2=\SI{2.5e-6}{m^2}$. (Squaring the
+factor $10^{-3}$ is where most errors happen.)
+
+\stepn{2} \textbf{Solve $I=neAv_d$ for $v_d$.}
+\[
+v_d=\frac{I}{neA}=\frac{5.0}{(8.5\times10^{28})(1.6\times10^{-19})(2.5\times10^{-6})}
+=\SI{1.5e-4}{m/s},
+\]
+about \SI{0.15}{mm/s}, slower than a snail.
+
+\stepn{3} \textbf{Time for a metre.} $1/(1.5\times10^{-4})=\SI{6.8e3}{s}$, nearly two hours. The drift is slow
+because $n$ is enormous: so many electrons share the job of carrying the charge that each need move only a
+little. \ans{$v_d\approx\SI{0.15}{mm/s}$; about \SI{2}{h} per metre}
+\end{exbox}
+
+\begin{trapbox}{the lamp does not wait for the electrons}
+If electrons drift at a fraction of a millimetre per second, why does a lamp light the instant the switch
+is closed? Because the electrons do not have to travel from the switch to the lamp. The wire is already
+full of free electrons, and closing the switch sets up the field along the whole circuit almost at once
+(the change spreads along the wire at a large fraction of the speed of light). Every electron everywhere, including those already in
+the filament, starts drifting at the same moment, as water already in a full hose comes out the instant
+the tap is opened. What travels fast is the field, not the charge.
+\end{trapbox}
+
+\scopebox{The random speed of the electrons is not needed in any formula above, which is fortunate, because the
+classical estimate of it, $\sqrt{3k_BT/m}\approx\SI{1.2e5}{m/s}$ at room temperature (from
+\chref{ch:kinetic}), is wrong for a metal. Quantum mechanics (the Pauli exclusion principle) forces the
+conduction electrons to move at about \SI{1.6e6}{m/s} even at absolute zero. The relaxation time, which is
+what Ohm's law depends on, is unaffected; only the distance between collisions, the mean free path, comes
+out longer (about \SI{40}{nm} in copper rather than \SI{3}{nm}). The quantum theory of metals is beyond the
+syllabus.}
+
+\section{Ohm's Law and Resistance}\label{sec:ohm}
+
+\subsection{The microscopic law}
+Put the two results of the last section together. The drift velocity is proportional to the field, and
+the current density is proportional to the drift velocity; so the current density must be proportional to
+the field.
+
+\begin{derivbox}{Ohm's law from the drift model}
+From $\vJ=-ne\vv_d$ and $\vv_d=-e\tau\vE/m$,
+\begin{equation}\label{eq:cur-ohm-micro}
+\vJ=\frac{ne^2\tau}{m}\,\vE=\sigma\vE,\qquad
+\sigma=\frac{ne^2\tau}{m},\qquad\rho=\frac1\sigma=\frac{m}{ne^2\tau}.
+\end{equation}
+Nothing on the right depends on $E$: $n$ and $m$ are fixed properties of the metal, and $\tau$ is set by
+the thermal motion of the lattice, which a modest field does not change (the drift speed is some $10^{10}$ times
+smaller than the random speed, so the field hardly alters how often electrons collide). So at a fixed
+temperature $\sigma$ is a constant of the material, and $J$ is proportional to $E$.
+\end{derivbox}
+
+\begin{defbox}{Conductivity and resistivity}
+For a material in which $\vJ$ is proportional to $\vE$, the constant $\sigma$ in $\vJ=\sigma\vE$ is its
+\emph{conductivity} (unit \si{S/m}, siemens per metre, where $\SI{1}{S}=\SI{1}{\ohm^{-1}}$), and
+$\rho=1/\sigma$ is its \emph{resistivity} (unit \si{\ohm.m}). Both are properties of the material and its
+temperature, not of the shape of a particular sample. (In this chapter and the next, $\rho$ always means
+resistivity and $\sigma$ conductivity, not the charge densities of Part~A.)
+\end{defbox}
+
+\subsection{From the law at a point to a whole wire}
+In the laboratory we measure not $J$ and $E$ but a current $I$ and a potential difference $V$. To get from
+one to the other, take the simplest conductor.
+
+\begin{derivbox}{Resistance of a uniform wire: $R=\rho\ell/A$}
+A conductor of resistivity $\rho$, uniform cross-section $A$ and length $\ell$ has a potential difference
+$V$ between its ends (Figure~\ref{fig:cur-resistor-block}). In the steady state the field inside is
+uniform and along the wire, so $V=E\ell$ (the potential difference is the field times the distance, from
+\chref{ch:potential}). The current is spread uniformly, so $J=I/A$. Then $J=E/\rho$ gives
+\[
+\frac IA=\frac{V}{\rho\ell}\qquad\Longrightarrow\qquad V=I\,\frac{\rho\ell}{A}=IR,\qquad
+R=\frac{\rho\ell}{A}.
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_resistor_block}
+\figcaption{fig:cur-resistor-block}{A uniform conductor. The potential difference sets up a uniform field
+$E=V/\ell$; the current spreads uniformly, $J=I/A$. Both point from the high-potential end, and
+$J=E/\rho$ turns into $V=IR$ with $R=\rho\ell/A$.}
+\end{figure}
+
+\begin{keybox}{Ohm's law and resistance}
+The \emph{resistance} of a conductor is $R=V/I$ (unit: the ohm, $\SI{1}{\ohm}=\SI{1}{V/A}$). For a uniform
+conductor of resistivity $\rho$, length $\ell$ and cross-section $A$,
+\[
+R=\frac{\rho\ell}{A}.
+\]
+\emph{Ohm's law} is the statement that $R$ does not depend on $V$ or $I$, so that $I\propto V$. It holds for
+metals at a fixed temperature, and microscopically it is $\vJ=\sigma\vE$ with
+$\rho=1/\sigma=m/(ne^2\tau)$.
+\end{keybox}
+
+The formula $R=\rho\ell/A$ says what intuition expects: a longer wire offers a longer obstacle course, and
+a thicker one offers more lanes side by side. Its units check: $\si{\ohm.m}\times\si{m}/\si{m^2}=\si{\ohm}$.
+
+\begin{exbox}{Inside copper: the relaxation time}\label{ex:cur-copper-tau}
+Copper has resistivity $\rho=\SI{1.7e-8}{\ohm.m}$ at room temperature and $n=\SI{8.5e28}{m^{-3}}$. Find the
+relaxation time, the mobility, and the field in the wire of Example~\ref{ex:cur-drift-speed}
+(\SI{5.0}{A} in \SI{2.5}{mm^2}). Check that the drift speed comes out the same.
+
+\stepn{1} \textbf{Relaxation time.} Invert $\rho=m/(ne^2\tau)$:
+\[
+\tau=\frac{m}{ne^2\rho}=\frac{9.1\times10^{-31}}{(8.5\times10^{28})(1.6\times10^{-19})^2(1.7\times10^{-8})}
+=\SI{2.5e-14}{s}.
+\]
+An electron collides some forty million million times a second.
+
+\stepn{2} \textbf{Mobility.} $\mu_{\mathrm d}=e\tau/m=(1.6\times10^{-19})(2.46\times10^{-14})/(9.1\times10^{-31})
+=\SI{4.3e-3}{m^2.V^{-1}.s^{-1}}$.
+
+\stepn{3} \textbf{Field and drift.} $J=I/A=5.0/(2.5\times10^{-6})=\SI{2.0e6}{A/m^2}$, so
+$E=\rho J=\SI{0.034}{V/m}$: a few hundredths of a volt per metre, which is why connecting wires can usually be
+treated as having no potential drop. Then $v_d=\mu_{\mathrm d}E=4.3\times10^{-3}\times0.034=\SI{1.5e-4}{m/s}$,
+the same as before, as it must be, since both routes rest on the same model.
+\ans{$\tau\approx\SI{2.5e-14}{s}$, $\mu_{\mathrm d}\approx\SI{4.3e-3}{m^2.V^{-1}.s^{-1}}$, $E=\SI{0.034}{V/m}$}
+\end{exbox}
+
+\begin{exbox}{Stretching a wire}\label{ex:cur-stretch}
+A wire of resistance $R$ is drawn out uniformly to $k$ times its length. Find its new resistance. Then find
+the fractional change in resistance when a wire is stretched by a small fraction $\epsilon$ of its length.
+
+\stepn{1} \textbf{What stays fixed.} Drawing a wire changes its shape, not the amount of metal, so the volume
+$A\ell$ is fixed, and so is $\rho$ (same material, same temperature). With $\ell'=k\ell$, the area becomes
+$A'=A/k$ (Figure~\ref{fig:cur-stretch}).
+
+\stepn{2} \textbf{New resistance.} $R'=\rho\ell'/A'=\rho(k\ell)/(A/k)=k^2R$. Both changes increase $R$: the wire
+is longer \emph{and} thinner. At fixed volume, $R=\rho\ell^2/(A\ell)\propto\ell^2$.
+
+\stepn{3} \textbf{A small stretch.} With $k=1+\epsilon$, $R'/R=(1+\epsilon)^2\approx1+2\epsilon$ by the
+binomial approximation (\chref{ch:toolkit}, Section~\ref{sec:approx}), so the resistance rises by the fraction $2\epsilon$: a
+\SI{0.1}{\percent} stretch gives a \SI{0.2}{\percent} rise in $R$. \ans{$k^2R$; $\Delta R/R\approx2\epsilon$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_stretch}
+\figcaption{fig:cur-stretch}{Drawing a wire to twice its length at constant volume halves its
+cross-section, and each change doubles the resistance: $R\to4R$. At fixed volume, $R\propto\ell^2$.}
+\end{figure}
+
+\begin{remarkbox}{Strain gauges and the resistor colour code}
+The result $\Delta R/R\approx2\epsilon$ is put to work in the \emph{strain gauge}, a zigzag of thin metal foil
+glued to a beam or a bridge girder; as the structure flexes, the foil stretches or shortens and its resistance
+changes in proportion, which a bridge circuit (\chref{ch:circuits}) measures. Electronic scales and
+crash-test sensors work this way. (Real foils change by slightly more than $2\epsilon$, because stretching
+also alters $\rho$ a little.)
+
+Small carbon resistors are too small to print a value on, so it is coded in coloured bands. The first two
+bands are digits and the third is a power of ten, with black, brown, red, orange, yellow, green, blue, violet,
+grey, white standing for $0$ to $9$; a fourth band gives the tolerance (gold $\pm5\%$, silver $\pm10\%$). So
+yellow, violet, red, gold is $47\times10^2\,\si{\ohm}=\SI{4.7}{\kilo\ohm}\pm5\%$.
+\end{remarkbox}
+
+\subsection{Where Ohm's law stops working}
+It is tempting to call $V=IR$ Ohm's law and to think it holds everywhere. It does not. For any device,
+$R=V/I$ \emph{defines} a resistance at each operating point. Ohm's law is the much stronger claim that this
+ratio is the same at every operating point, so that the graph of $I$ against $V$ is a straight line through
+the origin. Devices for which it is are called \emph{ohmic}; the rest are \emph{non-ohmic}.
+Figure~\ref{fig:cur-iv-curves} compares three.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_iv_curves}
+\figcaption{fig:cur-iv-curves}{Current against voltage. (a) A metal resistor at fixed temperature is ohmic:
+a straight line through the origin, whose slope $1/R$ is lower when the same resistor is hotter. (b) A filament
+lamp is straight only near the origin: as the filament heats, its resistance grows and the curve bends towards
+the $V$ axis. (c) A diode passes almost no current until about \SI{0.6}{V} in one direction, and almost none at
+all in the other.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{The filament lamp} (Figure~\ref{fig:cur-iv-curves}b). The tungsten itself obeys Ohm's law at any
+fixed temperature, but the current heats it, and its resistance at \SI{2500}{\celsius} is more than ten times
+its cold value. Each point on the curve is at a different temperature, so the curve bends. The lamp still does
+not care about the sign of $V$: the curve is symmetric.
+\item \textbf{The diode} (Figure~\ref{fig:cur-iv-curves}c). A semiconductor junction conducts readily one way
+and hardly at all the other way. Its curve is not even symmetric, so reversing $V$ does not simply reverse
+$I$. This one-way behaviour is what turns alternating current into direct current in every charger.
+\item \textbf{Other failures.} Some devices have more than one current for the same voltage, or a region where
+the current falls as the voltage rises; an electrolyte decomposes; a gas conducts only after it breaks down.
+\end{itemize}
+
+Ohm's law is therefore not a law of nature like the conservation of charge. It is a property of certain
+materials, chiefly metals, under certain conditions, chiefly fixed temperature and moderate fields. The drift
+model shows why it holds where it does: $\sigma=ne^2\tau/m$ is a constant only as long as neither $n$ nor $\tau$
+changes with the field. In a lamp $\tau$ changes (through the temperature); in a diode $n$ changes (the field
+sweeps carriers in or out of the junction).
+
+\begin{trapbox}{$V=IR$ is a definition; Ohm's law is a claim}
+$R=V/I$ can be computed for any device at any instant, so ``it obeys $V=IR$'' says nothing. Ohm's law says
+that $R$ stays the same when $V$ changes. A lamp's resistance computed from its rating (hot) is not its
+resistance when cold, and using one for the other can be wrong by a factor of ten.
+\end{trapbox}
+
+\section{Resistivity and Temperature}\label{sec:resistivity-temp}
+
+\subsection{Conductors, semiconductors and insulators}
+Resistivity is a property of a material, and it ranges over more orders of magnitude than almost any other
+physical property: Table~\ref{tab:cur-resistivity} runs from $10^{-8}$ to beyond $10^{16}\,\si{\ohm.m}$.
+Three classes stand out.
+
+\begin{tablebox}{Resistivities and temperature coefficients near room temperature (\SI{20}{\celsius})}
+\centering
+\begin{tabular}{@{}llll@{}}\toprule
+\textbf{Class} & \textbf{Material} & \textbf{$\rho$ (\si{\ohm.m})} & \textbf{$\alpha$ (\si{K^{-1}})}\\\midrule
+Metals & silver & $1.6\times10^{-8}$ & $3.8\times10^{-3}$\\
+ & copper & $1.7\times10^{-8}$ & $3.9\times10^{-3}$\\
+ & aluminium & $2.7\times10^{-8}$ & $3.9\times10^{-3}$\\
+ & tungsten & $5.6\times10^{-8}$ & $4.5\times10^{-3}$\\
+ & iron & $1.0\times10^{-7}$ & $5.0\times10^{-3}$\\
+Alloys & manganin & $4.8\times10^{-7}$ & $2\times10^{-6}$\\
+ & nichrome & $1.1\times10^{-6}$ & $0.4\times10^{-3}$\\
+Semiconductors & carbon (graphite) & $3.5\times10^{-5}$ & $-0.5\times10^{-3}$\\
+ & germanium (pure) & $0.46$ & $-48\times10^{-3}$\\
+ & silicon (pure) & $2.3\times10^{3}$ & $-75\times10^{-3}$\\
+Insulators & glass & $10^{10}$ to $10^{14}$ & \\
+ & hard rubber & $10^{13}$ to $10^{16}$ & \\
+ & fused quartz & about $10^{17}$ & \\\bottomrule
+\end{tabular}\label{tab:cur-resistivity}
+\end{tablebox}
+
+\begin{itemize}
+\item \textbf{Metals} have about one free electron per atom ($n\sim10^{28}$ to $10^{29}\,\si{m^{-3}}$) and the
+smallest resistivities. Alloys such as nichrome and manganin are worse conductors than the pure metals they are
+made from, because their irregular mixture of atoms scatters electrons strongly, and their resistance hardly
+changes with temperature; nichrome is used for heating elements, manganin for standard resistors.
+\item \textbf{Semiconductors} such as silicon and germanium have very few free carriers at room temperature
+(about $10^{16}\,\si{m^{-3}}$ in pure silicon, nearly ten trillion times fewer than in copper), but the number rises
+steeply as they are heated and can be raised enormously by adding traces of impurities (doping). The
+electronics built on this is beyond this volume.
+\item \textbf{Insulators} have practically no free carriers. Their tiny conduction is what slowly discharges a
+capacitor left on the shelf (a Challenge Problem at the end of this chapter estimates how slowly).
+\end{itemize}
+
+\subsection{How resistivity changes with temperature}
+A resistor in a heater, a lamp, or a motor winding gets hot, so we need to know how $\rho$ changes. The
+drift model, $\rho=m/(ne^2\tau)$, tells us where to look: at $n$ and at $\tau$.
+
+\begin{itemize}
+\item \textbf{In a metal} $n$ is fixed (one or two electrons per atom, whatever the temperature), but the ions
+vibrate more violently as the temperature rises, so the electrons collide more often and $\tau$ falls. Hence
+$\rho$ rises. Over a wide range around room temperature the rise is close to linear
+(Figure~\ref{fig:cur-rho-T}a), because the vibration energy, and with it the collision rate, is proportional to
+the absolute temperature. Near absolute zero the vibrations die away and $\rho$ levels off at a
+\emph{residual} value set by impurities and crystal defects.
+\item \textbf{In a semiconductor} $\tau$ also falls, but heating frees many more carriers, and $n$ grows so
+fast (exponentially) that it wins: $\rho$ \emph{falls} steeply as the temperature rises
+(Figure~\ref{fig:cur-rho-T}b), and the temperature coefficient in Table~\ref{tab:cur-resistivity} is negative.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_rho_T}
+\figcaption{fig:cur-rho-T}{Resistivity against absolute temperature (schematic shapes). (a) A metal: nearly
+linear over a wide range, levelling off at a residual value near absolute zero. (b) A semiconductor: the
+resistivity falls steeply as heating frees more carriers. (c) A superconductor: like a metal down to a critical
+temperature $T_c$, then exactly zero.}
+\end{figure}
+
+\begin{keybox}{Temperature dependence of resistivity}
+Over a limited range of temperature,
+\[
+\rho=\rho_0\bigl[1+\alpha\,(T-T_0)\bigr],\qquad R=R_0\bigl[1+\alpha\,(T-T_0)\bigr],
+\]
+where $\rho_0$ and $R_0$ are the values at a reference temperature $T_0$ (often \SI{273}{K} or
+\SI{293}{K}, that is, \SI{0}{\celsius} or \SI{20}{\celsius}) and $\alpha=(1/\rho_0)(d\rho/dT)$ is the \emph{temperature coefficient of resistivity}
+(unit \si{K^{-1}}, the same as \si{\per\celsius} since only differences of temperature appear). The second form
+neglects the much smaller thermal expansion of the sample.
+\end{keybox}
+
+This is not a law but the tangent-line approximation to $\rho(T)$ at $T_0$, the same idea as the binomial
+approximation of \chref{ch:toolkit} (Section~\ref{sec:approx}), and it is good only where the curve in Figure~\ref{fig:cur-rho-T}a is
+nearly straight. Notice that if $\rho$ were exactly proportional to the absolute temperature, $\alpha$ would be
+$1/T_0=1/(\SI{293}{K})=\SI{3.4e-3}{K^{-1}}$ at \SI{20}{\celsius}, close to the measured values for pure metals in
+Table~\ref{tab:cur-resistivity}.
+
+\begin{exbox}{How hot is the motor?}\label{ex:cur-motor-temp}
+The copper winding of a motor has a resistance of \SI{50.0}{\ohm} at \SI{20}{\celsius}. After an hour of running,
+its resistance is \SI{58.0}{\ohm}. Estimate the temperature of the winding ($\alpha=\SI{3.9e-3}{K^{-1}}$ at
+\SI{20}{\celsius}).
+
+\stepn{1} \textbf{Why this works.} The winding is buried inside the motor where no thermometer can reach, but its
+resistance can be measured from outside. The copper is its own thermometer.
+
+\stepn{2} \textbf{Solve the linear law.} $R=R_0[1+\alpha\Delta T]$ gives
+\[
+\Delta T=\frac{R/R_0-1}{\alpha}=\frac{58.0/50.0-1}{3.9\times10^{-3}}=\frac{0.160}{3.9\times10^{-3}}=\SI{41}{K},
+\]
+so the winding is at about $20+41=\SI{61}{\celsius}$. A rise of a few tens of kelvin is well inside the range
+where the linear law holds for copper. \ans{about \SI{61}{\celsius}}
+\end{exbox}
+
+\begin{trapbox}{the linear law has a range}
+Using $R=R_0(1+\alpha\Delta T)$ with the room-temperature $\alpha$ far outside its range gives nonsense. For a
+tungsten filament heated to about \SI{2500}{\celsius} it predicts a ratio of $1+4.5\times10^{-3}\times2480\approx12$
+between hot and cold resistance; the measured ratio is larger, about $15$ (the exact figure depends on how hot
+the filament runs), because $\rho(T)$ curves upwards. And the
+formula must be used with the $\alpha$ quoted for the same reference temperature $T_0$: $\alpha$ referred to
+\SI{0}{\celsius} and $\alpha$ referred to \SI{20}{\celsius} differ slightly.
+\end{trapbox}
+
+\begin{remarkbox}{Superconductivity}
+In 1911 Heike Kamerlingh Onnes found that the resistance of mercury vanished abruptly below \SI{4.2}{K}: not
+merely became small, but fell below anything he could measure (Figure~\ref{fig:cur-rho-T}c). A current started
+in a superconducting ring has since been seen to circulate for years without any measurable decrease. Many
+metals and alloys become superconductors at a few kelvin, and the coils of MRI scanners, wound from
+niobium--titanium and kept in liquid helium, carry hundreds of amperes with no heating at all. In 1986 a family
+of copper-oxide ceramics was found to superconduct, and within a year one with a critical temperature above
+\SI{77}{K}, so that cheap liquid nitrogen can cool it.
+Superconductivity is a quantum effect of the whole electron population acting together; the drift model, in
+which each electron collides on its own, cannot explain it.
+\end{remarkbox}
+
+\section{Electromotive Force and Internal Resistance}\label{sec:emf}
+
+\subsection{Why a battery is needed}
+We have taken for granted that ``the battery maintains a potential difference''. It is worth asking why
+something other than an electric field is needed at all. Follow a charge once round a closed circuit. The
+electrostatic field is conservative (\chref{ch:potential}): the work it does on a charge carried round any
+closed loop is zero, $\oint\vE\cdot d\vl=0$, because the charge comes back to the potential it started at. But
+in a resistor the charge loses energy to collisions all the time. So if electrostatic forces were the only
+forces, the charge could not get round even once: the field could not supply the energy dissipated. Somewhere
+in the loop there must be a force of a different kind that pushes charge \emph{up} the potential, from low to
+high, doing positive work on it. In a cell it is chemical (Figure~\ref{fig:cur-cell-inside}); in a generator it
+is magnetic (\chref{ch:induction}); in a solar cell it comes from absorbed light.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_cell_inside}
+\figcaption{fig:cur-cell-inside}{Inside a cell. The charged plates set up an electrostatic field from $+$ to
+$-$, which pushes a positive charge back towards the $-$ plate. Chemical reactions push it the other way with a
+non-electric force $\vF_{\text{ch}}$ and carry it to the $+$ plate. Outside, the charge flows from $+$ through
+$R$ back to $-$; inside, it is driven from $-$ to $+$, uphill.}
+\end{figure}
+
+\begin{defbox}{Electromotive force (emf)}
+The \emph{electromotive force} $\emf$ of a source is the work done per unit charge by its non-electric forces
+in carrying charge from its negative terminal to its positive terminal:
+\[
+\emf=\frac{W_{\text{non-electric}}}{q}\qquad(\text{unit: } \SI{1}{V}=\SI{1}{J/C}).
+\]
+For a source that delivers no current, $\emf$ equals the potential difference between its terminals. Since the
+non-electric forces act only inside the source, $\emf$ is equally the work they do per unit charge in taking a
+charge once round the whole circuit.
+\end{defbox}
+
+A useful picture is an escalator (Figure~\ref{fig:cur-potential-loop}). The cell lifts each coulomb of charge up
+a potential ``height'' $\emf$, as an escalator lifts people up a fixed height; the charge then flows ``downhill''
+through the external circuit, losing that energy in the resistors, and returns to the bottom of the escalator.
+Despite its name the emf is not a force; the name is historical. For a common dry cell
+$\emf\approx\SI{1.5}{V}$, for a lead--acid cell \SI{2.0}{V} (six in series make a \SI{12}{V} car battery), and
+for a lithium-ion cell about \SI{3.7}{V}. The value is fixed by the chemistry, not by the size of the cell; a
+bigger cell holds more charge, not a higher emf.
+
+\subsection{Internal resistance and terminal voltage}
+A real cell is not a perfect escalator. The current inside it has to pass through the electrolyte and the
+electrodes, which have resistance of their own: the \emph{internal resistance} $r$. We model a real cell as an
+ideal emf $\emf$ in series with $r$ (Figure~\ref{fig:cur-cell-circuit}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_cell_circuit}
+\figcaption{fig:cur-cell-circuit}{The model of a real cell (inside the dashed box): an ideal emf $\emf$ in
+series with an internal resistance $r$. Its terminals are A and B. Connected to an external resistance $R$, it
+drives a current $I=\emf/(R+r)$.}
+\end{figure}
+
+\begin{derivbox}{Current and terminal voltage}
+Go once round the circuit of Figure~\ref{fig:cur-cell-circuit} in the direction of the current, starting from
+the negative terminal B, and add up the changes in potential, as in Figure~\ref{fig:cur-potential-loop}. Through
+the emf the potential rises by $\emf$; through $r$ it falls by $Ir$ (a current flows from high potential to low
+through a resistor, and $V=IR$ for each); through $R$ it falls by $IR$; the connecting wires are taken to have
+negligible resistance. Back at B the potential must be what it was, so the changes add to zero:
+\[
+\emf-Ir-IR=0\qquad\Longrightarrow\qquad I=\frac{\emf}{R+r}.
+\]
+The potential difference between the terminals, the \emph{terminal voltage}, is what appears across $R$:
+\begin{equation}\label{eq:cur-terminal}
+V=V_A-V_B=IR=\emf-Ir .
+\end{equation}
+The equation for $I$ is energy conservation per unit charge: the energy $\emf$ given to each coulomb by the
+chemistry is all dissipated, $IR$ of it outside and $Ir$ inside.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_potential_loop}
+\figcaption{fig:cur-potential-loop}{The potential round the circuit of Figure~\ref{fig:cur-cell-circuit},
+computed for $\emf=\SI{1.5}{V}$, $r=\SI{0.5}{\ohm}$, $R=\SI{2.5}{\ohm}$, so $I=\SI{0.50}{A}$. The cell lifts each
+coulomb by $\emf$; $Ir=\SI{0.25}{V}$ is lost inside it, so the terminal voltage is only \SI{1.25}{V}; the rest falls
+across $R$, and the potential returns to where it started.}
+\end{figure}
+
+\begin{keybox}{A real cell}
+A cell of emf $\emf$ and internal resistance $r$ connected to an external resistance $R$ drives the current
+$I=\emf/(R+r)$. Its terminal voltage is
+\[
+V=\emf-Ir\quad\text{(delivering current)},\qquad V=\emf+Ir\quad\text{(being charged)}.
+\]
+On open circuit ($I=0$) $V=\emf$. On short circuit ($R=0$) $V=0$ and the current is the largest possible,
+$\emf/r$.
+\end{keybox}
+
+When a charger drives current \emph{backwards} through the cell, from its $+$ terminal to its $-$ terminal, the
+charger must push the current against the emf and also through $r$, so the terminal voltage is $\emf+Ir$, larger
+than the emf. Figure~\ref{fig:cur-terminal-VI} puts both cases on one graph: a straight line whose intercept on
+the voltage axis is $\emf$, whose slope is $-r$, and whose intercept on the current axis is the short-circuit
+current. Measuring $V$ at two currents and drawing this line is how $\emf$ and $r$ are found in the laboratory.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_terminal_VI}
+\figcaption{fig:cur-terminal-VI}{Terminal voltage against current through a cell: $V=\emf-Ir$. The intercept on
+the $V$ axis is the emf, the slope is $-r$, and the line meets the $I$ axis at the short-circuit current
+$\emf/r$. Driving current backwards (charging, $I<0$) raises $V$ above $\emf$.}
+\end{figure}
+
+\begin{exbox}{A torch cell}\label{ex:cur-torch-cell}
+A cell of emf \SI{1.5}{V} and internal resistance \SI{0.50}{\ohm} lights a lamp of resistance \SI{2.5}{\ohm}.
+Find the current and the terminal voltage. What current flows if the terminals are short-circuited by a thick
+wire?
+
+\stepn{1} \textbf{Current.} $I=\emf/(R+r)=1.5/(2.5+0.50)=\SI{0.50}{A}$.
+
+\stepn{2} \textbf{Terminal voltage.} $V=\emf-Ir=1.5-0.50\times0.50=\SI{1.25}{V}$; check: $IR=0.50\times2.5=\SI{1.25}{V}$.
+A voltmeter across the lamp reads \SI{1.25}{V}, not the \SI{1.5}{V} printed on the cell.
+
+\stepn{3} \textbf{Short circuit.} $I=\emf/r=1.5/0.50=\SI{3.0}{A}$, all of whose energy is dissipated inside the
+cell, which is why a shorted battery gets hot. \ans{\SI{0.50}{A}; \SI{1.25}{V}; \SI{3.0}{A}}
+\end{exbox}
+
+\begin{exbox}{Finding $\emf$ and $r$ from two readings}\label{ex:cur-two-readings}
+A battery's terminal voltage is \SI{1.40}{V} when it supplies \SI{0.20}{A} and \SI{1.20}{V} when it supplies
+\SI{0.60}{A}. Find its emf and internal resistance.
+
+\stepn{1} \textbf{Two equations.} $1.40=\emf-0.20\,r$ and $1.20=\emf-0.60\,r$.
+
+\stepn{2} \textbf{Subtract.} $0.20=0.40\,r$, so $r=\SI{0.50}{\ohm}$; then $\emf=1.40+0.20\times0.50=\SI{1.50}{V}$. This is
+the line of Figure~\ref{fig:cur-terminal-VI} drawn through two measured points: the slope gives $r$, the intercept
+$\emf$. \ans{$\emf=\SI{1.50}{V}$, $r=\SI{0.50}{\ohm}$}
+\end{exbox}
+
+\begin{trapbox}{the ``voltage of a battery'' is not fixed}
+The number printed on a battery is (nearly) its emf. The voltage between its terminals is less than that whenever
+it delivers current, more when it is being charged, and equal only on open circuit. As a cell ages its emf hardly
+changes, but its internal resistance grows, and that is why an old battery that reads \SI{1.5}{V} on a good
+voltmeter (which draws almost no current) cannot light a lamp.
+\end{trapbox}
+
+The model of a cell as a fixed $\emf$ and a fixed $r$ is itself an approximation: $r$ depends on the temperature
+and the state of charge, and at large currents the chemistry cannot keep up, so the line of
+Figure~\ref{fig:cur-terminal-VI} curves. For the circuits of \chref{ch:circuits} it is all we need.
+
+\section{Electrical Energy and Power}\label{sec:power}
+
+A current delivers energy: it lights lamps, turns motors and heats kettles. To design or choose any of these we
+need the rate at which energy is delivered, and the place where it goes.
+
+\begin{derivbox}{Power delivered to a circuit element: $P=VI$}
+Let a steady current $I$ pass through any device (a resistor, a motor, a cell being charged) between whose
+terminals the potential difference is $V$, with the current entering at the higher potential. In a time $dt$ a
+charge $dq=I\,dt$ enters at the high-potential end and an equal charge leaves at the low-potential end, so the
+net effect is that $dq$ has fallen through the potential difference $V$. Its electric potential energy has fallen
+by $dq\,V$ (\chref{ch:potential}), and this energy has been delivered to the device. The rate is
+\[
+P=\frac{dq\,V}{dt}=VI .
+\]
+For a source, current leaves at the higher potential, and $P=\emf I$ is the rate at which its non-electric
+forces do work.
+\end{derivbox}
+
+In a resistor the delivered energy is converted to internal energy of the lattice: the electrons gain kinetic
+energy from the field between collisions and hand it to the ions at each collision, so the resistor warms up.
+This is \emph{Joule heating}. Using $V=IR$, there are three equivalent forms.
+
+\begin{keybox}{Power and Joule heating}
+The power delivered to a device carrying current $I$ with potential difference $V$ across it is $P=VI$ (unit:
+$\SI{1}{W}=\SI{1}{V.A}$). In a resistance $R$ this is dissipated as heat at the rate
+\[
+P=VI=I^2R=\frac{V^2}{R}.
+\]
+In a circuit with a cell, $\emf I=I^2R+I^2r$: the power of the source is shared between the external circuit and
+the cell's own internal resistance.
+\end{keybox}
+
+All three forms are the same for a resistor, so the question is which is convenient. Use the one containing the
+quantity that is \emph{the same} for the things being compared (Figure~\ref{fig:cur-power-which}). Appliances in a
+house all sit across the same mains voltage, so compare them with $P=V^2/R$: the \emph{smaller} resistance
+takes \emph{more} power, and a \SI{2}{kW} heater has a smaller resistance than a \SI{60}{W} lamp. Resistors in
+series carry the same current, so compare them with $P=I^2R$: there the \emph{larger} resistance takes more power.
+Neither statement contradicts the other.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_power_which}
+\figcaption{fig:cur-power-which}{Which formula to use. (a) At a fixed voltage, $P=V^2/R$ falls as $R$ rises: the
+lower resistance takes more power. (b) At a fixed current, $P=I^2R$ rises with $R$: the higher resistance takes
+more power. Use the form in which the shared quantity appears.}
+\end{figure}
+
+\begin{trapbox}{a brighter bulb does not have a larger resistance}
+Two lamps rated \SI{60}{W} and \SI{100}{W} at \SI{230}{V}: $R=V^2/P$ gives \SI{882}{\ohm} and \SI{529}{\ohm}, so the
+\emph{brighter} lamp has the \emph{smaller} resistance. Joined in series to the same supply, however, the
+\SI{60}{W} lamp glows brighter, because now they share a current and $P=I^2R$ favours the larger $R$
+(worked in full in \chref{ch:circuits}, Example~\ref{ex:circ-lamps-series}).
+\end{trapbox}
+
+\begin{exbox}{A room heater on a low supply}\label{ex:cur-heater}
+A heater is rated \SI{1000}{W} at \SI{230}{V}. (a) Find its resistance and the current it draws. (b) In the
+evening the supply sags to \SI{200}{V}. Find the power, assuming the resistance stays the same. (c) How much energy
+does it use in \SI{3.0}{h} at its rated power, in kilowatt-hours and in joules?
+
+\stepn{1} \textbf{Resistance from the rating.} The rating tells us $P$ and $V$, so use $P=V^2/R$:
+$R=230^2/1000=\SI{52.9}{\ohm}$; $I=P/V=1000/230=\SI{4.35}{A}$.
+
+\stepn{2} \textbf{Lower voltage.} What is fixed is the resistance, not the power, so again use $P=V^2/R$:
+$P=200^2/52.9=\SI{756}{W}$. A \SI{13}{\percent} fall in voltage costs \SI{24}{\percent} of the power, because $P\propto V^2$. (In
+fact the element runs a little cooler, so its $R$ falls slightly and the power is a few percent above this.)
+
+\stepn{3} \textbf{Energy.} $W=Pt=\SI{1.0}{kW}\times\SI{3.0}{h}=\SI{3.0}{kW.h}$, the ``three units'' of an electricity
+bill. Since $\SI{1}{kW.h}=1000\times3600=\SI{3.6e6}{J}$, this is \SI{1.08e7}{J}.
+\ans{(a) \SI{52.9}{\ohm}, \SI{4.35}{A}; (b) \SI{756}{W}; (c) \SI{3.0}{kW.h}$=\SI{1.1e7}{J}$}
+\end{exbox}
+
+\begin{remarkbox}{Heaters, fuses and circuit breakers}
+Every electric heater, kettle, iron and toaster is a resistor chosen for Joule heating: a coil of nichrome, whose
+high resistivity gives a useful resistance in a short length and which does not oxidise when red-hot. A filament
+lamp is the same idea pushed to \SI{2500}{\celsius} so that the wire glows; most of its power still comes out as
+heat, which is why LED lamps, which make light without heating a filament, use about a sixth of the power for the
+same light.
+
+A \emph{fuse} protects a circuit with Joule heating turned to advantage: a short length of thin wire of low
+melting point, in series with the circuit, which melts and breaks the circuit if the current exceeds its rating.
+The heat produced in it rises as $I^2$, so a fault current many times the normal one melts it in a fraction of a
+second. A fuse is rated by current (\SI{5}{A}, \SI{15}{A}), and the right fuse is the smallest standard rating above
+the normal current of the appliance. Modern houses use \emph{miniature circuit breakers}, which do the same job
+with a bimetallic strip or an electromagnet and can be reset.
+\end{remarkbox}
+
+\paragraph{Sending power a long way.} The same $I^2R$ heating that warms a kettle is a pure loss in a power line.
+A power station must deliver a power $P=VI$ to a distant town through lines of total resistance $R_{\text{line}}$,
+and the line wastes $I^2R_{\text{line}}$. For a given power, the current can be made small by making the voltage
+large, and the loss falls as the \emph{square} of the current. This is why power is transmitted at hundreds of
+kilovolts (Figure~\ref{fig:cur-transmission}) and stepped down near the consumer. The devices that step voltages
+up and down are transformers, which work only with alternating current (\chref{ch:ac}); that, more than anything,
+is why the mains is AC.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_transmission}
+\figcaption{fig:cur-transmission}{Power transmission. Stepping the voltage up twentyfold cuts the current, for the
+same power, twentyfold, and the line's Joule loss $I^2R_{\text{line}}$ four-hundredfold. Transformers
+(\chref{ch:ac}) do the stepping.}
+\end{figure}
+
+\begin{exbox}{Why high voltage?}\label{ex:cur-transmission}
+A town needs \SI{10}{MW}, delivered through lines of total resistance \SI{5.0}{\ohm}. Compare the power lost in the
+lines when the power is sent at \SI{11}{kV} and at \SI{220}{kV}.
+
+\stepn{1} \textbf{Current needed.} $I=P/V$: at \SI{11}{kV}, $I=10^7/(1.1\times10^4)=\SI{909}{A}$; at \SI{220}{kV},
+$I=\SI{45.5}{A}$.
+
+\stepn{2} \textbf{Line loss.} $P_{\text{loss}}=I^2R_{\text{line}}$: at \SI{11}{kV}, $909^2\times5.0=\SI{4.1}{MW}$, two
+fifths of what is being sent, which is ruinous; at \SI{220}{kV}, $45.5^2\times5.0=\SI{10}{kW}$, a tenth of a percent.
+
+\stepn{3} \textbf{The ratio.} Twenty times the voltage, one-twentieth the current, $1/400$ of the loss. (A careful
+calculation would raise the current at \SI{11}{kV} further, since the station must also supply the loss; the
+conclusion only gets stronger.) Note that $P_{\text{loss}}=I^2R_{\text{line}}$ is the right form here, not
+$V^2/R_{\text{line}}$: the transmission voltage is across the town's load, not across the line.
+\ans{\SI{4.1}{MW} against \SI{10}{kW}}
+\end{exbox}
+
+\section{Summary}\label{sec:summary-current}
+
+A battery keeps a conductor out of equilibrium, so a field exists inside it and charge flows. The free electrons
+of a metal collide constantly; between collisions the field accelerates them, and on average they drift slowly
+against it. That one picture gives Ohm's law, the meaning of resistivity, and its rise with temperature. A source
+of emf does non-electric work on the charge; its internal resistance makes the terminal voltage depend on the
+current; and the energy it supplies is delivered at the rate $VI$. \chref{ch:circuits} assembles these pieces into whole
+circuits.
+
+\begin{itemize}
+\item Current $I=dQ/dt$ (ampere, \si{C/s}); conventional direction is that of positive-charge motion. Current
+      density $\vJ$: $I=\iint\vJ\cdot d\A$; for a uniform wire $J=I/A$.
+\item Drift: $\vv_d=-e\tau\vE/m$; mobility $\mu_{\mathrm d}=v_d/E=e\tau/m$; $I=neAv_d$, $\vJ=nq\vv_d$. Drift speeds are a
+      fraction of a millimetre per second; the field, not the electrons, travels fast.
+\item Ohm's law: $\vJ=\sigma\vE$, $\rho=1/\sigma=m/(ne^2\tau)$; $V=IR$ with $R=\rho\ell/A$. Ohmic means $R$ independent
+      of $V$; lamps (heating) and diodes (one-way) are non-ohmic. Stretching at fixed volume: $R\propto\ell^2$.
+\item $\rho=\rho_0[1+\alpha(T-T_0)]$ over a limited range; metals $\alpha>0$ ($\tau$ falls), semiconductors $\alpha<0$
+      ($n$ rises); superconductors have $\rho=0$ below $T_c$.
+\item Emf $\emf=W_{\text{non-el}}/q$; $I=\emf/(R+r)$; terminal voltage $V=\emf-Ir$ (delivering), $\emf+Ir$ (charging);
+      short-circuit current $\emf/r$.
+\item Power $P=VI$; in a resistor $P=I^2R=V^2/R$ (use the form with the shared quantity);
+      $\SI{1}{kW.h}=\SI{3.6e6}{J}$; transmission loss $I^2R_{\text{line}}\propto1/V^2$ at fixed power.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-current}
+
+Eight types follow. In almost every one the first decision is what stays fixed (the voltage, the current, the
+volume of metal, the temperature) and which formula contains that quantity.
+
+\archq{Drift speed from a current}
+{``A wire of given cross-section carries a given current; find the drift speed.''}
+{Use $v_d=I/(neA)$, with $A$ in \si{m^2} ($\SI{1}{mm^2}=\SI{e-6}{m^2}$) and the carrier density $n$ given or found from
+one electron per atom.}
+{Converting \si{mm^2} with a factor $10^{-3}$; or confusing the drift speed with the random thermal speed or with
+the speed at which the signal travels.}
+{A copper wire of cross-section \SI{2.0}{mm^2} carries \SI{4.0}{A}; copper has \num{8.5e28} free electrons per
+cubic metre. The drift speed of the electrons is about:}
+{\SI{1.5e-7}{m/s}}{\SI{1.5e-4}{m/s}}{\SI{3.0e8}{m/s}}{\SI{1.2e5}{m/s}\archans{B}{$v_d=4.0/(8.5\times10^{28}\times
+1.6\times10^{-19}\times2.0\times10^{-6})=\SI{1.5e-4}{m/s}$. (A) converts \si{mm^2} to \si{m^2} with $10^{-3}$ instead of
+$10^{-6}$; (C) is the speed at which the field spreads along the wire, not the electrons; (D) is the classical
+thermal speed of an electron, which averages to zero and carries no current.}}
+
+\archq{Reshaping a wire}
+{``A wire is stretched (or drawn) to a new length or radius; find the new resistance.''}
+{The volume $A\ell$ is fixed, so $A\propto1/\ell$ and $R=\rho\ell/A\propto\ell^2$ (equivalently $R\propto1/r^4$ in the
+radius).}
+{Changing only the length (or only the area) and forgetting that the other changes too.}
+{A wire of resistance \SI{4.0}{\ohm} is stretched uniformly to three times its original length. Its new resistance
+is:}
+{\SI{12}{\ohm}}{\SI{1.3}{\ohm}}{\SI{108}{\ohm}}{\SI{36}{\ohm}\archans{D}{$R\propto\ell^2$ at fixed volume, so
+$4.0\times3^2=\SI{36}{\ohm}$. (A) triples the length but forgets that the area falls to a third; (B) divides instead of
+multiplying, as if the wire got shorter and fatter; (C) uses $\ell^3$, counting the area change twice.}}
+
+\archq{Resistance as a thermometer}
+{``A resistance at two temperatures is known (or $\alpha$ is given); find the temperature from a new resistance.''}
+{Use $R=R_0[1+\alpha(T-T_0)]$; the change in $R$ is proportional to the change in temperature, so
+$\Delta T=(R/R_0-1)/\alpha$, or interpolate linearly between the two known points.}
+{Treating $R$ as proportional to the Celsius temperature itself, or using a ratio of resistances where a ratio of
+\emph{changes} belongs.}
+{A platinum resistance thermometer reads \SI{10.0}{\ohm} at \SI{0}{\celsius} and \SI{13.9}{\ohm} at \SI{100}{\celsius}.
+In a bath it reads \SI{12.0}{\ohm}. The bath's temperature is about:}
+{\SI{51}{\celsius}}{\SI{120}{\celsius}}{\SI{86}{\celsius}}{\SI{20}{\celsius}\archans{A}{The rise is linear: $(12.0-10.0)/
+(13.9-10.0)\times100=\SI{51}{\celsius}$. (B) takes $R$ proportional to the Celsius temperature, $12.0/10.0\times100$;
+(C) uses the ratio of the resistances, $12.0/13.9\times100$, instead of the ratio of their changes from \SI{0}{\celsius};
+(D) is $2.0/10.0\times100$, dividing the change by $R_0$ instead of by the change per \SI{100}{\celsius}.}}
+
+\archq{Emf and internal resistance from two readings}
+{``The terminal voltage is given at two currents; find $\emf$ and $r$.''}
+{Write $V=\emf-Ir$ for each reading and subtract: $r=-\Delta V/\Delta I$; then $\emf=V+Ir$ from either reading.}
+{Taking one reading as the emf, or computing $r=V/I$, which is the external resistance.}
+{A battery's terminal voltage is \SI{2.8}{V} when it supplies \SI{1.0}{A} and \SI{2.5}{V} when it supplies \SI{2.5}{A}.
+Its emf and internal resistance are:}
+{\SI{2.8}{V}, \SI{0.2}{\ohm}}{\SI{3.0}{V}, \SI{2.8}{\ohm}}{\SI{3.0}{V}, \SI{0.2}{\ohm}}{\SI{2.65}{V},
+\SI{0.2}{\ohm}\archans{C}{$r=(2.8-2.5)/(2.5-1.0)=\SI{0.20}{\ohm}$ and $\emf=2.8+1.0\times0.20=\SI{3.0}{V}$. (A) takes the
+first reading as the emf, but that is already reduced by $Ir$; (B) gives $r=V/I=2.8/1.0$, the \emph{external}
+resistance in the first case; (D) averages the two readings, which is neither the emf nor any terminal voltage.}}
+
+\archq{An appliance off its rated voltage}
+{``A device rated $P_0$ at $V_0$ is used on a different voltage; find the power.''}
+{The rating fixes the resistance, $R=V_0^2/P_0$; then $P=V^2/R=P_0(V/V_0)^2$, assuming $R$ does not change.}
+{Assuming the power or the current stays at its rated value.}
+{A heater rated \SI{1000}{W} at \SI{230}{V} is connected to a \SI{115}{V} supply. Assuming its resistance is unchanged,
+its power is:}
+{\SI{500}{W}}{\SI{250}{W}}{\SI{1000}{W}}{\SI{4000}{W}\archans{B}{$P=1000\times(115/230)^2=\SI{250}{W}$. (A) assumes the
+current stays at its rated value, so that $P\propto V$; (C) treats the rated power as fixed, but only the resistance is
+fixed; (D) computes $R=V^2/P$ with the \emph{new} voltage and then $P=V^2/R$ with the old one, mixing the two cases.}}
+
+\archq{Drift speed and the shape of a conductor}
+{``The length, area or applied voltage of a wire changes; how does the drift speed change?''}
+{$v_d=\mu_{\mathrm d}E$ and $E=V/\ell$, so at a fixed voltage $v_d\propto1/\ell$ and is independent of $A$. (At a fixed
+current instead, $v_d=I/(neA)\propto1/A$.)}
+{Assuming the drift speed is a fixed property of the metal, or reasoning from the current when the voltage is what is
+fixed.}
+{A battery of negligible internal resistance is connected across a copper wire. The wire is replaced by another of the
+same copper and cross-section but twice as long. The drift speed of the electrons:}
+{halves}{doubles}{is unchanged}{falls to a quarter\archans{A}{The field in the wire is $E=V/\ell$, which halves, and
+$v_d=\mu_{\mathrm d}E$, so $v_d$ halves (the current halves too, with the area unchanged). (B) inverts the dependence;
+(C) treats $v_d$ as a property of copper alone, but it depends on the field; (D) applies $R\propto\ell^2$, which holds only for a
+wire stretched at fixed volume, not for one of the same area.}}
+
+\archq{Non-uniform current density}
+{``$J$ varies across the cross-section as a given function of $r$; find the current.''}
+{Slice into rings of area $2\pi r\,dr$ on which $J$ is constant, and integrate $I=\int_0^RJ(r)\,2\pi r\,dr$.}
+{Multiplying the area by the value of $J$ at the centre or at the mid-radius, which ignores that the outer rings
+have more area.}
+{The current density in a wire of radius $R$ is $J=J_0(1-r/R)$, where $r$ is the distance from the axis. The current
+is:}
+{$\pi R^2J_0$}{$\tfrac12\pi R^2J_0$}{$\tfrac23\pi R^2J_0$}{$\tfrac13\pi R^2J_0$\archans{D}{$I=2\pi J_0\int_0^R(r-r^2/R)\,dr=
+2\pi J_0(R^2/2-R^2/3)=\tfrac13\pi R^2J_0$. (A) uses the central value everywhere; (B) uses the value at mid-radius,
+forgetting that most of the area is near the rim, where $J$ is small; (C) is the answer for $J=J_0r/R$, the opposite
+profile.}}
+
+\archq{Transmission losses}
+{``The same power is sent at a different voltage through the same line; compare the losses.''}
+{At fixed $P$, $I=P/V$, so $P_{\text{loss}}=I^2R_{\text{line}}\propto1/V^2$.}
+{Using $V^2/R_{\text{line}}$ with the transmission voltage, which is across the load, not across the line.}
+{A station sends a fixed power through a line, and raises the transmission voltage from \SI{33}{kV} to \SI{132}{kV}.
+The power lost in the line:}
+{falls by a factor of $4$}{rises by a factor of $16$}{falls by a factor of $16$}{falls by a factor of
+$64$\archans{C}{The current falls fourfold, and the loss goes as $I^2$: $4^2=16$. (A) forgets to square the
+current; (B) applies $P=V^2/R$ to the line with the full transmission voltage; (D) cubes the ratio.}}
+
+\section{Practice Problems}\label{sec:practice-current}
+
+The problems run from routine to JEE Advanced. Take $e=\SI{1.6e-19}{C}$, $m=\SI{9.1e-31}{kg}$, and for copper
+$n=\SI{8.5e28}{m^{-3}}$, $\rho=\SI{1.7e-8}{\ohm.m}$, $\alpha=\SI{3.9e-3}{K^{-1}}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:cur-charge} A current of \SI{0.50}{A} flows for \SI{2.0}{min}. How much charge passes, and how many
+      electrons?
+\item\label{pp:cur-al-drift} An aluminium wire of diameter \SI{2.0}{mm} carries \SI{6.0}{A}. Aluminium contributes three
+      free electrons per atom, giving $n=\SI{1.8e29}{m^{-3}}$. Find the drift speed.
+\item\label{pp:cur-field-drift} What field must exist in a copper wire for the drift speed to be \SI{1.0}{mm/s}? Use the
+      mobility found in Example~\ref{ex:cur-copper-tau}.
+\item\label{pp:cur-wire-R} Find the resistance of \SI{50}{m} of copper wire of diameter \SI{1.0}{mm}.
+\item\label{pp:cur-ratio} Two wires of the same metal have lengths in the ratio $2:1$ and diameters in the ratio $1:2$.
+      Find the ratio of their resistances.
+\item\label{pp:cur-radius-half} A wire is drawn out until its radius is halved. By what factor does its resistance
+      change?
+\item\label{pp:cur-coil80} A copper coil has a resistance of \SI{20.0}{\ohm} at \SI{20}{\celsius}. Find its resistance at
+      \SI{80}{\celsius}.
+\item\label{pp:cur-two-temps} A resistor reads \SI{5.00}{\ohm} at \SI{50}{\celsius} and \SI{6.00}{\ohm} at \SI{100}{\celsius}.
+      Taking $R=R_0(1+\alpha t_C)$ with $R_0$ the value at \SI{0}{\celsius}, find $\alpha$ and $R_0$.
+\item\label{pp:cur-cell-R} A cell of emf \SI{2.0}{V} and internal resistance \SI{0.40}{\ohm} is connected to a
+      \SI{4.6}{\ohm} resistor. Find the current, the terminal voltage, and the power dissipated in the resistor and inside
+      the cell.
+\item\label{pp:cur-charging} A \SI{12.0}{V} battery of internal resistance \SI{0.10}{\ohm} is charged with a current of
+      \SI{5.0}{A}. Find the terminal voltage during charging, the rate at which chemical energy is stored, and the rate of
+      heating inside the battery.
+\item\label{pp:cur-kettle} A kettle is rated \SI{1.5}{kW} at \SI{230}{V}. Find its resistance and its current, and the
+      energy it uses in \SI{2.0}{h} of use spread over a week. Should it be protected by a \SI{5}{A} or a \SI{10}{A} fuse?
+\item\label{pp:cur-bulbs} Find the resistances of \SI{60}{W} and \SI{100}{W} lamps rated at \SI{230}{V}, and explain
+      which filament must be thicker if both are the same length of tungsten.
+\item\label{pp:cur-J-kr} The current density in a wire of radius $R$ is $J=J_0r^2/R^2$ along the axis. Find the current, and
+      the radius inside which half of it flows.
+\item\label{pp:cur-cone} A conductor of resistivity $\rho$ has the shape of a truncated cone of length $\ell$ whose end
+      radii are $a$ and $b$. Assuming the current is spread uniformly over each cross-section, show that its resistance is
+      $R=\rho\ell/(\pi ab)$, and check the case $a=b$.
+\item\label{pp:cur-temp-coeff-micro} In the drift model, suppose the collision rate $1/\tau$ of a metal is proportional to
+      its absolute temperature. Show that $\alpha$ at temperature $T_0$ is $1/T_0$, and evaluate it at \SI{20}{\celsius}.
+\item\label{pp:cur-heat-wire} A copper wire of cross-section \SI{1.0}{mm^2} carries \SI{10}{A}. Find the power dissipated per
+      metre of wire, and compare it with that in a \SI{0.10}{mm^2} wire carrying the same current.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $Q=0.50\times120=\SI{60}{C}$; $60/(1.6\times10^{-19})=3.75\times10^{20}$ electrons.
+\item $A=\pi(1.0\times10^{-3})^2=\SI{3.14e-6}{m^2}$; $v_d=6.0/(1.8\times10^{29}\times1.6\times10^{-19}\times3.14\times10^{-6})
+      =\SI{6.6e-5}{m/s}$.
+\item $E=v_d/\mu_{\mathrm d}=1.0\times10^{-3}/4.3\times10^{-3}=\SI{0.23}{V/m}$.
+\item $A=\pi(0.50\times10^{-3})^2=\SI{7.85e-7}{m^2}$; $R=1.7\times10^{-8}\times50/7.85\times10^{-7}=\SI{1.1}{\ohm}$.
+\item $R\propto\ell/d^2$: $R_1/R_2=(2/1)\times(2/1)^2=8$.
+\item The area falls to a quarter, so the length rises fourfold at fixed volume: $R\to4\times4R=16R$.
+\item $R=20.0[1+3.9\times10^{-3}\times60]=\SI{24.7}{\ohm}$.
+\item $5.00=R_0(1+50\alpha)$ and $6.00=R_0(1+100\alpha)$; dividing, $6(1+50\alpha)=5(1+100\alpha)$, so
+      $\alpha=\SI{5.0e-3}{\per\celsius}$ and $R_0=5.00/1.25=\SI{4.0}{\ohm}$.
+\item $I=2.0/5.0=\SI{0.40}{A}$; $V=2.0-0.40\times0.40=\SI{1.84}{V}$; $P_R=0.40^2\times4.6=\SI{0.74}{W}$,
+      $P_r=0.40^2\times0.40=\SI{0.064}{W}$; together $\emf I=\SI{0.80}{W}$.
+\item $V=\emf+Ir=12.0+5.0\times0.10=\SI{12.5}{V}$; stored $\emf I=\SI{60}{W}$; heating $I^2r=\SI{2.5}{W}$; the charger supplies
+      $VI=\SI{62.5}{W}$.
+\item $R=230^2/1500=\SI{35.3}{\ohm}$; $I=1500/230=\SI{6.5}{A}$; $W=1.5\times2.0=\SI{3.0}{kW.h}=\SI{1.1e7}{J}$. A \SI{5}{A} fuse
+      would blow at once; use \SI{10}{A}.
+\item $R=V^2/P$: \SI{882}{\ohm} and \SI{529}{\ohm}. With the same length and material, $R\propto1/A$, so the \SI{100}{W}
+      filament has $882/529=1.67$ times the cross-section: it is thicker.
+\item $I=\int_0^R(J_0r^2/R^2)\,2\pi r\,dr=\tfrac12\pi R^2J_0$. Half flows inside $r_{1/2}$ where $r_{1/2}^4=R^4/2$, so
+      $r_{1/2}=R/2^{1/4}=0.84R$.
+\item At distance $x$ from the narrow end the radius is $r=a+(b-a)x/\ell$, so a slice of thickness $dx$ has resistance
+      $\rho\,dx/(\pi r^2)$. With $dr=(b-a)\,dx/\ell$, $R=\dfrac{\rho\ell}{\pi(b-a)}\displaystyle\int_a^b\frac{dr}{r^2}=
+      \dfrac{\rho\ell}{\pi(b-a)}\Bigl(\dfrac1a-\dfrac1b\Bigr)=\dfrac{\rho\ell}{\pi ab}$. For $a=b$ this is $\rho\ell/(\pi a^2)$,
+      the uniform wire.
+\item $\rho=m/(ne^2\tau)\propto1/\tau\propto T$, so $\rho=\rho_0T/T_0$ and $\alpha=(1/\rho_0)\,d\rho/dT=1/T_0$. At
+      $T_0=\SI{293}{K}$, $\alpha=\SI{3.4e-3}{K^{-1}}$, close to the measured $\SI{3.9e-3}{K^{-1}}$ for copper.
+\item Per metre $R=1.7\times10^{-8}/10^{-6}=\SI{0.017}{\ohm}$, so $P=I^2R=\SI{1.7}{W/m}$. The thinner wire has ten times
+      the resistance and dissipates \SI{17}{W/m}: same current, so $P=I^2R$ favours the larger resistance. This is why
+      wires are rated by current.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-current}
+
+\begin{challengebox}{A leaky capacitor}
+The space between two concentric conducting spheres, of radii $a<b$, is filled with a material of resistivity $\rho$
+and relative permittivity $\varepsilon_r$. (a) Find the resistance between the spheres for a radial current. (b) The
+capacitance of this spherical capacitor is $C=4\pi\varepsilon_0\varepsilon_r\,ab/(b-a)$ (\chref{ch:capacitance}). Show that
+the product $RC$ does not depend on the shape at all, and find it for a material with $\varepsilon_r=5$ and
+$\rho=\SI{e12}{\ohm.m}$.
+\challengeans{(a) The current crosses spherical shells; a shell of radius $r$ and thickness $dr$ is a ``wire'' of length
+$dr$ and area $4\pi r^2$, so $dR=\rho\,dr/(4\pi r^2)$, and these are in series (the same current crosses each). Hence
+$R=\dfrac{\rho}{4\pi}\displaystyle\int_a^b\frac{dr}{r^2}=\dfrac{\rho}{4\pi}\Bigl(\dfrac1a-\dfrac1b\Bigr)=\dfrac{\rho(b-a)}{4\pi ab}$.
+(b) $RC=\dfrac{\rho(b-a)}{4\pi ab}\cdot\dfrac{4\pi\varepsilon_0\varepsilon_rab}{b-a}=\varepsilon_0\varepsilon_r\rho$. The geometry
+cancels: the same field pattern governs both the charge stored and the current leaked. For the numbers,
+$RC=8.85\times10^{-12}\times5\times10^{12}=\SI{44}{s}$. In \chref{ch:circuits} we shall see that $RC$ is the time in which a
+capacitor discharges through a resistance: this capacitor leaks its charge away in under a minute, whatever its size. (The
+result $RC=\varepsilon_0\varepsilon_r\rho$ holds for any shape of electrodes, as a parallel-plate check confirms:
+$R=\rho d/A$, $C=\varepsilon_0\varepsilon_rA/d$.)}
+\end{challengebox}
+
+\begin{challengebox}{The rating of a fuse}
+A fuse wire of radius $a$ and length $\ell$ melts when its steady temperature reaches its melting point. In the steady
+state the Joule heat produced equals the heat lost from its surface, and suppose the heat lost per unit area per second
+is a fixed amount $h$ at the melting temperature. (a) Show that the current at which the fuse melts is proportional to
+$a^{3/2}$ and does not depend on $\ell$. (b) A fuse wire of diameter \SI{0.20}{mm} melts at \SI{5.0}{A}. What diameter of
+the same wire melts at \SI{15}{A}?
+\challengeans{(a) Heat produced: $I^2R=I^2\rho\ell/(\pi a^2)$. Heat lost: $h\times2\pi a\ell$. Equating,
+$I^2=2\pi^2a^3h/\rho$, so $I\propto a^{3/2}$, and $\ell$ cancels because both the heat produced and the area that loses it
+are proportional to the length. (The ends, where the fuse is clamped, conduct heat away too, which is why very short fuses
+carry a little more.) (b) $a'/a=(15/5.0)^{2/3}=3^{2/3}=2.08$, so the diameter is $0.20\times2.08=\SI{0.42}{mm}$.}
+\end{challengebox}
+
+\begin{challengebox}{How fast does a shorted wire heat up?}
+During a short circuit a copper wire of cross-section \SI{1.0}{mm^2} carries \SI{100}{A} until the breaker trips. Assuming no
+heat escapes in that time, find the rate at which its temperature rises. Copper has density $\rho_m=\SI{8.9e3}{kg/m^3}$ and specific
+heat $s=\SI{385}{J.kg^{-1}.K^{-1}}$ (\chref{ch:thermal}). Show that the answer depends only on the current density, and explain why breakers must act
+in a fraction of a second.
+\challengeans{For a length $\ell$: heat per second $I^2\rho\ell/A$; heat capacity $\rho_mA\ell s$.
+So $\dfrac{dT}{dt}=\dfrac{I^2\rho}{A^2\rho_ms}=\dfrac{J^2\rho}{\rho_ms}$: only $J=I/A$ appears, and the
+length and the thickness separately do not. With $J=100/10^{-6}=\SI{1.0e8}{A/m^2}$,
+$dT/dt=(10^{16}\times1.7\times10^{-8})/(8.9\times10^{3}\times385)=\SI{50}{K/s}$, rising further as $\rho$ grows with
+temperature. Insulation is damaged at about \SI{100}{K} above room temperature, so the wire has about two seconds: breakers
+are designed to trip on such faults within a fraction of that. At the normal \SI{10}{A} the rate would be $100$ times smaller,
+and the steady heat loss to the surroundings easily keeps up.}
+\end{challengebox}
+
+\begin{challengebox}{The best load for a cell}
+A cell of emf $\emf$ and internal resistance $r$ is connected to an external resistance $R$. (a) Find the power $P(R)$
+delivered to $R$ and show that it is zero both for $R=0$ and as $R\to\infty$. Explain physically why each limit gives
+zero. (b) Without calculus, show that $P$ is greatest when $R=r$, by writing $P=\emf^2/\bigl(R+2r+r^2/R\bigr)$. (c) What
+fraction of the cell's power $\emf I$ is then delivered to $R$? (\chref{ch:circuits} puts this result to work.)
+\challengeans{(a) $I=\emf/(R+r)$, so $P=I^2R=\emf^2R/(R+r)^2$. At $R=0$ the current is large ($\emf/r$) but there is no
+resistance to dissipate it outside, so all the power goes into the cell; as $R\to\infty$ the current vanishes. (b) Dividing
+numerator and denominator by $R$, $P=\emf^2/(R+2r+r^2/R)$. The denominator is
+$(\sqrt R-r/\sqrt R)^2+4r$, smallest (equal to $4r$) when $\sqrt R=r/\sqrt R$, that is, $R=r$. Then $P_{\max}=\emf^2/(4r)$.
+(c) $\emf I=\emf^2/(2r)$, so exactly half the cell's power reaches the load and half heats the cell. \chref{ch:circuits}
+returns to this maximum-power theorem and to why power companies do not work at it.}
+\end{challengebox}

@@ -1,0 +1,31 @@
+% damp_regimes: light, critical and heavy damping from the same start (fig:damp-regimes)
+% The derived closed forms (eq:damp-light, eq:damp-critical, eq:damp-heavy with the constants of
+% der:damp-light, der:damp-critical, der:damp-heavy), released from rest at x = A0 (v0 = 0),
+% omega0 = 1; beta = b/2m.
+%  light    beta = 0.15:  x = e^{-beta t}(cos w't + (beta/w') sin w't), w' = sqrt(1-beta^2)
+%  critical beta = 1:     x = (1 + t) e^{-t}
+%  heavy    beta = 2.5:   x = C1 e^{l1 t} + C2 e^{l2 t}, l1,2 = -beta +- sqrt(beta^2-1),
+%                         C1 = -l2/(l1-l2), C2 = l1/(l1-l2)
+% Critical damping returns fastest without crossing x = 0; heavy damping creeps back.
+\begin{tikzpicture}
+\pgfmathsetmacro\wp{sqrt(1-0.15^2)}
+\pgfmathsetmacro\la{-2.5+sqrt(2.5^2-1)}
+\pgfmathsetmacro\lb{-2.5-sqrt(2.5^2-1)}
+\pgfmathsetmacro\Ca{-\lb/(\la-\lb)}
+\pgfmathsetmacro\Cb{\la/(\la-\lb)}
+\begin{axis}[bookplot, width=10.5cm, height=4.0cm, scale only axis,
+    xmin=0, xmax=20, ymin=-0.75, ymax=1.15, domain=0:19, samples=300,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis description cs:1,0.39)},anchor=north east},
+    ylabel={$x$}, ylabel style={at={(axis description cs:0,1)},anchor=south east,rotate=-90},
+    ytick={1}, yticklabels={$A_0$}]
+  \addplot[cPrim] {exp(-0.15*x)*(cos(deg(\wp*x))+0.15/\wp*sin(deg(\wp*x)))};
+  \addplot[cAcc] {(1+x)*exp(-x)};
+  \addplot[cTeal] {\Ca*exp(\la*x)+\Cb*exp(\lb*x)};
+  \node[cPrim,anchor=north west] at (axis cs:3.4,-0.55) {light, $\beta=0.15\,\omega_0$: overshoots and oscillates};
+  % the critical label sits in the empty band above the heavy curve, with a leader to t = 2
+  \draw[leader] (axis cs:2.0,0.406) -- (axis cs:4.6,0.86);
+  \node[cAcc,anchor=west] at (axis cs:4.6,0.86) {critical, $\beta=\omega_0$};
+  \node[cTeal,anchor=south west] at (axis cs:7.5,0.37) {heavy, $\beta=2.5\,\omega_0$: creeps back};
+\end{axis}
+\end{tikzpicture}

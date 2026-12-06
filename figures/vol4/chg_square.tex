@@ -1,0 +1,21 @@
+% chg_square: four equal charges at the corners of a square (Vol IV Ch 1, fig:chg-square)
+% Side a = 2.6 cm.  Force on the top-right charge: F = q^2/(4 pi eps0 a^2) from each
+% neighbour, along the sides (1.1 cm drawn), and F/2 from the diagonal corner, along
+% the diagonal (0.55 cm).  Resultant (sqrt2 + 1/2) F = 1.914 F along the diagonal
+% (2.105 cm drawn).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\a{2.6}\def\F{1.1}
+  \draw[guide] (0,0) rectangle (\a,\a);
+  \draw[guide] (0,0) -- (\a,\a);
+  \coordinate (C) at (\a,\a);
+  \draw[force] ($(C)+(0.17,0)$) -- ++(\F,0) node[anchor=north,inner sep=3pt] {$F$};
+  \draw[force] ($(C)+(0,0.17)$) -- ++(0,\F) node[anchor=east,inner sep=3pt] {$F$};
+  \draw[force] ($(C)+(45:0.17)$) -- ++(45:{\F/2}) node[anchor=north west,inner sep=1pt] {$\tfrac12F$};
+  \draw[force,resultant] ($(C)+(45:0.17)$) -- ++(45:{1.914*\F}) node[anchor=south west,inner sep=1pt] {$\big(\sqrt2+\tfrac12\big)F$};
+  \foreach \p in {(0,0),(\a,0),(0,\a),(\a,\a)} \pic at \p {pos charge};
+  \draw[dim] (0,-0.4) -- node[below,text=cSteel] {$a$} (\a,-0.4);
+  \node[anchor=east,inner sep=6pt] at (0,\a) {$q$};
+  \node[anchor=east,inner sep=6pt] at (0,0) {$q$};
+  \node[anchor=west,inner sep=6pt] at (\a,0) {$q$};
+  \node[anchor=north west,inner sep=4pt] at (C) {$q$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% cap_series: three capacitors in series (Ch 5, fig:cap-series)
+% The plates are drawn wider apart than a circuit symbol so that the islands can be outlined:
+% the dashed outlines (steel) enclose the right plate of C1 joined to the left plate of C2, and the
+% right plate of C2 joined to the left plate of C3.  Each island started neutral and nothing can
+% reach it, so its two plates carry -Q and +Q: every capacitor has the same Q.
+% The potential differences V_i = Q/C_i add to V.
+\begin{tikzpicture}
+\def\g{0.2}
+\draw[circuit] (0,0) to[battery1] (0,1.9) -- (1.3-\g,1.9);
+\draw[circuit] (1.3+\g,1.9) -- (3.1-\g,1.9) (3.1+\g,1.9) -- (4.9-\g,1.9) (4.9+\g,1.9) -- (6.0,1.9) -- (6.0,0) -- (0,0);
+\node[anchor=east] at (-0.3,0.95) {$V$};
+\foreach \c/\i in {1.3/1,3.1/2,4.9/3}{
+  \draw[curve] (\c-\g,1.6) -- (\c-\g,2.2) (\c+\g,1.6) -- (\c+\g,2.2);
+  \node[anchor=south] at (\c,2.42) {$C_\i$};
+  \node[cCrim,font=\footnotesize,anchor=east] at (\c-\g+0.05,1.33) {$+Q$};
+  \node[cPrim,font=\footnotesize,anchor=west] at (\c+\g-0.05,1.33) {$-Q$};}
+% islands: their edges pass through the gaps between the plates
+\draw[gaussian] (1.3,1.48) rectangle (3.04,2.35);
+\draw[gaussian] (3.16,1.48) rectangle (4.9,2.35);
+\node[cSteel,font=\footnotesize,align=center] at (3.0,0.6) {each dashed island is isolated:\\ its net charge stays zero};
+\end{tikzpicture}

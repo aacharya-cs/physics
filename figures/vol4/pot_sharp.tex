@@ -1,0 +1,33 @@
+% pot_sharp: charge crowds onto the sharp end of a conductor (Vol IV Ch 4, fig:pot-sharp)
+% Schematic (not computed): a pear-shaped conductor, blunt end radius about 1.0 cm, tip radius about 0.15 cm.
+% Surface charge (crimson dots, placed on the outline by path markings) is spaced more closely where the curvature is greater; the field just outside,
+% E = sigma/eps0 (accent arrows, perpendicular to the surface), is strongest at the tip, where the air breaks
+% down first (corona).  The one-sphere-per-end estimate sigma ~ 1/R is only a guide for a connected body.
+\begin{tikzpicture}
+\draw[conductor,use Hobby shortcut,closed=true,postaction={decorate,decoration={markings,
+  mark=at position 0.0 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.09 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.18 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.27 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.35 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.41 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.45 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.475 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.5 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.525 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.55 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.59 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.65 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.73 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.82 with {\fill[cCrim] (0,0) circle[radius=0.035];},
+  mark=at position 0.91 with {\fill[cCrim] (0,0) circle[radius=0.035];}}}]
+  (-1.0,0) .. (0,1.0) .. (1.3,0.55) .. (2.3,0.08) .. (2.45,0) .. (2.3,-0.08) .. (1.3,-0.55) .. (0,-1.0);
+\draw[efield] (180:1.0) -- ++(180:0.4);
+\draw[efield] (135:0.98) -- ++(135:0.4);
+\draw[efield] (225:0.98) -- ++(225:0.4);
+\draw[efield] (2.45,0) -- ++(0:1.3);
+\draw[efield] (2.36,0.07) -- ++(40:0.95);
+\draw[efield] (2.36,-0.07) -- ++(-40:0.95);
+\node[anchor=north,font=\footnotesize,align=center] at (-0.3,-1.05) {blunt end: low $\sigma$, weak $E$};
+\node[anchor=north,font=\footnotesize,align=center] at (3.2,-0.9) {sharp end: high $\sigma$,\\ strong $E$};
+\end{tikzpicture}

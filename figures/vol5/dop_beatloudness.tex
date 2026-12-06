@@ -1,0 +1,22 @@
+% dop_beatloudness: why the beat frequency is |f1-f2| and not half of it (fig:dop-beatloudness)
+% Envelope E(t) = 2A cos(pi Df t) (signed) has frequency Df/2, period 2T_b.
+% Loudness follows the intensity, proportional to the square of the envelope:
+% E^2 = 4A^2 cos^2(pi Df t) = 2A^2 (1 + cos(2 pi Df t)), frequency Df, period T_b.  Units A = 1, Df = 1.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=5mm},
+    bookplot, width=11.0cm, height=2.1cm, scale only axis,
+    xmin=0, xmax=2.3, domain=0:2.2, samples=200, axis x line=middle,
+    xlabel={$t$}, xlabel style={at={(axis cs:2.3,0)},anchor=north east}]
+\nextgroupplot[ymin=-3.0, ymax=3.5, ytick={-2,2}, yticklabels={$-2A$,$2A$}]
+  \addplot[cInk] {2*cos(180*x)};
+  \node[cInk,anchor=west] at (axis cs:0.3,3.05) {envelope $2A\cos(\pi\,\Delta f\,t)$: changes sign, one cycle takes $2T_b$};
+  \draw[dim] (axis cs:0,-2.65) -- (axis cs:2,-2.65) node[pos=0.75,fill=white,inner sep=1pt] {$2T_b$};
+  \draw[dimtick] (axis cs:2,-2.8) -- (axis cs:2,2.0);
+\nextgroupplot[ymin=0, ymax=6.2, ytick={4}, yticklabels={$4A^2$}]
+  \addplot[cAcc] {4*cos(180*x)^2};
+  \node[cAcc,anchor=west] at (axis cs:1.1,5.25) {loudness $\propto 4A^2\cos^2(\pi\,\Delta f\,t)$};
+  \draw[dim] (axis cs:0,5.25) -- (axis cs:1,5.25) node[midway,fill=white,inner sep=1pt] {$T_b$};
+  \draw[dimtick] (axis cs:1,0) -- (axis cs:1,5.4);
+  \draw[dimtick] (axis cs:2,0) -- (axis cs:2,4.4);
+\end{groupplot}
+\end{tikzpicture}

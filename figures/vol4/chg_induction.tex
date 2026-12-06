@@ -1,0 +1,40 @@
+% chg_induction: charging a metal sphere by induction (Vol IV Ch 1, fig:chg-induction)
+% (a) A negative rod is held near (not touching) an insulated neutral sphere: the
+%     sphere's free electrons are pushed to the far side, leaving the near side +.
+% (b) The far side is earthed: the repelled electrons flow away to the Earth.
+% (c) The earth wire is removed with the rod still in place: the + charge is trapped.
+% (d) The rod is removed: the + charge spreads uniformly over the sphere.
+% The sphere ends with charge OPPOSITE to the rod's, and the rod loses nothing.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \newcommand{\chgstand}{\draw[outline,fill=cAmber!40] (-0.1,-0.62) rectangle (0.1,-1.25);
+     \draw[outline] (-0.5,-1.25) -- (0.5,-1.25);}
+  \newcommand{\chgrod}{\draw[outline,fill=cGrey!30] (-2.05,-0.1) rectangle (-0.85,0.1);
+     \foreach \x in {-1.75,-1.45,-1.15} \pic[scale=0.5] at (\x,0) {neg charge};}
+  % (a)
+  \begin{scope}
+    \draw[conductor] (0,0) circle[radius=0.6]; \chgstand \chgrod
+    \foreach \a in {150,180,210} \pic[scale=0.5] at (\a:0.42) {pos charge};
+    \foreach \a in {-30,0,30} \pic[scale=0.5] at (\a:0.42) {neg charge};
+    \node[anchor=north,align=center] at (-0.4,-1.35) {(a) rod near:\\charges separate};
+  \end{scope}
+  % (b)
+  \begin{scope}[xshift=3.9cm]
+    \draw[conductor] (0,0) circle[radius=0.6]; \chgstand \chgrod
+    \draw[thin line] (0.6,0) -- (1.05,0) -- (1.05,-0.95) node[tlground] {};
+    \foreach \a in {150,180,210} \pic[scale=0.5] at (\a:0.42) {pos charge};
+    \draw[-smallhead,thin line,cPrim] (1.25,-0.15) -- node[right,font=\footnotesize] {$e^-$} (1.25,-0.75);
+    \node[anchor=north,align=center] at (-0.4,-1.35) {(b) earth it: electrons\\flow to the Earth};
+  \end{scope}
+  % (c)
+  \begin{scope}[xshift=7.8cm]
+    \draw[conductor] (0,0) circle[radius=0.6]; \chgstand \chgrod
+    \foreach \a in {150,180,210} \pic[scale=0.5] at (\a:0.42) {pos charge};
+    \node[anchor=north,align=center] at (-0.4,-1.35) {(c) break the earth,\\rod still near};
+  \end{scope}
+  % (d)
+  \begin{scope}[xshift=11.7cm]
+    \draw[conductor] (0,0) circle[radius=0.6]; \chgstand
+    \foreach \a in {90,210,330} \pic[scale=0.5] at (\a:0.42) {pos charge};
+    \node[anchor=north,align=center] at (0,-1.35) {(d) remove the rod:\\sphere positive};
+  \end{scope}
+\end{tikzpicture}

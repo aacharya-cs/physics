@@ -1,0 +1,35 @@
+% cap_fill: two ways of half-filling a capacitor with two dielectrics (Ch 5, fig:cap-fill)
+% (a) layered: two slabs of thickness d/2 one above the other: the same charge crosses both and the
+%     potential differences add, so the layers are capacitors in SERIES.
+% (b) side by side: two slabs each of area A/2 spanning the full gap: both see the same V and their
+%     charges add, so the halves are capacitors in PARALLEL.
+\begin{tikzpicture}
+\def\w{3.0}\def\h{1.6}
+% (a)
+\fill[dielectric] (0,0) rectangle (\w,0.5*\h);
+\fill[dielectric,fill=cAmber!55] (0,0.5*\h) rectangle (\w,\h);
+\fill[conductor] (0,\h) rectangle (\w,\h+0.1);
+\fill[conductor] (0,-0.1) rectangle (\w,0);
+\node at (0.5*\w,0.75*\h) {$\varepsilon_{r1}$};
+\node at (0.5*\w,0.25*\h) {$\varepsilon_{r2}$};
+\node[cCrim,anchor=east] at (-0.1,\h+0.05) {$+Q$};
+\node[cPrim,anchor=east] at (-0.1,-0.05) {$-Q$};
+\draw[dim] (\w+0.25,0.5*\h) -- (\w+0.25,\h) node[midway,right,cSteel] {$d/2$};
+\draw[dim] (\w+0.25,0) -- (\w+0.25,0.5*\h) node[midway,right,cSteel] {$d/2$};
+\node[anchor=north,align=center] at (0.5*\w,-0.25) {(a) layered: series};
+% (b)
+\begin{scope}[xshift=5.6cm]
+\fill[dielectric,fill=cAmber!55] (0,0) rectangle (0.5*\w,\h);
+\fill[dielectric] (0.5*\w,0) rectangle (\w,\h);
+\fill[conductor] (0,\h) rectangle (\w,\h+0.1);
+\fill[conductor] (0,-0.1) rectangle (\w,0);
+\node at (0.25*\w,0.5*\h) {$\varepsilon_{r1}$};
+\node at (0.75*\w,0.5*\h) {$\varepsilon_{r2}$};
+\node[cCrim,anchor=east] at (-0.1,\h+0.05) {$+Q$};
+\node[cPrim,anchor=east] at (-0.1,-0.05) {$-Q$};
+\draw[dim] (0,\h+0.35) -- (0.5*\w,\h+0.35) node[midway,above,cSteel] {$A/2$};
+\draw[dim] (0.5*\w,\h+0.35) -- (\w,\h+0.35) node[midway,above,cSteel] {$A/2$};
+\draw[dim] (\w+0.25,0) -- (\w+0.25,\h) node[midway,right,cSteel] {$d$};
+\node[anchor=north,align=center] at (0.5*\w,-0.25) {(b) side by side: parallel};
+\end{scope}
+\end{tikzpicture}

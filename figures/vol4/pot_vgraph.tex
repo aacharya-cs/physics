@@ -1,0 +1,23 @@
+% pot_vgraph: reading the field from a graph of V(x) (Vol IV Ch 4, fig:pot-vgraph)
+% V(x) piecewise linear through (0,0), (2,10), (4,10), (6,-10), (8,-10): x in cm, V in volts.
+% E_x = -dV/dx: -5 V/cm = -500 V/m on 0-2 cm; 0 on 2-4; +10 V/cm = +1000 V/m on 4-6; 0 on 6-8.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=0.9cm},
+    bookplot, width=8.6cm, height=3.7cm, xmin=0, xmax=8.6,
+    axis x line=middle, xtick={2,4,6,8},
+    xticklabel style={font=\footnotesize}, /pgf/number format/1000 sep={},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+\nextgroupplot[ymin=-12.5, ymax=13, ylabel={$V$ (V)}, ytick={-10,10}, yticklabel style={font=\footnotesize}]
+  \addplot[cPlum,sharp plot] coordinates {(0,0) (2,10) (4,10) (6,-10) (8,-10)};
+  \node[anchor=west,font=\footnotesize] at (axis cs:8.7,0) {$x$ (cm)};
+\nextgroupplot[ymin=-700, ymax=1250, ylabel={$E_x$ (V/m)}, ytick={-500,1000}, yticklabel style={font=\footnotesize}]
+  \addplot[cAcc,sharp plot] coordinates {(0,-500) (2,-500)};
+  \addplot[cAcc,sharp plot] coordinates {(2,0) (4,0)};
+  \addplot[cAcc,sharp plot] coordinates {(4,1000) (6,1000)};
+  \addplot[cAcc,sharp plot] coordinates {(6,0) (8,0)};
+  \addplot[cAcc,thin line,dash pattern=on 2pt off 1.5pt] coordinates {(2,-500) (2,0)};
+  \addplot[cAcc,thin line,dash pattern=on 2pt off 1.5pt] coordinates {(4,0) (4,1000)};
+  \addplot[cAcc,thin line,dash pattern=on 2pt off 1.5pt] coordinates {(6,1000) (6,0)};
+  \node[anchor=west,font=\footnotesize] at (axis cs:8.7,0) {$x$ (cm)};
+\end{groupplot}
+\end{tikzpicture}

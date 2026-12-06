@@ -1,0 +1,37 @@
+% found_sinusoid: amplitude, period and phase (Foundations, fig:found-sinusoid)
+% Time in units of the period T.  Primary: x1 = A sin(omega t), peaks at t = T/4, 5T/4.
+% Teal: x2 = A sin(omega t + phi) with phi = pi/3 (60 degrees); its peaks come earlier,
+% at t = T/4 - T/6 = T/12, so it LEADS x1 by phi, a time phi/omega = T/6.
+% Leading curves sit to the LEFT on a time axis: they reach each stage sooner.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=12.4cm, height=3.9cm, scale only axis,
+    xmin=0, xmax=2.45, ymin=-1.35, ymax=1.5,
+    axis x line=middle, axis y line=left,
+    xtick={0.5,1,1.5}, xticklabels={$\tfrac12T$,$T$,$\tfrac32T$},
+    xticklabel style={anchor=north west,inner sep=1pt,fill=white},
+    ytick={-1,1}, yticklabels={$-A$,$A$},
+    xlabel={$t$}, xlabel style={at={(axis description cs:1,0.47)},anchor=west},
+    ylabel={$x$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+  \addplot[cPrim,domain=0:1.85,samples=200] {sin(360*x)};
+  \addplot[cTeal,domain=0:1.85,samples=200] {sin(360*x+60)};
+  % peaks
+  \draw[guide] (axis cs:0.25,0) -- (axis cs:0.25,1);
+  \draw[guide] (axis cs:0.0833,0) -- (axis cs:0.0833,1);
+  \draw[guide] (axis cs:1.25,0) -- (axis cs:1.25,1.32);
+  \draw[guide] (axis cs:0.25,1) -- (axis cs:0.25,1.32);
+  \draw[guide] (axis cs:0,1) -- (axis cs:1.3,1);
+  % period
+  \draw[dim] (axis cs:0.25,1.25) -- (axis cs:1.25,1.25) node[midway,anchor=south,inner sep=1.5pt] {period $T=2\pi/\omega$};
+  % the lead
+  \draw[dim] (axis cs:0.0833,-1.18) -- (axis cs:0.25,-1.18);
+  \draw[dimtick] (axis cs:0.0833,-1.18) -- (axis cs:0.0833,0);
+  \draw[dimtick] (axis cs:0.25,-1.18) -- (axis cs:0.25,0);
+  \node[anchor=west,cSteel] at (axis cs:0.27,-1.18) {lead: $\Delta t=\phi/\omega$};
+  % amplitude
+  \draw[dim] (axis cs:0.75,0) -- (axis cs:0.75,-1) node[midway,anchor=west] {$A$};
+  % labels
+  \node[cTeal,anchor=west,align=left] at (axis cs:1.87,0.6) {$A\sin(\omega t+\phi)$:\\ leads by $\phi$};
+  \node[cPrim,anchor=west] at (axis cs:1.87,-0.8) {$A\sin\omega t$};
+\end{axis}
+\end{tikzpicture}

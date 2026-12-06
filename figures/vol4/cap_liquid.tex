@@ -1,0 +1,22 @@
+% cap_liquid: a dielectric liquid rising between vertical capacitor plates (Ch 5, fig:cap-liquid, ex:cap-liquid)
+% Plates (width w into the page, separation d) dip into a liquid of relative permittivity eps_r and
+% mass density rho_m, and are held at potential difference V by a battery.  The upward electric
+% force eps0 (eps_r - 1) w V^2 / (2 d) (constant: it acts at the fringe field near the liquid surface)
+% balances the weight of the raised column rho_m g h w d, so h = eps0 (eps_r - 1) V^2 / (2 rho_m g d^2).
+\begin{tikzpicture}
+% tank and liquid
+\fill[dielectric] (-2.2,0) rectangle (2.2,1.0);
+\fill[dielectric] (-0.5,1.0) rectangle (0.5,2.3);
+\draw[outline] (-2.2,2.4) -- (-2.2,0) -- (2.2,0) -- (2.2,2.4);
+% plates
+\fill[conductor] (-0.6,0.6) rectangle (-0.5,3.4);
+\fill[conductor] (0.5,0.6) rectangle (0.6,3.4);
+% battery
+\draw[circuit] (-0.55,3.4) -- (-0.55,3.9) -- (-0.9,3.9) to[battery1,l=$V$] (0.9,3.9) -- (0.55,3.9) -- (0.55,3.4);
+% labels
+\draw[dim] (1.0,1.0) -- (1.0,2.3) node[midway,right,cSteel] {$h$};
+\draw[dimtick] (0.65,2.3) -- (1.15,2.3);
+\draw[dim] (-0.5,2.95) -- (0.5,2.95) node[midway,above,cSteel] {$d$};
+\draw[force] (0,1.5) -- (0,2.15) node[midway,right=1pt,cCrim,font=\small] {$F$};
+\node[font=\footnotesize] at (0,0.3) {liquid: $\varepsilon_r$, $\rho_{\mathrm m}$};
+\end{tikzpicture}

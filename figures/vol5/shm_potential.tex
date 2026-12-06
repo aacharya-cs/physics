@@ -1,0 +1,24 @@
+% shm_potential: every smooth potential well is a parabola near its bottom (Vol V Ch 1, fig:shm-potential)
+% U(x) (plum) is a lopsided well of the Morse form, U = D[1 - exp(-a(x - x0))]^2 with D = 1,
+% a = 1.2, x0 = 1.4 (arbitrary units), the shape of the energy of two atoms in a molecule.
+% Its second derivative at the minimum is U''(x0) = 2 D a^2 = 2.88, so the matching parabola is
+% U = (1/2)(2.88)(x - x0)^2 (dashed teal).  The two agree closely for |x - x0| < 0.2 (the
+% shaded band) and part beyond: small oscillations are simple harmonic, large ones are not.
+% U reaches the top of the plot (1.45) at x = 1.4 - ln(2.204)/1.2 = 0.742.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=7.2cm, height=3.6cm, scale only axis,
+    xmin=0, xmax=5.2, ymin=0, ymax=1.45, xlabel={$x$}, ylabel={$U$},
+    xlabel style={at={(axis description cs:1,0)},anchor=west},
+    ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south},
+    xtick={1.4}, xticklabels={$x_0$}]
+  \fill[cTeal!14] (axis cs:1.2,0) rectangle (axis cs:1.6,0.42);
+  \addplot[cPlum,domain=0.745:5.1,samples=200] {(1-exp(-1.2*(x-1.4)))^2};
+  \addplot[cTeal,thin line,dash pattern=on 4pt off 2pt,domain=0.62:2.18,samples=60] {1.44*(x-1.4)^2};
+  \node[stable point] at (axis cs:1.4,0) {};
+  \node[cPlum,anchor=north west] at (axis cs:3.9,0.86) {$U(x)$};
+  \node[cTeal,anchor=west,align=left] at (axis cs:2.35,1.2) {parabola with the same curvature\\ at $x_0$: $U\approx U(x_0)+\tfrac12k_{\text{eff}}(x-x_0)^2$};
+  \draw[leader,cTeal] (axis cs:2.33,1.15) -- (axis cs:2.12,0.75);
+  \draw[leader,cSteel] (axis cs:2.62,0.16) -- (axis cs:1.62,0.16);
+  \node[anchor=west,font=\footnotesize,text=cSteel,align=left] at (axis cs:2.62,0.16) {small oscillations:\\ curve and parabola agree};
+\end{axis}
+\end{tikzpicture}

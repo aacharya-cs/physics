@@ -1,0 +1,47 @@
+% sys_accelpend: a pendulum in an accelerating frame (Vol V Ch 2, fig:sys-accelpend)
+% Redrawn from the source's ch_osc1_accelpend.pdf, whose car panel tilted the bob FORWARDS,
+% in the direction of the acceleration; in the car's frame the pseudo-force -m a points
+% backwards, so the bob hangs BACKWARDS, as drawn here.
+% Vectors (accelerations, primary) at the bob: g (down), -a (opposite to the frame's a),
+% and the effective gravity g_eff = g - a (the resultant, along the string).
+% (a) lift, a up, a/g = 0.4:  g_eff = g + a straight down (g 1.2 cm, a 0.48 cm, g_eff 1.68 cm).
+% (b) car, a horizontal, a/g = 0.4:  tan(theta) = a/g, theta = 21.8 deg; |g_eff| =
+%     sqrt(1 + 0.16) g = 1.077 g (g drawn 1.2 cm, a 0.48 cm, g_eff 1.29 cm).  The bob swings about this tilted line.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\l{1.7}\def\G{1.2}\def\a{0.48}
+  % ---------------------------------------------------------- (a) lift ---
+  \draw[outline,fill=cSlope!40] (0,0) rectangle (2.6,4.0);
+  \fill[cInk] (1.05,4.0) rectangle (1.55,3.92);
+  \coordinate (Q) at (1.3,3.92);
+  \coordinate (B) at (1.3,{3.92-\l});
+  \draw[cInk,thin line] (Q) -- (B);
+  \draw[accel] (B) -- ++(0,-\G) node[anchor=east,pos=0.5] {$g$};
+  \draw[accel,component] ($(B)+(0,-\G)$) -- ++(0,-\a) node[anchor=east,pos=0.6] {$-a$};
+  \draw[accel,resultant] ($(B)+(0.2,0)$) -- ++(0,{-\G-\a}) node[anchor=west,pos=0.55] {$g_{\text{eff}}$};
+  \pic at (B) {particle};
+  \draw[accel] (3.0,1.6) -- ++(0,1.0) node[anchor=west] {$a$};
+  \node[anchor=north,align=center] at (1.3,-0.15) {(a) lift accelerating up:\\ $g_{\text{eff}}=g+a$};
+  % ----------------------------------------------------------- (b) car ---
+  \begin{scope}[xshift=5.3cm]
+    \pgfmathsetmacro\th{atan(0.4)}
+    \draw[outline,fill=cSlope!40] (0,0.45) rectangle (4.6,4.0);
+    \foreach \x in {0.9,3.7}{
+      \draw[outline,fill=cRock] (\x,0.30) circle[radius=0.3];
+      \fill[cInk] (\x,0.30) circle[radius=0.05];}
+    \fill[cInk] (2.8,4.0) rectangle (3.3,3.92);
+    \coordinate (Q) at (3.05,3.92);
+    \coordinate (B) at ($(Q)+(-90-\th:\l)$);
+    \draw[guide] (Q) -- ++(0,-2.9);
+    % small swings about the tilted equilibrium
+    \draw[orbitpath] ($(Q)+(-90-\th-20:\l)$) arc[start angle={-90-\th-20},end angle={-90-\th+20},radius=\l];
+    \draw[cInk,thin line] (Q) -- (B);
+    \draw[angle arc] ($(Q)+(0,-0.75)$) arc[start angle=-90,end angle={-90-\th},radius=0.75];
+    \node at ($(Q)+(-90-\th/2:1.0)$) {$\theta$};
+    \draw[accel] (B) -- ++(0,-\G) node[anchor=west,pos=0.5] {$g$};
+    \draw[accel,component] ($(B)+(0,-\G)$) -- ++(-\a,0) node[anchor=north,pos=0.5,inner sep=2pt] {$-a$};
+    \draw[accel,resultant] (B) -- ++(-\a,-\G) node[anchor=east,pos=0.5] {$g_{\text{eff}}$};
+    \pic at (B) {particle};
+    \draw[accel] (3.4,4.4) -- ++(1.0,0) node[anchor=west] {$a$};
+    \node[anchor=north,align=center] at (2.3,-0.15) {(b) car accelerating forwards:\\ $g_{\text{eff}}=\sqrt{g^2+a^2}$, $\tan\theta=a/g$};
+  \end{scope}
+\end{tikzpicture}

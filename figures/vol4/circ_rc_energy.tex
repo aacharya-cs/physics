@@ -1,0 +1,23 @@
+% circ_rc_energy: where the battery's energy goes while a capacitor charges
+% (Vol IV Ch 7, fig:circ-rc-energy).
+% In units of C E^2, with x = t/tau:
+%   work done by the battery  W = E q = 1 - exp(-x)            -> 1
+%   energy stored in C        U = q^2/(2C) = (1 - exp(-x))^2/2  -> 1/2
+%   heat in R                 H = W - U = (1 - exp(-2x))/2      -> 1/2
+% (the last also equals the integral of i^2 R dt, as the text shows).
+% Stored energy plum; heat accent (Vol II legend); battery work ink, dashed.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.0cm, height=5.4cm, xmin=0, xmax=5.4, ymin=0, ymax=1.12,
+    xlabel={time $t$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt},
+    ylabel={energy},
+    xtick={1,2,3,4}, xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$},
+    ytick={0.5,1}, yticklabels={$\tfrac12C\emf^2$,$C\emf^2$}]
+  \addplot[cInk,dash pattern=on 5pt off 2pt,domain=0:5.2,samples=80] {1-exp(-x)};
+  \addplot[cAcc,domain=0:5.2,samples=80] {0.5*(1-exp(-2*x))};
+  \addplot[cPlum,domain=0:5.2,samples=80] {0.5*(1-exp(-x))^2};
+  \node[anchor=south east] at (axis cs:5.2,1.0) {work done by the cell};
+  \node[cAcc,anchor=south west] at (axis cs:2.0,0.52) {heat in $R$};
+  \node[cPlum,anchor=north west] at (axis cs:1.9,0.36) {stored in $C$};
+\end{axis}
+\end{tikzpicture}

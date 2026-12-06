@@ -1,0 +1,22 @@
+% wav_vocab: amplitude, wavelength and the slide of the pattern (Vol V Ch 4, fig:wav-vocab)
+% y = A sin(kx - omega t) with A = 0.8 cm, lambda = 4.8 cm.  Solid: t = 0.  Dashed: t = T/4,
+% shifted right by lambda/4 = 1.2 cm.  Crests of the solid curve at x = 1.2, 6.0, 10.8.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thin line,-smallhead] (0,0) -- (11.6,0) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,-1.1) -- (0,1.55) node[anchor=south] {$y$};
+  \draw[cGrey,thin line,dash pattern=on 3pt off 2pt,domain=0:11,samples=160,smooth] plot (\x,{0.8*sin(75*(\x-1.2))});
+  \draw[cPrim,curve,domain=0:11,samples=160,smooth] plot (\x,{0.8*sin(75*\x)});
+  % amplitude
+  \draw[dim] (8.4,0) -- (8.4,-0.8) node[midway,anchor=west] {$A$};
+  \draw[dimtick] (8.2,-0.8) -- (8.6,-0.8);
+  % wavelength
+  \draw[dimtick] (1.2,0.85) -- (1.2,1.35);
+  \draw[dimtick] (6.0,0.85) -- (6.0,1.35);
+  \draw[dim] (1.2,1.25) -- (6.0,1.25) node[midway,fill=white,inner sep=1.5pt] {wavelength $\lambda$};
+  % slide by lambda/4
+  \draw[cSteel,-smallhead,thin line] (6.0,0.95) -- (7.2,0.95);
+  \node[cSteel,anchor=south west,font=\footnotesize] at (6.55,0.95) {$\lambda/4$ in time $T/4$};
+  \node[anchor=north,font=\footnotesize] at (3.6,-0.85) {trough};
+  \node[anchor=south,font=\footnotesize] at (10.8,0.85) {crest};
+  \node[cSteel,anchor=west,font=\footnotesize] at (9.3,-0.95) {dashed: $T/4$ later};
+\end{tikzpicture}

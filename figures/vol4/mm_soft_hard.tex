@@ -1,0 +1,20 @@
+% mm_soft_hard: hysteresis loops of a soft and a hard ferromagnet, schematic and not to
+% scale (Vol IV Ch 10, fig:mm-soft-hard).  Same tanh model as fig:mm-hysteresis:
+%   soft (soft iron, transformer steel):  H_c = 0.12, H_0 = 0.25: narrow loop, small area;
+%   hard (alnico, ferrite, NdFeB):        H_c = 1.8,  H_0 = 0.8:  wide loop, high B_r and H_c.
+% In real materials the coercivities differ by a factor of 10^3 to 10^5, so one axis
+% cannot show both to scale.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.4cm, height=5.6cm, scale only axis=false,
+    xmin=-3.7, xmax=3.9, ymin=-1.35, ymax=1.45,
+    axis lines=middle, xtick=\empty, ytick=\empty,
+    xlabel={$H$}, ylabel={$B$},
+    xlabel style={anchor=west}, ylabel style={anchor=south}]
+  \addplot[cPrim,domain=3.2:-3.2,samples=120] {tanh((x+0.12)/0.25)};
+  \addplot[cPrim,domain=-3.2:3.2,samples=120] {tanh((x-0.12)/0.25)};
+  \addplot[cCrim,domain=3.2:-3.2,samples=90] {tanh((x+1.8)/0.8)};
+  \addplot[cCrim,domain=-3.2:3.2,samples=90] {tanh((x-1.8)/0.8)};
+  \node[cCrim,anchor=east] at (axis cs:-2.0,0.55) {hard};
+  \node[cPrim,anchor=west] at (axis cs:0.4,0.55) {soft};
+\end{axis}
+\end{tikzpicture}

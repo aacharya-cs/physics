@@ -1,0 +1,39 @@
+% mf_forcedirs: four cases of F = q v x B (Ch 8, fig:mf-forcedirs)
+% z out of the page.  (a) +q, v = +x, B into the page (-z): F = q x cross(-z) = +y.
+% (b) the same with -q: F = -y.  (c) +q, v = +y, B out of the page (+z):
+% F = y cross z = +x.  (d) v parallel to B (both +x): F = 0.
+\begin{tikzpicture}
+  \foreach \px in {0,3.6,7.2,10.8}
+    \draw[cGrey,hair line] (\px-1.45,-1.25) rectangle (\px+1.45,1.25);
+  % (a)
+  \foreach \x in {-1.1,-0.55,0.55,1.1} \foreach \y in {-1.0,1.0} \pic at (\x,\y) {into page};
+  \draw[velocity] (0,0) -- (1.05,0) node[anchor=north,inner sep=3pt] {$\vv$};
+  \draw[force] (0,0) -- (0,0.8) node[anchor=west,inner sep=2pt] {$\vF$};
+  \pic at (0,0) {pos charge};
+  \node[anchor=north] at (0,-1.35) {(a) $+q$, $\B$ into page};
+  % (b)
+  \begin{scope}[shift={(3.6,0)}]
+    \foreach \x in {-1.1,-0.55,0.55,1.1} \foreach \y in {-1.0,1.0} \pic at (\x,\y) {into page};
+    \draw[velocity] (0,0) -- (1.05,0) node[anchor=south,inner sep=3pt] {$\vv$};
+    \draw[force] (0,0) -- (0,-0.8) node[anchor=west,inner sep=2pt] {$\vF$};
+    \pic at (0,0) {neg charge};
+    \node[anchor=north] at (0,-1.35) {(b) $-q$, the same $\vv$, $\B$};
+  \end{scope}
+  % (c)
+  \begin{scope}[shift={(7.2,0)}]
+    \foreach \x in {-1.1,-0.55,0.55,1.1} \foreach \y in {-1.0,1.0} \pic at (\x,\y) {out of page};
+    \draw[velocity] (0,0) -- (0,0.8) node[anchor=east,inner sep=2pt] {$\vv$};
+    \draw[force] (0,0) -- (1.0,0) node[anchor=south,inner sep=3pt] {$\vF$};
+    \pic at (0,0) {pos charge};
+    \node[anchor=north] at (0,-1.35) {(c) $+q$, $\B$ out of page};
+  \end{scope}
+  % (d)
+  \begin{scope}[shift={(10.8,0)}]
+    \foreach \y in {-0.85,0.85} \draw[bfield] (-1.2,\y) -- (1.2,\y);
+    \node[cTeal,anchor=south east,inner sep=1pt] at (1.2,0.85) {$\B$};
+    \draw[velocity] (0,0) -- (1.05,0) node[anchor=north,inner sep=3pt] {$\vv$};
+    \pic at (0,0) {pos charge};
+    \node[anchor=south,inner sep=4pt] at (0,0.1) {$\vF=0$};
+    \node[anchor=north] at (0,-1.35) {(d) $\vv$ along $\B$};
+  \end{scope}
+\end{tikzpicture}

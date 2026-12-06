@@ -1,0 +1,26 @@
+% circ_cube: twelve equal resistors on the edges of a cube (Vol IV Ch 7, fig:circ-cube).
+% Current I enters at A and leaves at the opposite corner G.  By symmetry the three
+% edges at A carry I/3 each, the six middle edges I/6 each, the three edges at G I/3
+% each.  Along A -> E -> F -> G:  V = (I/3)R + (I/6)R + (I/3)R = (5/6) I R.
+% Checked by nodal analysis (python3): body diagonal 5R/6, face diagonal 3R/4,
+% edge 7R/12.  Oblique projection: depth axis (1.0, 0.9), chosen so that no back
+% edge crosses a front resistor.  All twelve resistors are equal (R).
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);     \coordinate (B) at (3.6,0);
+  \coordinate (C) at (3.6,3.6); \coordinate (D) at (0,3.6);
+  \coordinate (E) at (1.0,0.9); \coordinate (F) at (4.6,0.9);
+  \coordinate (G) at (4.6,4.5); \coordinate (H) at (1.0,4.5);
+  \draw[circuit] (E) to[R] (F);
+  \draw[circuit] (E) to[R] (H);
+  \draw[circuit] (A) to[R] (E);
+  \draw[circuit] (A) to[R] (B) to[R] (C) to[R] (D) to[R] (A);
+  \draw[circuit] (B) to[R] (F) to[R] (G) to[R] (H) to[R] (D);
+  \draw[circuit] (C) to[R] (G);
+  \foreach \p in {A,B,C,D,E,F,G,H} \node[dot] at (\p) {};
+  \node[anchor=north east] at (A) {A}; \node[anchor=north west] at (B) {B};
+  \node[anchor=north east,inner sep=1pt] at (C) {C}; \node[anchor=east] at (D) {D};
+  \node[anchor=north west,inner sep=1pt] at (E) {E}; \node[anchor=west] at (F) {F};
+  \node[anchor=south west] at (G) {G}; \node[anchor=south] at (H) {H};
+  \draw[current] (-0.9,-0.6) -- (-0.2,-0.12); \node[cPrim,anchor=east] at (-0.9,-0.6) {$I$};
+  \draw[current] (4.8,4.65) -- (5.5,5.15); \node[cPrim,anchor=west] at (5.5,5.15) {$I$};
+\end{tikzpicture}

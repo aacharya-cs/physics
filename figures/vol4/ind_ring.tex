@@ -1,0 +1,20 @@
+% ind_ring: Thomson's jumping ring (Vol IV Ch 11, fig:ind-ring)
+% Section through the axis.  An iron core stands in a coil; an aluminium ring sits on
+% the core above it.  At switch-on the coil current (dots on the left, crosses on the
+% right) rises; the ring's induced current is opposite (crosses left, dots right), and
+% antiparallel currents repel, so the ring is thrown up.
+\begin{tikzpicture}
+  \fill[cRock!45] (-0.3,-1.6) rectangle (0.3,2.6);
+  \draw[thin line] (-0.3,-1.6) rectangle (0.3,2.6);
+  \node[anchor=west] at (0.4,2.35) {iron core};
+  \foreach \k in {0,...,4}{
+    \pic at (-0.48,-1.4+0.24*\k) {out of page}; \pic at (0.48,-1.4+0.24*\k) {into page};}
+  \node[anchor=east,align=right,cPrim] at (-0.7,-0.9) {coil current\\$I$ rising};
+  \draw[conductor] (-0.62,0.35) rectangle (-0.36,0.6);
+  \draw[conductor] (0.36,0.35) rectangle (0.62,0.6);
+  \pic[scale=0.8] at (-0.49,0.475) {into page}; \pic[scale=0.8] at (0.49,0.475) {out of page};
+  \node[anchor=west,align=left] at (0.8,0.48) {aluminium ring:\\induced current opposite};
+  \draw[force] (1.05,0.95) -- (1.05,1.75) node[right,cCrim] {ring thrown up};
+  \draw[circuit] (-0.6,-1.55) -- (-0.6,-2.1) to[sV] (-2.4,-2.1) -- (-2.4,-2.75) -- (0.6,-2.75);
+  \draw[circuit] (0.6,-1.55) -- (0.6,-1.6) to[nos,l=S] (0.6,-2.75);
+\end{tikzpicture}

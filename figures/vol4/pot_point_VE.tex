@@ -1,0 +1,21 @@
+% pot_point_VE: potential and field of a positive point charge against distance (Vol IV Ch 4, fig:pot-pointVE)
+% V = q/(4 pi eps0 r) (plum), E = q/(4 pi eps0 r^2) (accent); r in units r0, V in units q/(4 pi eps0 r0), E in units
+% q/(4 pi eps0 r0^2).  At r = 1 the tangent to V has slope -1 = -E(1): E is minus the slope of V.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},
+    bookplot, width=6.6cm, height=4.6cm, xmin=0, xmax=4.2, ymin=0, ymax=3.2,
+    xtick={1}, xticklabels={$r_0$}, xlabel={$r$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north west},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+\nextgroupplot[ylabel={$V$}]
+  \addplot[cPlum,domain=0.32:4.1] {1/x};
+  \addplot[cInk,thin line,domain=0.25:1.9,samples=2] {2-x};
+  \node[dot] at (axis cs:1,1) {};
+  \node[anchor=south west,font=\footnotesize] at (axis cs:1.1,1.15) {slope $=-E$};
+  \node[cPlum,anchor=west] at (axis cs:2.6,0.75) {$V\propto1/r$};
+\nextgroupplot[ylabel={$E$}]
+  \addplot[cAcc,domain=0.57:4.1] {1/x^2};
+  \node[dot] at (axis cs:1,1) {};
+  \node[cAcc,anchor=west] at (axis cs:1.6,0.8) {$E\propto1/r^2$};
+\end{groupplot}
+\end{tikzpicture}

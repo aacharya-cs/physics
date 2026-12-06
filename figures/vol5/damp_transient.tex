@@ -1,0 +1,28 @@
+% damp_transient: a driven oscillator started from rest (fig:damp-transient)
+% x'' + (w0/Q) x' + w0^2 x = (F0/m) cos(wd t), with w0 = 1, b/2m = beta = 0.03 (Q = 16.7),
+% wd = 0.85, F0/m = 1, x(0) = 0, v(0) = 0.  Steady state A cos(wd t - delta):
+%   A = 1/sqrt((1-wd^2)^2 + (2 beta wd)^2) = 3.544, tan delta = 2 beta wd/(1-wd^2), delta = 10.4 deg.
+% Transient e^{-beta t}(C1 cos w't + C2 sin w't), w' = sqrt(1 - beta^2):
+%   C1 = -A cos(delta),  C2 = (beta C1 - A wd sin(delta))/w'.
+% The full solution (ink) beats at first (the free motion at w' and the forced motion
+% at wd interfere) and settles on the steady state (grey dashed) as e^{-beta t} dies; beat period 2 pi/(w' - wd) = 42.
+\begin{tikzpicture}
+\pgfmathsetmacro\be{0.03}
+\pgfmathsetmacro\wdr{0.85}
+\pgfmathsetmacro\wp{sqrt(1-\be*\be)}
+\pgfmathsetmacro\Ass{1/sqrt((1-\wdr*\wdr)^2+(\wdr*2*\be)^2)}
+\pgfmathsetmacro\dl{atan2(2*\be*\wdr,1-\wdr*\wdr)}
+\pgfmathsetmacro\Ca{-\Ass*cos(\dl)}
+\pgfmathsetmacro\Cb{(\be*\Ca-\Ass*\wdr*sin(\dl))/\wp}
+\begin{axis}[bookplot, width=11.5cm, height=3.6cm, scale only axis,
+    xmin=0, xmax=156, ymin=-6.6, ymax=7.2, domain=0:150, samples=900,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis description cs:1,0.48)},anchor=north east},
+    ylabel={$x$}, ylabel style={at={(axis description cs:0,1)},anchor=south east,rotate=-90},
+    ytick={3.544,-3.544}, yticklabels={$A$,$-A$}]
+  \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {\Ass*cos(deg(\wdr*x)-\dl)};
+  \addplot[cInk] {\Ass*cos(deg(\wdr*x)-\dl)+exp(-\be*x)*(\Ca*cos(deg(\wp*x))+\Cb*sin(deg(\wp*x)))};
+  \draw[dim] (axis cs:0,6.4) -- node[knockout,text=cSteel,font=\footnotesize] {transient: beats, dying as $e^{-\beta t}$} (axis cs:88,6.4);
+  \draw[dim] (axis cs:92,6.4) -- node[knockout,text=cSteel,font=\footnotesize] {steady state at $\omega_d$} (axis cs:150,6.4);
+\end{axis}
+\end{tikzpicture}

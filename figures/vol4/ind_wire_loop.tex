@@ -1,0 +1,19 @@
+% ind_wire_loop: a loop beside a wire whose current grows (Vol IV Ch 11, fig:ind-wire-loop)
+% Upward current I in a long wire gives B into the page on its right (right-hand rule),
+% falling as 1/r.  As I grows the inward flux through the loop grows, so the induced
+% current is anticlockwise.  The loop's near side then carries current antiparallel
+% to the wire (repelled, strongly), the far side parallel (attracted, weakly): net push away.
+\begin{tikzpicture}
+  \draw[outline] (0,-1.4) -- (0,1.5);
+  \draw[current] (-0.3,-0.6) -- (-0.3,0.6);
+  \node[cPrim,anchor=south east] at (-0.08,0.62) {$I$, growing};
+  \foreach \x/\s in {0.42/1.1,1.2/0.95,1.9/0.82,2.75/0.72}{\foreach \y in {-1.0,-0.33,0.33,1.0}{\pic[scale=\s] at (\x,\y) {into page};}}
+  \draw[outline] (0.8,-0.7) rectangle (2.3,0.7);
+  \draw[current arrow=0.5] (0.8,0.7) -- (0.8,-0.7);
+  \draw[current arrow=0.5] (2.3,-0.7) -- (2.3,0.7);
+  \draw[current arrow=0.5] (2.3,0.7) -- (0.8,0.7);
+  \draw[current arrow=0.5] (0.8,-0.7) -- (2.3,-0.7);
+  \node[cPrim,anchor=west] at (2.4,0) {$i$ induced};
+  \draw[force] (2.0,-1.55) -- (2.9,-1.55) node[right,cCrim] {net force};
+  \node[cTeal,anchor=west,align=left] at (3.0,1.1) {$\B$ into page,\\weaker farther out};
+\end{tikzpicture}

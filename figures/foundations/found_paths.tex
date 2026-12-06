@@ -1,0 +1,43 @@
+% found_paths: path independence (Foundations, fig:found-paths)
+% Two force fields, each drawn on a grid (crimson, arrow length 0.2 r), and two paths
+% from P = (a, 0) to Q = (0, a), a = 2.4 cm: path 1 the quarter circle (primary),
+% path 2 in to the origin O and out along the y-axis (plum).
+% Left:  F = c (x, y), radial.  On the arc F is perpendicular to dl, so W1 = 0;
+%        on path 2, int_a^0 c x dx + int_0^a c y dy = -c a^2/2 + c a^2/2 = 0.  Equal.
+% Right: F = c (-y, x), a swirl.  On the arc F is along dl with size c a, so
+%        W1 = c a (pi a / 2) = pi c a^2 / 2; on both legs of path 2, F is perpendicular
+%        to dl, so W2 = 0.  Unequal: the circulation round P -> Q -> O -> P is pi c a^2/2.
+\begin{tikzpicture}
+  \def\a{2.4}
+  \foreach \panel/\sx/\sy/\name/\res in {0/1/1/{radial: $\vF=c\,(x,\;y)$}/{$W_1=W_2=0$},
+                                          1/-1/1/{swirl: $\vF=c\,(-y,\;x)$}/{$W_1=\tfrac{\pi}{2}ca^2,\ W_2=0$}} {
+  \begin{scope}[xshift=\panel*7.4cm]
+    % grid field
+    \foreach \x in {-0.4,0.2,...,3.2} {
+      \foreach \y in {-0.4,0.2,...,3.2} {
+        \ifnum\panel=0
+          \draw[-smallhead,thin line,cCrim!45] (\x,\y) -- ++({0.2*\x},{0.2*\y});
+        \else
+          \draw[-smallhead,thin line,cCrim!45] (\x,\y) -- ++({-0.2*\y},{0.2*\x});
+        \fi
+      }
+    }
+    % axes
+    \draw[thin line,cInk,-smallhead] (-0.6,0) -- (3.7,0) node[anchor=west] {$x$};
+    \draw[thin line,cInk,-smallhead] (0,-0.6) -- (0,3.7) node[anchor=south] {$y$};
+    % path 2: P -> O -> Q
+    \draw[curve,cPlum,mid arrow=0.55] (\a,0) -- (0,0);
+    \draw[curve,cPlum,mid arrow=0.55] (0,0) -- (0,\a);
+    % path 1: arc P -> Q
+    \draw[curve,cPrim,mid arrow=0.5] (\a,0) arc[start angle=0,end angle=90,radius=\a];
+    \node[dot] at (\a,0) {}; \node[dot] at (0,\a) {};
+    \node[anchor=north,fill=white,inner sep=1pt] at (\a,-0.08) {$P$};
+    \node[anchor=east,fill=white,inner sep=1pt] at (-0.08,\a) {$Q$};
+    \node[anchor=north east,fill=white,inner sep=1pt] at (-0.05,-0.05) {$O$};
+    \node[cPrim,fill=white,inner sep=1pt] at (48:{\a+0.45}) {$1$};
+    \node[cPlum,fill=white,inner sep=1pt] at (1.25,0.32) {$2$};
+    \node[anchor=north] at (1.55,-0.75) {\name};
+    \node[anchor=north] at (1.55,-1.3) {\res};
+  \end{scope}
+  }
+\end{tikzpicture}

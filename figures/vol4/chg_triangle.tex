@@ -1,0 +1,17 @@
+% chg_triangle: three equal charges at the corners of an equilateral triangle (Vol IV Ch 1, fig:chg-triangle)
+% Side a = 2.8 cm.  Force on the top charge: F from each of the others, each at 30 deg
+% to the vertical (along the sides, pointing away); horizontal parts cancel, vertical
+% parts add to 2F cos 30 = sqrt3 F (F drawn 1.0 cm, resultant 1.732 cm).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\a{2.8}\def\F{1.0}
+  \coordinate (L) at (0,0); \coordinate (Rr) at (\a,0); \coordinate (T) at ({\a/2},{\a*0.8660});
+  \draw[guide] (L) -- (Rr) -- (T) -- cycle;
+  \draw[force] ($(T)+(60:0.17)$) -- ++(60:\F) node[anchor=west,inner sep=2pt] {$F$};
+  \draw[force] ($(T)+(120:0.17)$) -- ++(120:\F) node[anchor=east,inner sep=2pt] {$F$};
+  \draw[force,resultant] ($(T)+(0,0.17)$) -- ++(0,{1.732*\F}) node[anchor=south,inner sep=2pt] {$\sqrt3\,F$};
+  \foreach \p in {L,Rr,T} \pic at (\p) {pos charge};
+  \node[anchor=north,inner sep=6pt] at (L) {$q$};
+  \node[anchor=north,inner sep=6pt] at (Rr) {$q$};
+  \node[anchor=east,inner sep=7pt] at (T) {$q$};
+  \draw[dim] (0,-0.75) -- node[below,text=cSteel] {$a$} (\a,-0.75);
+\end{tikzpicture}

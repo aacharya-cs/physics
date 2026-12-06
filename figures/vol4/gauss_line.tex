@@ -1,0 +1,30 @@
+% gauss_line: Gaussian cylinder around an infinite line charge (Vol IV Ch 3, fig:gauss-line)
+% Coaxial cylinder of radius r (0.9 cm) and length l (2.4 cm); horizontal circles in perspective with
+% y-squash \persp.  By symmetry E is radial and of equal size all over the curved surface (flux E 2 pi r l);
+% on the end caps E lies in the surface (flux zero).
+\begin{tikzpicture}
+\def\r{0.9}\def\h{1.2}
+% the line charge
+\draw[outline,cCrim] (0,-2.0) -- (0,2.0);
+\foreach \y in {-1.8,-1.4,...,1.9}{\draw[cCrim,thin line] (-0.07,\y) -- (0.07,\y) (0,\y-0.07) -- (0,\y+0.07);}
+% cylinder: back halves dashed, front solid
+\draw[gaussian,hidden] (\r,-\h) arc[start angle=0,end angle=180,x radius=\r,y radius=\persp*\r];
+\draw[gaussian] (-\r,-\h) arc[start angle=180,end angle=360,x radius=\r,y radius=\persp*\r];
+\draw[gaussian] (0,\h) ellipse[x radius=\r,y radius=\persp*\r];
+\draw[gaussian] (-\r,-\h) -- (-\r,\h) (\r,-\h) -- (\r,\h);
+% radial field on the curved surface
+\foreach \y in {-0.8,0,0.8}{
+  \draw[efield] (\r,\y) -- ++(0.75,0);
+  \draw[efield] (-\r,\y) -- ++(-0.75,0);}
+% field at the top cap lies in the cap
+\draw[efield] (0.12,\h) -- (0.8,\h);
+\draw[moment] (-0.45,\h) -- (-0.45,\h+0.7) node[anchor=south,inner sep=1pt] {$d\A$};
+\draw[moment] (-\r,-0.4) -- ++(-0.6,0) node[anchor=north east,inner sep=1pt] {$d\A$};
+% labels
+\draw[dim] (0,-\h-0.55) -- (\r,-\h-0.55) node[midway,anchor=north] {$r$};
+\draw[dim] (\r+1.0,-\h) -- (\r+1.0,\h) node[midway,anchor=west] {$\ell$};
+\node[cCrim,anchor=south] at (0,2.05) {$\lambda$};
+\node[cAcc,anchor=west] at (\r+0.75,0.8) {$\vE$};
+\node[anchor=east,align=right,font=\footnotesize] at (-1.0,1.95) {caps: $\vE$ lies in\\ the surface, no flux};
+\draw[leader] (-1.0,1.75) -- (-0.75,\h+0.12);
+\end{tikzpicture}

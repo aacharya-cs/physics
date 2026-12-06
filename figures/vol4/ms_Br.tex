@@ -1,0 +1,19 @@
+% ms_Br: B against r for a long thick wire (Ch 9, fig:ms-Br)
+% Uniform current: inside B = mu0 I r/(2 pi R^2) (linear), outside
+% B = mu0 I/(2 pi r).  Maximum at the surface, B_R = mu0 I/(2 pi R).  Units:
+% r in R, B in B_R.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.0cm, height=4.6cm, scale only axis=false,
+    xmin=0, xmax=4.3, ymin=0, ymax=1.3,
+    xtick={1}, xticklabels={$R$}, ytick={1}, yticklabels={$\dfrac{\mu_0I}{2\pi R}$},
+    xlabel={$r$}, ylabel={$B$},
+    xlabel style={at={(axis description cs:1,-0.02)},anchor=north east},
+    ylabel style={at={(axis description cs:-0.02,1)},anchor=south,rotate=-90}]
+  \addplot[cTeal,domain=0:1,samples=2] {x};
+  \addplot[cTeal,domain=1:4.2] {1/x};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1);
+  \draw[guide] (axis cs:0,1) -- (axis cs:1,1);
+  \node[anchor=east,font=\footnotesize,cTeal] at (axis cs:0.55,0.62) {$B\propto r$};
+  \node[anchor=west,font=\footnotesize,cTeal] at (axis cs:1.6,0.75) {$B\propto 1/r$};
+\end{axis}
+\end{tikzpicture}

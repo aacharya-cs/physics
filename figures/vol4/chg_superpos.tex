@@ -1,0 +1,20 @@
+% chg_superpos: superposition of Coulomb forces (Vol IV Ch 1, fig:chg-superpos)
+% Charges of equal magnitude: q1 = +q at (0,0), q2 = -q at (4,0), q3 = +q at (1.5,2.5).
+% r13 = sqrt(1.5^2+2.5^2) = 2.915, r23 = sqrt(2.5^2+2.5^2) = 3.536 (cm on the page).
+% F31 (repulsion, away from q1) : F32 (attraction, towards q2) = (3.536/2.915)^2 = 1.471.
+% Drawn: F32 = 1.2 cm, F31 = 1.765 cm; the resultant closes the parallelogram.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (Q1) at (0,0); \coordinate (Q2) at (4,0); \coordinate (Q3) at (1.5,2.5);
+  \draw[guide] (Q1) -- (Q3) -- (Q2);
+  \coordinate (A) at ($(Q3)!-1.765cm!(Q1)$);   % tip of F31, away from q1
+  \coordinate (B) at ($(Q3)!1.2cm!(Q2)$);      % tip of F32, towards q2
+  \coordinate (R) at ($(A)+(B)-(Q3)$);
+  \draw[parallelogram] (A) -- (R) -- (B);
+  \draw[force] (Q3) -- (A) node[anchor=south east,inner sep=1pt] {$\vF_{31}$};
+  \draw[force] (Q3) -- (B) node[anchor=north,inner sep=3pt] {$\vF_{32}$};
+  \draw[force,resultant] (Q3) -- (R) node[anchor=west,inner sep=2pt] {$\vF_3=\vF_{31}+\vF_{32}$};
+  \pic at (Q1) {pos charge}; \pic at (Q2) {neg charge}; \pic at (Q3) {pos charge};
+  \node[anchor=north,inner sep=6pt] at (Q1) {$q_1$};
+  \node[anchor=north,inner sep=6pt] at (Q2) {$q_2$};
+  \node[anchor=east,inner sep=6pt] at (Q3) {$q_3$};
+\end{tikzpicture}

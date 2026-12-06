@@ -1,0 +1,15 @@
+% cur_cell_circuit: a real cell (ideal emf E in series with internal resistance r)
+% driving an external resistor R (Vol IV Ch 6, fig:cur-cell-circuit).
+% Battery: circuitikz battery1 with invert, drawn from - to +.
+% The dashed box marks the cell: its terminals are A (+) and B (-).
+% Current I = E/(R + r) flows from + through R (clockwise here).
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert,l=$\emf$] (0,2.0) to[R,l=$r$] (0,3.6)
+     -- (3.4,3.6) to[R,l_=$R$] (3.4,0) -- (0,0);
+  \draw[gaussian] (-0.95,-0.35) rectangle (0.75,3.95);
+  \node[cSteel,anchor=north] at (-0.1,-0.4) {the cell};
+  \draw[current arrow] (0.8,3.6) -- (2.6,3.6);
+  \node[cPrim,anchor=south] at (1.7,3.65) {$I$};
+  \node[dot] at (0.75,3.6) {}; \node[anchor=south west] at (0.75,3.6) {A};
+  \node[dot] at (0.75,0) {}; \node[anchor=north west] at (0.75,0) {B};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+% shm_periodic: three periodic motions, only one of them simple harmonic (Vol V Ch 1, fig:shm-periodic)
+% Time axis in units of the period T (two periods shown).  Each graph repeats exactly after T.
+% (a) x = A cos(2 pi t/T): a sinusoid, simple harmonic.
+% (b) a ball bouncing elastically: height h = h0 * 4 u(1-u), u = frac(t/T); each flight is a
+%     parabola with constant acceleration -g, so the motion is periodic but not SHM (a is not
+%     proportional to -x), and the kink at each bounce shows the impulsive floor force.
+% (c) x = sin(2 pi t/T) + 0.5 sin(4 pi t/T): a sum of two sinusoids, periodic with the longer
+%     period T, but not a single sinusoid, so not SHM.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.0cm},
+    bookplot, width=3.9cm, height=2.1cm, scale only axis,
+    xmin=0, xmax=2.25, xtick={1,2}, xticklabels={$T$,$2T$},
+    xticklabel style={anchor=north west,inner sep=1pt,fill=white},
+    xlabel={$t$}, xlabel style={at={(axis description cs:1,0)},anchor=west}]
+  \nextgroupplot[axis x line=middle, ymin=-1.35, ymax=1.35, ylabel={$x$},
+      ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south},
+      title={(a) simple harmonic}, title style={font=\small,at={(axis description cs:0.5,-0.2)},anchor=north}]
+    \addplot[cInk,domain=0:2.1,samples=160] {cos(360*x)};
+  \nextgroupplot[ymin=0, ymax=1.35, ylabel={$h$},
+      ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south},
+      title={(b) bouncing ball}, title style={font=\small,at={(axis description cs:0.5,-0.2)},anchor=north}]
+    \addplot[cInk,domain=0:2.1,samples=211] {4*(x-floor(x))*(1-(x-floor(x)))};
+    \draw[guide] (axis cs:1,0) -- (axis cs:1,1.2);
+  \nextgroupplot[axis x line=middle, ymin=-1.5, ymax=1.5, ylabel={$x$},
+      ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south},
+      title={(c) two sinusoids added}, title style={font=\small,at={(axis description cs:0.5,-0.2)},anchor=north}]
+    \addplot[cInk,domain=0:2.0,samples=200] {sin(360*x)+0.5*sin(720*x)};
+\end{groupplot}
+\end{tikzpicture}

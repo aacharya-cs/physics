@@ -1,0 +1,27 @@
+% ms_sheet: an infinite current sheet, edge on (Ch 9, fig:ms-sheet)
+% A flat sheet in the plane y = 0 carries current out of the page, J_s per unit
+% width.  Each strip makes a field circling it anticlockwise; above the sheet
+% the horizontal parts point left, below they point right, and the vertical
+% parts cancel.  The rectangular loop (width w, straddling the sheet) gives
+% 2Bw = mu0 J_s w, so B = mu0 J_s/2 on both sides, independent of distance.
+\begin{tikzpicture}
+  \fill[cPrim!10] (-3.4,-0.07) rectangle (3.4,0.07);
+  \foreach \x in {-3.2,-2.8,...,3.2} \pic[scale=0.55] at (\x,0) {out of page};
+  \node[anchor=west,font=\footnotesize] at (3.5,0) {current $J_s$ per unit width, out of the page};
+  % field
+  \foreach \x in {-2.6,0.4,2.6} {
+    \draw[bfield] (\x+0.5,1.25) -- (\x-0.5,1.25);
+    \draw[bfield] (\x-0.5,-1.25) -- (\x+0.5,-1.25);}
+  \foreach \x in {-1.3} {
+    \draw[bfield] (\x+0.5,1.9) -- (\x-0.5,1.9);
+    \draw[bfield] (\x-0.5,-1.9) -- (\x+0.5,-1.9);}
+  \node[cTeal,anchor=south,inner sep=2pt] at (2.6,1.3) {$\B$};
+  \node[cTeal,anchor=north,inner sep=2pt] at (2.6,-1.3) {$\B$};
+  % Amperian rectangle
+  \draw[gaussian] (-1.2,-0.8) rectangle (0.0,0.8);
+  \draw[cSteel,-smallhead,thin line] (-0.4,0.8) -- (-0.8,0.8);
+  \draw[cSteel,-smallhead,thin line] (-0.8,-0.8) -- (-0.4,-0.8);
+  \draw[dim] (-1.2,-1.0) -- (0,-1.0);
+  \node[cSteel,anchor=north,inner sep=1pt] at (-0.6,-1.02) {$w$};
+  \node[anchor=west,font=\footnotesize] at (3.5,1.25) {$B=\mu_0J_s/2$, the same at every height};
+\end{tikzpicture}

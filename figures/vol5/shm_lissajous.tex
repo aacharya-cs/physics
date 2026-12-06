@@ -1,0 +1,29 @@
+% shm_lissajous: two perpendicular SHMs combined (Vol V Ch 1, fig:shm-lissajous)
+% Top row: x = A sin(omega t), y = A sin(omega t + phi), equal frequencies, for
+%   phi = 0, pi/4, pi/2, 3pi/4, pi.  Eliminating t:  x^2 - 2xy cos(phi) + y^2 = A^2 sin^2(phi),
+%   an ellipse inscribed in the 2A x 2A square: the line y = x (phi = 0), a tilted ellipse, the circle
+%   x^2 + y^2 = A^2 (phi = pi/2), the ellipse tilted the other way, the line y = -x (phi = pi).
+%   The arrow gives the sense of motion near t = 0 (at t = 0 the point is at (0, A sin phi), moving
+%   with velocity (A omega, A omega cos phi)).
+% Right: unequal frequencies, x = A sin(3 omega t), y = A sin(2 omega t): the 3:2 Lissajous figure
+%   of the source (ch_osc4_lissajous.pdf), redrawn from these closed forms.  It touches the
+%   vertical sides of the square 3 times and the horizontal sides 2 times.
+% Each square has side 2A = 1.9 cm.
+\begin{tikzpicture}
+  \def\a{0.95}
+  \foreach \ph/\lab [count=\i from 0] in {0/0,45/\tfrac{\pi}{4},90/\tfrac{\pi}{2},135/\tfrac{3\pi}{4},180/\pi}{
+    \begin{scope}[xshift={\i*2.45cm}]
+      \draw[guide] (-\a,-\a) rectangle (\a,\a);
+      \draw[hair line,cGrey] (-\a-0.1,0) -- (\a+0.1,0) (0,-\a-0.1) -- (0,\a+0.1);
+      \draw[curve,cInk,domain=0:360,samples=121,smooth] plot ({\a*sin(\x)},{\a*sin(\x+\ph)});
+      \pgfmathsetmacro\xa{\a*sin(-8)}\pgfmathsetmacro\ya{\a*sin(-8+\ph)}
+      \pgfmathsetmacro\xb{\a*sin(10)}\pgfmathsetmacro\yb{\a*sin(10+\ph)}
+      \draw[cInk,-bookhead,construction] (\xa,\ya) -- (\xb,\yb);
+      \node[anchor=north] at (0,-\a-0.12) {$\phi=\lab$};
+    \end{scope}}
+  \begin{scope}[xshift={5*2.45cm+0.5cm}]
+    \draw[guide] (-\a,-\a) rectangle (\a,\a);
+    \draw[curve,cInk,domain=0:360,samples=361,smooth] plot ({\a*sin(3*\x)},{\a*sin(2*\x)});
+    \node[anchor=north] at (0,-\a-0.12) {$3:2$};
+  \end{scope}
+\end{tikzpicture}

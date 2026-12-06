@@ -1,0 +1,40 @@
+% mf_helix: helical path of a positive charge in a uniform B (Ch 8, fig:mf-helix)
+% B along +x.  The velocity splits into v_par = v cos(alpha) along B (untouched
+% by the magnetic force) and v_perp = v sin(alpha) (turned round a circle of
+% radius r = m v_perp/(qB)).  Solving m dv/dt = q v x B with v_perp = +y at t = 0:
+% y = r sin(phi), z = r (cos(phi) - 1), x = h phi/(2 pi), phi = omega t, where
+% z points towards the reader; the axis is the line y = 0, z = -r.  The half of
+% each turn nearer the reader (cos(phi) > 0) is solid, the far half dashed.
+% Pitch h = v_par T.  Drawn to scale: h/(2 pi r) = v_par/v_perp = 0.29 (alpha = 74 deg).  Oblique projection: z drawn to the left and slightly down.
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.62cm,-0.16cm)}]
+  \def\r{0.85}
+  \def\h{1.55}
+  % field lines
+  \foreach \yy in {-1.75,1.9} \draw[bfield] (-0.9,\yy,-\r) -- (7.4,\yy,-\r);
+  \node[cTeal,anchor=south east,inner sep=2pt] at (7.4,1.9,-\r) {$\B$};
+  % the axis of the helix
+  \draw[guide] (-0.7,0,-\r) -- (7.0,0,-\r);
+  % helix: far halves dashed, near halves solid
+  \foreach \k in {0,1,2,3} {
+    \draw[cSteel,construction,hidden,domain=90+360*\k:270+360*\k,samples=40,smooth,variable=\p]
+      plot ({\h*\p/360},{\r*sin(\p)},{\r*(cos(\p)-1)});
+    \draw[cSteel,construction,domain={max(0,-90+360*\k)}:90+360*\k,samples=40,smooth,variable=\p]
+      plot ({\h*\p/360},{\r*sin(\p)},{\r*(cos(\p)-1)});}
+  \draw[cSteel,construction,domain=1350:1440,samples=20,smooth,variable=\p]
+      plot ({\h*\p/360},{\r*sin(\p)},{\r*(cos(\p)-1)});
+  % velocity and its components at the start
+  \coordinate (S) at (0,0,0);
+  \draw[component,cFor] (S) -- (0.42,0,0) node[anchor=north west,inner sep=1pt] {$v_\parallel$};
+  \draw[component,cFor] (S) -- (0,1.45,0) node[anchor=east,inner sep=2pt] {$v_\perp$};
+  \draw[velocity] (S) -- (0.42,1.45,0) node[anchor=south,inner sep=2pt] {$\vv$};
+  \draw[angle arc] (0.55,0,0) arc[start angle=0,end angle=73.8,radius=0.55];
+  \node at (40:0.78) {$\alpha$};
+  \pic[scale=0.8] at (S) {pos charge};
+  % radius at the start
+  \draw[dim] (0,0,-\r) -- (S);
+  \node[cSteel,anchor=east,inner sep=1pt] at (0,0.05,-0.4*\r) {$r$};
+  % pitch: between successive nearest points phi = 360 and 720
+  \draw[dimtick] (\h,0,0) -- (\h,-1.25,0);
+  \draw[dimtick] (2*\h,0,0) -- (2*\h,-1.25,0);
+  \draw[dim] (\h,-1.15,0) -- (2*\h,-1.15,0) node[midway,anchor=north,inner sep=2pt,fill=white] {pitch $h=v_\parallel T$};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+% ms_finite: the field of a finite straight wire (Ch 9, fig:ms-finite)
+% Wire along y from A to C; P at perpendicular distance d from the foot O.
+% The element dl at height y = d tan(theta) is seen from P at angle theta
+% from the perpendicular PO; r = d sec(theta).  theta_1 and theta_2 are the angles
+% subtended at P by the lower and upper ends, measured from PO.  Current up,
+% P to the right: dl x r-hat = y x x = -z, so B at P is into the page.
+\begin{tikzpicture}
+  \def\d{3.0}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (\d,0);
+  \coordinate (A) at (0,-1.7);
+  \coordinate (C) at (0,2.6);
+  \coordinate (E) at (0,1.25);
+  % wire
+  \draw[cInk,construction] (A) -- (C);
+  \draw[current arrow=0.18] (A) -- (C);
+  \node[cPrim,anchor=east,inner sep=3pt] at (0,-1.2) {$I$};
+  \node[point mass] at (A) {}; \node[anchor=east] at (A) {$A$};
+  \node[point mass] at (C) {}; \node[anchor=east] at (C) {$C$};
+  % element
+  \draw[cPrim,construction,-smallhead] (0,1.12) -- (0,1.5);
+  \node[cPrim,anchor=east,inner sep=2pt] at (0,1.35) {$d\vl$};
+  \draw[dim] (-0.55,0) -- (-0.55,1.25) node[midway,anchor=east,inner sep=2pt] {$y$};
+  \draw[dimtick] (-0.65,1.25) -- (-0.05,1.25);
+  % lines to P
+  \draw[cSteel,thin line] (P) -- (O) node[midway,anchor=north,inner sep=2pt] {$d$};
+  \draw[guide] (P) -- (A);
+  \draw[guide] (P) -- (C);
+  \draw[cSteel,construction] (E) -- (P) node[pos=0.45,anchor=south west,inner sep=1pt] {$r$};
+  \draw[right angle] (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  % angles at P, measured from PO
+  \pgfmathsetmacro\tA{atan(1.7/\d)}
+  \pgfmathsetmacro\tC{atan(2.6/\d)}
+  \pgfmathsetmacro\tE{atan(1.25/\d)}
+  \draw[angle arc] ($(P)+(-1.25,0)$) arc[start angle=180,end angle={180-\tE},radius=1.25];
+  \node at ($(P)+({180-\tE/2}:1.48)$) {$\theta$};
+  \draw[angle arc] ($(P)+(-0.75,0)$) arc[start angle=180,end angle={180+\tA},radius=0.75];
+  \node at ($(P)+({180+\tA/2}:1.02)$) {$\theta_1$};
+  \draw[angle arc] ($(P)+(-1.85,0)$) arc[start angle=180,end angle={180-\tC},radius=1.85];
+  \node at ($(P)+({180-0.8*\tC}:2.12)$) {$\theta_2$};
+  % field at P
+  \pic at (P) {into page};
+  \node[anchor=west,inner sep=4pt] at (P) {$P$, $\B$ into page};
+\end{tikzpicture}

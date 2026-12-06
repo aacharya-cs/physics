@@ -1,0 +1,23 @@
+% ind_rails: a rod sliding on rails joined by a resistor (Vol IV Ch 11, fig:ind-rails)
+% B into the page; rod moves right at v.  The emf vBl drives positive charge up the
+% rod, so the current runs anticlockwise (up the rod, left along the top rail, down
+% through R).  Check by Lenz: the enclosed area and the inward flux grow, and a
+% anticlockwise current makes outward field inside.  Force on the rod
+% I l x B = I l (y cross -z) = -x I l B: to the left, opposing v.  The applied F balances it.
+\begin{tikzpicture}
+  \foreach \x in {0.8,1.6,...,4.8}{\foreach \y in {0.4,1.2}{\pic[scale=0.8] at (\x,\y) {into page};}}
+  \node[cTeal,anchor=west] at (5.3,1.85) {$\B$ into page};
+  \draw[circuit] (0,1.6) -- (0,1.6) to[R,l_=$R$] (0,0);
+  \draw[outline] (0,1.6) -- (5.6,1.6);
+  \draw[outline] (0,0) -- (5.6,0);
+  \draw[current arrow] (3.2,1.6) -- (1.2,1.6);
+  \draw[current arrow] (1.2,0) -- (3.2,0);
+  \fill[cMoon] (3.38,-0.15) rectangle (3.62,1.75);
+  \draw[outline] (3.38,-0.15) rectangle (3.62,1.75);
+  \draw[current] (4.4,0.35) -- (4.4,1.25) node[right,cPrim] {$I$};
+  \draw[velocity] (3.75,2.05) -- (4.75,2.05) node[right,cFor] {$\vv$};
+  \draw[force] (3.3,0.95) -- (2.3,0.95) node[left,cCrim,fill=white,inner sep=1pt] {$I\ell B$};
+  \draw[applied] (3.7,-0.45) -- (4.7,-0.45) node[right,cAcc] {$\vF$};
+  \draw[dim] (6.0,0) -- (6.0,1.6) node[midway,right] {$\ell$};
+  \draw[dim] (0,-0.75) -- (3.5,-0.75) node[midway,fill=white,inner sep=1pt] {$x$};
+\end{tikzpicture}

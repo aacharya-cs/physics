@@ -1,0 +1,17 @@
+% ind_solenoid: the long solenoid whose self-inductance is computed (fig:ind-solenoid)
+% Length l, cross-sectional area A, n turns per metre (N = n l in all), current I.
+% Inside, far from the ends, B = mu0 n I along the axis (Chapter ch:magsources); outside
+% the field is nearly zero.  End effects are ignored when l is much larger than the radius.
+\begin{tikzpicture}
+  \fill[cTeal!8] (0,-0.6) rectangle (4.6,0.6);
+  \foreach \y in {-0.3,0,0.3}{\draw[bfield] (0.6,\y) -- (4.0,\y);}
+  \node[cTeal,anchor=north] at (2.3,-0.7) {$B=\mu_0nI$ inside};
+  \foreach \k in {0,...,23}{\draw[thin line,cInk] (0.1+0.19*\k,0) ellipse[x radius=0.1,y radius=0.6];}
+  \draw[circuit] (0.0,-0.6) -- (0.0,-1.0);
+  \draw[circuit] (4.47,-0.6) -- (4.47,-1.0);
+  \draw[current] (-0.35,-1.0) -- (0.0,-1.0);
+  \node[cPrim,anchor=east] at (-0.35,-1.0) {$I$};
+  \draw[dim] (0,0.95) -- (4.57,0.95) node[midway,fill=white,inner sep=1pt] {$\ell$};
+  \draw[leader] (4.6,0.35) -- (5.1,0.6) node[right,align=left] {area $A$};
+  \node[anchor=west,align=left] at (5.1,-0.2) {$n$ turns per metre,\\$N=n\ell$ turns};
+\end{tikzpicture}

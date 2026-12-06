@@ -1,0 +1,31 @@
+% sys_tunnel: a straight tunnel through a uniform Earth (Vol V Ch 2, fig:sys-tunnel)
+% Earth radius R_E = 2.2 cm; a chord tunnel 0.9 cm below the centre O, midpoint M.
+% A body at distance x = 1.2 cm from M is r = sqrt(1.2^2 + 0.9^2) = 1.5 cm from O.
+% Inside a uniform Earth (shell theorem) the gravitational force points to O with
+% magnitude m g r / R_E: drawn 0.7 r long (1.05 cm); its component along the tunnel is
+% m g x / R_E (0.7 x = 0.84 cm, crimson dashed), independent of how far the tunnel is from O;
+% the perpendicular part is balanced by the tunnel wall.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{2.2}\def\b{0.9}\def\xx{1.2}
+  \pgfmathsetmacro\c{sqrt(\R*\R-\b*\b)}
+  \draw[planet] (0,0) circle[radius=\R];
+  % the tunnel
+  \fill[cMoon] (-\c,{-\b-0.09}) rectangle (\c,{-\b+0.09});
+  \draw[cInk,thin line] (-\c,{-\b-0.09}) -- (\c,{-\b-0.09}) (-\c,{-\b+0.09}) -- (\c,{-\b+0.09});
+  \node[dot] at (0,0) {};
+  \node[anchor=south] at (0,0.04) {$O$};
+  \draw[guide] (0,0) -- (0,-\b);
+  \node[anchor=north east,inner sep=1pt] at (0,{-\b-0.1}) {$M$};
+  % r from O to the body
+  \draw[cSteel,thin line] (0,0) -- (\xx,-\b);
+  \node[anchor=south east,inner sep=1pt,text=cSteel] at (0.3,-0.24) {$r$};
+  % x along the tunnel
+  \draw[dim] (0,{-\b-0.32}) -- node[anchor=north,cSteel] {$x$} ({\xx-0.02},{-\b-0.32});
+  % the force and its components (scaled; see header)
+  \draw[force,component] (\xx,-\b) -- ++({-0.7*\xx},0);
+  \draw[force] (\xx,-\b) -- ++({-0.7*\xx},{0.7*\b});
+  \pic at (\xx,-\b) {particle};
+  \node[anchor=south west,text=cCrim,inner sep=1pt] at (0.75,-0.55) {$\dfrac{mgr}{R_E}$};
+  \node[anchor=north west,text=cCrim,inner sep=1pt] at (1.2,{-\b-0.16}) {$\dfrac{mgx}{R_E}$};
+  \draw[dim] (-\R,{-\R-0.3}) -- node[anchor=north,cSteel] {$2R_E$} (\R,{-\R-0.3});
+\end{tikzpicture}

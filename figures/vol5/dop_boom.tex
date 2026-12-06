@@ -1,0 +1,25 @@
+% dop_boom: when the sonic boom reaches the ground (fig:dop-boom)
+% A jet flies level at height h with Mach number 2, so theta = 30 deg.  The observer O hears the
+% boom when the cone's edge reaches the ground at O; the jet is then ahead by h/tan(theta), and it
+% passed overhead O a time h/(v_s tan theta) earlier.  Units: h = 1.6 cm, h/tan30 = 2.771 cm.
+\begin{tikzpicture}
+\fill[cSlope] (-1.6,-0.25) rectangle (5.4,0);
+\draw[outline] (-1.6,0) -- (5.4,0);
+\coordinate (O) at (0,0); \coordinate (J) at (2.771,1.6); \coordinate (G) at (0,1.6);
+\draw[guide] (-1.4,1.6) -- (4.9,1.6);
+\draw[cInk,construction] (J) -- ($(J)!1.25!(O)$);
+\draw[cInk,construction] (J) -- ++(150:0.75);
+\node[ghost] at (G) {\tikz\pic {particle};};
+\node[anchor=south,cSteel] at (0,1.68) {overhead earlier};
+\pic at (J) {particle};
+\draw[velocity] ($(J)+(0.2,0)$) -- ++(1.0,0) node[anchor=south,cFor] {$v_s=2v$};
+\fill[cInk] (O) circle[radius=2.4pt];
+\node[anchor=north] at (0,-0.3) {O};
+\draw[dim] (-0.35,0) -- (-0.35,1.6) node[midway,anchor=east] {$h$};
+\draw[dim] (0,2.25) -- (2.771,2.25) node[midway,fill=white,inner sep=1pt] {$h/\tan\theta$};
+\draw[dimtick] (2.771,1.7) -- (2.771,2.4);
+\draw[dimtick] (0,1.95) -- (0,2.4);
+\draw[angle arc] ($(J)+(-0.85,0)$) arc[start angle=180,end angle=210,radius=0.85];
+\node at ($(J)+(195:1.15)$) {$\theta$};
+\node[anchor=west,font=\footnotesize] at (3.0,0.45) {cone reaches O: boom};
+\end{tikzpicture}

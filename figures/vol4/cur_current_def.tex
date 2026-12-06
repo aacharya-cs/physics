@@ -1,0 +1,30 @@
+% cur_current_def: current is charge crossing a section per unit time
+% (Vol IV Ch 6, fig:cur-current-def).
+% (a) positive carriers moving right; (b) negative carriers (electrons) moving left.
+% Both carry positive charge across the section from left to right on balance, so
+% both are a current I to the right: the conventional direction is the direction a
+% positive charge would move.
+\begin{tikzpicture}
+  \foreach \yy/\lab in {0/(a), -1.9/(b)} {
+    \begin{scope}[yshift=\yy cm]
+    \fill[cMoon] (0,-0.45) rectangle (6,0.45);
+    \draw[outline] (0,0.45) -- (6,0.45) (0,-0.45) -- (6,-0.45);
+    \fill[cGrey!45] (3,0) ellipse[x radius=0.13,y radius=0.45];
+    \draw[cSteel,thin line] (3,0) ellipse[x radius=0.13,y radius=0.45];
+    \node[anchor=east] at (-0.1,0) {\lab};
+    \end{scope}}
+  % positive carriers moving right
+  \foreach \x/\y in {0.7/0.15,1.7/-0.2,2.4/0.18,3.7/-0.12,4.6/0.2,5.3/-0.15} {
+    \pic[scale=0.7] at (\x,\y) {pos charge};
+    \draw[velocity] (\x+0.14,\y) -- (\x+0.6,\y);}
+  % electrons moving left
+  \foreach \x/\y in {1.2/0.15,1.9/-0.18,2.8/0.2,3.9/-0.15,4.6/0.18,5.6/-0.12} {
+    \begin{scope}[yshift=-1.9cm]
+    \pic[scale=0.7] at (\x,\y) {neg charge};
+    \draw[velocity] (\x-0.14,\y) -- (\x-0.6,\y);
+    \end{scope}}
+  \node[cSteel,anchor=south] at (3,0.5) {section};
+  % current arrows
+  \draw[current] (6.4,0) -- (7.4,0) node[anchor=west] {$I$};
+  \draw[current] (6.4,-1.9) -- (7.4,-1.9) node[anchor=west] {$I$};
+\end{tikzpicture}

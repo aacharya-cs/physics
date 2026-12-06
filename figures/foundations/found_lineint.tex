@@ -1,0 +1,55 @@
+% found_lineint: a line integral as a sum of small dot products (Foundations, fig:found-lineint)
+% The path is y = 0.25 x + 0.9 sin(x) (cm, x in radians) from A (x = 0) to B (x = 6),
+% cut into eight chords Delta l (ink).  The force field is F = (0.96, 0.6 - 0.072 x)
+% (cm of arrow), drawn in crimson at three chord starts and pale on a background grid.
+% At the chord from x = 3.0 to 3.75 the angle theta between F and Delta l is marked
+% (about 53 degrees), so that chord contributes F Delta l cos(theta).
+\begin{tikzpicture}
+  \def\yy#1{0.25*(#1)+0.9*sin((#1) r)}
+  \def\Fx{0.96}
+  \def\Fy#1{0.6-0.072*(#1)}
+  % background field
+  \begin{scope}
+    \clip (-0.4,-0.9) rectangle (6.6,2.6);
+    \foreach \x in {-0.2,1.0,...,6.0} {
+      \foreach \y in {-0.7,0.5,1.7} {
+        \draw[-smallhead,thin line,cCrim!28] (\x,\y) -- ++({0.6*\Fx},{0.6*(\Fy{\x})});
+      }
+    }
+  \end{scope}
+  % the path
+  \draw[curve,cGrey!70,domain=0:6,samples=80] plot (\x,{\yy{\x}});
+  % chords
+  \foreach \i in {0,...,7} {
+    \pgfmathsetmacro\xa{0.75*\i}
+    \pgfmathsetmacro\xb{0.75*(\i+1)}
+    \pgfmathsetmacro\ya{\yy{\xa}}
+    \pgfmathsetmacro\yb{\yy{\xb}}
+    \draw[-smallhead,thin line,cInk] (\xa,\ya) -- (\xb,\yb);
+    \node[dot,cInk,minimum size=2.2pt] at (\xa,\ya) {};
+  }
+  % force at three chord starts
+  \foreach \i in {0,2,6} {
+    \pgfmathsetmacro\xm{0.75*\i}
+    \pgfmathsetmacro\ym{\yy{\xm}}
+    \draw[force] (\xm,\ym) -- ++({\Fx},{\Fy{\xm}});
+  }
+  % the marked chord, x = 3.0 to 3.75
+  \pgfmathsetmacro\xa{3.0}\pgfmathsetmacro\xb{3.75}
+  \pgfmathsetmacro\ya{\yy{\xa}}\pgfmathsetmacro\yb{\yy{\xb}}
+  \pgfmathsetmacro\angl{atan2(\yb-\ya,\xb-\xa)}
+  \pgfmathsetmacro\angF{atan2(\Fy{\xa},\Fx)}
+  \draw[force] (\xa,\ya) -- ++({\Fx},{\Fy{\xa}}) node[anchor=south west,inner sep=1pt] {$\vF$};
+  \draw[moment] (\xa,\ya) -- (\xb,\yb);
+  \draw[angle arc] (\xa,\ya) ++(\angF:0.5) arc[start angle=\angF,end angle=\angl,radius=0.5];
+  \node at ($(\xa,\ya)+({(\angF+\angl)/2}:0.72)$) {$\theta$};
+  \node[anchor=north east,inner sep=1pt] at ($(\xa,\ya)!0.5!(\xb,\yb)$) {$\Delta\vl$};
+  % ends
+  \node[anchor=north east] at (0,{\yy{0}}) {$A$};
+  \node[anchor=south] at (6,{\yy{6}}) {$B$};
+  % the rule
+  \node[anchor=west,align=left] at (7.0,0.6)
+    {each chord adds\\ $\vF\cdot\Delta\vl=F\,\Delta\ell\cos\theta$;\\[4pt]
+     adding them all,\\
+     $W=\displaystyle\lim_{\Delta\ell\to0}\sum\vF\cdot\Delta\vl=\int_A^B\vF\cdot d\vl$};
+\end{tikzpicture}

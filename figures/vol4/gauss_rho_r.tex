@@ -1,0 +1,22 @@
+% gauss_rho_r: field inside a sphere with density rho = rho0 r/R compared with a uniform sphere of the
+% same total charge Q (Vol IV Ch 3, fig:gauss-rhor).  Units: r in R, E in Q/(4 pi eps0 R^2).
+%   uniform:      E = r          inside
+%   rho ~ r:      E = r^2        inside   (Q(r) = Q r^4/R^4)
+%   both:         E = 1/r^2      outside
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.4cm, height=4.8cm,
+    xmin=0, xmax=2.6, ymin=0, ymax=1.25,
+    xtick={1}, xticklabels={$R$},
+    ytick={1}, yticklabels={$E_R$},
+    xlabel={$r$}, ylabel={$E$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north west},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1) -- (axis cs:0,1);
+  \addplot[cSteel,thin line,dash pattern=on 4pt off 2pt,domain=0:1,samples=2] {x};
+  \addplot[cAcc,domain=0:1] {x^2};
+  \addplot[cAcc,domain=1:2.55] {1/x^2};
+  \node[cSteel,anchor=west,font=\footnotesize] at (axis cs:0.02,0.86) {uniform: $E\propto r$};
+  \node[cAcc,anchor=north west,font=\footnotesize] at (axis cs:0.55,0.28) {$\rho\propto r$: $E\propto r^2$};
+  \node[cAcc,anchor=west,font=\footnotesize] at (axis cs:1.4,0.7) {outside: $E\propto 1/r^2$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% ind_lenz: Lenz's law for a magnet and a loop (Vol IV Ch 11, fig:ind-lenz)
+% The loop (axis along x) is cut by the page: its top crosses the page at (2.6, 0.75),
+% its bottom at (2.6, -0.75); dot = current out of the page, cross = into it.
+% (a) N pole approaching: flux to the right grows, the induced moment points left
+%     (towards the magnet), so the loop's near face is a N pole and repels the magnet.
+%     Moment mu = (I/2) sum r x dl: top r=(0,a,0), dl along -z gives r x dl along -x. Top: cross.
+% (b) N pole receding: the induced moment points right, the near face is a S pole and
+%     attracts the magnet.  Top: dot.  In both, the force on the magnet opposes v.
+\begin{tikzpicture}
+\foreach \dx/\s/\txt in {0/1/{(a) N pole approaching: repelled},6.6/-1/{(b) N pole receding: attracted}}{
+\begin{scope}[xshift=\dx cm]
+  \draw[south pole] (-0.2,-0.25) rectangle (0.6,0.25);
+  \draw[north pole] (0.6,-0.25) rectangle (1.4,0.25);
+  \node at (0.2,0) {S}; \node at (1.0,0) {N};
+  % loop drawn in perspective, then its two crossings of the page
+  \draw[thin line,cInk] (2.6,0) ellipse[x radius=0.22,y radius=0.75];
+  \ifnum\s=1
+    \pic at (2.6,0.75) {into page}; \pic at (2.6,-0.75) {out of page};
+    \draw[velocity] (0.2,0.62) -- (1.2,0.62) node[right,cFor] {$\vv$};
+    \draw[force] (1.2,-0.5) -- (0.2,-0.5) node[left,cCrim] {$\vF$};
+    \draw[moment] (3.3,0) -- (2.4,0);
+    \node[anchor=west] at (3.3,0) {$\vmu$ induced};
+  \else
+    \pic at (2.6,0.75) {out of page}; \pic at (2.6,-0.75) {into page};
+    \draw[velocity] (1.2,0.62) -- (0.2,0.62) node[left,cFor] {$\vv$};
+    \draw[force] (0.2,-0.5) -- (1.2,-0.5) node[right,cCrim] {$\vF$};
+    \draw[moment] (2.4,0) -- (3.3,0) node[right,cInk] {$\vmu$ induced};
+  \fi
+  \node[cPrim,anchor=south] at (2.6,0.86) {$I$};
+  \draw[bfield] (1.75,0.18) -- (2.3,0.18);
+  \node[cTeal,anchor=south] at (2.0,0.2) {$\B$};
+  \node[anchor=north] at (1.6,-1.05) {\txt};
+\end{scope}}
+\end{tikzpicture}

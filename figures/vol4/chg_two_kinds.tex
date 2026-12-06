@@ -1,0 +1,28 @@
+% chg_two_kinds: the experiment that shows two kinds of charge (Vol IV Ch 1, fig:chg-two-kinds)
+% A rubbed rod hangs from a thread so it can turn freely; a second rubbed rod is
+% brought near one end.  Glass rubbed with silk is positive (by convention); plastic
+% rubbed with wool is negative.  Like charges repel, unlike attract.  Force on the
+% hanging rod's end is crimson.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \px/\hang/\held/\hs/\hd/\dir/\lab in
+     {0/glass/glass/pos/pos/-1/{(a) glass and glass: repel},
+      4.9/plastic/plastic/neg/neg/-1/{(b) plastic and plastic: repel},
+      9.8/glass/plastic/pos/neg/1/{(c) glass and plastic: attract}} {
+    \begin{scope}[xshift=\px cm]
+      % support and thread
+      \draw[ground strip] (-0.6,2.35) rectangle (0.6,2.5);
+      \draw[outline] (-0.6,2.35) -- (0.6,2.35);
+      \draw[thin line] (0,2.35) -- (0,1.2);
+      % hanging rod, horizontal
+      \draw[outline,fill=cMoon] (-1.4,1.05) rectangle (1.0,1.2);
+      \pic[scale=0.65] at (0.75,1.125) {\hs\space charge};
+      \node[anchor=north,font=\footnotesize] at (-0.5,1.0) {\hang, hanging};
+      % held rod, coming in from the right
+      \draw[outline,fill=cGrey!30] (1.45,1.05) rectangle (2.8,1.2);
+      \pic[scale=0.65] at (1.7,1.125) {\hd\space charge};
+      \node[anchor=north,font=\footnotesize,align=center] at (2.2,1.0) {\held,\\held};
+      % force on the hanging rod's end
+      \draw[force] (0.75,1.55) -- ++(\dir*0.85,0);
+      \node[anchor=north,align=center] at (0.6,0.05) {\lab};
+    \end{scope}}
+\end{tikzpicture}

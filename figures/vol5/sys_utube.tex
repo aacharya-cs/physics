@@ -1,0 +1,33 @@
+% sys_utube: liquid oscillating in a U-tube (Vol V Ch 2, fig:sys-utube)
+% Redrawn from the source's ch_osc3_utube.pdf.  Uniform tube, arm centres 2.0 cm apart,
+% bore 0.5 cm.  Equilibrium level (guide) 2.0 cm above the bend centre; the liquid has moved
+% so that the right surface is x = 0.5 cm above it and the left surface x below it.
+% The extra column of height 2x in the right arm (shaded) is unbalanced: its weight
+% rho A (2x) g (crimson) drives the whole column, of length l_c and mass rho A l_c, back.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\hz{2.0}\def\xx{0.5}
+  % liquid
+  \fill[cPrim!22] (-1.25,{\hz-\xx}) -- (-1.25,0) arc[start angle=180,end angle=360,radius=1.25]
+    -- (1.25,{\hz+\xx}) -- (0.75,{\hz+\xx}) -- (0.75,0)
+    arc[start angle=0,end angle=-180,radius=0.75] -- (-0.75,{\hz-\xx}) -- cycle;
+  % the unbalanced column
+  \fill[slice] (0.75,{\hz-\xx}) rectangle (1.25,{\hz+\xx});
+  % surfaces
+  \draw[cPrim,construction] (-1.25,{\hz-\xx}) -- (-0.75,{\hz-\xx});
+  \draw[cPrim,construction] (0.75,{\hz+\xx}) -- (1.25,{\hz+\xx});
+  % tube walls
+  \draw[outline] (-1.25,3.2) -- (-1.25,0) arc[start angle=180,end angle=360,radius=1.25] -- (1.25,3.2);
+  \draw[outline] (-0.75,3.2) -- (-0.75,0) arc[start angle=180,end angle=360,radius=0.75] -- (0.75,3.2);
+  % equilibrium level
+  \draw[guide] (-2.8,\hz) -- (2.3,\hz);
+  \node[anchor=south west,text=cSteel,font=\footnotesize,inner sep=1pt] at (-2.8,\hz+0.02) {equilibrium};
+  % displacements
+  \draw[dim] (-1.55,\hz) -- node[anchor=east,cSteel] {$x$} (-1.55,{\hz-\xx});
+  \draw[dimtick] (-1.25,{\hz-\xx}) -- (-1.7,{\hz-\xx});
+  \draw[dim] (1.55,{\hz-\xx}) -- node[anchor=west,cSteel] {$2x$} (1.55,{\hz+\xx});
+  \draw[dimtick] (1.25,{\hz+\xx}) -- (1.7,{\hz+\xx});
+  \draw[dimtick] (1.25,{\hz-\xx}) -- (1.7,{\hz-\xx});
+  % weight of the extra column
+  \draw[force] (1.0,\hz) -- (1.0,{\hz-1.0});
+  \node[anchor=west,text=cCrim] at (1.3,{\hz-0.85}) {$\rho\mathcal{A}(2x)g$};
+\end{tikzpicture}

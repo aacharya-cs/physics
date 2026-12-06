@@ -1,0 +1,46 @@
+% found_meansquare: averages over a cycle (Foundations, fig:found-meansquare)
+% Time in units of the period T.
+% Left: sin(omega t).  The positive and negative lobes have equal area, so <sin> = 0.
+% Right: sin^2(omega t) = (1 - cos 2 omega t)/2 oscillates about 1/2 at twice the
+%   frequency, between 0 and 1.  The humps above 1/2 (primary) exactly fill the troughs
+%   below it (accent), since sin^2 - 1/2 = -cos(2 omega t)/2 averages to zero; so
+%   <sin^2> = 1/2 and the rms value of A sin(omega t) is A/sqrt 2.
+\begin{tikzpicture}
+  \begin{axis}[bookplot,
+      width=5.6cm, height=2.9cm, scale only axis,
+      xmin=0, xmax=1.18, ymin=-1.25, ymax=1.35,
+      axis x line=middle, axis y line=left,
+      xtick={0.5,1}, xticklabels={$\tfrac12T$,{}},
+      xticklabel style={anchor=south west,inner sep=1pt,yshift=1pt},
+      ytick={-1,1},
+      xlabel={$t$}, xlabel style={at={(axis description cs:1,0.48)},anchor=west},
+      ylabel={$\sin\omega t$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[fill=cPrim!20,draw=none,domain=0:0.5,samples=60] {sin(360*x)} -- cycle;
+    \addplot[fill=cAcc!25,draw=none,domain=0.5:1,samples=60] {sin(360*x)} -- cycle;
+    \addplot[cPrim,domain=0:1.1,samples=150] {sin(360*x)};
+    \node[anchor=north west,inner sep=1.5pt] at (axis cs:1,0) {$T$};
+    \node at (axis cs:0.25,0.4) {$+$};
+    \node at (axis cs:0.75,-0.4) {$-$};
+    \node[anchor=north] at (axis cs:0.55,-1.45) {$\langle\sin\omega t\rangle=0$};
+  \end{axis}
+  \begin{scope}[xshift=7.6cm]
+  \begin{axis}[bookplot,
+      width=5.6cm, height=2.9cm, scale only axis,
+      xmin=0, xmax=1.18, ymin=0, ymax=1.3,
+      xtick={0.5,1}, xticklabels={$\tfrac12T$,$T$},
+      ytick={0.5,1}, yticklabels={$\tfrac12$,$1$},
+      xlabel={$t$}, xlabel style={at={(axis description cs:1,0)},anchor=west},
+      ylabel={$\sin^2\omega t$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \foreach \a in {0.125,0.625} {
+      \edef\tmp{\noexpand\addplot[fill=cPrim!20,draw=none,domain=\a:\a+0.25,samples=40] {sin(360*x)^2} -- cycle;}\tmp
+    }
+    \foreach \a in {0.375,0.875} {
+      \edef\tmp{\noexpand\addplot[fill=cAcc!25,draw=none,domain=\a:\a+0.25,samples=40] {sin(360*x)^2} -- cycle;}\tmp
+    }
+    \addplot[fill=cAcc!25,draw=none,domain=0:0.125,samples=20] {sin(360*x)^2} -- (axis cs:0.125,0.5) -- (axis cs:0,0.5) -- cycle;
+    \draw[thin line,cInk] (axis cs:0,0.5) -- (axis cs:1.15,0.5);
+    \addplot[cPrim,domain=0:1.125,samples=150] {sin(360*x)^2};
+    \node[anchor=north] at (axis cs:0.55,-0.3) {$\langle\sin^2\omega t\rangle=\tfrac12$};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

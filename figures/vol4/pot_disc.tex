@@ -1,0 +1,18 @@
+% pot_disc: slicing a charged disc into rings (Vol IV Ch 4, fig:pot-disc)
+% Disc radius R = 1.5 cm (perspective, y-squash \persp), uniform sigma.  A ring of radius r and width dr (slice
+% style) carries dq = sigma 2 pi r dr, all at distance sqrt(r^2 + z^2) from P on the axis, z = 2.0 cm.
+\begin{tikzpicture}
+\def\R{1.5}\def\z{2.0}\def\rr{0.95}\def\dr{0.18}
+\draw[rotation axis] (0,-0.8) -- (0,\z+0.5);
+\fill[cCrim!10] (0,0) ellipse[x radius=\R,y radius=\persp*\R];
+\fill[slice,even odd rule] (0,0) ellipse[x radius=\rr+\dr,y radius={\persp*(\rr+\dr)}] (0,0) ellipse[x radius=\rr,y radius=\persp*\rr];
+\draw[outline,cCrim!70!cInk] (0,0) ellipse[x radius=\R,y radius=\persp*\R];
+\coordinate (P) at (0,\z);
+\draw[thin line] (\rr,0) -- (P) node[pos=0.55,anchor=west,inner sep=2pt] {$\sqrt{r^2+z^2}$};
+\draw[dim] (0,0) -- (-\rr,0) node[midway,anchor=south,inner sep=1pt] {$r$};
+\draw[dim] (0,-0.62) -- (\R,-0.62) node[midway,anchor=north] {$R$};
+\draw[dim] (-0.25,0.0) -- (-0.25,\z) node[pos=0.6,anchor=east] {$z$};
+\draw[leader] (-\rr-0.1,-0.12) -- (-2.0,-0.6) node[anchor=north,font=\footnotesize,align=center] {ring: $dq=\sigma\,2\pi r\,dr$};
+\node[dot] at (P) {}; \node[anchor=south west] at (P) {$P$};
+\node[cCrim!70!cInk,anchor=west] at (\R,0.15) {$\sigma$};
+\end{tikzpicture}

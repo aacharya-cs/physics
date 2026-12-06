@@ -1,0 +1,17 @@
+% cap_bridge: a bridge network of capacitors (Ch 5, fig:cap-bridge, ex:cap-bridge)
+% Capacitances in microfarads: C1 = 2 (A-X), C2 = 4 (X-B), C3 = 3 (A-Y), C4 = 6 (Y-B), C5 = 5 (X-Y).
+% C1/C2 = C3/C4 = 1/2, so X and Y are at the same potential and C5 carries no charge:
+% C_AB = (2*4/6) + (3*6/9) = 4/3 + 2 = 10/3 microfarads.
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (P) at (2,1.6); \coordinate (B) at (4,0); \coordinate (R) at (2,-1.6);
+\draw[circuit] (A) to[C] (P) to[C] (B);
+\draw[circuit] (A) to[C] (R) to[C] (B);
+\draw[circuit] (P) to[C,l={$C_5=5$},*-*] (R);
+\draw[circuit] (-0.5,0) -- (A) (B) -- (4.5,0);
+\draw (-0.5,0) node[ocirc,label=left:$A$] {}; \draw (4.5,0) node[ocirc,label=right:$B$] {};
+\node[anchor=south east] at (0.85,0.95) {$C_1=2$};
+\node[anchor=south west] at (3.15,0.95) {$C_2=4$};
+\node[anchor=north east] at (0.85,-0.95) {$C_3=3$};
+\node[anchor=north west] at (3.15,-0.95) {$C_4=6$};
+\node[anchor=south] at (P) {$X$}; \node[anchor=north] at (R) {$Y$};
+\end{tikzpicture}

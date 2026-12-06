@@ -1,0 +1,17 @@
+% wav_direction: the sign of omega t gives the direction (Vol V Ch 4, fig:wav-direction)
+% Left: y = A sin(kx - omega t); right: y = A sin(kx + omega t).  lambda = 3.2 cm, A = 0.6 cm.
+% Solid t = 0, dashed t = T/8 (shift lambda/8 = 0.4 cm right on the left, left on the right).
+% The crest at x = lambda/4 = 0.8 (t = 0) moves to 1.2 (left panel) or 0.4 (right panel); a
+% second crest at 4.0 moves to 4.4 or 3.6; marked with dots.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \sh/\sg/\lab in {0/1/{$y=A\sin(kx-\omega t)$}, 8.3/-1/{$y=A\sin(kx+\omega t)$}}{
+    \begin{scope}[xshift=\sh cm]
+      \draw[thin line,-smallhead] (0,0) -- (7.4,0) node[anchor=west] {$x$};
+      \draw[cGrey,thin line,dash pattern=on 3pt off 2pt,domain=0:7,samples=140,smooth] plot (\x,{0.6*sin(112.5*(\x-\sg*0.4))});
+      \draw[cPrim,curve,domain=0:7,samples=140,smooth] plot (\x,{0.6*sin(112.5*\x)});
+      \node[dot,cPrim,minimum size=4pt] at (4.0,0.6) {};
+      \node[dot,cGrey,minimum size=4pt] at (4.0+\sg*0.4,0.6) {};
+      \draw[velocity] (4.0+\sg*0.15,0.95) -- ++(\sg*0.65,0) node[anchor=south,pos=0.5,font=\footnotesize] {crest moves};
+      \node[anchor=north] at (3.5,-0.85) {\lab};
+    \end{scope}}
+\end{tikzpicture}

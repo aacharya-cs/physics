@@ -1,0 +1,22 @@
+% spd_echo: an echo from a cliff (Vol V Ch 5, fig:spd-echo; replaces the source's
+% ch_wav2_echo.pdf for the stationary case -- the moving-wall echo belongs to Ch 7).
+% Source at (0,0); cliff face at x = 8.  Outgoing wavefronts (primary): arcs of radius 2,4,6
+% centred on the source.  Reflected wavefronts (teal): arcs centred on the image source at
+% x = 16, radius 9.5 and 11 (distance travelled 9.5 and 11 > 8), drawn only left of the cliff.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[cRock] (8.0,-1.9) -- (8.0,1.9) -- (9.0,1.9) -- (9.0,-1.9) -- cycle;
+  \draw[outline] (8.0,-1.9) -- (8.0,1.9);
+  \fill[cSlope] (-0.8,-2.1) rectangle (9.0,-1.9);
+  \draw[outline] (-0.8,-1.9) -- (9.0,-1.9);
+  \foreach \r in {2,4,6}{\pgfmathsetmacro\a{min(25,asin(1.75/\r))}
+    \draw[cPrim,construction] (-\a:\r) arc[start angle=-\a,end angle=\a,radius=\r];}
+  \foreach \r in {9.5,11}{\pgfmathsetmacro\a{asin(1.75/\r)}
+    \draw[cTeal,construction] ($(16,0)+(180-\a:\r)$) arc[start angle=180-\a,end angle=180+\a,radius=\r];}
+  \node[circle,fill=cAcc,inner sep=2.6pt] at (0,0) {};
+  \node[anchor=east] at (-0.15,0) {source};
+  \draw[cPrim,-bookhead,thin line] (2.4,1.35) -- (4.0,1.35) node[anchor=south,pos=0.5,font=\footnotesize] {out};
+  \draw[cTeal,-bookhead,thin line] (7.6,1.35) -- (6.0,1.35) node[anchor=south,pos=0.5,font=\footnotesize] {echo};
+  \draw[dim] (0,-1.6) -- (8.0,-1.6);
+  \node[fill=white,inner sep=1.5pt] at (2.9,-1.6) {$d$};
+  \node[anchor=west,font=\footnotesize] at (9.1,0) {cliff};
+\end{tikzpicture}

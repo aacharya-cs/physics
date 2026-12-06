@@ -1,0 +1,18 @@
+% pot_work_path: the work done by a point charge's field is independent of the path (Vol IV Ch 4, fig:pot-workpath)
+% Source Q at the origin; field lines radial (grey guides).  A at r_A = 1.1 cm, 15 deg; B at r_B = 2.7 cm, 62 deg.
+% Path 1 (ink, curved) is arbitrary.  Path 2 is an arc at r_A (force perpendicular to the step: no work) followed
+% by a radial segment (all the work).  Any path can be approximated by such steps, so the work is the same.
+\begin{tikzpicture}
+\foreach \a in {0,15,...,90}{\draw[guide] (\a:0.25) -- (\a:3.3);}
+\coordinate (A) at (15:1.1); \coordinate (B) at (62:2.7);
+\draw[curve,cInk,-bookhead,use Hobby shortcut] (A) .. (1.9,0.3) .. (2.6,1.2) .. (2.0,2.0) .. (B);
+\draw[construction,cFor,-bookhead] (A) arc[start angle=15,end angle=62,radius=1.1];
+\draw[construction,cFor,-bookhead] (62:1.1) -- (B);
+\pic at (0,0) {pos charge};
+\node[anchor=north east] at (-0.1,-0.1) {$Q$};
+\node[dot] at (A) {}; \node[anchor=north west] at (A) {$A$};
+\node[dot] at (B) {}; \node[anchor=south] at ($(B)+(0,0.05)$) {$B$};
+\node[cInk,anchor=west,font=\footnotesize] at (2.65,1.2) {path 1};
+\draw[leader] (38:1.1) -- (-0.9,1.6) node[anchor=south,font=\footnotesize,align=center,text=cFor] {arc: $\vF\perp d\vl$,\\ no work};
+\draw[leader] (62:1.9) -- (-0.2,2.55) node[anchor=south,font=\footnotesize,align=center,text=cFor] {radial: all the work};
+\end{tikzpicture}

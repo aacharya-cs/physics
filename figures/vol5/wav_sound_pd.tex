@@ -1,0 +1,26 @@
+% wav_sound_pd: sound as displacement and as pressure (Vol V Ch 4, fig:wav-sound)
+% One instant, s(x) = s0 sin(kx), lambda = 5.0 cm, two wavelengths (0..10 cm).
+% Top: air layers at x_i + s(x_i) with homes every 0.25 cm, s0 = 0.3 cm (exaggerated).
+% Middle: s(x) = sin(2 pi x/5) (ink).  Bottom: Delta p = -B ds/dx = -cos(2 pi x/5) (primary
+% for the pressure curve).  Compressions where Delta p is max: x = 2.5, 7.5 (s = 0, falling);
+% rarefactions at x = 0, 5, 10 (s = 0, rising).  Guides mark x = 2.5 and 7.5.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % layers
+  \foreach \i in {0,...,40}{
+    \pgfmathsetmacro\xh{0.25*\i}
+    \pgfmathsetmacro\xd{\xh+0.3*sin(72*\xh)}
+    \draw[cPrim!70,thin line] (\xd,2.55) -- (\xd,3.35);}
+  \node[anchor=west,font=\footnotesize] at (10.3,2.95) {air layers};
+  % displacement
+  \draw[thin line,-smallhead] (0,1.2) -- (10.5,1.2) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,0.55) -- (0,1.95) node[anchor=south west] {displacement $s$};
+  \draw[cInk,curve,domain=0:10,samples=150,smooth] plot (\x,{1.2+0.5*sin(72*\x)});
+  % pressure
+  \draw[thin line,-smallhead] (0,-0.6) -- (10.5,-0.6) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,-1.25) -- (0,0.15) node[anchor=south west,cPrim] {excess pressure $\Delta p$};
+  \draw[cPrim,curve,domain=0:10,samples=150,smooth] plot (\x,{-0.6-0.5*cos(72*\x)});
+  \foreach \x in {2.5,7.5}{\draw[guide] (\x,-1.35) -- (\x,3.45);}
+  \foreach \x in {2.5,7.5}{\node[anchor=south,font=\footnotesize,fill=white,inner sep=1pt] at (\x,3.45) {compression};}
+  \node[anchor=south,font=\footnotesize] at (5,3.45) {rarefaction};
+  \draw[dim] (2.5,-1.6) -- (7.5,-1.6) node[midway,fill=white,inner sep=1.5pt] {$\lambda$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% sup_pulses_cancel: equal and opposite pulses cancel for an instant (Vol V Ch 6, fig:sup-pulses-cancel)
+% y1 = +0.5 g((x - c1)/0.7) moving towards +x; y2 = -0.5 g((x - c2)/0.7) moving towards -x,
+% g(u) = exp(-u^2), c1 = 6 - d, c2 = 6 + d for d = 3, 0, -3.  At d = 0 the string is flat.
+% Velocity of the string at that instant: dy/dt = -v f'(x - vt) - v f'(x + vt) = -2 v f'(x - 6)
+% with f = 0.5 g(./0.7): downward left of x = 6, upward right of it (arrows forest, length
+% proportional to -f'(x-6), scaled 1 cm per unit).
+\begin{tikzpicture}[x=1.1cm,y=1cm,
+    declare function={g(\u)=exp(-(\u)*(\u));
+      ya(\x,\d)=0.5*g((\x-6+\d)/0.7);
+      yb(\x,\d)=-0.5*g((\x-6-\d)/0.7);
+      fp(\u)=-2*\u/(0.7*0.7)*0.5*g(\u/0.7);}]
+  \foreach \d/\r/\lab in {3/0/1, 0/1/2, -3/2/3}{
+    \begin{scope}[yshift=-\r*1.55cm]
+      \draw[guide] (0,0) -- (12,0);
+      \draw[curve,domain=0:12,samples=220] plot (\x,{ya(\x,\d)+yb(\x,\d)});
+      \node[anchor=east] at (-0.15,0.2) {$t_{\lab}$};
+    \end{scope}}
+  \draw[velocity] (2.4,0.75) -- ++(1.0,0) node[anchor=west] {$v$};
+  \draw[velocity] (9.6,-0.75) -- ++(-1.0,0) node[anchor=east] {$v$};
+  % the flat instant: velocities of the string
+  \begin{scope}[yshift=-1.55cm]
+    \foreach \x in {5.2,5.45,5.7,6.3,6.55,6.8}{
+      \pgfmathsetmacro\vy{-fp(\x-6)}
+      \draw[-smallhead,thin line,cFor] (\x,0) -- (\x,\vy);}
+    \node[anchor=north west,align=left,font=\footnotesize] at (7.9,-0.1) {flat, but moving:\\all the energy is kinetic};
+  \end{scope}
+\end{tikzpicture}

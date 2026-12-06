@@ -1,0 +1,51 @@
+% found_closed: flux through a closed surface (Foundations, fig:found-closed)
+% Cross-section of a closed surface: the ellipse x^2/a^2 + y^2/b^2 = 1, a = 1.9, b = 1.3 cm.
+% Its outward normal at (x, y) is along (x/a^2, y/b^2); short ink arrows (dA) mark it
+% wherever a field line crosses.  Field lines in the E-field colour (any vector field).
+% Left: a uniform field (horizontal lines).  Where a line enters, F . dA < 0; where it
+%   leaves, F . dA > 0; every line that enters also leaves, so the net flux is zero.
+% Right: a source S at (-0.45, 0.25) inside.  Twelve radial lines leave it; the crossing
+%   of each with the ellipse solves the quadratic for t in S + t (cos phi, sin phi).
+%   Every line crosses outwards once, so the net flux is positive.
+\begin{tikzpicture}
+  \def\a{1.9}\def\b{1.3}
+  % ------------------------------------------------------------ left
+  \begin{scope}
+    \fill[cMoon!45] (0,0) ellipse[x radius=\a,y radius=\b];
+    \foreach \y in {-0.95,-0.475,0,0.475,0.95} {
+      \draw[E line=0.12,cAcc] (-3.0,\y) -- (3.0,\y);
+      \pgfmathsetmacro\xc{\a*sqrt(1-\y*\y/(\b*\b))}
+      \foreach \sg in {-1,1} {
+        \pgfmathsetmacro\nx{\sg*\xc/(\a*\a)}
+        \pgfmathsetmacro\ny{\y/(\b*\b)}
+        \pgfmathsetmacro\nn{sqrt(\nx*\nx+\ny*\ny)}
+        \draw[-smallhead,construction,cInk] (\sg*\xc,\y) -- ++({0.5*\nx/\nn},{0.5*\ny/\nn});
+      }
+    }
+    \draw[outline,draw=cSteel] (0,0) ellipse[x radius=\a,y radius=\b];
+    \node[anchor=south,font=\footnotesize,align=center,cInk] at (-2.35,1.0) {in:\\ $\vF\cdot d\A<0$};
+    \node[anchor=south,font=\footnotesize,align=center,cInk] at (2.35,1.0) {out:\\ $\vF\cdot d\A>0$};
+    \node[anchor=north] at (0,-1.55) {no source inside: net flux $0$};
+  \end{scope}
+  % ------------------------------------------------------------ right
+  \begin{scope}[xshift=7.2cm]
+    \fill[cMoon!45] (0,0) ellipse[x radius=\a,y radius=\b];
+    \def\sx{-0.45}\def\sy{0.25}
+    \foreach \ph in {0,30,...,330} {
+      \pgfmathsetmacro\c{cos(\ph)}\pgfmathsetmacro\s{sin(\ph)}
+      \pgfmathsetmacro\qa{\c*\c/(\a*\a)+\s*\s/(\b*\b)}
+      \pgfmathsetmacro\qb{\sx*\c/(\a*\a)+\sy*\s/(\b*\b)}
+      \pgfmathsetmacro\qc{\sx*\sx/(\a*\a)+\sy*\sy/(\b*\b)-1}
+      \pgfmathsetmacro\t{(-\qb+sqrt(\qb*\qb-\qa*\qc))/\qa}
+      \pgfmathsetmacro\px{\sx+\t*\c}\pgfmathsetmacro\py{\sy+\t*\s}
+      \draw[E line=0.6,cAcc] (\sx,\sy) -- ++(\ph:{\t+0.6});
+      \pgfmathsetmacro\nx{\px/(\a*\a)}\pgfmathsetmacro\ny{\py/(\b*\b)}
+      \pgfmathsetmacro\nn{sqrt(\nx*\nx+\ny*\ny)}
+      \draw[-smallhead,construction,cInk] (\px,\py) -- ++({0.42*\nx/\nn},{0.42*\ny/\nn});
+    }
+    \draw[outline,draw=cSteel] (0,0) ellipse[x radius=\a,y radius=\b];
+    \node[dot,cAcc,minimum size=4pt] at (\sx,\sy) {};
+    \node[fill=cMoon!45,inner sep=0.5pt] at ($(\sx,\sy)+(195:0.42)$) {$S$};
+    \node[anchor=north] at (0,-1.55) {a source inside: net flux outwards};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% gauss_sphere_graph: E against r for a uniformly charged solid sphere and a thin shell of the same
+% charge Q and radius R (Vol IV Ch 3, fig:gauss-spheregraph).  Units: r in R, E in Q/(4 pi eps0 R^2).
+% Solid sphere: E = r inside (linear), 1/r^2 outside.  Shell: 0 inside, 1/r^2 outside (jump at R).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.6cm, height=5.2cm,
+    xmin=0, xmax=3.3, ymin=0, ymax=1.3,
+    xtick={1,2}, xticklabels={$R$,$2R$},
+    ytick={0.25,1}, yticklabels={$\tfrac14E_R$,$E_R$},
+    xlabel={distance from the centre $r$}, ylabel={field $E$},
+    xlabel style={at={(axis description cs:1,-0.14)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1.02)},anchor=south,rotate=-90}]
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1);
+  \draw[guide] (axis cs:0,1) -- (axis cs:1,1);
+  \draw[guide] (axis cs:2,0) -- (axis cs:2,0.25) -- (axis cs:0,0.25);
+  \addplot[cAcc,domain=0:1,samples=2] {x};
+  \addplot[cAcc,domain=1:3.25] {1/x^2};
+  \addplot[cSteel,thin line,dash pattern=on 4pt off 2pt,domain=0:1,samples=2] {0.012};
+  \addplot[cSteel,thin line,dash pattern=on 4pt off 2pt] coordinates {(1,0.012) (1,1)};
+  \node[dot] at (axis cs:1,1) {};
+  \node[cAcc,anchor=west,align=left] at (axis cs:0.04,0.86) {solid sphere\\ $E\propto r$};
+  \node[cAcc,anchor=west] at (axis cs:1.35,0.75) {$E=\dfrac{Q}{4\pi\varepsilon_0r^2}$ (both)};
+  \node[cSteel,anchor=south,font=\footnotesize] at (axis cs:0.5,0.03) {shell: $E=0$};
+\end{axis}
+\end{tikzpicture}

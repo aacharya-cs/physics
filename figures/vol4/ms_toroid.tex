@@ -1,0 +1,32 @@
+% ms_toroid: Ampere's law for a toroid (Ch 9, fig:ms-toroid)
+% Top view of a toroid: N turns wound on a ring of inner radius a and outer
+% radius b.  Every turn passes up through the hole (current out of the page at
+% the inner edge) and down outside (into the page at the outer edge).  Circles
+% centred on the axis: r < a encloses no current; a < r < b encloses N I (out
+% of the page), so B circulates anticlockwise inside the core; r > b encloses
+% N I - N I = 0.
+\begin{tikzpicture}
+  \def\a{1.05}
+  \def\b{1.75}
+  \fill[cGrey!15,even odd rule] (0,0) circle[radius=\b] (0,0) circle[radius=\a];
+  \draw[outline] (0,0) circle[radius=\a];
+  \draw[outline] (0,0) circle[radius=\b];
+  \foreach \t in {15,45,...,345} {
+    \draw[cPrim,hair line] (\t:\a) -- (\t:\b);
+    \pic[scale=0.75] at (\t:\a-0.16) {out of page};
+    \pic[scale=0.75] at (\t:\b+0.16) {into page};}
+  % Amperian circles
+  \draw[gaussian] (0,0) circle[radius=0.5];
+  \draw[gaussian] (0,0) circle[radius=1.4];
+  \draw[gaussian] (0,0) circle[radius=2.3];
+  % B inside the core
+  \draw[bfield] (-25:1.4) arc[start angle=-25,end angle=12,radius=1.4];
+  \draw[bfield] (155:1.4) arc[start angle=155,end angle=192,radius=1.4];
+  \node[anchor=west,align=left,font=\footnotesize] at (2.6,1.2) {in the core: encloses $NI$,\\ $B=\mu_0NI/(2\pi r)$};
+  \node[anchor=west,align=left,font=\footnotesize] at (2.6,-0.1) {in the hole: encloses $0$};
+  \node[anchor=west,align=left,font=\footnotesize] at (2.6,-1.2) {outside: encloses $NI-NI=0$};
+  \draw[leader] (2.6,1.2) -- (35:1.42);
+  \draw[leader] (2.6,-0.1) -- (-15:0.51);
+  \draw[leader] (2.6,-1.2) -- (-30:2.29);
+  \node[cTeal,anchor=east,inner sep=2pt] at (180:1.2) {$\B$};
+\end{tikzpicture}

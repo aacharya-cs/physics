@@ -1,0 +1,31 @@
+% dop_beatphasor: beats seen with phasors (fig:dop-beatphasor)
+% Two phasors of equal length A turn at omega1 and omega2 = omega1 - Domega.  Drawn in a frame
+% turning with phasor 2 (teal, held horizontal); phasor 1 (primary, tip to tail) then gains on it
+% at the slow rate Domega = 2 pi Df, so the angle between them is 2 pi Df t.  Snapshots at
+% t = 0, T_b/4, T_b/2, 3T_b/4, T_b; the resultant (ink, dashed) has length 2A|cos(pi Df t)|
+% = 2A, 1.41A, 0, 1.41A, 2A.  The grey circle is the path of phasor 1's tip.
+\begin{tikzpicture}
+\def\L{0.9}
+\foreach \i/\ang/\lab in {0/0/{$t=0$},1/90/{$t=T_b/4$},2/180/{$t=T_b/2$},3/270/{$t=3T_b/4$},4/360/{$t=T_b$}}{
+  \begin{scope}[xshift=\i*3.2cm]
+    \draw[guide] (\L,0) circle[radius=\L];
+    \fill[cInk] (0,0) circle[radius=1.1pt];
+    \pgfmathsetmacro{\rx}{\L+\L*cos(\ang)}
+    \pgfmathsetmacro{\ry}{\L*sin(\ang)}
+    \pgfmathsetmacro{\rl}{sqrt(\rx*\rx+\ry*\ry)}
+    \pgfmathsetmacro{\sh}{(abs(\ry)<0.01)*(-0.16)}
+    \ifdim \rl pt > 0.2pt
+      \draw[vector,cInk,resultant] (0,\sh) -- (\rx,\ry+\sh);
+    \fi
+    \draw[vector,cTeal] (0,0) -- (\L,0);
+    \pgfmathsetmacro{\ps}{(abs(\ang-180)<1)*0.14}
+    \draw[vector,cPrim] (\L,\ps) -- ++(\ang:\L);
+    \node[anchor=north] at (\L,-1.0) {\lab};
+  \end{scope}}
+\node[cTeal,anchor=south] at (0.45,0.02) {$A$};
+\node[cPrim,anchor=south] at (1.35,0.02) {$A$};
+\node[cInk,anchor=north] at (0.9,-0.18) {$2A$};
+\node[cPrim,anchor=west] at (3.2+0.9,0.75) {$A$};
+\node[cInk,anchor=south east] at (3.2+0.4,0.5) {$\sqrt2A$};
+\node[cInk,anchor=north,font=\footnotesize,align=center] at (6.4+0.9,-0.12) {sum $=0$};
+\end{tikzpicture}

@@ -1,0 +1,55 @@
+% shm_kinds: periodic versus oscillatory motion (Vol V Ch 1, fig:shm-kinds)
+% (a) A planet on a closed orbit (ellipse, semi-axes 1.5 cm and 1.0 cm) round the Sun at a focus:
+%     the motion repeats every year (periodic) but never reverses through a mean position.
+% (b) A simple pendulum (length 2.0 cm drawn) swinging between +-25 degrees (ghosts at the
+%     extremes); the dashed vertical is the equilibrium position it swings through.
+% (c) A block on a spring on a smooth floor; the dashed line is the equilibrium position, and the
+%     block moves to and fro about it (grey ghosts at +-0.45 cm).
+% Motion arrows are drawn in grey-ink (they show the path, not a vector quantity).
+\begin{tikzpicture}
+  % ------------------------------------------------------------------ (a)
+  \begin{scope}
+    \pgfmathsetmacro\ea{1.5}\pgfmathsetmacro\eb{1.0}\pgfmathsetmacro\ec{sqrt(\ea*\ea-\eb*\eb)}
+    \draw[orbitpath] (0,0) ellipse[x radius=\ea,y radius=\eb];
+    \fill[cSun] (\ec,0) circle[radius=0.17];
+    \node[anchor=north,font=\footnotesize,text=cSteel] at (\ec,-0.18) {Sun};
+    \draw[planet] (-\ea,0) circle[radius=0.1];
+    \draw[-smallhead,thin line,cInk] ({\ea*cos(70)},{\eb*sin(70)}) arc[start angle=70,end angle=115,x radius=\ea,y radius=\eb];
+    \draw[-smallhead,thin line,cInk] ({\ea*cos(200)},{\eb*sin(200)}) arc[start angle=200,end angle=235,x radius=\ea,y radius=\eb];
+    \node[align=center,anchor=north] at (0,-1.45) {(a) periodic,\\ not oscillatory};
+  \end{scope}
+  % ------------------------------------------------------------------ (b)
+  \begin{scope}[xshift=4.6cm,yshift=0.95cm]
+    \path[ground,draw=none] (-1.0,0) rectangle (1.0,0.14);
+    \draw[outline] (-1.0,0) -- (1.0,0);
+    \draw[guide] (0,0) -- (0,-2.35);
+    \foreach \a in {-25,25}{
+      \draw[thin line,cSteel,ghost] (0,0) -- ({-90+\a}:2.0);
+      \pic[ghost] at ({-90+\a}:2.0) {particle};}
+    \draw[thin line,cSteel] (0,0) -- (-77:2.0);
+    \pic at (-77:2.0) {particle};
+    \draw[angle arc] (0,-0.9) arc[start angle=-90,end angle=-77,radius=0.9];
+    \node[anchor=north,inner sep=1pt] at (-83.5:0.92) {$\theta$};
+    \draw[{smallhead}-{smallhead},thin line,cInk] ({2.3*cos(-112)},{2.3*sin(-112)}) arc[start angle=-112,end angle=-68,radius=2.3];
+    \node[align=center,anchor=north] at (0,-2.4) {(b) oscillatory\\ (pendulum)};
+  \end{scope}
+  % ------------------------------------------------------------------ (c)
+  \begin{scope}[xshift=7.4cm,yshift=-0.55cm]
+    \def\spring(#1,#2,#3){%
+      \pgfmathsetmacro\p{((#3)-(#1)-0.3)/7}%
+      \draw[cInk,thin line] (#1,#2) -- ++(0.15,0)
+        plot[domain=0:14*pi,samples=280,smooth,variable=\t]
+          ({#1+0.15+\p*\t/(2*pi)+0.07*(1-cos(\t r))},{#2+0.14*sin(\t r)})
+        -- (#3,#2);}
+    \path[ground,draw=none] (-0.14,0) rectangle (0,0.9);
+    \draw[outline] (0,0) -- (0,0.9);
+    \path[ground,draw=none] (0,-0.12) rectangle (3.6,0);
+    \draw[outline] (0,0) -- (3.6,0);
+    \foreach \d in {-0.45,0.45}{\draw[body,ghost] (1.8+\d,0) rectangle (2.4+\d,0.6);}
+    \spring(0,0.3,1.8)
+    \draw[body] (1.8,0) rectangle (2.4,0.6);
+    \draw[guide] (2.1,-0.3) -- (2.1,1.25);
+    \draw[{smallhead}-{smallhead},thin line,cInk] (1.55,0.95) -- (2.65,0.95);
+    \node[align=center,anchor=north] at (1.8,-0.9) {(c) oscillatory\\ (spring and block)};
+  \end{scope}
+\end{tikzpicture}

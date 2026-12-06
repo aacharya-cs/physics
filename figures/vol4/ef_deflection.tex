@@ -1,0 +1,39 @@
+% ef_deflection: an electron deflected between parallel plates (Vol IV Ch 2, fig:ef-deflection)
+% Plates of length l = 3.0 cm, gap 1.6 cm; upper plate +, so E points down and the force
+% on the electron, -eE, points up.  Entering along the midline at speed v0, the electron
+% follows y = (eE/2 m v0^2) x^2 between the plates (a parabola; drawn with
+% eE/(2 m v0^2) = 0.06 per cm, so y = 0.54 cm at the exit), then a straight line along the
+% exit tangent (slope 2(0.54)/3.0 = 0.36) to the screen D = 4.0 cm beyond, where
+% Y = 0.54 + 0.36 (4.0) = 1.98 cm.  Extended backwards, the straight line meets the
+% midline at x = l/2 = 1.5 cm, the centre of the plates.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[conductor] (0,0.8) rectangle (3.0,0.95);
+  \draw[conductor] (0,-0.95) rectangle (3.0,-0.8);
+  \node[anchor=east] at (0,0.875) {$+$};
+  \node[anchor=east] at (0,-0.875) {$-$};
+  \foreach \x in {0.5,1.25,2.0,2.75} \draw[efield] (\x,0.72) -- (\x,-0.72);
+  \node[cAcc,anchor=west] at (2.78,-0.45) {$\vE$};
+  \draw[guide] (-1.4,0) -- (7.3,0);
+  % path
+  \draw[cPrim,curve] (-1.4,0) -- (0,0);
+  \draw[cPrim,curve,domain=0:3.0,samples=40] plot (\x,{0.06*\x*\x});
+  \draw[cPrim,curve] (3.0,0.54) -- (7.0,1.98);
+  \draw[guide] (1.5,0) -- (3.0,0.54);
+  \fill[cInk] (1.5,0) circle[radius=0.035];
+  % electron and velocity
+  \pic[scale=0.7] at (-1.0,0) {neg charge};
+  \draw[velocity] (-0.85,0) -- (-0.15,0) node[anchor=south,inner sep=2pt] {$\vv_0$};
+  \draw[force] (1.62,0.2) -- ++(0,0.45);
+  \node[knockout,anchor=west,text=cCrim,font=\footnotesize,inner sep=0.6pt] at (1.68,0.5) {$-e\vE$};
+  % screen
+  \draw[outline,fill=cMoon] (7.0,-1.3) rectangle (7.15,2.5);
+  \node[anchor=west,font=\footnotesize] at (7.2,-1.0) {screen};
+  % dimensions
+  \draw[dim] (0,-1.35) -- node[below,text=cSteel] {$\ell/2$} (1.5,-1.35);
+  \draw[dim] (1.5,-1.35) -- node[below,text=cSteel] {$\ell/2$} (3.0,-1.35);
+  \draw[dimtick] (1.5,-1.0) -- (1.5,-1.45);
+  \draw[dim] (3.0,-1.35) -- node[below,text=cSteel] {$D$} (7.0,-1.35);
+  \draw[dim] (7.55,0) -- node[right,text=cSteel] {$Y$} (7.55,1.98);
+  \draw[dimtick] (7.15,1.98) -- (7.65,1.98);
+  \draw[dim] (3.25,0) -- node[right,text=cSteel,inner sep=1pt] {$y_1$} (3.25,0.54);
+\end{tikzpicture}

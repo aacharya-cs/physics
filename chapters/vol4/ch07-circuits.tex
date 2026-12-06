@@ -1,0 +1,1142 @@
+\ncertchapter{7}{Direct-Current Circuits}\chlabel{ch:circuits}
+
+A torch has one cell and one lamp, and \chref{ch:current} is enough to analyse it. A car's wiring loom,
+the charging circuit of a phone, or the network of resistors that sets the volume of an amplifier is
+another matter: many resistors, sometimes several sources, connected in ways that are not obviously
+reducible to one loop. This chapter supplies the method for all of them. It rests on just two principles,
+both already familiar: charge is conserved, and energy is conserved. In a circuit carrying steady currents
+the first says that charge cannot pile up anywhere, and the second says that the potential is a
+single-valued function of position, so that going round any closed loop brings you back to the potential you
+started from. Everything else in the chapter is a consequence.
+
+\begin{motivbox}{What this chapter does}
+It starts with the two simplest ways of connecting resistors, series and parallel, derives their rules from
+the two principles, and uses them, together with symmetry, to reduce networks. It then states the principles in
+their general form, Kirchhoff's rules, which solve any circuit. With these it treats combinations of cells,
+the bridge and potentiometer methods of measurement (which work by \emph{balancing} a circuit so that no current
+flows in one branch), and the error that real meters introduce. It then lets a capacitor (\chref{ch:capacitance})
+into the circuit: the current then changes with time, and the loop rule becomes the first-order equation of
+\chref{ch:toolkit}. It closes with the load that draws the most power from a source. Throughout, the model of a
+cell is that of \chref{ch:current}: an emf $\emf$ in series with an internal resistance $r$; connecting wires have
+negligible resistance unless a problem says otherwise.
+\end{motivbox}
+
+\section{Resistors in Series and in Parallel}\label{sec:series-parallel}
+
+\subsection{Two principles}
+Before any formula, here are the two facts on which all of circuit analysis rests, in the form they take when
+the currents are steady.
+\begin{itemize}
+\item \textbf{Charge is conserved and does not accumulate.} In a steady state the charge in any piece of the
+circuit is constant, so as much charge flows into it per second as flows out. In particular, the current is the
+same at every point of a single unbranched wire, and the currents flowing into a junction add up to the currents
+flowing out.
+\item \textbf{The potential is single-valued.} Every point of the circuit has one definite potential. So the
+potential difference between two points is the same whichever path between them we follow, and the changes of
+potential round any closed loop add up to zero. This is energy conservation for a unit charge carried round the
+loop: what the sources give it, the resistors take (\chref{ch:current}).
+\end{itemize}
+
+\subsection{Series and parallel}
+Two elements are in \emph{series} when the whole of the current through one must pass through the other, with no
+branch between them (Figure~\ref{fig:circ-series}). They are in \emph{parallel} when each is connected across the
+same pair of points, so that they share one potential difference (Figure~\ref{fig:circ-parallel}). The aim is to
+replace a combination by a single \emph{equivalent resistance} that draws the same current from the same
+potential difference.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_series}
+\figcaption{fig:circ-series}{Resistors in series. There is one path, so the same current $I$ passes through each.
+The potential differences $V_1=IR_1$, $V_2=IR_2$, $V_3=IR_3$ add up to the applied $V$.}
+\end{figure}
+
+\begin{derivbox}{Resistors in series}
+In Figure~\ref{fig:circ-series} there is only one path, so by charge conservation the same current $I$ flows through
+$R_1$, $R_2$ and $R_3$. The potential falls by $IR_1$, $IR_2$ and $IR_3$ across them, and since the potential is
+single-valued the total fall from one end of the chain to the other is the sum:
+\[
+V=IR_1+IR_2+IR_3=I(R_1+R_2+R_3).
+\]
+A single resistance $R_s$ drawing the same $I$ from the same $V$ must have $V=IR_s$, so
+$R_s=R_1+R_2+R_3$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_parallel}
+\figcaption{fig:circ-parallel}{Resistors in parallel. Each is connected between the same two rails, P and Q, so
+each has the same potential difference $V$ across it; the branch currents add to the current $I$ drawn from the
+cell.}
+\end{figure}
+
+\begin{derivbox}{Resistors in parallel}
+In Figure~\ref{fig:circ-parallel} each resistor joins the same two points P and Q, so each has the potential
+difference $V=V_P-V_Q$ across it, and carries $I_k=V/R_k$. At the junction P, charge conservation gives
+\[
+I=I_1+I_2+I_3=V\Bigl(\frac1{R_1}+\frac1{R_2}+\frac1{R_3}\Bigr).
+\]
+A single resistance $R_p$ with $I=V/R_p$ therefore has $1/R_p=1/R_1+1/R_2+1/R_3$.
+\end{derivbox}
+
+\begin{keybox}{Series and parallel combinations}
+\[
+R_s=R_1+R_2+\cdots\quad(\text{series: same current}),\qquad
+\frac1{R_p}=\frac1{R_1}+\frac1{R_2}+\cdots\quad(\text{parallel: same voltage}).
+\]
+For two resistors in parallel, $R_p=R_1R_2/(R_1+R_2)$. A series combination is larger than its largest member; a
+parallel combination is smaller than its smallest.
+\end{keybox}
+
+Both rules match intuition: in series the obstacle courses are run one after another; in parallel extra lanes are
+opened side by side. Two consequences are used constantly.
+\begin{itemize}
+\item \textbf{Voltage divider.} Two resistors in series across $V$ share it in proportion to their resistances:
+$V_1=VR_1/(R_1+R_2)$.
+\item \textbf{Current divider.} Two resistors in parallel share a current $I$ in \emph{inverse} proportion:
+$I_1=IR_2/(R_1+R_2)$. More current takes the easier path, but not all of it.
+\end{itemize}
+
+\begin{exbox}{Two lamps in series}\label{ex:circ-lamps-series}
+Lamps rated \SI{60}{W} and \SI{100}{W} at \SI{230}{V} are connected in series across the \SI{230}{V} mains. Which glows
+brighter, and what is the total power? (Treat the filament resistances as fixed at their hot values, an
+approximation discussed below.)
+
+\stepn{1} \textbf{Resistances from the ratings.} $R=V^2/P$ (\chref{ch:current}): $R_{60}=230^2/60=\SI{882}{\ohm}$ and
+$R_{100}=230^2/100=\SI{529}{\ohm}$.
+
+\stepn{2} \textbf{Series: same current.} $I=230/(882+529)=\SI{0.163}{A}$. With the current shared, use $P=I^2R$:
+$P_{60}=0.163^2\times882=\SI{23.4}{W}$, $P_{100}=0.163^2\times529=\SI{14.1}{W}$. The ``\SI{60}{W}'' lamp is now the
+brighter.
+
+\stepn{3} \textbf{Total.} $37.5$\,W, less than either rating, because the combined resistance is larger than either
+alone. In reality the filaments run cooler than at their rated power, so their resistances are lower and the
+current somewhat higher than calculated; the conclusion about which is brighter does not change.
+\ans{the \SI{60}{W} lamp; about \SI{38}{W}}
+\end{exbox}
+
+\begin{trapbox}{``in series'' is about current, not about position}
+Elements drawn one after another on the page are in series only if no branch leaves between them; elements drawn
+side by side are in parallel only if both their ends are joined to the same two points. Before applying either
+rule, trace the wiring: mark every junction, give every point that is joined by bare wire the same letter (it has
+the same potential), and redraw the circuit if necessary.
+\end{trapbox}
+
+\subsection{Reducing a network step by step}
+Many networks that look complicated are just series and parallel groups nested inside one another.
+
+\begin{methodbox}{Reducing a network}
+\begin{enumerate}[itemsep=1pt]
+\item Label the two terminals and every junction. Points joined by a wire of negligible resistance are the same
+      point electrically: give them the same label.
+\item Find a group of resistors that is purely in series (one path, no branch) or purely in parallel (both ends on
+      the same two labelled points). Replace it by its equivalent and redraw.
+\item Repeat until one resistance remains. If at some stage no group is purely series or purely parallel, look for
+      a symmetry, or use Kirchhoff's rules (Section~\ref{sec:kirchhoff}).
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{A network in three steps}\label{ex:circ-reduction}
+Find the resistance between A and B of the network in Figure~\ref{fig:circ-reduction}(a) (values in ohms).
+
+\stepn{1} \textbf{Innermost groups.} The \SI{1}{\ohm} and \SI{2}{\ohm} resistors carry one current with no branch between
+them: in series, \SI{3}{\ohm}. That branch and the \SI{6}{\ohm} resistor both join C to B: in parallel,
+$6\times3/(6+3)=\SI{2}{\ohm}$ (Figure~\ref{fig:circ-reduction}b).
+
+\stepn{2} \textbf{Next level.} The \SI{4}{\ohm} (A to C) and the \SI{2}{\ohm} (C to B) are now in series: \SI{6}{\ohm}.
+
+\stepn{3} \textbf{Last step.} That \SI{6}{\ohm} and the \SI{3}{\ohm} resistor both join A to B: in parallel,
+$6\times3/9=\SI{2}{\ohm}$ (Figure~\ref{fig:circ-reduction}c). As a check, the answer is smaller than the \SI{3}{\ohm}
+resistor that joins A and B directly, as any parallel combination must be. \ans{\SI{2}{\ohm}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_reduction}
+\figcaption{fig:circ-reduction}{Reducing a network (resistances in ohms). (a) The original. (b) The series pair
+$1+2$ and then its parallel partner $6$ are replaced. (c) The remaining series pair and the final parallel pair
+give \SI{2}{\ohm}. At each stage only a group that is purely series or purely parallel is replaced.}
+\end{figure}
+
+\subsection{Symmetry and equipotential points}
+Some networks contain no purely series or purely parallel group at all. Often a symmetry rescues us. If the
+network looks the same after a reflection or rotation that keeps the entry and exit points (or swaps them), then
+points that are swapped by that symmetry must be at the same potential. A resistor joining two such points
+carries no current and can be removed; two such points can equally be joined by a wire, since no current would
+flow in it.
+
+\begin{exbox}{A square with both diagonals}\label{ex:circ-square}
+Six equal resistors $R$ form the sides and both diagonals of a square ABCD (Figure~\ref{fig:circ-symmetry}). Find the
+resistance between opposite corners A and C.
+
+\stepn{1} \textbf{Look for the symmetry.} Reflect the network in the line AC. A and C stay put, B and D change places,
+and the network is unchanged. So the current pattern must be unchanged too, and $V_B=V_D$.
+
+\stepn{2} \textbf{Remove the idle resistor.} The diagonal BD joins two points at the same potential and carries no
+current: remove it. What is left is three paths from A to C in parallel: A--B--C ($2R$), A--D--C ($2R$), and the
+diagonal AC ($R$).
+
+\stepn{3} \textbf{Combine.} $1/R_{AC}=1/(2R)+1/(2R)+1/R=2/R$, so $R_{AC}=R/2$. \ans{$R/2$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_symmetry}
+\figcaption{fig:circ-symmetry}{Six equal resistors (the diagonal AC is drawn round the outside so that it does not cross
+BD). Reflection in the line AC swaps B and D and leaves the network unchanged, so B and D are at the same potential and
+the grey resistor BD carries no current.}
+\end{figure}
+
+\begin{exbox}{An infinite ladder}\label{ex:circ-ladder}
+Find the resistance between A and B of the endless ladder of equal resistors $R$ in Figure~\ref{fig:circ-ladder}.
+
+\stepn{1} \textbf{The self-similarity.} Call the answer $x$. Removing the first rung (one series $R$ and one shunt $R$)
+leaves an endless ladder identical to the original, so the network in the dashed box also has resistance $x$.
+
+\stepn{2} \textbf{Equation.} The whole ladder is the first series $R$ followed by the first shunt $R$ in parallel with
+$x$:
+\[
+x=R+\frac{Rx}{R+x}\quad\Longrightarrow\quad x^2-Rx-R^2=0\quad\Longrightarrow\quad x=\frac{1+\sqrt5}{2}\,R\approx1.618\,R,
+\]
+taking the positive root, since a resistance cannot be negative.
+
+\stepn{3} \textbf{Check.} The answer lies between $R$ (the first series resistor alone, if the rest were a short circuit)
+and $2R$ (if the rest were just the first shunt). A real ladder ends somewhere, but the infinite result is reached quickly: a ladder of one, two, three and four
+rungs (each ending in a shunt) has resistance $2R$, $1.667R$, $1.625R$ and $1.619R$, already within $0.1\%$ of $1.618R$,
+because each extra rung changes the answer by a fast-shrinking amount. \ans{$x=\tfrac12(1+\sqrt5)R$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_ladder}
+\figcaption{fig:circ-ladder}{An endless ladder. The part to the right of the first shunt resistor (dashed box) is again
+an endless ladder, with the same resistance $x$ as the whole. That self-similarity gives a quadratic equation for $x$.}
+\end{figure}
+
+\begin{exbox}{A cube of resistors}\label{ex:circ-cube}
+Twelve equal resistors $R$ form the edges of a cube (Figure~\ref{fig:circ-cube}). Find the resistance between opposite
+corners A and G.
+
+\stepn{1} \textbf{Symmetry at the ends.} The cube can be rotated by a third of a turn about the diagonal AG without
+changing anything. That rotation permutes the three edges at A, so they carry equal currents, $I/3$ each. The same holds
+for the three edges at G.
+
+\stepn{2} \textbf{The middle edges.} Each of the three corners next to A (B, D, E) receives $I/3$ and sends it on along its
+two remaining edges, which are equivalent by the symmetry: $I/6$ each through the six middle edges.
+
+\stepn{3} \textbf{Follow one path.} The potential difference is the same along any path from A to G (the potential is
+single-valued). Along A--E--F--G:
+\[
+V_{AG}=\frac I3R+\frac I6R+\frac I3R=\frac56IR\qquad\Longrightarrow\qquad R_{AG}=\frac56R.
+\]
+\ans{$\tfrac56R$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_cube}
+\figcaption{fig:circ-cube}{A cube of twelve equal resistors. A current $I$ entering at A and leaving at the opposite
+corner G splits equally, by symmetry: $I/3$ in each edge at A and at G, and $I/6$ in each of the six middle edges.}
+\end{figure}
+
+\section{Kirchhoff's Rules}\label{sec:kirchhoff}
+
+Series, parallel and symmetry do not always suffice. A circuit with sources in two different branches, or an
+unbalanced bridge, has no series or parallel group to reduce. For these we use the two principles directly, in the form
+Gustav Kirchhoff gave them in 1845, while still a student.
+
+\begin{keybox}{Kirchhoff's rules}
+\textbf{Junction rule} (charge conservation). At any junction, the sum of the currents flowing in equals the sum of the
+currents flowing out: $\sum I_{\text{in}}=\sum I_{\text{out}}$.
+
+\textbf{Loop rule} (energy conservation). Round any closed loop, the algebraic sum of the changes in potential is zero:
+$\sum\Delta V=0$.
+
+Both hold for steady currents. The loop rule also holds for slowly varying currents as long as no changing magnetic flux
+links the loop; when it does, the induced emf must be included as an extra term (\chref{ch:induction}).
+\end{keybox}
+
+Figure~\ref{fig:circ-rules}(a) illustrates the junction rule. For the loop rule we need to know the sign of each change
+of potential, and the signs are the whole difficulty; Figure~\ref{fig:circ-rules}(b) collects them.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_rules}
+\figcaption{fig:circ-rules}{(a) The junction rule: what flows in flows out. (b) The sign of the change in potential when an
+element is crossed in the direction of the grey arrow. A resistor crossed along its current is a fall, $-IR$; against it,
+a rise. A cell crossed from $-$ to $+$ is a rise, $+\emf$, whatever the current through it.}
+\end{figure}
+
+\begin{methodbox}{Applying Kirchhoff's rules}
+\begin{enumerate}[itemsep=1pt]
+\item Draw the circuit and give each branch (a path between two junctions) a current with an assumed direction. The
+      guess need not be right: a negative answer means the current flows the other way.
+\item Apply the junction rule at all junctions but one (the last gives nothing new). This reduces the number of unknown
+      currents.
+\item Choose enough independent loops (each containing at least one branch not in the previous loops) and traverse each
+      in a chosen direction. Crossing a resistor in the direction of its assumed current: $-IR$; against it: $+IR$.
+      Crossing a source from $-$ to $+$: $+\emf$; from $+$ to $-$: $-\emf$. Set the sum to zero.
+\item Solve the simultaneous equations. Keep the signs of the answers; then check one loop you did not use.
+\end{enumerate}
+\end{methodbox}
+
+A circuit with $j$ junctions and $b$ branches has $b$ unknown currents, $j-1$ independent junction equations and
+$b-(j-1)$ independent loop equations: always exactly enough.
+
+\begin{exbox}{Two sources, three branches}\label{ex:circ-twoloop}
+In Figure~\ref{fig:circ-twoloop}, $\emf_1=\SI{12}{V}$, $\emf_2=\SI{6}{V}$ (both with negligible internal resistance),
+$R_1=\SI{2}{\ohm}$, $R_2=\SI{3}{\ohm}$ and $R_3=\SI{6}{\ohm}$. Find the current in each branch.
+
+\stepn{1} \textbf{Currents and the junction rule.} Assume $I_1$ up through $\emf_1$, $I_2$ up through $\emf_2$, $I_3$ down
+through $R_3$, as drawn. At P: $I_1+I_2=I_3$.
+
+\stepn{2} \textbf{Loop 1} (left, clockwise from Q): up through $\emf_1$ from $-$ to $+$, $+12$; through $R_1$ with $I_1$,
+$-2I_1$; down through $R_3$ with $I_3$, $-6I_3$. So $12-2I_1-6I_3=0$.
+
+\stepn{3} \textbf{Loop 2} (right, clockwise from Q): up through $R_3$ against $I_3$, $+6I_3$; through $R_2$ against
+$I_2$ (which flows up and then left, while we go right and then down), $+3I_2$; down through $\emf_2$ from $+$ to $-$,
+$-6$. So $6I_3+3I_2-6=0$.
+
+\stepn{4} \textbf{Solve.} From loop 1, $I_1=6-3I_3$; from loop 2, $I_2=2-2I_3$. The junction rule gives
+$6-3I_3+2-2I_3=I_3$, so $I_3=\tfrac43$\,A, $I_1=2$\,A and $I_2=-\tfrac23$\,A.
+
+\stepn{5} \textbf{Interpret and check.} $I_2$ is negative: \SI{0.67}{A} flows \emph{down} through the \SI{6}{V} source,
+into its $+$ terminal. The stronger source is charging the weaker one. Check with the outer loop (clockwise from Q):
+$+12-2(2)+3(-\tfrac23)-6=12-4-2-6=0$. Energy: $\emf_1$ supplies $12\times2=\SI{24}{W}$; the resistors take
+$2^2(2)+(\tfrac43)^2(6)+(\tfrac23)^2(3)=8+10.7+1.3=\SI{20}{W}$, and the charged source absorbs $6\times\tfrac23=\SI{4}{W}$.
+\ans{$I_1=\SI{2}{A}$, $I_2=\SI{0.67}{A}$ downwards, $I_3=\SI{1.33}{A}$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_twoloop}
+\figcaption{fig:circ-twoloop}{A circuit that cannot be reduced by series and parallel rules: $\emf_1=\SI{12}{V}$,
+$R_1=\SI{2}{\ohm}$, $R_3=\SI{6}{\ohm}$, $\emf_2=\SI{6}{V}$, $R_2=\SI{3}{\ohm}$. The currents are drawn in assumed
+directions, and loops 1 and 2 are traversed clockwise (grey). The solution shows that $I_2$ actually flows the other way.}
+\end{figure}
+
+\begin{trapbox}{signs in the loop rule}
+The sign of $IR$ depends on whether you cross the resistor along or against the \emph{assumed} current; the sign of
+$\emf$ depends only on which terminal you meet first, never on the current. Fix the assumed directions once, at the
+start, and do not change them when an answer comes out negative: the negative sign is the information.
+\end{trapbox}
+
+Kirchhoff's rules can equally be applied with the potentials of the junctions as the unknowns: choose one junction as the
+zero of potential, write each branch current as (potential difference)$/R$, and apply the junction rule. That is often
+quicker, as Example~\ref{ex:circ-unbalanced} in Section~\ref{sec:wheatstone} shows for an unbalanced bridge.
+
+
+
+\section{Combinations of Cells}\label{sec:cells}
+
+One cell often cannot drive enough current, or its emf is too small. Several are then combined (Figure~\ref{fig:circ-cells}).
+Which combination is best depends on the load.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_cells}
+\figcaption{fig:circ-cells}{Identical cells (emf $\emf$, internal resistance $r$) driving a load $R$. (a) $n$ in series:
+emf $n\emf$, internal resistance $nr$. (b) $m$ in parallel: emf $\emf$, internal resistance $r/m$. (c) $m$ parallel rows of
+$n$ in series: emf $n\emf$, internal resistance $nr/m$.}
+\end{figure}
+
+\begin{derivbox}{Cells in series and in parallel}
+\textbf{Series.} Going through $n$ cells joined $+$ to $-$, the potential rises by $\emf$ and falls by $Ir$ in each: the
+chain is a single cell of emf $n\emf$ and internal resistance $nr$, so $I=n\emf/(R+nr)$. A cell connected the wrong way
+round subtracts its emf but still adds its internal resistance.
+
+\textbf{Parallel.} For two cells $(\emf_1,r_1)$ and $(\emf_2,r_2)$ joined $+$ to $+$, let $V$ be the common terminal
+voltage and $I_1,I_2$ the currents they deliver. Then $V=\emf_1-I_1r_1=\emf_2-I_2r_2$, and the load current is
+\[
+I=I_1+I_2=\frac{\emf_1-V}{r_1}+\frac{\emf_2-V}{r_2}=\Bigl(\frac{\emf_1}{r_1}+\frac{\emf_2}{r_2}\Bigr)-V\Bigl(\frac1{r_1}+\frac1{r_2}\Bigr).
+\]
+Comparing with a single cell, $I=(\emf_{\text{eq}}-V)/r_{\text{eq}}$:
+\[
+\frac1{r_{\text{eq}}}=\frac1{r_1}+\frac1{r_2},\qquad \frac{\emf_{\text{eq}}}{r_{\text{eq}}}=\frac{\emf_1}{r_1}+\frac{\emf_2}{r_2}.
+\]
+For $m$ identical cells, $\emf_{\text{eq}}=\emf$ and $r_{\text{eq}}=r/m$, so $I=\emf/(R+r/m)$.
+
+\textbf{Mixed.} $m$ parallel rows of $n$ in series behave as a single cell of emf $n\emf$ and internal resistance $nr/m$:
+$I=n\emf/(R+nr/m)$.
+\end{derivbox}
+
+Series cells raise the emf but also the internal resistance; parallel cells keep the emf but share the internal
+resistance. So series wins when the load is large ($R\gg r$, the internal resistance hardly matters) and parallel when it
+is small ($R\ll r$, the internal resistance is what limits the current).
+
+\begin{exbox}{The best arrangement of twelve cells}\label{ex:circ-twelve-cells}
+Twelve cells, each of emf \SI{1.5}{V} and internal resistance \SI{0.50}{\ohm}, are to drive the largest possible current
+through a \SI{1.5}{\ohm} resistor. How should they be arranged?
+
+\stepn{1} \textbf{Set up.} With $m$ rows of $n$ cells, $nm=N=12$ and $I=n\emf/(R+nr/m)=N\emf/(mR+Nr/m)$, after
+multiplying top and bottom by $m$.
+
+\stepn{2} \textbf{Optimise.} The numerator is fixed, so make the denominator $mR+Nr/m$ smallest. The product of its two
+terms is $NRr$, a constant, and the sum of two positive numbers with a fixed product is least when they are equal:
+$mR=Nr/m$, that is, $R=nr/m$. \emph{The current is greatest when the internal resistance of the battery equals the external
+resistance.} Here $nr/m=1.5$ with $nm=12$ gives $n=3m$, so $m=2$, $n=6$.
+
+\stepn{3} \textbf{Compare.} Two rows of six: $I=9.0/(1.5+1.5)=\SI{3.0}{A}$. All twelve in series: $18/(1.5+6)=\SI{2.4}{A}$.
+All in parallel: $1.5/(1.5+0.042)=\SI{0.97}{A}$. \ans{two rows of six; \SI{3.0}{A}}
+\end{exbox}
+
+\begin{trapbox}{cells in parallel should match}
+Joining cells of different emf in parallel sets up a current that flows round the pair even with no load connected,
+charging the weaker cell from the stronger and wasting energy in both internal resistances. The parallel formulas above
+are correct, but in practice only matched cells are connected in parallel.
+\end{trapbox}
+
+\section{The Wheatstone Bridge and the Metre Bridge}\label{sec:wheatstone}
+
+Measuring a resistance as $V/I$ with a voltmeter and an ammeter is only as good as the two meters, and, as
+Section~\ref{sec:meters} shows, the meters disturb the circuit. A better method compares the unknown with known
+resistances by adjusting a circuit until the current in one branch is \emph{zero}. A zero is easy to detect with a
+sensitive galvanometer (a current detector, whose working is explained in \chref{ch:magforce}), and at zero the galvanometer's own resistance and calibration do not matter. Such a method is
+called a \emph{null method}. The arrangement is the bridge of Figure~\ref{fig:circ-wheatstone}, invented by Samuel Christie
+and popularised by Charles Wheatstone in 1843.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_wheatstone}
+\figcaption{fig:circ-wheatstone}{The Wheatstone bridge: four arms $R_1$, $R_2$, $R_3$, $R_4$, a galvanometer G across BD and a
+cell across AC, with its $+$ terminal at A. At balance no current flows through G, so the current $I_1$ passes through both $R_1$
+and $R_2$, and $I_2$ through both $R_3$ and $R_4$.}
+\end{figure}
+
+\begin{derivbox}{The balance condition}
+Suppose the arms are adjusted until the galvanometer reads zero. Then no current flows from B to D, so B and D are at the
+same potential, and by the junction rule the current $I_1$ in $R_1$ continues unchanged through $R_2$, and $I_2$ in $R_3$
+through $R_4$. Equal potentials at B and D mean equal potential drops from A:
+\[
+I_1R_1=I_2R_3\qquad\text{and, from B and D to C,}\qquad I_1R_2=I_2R_4 .
+\]
+Dividing the first equation by the second,
+\[
+\frac{R_1}{R_2}=\frac{R_3}{R_4} .
+\]
+\end{derivbox}
+
+Notice what does not appear: neither the emf of the cell nor the resistance of the galvanometer. Balance is a property of
+the four arms alone, and if the cell and galvanometer are interchanged the bridge stays balanced. If three arms are known,
+the fourth follows. The bridge is most sensitive when all four arms are of similar size, because then a small change in
+the unknown produces the largest galvanometer current.
+
+\begin{exbox}{An unbalanced bridge}\label{ex:circ-unbalanced}
+Away from balance the galvanometer current needs Kirchhoff's rules. In the bridge of Figure~\ref{fig:circ-wheatstone}, $R_1=R_2=R_3=\SI{10}{\ohm}$, $R_4=\SI{20}{\ohm}$, the galvanometer has resistance
+\SI{20}{\ohm}, and the cell has emf \SI{6.0}{V} and negligible internal resistance. Find the current through the
+galvanometer.
+
+\stepn{1} \textbf{Unknown potentials.} Take $V_C=0$, so $V_A=\SI{6.0}{V}$. The unknowns are $V_B$ and $V_D$; every branch
+current follows from Ohm's law.
+
+\stepn{2} \textbf{Junction rule at B and at D} (current in $=$ current out):
+\[
+\frac{6-V_B}{10}+\frac{V_D-V_B}{20}=\frac{V_B}{10},\qquad\frac{6-V_D}{10}+\frac{V_B-V_D}{20}=\frac{V_D}{20}.
+\]
+Multiplying by $20$: $12=5V_B-V_D$ and $12=4V_D-V_B$.
+
+\stepn{3} \textbf{Solve.} $V_B=60/19=\SI{3.16}{V}$, $V_D=72/19=\SI{3.79}{V}$. The galvanometer current is
+$(V_D-V_B)/20=\SI{0.032}{A}$ from D to B. Had $R_4$ been \SI{10}{\ohm}, both potentials would be \SI{3}{V} and the current
+zero: the bridge would be balanced, as $R_1/R_2=R_3/R_4$ requires. \ans{\SI{32}{mA} from D to B}
+\end{exbox}
+
+\subsection{The metre bridge}
+In the laboratory form, the \emph{metre bridge} (Figure~\ref{fig:circ-metrebridge}), two arms of the bridge are the two
+parts of a uniform wire one metre long. A sliding contact, the jockey J, divides the wire into lengths $\ell$ and
+$100-\ell$ (in centimetres), whose resistances are in the ratio $\ell:(100-\ell)$ because $R=\rho\ell/A$ with the same
+$\rho$ and $A$. The known resistance $R$ and the unknown $S$ fill the gaps in a thick copper strip, whose own resistance is
+negligible; they take the places of $R_1$ and $R_2$, and the wire's two parts those of $R_3$ and $R_4$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_metrebridge}
+\figcaption{fig:circ-metrebridge}{The metre bridge. The two parts of the uniform wire, AJ and JC, form two arms of a
+Wheatstone bridge; the known $R$ and unknown $S$ form the other two. At the balancing length $\ell$ the galvanometer reads
+zero and $R/S=\ell/(100-\ell)$. Drawn for balance at \SI{40}{cm}.}
+\end{figure}
+
+\begin{keybox}{Metre bridge}
+At balance, with $R$ in the gap on the side of A and the balancing length $\ell$ measured from A,
+\[
+\frac RS=\frac{\ell}{100-\ell}\qquad\Longrightarrow\qquad S=R\,\frac{100-\ell}{\ell}.
+\]
+\end{keybox}
+
+\begin{exbox}{Finding an unknown resistance}\label{ex:circ-metrebridge}
+With a \SI{10.0}{\ohm} resistor in the left gap and an unknown in the right, a metre bridge balances at
+$\ell=\SI{40.0}{cm}$. Find the unknown. Where would the balance point be if the two were interchanged?
+
+\stepn{1} \textbf{Balance.} $S=10.0\times(100-40.0)/40.0=\SI{15.0}{\ohm}$.
+
+\stepn{2} \textbf{Interchanged.} Now $15.0/10.0=\ell'/(100-\ell')$, so $\ell'=\SI{60.0}{cm}$: the balance point moves to
+the mirror position. Taking both readings and averaging is how the end correction (below) is removed in practice.
+\ans{\SI{15.0}{\ohm}; \SI{60.0}{cm}}
+\end{exbox}
+
+\begin{remarkbox}{End corrections and the best balance point}
+The formula assumes the wire's resistance starts exactly at the zero and ends at the \SI{100}{cm} mark. In fact the
+joints between the wire and the copper strips, and any misplacement of the scale, add small extra lengths $\alpha$ and
+$\beta$ at the two ends, so that the true relation is $R/S=(\ell+\alpha)/(100-\ell+\beta)$. Measuring with a known pair of
+resistors finds $\alpha$ and $\beta$; interchanging $R$ and $S$ and averaging largely cancels them. A small error
+$\Delta\ell$ in reading the balance point gives a fractional error in $S$ of
+$\Delta S/S=100\,\Delta\ell/[\ell(100-\ell)]$, smallest when $\ell=\SI{50}{cm}$. So the known resistance is chosen to put the
+balance near the middle of the wire.
+\end{remarkbox}
+
+\begin{trapbox}{tap the jockey, do not slide it}
+Sliding the jockey while pressed scrapes the wire and makes it non-uniform, which destroys the assumption that
+resistance is proportional to length. The jockey is pressed briefly at trial points. For the same reason a steady current
+is passed only while readings are being taken: the current heats the wire and changes its resistance.
+\end{trapbox}
+
+\section{The Potentiometer}\label{sec:potentiometer}
+
+A voltmeter connected across a cell draws a little current, so it reads the terminal voltage $\emf-Ir$, not the emf
+(\chref{ch:current}). To measure the emf itself we need a method that draws \emph{no} current from the cell at the moment
+of measurement. The potentiometer does this by balancing the cell against an adjustable, accurately known potential
+difference (Figure~\ref{fig:circ-potentiometer}).
+
+\scopebox{The potentiometer is not named in the current JEE Main (2027), NEET UG (2026) or JEE Advanced (2026) syllabi. It is
+kept because it is the clearest example of a null method, it is still a standard laboratory instrument, and its analysis is
+pure Kirchhoff's rules, which every syllabus includes.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_potentiometer}
+\figcaption{fig:circ-potentiometer}{The potentiometer. A driver cell $\emf_0$ with key K$_1$ and rheostat Rh passes a steady
+current through the uniform wire AB, so the potential falls uniformly along it. The test cell $\emf$, with its $+$ terminal
+also at A, is connected through a galvanometer to the jockey J. At the balancing length $\ell$ the galvanometer reads zero
+and $\emf$ equals the potential difference across AJ. The resistance box $R$ and key K$_2$ are used only to find the
+internal resistance.}
+\end{figure}
+
+\begin{derivbox}{The potentiometer principle}
+A steady current $I$ from the driver circuit flows through a uniform wire of resistance $\rho/A$ per unit length. Over a
+length $\ell$ from A the potential falls by
+\[
+V_{AJ}=I\,\frac{\rho}{A}\,\ell=k\ell,\qquad k=\frac{I\rho}{A}\quad\text{(the potential gradient, in \si{V/m})}.
+\]
+The test cell is connected with its $+$ terminal to A (where the driver's $+$ terminal is also connected) and its $-$
+terminal through the galvanometer to J. Going from A through the test cell to J, the potential falls by $\emf$ if no
+current flows in it (no $Ir$ drop). Going from A along the wire to J, it falls by $k\ell$. When the galvanometer reads zero,
+J is at the same potential either way, so
+\[
+\emf=k\ell .
+\]
+At that moment the test cell delivers no current, so it is the emf itself, not the terminal voltage, that is measured.
+\end{derivbox}
+
+Two conditions are needed for a balance point to exist: the potential difference across the whole wire must exceed the
+emf being measured (so the driver's emf must be larger), and the positive terminals of the two cells must be connected to
+the same end of the wire. Otherwise the galvanometer deflects the same way at every point. The longer the wire, or the
+smaller the current through it, the smaller $k$, and the more precisely a given emf can be located: a potentiometer
+becomes more sensitive as $k$ is reduced, as long as a balance point still exists.
+
+\begin{keybox}{Uses of the potentiometer}
+\textbf{Comparing emfs.} Balancing two cells in turn, with the driver current unchanged, gives
+$\emf_1/\emf_2=\ell_1/\ell_2$.
+
+\textbf{Internal resistance of a cell.} Balance the cell on open circuit ($\ell_1$), then with a resistance $R$ across it
+($\ell_2$). Then
+\[
+r=R\Bigl(\frac{\ell_1}{\ell_2}-1\Bigr).
+\]
+\end{keybox}
+
+The internal-resistance formula follows from the first use. On open circuit the balance measures $\emf=k\ell_1$. With $R$
+connected across the cell (K$_2$ closed), the cell drives a current $I=\emf/(R+r)$ through $R$, and its terminal voltage
+$V=IR=\emf R/(R+r)$ is what the potentiometer now balances: $V=k\ell_2$. Dividing,
+$\ell_1/\ell_2=\emf/V=(R+r)/R$, which rearranges to $r=R(\ell_1/\ell_2-1)$.
+
+\begin{exbox}{Calibrating a potentiometer}\label{ex:circ-pot-calibrate}
+A potentiometer wire \SI{4.00}{m} long has resistance \SI{8.0}{\ohm}. It is in series with a driver cell of emf \SI{2.0}{V}
+(negligible internal resistance) and a \SI{2.0}{\ohm} resistor. Find the potential gradient, the balancing length for a
+standard cell of emf \SI{1.018}{V}, and the emf of a cell that balances at \SI{3.10}{m}.
+
+\stepn{1} \textbf{Driver current and gradient.} $I=2.0/(8.0+2.0)=\SI{0.20}{A}$; the wire drops $0.20\times8.0=\SI{1.6}{V}$
+over \SI{4.00}{m}, so $k=\SI{0.40}{V/m}$.
+
+\stepn{2} \textbf{Standard cell.} $\ell=\emf/k=1.018/0.40=\SI{2.545}{m}$. Inside the range, so a balance exists.
+
+\stepn{3} \textbf{Unknown cell.} $\emf=k\ell=0.40\times3.10=\SI{1.24}{V}$. (A cell of emf above \SI{1.6}{V} could not be balanced
+with this setting.) \ans{\SI{0.40}{V/m}; \SI{2.55}{m}; \SI{1.24}{V}}
+\end{exbox}
+
+\begin{exbox}{Internal resistance with a potentiometer}\label{ex:circ-pot-internal}
+A cell balances at \SI{60.0}{cm} on open circuit, and at \SI{50.0}{cm} when a \SI{10.0}{\ohm} resistor is connected across it.
+Find its internal resistance.
+
+\stepn{1} \textbf{Use the result.} $r=R(\ell_1/\ell_2-1)=10.0\times(60.0/50.0-1)=\SI{2.0}{\ohm}$.
+
+\stepn{2} \textbf{Sense check.} With $R$ connected, the terminal voltage is $50/60$ of the emf, so $R/(R+r)=5/6$ and
+$r=R/5=\SI{2.0}{\ohm}$. A voltmeter would have had to draw no current to give the same result.
+\ans{\SI{2.0}{\ohm}}
+\end{exbox}
+
+\begin{trapbox}{``draws no current'' means at balance}
+The potentiometer draws no current from the test cell only when it is balanced. Away from balance a current flows through
+the galvanometer, which is why a protective resistance is often put in series with it during the search and removed for
+the final reading. And the driver cell is not idle: it must supply a steady current throughout, and if its emf drifts
+during the experiment, $k$ changes and the comparison is spoiled.
+\end{trapbox}
+
+\section{Ammeters and Voltmeters in a Circuit}\label{sec:meters}
+
+How the moving-coil galvanometer works, and how it is converted into an ammeter or a voltmeter, belongs to
+\chref{ch:magforce}. Here we need only how a meter behaves once it is in a circuit. An \emph{ammeter} measures the current
+through itself, so it is placed \emph{in series} with the element whose current is wanted. A \emph{voltmeter} measures the
+potential difference between its terminals, so it is placed \emph{in parallel} with the element. An \emph{ideal} ammeter
+has zero resistance, so inserting it changes nothing; an ideal voltmeter has infinite resistance, so it draws no current.
+A real ammeter has a small resistance $R_A$, and a real voltmeter a large but finite resistance $R_V$, and both disturb the
+circuit they measure. This disturbance is called \emph{loading}.
+
+\begin{exbox}{A voltmeter that changes what it measures}\label{ex:circ-loading}
+Two \SI{10}{\kilo\ohm} resistors in series are connected across a \SI{12}{V} supply of negligible internal resistance. A
+voltmeter of resistance \SI{10}{\kilo\ohm} is connected across the lower one (Figure~\ref{fig:circ-divider}). What does it
+read, and what was the voltage before it was connected?
+
+\stepn{1} \textbf{Before.} Equal resistors share the \SI{12}{V} equally: \SI{6.0}{V} each.
+
+\stepn{2} \textbf{With the voltmeter.} The meter and the lower resistor are in parallel: $10\times10/20=\SI{5}{\kilo\ohm}$.
+The divider is now \SI{10}{\kilo\ohm} above \SI{5}{\kilo\ohm}, so the reading is $12\times5/15=\SI{4.0}{V}$.
+
+\stepn{3} \textbf{Lesson.} The meter reads a third less than the voltage it was meant to measure, because its resistance is
+no larger than the resistance it is across. A voltmeter is accurate only when $R_V$ is much larger than the resistance across
+which it is connected; a good digital meter has $R_V\approx\SI{10}{\mega\ohm}$. \ans{\SI{4.0}{V}, not \SI{6.0}{V}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_divider}
+\figcaption{fig:circ-divider}{A voltmeter loads a divider. Without it each \SI{10}{\kilo\ohm} resistor has \SI{6}{V} across
+it. A voltmeter of resistance \SI{10}{\kilo\ohm} across the lower one halves that branch's resistance, and it reads
+\SI{4}{V}.}
+\end{figure}
+
+\paragraph{Measuring a resistance with two meters.} To find $R=V/I$ one must decide where the voltmeter goes
+(Figure~\ref{fig:circ-meters}), and either choice makes an error.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_meters}
+\figcaption{fig:circ-meters}{Two ways to measure $R$. (a) The voltmeter reads the true voltage across $R$, but the ammeter
+also counts the voltmeter's current, so $V/I$ is too small. (b) The ammeter reads the true current through $R$, but the
+voltmeter also includes the drop across the ammeter, so $V/I$ is too large.}
+\end{figure}
+
+\begin{itemize}
+\item In (a), the voltmeter is across $R$ alone. Its reading is right, but the ammeter carries the current of both $R$ and
+the voltmeter, so the measured $V/I$ is the parallel combination $RR_V/(R+R_V)$, too small. The error is small when
+$R\ll R_V$.
+\item In (b), the voltmeter is across the ammeter and $R$ together. The ammeter reading is right, but the voltmeter reads
+the drop across both, so $V/I=R+R_A$, too large. The error is small when $R\gg R_A$.
+\end{itemize}
+For example, with $R_A=\SI{1}{\ohm}$ and $R_V=\SI{1000}{\ohm}$, a \SI{100}{\ohm} resistor measures \SI{90.9}{\ohm} in (a) (a
+\SI{9}{\percent} error) and \SI{101}{\ohm} in (b) (\SI{1}{\percent}). In general (a) is better for small resistances and (b)
+for large ones; the two errors are equal near $R=\sqrt{R_AR_V}$, here about \SI{32}{\ohm}.
+
+\begin{trapbox}{an ammeter across a component is a short circuit}
+An ammeter connected in parallel with a component (as a voltmeter would be) offers a near-zero resistance path: almost the
+whole current of the circuit flows through it, which can destroy it. A voltmeter connected in series instead blocks the
+current almost entirely, and reads nearly the full emf of the source.
+\end{trapbox}
+
+\section{RC Circuits}\label{sec:rc}
+
+Until now every current has been steady. Put a capacitor in a circuit and that changes: as charge flows onto the
+capacitor's plates, its voltage rises, opposing the source, and the current falls. Camera flashes, heart pacemakers,
+windscreen-wiper delays and the timing circuits of countless devices rely on how long this takes. Recall from
+\chref{ch:capacitance} that a capacitor of capacitance $C$ holding charge $q$ (that is, $+q$ and $-q$ on its two plates)
+has a potential difference $q/C$ across it.
+
+\scopebox{RC circuits are named in the JEE Advanced (2026) syllabus, but not in the current JEE Main (2027) or NEET UG (2026)
+syllabi. The ``long after switching on'' rule at the end of the section is used in problems at every level.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_rc_circuit}
+\figcaption{fig:circ-rc-circuit}{An RC circuit. With the switch at a, the cell charges the capacitor through $R$; at b, the
+cell is out of the loop and the capacitor discharges through $R$. The current $i$ and charge $q$ change with time.}
+\end{figure}
+
+\subsection{Charging}
+In Figure~\ref{fig:circ-rc-circuit} the capacitor is uncharged and the switch is moved to a at $t=0$. Let $i$ be the
+current and $q$ the charge on the capacitor at time $t$; lower-case letters are used for quantities that change with time.
+
+\begin{derivbox}{Charging a capacitor through a resistor}
+\stepn{1} \textbf{Loop rule.} Going round the loop in the direction of the current: $+\emf$ through the cell, $-iR$ through
+the resistor, $-q/C$ across the capacitor (from its $+$ plate to its $-$ plate):
+\[
+\emf-iR-\frac qC=0 .
+\]
+\stepn{2} \textbf{Current is the rate of charging.} All the charge that flows ends up on the capacitor, so $i=dq/dt$. Then
+\[
+\frac{dq}{dt}=\frac{\emf}{R}-\frac{q}{RC}.
+\]
+\stepn{3} \textbf{Recognise the equation.} This is the ``growth with supply'' equation of Section~\ref{sec:explog}: the
+rate of change of $q$ is a constant supply, $\emf/R$, minus a rate constant, $1/(RC)$, times $q$ itself. Its solution
+starting from $q=0$ rises towards the value at which the two terms balance, (supply)/(rate constant) $=C\emf$, with
+the exponential factor $1-e^{-t/RC}$. Hence
+\begin{equation}\label{eq:circ-charge}
+q=C\emf\bigl(1-e^{-t/RC}\bigr),\qquad i=\frac{dq}{dt}=\frac{\emf}{R}\,e^{-t/RC}.
+\end{equation}
+\stepn{4} \textbf{Check the ends.} At $t=0$: $q=0$, so there is no voltage across the capacitor and $i=\emf/R$, as if the
+capacitor were a plain wire. As $t\to\infty$: $q\to C\emf$, the capacitor's voltage equals $\emf$, and $i\to0$, as if the
+capacitor were a break in the circuit.
+\end{derivbox}
+
+\begin{keybox}{The time constant}
+The product $\tau=RC$ is the \emph{time constant} of the circuit (unit: $\si{\ohm}\times\si{F}=(\si{V/A})(\si{C/V})=\si{s}$).
+While charging, $q=C\emf(1-e^{-t/\tau})$ and $i=(\emf/R)e^{-t/\tau}$; while discharging from $Q_0$, $q=Q_0e^{-t/\tau}$ and
+$|i|=(Q_0/RC)e^{-t/\tau}$. In one time constant the charge reaches $1-1/e=63\%$ of its final value (or falls to $37\%$);
+after $5\tau$ it is within $1\%$ of it.
+\end{keybox}
+
+\subsection{Discharging}
+Now let the capacitor hold a charge $Q_0$ and move the switch to b at $t=0$. The cell is out of the loop, and the
+capacitor drives a current through $R$ the other way round.
+
+\begin{derivbox}{Discharging a capacitor through a resistor}
+Going round the loop in the direction of the current (out of the $+$ plate, through $R$, into the $-$ plate):
+$q/C-iR=0$. Now the current \emph{reduces} the charge, so $i=-dq/dt$, and
+\[
+\frac{dq}{dt}=-\frac{q}{RC}.
+\]
+This is the first-order decay of Section~\ref{sec:explog}, with rate constant $1/RC$: $q=Q_0e^{-t/RC}$, and
+$i=-dq/dt=(Q_0/RC)e^{-t/RC}$. Each time constant reduces the charge by the same factor $e$, and the charge halves in
+$RC\ln2=0.693\,RC$, exactly as a radioactive sample halves in each half-life.
+\end{derivbox}
+
+Figure~\ref{fig:circ-rc-graphs} shows the curves, computed from these closed forms. During charging the current starts at
+its largest value and dies away while the charge climbs; during discharge charge and current fall together.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_rc_graphs}
+\figcaption{fig:circ-rc-graphs}{Charge (plum) and current (blue) in an RC circuit, with time in units of $\tau=RC$. (a) Charging:
+the charge rises to $63\%$ of $C\emf$ in one time constant while the current falls to $37\%$ of $\emf/R$. (b) Discharging: charge
+and current (as fractions of $Q_0$ and of the initial current $i_0=Q_0/RC$) both fall to $37\%$ in each time constant.}
+\end{figure}
+
+\begin{exbox}{A timing circuit}\label{ex:circ-rc-timing}
+A \SI{100}{\micro\farad} capacitor is charged through a \SI{10}{\kilo\ohm} resistor from a \SI{12}{V} supply. Find the time
+constant, the initial current, the final charge, and the time for the capacitor voltage to reach \SI{90}{\percent} of
+\SI{12}{V}.
+
+\stepn{1} \textbf{Time constant.} $\tau=RC=(1.0\times10^4)(1.0\times10^{-4})=\SI{1.0}{s}$.
+
+\stepn{2} \textbf{Start and finish.} $i_0=\emf/R=12/10^4=\SI{1.2}{mA}$; $Q=C\emf=\SI{1.2e-3}{C}$.
+
+\stepn{3} \textbf{90 percent.} $v_C=q/C=\emf(1-e^{-t/\tau})=0.90\,\emf$ requires $e^{-t/\tau}=0.10$, so
+$t=\tau\ln10=\SI{2.3}{s}$. A circuit that switches something when $v_C$ crosses a set level is a timer, and the delay is
+adjusted by changing $R$. \ans{\SI{1.0}{s}; \SI{1.2}{mA}; \SI{1.2}{mC}; \SI{2.3}{s}}
+\end{exbox}
+
+\begin{trapbox}{one time constant does not charge the capacitor}
+A capacitor is \emph{never} fully charged in an ideal RC circuit; it approaches its final charge exponentially. After one time
+constant it has $63\%$, not $100\%$ (and not $50\%$, which takes $0.69\tau$). In practice ``fully charged'' means after about
+five time constants.
+\end{trapbox}
+
+\subsection{Where the energy goes}
+While the capacitor charges, the cell does work and the capacitor stores energy. The two are not equal.
+
+\begin{derivbox}{Energy in charging: half is lost}
+\stepn{1} \textbf{Work by the cell.} The cell moves a total charge $C\emf$ through its emf, so it does work
+$W=\emf\times C\emf=C\emf^2$.
+
+\stepn{2} \textbf{Energy stored.} A capacitor charged to $\emf$ stores $U=\tfrac12C\emf^2$ (\chref{ch:capacitance}).
+
+\stepn{3} \textbf{Heat in the resistor.} Joule heating at the rate $i^2R$, summed over the whole charging:
+\[
+W_R=\int_0^\infty i^2R\,dt=\frac{\emf^2}{R}\int_0^\infty e^{-2t/RC}\,dt=\frac{\emf^2}{R}\cdot\frac{RC}{2}=\tfrac12C\emf^2.
+\]
+So $W=U+W_R$: half the cell's work is stored and half is dissipated, \emph{whatever the value of} $R$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_rc_energy}
+\figcaption{fig:circ-rc-energy}{Energy while a capacitor charges, in units of $C\emf^2$. The cell's work approaches $C\emf^2$; the
+energy stored approaches $\tfrac12C\emf^2$; the rest, also $\tfrac12C\emf^2$, is dissipated in $R$. The heat arrives faster at first,
+when the current is largest.}
+\end{figure}
+
+\begin{remarkbox}{The half-lost paradox}
+This confirms the caution of \chref{ch:capacitance} that the battery does twice the work the capacitor stores, now with the
+heat in $R$ computed directly (Figure~\ref{fig:circ-rc-energy}). What about $R\to0$? The time constant then shrinks to
+zero and the current becomes enormous, and our circuit model breaks down: the wires' inductance (\chref{ch:induction}) can no
+longer be ignored, and the energy that would have been ``lost'' is radiated as electromagnetic waves and dissipated in sparks.
+Half is still lost. The only way to charge a capacitor more efficiently is to raise the source voltage gradually, keeping the
+voltage across $R$ small at every instant (Challenge~\ref{chal:cap-steps} of \chref{ch:capacitance}).
+\end{remarkbox}
+
+\paragraph{Capacitors in DC circuits after a long time.} The end states of the derivation give a useful rule. Long after any
+switch has been closed, every current in a DC circuit has become steady and no current flows through any capacitor: a capacitor
+then acts as a break in its branch, with whatever potential difference the rest of the circuit puts across it.
+
+\begin{exbox}{A capacitor in a steady circuit}\label{ex:circ-steady-cap}
+In Figure~\ref{fig:circ-steady-cap} a \SI{12}{V} cell of negligible internal resistance drives current through \SI{4}{\ohm} and
+\SI{2}{\ohm} resistors in series; a \SI{5}{\micro\farad} capacitor in series with a \SI{10}{\ohm} resistor is connected across the
+\SI{2}{\ohm} resistor. Find the steady charge on the capacitor.
+
+\stepn{1} \textbf{No current in the capacitor branch.} In the steady state the capacitor branch is a break, so the cell's current
+flows only through the \SI{4}{\ohm} and \SI{2}{\ohm} resistors: $I=12/6=\SI{2.0}{A}$.
+
+\stepn{2} \textbf{Voltage across the capacitor.} No current flows in the \SI{10}{\ohm} resistor, so there is no drop across it, and
+the capacitor has the full voltage of the \SI{2}{\ohm} resistor: $2.0\times2=\SI{4.0}{V}$.
+
+\stepn{3} \textbf{Charge.} $q=Cv_C=5\times10^{-6}\times4.0=\SI{20}{\micro\coulomb}$. The \SI{10}{\ohm} resistor only sets how fast that
+charge is reached, through the time constant. \ans{\SI{20}{\micro\coulomb}}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_steady_cap}
+\figcaption{fig:circ-steady-cap}{A capacitor in a DC circuit. Long after switching on, no current flows in the capacitor's branch,
+so there is no drop across the \SI{10}{\ohm} resistor in series with it, and the capacitor has the voltage of the \SI{2}{\ohm}
+resistor, \SI{4}{V}.}
+\end{figure}
+
+\section{Maximum Power Transfer}\label{sec:max-power}
+
+A source of emf $\emf$ and internal resistance $r$ drives a load $R$. Which load takes the most power? A small $R$ draws a
+large current but has little resistance to dissipate it; a large $R$ has plenty of resistance but draws little current. Somewhere
+between, the power must peak. A Challenge Problem of \chref{ch:current} located the peak without calculus; here it
+is derived directly and its cost, the efficiency, is examined.
+
+\begin{derivbox}{The maximum-power condition}
+With $I=\emf/(R+r)$, the power in the load is
+\[
+P=I^2R=\frac{\emf^2R}{(R+r)^2}.
+\]
+Differentiate with respect to $R$ and set the result to zero:
+\[
+\frac{dP}{dR}=\emf^2\,\frac{(R+r)^2-2R(R+r)}{(R+r)^4}=\emf^2\,\frac{r-R}{(R+r)^3}=0\qquad\Longrightarrow\qquad R=r .
+\]
+$dP/dR$ is positive for $R<r$ and negative for $R>r$, so this is a maximum: $P_{\max}=\emf^2/(4r)$.
+\end{derivbox}
+
+\begin{keybox}{Maximum power transfer}
+A source of internal resistance $r$ delivers the greatest power to a load $R$ when $R=r$; then $P_{\max}=\emf^2/(4r)$, and the
+efficiency, the fraction $R/(R+r)$ of the source's power $\emf I$ that reaches the load, is only $50\%$.
+\end{keybox}
+
+Figure~\ref{fig:circ-maxpower} shows both curves. The power peaks at $R=r$, but the efficiency keeps rising beyond it,
+approaching $100\%$ as $R\gg r$. Which one matters depends on the job. Where the signal is weak and every microwatt counts (an
+aerial feeding a receiver, an amplifier driving a loudspeaker), the load is \emph{matched} to the source to get the most power.
+Where the power is large and wasted energy is expensive, as in the mains supply, the load resistance is kept far larger than the
+source's internal resistance, and the system works at high efficiency far from the peak. The result is the same idea as the best
+arrangement of cells in Example~\ref{ex:circ-twelve-cells}, where the current was greatest when the battery's internal resistance
+equalled the load.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_maxpower}
+\figcaption{fig:circ-maxpower}{Power delivered to the load, as a fraction of its maximum $\emf^2/(4r)$, against the load resistance
+(computed from $P=\emf^2R/(R+r)^2$). It peaks at $R=r$, where the efficiency (dashed) is only one half; the efficiency keeps rising as $R$
+grows while the power falls.}
+\end{figure}
+
+\begin{exbox}{Matching a load}\label{ex:circ-maxpower}
+A source has emf \SI{6.0}{V} and internal resistance \SI{2.0}{\ohm}. Find the greatest power it can deliver to a load, and compare
+the power and efficiency with an \SI{8.0}{\ohm} load.
+
+\stepn{1} \textbf{Matched load.} $R=r=\SI{2.0}{\ohm}$: $P_{\max}=6.0^2/(4\times2.0)=\SI{4.5}{W}$, with efficiency $50\%$ (the source
+produces $\emf I=6.0\times1.5=\SI{9.0}{W}$ in all).
+
+\stepn{2} \textbf{Larger load.} $I=6.0/10=\SI{0.60}{A}$, $P=0.60^2\times8.0=\SI{2.9}{W}$, efficiency $8.0/10=80\%$. Less power, but
+much less waste. \ans{\SI{4.5}{W} at \SI{2.0}{\ohm}; \SI{2.9}{W} at $80\%$ efficiency}
+\end{exbox}
+
+\begin{trapbox}{maximum power is not maximum current or maximum efficiency}
+The current is largest at $R=0$ (short circuit), where the load gets no power at all. The efficiency is largest as $R\to\infty$,
+where the load again gets almost nothing. The power peaks in between, at $R=r$. And the condition is about choosing the
+\emph{load} for a given source: for a given load, the power delivered is largest when the source's internal resistance is as small as
+possible, not equal to $R$.
+\end{trapbox}
+
+\section{Summary}\label{sec:summary-circuits}
+
+Every DC circuit is governed by charge conservation (the junction rule) and the single-valuedness of potential (the loop rule).
+Series and parallel rules are special cases; symmetry identifies equipotential points; Kirchhoff's rules solve everything else.
+Null methods measure resistances and emfs without trusting a meter, and real meters disturb what they measure. A capacitor makes
+the current change with time, exponentially, with time constant $RC$.
+
+\begin{itemize}
+\item Series $R_s=\sum R_k$ (same $I$); parallel $1/R_p=\sum1/R_k$ (same $V$). Divider: $V_1=VR_1/(R_1+R_2)$;
+      $I_1=IR_2/(R_1+R_2)$.
+\item Symmetry: points exchanged by a symmetry of the network are at equal potential; a resistor between them carries no current.
+      Ladder $x=\tfrac12(1+\sqrt5)R$; cube $\tfrac56R$ (body diagonal), $\tfrac34R$ (face), $\tfrac7{12}R$ (edge).
+\item Kirchhoff: $\sum I_{\text{in}}=\sum I_{\text{out}}$; $\sum\Delta V=0$ round a loop ($-IR$ along the assumed current, $+\emf$
+      from $-$ to $+$). A negative answer reverses the assumed direction.
+\item Cells: series $n\emf$, $nr$; parallel (identical) $\emf$, $r/m$; general parallel $1/r_{\text{eq}}=\sum1/r_k$,
+      $\emf_{\text{eq}}/r_{\text{eq}}=\sum\emf_k/r_k$; mixed $I=n\emf/(R+nr/m)$, greatest when $R=nr/m$.
+\item Wheatstone balance $R_1/R_2=R_3/R_4$; metre bridge $R/S=\ell/(100-\ell)$, best near $\ell=\SI{50}{cm}$.
+\item Potentiometer: $\emf=k\ell$ at balance (no current drawn); $\emf_1/\emf_2=\ell_1/\ell_2$; $r=R(\ell_1/\ell_2-1)$.
+\item Meters: ammeter in series (ideal $R_A=0$), voltmeter in parallel (ideal $R_V=\infty$); loading errors; (a) $RR_V/(R+R_V)$,
+      (b) $R+R_A$.
+\item RC: $\tau=RC$; charging $q=C\emf(1-e^{-t/\tau})$, $i=(\emf/R)e^{-t/\tau}$; discharging $q=Q_0e^{-t/\tau}$; half the cell's work
+      is dissipated whatever $R$; in the steady state no current flows through a capacitor.
+\item Maximum power to the load at $R=r$: $P_{\max}=\emf^2/(4r)$, efficiency $50\%$.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-circuits}
+
+Ten types follow. Before writing any equation, redraw the circuit with every junction labelled, decide what is shared (current or
+voltage), and look for a symmetry.
+
+\archq{Equivalent resistance by symmetry}
+{``A symmetric network (cube, polygon with diagonals, wheel); find the resistance between two points.''}
+{Use the symmetry to find equal currents or equal potentials, then follow one path and add the drops.}
+{Treating every path as independent and in parallel, or answering for the wrong pair of corners.}
+{Twelve \SI{6.0}{\ohm} resistors form the edges of a cube, and a \SI{10}{V} source of negligible internal resistance is
+connected across two corners at the opposite ends of a body diagonal. The current drawn from the source is:}
+{\SI{2.0}{A}}{\SI{2.2}{A}}{\SI{2.9}{A}}{\SI{0.56}{A}\archans{A}{By symmetry the currents are $I/3$, $I/6$, $I/3$ along any
+three-edge path, so $R_{\text{eq}}=\tfrac56(6.0)=\SI{5.0}{\ohm}$ and $I=10/5.0=\SI{2.0}{A}$. (B) uses the face-diagonal resistance
+$\tfrac34R=\SI{4.5}{\ohm}$ and (C) the single-edge value $\tfrac7{12}R=\SI{3.5}{\ohm}$; (D) adds three edge resistances,
+\SI{18}{\ohm}, as if the path were the only one.}}
+
+\archq{Lamps in series and in parallel}
+{``Lamps of different ratings are connected in series (or parallel) across a supply; which is brighter, what total power?''}
+{Find each resistance from its rating, $R=V^2/P$. In series compare with $P=I^2R$ (larger $R$ brighter); in parallel with $P=V^2/R$.}
+{Assuming the higher-rated lamp is always brighter, or adding the ratings.}
+{Lamps rated \SI{40}{W} and \SI{100}{W} at \SI{220}{V} are connected in series across \SI{220}{V}. Treating their resistances as
+constant, the brighter lamp and the total power are:}
+{the \SI{100}{W} lamp; \SI{140}{W}}{the \SI{40}{W} lamp; \SI{28.6}{W}}{the \SI{100}{W} lamp; \SI{28.6}{W}}{equal; \SI{70}{W}\archans{B}{
+$R_{40}=\SI{1210}{\ohm}$, $R_{100}=\SI{484}{\ohm}$; in series the current is shared and $P=I^2R$ favours the larger resistance, so the
+\SI{40}{W} lamp is brighter; total $220^2/1694=\SI{28.6}{W}$. (A) adds the ratings, which apply only when each lamp has the full
+\SI{220}{V}; (C) has the right total but uses the parallel rule for brightness; (D) averages the ratings.}}
+
+\archq{Two sources in a two-loop circuit}
+{``Sources in different branches; find a branch current.''}
+{Assume branch currents, apply the junction rule once and the loop rule to two loops (or find the one unknown junction potential).}
+{Adding the two emfs as if in series, or forgetting the middle branch.}
+{A \SI{12}{V} source in series with \SI{4}{\ohm} and a \SI{6}{V} source in series with \SI{4}{\ohm} are connected in parallel (positive
+terminals together) across a \SI{4}{\ohm} resistor. The sources have no internal resistance. The current through the \SI{6}{V}
+source is:}
+{\SI{0.75}{A}}{\SI{1.5}{A}}{zero}{\SI{2.25}{A}\archans{C}{With the bottom junction at zero and the top at $V$:
+$(12-V)/4+(6-V)/4=V/4$, so $V=\SI{6}{V}$, exactly the second source's emf, and no current flows through it. (A) is
+$(12-6)/8$, the loop of the two sources with the load ignored; (B) is the load current, $6/4$; (D) is $(12+6)/8$, adding the emfs as if
+in series.}}
+
+\archq{Best grouping of cells}
+{``$N$ identical cells are to give the greatest current in a given load.''}
+{Use $m$ rows of $n$ ($nm=N$) and choose $n,m$ so that the internal resistance $nr/m$ equals the load $R$ (or is as close as whole
+numbers allow).}
+{Putting all cells in series by reflex; that is best only when $R\gg Nr$.}
+{Eighteen cells, each of emf \SI{1.5}{V} and internal resistance \SI{0.50}{\ohm}, drive a \SI{1.0}{\ohm} resistor. The largest
+current obtainable, and the arrangement, are:}
+{\SI{2.7}{A}, all in series}{\SI{1.5}{A}, all in parallel}{\SI{4.2}{A}, two rows of nine}{\SI{4.5}{A}, three rows of six\archans{D}{
+$nr/m=R$ with $nm=18$ gives $n=6$, $m=3$: $I=9.0/(1.0+1.0)=\SI{4.5}{A}$. (A) and (B) are the two extreme arrangements, both worse
+($27/10$ and $1.5/1.03$); (C) is a mixed grouping with $nr/m=2.25\neq R$, close but not best.}}
+
+\archq{Metre bridge}
+{``Known resistance in one gap, unknown in the other, balance at $\ell$; find the unknown.''}
+{$R/S=\ell/(100-\ell)$, with $\ell$ measured from the end next to $R$.}
+{Taking $\ell$ from the wrong end, or using $\ell/100$ instead of $\ell/(100-\ell)$.}
+{A metre bridge with \SI{12}{\ohm} in the left gap balances \SI{30}{cm} from the left end. The resistance in the right gap is:}
+{\SI{28}{\ohm}}{\SI{5.1}{\ohm}}{\SI{40}{\ohm}}{\SI{8.4}{\ohm}\archans{A}{$S=12\times70/30=\SI{28}{\ohm}$. (B) inverts the ratio,
+measuring $\ell$ from the wrong end; (C) uses $100/\ell$ in place of $(100-\ell)/\ell$; (D) uses $(100-\ell)/100$, comparing a part
+of the wire with the whole.}}
+
+\archq{Internal resistance with a potentiometer}
+{``Balance lengths with and without a shunt resistance across the cell.''}
+{$r=R(\ell_1/\ell_2-1)$, with $\ell_1$ the open-circuit balance (the longer one).}
+{Swapping $\ell_1$ and $\ell_2$, or taking $r=R\ell_2/\ell_1$.}
+{A cell balances at \SI{75.0}{cm} on open circuit and at \SI{60.0}{cm} when shunted by \SI{8.0}{\ohm}. Its internal resistance is:}
+{\SI{1.6}{\ohm}}{\SI{2.0}{\ohm}}{\SI{10}{\ohm}}{\SI{6.4}{\ohm}\archans{B}{$r=8.0(75.0/60.0-1)=\SI{2.0}{\ohm}$. (A) is
+$R(1-\ell_2/\ell_1)$, with the lengths swapped; (C) is $R\ell_1/\ell_2$, the total resistance $R+r$; (D) is $R\ell_2/\ell_1$.}}
+
+\archq{Voltmeter loading}
+{``A voltmeter of given resistance is connected across part of a circuit; what does it read?''}
+{Put the voltmeter's resistance in parallel with the part it spans, recompute the circuit, then read the voltage.}
+{Assuming the meter is ideal, or computing the voltage across the wrong part.}
+{Two \SI{10}{\kilo\ohm} resistors in series are across \SI{12}{V}. A voltmeter of resistance \SI{20}{\kilo\ohm} connected across one of
+them reads:}
+{\SI{6.0}{V}}{\SI{3.0}{V}}{\SI{4.8}{V}}{\SI{7.2}{V}\archans{C}{The meter and resistor in parallel make \SI{6.67}{\kilo\ohm}, so the reading
+is $12\times6.67/16.67=\SI{4.8}{V}$. (A) ignores the meter's resistance; (B) halves the ideal reading as if the meter took half; (D) is the
+voltage across the \emph{other} resistor.}}
+
+\archq{Time to reach a fraction}
+{``How long until the charge (or voltage) reaches, or falls to, a given fraction?''}
+{Charging: $1-e^{-t/\tau}=f$ gives $t=-\tau\ln(1-f)$; discharging to $f$: $t=-\tau\ln f$. Half: $t=0.693\tau$.}
+{Taking $t=f\tau$, or using $\tau$ itself for any fraction.}
+{A \SI{5.0}{\micro\farad} capacitor charges through a \SI{2.0}{\mega\ohm} resistor from a battery. The time for its charge to reach half of
+its final value is:}
+{\SI{5.0}{s}}{\SI{10}{s}}{\SI{23}{s}}{\SI{6.9}{s}\archans{D}{$\tau=RC=\SI{10}{s}$, and $1-e^{-t/\tau}=\tfrac12$ gives
+$t=\tau\ln2=\SI{6.9}{s}$. (A) takes half of $\tau$, treating the growth as linear; (B) is one time constant, which gives $63\%$;
+(C) is $\tau\ln10$, the time to $90\%$.}}
+
+\archq{Energy in charging}
+{``A capacitor is charged from a battery through a resistor; how much heat is produced?''}
+{The battery does $Q\emf=C\emf^2$; the capacitor stores $\tfrac12C\emf^2$; the rest, $\tfrac12C\emf^2$, is heat, independent of $R$.}
+{Assuming the heat depends on $R$, or vanishes for a small one.}
+{A capacitor $C$ is charged to the emf $\emf$ of a battery through a resistor $R$. The heat produced in the resistor is:}
+{$\tfrac12C\emf^2$, for any $R$}{$C\emf^2$}{zero if $R$ is very small}{larger for a larger $R$\archans{A}{$\int i^2R\,dt=\tfrac12C\emf^2$
+and $R$ cancels. (B) is the battery's whole work, forgetting the stored energy; (C) and (D) assume the heat depends on $R$, but a small $R$
+gives a large current for a short time and a large $R$ a small current for a long time, with the same total.}}
+
+\archq{Maximum power transfer}
+{``Find the load that takes the most power from a source, and that power.''}
+{$R=r$ and $P_{\max}=\emf^2/(4r)$; the source's total output is then twice that.}
+{Confusing the power in the load with the source's total power, or with the short-circuit product $\emf\times\emf/r$.}
+{A source of emf \SI{9.0}{V} and internal resistance \SI{3.0}{\ohm}. The greatest power it can deliver to an external resistor, and
+the resistor for which this happens, are:}
+{\SI{27}{W} at \SI{0}{\ohm}}{\SI{6.75}{W} at \SI{3.0}{\ohm}}{\SI{13.5}{W} at \SI{3.0}{\ohm}}{\SI{4.3}{W} at
+\SI{12}{\ohm}\archans{B}{$P_{\max}=81/12=\SI{6.75}{W}$ at $R=r$. (A) is $\emf\times(\emf/r)$, the source's output on short circuit,
+all of it dissipated inside; (C) is the source's total output at $R=r$, half of which heats the source; (D) is the power at $80\%$
+efficiency, which is less.}}
+
+\section{Practice Problems}\label{sec:practice-circuits}
+
+The problems run from routine to JEE Advanced. Cells have negligible internal resistance unless stated.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:circ-236} Find the equivalent resistance of \SI{2}{\ohm}, \SI{3}{\ohm} and \SI{6}{\ohm} resistors (a) in series and
+      (b) in parallel.
+\item\label{pp:circ-divider} A current of \SI{6.0}{A} divides between \SI{4.0}{\ohm} and \SI{12}{\ohm} resistors in parallel. Find
+      each current.
+\item\label{pp:circ-four2} Using four \SI{2}{\ohm} resistors, show how to obtain \SI{8}{\ohm}, \SI{0.5}{\ohm}, \SI{2}{\ohm} and
+      \SI{5}{\ohm}.
+\item\label{pp:circ-cube-face} For the cube of Example~\ref{ex:circ-cube}, find the resistance (a) across a face diagonal, and (b)
+      between the two ends of one edge. (Hint for (a): find the plane of symmetry
+      that swaps the two corners. Hint for (b): use the superposition trick of Challenge~\ref{chal:circ-grid}.)
+\item\label{pp:circ-ladder2} An endless ladder has resistance $R$ in each series position and $2R$ in each shunt position. Find its
+      resistance.
+\item\label{pp:circ-two-cells-load} A \SI{12}{V} cell of internal resistance \SI{1.0}{\ohm} and a \SI{6.0}{V} cell of internal
+      resistance \SI{2.0}{\ohm} are connected in parallel (positive terminals together) across a \SI{2.0}{\ohm} resistor. Find the
+      current in each cell and in the resistor.
+\item\label{pp:circ-par-cells} Cells of emf \SI{2.0}{V} (internal resistance \SI{0.50}{\ohm}) and \SI{1.5}{V} (\SI{1.0}{\ohm}) are in
+      parallel. Find the emf and internal resistance of the combination, and the current it drives through \SI{1.0}{\ohm}.
+\item\label{pp:circ-reversed} Ten cells, each of emf \SI{1.5}{V} and internal resistance \SI{0.20}{\ohm}, are connected in series to a
+      \SI{4.0}{\ohm} resistor, but one cell is connected the wrong way round. Find the current.
+\item\label{pp:circ-wheat} In a Wheatstone bridge $R_1=\SI{10}{\ohm}$, $R_2=\SI{20}{\ohm}$ and $R_3=\SI{15}{\ohm}$. Find $R_4$ for balance.
+      Does the answer depend on the cell?
+\item\label{pp:circ-mb} A metre bridge has an unknown $X$ in the left gap and \SI{20}{\ohm} in the right; it balances at \SI{38.0}{cm}.
+      Find $X$, and the balance point when $X$ and the \SI{20}{\ohm} resistor are interchanged.
+\item\label{pp:circ-pot-r} A cell balances at \SI{72.0}{cm} on a potentiometer wire, and at \SI{60.0}{cm} when a \SI{5.0}{\ohm} resistor
+      is connected across it. Find its internal resistance.
+\item\label{pp:circ-pot-range} A potentiometer wire \SI{10}{m} long has resistance \SI{20}{\ohm} and is driven by a \SI{4.0}{V} cell
+      through a rheostat. What rheostat resistance makes the gradient \SI{0.10}{mV/cm}, and what is then the largest emf that can be
+      measured?
+\item\label{pp:circ-two-ways} An ammeter of resistance \SI{0.50}{\ohm} and a voltmeter of resistance \SI{5.0}{\kilo\ohm} are used to measure
+      a \SI{20}{\ohm} resistor. Find the measured value in each arrangement of Figure~\ref{fig:circ-meters}, and say which is better.
+\item\label{pp:circ-rc-charge} A \SI{10}{\micro\farad} capacitor is charged through \SI{100}{\kilo\ohm} from a \SI{9.0}{V} battery. Find
+      the charge and the current \SI{2.0}{s} after the switch is closed.
+\item\label{pp:circ-rc-discharge} The voltage of a discharging \SI{2.0}{\micro\farad} capacitor falls from \SI{100}{V} to \SI{25}{V} in
+      \SI{4.0}{s}. Find the time constant and the resistance.
+\item\label{pp:circ-cap-steady} A \SI{9.0}{V} cell drives current through \SI{3.0}{\ohm} and \SI{6.0}{\ohm} resistors in series. A
+      \SI{2.0}{\micro\farad} capacitor is connected across the \SI{6.0}{\ohm} resistor. Find its steady charge, and the energy it stores.
+\item\label{pp:circ-maxp} A battery of emf \SI{12}{V} and internal resistance \SI{3.0}{\ohm} drives a variable load. Find the greatest power
+      it can deliver, and the power and efficiency with a \SI{6.0}{\ohm} load.
+\item\label{pp:circ-two-R-same-P} Show that a source of emf $\emf$ and internal resistance $r$ delivers the same power to two loads $R_1$
+      and $R_2$ when $R_1R_2=r^2$.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item (a) \SI{11}{\ohm}; (b) $1/R=1/2+1/3+1/6=1$, so \SI{1}{\ohm}.
+\item $I_4=6.0\times12/16=\SI{4.5}{A}$, $I_{12}=\SI{1.5}{A}$.
+\item All in series, \SI{8}{\ohm}; all in parallel, \SI{0.5}{\ohm}; two parallel pairs in series, $1+1=\SI{2}{\ohm}$ (or two series
+      pairs in parallel, $4\parallel4$); two in series plus a parallel pair, $2+2+1=\SI{5}{\ohm}$.
+\item (a) $\tfrac34R$. Let $I$ enter at A and leave at C, the opposite corner of the face ABCD (labels as in
+      Figure~\ref{fig:circ-cube}). Reflection in the plane through B, D, F, H swaps A and C and reverses every potential
+      difference, so B, D, F and H, which lie in that plane, all sit midway between $V_A$ and $V_C$; the edges BF and DH carry no
+      current. Let $i_1$ flow along AB and along AD, and $i_2$ along AE; E splits $i_2$ equally to F and H, which pass $\tfrac12i_2$
+      each on to G, which sends $i_2$ to C. Two paths from A to the midway potential: $i_1R=i_2R+\tfrac12i_2R$, so $i_1=\tfrac32i_2$;
+      and $I=2i_1+i_2=4i_2$. Then $V_{AC}=2\times i_1R=2\times\tfrac38IR=\tfrac34IR$.
+      (b) $\tfrac7{12}R$. Use superposition, as in Challenge~\ref{chal:circ-grid}. First feed $I$ in at A and draw $I/8$ out at every
+      one of the eight corners: by the symmetry about the diagonal through A, each edge at A carries $\tfrac13\times\tfrac78I=\tfrac7{24}I$
+      away from A. Then feed $I/8$ in at every corner and draw $I$ out at B: each edge at B carries $\tfrac7{24}I$ towards B. The sum
+      feeds $I$ in at A and out at B, and the edge AB carries $\tfrac7{24}I+\tfrac7{24}I=\tfrac7{12}I$, so
+      $V_{AB}=\tfrac7{12}IR$.
+\item $x=R+2Rx/(2R+x)$ gives $x^2-Rx-2R^2=0$, so $x=2R$.
+\item With the negative terminals at zero and the top junction at $V$: $(12-V)/1+(6-V)/2=V/2$, so $V=\SI{7.5}{V}$. The \SI{12}{V} cell
+      delivers \SI{4.5}{A}; the resistor carries \SI{3.75}{A}; \SI{0.75}{A} flows \emph{into} the positive terminal of the \SI{6}{V}
+      cell, charging it.
+\item $1/r_{\text{eq}}=2+1$, $r_{\text{eq}}=\SI{0.33}{\ohm}$; $\emf_{\text{eq}}=0.333\times(2.0/0.50+1.5/1.0)=\SI{1.83}{V}$;
+      $I=1.83/1.33=\SI{1.4}{A}$.
+\item Emf $8\times1.5=\SI{12}{V}$ (nine forward, one backward); internal resistance $10\times0.20=\SI{2.0}{\ohm}$; $I=12/6.0=\SI{2.0}{A}$.
+\item $R_4=R_3R_2/R_1=\SI{30}{\ohm}$; no, the balance condition contains only the four arms.
+\item $X=20\times38.0/62.0=\SI{12.3}{\ohm}$; interchanged, the balance is at $100-38.0=\SI{62.0}{cm}$.
+\item $r=5.0(72.0/60.0-1)=\SI{1.0}{\ohm}$.
+\item \SI{0.10}{mV/cm} $=\SI{0.010}{V/m}$, so the wire drops \SI{0.10}{V}, needing $I=0.10/20=\SI{5.0}{mA}$; total resistance
+      $4.0/0.0050=\SI{800}{\ohm}$, rheostat \SI{780}{\ohm}. The largest measurable emf is \SI{0.10}{V}.
+\item (a) $20\times5000/5020=\SI{19.92}{\ohm}$ ($0.4\%$ low); (b) $20.5$\,\si{\ohm} ($2.5\%$ high). Arrangement (a) is better:
+      $\sqrt{R_AR_V}=\SI{50}{\ohm}$ exceeds \SI{20}{\ohm}.
+\item $\tau=\SI{1.0}{s}$; $q=90\times(1-e^{-2})=\SI{78}{\micro\coulomb}$; $i=(9.0/10^5)e^{-2}=\SI{12}{\micro A}$.
+\item $e^{-4.0/\tau}=0.25$, so $\tau=4.0/\ln4=\SI{2.9}{s}$; $R=\tau/C=\SI{1.4}{\mega\ohm}$.
+\item $I=\SI{1.0}{A}$; $v_C=\SI{6.0}{V}$; $q=\SI{12}{\micro\coulomb}$; $U=\tfrac12CV^2=\SI{36}{\micro J}$.
+\item $P_{\max}=144/12=\SI{12}{W}$ at \SI{3.0}{\ohm}. At \SI{6.0}{\ohm}: $I=12/9=\SI{1.33}{A}$, $P=\SI{10.7}{W}$, efficiency $67\%$.
+\item $\emf^2R_1/(R_1+r)^2=\emf^2R_2/(R_2+r)^2$ gives $R_1(R_2+r)^2=R_2(R_1+r)^2$, which reduces to $(R_1-R_2)(R_1R_2-r^2)=0$; for
+      $R_1\neq R_2$, $R_1R_2=r^2$. The two loads sit symmetrically (on a logarithmic scale) on either side of the peak at $R=r$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-circuits}
+
+\begin{challengebox}{An endless grid}\label{chal:circ-grid}
+An endless flat square grid is made of equal resistors $R$ joining each node to its four neighbours. Find the resistance between two
+neighbouring nodes A and B. (Hint: first let a current $I$ enter at A and leave at infinity; then let $I$ enter at infinity and leave
+at B; then add the two.)
+\challengeans{\emph{Step 1.} A current $I$ fed in at A and spreading out to infinity divides equally among the four resistors at A, by
+symmetry: $I/4$ flows from A to B. \emph{Step 2.} A current $I$ drawn out at B from infinity arrives equally through the four resistors
+at B: again $I/4$ flows from A to B. \emph{Step 3.} The circuit equations are linear, so solutions add (superposition). The sum has $I$
+entering at A, $I$ leaving at B and nothing at infinity, which is the situation asked about; and the current in AB is $I/4+I/4=I/2$.
+So $V_{AB}=\tfrac12IR$ and $R_{AB}=R/2$. (Any real grid is finite, but the far edges carry so little current that a square grid only eleven
+nodes on a side, fed at its centre, already gives $R/2$ to within one percent, as a numerical solution confirms.)}
+\end{challengebox}
+
+\begin{challengebox}{Charging with a resistor across the capacitor}
+A cell of emf $\emf$ is connected at $t=0$ to a resistor $R_1$ in series with a capacitor $C$, and a resistor $R_2$ is connected directly
+across the capacitor. Find the charge on the capacitor as a function of time, its final value, and the time constant.
+\challengeans{Let $q$ be the charge, $i_1$ the current through $R_1$ and $i_2=q/(CR_2)$ the current through $R_2$ (it has the capacitor's
+voltage across it). Junction rule: $i_1=dq/dt+i_2$. Loop through the cell, $R_1$ and $C$: $\emf-i_1R_1-q/C=0$. Eliminating $i_1$:
+\[
+\frac{dq}{dt}=\frac{\emf}{R_1}-\frac{q}{C}\Bigl(\frac1{R_1}+\frac1{R_2}\Bigr),
+\]
+again growth with supply: supply $\emf/R_1$, rate constant $(R_1+R_2)/(R_1R_2C)$. So $q=q_\infty(1-e^{-t/\tau})$ with
+$\tau=C\,R_1R_2/(R_1+R_2)$ and $q_\infty=(\text{supply})/(\text{rate constant})=C\emf R_2/(R_1+R_2)$. In words: the capacitor charges towards the voltage of the divider
+$R_1,R_2$, with the time constant set by $C$ and the two resistors in \emph{parallel} (what the capacitor ``sees'' when the cell is
+replaced by a wire). Check: $R_2\to\infty$ gives the simple RC result.}
+\end{challengebox}
+
+\begin{challengebox}{Sharing charge through a resistor}\label{chal:circ-share}
+This returns to the charge sharing of \chref{ch:capacitance} with a resistor in the circuit. A capacitor $C$ charged to $V_0$ is connected through a resistor $R$ to an identical uncharged capacitor. Find (a) the final charge on
+each, (b) the current as a function of time, and (c) the total heat produced. Compare (c) with the loss of stored energy, and comment
+on the role of $R$.
+\challengeans{(a) Charge is conserved and the final voltages are equal, so each ends with $\tfrac12CV_0$. (b) Let $q$ be the charge
+transferred. The voltages are $(CV_0-q)/C$ and $q/C$; loop rule: $(CV_0-q)/C-iR-q/C=0$ with $i=dq/dt$, so
+$dq/dt=V_0/R-2q/(RC)$. This is again growth with supply, with time constant $\tau=RC/2$ (the two capacitors in series), so
+$q=\tfrac12CV_0(1-e^{-2t/RC})$ and $i=(V_0/R)e^{-2t/RC}$. (c) $W_R=\int_0^\infty i^2R\,dt=(V_0^2/R)(RC/4)=\tfrac14CV_0^2$. The stored energy
+falls from $\tfrac12CV_0^2$ to $2\times\tfrac12C(V_0/2)^2=\tfrac14CV_0^2$: the loss, $\tfrac14CV_0^2$, is exactly the heat. Once more $R$
+cancels: it sets how fast the energy is lost, never how much. This is the energy ``missing'' when two capacitors share charge in
+\chref{ch:capacitance}.}
+\end{challengebox}
+
+\section*{Looking Back on Part B}
+\addcontentsline{toc}{section}{Looking Back on Part B}
+
+\textbf{Part B set charges in motion and found that two conservation laws govern every steady circuit.}
+\begin{itemize}
+\item \textbf{Electric current and resistance (\chref{ch:current}).} A battery keeps a conductor out of electrostatic equilibrium,
+so a field exists inside it and charge flows. The free electrons of a metal drift against the field at a fraction of a millimetre per
+second, interrupted by collisions every $10^{-14}$\,s; Newton's second law applied between collisions gives Ohm's law,
+$\vJ=\sigma\vE$, with a resistivity fixed by the density of free electrons and the mean time between their collisions, and explains why metals resist more when hot and semiconductors less. Ohm's law is a property
+of materials, not a law of nature: lamps and diodes break it. A source of emf does non-electric work on the charge; its internal
+resistance makes the terminal voltage $\emf-Ir$; power is $VI$, and in a resistor $I^2R=V^2/R$, which is why power travels at high
+voltage.
+\item \textbf{Direct-current circuits (\chref{ch:circuits}).} Charge conservation (the junction rule) and the single-valued potential
+(the loop rule) give the series and parallel rules, Kirchhoff's method for any network, the best grouping of cells, and the null methods of the bridge and the
+potentiometer, which measure at a balance where no current flows through the detector (or, for the potentiometer, from the
+cell under test). Real meters disturb the circuits they measure, and a source delivers the most power to a load equal to its
+internal resistance. A capacitor in a circuit makes the current decay exponentially with time constant
+$RC$, the first-order equation of the Foundations once more, and charging it through any resistance costs exactly as much energy as it
+stores.
+\end{itemize}
+One thing Part B has only promised: a current deflects a compass needle. Part C begins there. \chref{ch:magforce}
+asks what force a magnetic field exerts on a moving charge and on a wire carrying current, and uses it to build the moving-coil
+galvanometer behind the analogue ammeters and voltmeters of \chref{ch:circuits}; \chref{ch:magsources} then shows that currents are themselves the
+source of magnetic fields.

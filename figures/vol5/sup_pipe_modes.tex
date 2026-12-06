@@ -1,0 +1,45 @@
+% sup_pipe_modes: the first three modes of a closed and an open pipe (Vol V Ch 6, fig:sup-pipe-modes)
+% Pipe length l = 5.6 cm, drawn horizontally; envelopes +-0.32 cm.
+% Closed at x = 0, open at x = l: displacement ~ sin(kx) (primary solid), pressure ~ cos(kx)
+%   (teal dashed), k l = (2n-1) pi/2: displacement node / pressure antinode at the closed end,
+%   displacement antinode / pressure node at the open end.  f = f_1, 3f_1, 5f_1, f_1 = v/4l.
+% Open at both ends: displacement ~ cos(kx), pressure ~ sin(kx), k l = n pi:
+%   displacement antinodes and pressure nodes at both ends.  f = f_1, 2f_1, 3f_1, f_1 = v/2l.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=south] at (2.8,0.75) {closed pipe};
+  \node[anchor=south] at (10.0,0.75) {open pipe};
+  \foreach \n/\m/\lab/\labo in {1/1/{$\ell=\lambda/4$, $f_1=v/4\ell$}/{$\ell=\lambda/2$, $f_1=v/2\ell$},
+                                2/3/{$\ell=3\lambda/4$, $3f_1$}/{$\ell=\lambda$, $2f_1$},
+                                3/5/{$\ell=5\lambda/4$, $5f_1$}/{$\ell=3\lambda/2$, $3f_1$}}{
+    \begin{scope}[yshift=-(\n-1)*1.6cm]
+      % ---- closed pipe
+      \draw[outline] (0,0.42) -- (5.6,0.42);
+      \draw[outline] (0,-0.42) -- (5.6,-0.42);
+      \fill[cRock] (-0.12,-0.42) rectangle (0,0.42);
+      \draw[outline] (0,-0.42) -- (0,0.42);
+      \draw[construction,cPrim,domain=0:5.6,samples=120] plot (\x,{0.32*sin(90*\m*\x/5.6)});
+      \draw[construction,cPrim,domain=0:5.6,samples=120] plot (\x,{-0.32*sin(90*\m*\x/5.6)});
+      \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:5.6,samples=120] plot (\x,{0.32*cos(90*\m*\x/5.6)});
+      \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:5.6,samples=120] plot (\x,{-0.32*cos(90*\m*\x/5.6)});
+      \node[anchor=north,font=\footnotesize] at (2.8,-0.45) {\lab};
+      % ---- open pipe
+      \begin{scope}[xshift=7.2cm]
+        \draw[outline] (0,0.42) -- (5.6,0.42);
+        \draw[outline] (0,-0.42) -- (5.6,-0.42);
+        \draw[construction,cPrim,domain=0:5.6,samples=120] plot (\x,{0.32*cos(180*\n*\x/5.6)});
+        \draw[construction,cPrim,domain=0:5.6,samples=120] plot (\x,{-0.32*cos(180*\n*\x/5.6)});
+        \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:5.6,samples=120] plot (\x,{0.32*sin(180*\n*\x/5.6)});
+        \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt,domain=0:5.6,samples=120] plot (\x,{-0.32*sin(180*\n*\x/5.6)});
+        \node[anchor=north,font=\footnotesize] at (2.8,-0.45) {\labo};
+      \end{scope}
+    \end{scope}}
+  % end conditions marked on the first row (displacement letters)
+  \node[anchor=east,font=\footnotesize,align=right] at (-0.2,0) {N};
+  \node[anchor=west,font=\footnotesize] at (5.65,0) {A};
+  \node[anchor=east,font=\footnotesize] at (7.15,0) {A};
+  \node[anchor=west,font=\footnotesize] at (12.85,0) {A};
+  % key
+  \draw[construction,cPrim] (1.0,-4.45) -- ++(0.6,0) node[anchor=west,text=cInk] {displacement};
+  \draw[thin line,cTeal,dash pattern=on 3pt off 1.5pt] (5.0,-4.45) -- ++(0.6,0) node[anchor=west,text=cInk] {excess pressure};
+  \node[anchor=west,font=\footnotesize] at (9.0,-4.45) {N, A: displacement node, antinode};
+\end{tikzpicture}

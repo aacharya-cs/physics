@@ -1,0 +1,34 @@
+% circ_rules: Kirchhoff's rules (Vol IV Ch 7, fig:circ-rules).
+% (a) Junction: charge does not pile up, so current in = current out: I1 + I2 = I3.
+% (b) Signs for the loop rule, crossing each element in the direction of the grey
+%     arrow (the direction of traversal):
+%     resistor crossed along the current: potential falls, -IR;
+%     resistor crossed against the current: potential rises, +IR;
+%     cell crossed from - to +: potential rises, +E;  from + to -: falls, -E.
+% Battery: battery1 drawn from + to - (non-inverted) or with invert from - to +.
+\begin{tikzpicture}
+  % (a) junction
+  \coordinate (J) at (0,0);
+  \draw[circuit] (-1.4,0) -- (J) -- (1.4,0.0);
+  \draw[circuit] (J) -- (-0.8,-1.2);
+  \node[dot] at (J) {};
+  \draw[current arrow=0.55] (-1.4,0) -- (J); \node[cPrim,anchor=south] at (-0.75,0.05) {$I_1$};
+  \draw[current arrow=0.55] (-0.8,-1.2) -- (J); \node[cPrim,anchor=east] at (-0.62,-0.62) {$I_2$};
+  \draw[current arrow=0.55] (J) -- (1.4,0); \node[cPrim,anchor=south] at (0.75,0.05) {$I_3$};
+  \node[anchor=north,align=center] at (0.1,-1.45) {(a) $I_1+I_2=I_3$};
+  % (b) signs
+  \begin{scope}[xshift=2.6cm]
+    \foreach \x/\lab in {0/{$-IR$},2.3/{$+IR$},4.6/{$+\emf$},6.9/{$-\emf$}} {
+      \draw[-bookhead,thin line,cGrey] (\x,0.75) -- (\x+1.6,0.75);
+      \node[anchor=north] at (\x+0.8,-0.45) {\lab};}
+    \draw[circuit] (0,0) to[R,l=$R$] (1.6,0);
+    \draw[current arrow] (0,0) -- (0.4,0); \node[cPrim,anchor=south] at (0.15,0.05) {$I$};
+    \draw[circuit] (2.3,0) to[R,l=$R$] (3.9,0);
+    \draw[current arrow] (3.9,0) -- (3.5,0); \node[cPrim,anchor=south] at (3.75,0.05) {$I$};
+    \draw[circuit] (4.6,0) to[battery1,invert,l=$\emf$] (6.2,0);
+    \node[anchor=north,font=\footnotesize] at (5.15,-0.02) {$-$}; \node[anchor=north,font=\footnotesize] at (5.65,-0.02) {$+$};
+    \draw[circuit] (6.9,0) to[battery1,l=$\emf$] (8.5,0);
+    \node[anchor=north,font=\footnotesize] at (7.45,-0.02) {$+$}; \node[anchor=north,font=\footnotesize] at (7.95,-0.02) {$-$};
+    \node[anchor=north,align=center] at (4.25,-1.05) {(b) change in potential, crossing in the direction of the grey arrow};
+  \end{scope}
+\end{tikzpicture}

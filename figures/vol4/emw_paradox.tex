@@ -1,0 +1,35 @@
+% emw_paradox: Ampere's law fails for a charging capacitor (Vol IV Ch 13, fig:emw-paradox)
+% A wire carries current I into the left plate of a parallel-plate capacitor (side view).
+% The Amperian loop (dashed circle, seen edge-on as a vertical dashed line round the wire)
+% bounds two surfaces: S1, a flat disc pierced by the wire (current I through it), and S2,
+% a bag that passes between the plates (no conduction current through it, but a changing
+% electric field, drawn as accent arrows between the plates).
+\begin{tikzpicture}
+  % wires
+  \draw[outline] (-3.2,0) -- (-0.32,0);
+  \draw[outline] (0.32,0) -- (2.2,0);
+  \draw[current arrow=0.35] (-3.2,0) -- (-0.32,0);
+  \draw[current arrow=0.6] (0.32,0) -- (2.2,0);
+  \node[cPrim,anchor=south] at (-2.6,0.05) {$I$};
+  \node[cPrim,anchor=south] at (1.6,0.05) {$I$};
+  % plates
+  \fill[conductor] (-0.32,-1.1) rectangle (-0.22,1.1);
+  \fill[conductor] (0.22,-1.1) rectangle (0.32,1.1);
+  \node[anchor=east,inner sep=1pt] at (-0.36,0.55) {$+Q$};
+  \node[anchor=west,inner sep=1pt] at (0.36,0.55) {$-Q$};
+  \foreach \y in {-0.8,-0.4,0.4,0.8}{\draw[efield,-smallhead,thin line] (-0.18,\y) -- (0.18,\y);}
+  % Amperian loop seen in perspective round the wire at x = -1.6
+  \draw[gaussian,construction] (-1.6,0) ellipse[x radius=0.22,y radius=0.75];
+  \node[anchor=east,text=cSteel] at (-1.85,-0.5) {loop};
+  % S1: the flat disc
+  \fill[cTeal!18] (-1.6,0) ellipse[x radius=0.22,y radius=0.75];
+  \node[anchor=south,text=cTeal] at (-1.85,0.8) {$S_1$};
+  % S2: a bag from the loop that encloses the left plate
+  \draw[cPlum,thin line,dash pattern=on 4pt off 2pt]
+     (-1.6,0.75) .. controls (-0.6,1.7) and (0.0,1.4) .. (0.0,0)
+                 .. controls (0.0,-1.4) and (-0.6,-1.7) .. (-1.6,-0.75);
+  \node[anchor=south,text=cPlum] at (-0.95,1.45) {$S_2$};
+  \node[align=left,font=\footnotesize,anchor=west] at (2.4,0.6) {$S_1$: current $I$ crosses};
+  \node[align=left,font=\footnotesize,anchor=west] at (2.4,0.0) {$S_2$: no charge crosses,};
+  \node[align=left,font=\footnotesize,anchor=west] at (2.4,-0.4) {\phantom{$S_2$: }but $\vE$ changes};
+\end{tikzpicture}

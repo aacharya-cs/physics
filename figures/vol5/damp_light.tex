@@ -1,0 +1,22 @@
+% damp_light: lightly damped oscillation inside its exponential envelope (fig:damp-light)
+% x = A0 exp(-b t/2m) cos(omega' t), released at x = A0 with phase zero, drawn with
+% omega0 = 1 and b/2m = 0.08, so omega' = sqrt(1 - 0.0064) = 0.9968 and
+% T' = 2 pi/omega' = 6.30.  Envelope +-A0 exp(-bt/2m) dashed grey.  Successive maxima
+% (one period apart) are in the fixed ratio exp(-b T'/2m) = exp(-0.504) = 0.604.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=11.0cm, height=3.6cm, scale only axis,
+    xmin=0, xmax=40, ymin=-1.15, ymax=1.25, domain=0:38, samples=400,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis description cs:1,0.5)},anchor=north east},
+    ylabel={$x$}, ylabel style={at={(axis description cs:0,1)},anchor=south east,rotate=-90},
+    ytick={1,0.604,-1}, yticklabels={$A_0$,$0.60A_0$,$-A_0$}]
+  \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {exp(-0.08*x)};
+  \addplot[cGrey,thin line,dash pattern=on 4pt off 2pt] {-exp(-0.08*x)};
+  \addplot[cInk] {exp(-0.08*x)*cos(deg(0.9968*x))};
+  \draw[guide] (axis cs:0,0.604) -- (axis cs:6.30,0.604);
+  \draw[dim] (axis cs:0,1.12) -- node[knockout,text=cSteel,font=\footnotesize] {$T'$} (axis cs:6.30,1.12);
+  \draw[dimtick] (axis cs:6.30,0.62) -- (axis cs:6.30,1.15);
+  \node[cSteel,anchor=south west] at (axis cs:13,0.40) {envelope $A_0e^{-\beta t}$};
+  \node[cSteel,anchor=north west] at (axis cs:13,-0.40) {$-A_0e^{-\beta t}$};
+\end{axis}
+\end{tikzpicture}

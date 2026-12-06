@@ -1,0 +1,64 @@
+% found_ring: summing inverse-square contributions from a ring (Foundations, fig:found-ring)
+% Left: a ring of radius R = 1.3 cm (seen obliquely, an ellipse) carrying a source of
+%   total strength Q spread uniformly.  An element dq at the top and its partner dq' at
+%   the bottom each give, at the axial point P (z = 3.2 cm), a contribution c dq / s^2
+%   directed away from the element along the line of length s = sqrt(R^2 + z^2).  Their
+%   components across the axis cancel (dashed); their axial components add, each
+%   (c dq / s^2) cos(beta) with cos(beta) = z / s.
+% Right: the total F = c Q z / (R^2 + z^2)^{3/2}, plotted as F / (cQ/R^2) = u / (1 + u^2)^{3/2}
+%   with u = z / R.  Zero at the centre, largest at u = 1/sqrt 2 (value 2/(3 sqrt 3) = 0.385),
+%   and close to the point-source value 1/u^2 (dashed) for u >> 1.
+\begin{tikzpicture}
+  % ------------------------------------------------------------ left
+  \begin{scope}
+    \def\R{1.3}\def\z{3.2}
+    \pgfmathsetmacro\s{sqrt(\R*\R+\z*\z)}
+    \pgfmathsetmacro\cz{\z/\s}\pgfmathsetmacro\sz{\R/\s}
+    \draw[rotation axis] (-0.6,0) -- (\z+1.7,0);
+    \draw[outline,cSteel] (0,\R) arc[start angle=90,end angle=270,x radius=0.38,y radius=\R];
+    \draw[outline] (0,-\R) arc[start angle=-90,end angle=90,x radius=0.38,y radius=\R];
+    % the two elements
+    \node[dot,cAcc,minimum size=5pt] at (0,\R) {};
+    \node[dot,cAcc,minimum size=5pt] at (0,-\R) {};
+    \node[anchor=south,cAcc] at (0,\R+0.05) {$dq$};
+    \node[anchor=north,cAcc] at (0,-\R-0.05) {$dq'$};
+    % lines to P
+    \draw[thin line,cSteel] (0,\R) -- (\z,0) node[midway,anchor=south west,inner sep=1pt] {$s$};
+    \draw[thin line,cSteel] (0,-\R) -- (\z,0);
+    \draw[dim] (-0.55,0) -- (-0.55,\R) node[midway,anchor=east] {$R$};
+    \draw[dim] (0,-\R-0.55) -- (\z,-\R-0.55) node[midway,anchor=north] {$z$};
+    \draw[dimtick] (\z,0) -- (\z,-\R-0.65);
+    % contributions at P
+    \def\L{1.25}
+    \draw[efield] (\z,0) -- ++({\L*\cz},{-\L*\sz});
+    \draw[efield] (\z,0) -- ++({\L*\cz},{\L*\sz});
+    \draw[component,cAcc] ({\z+\L*\cz},{-\L*\sz}) -- ({\z+\L*\cz},0);
+    \draw[component,cAcc] ({\z+\L*\cz},{\L*\sz}) -- ({\z+\L*\cz},0);
+    \node[cAcc,anchor=north west,inner sep=1pt] at ({\z+\L*\cz},{-\L*\sz}) {from $dq$};
+    \node[cAcc,anchor=south west,inner sep=1pt] at ({\z+\L*\cz},{\L*\sz}) {from $dq'$};
+    \pgfmathsetmacro\bet{atan(\R/\z)}
+    \draw[angle arc] (\z,0) ++(180:0.75) arc[start angle=180,end angle={180-\bet},radius=0.75];
+    \node at ($(\z,0)+({180-\bet/2}:1.0)$) {$\beta$};
+    \node[dot] at (\z,0) {};
+    \node[anchor=north east,inner sep=2pt] at (\z,-0.02) {$P$};
+  \end{scope}
+  % ------------------------------------------------------------ right
+  \begin{scope}[xshift=8.6cm,yshift=-1.75cm]
+  \begin{axis}[bookplot,
+      width=5.6cm, height=3.4cm, scale only axis,
+      xmin=0, xmax=4.2, ymin=0, ymax=0.62,
+      xtick={0.7071,1,2,3,4}, xticklabels={$\tfrac{1}{\sqrt2}$,$1$,$2$,$3$,$4$},
+      ytick={0.3849}, yticklabels={$0.385$},
+      xlabel={$z/R$},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-14pt},
+      ylabel={$F\big/(cQ/R^2)$},
+      ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-8pt}]
+    \draw[guide] (axis cs:0.7071,0) -- (axis cs:0.7071,0.3849) -- (axis cs:0,0.3849);
+    \addplot[cAcc,domain=0:4.1,samples=160] {x/(1+x^2)^1.5};
+    \addplot[cSteel,thin line,dash pattern=on 3pt off 2pt,domain=1.3:4.1] {1/x^2};
+    \node[dot,cAcc] at (axis cs:0.7071,0.3849) {};
+    \node[cSteel,anchor=south west,font=\footnotesize] at (axis cs:1.75,0.33) {$1/u^2$: as if all at the centre};
+    \node[cAcc,anchor=south west,font=\footnotesize] at (axis cs:0.95,0.39) {ring};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

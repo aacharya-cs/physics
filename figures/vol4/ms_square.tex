@@ -1,0 +1,35 @@
+% ms_square: the far field in the plane of a small square loop (Ch 9, fig:ms-square)
+% Square of side a centred at O, current anticlockwise (mu out of the page).
+% P on the x axis at distance r >> a (drawn at r = 3a, not to scale).
+% Side 1 (x = a/2, current +y) is nearest: its field at P is INTO the page
+% (y x x = -z).  Side 3 (x = -a/2, current -y) gives OUT of the page, slightly
+% weaker.  Sides 2 and 4 (y = +-a/2, P beyond their ends) both give OUT of the
+% page.  Net, to lowest order in a/r: -2 + 1 = -1 times mu0 I a^2/(4 pi r^3):
+% B = mu0 mu/(4 pi r^3) opposite to mu.
+\begin{tikzpicture}
+  \def\a{1.5}
+  \coordinate (O) at (0,0);
+  \draw[cInk,construction] (-\a/2,-\a/2) rectangle (\a/2,\a/2);
+  \draw[current arrow=0.5] (\a/2,-\a/2) -- (\a/2,\a/2);
+  \draw[current arrow=0.5] (\a/2,\a/2) -- (-\a/2,\a/2);
+  \draw[current arrow=0.5] (-\a/2,\a/2) -- (-\a/2,-\a/2);
+  \draw[current arrow=0.5] (-\a/2,-\a/2) -- (\a/2,-\a/2);
+  \node[anchor=west,inner sep=2pt] at (\a/2,0.35) {$1$};
+  \node[anchor=south,inner sep=2pt] at (-0.35,\a/2) {$2$};
+  \node[anchor=east,inner sep=2pt] at (-\a/2,0.35) {$3$};
+  \node[anchor=north,inner sep=2pt] at (-0.35,-\a/2) {$4$};
+  \pic at (O) {out of page};
+  \node[anchor=north,inner sep=4pt] at (O) {$\vmu$};
+  \draw[dim] (-\a/2,-\a/2-0.35) -- (\a/2,-\a/2-0.35) node[midway,anchor=north,inner sep=2pt] {$a$};
+  % P
+  \coordinate (P) at (3*\a,0);
+  \draw[guide] (O) -- (P);
+  \node[point mass] at (P) {};
+  \node[anchor=north,inner sep=3pt] at (P) {$P$};
+  \draw[dim] (0,\a/2+0.5) -- (3*\a,\a/2+0.5) node[midway,anchor=south,inner sep=2pt] {$r\gg a$ (not to scale)};
+  \draw[dimtick] (0,0.1) -- (0,\a/2+0.6);
+  \draw[dimtick] (3*\a,0.1) -- (3*\a,\a/2+0.6);
+  % contributions listed at P
+  \node[anchor=west,align=left,font=\footnotesize] at (3*\a+0.3,0)
+    {side 1: into the page\\ side 3: out (weaker)\\ sides 2, 4: out\\[2pt] net: into, $\dfrac{\mu_0\mu}{4\pi r^3}$};
+\end{tikzpicture}

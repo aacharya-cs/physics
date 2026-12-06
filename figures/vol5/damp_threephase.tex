@@ -1,0 +1,31 @@
+% damp_threephase: the force and the displacement below, at and above resonance (fig:damp-threephase)
+% Driving force F = F0 cos(omega_d t) (crimson, scaled to 1) and steady displacement
+% x = a cos(omega_d t - delta) (ink), with Q = 5:
+%   below  r = 0.5:  delta = atan2(0.1, 0.75) = 7.6 deg,  A = 1.32 F0/k  (drawn a = 0.6)
+%   at     r = 1:    delta = 90 deg,                       A = 5 F0/k     (drawn a = 1.0)
+%   above  r = 2:    delta = atan2(0.4,-3) = 172.4 deg,    A = 0.33 F0/k  (drawn a = 0.35)
+% Heights are schematic (each panel has its own scale for x); the phases are exact.
+% Horizontal axis is the phase omega_d t over two cycles.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.55cm},
+    bookplot, width=4.6cm, height=2.4cm, scale only axis,
+    xmin=0, xmax=13.5, ymin=-1.25, ymax=1.45, domain=0:12.566, samples=200,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis description cs:1,0.46)},anchor=north east}]
+  \nextgroupplot[title={\small below resonance, $\omega_d=\tfrac12\omega_0$}]
+    \addplot[cCrim,thin line] {cos(deg(x))};
+    \addplot[cInk] {0.6*cos(deg(x)-7.6)};
+    \node[cCrim,anchor=south west,font=\footnotesize] at (axis cs:0.1,1.0) {$F$};
+    \node[anchor=north,font=\footnotesize] at (axis cs:6.42,0.58) {$x$};
+  \nextgroupplot[title={\small at resonance, $\omega_d=\omega_0$}]
+    \addplot[cCrim,thin line] {cos(deg(x))};
+    \addplot[cInk] {1.0*cos(deg(x)-90)};
+    \node[cCrim,anchor=south west,font=\footnotesize] at (axis cs:0.1,1.0) {$F$};
+    \node[anchor=south,font=\footnotesize] at (axis cs:1.57,1.0) {$x$};
+  \nextgroupplot[title={\small above resonance, $\omega_d=2\omega_0$}]
+    \addplot[cCrim,thin line] {cos(deg(x))};
+    \addplot[cInk] {0.35*cos(deg(x)-172.4)};
+    \node[cCrim,anchor=south west,font=\footnotesize] at (axis cs:0.1,1.0) {$F$};
+    \node[anchor=north,font=\footnotesize] at (axis cs:0.5,-0.4) {$x$};
+\end{groupplot}
+\end{tikzpicture}

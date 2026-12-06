@@ -1,0 +1,1338 @@
+\ncertchapter{2}{Systems Executing Simple Harmonic Motion}\chlabel{ch:shmsystems}
+
+A mechanical watch keeps time with a balance wheel that twists back and forth on a hair-fine spiral spring.
+A grandfather clock keeps time with a swinging pendulum. A car rides over a bump and settles after a gentle
+bounce on its springs; a cork bobs on a pond; the water in a U-shaped pipe sloshes from arm to arm. These
+look like five unrelated machines, yet every one of them repeats its motion at a rate that does not depend on
+how hard it was disturbed, and every one of them traces the sinusoid of \chref{ch:shm}. That chapter
+\emph{described} simple harmonic motion: the displacement $x=A\cos(\omega t+\phi)$, its velocity and
+acceleration, and the defining property $a=-\omega^2x$. It did not say what makes a body move that way, or how
+to predict $\omega$ for a given system. This chapter does both.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+Newton's second law (\chref{ch:newton}) turns the kinematic statement $a=-\omega^2x$ into a statement about
+force: simple harmonic motion happens whenever the net force is proportional to the displacement and opposite
+to it, $F=-kx$. Expanding any potential energy about its minimum (\chref{ch:energy}) shows why such forces are
+everywhere: near a stable equilibrium every smooth system behaves like a mass on a spring. Energy then gives a
+second, often quicker, route to $\omega$. With both routes in hand the chapter works through the systems the
+examinations use: the spring and mass (horizontal, vertical, and with a spring that has mass), the simple
+pendulum (including large swings and accelerating frames, which need the pseudo-forces of \chref{ch:circdyn}),
+the physical and torsional pendulums (which need the rotational dynamics of \chref{ch:rotation}), springs in
+series and in parallel, the liquid in a U-tube, a floating body, and a tunnel through the Earth (which needs
+the shell theorem of \chref{ch:gravitation}). The mathematics is that of the Foundations: the solution of
+$d^2x/dt^2=-\omega^2x$ (Section~\ref{sec:f-shm}), cycle averages (Section~\ref{sec:f-average}) and the
+small-angle and Taylor approximations (Section~\ref{sec:approx}).
+\end{motivbox}
+
+Every system in this chapter is idealised in the same two ways, and each section says where the idealisation
+fails for its own system. First, the restoring force is taken to be exactly proportional to the displacement,
+which is true only for small displacements. Second, there is no friction, air drag or other loss, so the
+oscillation never dies away. \chref{ch:damped} removes the second idealisation.
+
+\section{From Acceleration to Force: the Restoring-Force Law}\label{sec:shm-force}
+
+\chref{ch:shm} defined simple harmonic motion by its acceleration, $a=-\omega^2x$: the acceleration is
+proportional to the displacement from a fixed point and always directed back towards it. Acceleration is the
+effect; force is the cause. To predict which systems oscillate, and how fast, we need the force.
+
+\subsection{The force law}
+
+Multiply the defining equation by the mass $m$ of the oscillating body. Newton's second law, $F=ma$, gives the
+net force on it:
+\[
+F=ma=-m\omega^2x .
+\]
+The product $m\omega^2$ is a positive constant for a given oscillator. Call it $k$. Then the net force is
+\[
+F=-kx,\qquad k=m\omega^2 .
+\]
+The argument also runs backwards, and that is the direction that matters in practice. If the net force on a
+body is $F=-kx$ with $k$ a positive constant, then $m\,d^2x/dt^2=-kx$, that is,
+\[
+\frac{d^2x}{dt^2}=-\frac km\,x ,
+\]
+which is the equation solved in the Foundations (Section~\ref{sec:f-shm}): its only solutions are the sinusoids
+$x=A\cos(\omega t+\phi)$ of Equation~\eqref{eq:shm-x}, with $\omega^2=k/m$.
+
+\begin{defbox}{Linear restoring force; force constant}
+A force on a body is a \textbf{linear restoring force} if it is proportional to the body's displacement $x$ from
+an equilibrium position and directed back towards that position:
+\[
+F=-kx ,
+\]
+where the \textbf{force constant} $k$ (unit \si{N/m}) is positive. A body acted on by a net linear restoring
+force, and no other unbalanced force, executes simple harmonic motion about the equilibrium position. For a
+spring, $k$ is the spring constant of Hooke's law (\chref{ch:connected}); for other systems it is an
+\emph{effective} force constant built from whatever supplies the restoring force (gravity, buoyancy, a twisted
+wire).
+\end{defbox}
+
+\begin{keybox}{The spring--mass oscillator}
+A body of mass $m$ acted on by a net force $-kx$ oscillates with
+\[
+\omega=\sqrt{\frac km},\qquad T=2\pi\sqrt{\frac mk},\qquad f=\frac1{2\pi}\sqrt{\frac km},
+\]
+where $T$ is the period and $f$ the frequency (NCERT writes $\nu$). The period depends only on the ratio $m/k$:
+not on the amplitude, and not on how the motion was started.
+\end{keybox}
+
+\inwords{A stiffer spring (larger $k$) pulls back harder at every displacement, so the body turns round sooner:
+the oscillation is faster. A heavier body (larger $m$) responds more sluggishly to the same pull: the oscillation
+is slower. Doubling the amplitude doubles the restoring force at every corresponding point, which doubles the
+acceleration and lets the body cover twice the distance in the same time; that is why the period does not
+depend on the amplitude.}
+
+Figure~\ref{fig:sys-restoring} shows the force law at three moments of the motion. Look at the directions: the
+displacement $x$ and the force are always opposite, and the force is largest where the body is farthest from
+equilibrium and momentarily at rest.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_restoring}
+\figcaption{fig:sys-restoring}{A block on a spring on a frictionless table at $x=-A$, $0$ and $+A$. The spring
+force (crimson, drawn to scale) always points back towards the equilibrium position and grows in proportion to
+the displacement. That proportionality, not merely the existence of a restoring force, is what makes the motion
+simple harmonic.}
+\end{figure}
+
+\begin{exbox}{Spring--mass period}\label{ex:sys-springmass}
+A \SI{200}{g} block on a spring of force constant \SI{80}{N/m} oscillates on a frictionless table. Find
+$\omega$, $T$ and $f$. By what factor must the mass change to halve the period?
+
+\emph{Angular frequency.} With $m=\SI{0.200}{kg}$, $\omega=\sqrt{k/m}=\sqrt{80/0.200}=\sqrt{400}=\SI{20}{rad/s}$.
+
+\emph{Period and frequency.} $T=2\pi/\omega=2\pi/20=\SI{0.314}{s}$ and $f=1/T=\SI{3.18}{Hz}$.
+
+\emph{Halving the period.} $T\propto\sqrt m$, so halving $T$ needs a quarter of the mass, \SI{50}{g}. Doubling
+the spring constant would only shorten the period by a factor $\sqrt2$.
+\ans{\SI{20}{rad/s}, \SI{0.314}{s}, \SI{3.18}{Hz}; a quarter of the mass}
+\end{exbox}
+
+\subsection{Why almost every equilibrium gives SHM}
+
+Springs are not the only things that pull back in proportion to displacement. \chref{ch:shm} derived why
+(Section~\ref{sec:shm-def}): near a stable equilibrium $x_0$ the force graph is close to its tangent line, so \emph{any}
+system displaced slightly feels a linear restoring force, with $\omega$ given by Equation~\eqref{eq:shm-keff},
+\[
+k_{\text{eff}}=U''(x_0)=\left.\frac{d^2U}{dx^2}\right|_{\text{equilibrium}},\qquad \omega=\sqrt{\frac{U''(x_0)}{m}} ,
+\]
+provided $U''(x_0)>0$, which is the condition for the equilibrium to be a minimum of the potential energy, that is, stable. In
+the language of energy, which this chapter uses throughout, the same statement reads
+$U(x)\approx U(x_0)+\tfrac12U''(x_0)(x-x_0)^2$, or, measuring the displacement from the equilibrium as
+Figure~\ref{fig:sys-well} does, $U\approx U(0)+\tfrac12U''(0)\,x^2$: close to its floor every smooth valley is a parabola, the
+potential energy of a spring. What this chapter adds is the first term that approximation leaves out. The Taylor expansion of the Foundations
+(Section~\ref{sec:approx}) continues with $\tfrac16U'''(x_0)(x-x_0)^3$, a term odd in the displacement, so it makes the valley
+lopsided: steeper on one side than the other. It is negligible beside the quadratic term only while $|x-x_0|$ is small compared
+with $3U''/|U'''|$, and that sets the size of a ``small'' oscillation for each system.
+
+Figure~\ref{fig:sys-well} shows the idea on a realistic well, the energy of a diatomic molecule against the
+stretch of its bond. Near the bottom the curve and its parabola are indistinguishable, and a molecule with a
+little vibrational energy oscillates almost symmetrically between its turning points: SHM. With more energy the
+turning points become lopsided, because the real well is softer on the stretched side, and the motion is a
+periodic oscillation that is no longer simple harmonic.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_well}
+\figcaption{fig:sys-well}{A real potential well (solid; the Morse model of a molecular bond) and the parabola
+with the same curvature at the minimum (dashed). At small energy the motion is confined to the region where the
+two agree, and the turning points are nearly symmetric: the motion is simple harmonic. At large energy the
+turning points are lopsided and the period starts to depend on the amplitude.}
+\end{figure}
+
+\begin{exbox}{Small oscillations of a molecule}\label{ex:sys-molecule}
+The potential energy of an atom of mass $m$ at distance $x$ from a fixed partner is modelled as
+$U(x)=a/x^2-b/x$, with $a$ and $b$ positive constants. Find the equilibrium separation and the angular frequency
+of small oscillations about it.
+
+\emph{Equilibrium.} $U'(x)=-2a/x^3+b/x^2=0$ gives $x_0=2a/b$.
+
+\emph{Curvature.} $U''(x)=6a/x^4-2b/x^3$. At $x_0$, using $1/x_0=b/2a$,
+\[
+U''(x_0)=6a\frac{b^4}{16a^4}-2b\frac{b^3}{8a^3}=\frac{b^4}{a^3}\left(\frac38-\frac14\right)=\frac{b^4}{8a^3}>0 ,
+\]
+so the equilibrium is stable.
+
+\emph{Frequency.} $\omega=\sqrt{U''(x_0)/m}=\sqrt{b^4/(8a^3m)}$. \emph{Check the dimensions:} $a/x^2$ and
+$b/x$ are energies, so $a$ has units \si{J.m^2} and $b$ units \si{J.m}; then $b^4/(a^3m)$ has units
+$\si{J^4.m^4}/(\si{J^3.m^6.kg})=\si{J/(kg.m^2)}=\si{s^{-2}}$, as an $\omega^2$ must.
+\ans{$x_0=2a/b$, $\omega=\sqrt{b^4/(8a^3m)}$}
+\end{exbox}
+
+\textbf{Where the linear law stops working.} The approximation drops the cubic and higher terms of $U$, so it
+holds only while they are small beside the quadratic term. Beyond that the oscillation is \emph{anharmonic}:
+still periodic, but no longer sinusoidal, and its period depends on its amplitude. A spring stretched past its
+elastic limit (\chref{ch:solids}) and a pendulum swung through a wide arc (Section~\ref{sec:pendulum}) are the
+two cases met in this chapter. There is also a case where the approximation fails at every amplitude: if
+$U''(0)=0$, as for $U=c\,x^4$, the restoring force is not proportional to $x$ even for tiny displacements, and
+the motion is never simple harmonic.
+
+\begin{remarkbox}{How the period scales for a power-law well}
+Suppose $U=c\,|x|^n$ for some power $n$. The only quantities the period can depend on are $m$, $c$ and the
+amplitude $A$. Energy conservation at a turning point and at the centre gives a typical speed $v$ with
+$mv^2\sim cA^n$; the time to cross is $T\sim A/v\sim A\sqrt{m/(cA^n)}$, so
+\[
+T\propto A^{\,1-n/2}.
+\]
+For $n=2$ (the spring) the amplitude drops out, which is the special property of SHM. For $n=4$, $T\propto1/A$:
+large swings are faster. For $n=3$, $T\propto A^{-1/2}$. For $n=1$ (a ball bouncing on a floor, with
+$U=mg|x|$), $T\propto\sqrt A$. Only the parabolic well is isochronous.
+\end{remarkbox}
+
+\begin{trapbox}{One timing does not prove simple harmonic motion}
+\chref{ch:shm} warned that an oscillation need not be simple harmonic. The scaling above turns that warning into a
+test that can be done with a stopwatch: an anharmonic oscillator (a ball bouncing on a floor, a body in a $U\propto x^4$
+well, a pendulum swung through a right angle) has a period that changes with the amplitude. A single measured period
+therefore says nothing about whether the motion is simple harmonic, and a force constant worked out from it as
+$k=4\pi^2m/T^2$ is meaningless unless the period is the same at two different amplitudes. The test is the force law
+$F=-kx$ (or $U=\tfrac12kx^2$), not the back-and-forth look of the motion.
+\end{trapbox}
+
+\subsection{The vertical spring}
+
+Hang a block of mass $m$ from a vertical spring and the spring stretches until it holds the block up. Now there
+are two forces, the spring force and the weight, and a common first worry is that gravity must change the
+period. It does not, and the reason is worth seeing once.
+
+\begin{derivbox}{Gravity shifts the equilibrium, not the period}
+\stepn{1} \textbf{The new equilibrium.} At rest the spring is stretched by $x_0$ and pulls up with $kx_0$, which
+balances the weight (Figure~\ref{fig:sys-vertical}, b):
+\[
+kx_0=mg,\qquad x_0=\frac{mg}{k}.
+\]
+\stepn{2} \textbf{Displace from the new equilibrium.} Pull the block a further distance $y$ down (taking down as
+positive). The spring is now stretched by $x_0+y$ and pulls up with $k(x_0+y)$; the weight still pulls down with
+$mg$ (Figure~\ref{fig:sys-vertical}, c). The net downward force is
+\[
+F=mg-k(x_0+y)=mg-mg-ky=-ky .
+\]
+\stepn{3} \textbf{Read off $\omega$.} The constant weight is cancelled exactly by the constant part $kx_0$ of the
+spring force, leaving a linear restoring force with the same $k$. So
+\[
+\omega=\sqrt{\frac km},\qquad T=2\pi\sqrt{\frac mk}=2\pi\sqrt{\frac{x_0}{g}},
+\]
+the last form using $m/k=x_0/g$ from step~1. The block oscillates about the stretched position, at the same rate
+as on a horizontal table.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_vertical}
+\figcaption{fig:sys-vertical}{A vertical spring. (a) Natural length. (b) At rest with the block, stretched by
+$x_0=mg/k$: the spring force $kx_0$ balances the weight. (c) Pulled a further $y$ down: the spring force grows by
+$ky$ while the weight is unchanged, so the net force is $ky$ upwards, back towards the new equilibrium.}
+\end{figure}
+
+The same cancellation happens for any constant force added to a linear restoring force: it moves the equilibrium
+by $F_{\text{const}}/k$ and leaves $\omega$ alone. The energy picture agrees: measured from the new equilibrium,
+the spring and gravitational potential energies together are $\tfrac12ky^2$ plus a constant (practice
+problem~\ref{pp:sys-vertical-energy}).
+
+\begin{trapbox}{Measure the displacement from the right place}
+For a vertical spring, $x$ in $F=-kx$ is the displacement from the \emph{loaded} equilibrium, not from the natural
+length. The amplitude is likewise measured from the loaded equilibrium: a block released from rest at the natural
+length oscillates with amplitude $x_0=mg/k$, reaching $2x_0$ below the natural length at its lowest point.
+\end{trapbox}
+
+\begin{exbox}{A period from a static stretch}\label{ex:sys-vertical}
+A \SI{0.50}{kg} block hung on a spring stretches it by \SI{4.9}{cm}. Find the period of small vertical
+oscillations, and the lowest point reached if the block is released from rest with the spring at its natural
+length.
+
+\emph{Force constant.} $k=mg/x_0=(0.50)(9.8)/0.049=\SI{100}{N/m}$.
+
+\emph{Period.} $T=2\pi\sqrt{m/k}=2\pi\sqrt{0.50/100}=\SI{0.444}{s}$. The shortcut $T=2\pi\sqrt{x_0/g}=
+2\pi\sqrt{0.049/9.8}$ gives the same \SI{0.444}{s} without $m$ or $k$ separately.
+
+\emph{Lowest point.} Released at the natural length, the block starts at rest a distance $x_0$ above the
+equilibrium, so the amplitude is $x_0=\SI{4.9}{cm}$ and the lowest point is $2x_0=\SI{9.8}{cm}$ below the natural
+length.
+\ans{\SI{0.444}{s}; \SI{9.8}{cm} below the natural length}
+\end{exbox}
+
+\section{Energy in Simple Harmonic Motion}\label{sec:shm-energy}
+
+There is a second way to understand any oscillation, often quicker than tracking forces: follow the energy. A
+child on a swing is fastest (most kinetic energy) at the bottom and momentarily still but highest (most
+potential energy) at the ends, trading one for the other on every pass. The energy view answers questions the
+force view makes awkward: how fast is the body moving at a given point, how does the amplitude relate to the
+energy stored, and, as this section shows, what is $\omega$ for a system whose forces are messy but whose energy
+is simple.
+
+\subsection{Kinetic and potential energy}
+
+Take the oscillator in the form used in \chref{ch:shm}, $x=A\cos(\omega t+\phi)$ with $\omega^2=k/m$
+(Equations~\eqref{eq:shm-x} and~\eqref{eq:shm-v}).
+
+\begin{derivbox}{The energy of a simple harmonic oscillator}
+\stepn{1} \textbf{Kinetic energy.} $K=\tfrac12mv^2$, and the speed at displacement $x$ is given by
+Equation~\eqref{eq:shm-vx}, $v^2=\omega^2(A^2-x^2)$, so
+\[
+K=\tfrac12m\omega^2(A^2-x^2)=\tfrac12k(A^2-x^2).
+\]
+\stepn{2} \textbf{Potential energy.} The restoring force $-kx$ is conservative. The work done \emph{against} it in
+moving the body from $0$ to $x$ is stored as potential energy (\chref{ch:energy}):
+\[
+U=\int_0^x kx'\,dx'=\tfrac12kx^2=\tfrac12m\omega^2x^2 ,
+\]
+taking $U=0$ at the equilibrium.
+
+\stepn{3} \textbf{Total energy.} Adding,
+\[
+E=K+U=\tfrac12k(A^2-x^2)+\tfrac12kx^2=\tfrac12kA^2 .
+\]
+The dependence on $x$ cancels identically, so the total is the same at every instant.
+\end{derivbox}
+
+\begin{keybox}{Energy in SHM}
+\[
+K=\tfrac12m\omega^2(A^2-x^2),\qquad U=\tfrac12m\omega^2x^2,\qquad E=K+U=\tfrac12m\omega^2A^2=\tfrac12kA^2 .
+\]
+The total energy is constant and proportional to the square of the amplitude. The fractions are
+$U/E=(x/A)^2$ and $K/E=1-(x/A)^2$. Setting $K=E$ at $x=0$ gives the greatest speed $v_{\max}=A\omega$.
+\end{keybox}
+
+\inwords{The energy sloshes between kinetic and potential, but the total never changes. Because $E\propto A^2$,
+doubling the amplitude quadruples the energy. And because the energies go as $x^2$, the half-and-half point is
+not at half the amplitude.}
+
+Figure~\ref{fig:sys-energy-x} draws the three energies against displacement; Figure~\ref{fig:sys-energy-bars}
+shows the same sharing as bars at five positions, with the speed above each.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_energy_x}
+\figcaption{fig:sys-energy-x}{Energies against displacement. The potential energy $U=\tfrac12kx^2$ is an upward
+parabola, the kinetic energy $K=\tfrac12k(A^2-x^2)$ its mirror image, and they sum to the flat line $E$. The
+body cannot go beyond $\pm A$, where $U$ would exceed $E$. The two energies are equal at $x=\pm A/\sqrt2$, not at
+$\pm A/2$.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_energy_bars}
+\figcaption{fig:sys-energy-bars}{The fixed total $E$ shared between kinetic energy (orange bars) and potential
+energy (purple bars) at $x=-A,-A/2,0,A/2,A$. At $x=\pm A/2$ the body still has three quarters of the energy as
+kinetic energy, and $\sqrt3/2=87\%$ of its greatest speed (green arrows, drawn for motion to the right).}
+\end{figure}
+
+\begin{exbox}{Energy bookkeeping}\label{ex:sys-energy}
+A block on a spring of force constant \SI{50}{N/m} oscillates with amplitude \SI{10}{cm}. Find the total
+energy, and its split between $K$ and $U$ at $x=\SI{5}{cm}$.
+
+\emph{Total.} $E=\tfrac12kA^2=\tfrac12(50)(0.10)^2=\SI{0.25}{J}$.
+
+\emph{Potential.} $U=\tfrac12kx^2=\tfrac12(50)(0.05)^2=\SI{0.0625}{J}$.
+
+\emph{Kinetic.} $K=E-U=0.25-0.0625=\SI{0.1875}{J}$.
+
+\emph{Check.} At $x=A/2$ the fractions should be $U/E=(1/2)^2=1/4$ and $K/E=3/4$; indeed
+$0.0625/0.25=0.25$.
+\ans{\SI{0.25}{J}; $U=\SI{0.0625}{J}$, $K=\SI{0.1875}{J}$}
+\end{exbox}
+
+\subsection{Energy against time, and its averages}
+
+Against time the picture is different, and the difference is a favourite examination point. With $\phi=0$,
+\[
+U=E\cos^2\omega t=\tfrac12E\,(1+\cos2\omega t),\qquad K=E\sin^2\omega t=\tfrac12E\,(1-\cos2\omega t),
+\]
+using $\cos^2\theta=\tfrac12(1+\cos2\theta)$ and $\sin^2\theta=\tfrac12(1-\cos2\theta)$. The argument is
+$2\omega t$: each energy oscillates at \emph{twice} the frequency of the displacement, about the mean value
+$E/2$ (Figure~\ref{fig:sys-energy-t}). The kinetic energy peaks every time the body passes the centre, whichever
+way it is moving, and that happens twice per period.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_energy_t}
+\figcaption{fig:sys-energy-t}{Top: the displacement $x=A\cos\omega t$ over one period. Bottom: the potential and
+kinetic energies over the same period. Each completes two full cycles while $x$ completes one, peaking wherever
+$|x|$ is greatest ($U$) or $x=0$ ($K$). Both swing symmetrically about the dashed line $E/2$, which is
+therefore the average of each.}
+\end{figure}
+
+\begin{derivbox}{Cycle averages of the energies}\label{der:sys-averages}
+The average of $\cos^2\omega t$ or $\sin^2\omega t$ over a cycle is $\tfrac12$ (Foundations,
+Section~\ref{sec:f-average}). Hence
+\[
+\langle K\rangle=\tfrac12E\langle1-\cos2\omega t\rangle=\tfrac12E,\qquad \langle U\rangle=\tfrac12E ,
+\]
+because $\cos2\omega t$ averages to zero over a period. On average over time, the energy is shared equally.
+\end{derivbox}
+
+\begin{trapbox}{The energy oscillates at $2f$, and averages are over time}
+A body oscillating at frequency $f$ has kinetic and potential energies that oscillate at $2f$ (period $T/2$),
+not at $f$. And the statement $\langle K\rangle=\langle U\rangle=E/2$ is an average over \emph{time}. Averaged
+over \emph{position} (every $x$ between $-A$ and $A$ weighted equally) the answer differs:
+$\frac1{2A}\int_{-A}^{A}\tfrac12kx^2\,dx=\tfrac16kA^2=E/3$. The body lingers near the turning points, where $U$ is
+large, which is why the time average of $U$ is bigger than its position average.
+\end{trapbox}
+
+\subsection{Reading \texorpdfstring{$\omega$}{omega} from the energy}
+
+The energy view gives a second way to find the angular frequency, one that is often easier than finding the
+restoring force, because energy is a scalar and needs no resolving of forces or care over directions. It is the
+natural tool when several parts move together, as in a spring that has mass or a rolling body.
+
+\begin{derivbox}{The energy method}
+\stepn{1} \textbf{Write the energy in one coordinate.} Suppose the total mechanical energy of a system with one
+coordinate $x$ (measured from a stable equilibrium) can be written, at least for small $x$, as
+\[
+E=\tfrac12m_{\text{eff}}\,\dot x^2+\tfrac12k_{\text{eff}}\,x^2 ,
+\]
+where $\dot x=dx/dt$, and the \emph{effective mass} $m_{\text{eff}}$ and \emph{effective force constant}
+$k_{\text{eff}}$ are positive constants.
+
+\stepn{2} \textbf{Differentiate.} With no losses $E$ is constant, so
+$dE/dt=m_{\text{eff}}\dot x\ddot x+k_{\text{eff}}x\dot x=0$. Dividing by $\dot x$ (which is not zero except at
+isolated instants),
+\[
+\ddot x=-\frac{k_{\text{eff}}}{m_{\text{eff}}}\,x .
+\]
+\stepn{3} \textbf{Read off.} This is SHM with
+\[
+\boxed{\;\omega^2=\frac{k_{\text{eff}}}{m_{\text{eff}}}\;}
+\]
+The coefficient of $\tfrac12x^2$ in the potential energy is $k_{\text{eff}}$; the coefficient of
+$\tfrac12\dot x^2$ in the kinetic energy is $m_{\text{eff}}$.
+\end{derivbox}
+
+The force method and the energy method are two faces of one fact, and every system in the rest of the chapter
+can be done either way. The procedure is worth fixing as a method.
+
+\begin{methodbox}{Finding $\omega$ for any oscillator}
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{Find the equilibrium}, where the net force (or torque) vanishes, and check that it is stable.
+\item \textbf{Choose one coordinate} $x$ (or an angle $\theta$) measured from that equilibrium, and displace the
+system by a small amount.
+\item \textbf{Either} find the net restoring force (or torque) to first order in the displacement and write it as
+$-k_{\text{eff}}x$ (or $-\kappa\theta$); constant forces cancel against the equilibrium condition, and
+$\sin\theta\approx\theta$ for small angles.
+\textbf{Or} write the total energy to second order in the displacement as
+$\tfrac12m_{\text{eff}}\dot x^2+\tfrac12k_{\text{eff}}x^2$.
+\item \textbf{Read off} $\omega^2=k_{\text{eff}}/m_{\text{eff}}$ (for rotation, $\omega^2=\kappa/I$), then
+$T=2\pi/\omega$.
+\item \textbf{Check} the dimensions, and a limiting case you can judge by common sense.
+\end{enumerate}
+\end{methodbox}
+
+\subsection{A spring that has mass}
+
+A real spring is not massless: its coils move too, and their kinetic energy slows the oscillation. The energy
+method handles this neatly. Let the spring have mass $m_s$ and length $\ell_s$ at the instant considered, with
+one end fixed at a wall and a block of mass $m$ at the other (Figure~\ref{fig:sys-springmass}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_springmass}
+\figcaption{fig:sys-springmass}{A spring of mass $m_s$ fixed at the wall and attached to a block moving at speed
+$v$. If the spring stretches uniformly, a coil at distance $s$ from the wall moves at $vs/\ell_s$: the coils near
+the wall barely move, those near the block move with it. The element $ds$ carries mass $(m_s/\ell_s)\,ds$.}
+\end{figure}
+
+\begin{derivbox}{The effective mass of a spring}
+\stepn{1} \textbf{Assumption.} The spring stretches uniformly along its length at every instant, as it does
+when it is stretched slowly. Then a coil at distance $s$ from the fixed end moves with speed $vs/\ell_s$, where
+$v$ is the speed of the block.
+
+\stepn{2} \textbf{Kinetic energy of the spring.} The element between $s$ and $s+ds$ has mass $(m_s/\ell_s)\,ds$,
+so, integrating (Foundations, Section~\ref{sec:integration}),
+\[
+K_{\text{spring}}=\int_0^{\ell_s}\tfrac12\,\frac{m_s}{\ell_s}\,ds\left(\frac{vs}{\ell_s}\right)^2
+=\frac{m_sv^2}{2\ell_s^3}\int_0^{\ell_s}s^2\,ds=\tfrac12\left(\frac{m_s}{3}\right)v^2 .
+\]
+\stepn{3} \textbf{Total energy.} With $v=\dot x$,
+$E=\tfrac12\left(m+\tfrac13m_s\right)\dot x^2+\tfrac12kx^2$, so $m_{\text{eff}}=m+m_s/3$ and
+\[
+\boxed{\;T=2\pi\sqrt{\frac{m+m_s/3}{k}}\;}
+\]
+\end{derivbox}
+
+\textbf{Where it stops working.} The uniform-stretch assumption is good when $m_s$ is small compared with $m$
+(the frequency it gives is within about one per cent of the exact result for $m_s\le m$). When the spring is heavier
+than the block, waves travelling along the spring itself (\chref{ch:travelling}) make the stretch non-uniform, and
+the error grows: about \SI{2}{\percent} for $m_s=2m$ and \SI{4}{\percent} for $m_s=5m$. As a check on the limiting case, $m_s\to0$ restores $T=2\pi\sqrt{m/k}$.
+
+\begin{exbox}{How much does the spring's mass matter?}\label{ex:sys-springmass-mass}
+A \SI{0.40}{kg} block oscillates on a spring of force constant \SI{125}{N/m} and mass \SI{0.30}{kg}. Find the
+period, and compare it with the value for a massless spring.
+
+\emph{Effective mass.} $m_{\text{eff}}=0.40+0.30/3=\SI{0.50}{kg}$.
+
+\emph{Period.} $T=2\pi\sqrt{0.50/125}=2\pi(0.0632)=\SI{0.397}{s}$. A massless spring would give
+$2\pi\sqrt{0.40/125}=\SI{0.355}{s}$: ignoring the spring's mass would make the answer \SI{11}{\percent} too small.
+\ans{\SI{0.397}{s} against \SI{0.355}{s}}
+\end{exbox}
+
+\begin{exbox}{A rolling cylinder on a spring}\label{ex:sys-rolling}
+A solid cylinder of mass $M=\SI{2.0}{kg}$ rolls without slipping on a horizontal floor. Its axle is attached to
+a horizontal spring of force constant $k=\SI{300}{N/m}$, whose other end is fixed. Find the period of small
+oscillations.
+
+\emph{Why energy.} The friction at the contact point does no work in rolling without slipping
+(\chref{ch:rolling}), so mechanical energy is conserved, but that friction would complicate a force analysis.
+
+\emph{Energy.} With $x$ the displacement of the axle and $v=\dot x$, the kinetic energy is translational plus
+rotational: $\tfrac12Mv^2+\tfrac12\left(\tfrac12MR^2\right)(v/R)^2=\tfrac12\left(\tfrac32M\right)v^2$. The spring
+stores $\tfrac12kx^2$.
+
+\emph{Read off.} $m_{\text{eff}}=\tfrac32M=\SI{3.0}{kg}$, so $\omega=\sqrt{300/3.0}=\SI{10}{rad/s}$ and
+$T=2\pi/10=\SI{0.63}{s}$. The rolling makes the cylinder behave as if it were half as heavy again.
+\ans{\SI{0.63}{s}}
+\end{exbox}
+
+\section{The Simple Pendulum}\label{sec:pendulum}
+
+The pendulum kept the world's time for three centuries, from Huygens's clock of 1656 until quartz took over in
+the twentieth century, and it was the first instrument to measure the strength of gravity accurately. Its secret
+is the property Galileo is said to have noticed in a swinging church lamp: for small swings its period hardly depends on how far
+it swings. This section derives that property, shows where it fails, and puts the pendulum in a lift, a car, and
+a stretched or rigid form.
+
+\subsection{The period of small swings}
+
+A \textbf{simple pendulum} is an idealised point mass (the bob, of mass $m$) on a massless, inextensible string of
+length $\ell$, swinging in a vertical plane from a fixed point. Let $\theta$ be the angle of the string from the
+vertical, and $x=\ell\theta$ the displacement of the bob measured along its arc from the lowest point
+(Figure~\ref{fig:sys-pendulum}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_pendulum}
+\figcaption{fig:sys-pendulum}{The forces on a pendulum bob, drawn at a turning point. Resolve the weight along
+and perpendicular to the string. The tension $F_T$ and the component $mg\cos\theta$ act along the string and
+cannot change the bob's speed along its arc; only the tangential component $mg\sin\theta$ pulls the bob back
+towards the lowest point.}
+\end{figure}
+
+\begin{derivbox}{Period of a simple pendulum}
+\stepn{1} \textbf{The restoring force.} Along the arc, only the tangential component of the weight acts (the
+tension is perpendicular to the arc). It points back towards the lowest point:
+\[
+F=-mg\sin\theta .
+\]
+\stepn{2} \textbf{This is not yet linear.} The force is proportional to $\sin\theta$, not to $\theta$, so the
+exact motion is not simple harmonic.
+
+\stepn{3} \textbf{The small-angle approximation.} For $\theta$ in radians and small,
+$\sin\theta\approx\theta$ (Foundations, Section~\ref{sec:approx}). With $\theta=x/\ell$,
+\[
+F\approx-mg\theta=-\frac{mg}{\ell}\,x .
+\]
+\stepn{4} \textbf{Read off.} This is $F=-k_{\text{eff}}x$ with $k_{\text{eff}}=mg/\ell$, acting on mass $m$, so
+\[
+\omega=\sqrt{\frac{k_{\text{eff}}}m}=\sqrt{\frac g\ell}\qquad\Longrightarrow\qquad
+\boxed{\;T=2\pi\sqrt{\frac\ell g}\;}
+\]
+\stepn{5} \textbf{The same by energy.} The bob's height above its lowest point is $\ell(1-\cos\theta)
+\approx\tfrac12\ell\theta^2=x^2/2\ell$, so $U\approx\tfrac12(mg/\ell)x^2$ and $K=\tfrac12m\dot x^2$: the same
+$k_{\text{eff}}$ and $m_{\text{eff}}=m$.
+\end{derivbox}
+
+\begin{keybox}{The simple pendulum (small swings)}
+\[
+T=2\pi\sqrt{\frac\ell g},\qquad \omega=\sqrt{\frac g\ell} .
+\]
+The period does not depend on the mass of the bob, nor (for small swings) on the amplitude.
+\end{keybox}
+
+\inwords{The mass cancels. A heavy bob and a light bob on strings of equal length keep identical time, because
+gravity pulls harder on the heavy bob in exactly the proportion that its inertia resists. That cancellation is
+the equality of gravitational and inertial mass, which Newton tested to about one part in a thousand with
+pendulums of different materials.}
+
+\begin{exbox}{The seconds pendulum}\label{ex:sys-seconds}
+A seconds pendulum ticks once each second, at each end of its swing, so its period is \SI{2}{s}. Find its length
+where $g=\SI{9.8}{m/s^2}$, and its period on the Moon, where $g$ is a sixth as large.
+
+\emph{Length.} Rearranging $T=2\pi\sqrt{\ell/g}$,
+$\ell=g\left(T/2\pi\right)^2=9.8\left(2/2\pi\right)^2=9.8\times0.1013=\SI{0.993}{m}$.
+
+\emph{On the Moon.} $T\propto1/\sqrt g$, so $T=2\sqrt6=\SI{4.9}{s}$.
+
+Very nearly one metre: in 1791 the French Academy considered defining the metre by exactly this pendulum, and
+chose a fraction of the Earth's meridian instead, partly because $g$, and so the length, varies from place to
+place.
+\ans{\SI{0.993}{m}; \SI{4.9}{s}}
+\end{exbox}
+
+\subsection{Large swings}
+
+The derivation used $\sin\theta\approx\theta$, and that approximation is doing real work. For $\theta=10^\circ$
+($0.1745$ rad) $\sin\theta=0.1736$, half a per cent smaller; for $60^\circ$ it is \SI{17}{\percent} smaller.
+Because the true restoring force $mg\sin\theta$ is weaker than $mg\theta$, a wide swing takes longer.
+
+The exact period for an amplitude $\theta_0$ requires an integral that cannot be done in elementary functions (a
+complete elliptic integral). We state the result without proof, because the derivation is beyond this course:
+\[
+T=T_0\left(1+\frac{\theta_0^2}{16}+\frac{11\theta_0^4}{3072}+\cdots\right),\qquad T_0=2\pi\sqrt{\frac\ell g},
+\]
+with $\theta_0$ in radians. Figure~\ref{fig:sys-largeamp} plots the exact ratio $T/T_0$, computed from the full
+series. The first correction alone is good to better than a per cent up to about $70^\circ$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_largeamp}
+\figcaption{fig:sys-largeamp}{The period of a pendulum against its amplitude, relative to the small-angle value
+$T_0$. At $10^\circ$ the period is only \SI{0.2}{\percent} longer; at $60^\circ$ it is \SI{7.3}{\percent} longer; at
+$90^\circ$, \SI{18}{\percent}. The dashed curve is the first correction $1+\theta_0^2/16$, which falls behind the
+exact curve at large amplitudes.}
+\end{figure}
+
+\begin{trapbox}{The pendulum is simple harmonic only for small swings}
+$T=2\pi\sqrt{\ell/g}$ is not exact. Its error is \SI{0.2}{\percent} at $10^\circ$ and grows roughly as the square
+of the amplitude. A clock whose pendulum swings a little wider on some days loses time on those days, which is why
+precision clocks keep their pendulums' swing small and constant.
+\end{trapbox}
+
+\textbf{The other idealisations.} Besides small angles, the formula assumes a point bob (a bob of finite size is a
+physical pendulum, below), a massless and inextensible string, no air drag (which makes the swings die away,
+\chref{ch:damped}), and a uniform gravitational field. The last fails for an enormously long pendulum, whose bob
+moves far enough for the direction of gravity to change (challenge problem~\ref{chal:sys-longpendulum}).
+
+\subsection{A pendulum in an accelerating frame}
+
+A pendulum in a lift that accelerates upwards ticks faster; in a freely falling lift it does not swing at all.
+The non-inertial frames of \chref{ch:circdyn} (Section~\ref{sec:noninertial}) explain both at once.
+
+\begin{derivbox}{Effective gravity}
+\stepn{1} \textbf{Work in the accelerating frame.} In a frame (a lift, a car) moving with acceleration $\va$
+relative to the ground, Newton's laws hold if a pseudo-force $-m\va$ is added to the real forces on every body.
+
+\stepn{2} \textbf{Combine it with the weight.} The bob then feels the weight $m\vec g$ and the pseudo-force
+$-m\va$, both proportional to $m$ and both uniform. Together they act exactly like the weight in an
+\emph{effective} gravitational field
+\[
+\vec g_{\text{eff}}=\vec g-\va .
+\]
+\stepn{3} \textbf{Repeat the derivation.} Nothing in the derivation of the period used anything about gravity
+except that it is uniform and proportional to $m$. So in the frame the bob hangs at rest along
+$\vec g_{\text{eff}}$, swings about that direction, and has period
+\[
+\boxed{\;T=2\pi\sqrt{\frac{\ell}{g_{\text{eff}}}},\qquad g_{\text{eff}}=|\vec g-\va|\;}
+\]
+\end{derivbox}
+
+The common cases follow from the vector $\vec g-\va$ (Figure~\ref{fig:sys-accelpend}):
+\begin{itemize}[itemsep=1pt]
+\item lift accelerating up at $a$: $g_{\text{eff}}=g+a$, period shorter;
+\item lift accelerating down at $a<g$: $g_{\text{eff}}=g-a$, period longer; in free fall ($a=g$), $g_{\text{eff}}=0$
+and the bob, released from any angle, stays where it is relative to the lift: there is no oscillation at all;
+\item car accelerating horizontally at $a$: $g_{\text{eff}}=\sqrt{g^2+a^2}$, the bob hangs \emph{backwards} at
+$\tan\theta=a/g$ and swings about that tilted line;
+\item lift or car at constant velocity: $\va=0$, no change at all.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_accelpend}
+\figcaption{fig:sys-accelpend}{A pendulum in an accelerating frame swings about the direction of
+$\vec g_{\text{eff}}=\vec g-\va$ (dashed blue), with period $2\pi\sqrt{\ell/g_{\text{eff}}}$. (a) In a lift
+accelerating upwards, $\vec g_{\text{eff}}$ is vertical and larger than $\vec g$. (b) In a car accelerating
+forwards, the bob hangs backwards, opposite to the acceleration, and $\vec g_{\text{eff}}$ is tilted and slightly
+larger than $\vec g$.}
+\end{figure}
+
+\begin{exbox}{A pendulum on a freely sliding trolley}\label{ex:sys-incline}
+A pendulum of length \SI{1.0}{m} hangs inside a trolley that slides freely (without friction) down an incline of
+$30^\circ$. Find the direction in which the bob hangs at rest relative to the trolley, and the period of small
+oscillations.
+
+\emph{The frame's acceleration.} The trolley accelerates down the slope at $a=g\sin30^\circ$.
+
+\emph{Effective gravity.} Resolve $\vec g$ along and perpendicular to the slope: $g\sin30^\circ$ down the slope
+and $g\cos30^\circ$ into it. Subtracting $\va$ removes the first entirely, leaving
+$\vec g_{\text{eff}}$ perpendicular to the incline with magnitude $g\cos30^\circ=\SI{8.49}{m/s^2}$.
+
+\emph{Result.} The bob hangs at rest perpendicular to the incline (tilted $30^\circ$ from the true vertical), and
+$T=2\pi\sqrt{1.0/8.49}=\SI{2.16}{s}$, longer than the \SI{2.01}{s} on level ground.
+\ans{perpendicular to the incline; \SI{2.16}{s}}
+\end{exbox}
+
+The same reasoning covers any extra uniform force proportional to the bob's mass or added to its weight. A bob of
+density $\rho_b$ swinging in a liquid of density $\rho_\ell$ feels a buoyant force (\chref{ch:fluids}) that reduces
+its effective weight in the ratio $1-\rho_\ell/\rho_b$, so $g_{\text{eff}}=g(1-\rho_\ell/\rho_b)$, though drag in a
+liquid is seldom negligible. A charged bob in a uniform electric field (\chref{ch:efield}) feels an extra constant
+force $q\vec E$, giving $\vec g_{\text{eff}}=\vec g+q\vec E/m$.
+
+\begin{trapbox}{The bob hangs opposite to the acceleration}
+In a car that accelerates forwards, the bob swings back, not forwards: in the car's frame the pseudo-force
+$-m\va$ points backwards. Only the magnitude $|\vec g-\va|$ sets the period; for a horizontal acceleration it is
+$\sqrt{g^2+a^2}$, never $g+a$.
+\end{trapbox}
+
+\subsection{The physical pendulum}
+
+A real pendulum is not a point on a weightless thread. A rod, a ring, a door swinging on its hinges, or a leg
+swinging from the hip is a rigid body turning about a fixed horizontal axis: a \textbf{physical} (or compound)
+\textbf{pendulum}. Its analysis needs the rotational dynamics of \chref{ch:rotation}, $\tau=I\alpha$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_physical}\hspace{18mm}\tikzfig{sys_ring}
+\figcaption{fig:sys-physical}{Left: a physical pendulum, a rigid body pivoted at $P$ with its centre of mass (CM)
+a distance $d$ from the pivot, turned through $\theta$. The weight acts at the CM with lever arm $d\sin\theta$, so its
+torque about $P$ turns the body back. Right: a ring hung on a nail through its rim is a physical pendulum with
+$d=R$.}
+\end{figure}
+
+\begin{derivbox}{Period of a physical pendulum}
+\stepn{1} \textbf{The restoring torque.} Let the body have mass $m$ and moment of inertia $I$ about the pivot
+axis, with its centre of mass (CM) a distance $d$ from the axis. Turned through $\theta$ from its rest position
+(Figure~\ref{fig:sys-physical}), the weight, acting at the CM, has lever arm $d\sin\theta$ about the pivot, and
+its torque turns the body back:
+\[
+\tau=-mgd\sin\theta\approx-mgd\,\theta\quad(\text{small }\theta).
+\]
+The force at the pivot has no torque about it.
+
+\stepn{2} \textbf{Rotational second law.} $\tau=I\alpha=I\,d^2\theta/dt^2$, so
+\[
+\frac{d^2\theta}{dt^2}=-\frac{mgd}{I}\,\theta ,
+\]
+SHM in the angle, with
+\[
+\boxed{\;\omega=\sqrt{\frac{mgd}{I}},\qquad T=2\pi\sqrt{\frac{I}{mgd}}\;}
+\]
+\stepn{3} \textbf{Check.} For a point bob on a string, $I=m\ell^2$ and $d=\ell$, which gives
+$T=2\pi\sqrt{\ell/g}$: the simple pendulum is the special case.
+\end{derivbox}
+
+The simple pendulum with the same period has length
+\[
+\ell_{\text{eq}}=\frac{I}{md},
+\]
+the \textbf{equivalent length}. By the parallel-axis theorem (\chref{ch:rotation}), $I=I_{\text{cm}}+md^2$, so
+$\ell_{\text{eq}}=d+I_{\text{cm}}/(md)$ is always longer than $d$: the parts of the body near the pivot are
+dragged along by the rest and slow it down less than they would if they swung on their own.
+
+\begin{exbox}{A swinging rod}\label{ex:sys-rod}
+A uniform rod of length $\ell=\SI{1.0}{m}$ swings about a horizontal axis through one end. Find its period and
+its equivalent length.
+
+\emph{Moment of inertia.} About an end, $I=\tfrac13m\ell^2$ (\chref{ch:rotation}); the CM is at $d=\ell/2$.
+
+\emph{Period.} $T=2\pi\sqrt{\dfrac{m\ell^2/3}{mg\ell/2}}=2\pi\sqrt{\dfrac{2\ell}{3g}}
+=2\pi\sqrt{\dfrac{2(1.0)}{3(9.8)}}=\SI{1.64}{s}$.
+
+\emph{Equivalent length.} $\ell_{\text{eq}}=I/(md)=2\ell/3=\SI{0.67}{m}$. A common slip is to treat the rod as a
+point mass at its CM, a simple pendulum of length $\ell/2$, which gives \SI{1.42}{s}, too short.
+\ans{\SI{1.64}{s}; \SI{0.67}{m}}
+\end{exbox}
+
+The leg example is worth a sentence: treating a walker's leg of length about \SI{0.9}{m} as a uniform rod swinging
+from the hip gives $T=2\pi\sqrt{2(0.9)/(3\times9.8)}\approx\SI{1.6}{s}$, so one natural step (half a swing) takes
+about \SI{0.8}{s}. People with longer legs naturally walk with a slower rhythm.
+
+\subsection{The torsional pendulum}
+
+Hang a disc from a thin wire and twist it: the wire twists back, and the disc oscillates about the wire's axis
+(Figure~\ref{fig:sys-torsion}). The balance wheel of a mechanical watch, the torsion balance with which Cavendish
+weighed the Earth (\chref{ch:gravitation}), and the moving-coil meter all work this way.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_torsion}
+\figcaption{fig:sys-torsion}{A torsional pendulum. A mark on the disc has been turned through $\theta$ from its rest
+position (dashed); the twisted wire exerts a restoring torque $-\kappa\theta$ in the opposite sense. No gravity is
+involved: the disc oscillates horizontally, and would do so in orbit.}
+\end{figure}
+
+\begin{derivbox}{Period of a torsional pendulum}
+For small twists a wire obeys a rotational Hooke's law: twisted through an angle $\theta$, it exerts a torque
+\[
+\tau=-\kappa\theta ,
+\]
+where the \textbf{torsion constant} $\kappa$ (unit \si{N.m/rad}) depends on the wire. For a wire of radius $r$,
+length $\ell$ and shear modulus $G$, $\kappa=\pi Gr^4/(2\ell)$, derived in a challenge problem of
+\chref{ch:solids}. With $I$ the moment of inertia of the disc about the wire,
+\[
+I\frac{d^2\theta}{dt^2}=-\kappa\theta\qquad\Longrightarrow\qquad
+\boxed{\;\omega=\sqrt{\frac\kappa I},\qquad T=2\pi\sqrt{\frac I\kappa}\;}
+\]
+The rotational quantities replace the linear ones exactly: $\kappa$ for $k$, $I$ for $m$, $\theta$ for $x$.
+\end{derivbox}
+
+\textbf{Limits.} The law $\tau=-\kappa\theta$ holds for twists within the elastic range of the wire; unlike the
+pendulum, the twist need not be a small angle in radians, because the wire is long and its shear strain small even
+for several turns. The wire's own moment of inertia is neglected.
+
+\begin{exbox}{A disc on a steel wire}\label{ex:sys-torsion}
+A disc of mass \SI{0.20}{kg} and radius \SI{5.0}{cm} hangs by its centre from a steel wire of length \SI{1.0}{m},
+radius \SI{0.25}{mm} and shear modulus \SI{8.0e10}{Pa}. Find the period of torsional oscillations.
+
+\emph{Torsion constant.} $\kappa=\pi Gr^4/(2\ell)=\pi(\num{8.0e10})(\num{0.25e-3})^4/2=\SI{4.9e-4}{N.m/rad}$.
+
+\emph{Moment of inertia.} $I=\tfrac12MR^2=\tfrac12(0.20)(0.050)^2=\SI{2.5e-4}{kg.m^2}$.
+
+\emph{Period.} $T=2\pi\sqrt{I/\kappa}=2\pi\sqrt{\num{2.5e-4}/\num{4.9e-4}}=\SI{4.5}{s}$. The $r^4$ makes the
+period very sensitive to the wire: a wire half as thick gives a period four times longer, which is why delicate
+torsion balances hang from the finest fibres.
+\ans{\SI{4.5}{s}}
+\end{exbox}
+
+\section{Combinations of Springs}\label{sec:springs}
+
+A car has four springs, a mattress hundreds, and a spring is often cut or joined to another. Two springs acting
+on one body can always be replaced by a single \emph{equivalent} spring of constant $k_{\text{eq}}$, after which
+the period is the usual $T=2\pi\sqrt{m/k_{\text{eq}}}$. The springs of \chref{ch:connected} were combined for
+statics; the rules are the same here, and each deserves its own derivation, because they come from opposite shared
+quantities (Figure~\ref{fig:sys-springs}). All springs are massless and ideal.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_springs}
+\figcaption{fig:sys-springs}{(a) Springs in parallel share the displacement and add their forces. (b) Springs in
+series share the force and add their extensions. (c) A block between two springs fixed to opposite walls: although
+the springs are on opposite sides, both push or pull the block back by the same displacement, so they act in
+parallel.}
+\end{figure}
+
+\begin{derivbox}{Springs in parallel: $k_{\text{eq}}=k_1+k_2$}
+\stepn{1} \textbf{What is shared.} Two springs join the wall to the same block (Figure~\ref{fig:sys-springs}, a).
+When the block moves a distance $x$, both springs stretch by the same $x$. The shared quantity is the
+displacement.
+
+\stepn{2} \textbf{Add the forces.} The springs pull back with $k_1x$ and $k_2x$, on the same body in the same
+direction, so the total restoring force is $F=(k_1+k_2)x$.
+
+\stepn{3} \textbf{Read off.} Comparing with $F=k_{\text{eq}}x$, $k_{\text{eq}}=k_1+k_2$. Parallel springs are
+stiffer than either alone; $n$ identical springs give $nk$.
+\end{derivbox}
+
+\begin{derivbox}{Springs in series: $1/k_{\text{eq}}=1/k_1+1/k_2$}
+\stepn{1} \textbf{What is shared.} Two springs are joined end to end (Figure~\ref{fig:sys-springs}, b). The
+junction is massless, so the net force on it must be zero (any net force would give it infinite acceleration):
+both springs carry the same force $F$. The shared quantity is the force.
+
+\stepn{2} \textbf{Add the extensions.} The springs stretch by $F/k_1$ and $F/k_2$, and the block moves by the sum,
+$x=F(1/k_1+1/k_2)$.
+
+\stepn{3} \textbf{Read off.} Writing $x=F/k_{\text{eq}}$,
+\[
+\frac1{k_{\text{eq}}}=\frac1{k_1}+\frac1{k_2},\qquad k_{\text{eq}}=\frac{k_1k_2}{k_1+k_2}.
+\]
+Series springs are softer than either alone; $n$ identical springs give $k/n$.
+\end{derivbox}
+
+For the block between two walls (Figure~\ref{fig:sys-springs}, c), move the block a distance $x$ to the right:
+the left spring stretches by $x$ and pulls left with $k_1x$; the right spring shortens by $x$ and pushes left with
+$k_2x$. Both forces point back, and they add: $k_{\text{eq}}=k_1+k_2$. Geometry does not decide the combination;
+the shared quantity does.
+
+\begin{trapbox}{The spring rules are the reverse of the resistor rules}
+For resistors (\chref{ch:circuits}), series adds directly and parallel adds reciprocals. For springs it is the
+other way round. Never decide from the picture: ask what is shared. The same displacement (parallel) means add the
+constants; the same force (series) means add the reciprocals $1/k$.
+\end{trapbox}
+
+\begin{derivbox}{Why cutting a spring stiffens it}
+\stepn{1} \textbf{A spring as coils in series.} Think of a uniform spring of natural length $\ell_s$ and constant
+$k$ as $N$ identical coils in series, each a tiny spring of constant $k_c$. By the series rule,
+$1/k=N/k_c$, so $k=k_c/N$.
+
+\stepn{2} \textbf{Cut it.} A piece of natural length $\ell_1$ is the fraction $\ell_1/\ell_s$ of the spring and has
+$N\ell_1/\ell_s$ coils, so its constant is $k_c\ell_s/(N\ell_1)$:
+\[
+\boxed{\;k_{\text{piece}}=k\,\frac{\ell_s}{\ell_1},\qquad\text{that is,}\quad k\,\ell_s=\text{constant}\;}
+\]
+Halving a spring doubles its constant; cutting it into $n$ equal pieces gives $n$ springs of constant $nk$ each.
+Physically, the same force stretches every coil by the same amount, so fewer coils stretch less in total.
+\end{derivbox}
+
+\begin{exbox}{Combining springs}\label{ex:sys-combine}
+Springs of \SI{100}{N/m} and \SI{200}{N/m} are attached to the same \SI{1.0}{kg} block. Find $k_{\text{eq}}$ and
+the ratio of the periods when they are in parallel and in series.
+
+\emph{Parallel.} $k_{\text{eq}}=100+200=\SI{300}{N/m}$, stiffer than either.
+
+\emph{Series.} $1/k_{\text{eq}}=1/100+1/200=3/200$, so $k_{\text{eq}}=\SI{66.7}{N/m}$, softer than either.
+
+\emph{Periods.} $T\propto1/\sqrt{k_{\text{eq}}}$, so the series arrangement is slower by
+$\sqrt{300/66.7}=2.12$. (The periods themselves are $2\pi\sqrt{1.0/300}=\SI{0.363}{s}$ and
+$2\pi\sqrt{1.0/66.7}=\SI{0.770}{s}$.)
+\ans{\SI{300}{N/m}, \SI{66.7}{N/m}; series slower by 2.12}
+\end{exbox}
+
+\section{More Systems: Liquids, Floating Bodies and the Earth}\label{sec:shm-more}
+
+The method of Section~\ref{sec:shm-energy} works whatever supplies the restoring force. Three classic systems
+show it with gravity and buoyancy in place of a spring; in each, the task is only to recognise the linear law
+$a=-\omega^2x$ and read off $\omega^2$ as the coefficient of $-x$.
+
+\subsection{Liquid in a U-tube}
+
+Pour a liquid into a U-shaped tube of uniform bore, push it down in one arm, and let go: it sloshes from arm to
+arm (Figure~\ref{fig:sys-utube}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_utube}
+\figcaption{fig:sys-utube}{Liquid in a U-tube displaced so that one surface is $x$ above the equilibrium level and
+the other $x$ below. Everything below the lower surface balances; the extra column of height $2x$ (shaded) is
+unbalanced, and its weight drives the whole liquid column back towards equilibrium.}
+\end{figure}
+
+\begin{derivbox}{Period of a liquid column}
+\stepn{1} \textbf{Set up.} Let the tube have cross-sectional area $\mathcal{A}$ (a script letter, since $A$ is the amplitude), the liquid
+density $\rho$, and the total length of
+the liquid column (measured along the tube) $\ell_c$, so the mass of liquid is $\rho\mathcal{A}\ell_c$. Let the liquid move
+a distance $x$ along the tube, so one surface rises by $x$ and the other falls by $x$.
+
+\stepn{2} \textbf{The unbalanced weight.} The surfaces now differ in height by $2x$. The liquid below the lower
+surface is balanced, arm against arm; the excess column of height $2x$ has weight $\rho\mathcal{A}(2x)g$, which pushes the
+whole column back.
+
+\stepn{3} \textbf{Second law for the column.} Every part of the liquid moves with the same speed along the tube
+(the bore is uniform and the liquid incompressible), so
+\[
+\rho\mathcal{A}\ell_c\,\ddot x=-2\rho\mathcal{A}gx\qquad\Longrightarrow\qquad \ddot x=-\frac{2g}{\ell_c}\,x ,
+\]
+\[
+\boxed{\;\omega=\sqrt{\frac{2g}{\ell_c}},\qquad T=2\pi\sqrt{\frac{\ell_c}{2g}}\;}
+\]
+The density and the bore cancel: mercury and water columns of the same length oscillate together, because both
+the restoring weight and the inertia scale with $\rho\mathcal{A}$.
+\end{derivbox}
+
+\textbf{Limits.} The derivation neglects viscous drag on the tube walls (\chref{ch:fluids}), which damps the
+motion within a few swings for water in a narrow tube, and surface tension; and it needs both surfaces to stay in
+the vertical arms. If the arms are not vertical, only the vertical rise of each surface counts in the unbalanced
+weight (challenge problem~\ref{chal:sys-utube}).
+
+\subsection{A floating body}
+
+A cork, a buoy or a ship pushed down into water bobs up and down. Take a body of mass $m$ and uniform horizontal
+cross-sectional area $\mathcal{A}$, floating upright in a liquid of density $\rho$ (Figure~\ref{fig:sys-floating}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_floating}
+\figcaption{fig:sys-floating}{A floating cylinder. (a) At rest, a depth $h$ is submerged and the buoyancy $\rho\mathcal{A}hg$
+balances the weight. (b) Pushed a further $y$ down, the buoyancy grows by $\rho\mathcal{A}gy$ while the weight is
+unchanged: the excess force is proportional to $y$ and points back up.}
+\end{figure}
+
+\begin{derivbox}{Period of a floating body}
+\stepn{1} \textbf{Equilibrium.} By Archimedes' principle (\chref{ch:fluids}) the body floats with a depth $h$
+submerged such that the buoyancy equals the weight: $\rho\mathcal{A}hg=mg$.
+
+\stepn{2} \textbf{Displace.} Push it a further $y$ down (down positive). The buoyancy becomes $\rho\mathcal{A}(h+y)g$, so
+the net downward force is $mg-\rho\mathcal{A}(h+y)g=-\rho\mathcal{A}g\,y$: linear, with $k_{\text{eff}}=\rho\mathcal{A}g$.
+
+\stepn{3} \textbf{Read off.}
+\[
+\omega^2=\frac{\rho\mathcal{A}g}{m}=\frac gh\qquad\Longrightarrow\qquad \boxed{\;T=2\pi\sqrt{\frac{m}{k_{\text{eff}}}}
+=2\pi\sqrt{\frac hg}\;}
+\]
+using $m=\rho\mathcal{A}h$. A floating body bobs like a pendulum whose length is its submerged depth.
+\end{derivbox}
+
+\textbf{Limits.} The amplitude must not exceed $h$ (or the body would leave the liquid) nor the unsubmerged height
+(or it would go under), and the body's cross-section must be uniform over the part that moves in and out of the
+liquid. The liquid that the body pushes aside also moves, adding to the effective mass, and viscosity damps the
+motion; both are neglected, so a real body bobs a little more slowly than this.
+
+\begin{exbox}{A bobbing block of wood}\label{ex:sys-floating}
+A rectangular block of wood floats upright in water with \SI{6.0}{cm} of its height submerged. It is pushed down
+slightly and released. Find the period of its oscillation.
+
+\emph{Period.} $T=2\pi\sqrt{h/g}=2\pi\sqrt{0.060/9.8}=\SI{0.49}{s}$. Neither the block's mass, nor its area, nor
+the density of the water is needed separately: all three are folded into the equilibrium depth.
+\ans{\SI{0.49}{s}}
+\end{exbox}
+
+\subsection{A tunnel through the Earth}
+
+Imagine a straight tunnel bored through the Earth, from Delhi to the far side of the planet or along any chord,
+with the air pumped out and no friction. A body dropped in falls, speeds through the middle, slows, and arrives at
+the far end just as it comes to rest; then it falls back. The motion is simple harmonic, and its period is a
+surprise.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_tunnel}
+\figcaption{fig:sys-tunnel}{A straight tunnel through a uniform Earth of radius $R_E$. Inside, the gravitational
+force points to the centre $O$ with magnitude $mgr/R_E$; its component along the tunnel is $mgx/R_E$, where $x$ is
+measured from the tunnel's midpoint $M$. The component depends on $x$ alone, not on how far the tunnel passes from
+the centre.}
+\end{figure}
+
+\begin{derivbox}{SHM in a tunnel through the Earth}
+\stepn{1} \textbf{Gravity inside a uniform Earth.} By the shell theorem (\chref{ch:gravitation},
+Section~\ref{sec:shell}), at distance $r$ from the centre of a uniform Earth only the mass inside radius $r$
+attracts, as if concentrated at the centre. Compared with the surface, that mass is smaller by the factor
+$(r/R_E)^3$, while the inverse-square law makes its pull per unit mass larger by $(R_E/r)^2$. So the field is
+$g(r)=g\,(r/R_E)^3(R_E/r)^2=g\,r/R_E$, the result of Volume~I, and the force on a body of mass $m$ is
+\[
+F=\frac{mg}{R_E}\,r ,
+\]
+directed towards the centre, where $g$ is the value at the surface.
+
+\stepn{2} \textbf{The component along the tunnel.} Let the tunnel's midpoint be $M$ and the body be at distance
+$x$ from $M$ along the tunnel (Figure~\ref{fig:sys-tunnel}). The force makes an angle with the tunnel whose cosine
+is $x/r$, so its component along the tunnel is
+\[
+F_x=-\frac{mg}{R_E}r\cdot\frac xr=-\frac{mg}{R_E}\,x .
+\]
+The perpendicular component is balanced by the tunnel wall.
+
+\stepn{3} \textbf{Read off.} $\ddot x=-(g/R_E)\,x$, SHM with
+\[
+\boxed{\;\omega=\sqrt{\frac g{R_E}},\qquad T=2\pi\sqrt{\frac{R_E}{g}}\approx\SI{84}{min}\;}
+\]
+for every straight tunnel, whatever its length or direction.
+\end{derivbox}
+
+\begin{exbox}{From one side of the Earth to the other}\label{ex:sys-tunnel}
+Take $R_E=\SI{6.37e6}{m}$ and $g=\SI{9.8}{m/s^2}$. Find the time to fall through a tunnel along a diameter, and the
+greatest speed reached. How long would a shorter chord tunnel take?
+
+\emph{Period.} $T=2\pi\sqrt{R_E/g}=2\pi\sqrt{\num{6.37e6}/9.8}=\SI{5070}{s}=\SI{84.4}{min}$. The one-way trip is
+half a period, \SI{42.2}{min}.
+
+\emph{Greatest speed.} At the centre, $v_{\max}=A\omega=R_E\sqrt{g/R_E}=\sqrt{gR_E}=\SI{7.9}{km/s}$.
+
+\emph{A chord.} Also \SI{42.2}{min}: a shorter tunnel has a gentler slope relative to gravity, and the two effects
+cancel exactly. The period equals that of a satellite skimming the surface in a circular orbit
+(\chref{ch:kepler}), and $\sqrt{gR_E}$ is that satellite's orbital speed: the body in the tunnel moves exactly as
+the shadow of such a satellite on the tunnel's line, the reference circle of \chref{ch:shm} made real.
+\ans{\SI{42.2}{min}; \SI{7.9}{km/s}; also \SI{42.2}{min}}
+\end{exbox}
+
+\textbf{Where the model stops working.} The real Earth is not uniform: its iron core makes it about two and a half times as
+dense at the centre as on average (about \SI{13}{g/cm^3} against a mean of \SI{5.5}{g/cm^3}), so gravity actually increases with depth through the mantle, and a diametral fall
+would take about \SI{38}{min} rather than \SI{42}{min} (computed from seismic models of the Earth's density). The Earth's rotation would push the body against the tunnel
+wall, and no tunnel could survive the heat and pressure of the interior. The calculation is a thought experiment
+that tests the shell theorem, not a travel plan.
+
+\begin{trapbox}{Inside the Earth, gravity falls with depth}
+Outside the Earth gravity falls as $1/r^2$; inside a uniform Earth it falls linearly, $g(r)=gr/R_E$, to zero at the
+centre. Only the linear law gives SHM. Using the outside law $mgR_E^2/r^2$ inside the Earth gives a force that grows without limit
+towards the centre, which is wrong.
+\end{trapbox}
+
+\section{Summary}\label{sec:summary-shmsystems}
+
+\begin{itemize}[itemsep=2pt]
+\item A net force $F=-kx$ proportional and opposite to the displacement gives SHM with $\omega=\sqrt{k/m}$,
+$T=2\pi\sqrt{m/k}$; conversely, $a=-\omega^2x$ requires $F=-m\omega^2x$. The period is independent of amplitude.
+\item Near any stable equilibrium $U\approx U_0+\tfrac12U''x^2$, so small oscillations are simple harmonic with
+$k=U''$. Larger oscillations are anharmonic; for $U\propto|x|^n$, $T\propto A^{1-n/2}$.
+\item A vertical spring oscillates about its loaded equilibrium (stretched $x_0=mg/k$) with the same
+$\omega=\sqrt{k/m}$; also $T=2\pi\sqrt{x_0/g}$. A spring of mass $m_s$ adds $m_s/3$ to the mass.
+\item Energy: $K=\tfrac12k(A^2-x^2)$, $U=\tfrac12kx^2$, $E=\tfrac12kA^2$ constant. $K=U$ at $x=\pm A/\sqrt2$.
+Each energy oscillates at $2f$; the time averages are $\langle K\rangle=\langle U\rangle=E/2$.
+\item Energy method: if $E=\tfrac12m_{\text{eff}}\dot x^2+\tfrac12k_{\text{eff}}x^2$, then
+$\omega^2=k_{\text{eff}}/m_{\text{eff}}$. Rolling cylinder on a spring: $m_{\text{eff}}=\tfrac32M$.
+\item Simple pendulum (small swings): $T=2\pi\sqrt{\ell/g}$, independent of the bob's mass; \SI{7.3}{\percent}
+longer at $60^\circ$ amplitude. In an accelerating frame replace $g$ by $|\vec g-\va|$.
+\item Physical pendulum: $T=2\pi\sqrt{I/(mgd)}$, equivalent length $I/(md)$. Torsional pendulum:
+$T=2\pi\sqrt{I/\kappa}$.
+\item Springs: parallel (same displacement) $k_1+k_2$; series (same force) $k_1k_2/(k_1+k_2)$; a block between two
+walls is parallel. A piece of length $\ell_1$ cut from a spring of length $\ell_s$ has constant $k\ell_s/\ell_1$.
+\item U-tube: $T=2\pi\sqrt{\ell_c/2g}$. Floating body: $T=2\pi\sqrt{h/g}$. Tunnel through a uniform Earth:
+$T=2\pi\sqrt{R_E/g}\approx\SI{84}{min}$ for any chord.
+\item Next, \chref{ch:damped} lets the energy leak away and then feeds it back in with a periodic push, which
+leads to resonance; and from \chref{ch:travelling} on, coupled oscillators pass their motion along as waves.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-shmsystems}
+
+Each type gives the clue, the method and the trap, followed by an exam-style question with one correct option.
+
+\archq{Where the kinetic and potential energies are equal}
+{``At what displacement is the kinetic energy equal to the potential energy?'', or ``what fraction of the energy is
+kinetic at a given $x$?''}
+{$U/E=(x/A)^2$ and $K/E=1-(x/A)^2$. Setting $K=U$ gives $A^2-x^2=x^2$, so $x=A/\sqrt2$.}
+{Answering $A/2$: the energies go as $x^2$, so the half-and-half point is not at half the amplitude.}
+{A particle in SHM has amplitude $A$. Its kinetic and potential energies are equal when its displacement is:}
+{$A/2$}{$A/\sqrt3$}{$A/\sqrt2$}{$A/4$\archans{C}{$K=U$ needs $x^2=A^2/2$. Option (A) assumes the energies vary
+linearly with $x$; at $A/2$, $U=E/4$ and $K=3E/4$. Option (B) gives $U=E/3$, the condition $K=2U$. Option (D) gives
+$U=E/16$.}}
+
+\archq{The frequency of the energy}
+{``A particle oscillates with frequency $f$ (some books write $n$ or $\nu$). What is the frequency of its kinetic (or
+potential) energy?''}
+{$K\propto\sin^2(\omega t)=\tfrac12(1-\cos2\omega t)$: the argument is $2\omega t$, so the energy oscillates at $2f$.}
+{Answering $f$, by thinking the energy keeps the rhythm of the displacement. It peaks at every pass through the
+centre, twice per period.}
+{A particle executes SHM with frequency $f$. The frequency with which its kinetic energy varies is:}
+{$2f$}{$f$}{$f/2$}{$4f$\archans{A}{$K=\tfrac12kA^2\sin^2(\omega t)$ repeats every half period, so its frequency is
+$2f$. Option (B) confuses the energy with the displacement; (C) halves the frequency, thinking a squared quantity
+changes more slowly; (D) doubles twice, as if the square of $\sin$ and the factor $v^2$ each doubled the frequency
+(they are the same squaring).}}
+
+\archq{A spring cut into pieces}
+{``A spring of constant $k$ is cut into lengths in a given ratio; find the new constants, in series or parallel.''}
+{A piece of length $\ell_1$ cut from a spring of length $\ell_s$ has constant $k\ell_s/\ell_1$. Then combine: series
+adds reciprocals, parallel adds directly.}
+{Thinking a shorter spring is softer. It is stiffer: $k\ell_s$ is constant.}
+{A spring of constant $k$ is cut into three pieces with lengths in the ratio $1:2:3$. The pieces are joined in series
+(constant $k'$) and, separately, in parallel (constant $k''$). The ratio $k':k''$ is:}
+{$11:1$}{$6:11$}{$1:6$}{$1:11$\archans{D}{The pieces have constants $6k$, $3k$, $2k$. In series,
+$1/k'=(1/6+1/3+1/2)/k=1/k$, so $k'=k$ (rejoining restores the original spring); in parallel $k''=11k$. Option (A)
+inverts the ratio; (B) compares the largest piece with the parallel combination; (C) compares $k$ with the largest
+piece, $6k$.}}
+
+\archq{Mass added at a key instant}
+{``A mass is placed gently on (or sticks to) an oscillating block as it passes the mean position, or at an extreme;
+find the new amplitude.''}
+{At the mean position the block has its greatest speed: the sticking is a collision, so momentum is conserved,
+$Mv=(M+m)v'$, and the new amplitude is $A'=v'/\omega'$ with $\omega'=\sqrt{k/(M+m)}$. At an extreme the block is
+at rest, so the amplitude is unchanged (only the period changes). If instead part of the block falls off at the mean
+position, the rest keeps its speed $v$, so $A'=v/\omega'$ with $\omega'=\sqrt{k/(M-m)}$.}
+{Conserving energy in the sticking: a perfectly inelastic collision loses kinetic energy. And forgetting that $\omega$
+changes too.}
+{A block of mass $M$ oscillates on a horizontal spring with amplitude $A$. As it passes the mean position, a lump of
+putty of mass $m$ dropped vertically onto it sticks. The new amplitude is:}
+{$A\sqrt{\dfrac{M+m}{M}}$}{$A\sqrt{\dfrac{M}{M+m}}$}{$A\dfrac{M}{M+m}$}{$A$\archans{B}{$v'=Mv/(M+m)$ with $v=A\omega$
+and $\omega=\sqrt{k/M}$; then $A'=v'/\omega'=\dfrac{MA\sqrt{k/M}}{(M+m)\sqrt{k/(M+m)}}=A\sqrt{M/(M+m)}$. Option (C)
+forgets that $\omega$ also changes; (A) inverts the factor; (D) is right only if the putty lands at an extreme.}}
+
+\archq{The pendulum in a lift or a car}
+{``Find the period of a pendulum in a lift accelerating up or down, in an accelerating car, or with a charged bob in a
+field.''}
+{Replace $g$ by $g_{\text{eff}}=|\vec g-\va|$: $g+a$ for a lift accelerating up, $g-a$ down, $\sqrt{g^2+a^2}$ for a
+horizontal acceleration. Then $T=2\pi\sqrt{\ell/g_{\text{eff}}}$.}
+{Getting the sign wrong (upward acceleration makes the bob ``heavier'' and the period shorter), or adding a horizontal
+acceleration to $g$ directly. In free fall the pendulum does not oscillate at all.}
+{A simple pendulum has a period of \SI{2.0}{s} on the ground. In a lift accelerating upwards at $g/2$ its period is
+about:}
+{\SI{2.45}{s}}{\SI{2.0}{s}}{\SI{1.41}{s}}{\SI{1.63}{s}\archans{D}{$g_{\text{eff}}=\tfrac32g$, so
+$T'=2.0/\sqrt{1.5}=\SI{1.63}{s}$. Option (A) multiplies by $\sqrt{1.5}$ instead of dividing, as if the extra
+``weight'' slowed the pendulum; (B) ignores the acceleration; (C)
+uses $g_{\text{eff}}=2g$.}}
+
+\archq{Period from acceleration per unit displacement}
+{``A body moves so that $a=-cx$'', often disguised as a floating body, a liquid column, a tunnel or a bead in a bowl.}
+{Any $a=-cx$ with $c>0$ is SHM with $\omega^2=c$. Derive $c$ from the restoring mechanism, then $T=2\pi/\sqrt c$.}
+{Memorising a separate formula for each system instead of recognising the linear law; or writing $\omega=c$.}
+{A floating cylinder of mass $m$ and cross-sectional area $\mathcal{A}$ is pushed down into water of density $\rho$ and
+released; its acceleration is $a=-(\rho g\mathcal{A}/m)\,y$. Its period is:}
+{$2\pi\sqrt{\dfrac{m}{\rho g\mathcal{A}}}$}{$2\pi\sqrt{\dfrac{\rho g\mathcal{A}}{m}}$}{$2\pi\dfrac{m}{\rho g\mathcal{A}}$}{$2\pi\sqrt{\dfrac{\mathcal{A}}{\rho
+gm}}$\archans{A}{$\omega^2=\rho g\mathcal{A}/m$, so $T=2\pi/\omega=2\pi\sqrt{m/(\rho g\mathcal{A})}$. Option (B) inverts the
+ratio inside the root, giving $2\pi\omega=4\pi^2/T$; (C) drops the square root, giving $2\pi/\omega^2$, which has units
+of \si{s^2}; (D) is dimensionally wrong (its units are not seconds).}}
+
+\archq{The period from a static stretch}
+{``A block hung on a spring stretches it by $x_0$; find the period of vertical oscillations'' (often with neither $m$
+nor $k$ given).}
+{$kx_0=mg$, so $m/k=x_0/g$ and $T=2\pi\sqrt{x_0/g}$. Gravity shifts the equilibrium but does not change $\omega$.}
+{Thinking the mass must be known, or that gravity changes the period.}
+{A block hung from a spring stretches it by \SI{9.8}{mm}. Taking $g=\SI{9.8}{m/s^2}$, the period of small vertical
+oscillations is:}
+{\SI{0.032}{s}}{\SI{0.20}{s}}{impossible to find without the mass}{\SI{1.95}{s}\archans{B}{$T=2\pi\sqrt{x_0/g}=
+2\pi\sqrt{0.0098/9.8}=2\pi(0.0316)=\SI{0.20}{s}$. Option (A) omits the $2\pi$; (C) misses that $m/k=x_0/g$; (D)
+multiplies $x_0$ by $g$ instead of dividing.}}
+
+\archq{The physical pendulum}
+{``A rod, ring, disc or lamina swings about a pivot; find the period'' or ``the equivalent length''.}
+{$T=2\pi\sqrt{I/(mgd)}$ with $I$ about the pivot (parallel-axis theorem) and $d$ the pivot-to-CM distance.}
+{Treating the body as a point mass at its CM (a simple pendulum of length $d$), or using $I_{\text{cm}}$ instead of
+$I$ about the pivot.}
+{A uniform rod of length $\ell$ swings about a horizontal axis through one end. Its period is:}
+{$2\pi\sqrt{\dfrac{\ell}{g}}$}{$2\pi\sqrt{\dfrac{\ell}{2g}}$}{$2\pi\sqrt{\dfrac{2\ell}{3g}}$}{$2\pi\sqrt{\dfrac{\ell}{6g}}$
+\archans{C}{$I=\tfrac13m\ell^2$, $d=\ell/2$, so $I/(md)=2\ell/3$. Option (A) puts all the mass at the far end;
+(B) puts it at the CM; (D) uses $I_{\text{cm}}=\tfrac1{12}m\ell^2$ instead of the moment about the end.}}
+
+\archq{A tunnel through the Earth}
+{``A body is dropped into a tunnel through the Earth (along a diameter or a chord); find the time to emerge or the
+speed at the centre.''}
+{Inside a uniform Earth $g(r)=gr/R_E$; along any straight tunnel this gives SHM with $\omega=\sqrt{g/R_E}$,
+$T\approx\SI{84}{min}$; the one-way trip is $T/2$.}
+{Expecting a shorter chord to take less time, or using the inverse-square law inside the Earth.}
+{A frictionless straight tunnel is dug along a chord of a uniform Earth, not through its centre. A body released from
+rest at one end reaches the other end after a time:}
+{\SI{42}{min}, the same as for a diameter}{less than \SI{42}{min}, since the tunnel is shorter}{\SI{84}{min}}
+{more than \SI{42}{min}, since only a component of gravity acts\archans{A}{The component along the tunnel is
+$mgx/R_E$, independent of the chord, so $\omega=\sqrt{g/R_E}$ and the one-way time is half of \SI{84.4}{min}.
+Options (B) and (D) each keep one of two effects that cancel exactly (a shorter path and a weaker driving force);
+(C) is the full period, there and back.}}
+
+\archq{Oscillatory but not simple harmonic}
+{``The potential energy is $U=c|x|^n$ (or the force is $-cx^3$); how does the period depend on the amplitude?''}
+{Scale it: $mv^2\sim cA^n$ and $T\sim A/v$, so $T\propto A^{1-n/2}$. Only $n=2$ gives a period independent of $A$.}
+{Assuming every oscillation is SHM with an amplitude-independent period.}
+{A particle moves in the potential $U=c|x|^3$ with $c>0$. Its period of oscillation $T$ depends on the amplitude $A$
+as:}
+{$T$ independent of $A$}{$T\propto A^{1/2}$}{$T\propto A$}{$T\propto A^{-1/2}$\archans{D}{With $n=3$,
+$T\propto A^{1-3/2}=A^{-1/2}$: larger swings are faster, because the force grows faster than $x$. Option (A) holds only
+for $n=2$; (B) is the $n=1$ case (a bouncing ball); (C) would need $n=0$, which is no force at all.}}
+
+\section{Practice Problems}\label{sec:practice-shmsystems}
+
+The problems follow the order of the chapter and rise from routine to demanding. Take $g=\SI{9.8}{m/s^2}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:sys-vertical-period} A \SI{2.0}{kg} block hangs from a spring of force constant \SI{200}{N/m}. Find
+the period of small vertical oscillations.
+\item\label{pp:sys-static} A block hung from a vertical spring stretches it by \SI{5.0}{cm}. Show that the period of
+small oscillations is $T=2\pi\sqrt{x_0/g}$, where $x_0$ is the static extension, and evaluate it.
+\item\label{pp:sys-vertical-energy} For a block on a vertical spring, show that the sum of the spring's elastic
+potential energy and the block's gravitational potential energy equals $\tfrac12ky^2$ plus a constant, where $y$ is the
+displacement from the loaded equilibrium.
+\item\label{pp:sys-potential} A particle of mass $m$ moves along $x$ (with $x>0$) in the potential
+$U=U_0\big[(a/x)^{12}-2(a/x)^6\big]$, with $U_0$ and $a$ positive constants (a model of the bond between two atoms).
+Find the equilibrium position and the angular frequency of small oscillations about it.
+\item\label{pp:sys-ke-pe} At what displacement is the kinetic energy of an oscillator one third of its potential energy?
+\item\label{pp:sys-double-amp} By what factor does the total energy change if the amplitude is doubled while $k$ is
+unchanged?
+\item\label{pp:sys-averages} Show that the average kinetic energy of an oscillator over one period equals its average
+potential energy, and that each equals $E/2$.
+\item\label{pp:sys-energy-num} A \SI{0.50}{kg} body oscillates with $\omega=\SI{10}{rad/s}$ and amplitude
+\SI{4.0}{cm}. Find the total energy, and the kinetic energy at $x=\SI{2.0}{cm}$.
+\item\label{pp:sys-energy-freq} \emph{Conceptual.} A student claims the kinetic energy of an oscillator has the same
+frequency as its displacement. Show, using $\sin^2\theta=\tfrac12(1-\cos2\theta)$, that this is wrong, and state the
+correct frequency.
+\item\label{pp:sys-heavy-spring} A block on a spring has a period of \SI{0.50}{s} when its mass is \SI{1.0}{kg} and
+\SI{0.60}{s} when its mass is \SI{1.5}{kg}. Find the spring constant and the mass of the spring.
+\item\label{pp:sys-length} Find the length of a simple pendulum that beats once a second, that is, whose period is \SI{1.0}{s}.
+\item\label{pp:sys-factors} By what factor does the period of a simple pendulum change if (a) its length is quadrupled,
+(b) it is taken to the Moon, where $g$ is a sixth as large, (c) its bob's mass is doubled?
+\item\label{pp:sys-liquid-bob} A pendulum bob of density \SI{8000}{kg/m^3} swings in water (density
+\SI{1000}{kg/m^3}). Neglecting drag, by what factor is its period longer than in air?
+\item\label{pp:sys-bowl} A small ball slides without friction inside a smooth hemispherical bowl of radius
+\SI{40}{cm}. Find the period of small oscillations about the bottom.
+\item\label{pp:sys-rod-offset} A uniform rod of length \SI{1.2}{m} is pivoted \SI{30}{cm} from one end. Find the
+period of small oscillations.
+\item\label{pp:sys-torsion-ring} A disc on a torsion wire oscillates with period \SI{2.0}{s}. A thin ring of the same
+mass and radius is laid on the disc, centred on the wire. Find the new period.
+\item\label{pp:sys-series-parallel} Springs of \SI{200}{N/m} and \SI{300}{N/m} are attached to a block. Find
+$k_{\text{eq}}$ in series and in parallel, and say which arrangement oscillates faster.
+\item\label{pp:sys-walls} A \SI{1.0}{kg} block on a frictionless table is attached to a wall on its left by a spring
+of \SI{100}{N/m} and to a wall on its right by a spring of \SI{300}{N/m}. Find the period.
+\item\label{pp:sys-floating} A cylinder of wood of density \SI{600}{kg/m^3} and height \SI{20}{cm} floats upright in
+water. Find the period of its small vertical oscillations.
+\item\label{pp:sys-tunnel-speed} A body is dropped into a tunnel along a diameter of a uniform Earth
+($R_E=\SI{6.37e6}{m}$). Find its speed when it is halfway to the centre ($r=R_E/2$).
+\end{enumerate}
+
+\subsection*{Answers}
+
+\begin{enumerate}[itemsep=2pt]
+\item $T=2\pi\sqrt{m/k}=2\pi\sqrt{2.0/200}=\SI{0.63}{s}$; gravity shifts the equilibrium but not the period.
+\item $kx_0=mg$ gives $m/k=x_0/g$, so $T=2\pi\sqrt{x_0/g}=2\pi\sqrt{0.050/9.8}=\SI{0.45}{s}$.
+\item With $y$ down from equilibrium, the spring energy is $\tfrac12k(x_0+y)^2$ and the gravitational energy $-mgy$
+(plus constants). Expanding, $\tfrac12kx_0^2+kx_0y+\tfrac12ky^2-mgy$; since $kx_0=mg$ the linear terms cancel,
+leaving $\tfrac12ky^2+\tfrac12kx_0^2$.
+\item $U'=U_0\big[-12a^{12}/x^{13}+12a^6/x^7\big]=0$ at $x=a$. There $U''=U_0(156-84)/a^2=72U_0/a^2>0$ (stable), so
+$\omega=\sqrt{72U_0/(ma^2)}=(6/a)\sqrt{2U_0/m}$.
+\item $K=\tfrac13U$ means $K=\tfrac14E$ and $U=\tfrac34E$, so $x^2/A^2=\tfrac34$ and $x=\pm\tfrac{\sqrt3}2A\approx\pm0.87A$.
+\item $E\propto A^2$, so the energy is multiplied by four.
+\item $\langle\sin^2\rangle=\langle\cos^2\rangle=\tfrac12$ over a period, so $\langle K\rangle=\tfrac12kA^2\cdot\tfrac12
+=E/2$, and likewise $\langle U\rangle=E/2$.
+\item $E=\tfrac12m\omega^2A^2=\tfrac12(0.50)(100)(0.040)^2=\SI{0.040}{J}$. At $x=A/2$, $K=\tfrac34E=\SI{0.030}{J}$.
+\item $K=\tfrac12kA^2\sin^2\omega t=\tfrac14kA^2(1-\cos2\omega t)$. The argument is $2\omega t$, so $K$ oscillates at
+$2f$, twice the frequency of the displacement.
+\item $T^2=4\pi^2(m+m_s/3)/k$. Subtracting the two cases, $(0.36-0.25)k/4\pi^2=0.50$, so $k=\SI{179}{N/m}$; then
+$m_s/3=0.25k/4\pi^2-1.0=0.136$, so $m_s=\SI{0.41}{kg}$.
+\item $\ell=g(T/2\pi)^2=9.8/(4\pi^2)=\SI{0.248}{m}$, a quarter of the seconds pendulum of Example~\ref{ex:sys-seconds}, since $\ell\propto T^2$.
+\item (a) $T\propto\sqrt\ell$: it doubles. (b) $T\propto1/\sqrt g$: it grows by $\sqrt6=2.45$. (c) No change; the
+mass cancels.
+\item The buoyancy reduces the effective weight: $g_{\text{eff}}=g(1-1000/8000)=0.875g$, so the period is longer by
+$1/\sqrt{0.875}=1.07$.
+\item The normal force plays the part of the string tension, so this is a pendulum of length $R$:
+$T=2\pi\sqrt{0.40/9.8}=\SI{1.27}{s}$.
+\item $d=\SI{0.30}{m}$ from the centre; $I=m\ell^2/12+md^2=m(0.12+0.09)=0.21m$ (in \si{kg.m^2} per kg);
+$T=2\pi\sqrt{0.21/(9.8\times0.30)}=\SI{1.68}{s}$.
+\item The ring adds $MR^2$, twice the disc's $\tfrac12MR^2$, so $I$ triples and $T=2.0\sqrt3=\SI{3.46}{s}$.
+\item Series: $k_{\text{eq}}=200\times300/500=\SI{120}{N/m}$. Parallel: \SI{500}{N/m}. Parallel is stiffer, so it
+oscillates faster (by $\sqrt{500/120}=2.04$).
+\item The springs act in parallel: $k_{\text{eq}}=\SI{400}{N/m}$, $T=2\pi\sqrt{1.0/400}=\SI{0.31}{s}$.
+\item It floats with $h=(600/1000)(20)=\SI{12}{cm}$ submerged, so $T=2\pi\sqrt{0.12/9.8}=\SI{0.70}{s}$.
+\item $v=\omega\sqrt{R_E^2-r^2}=\sqrt{g/R_E}\cdot\tfrac{\sqrt3}2R_E=\tfrac{\sqrt3}2\sqrt{gR_E}=\SI{6.8}{km/s}$.
+\end{enumerate}
+
+\section{Challenge Problems}\label{sec:challenge-shmsystems}
+
+These need several ideas from the chapter together; full solutions follow each.
+
+\begin{challengebox}{A pendulum in an accelerating frame}
+A simple pendulum of length $\ell=\SI{1.0}{m}$ hangs in a vehicle. Find its period (a) when the vehicle is a lift
+accelerating upwards at $a=\SI{2.0}{m/s^2}$, and (b) when it is a car accelerating horizontally at
+$a=\SI{2.0}{m/s^2}$; in (b) find also the angle at which the bob hangs at rest relative to the car
+(Figure~\ref{fig:sys-accelpend}).
+\challengeans{The pendulum responds to $\vec g_{\text{eff}}=\vec g-\va$ in its frame. (a) Upward acceleration adds to
+gravity: $g_{\text{eff}}=g+a=\SI{11.8}{m/s^2}$, so $T=2\pi\sqrt{1.0/11.8}=\SI{1.83}{s}$, shorter than the
+\SI{2.01}{s} at rest. (b) The horizontal pseudo-force combines with gravity at right angles:
+$g_{\text{eff}}=\sqrt{9.8^2+2.0^2}=\SI{10.0}{m/s^2}$, giving $T=2\pi\sqrt{1.0/10.0}=\SI{1.99}{s}$, barely changed;
+the bob hangs backwards at $\arctan(2.0/9.8)=11.5^\circ$ from the vertical and swings about that line. A pendulum
+always swings about the direction of effective gravity, with a period set by its magnitude.}
+\end{challengebox}
+
+\begin{challengebox}{The pendulum clock that loses time}
+A pendulum clock keeps perfect time at \SI{20}{\celsius}. On a hot day the temperature is \SI{20}{\celsius} higher,
+and the pendulum's steel rod expands; its coefficient of linear expansion is
+$\alpha_\ell=\SI{1.2e-5}{\per\kelvin}$ (\chref{ch:thermal}). Does the clock run fast or slow, and by how many seconds
+per day? Treat the pendulum as a simple pendulum.
+\challengeans{$T=2\pi\sqrt{\ell/g}$, so a small fractional change in length gives
+$\Delta T/T=\tfrac12\Delta\ell/\ell=\tfrac12\alpha_\ell\,\Delta t_C$, where $\Delta t_C$ is the temperature rise. The
+period grows, so each tick takes longer and the clock runs slow. In a day of \SI{86400}{s} it falls behind by
+\[
+\tfrac12\alpha_\ell\,\Delta t_C\times86400=\tfrac12(\num{1.2e-5})(20)(86400)=\SI{10.4}{s}.
+\]
+The $\tfrac12$ comes from the square root. Precision clocks avoid the error with pendulums of invar (an alloy that
+barely expands) or with compensating rods of two metals.}
+\end{challengebox}
+
+\begin{challengebox}{A U-tube with a sloping arm}\label{chal:sys-utube}
+(a) Liquid fills a U-tube of uniform bore with vertical arms, the total length of the liquid column being
+$\ell_c=\SI{40}{cm}$. Show that the motion after a disturbance is simple harmonic and find its period. (b) One arm is
+now bent so that it slopes at $30^\circ$ to the horizontal, the other staying vertical, with the same length of
+liquid. Find the new period.
+\challengeans{(a) This is the derivation of Section~\ref{sec:shm-more}: displaced by $x$ along the tube, the surfaces
+differ in height by $2x$, and $\rho\mathcal{A}\ell_c\ddot x=-2\rho\mathcal{A}gx$, so $\omega^2=2g/\ell_c$ and
+$T=2\pi\sqrt{0.40/19.6}=\SI{0.90}{s}$, whatever the liquid. (b) Move the liquid a distance $x$ along the tube,
+rising in the vertical arm. That surface rises by $x$; the surface in the sloping arm moves $x$ along its arm and so
+falls by only $x\sin30^\circ$. The unbalanced head is $x(1+\sin30^\circ)$, giving
+$\rho\mathcal{A}\ell_c\ddot x=-\rho\mathcal{A}gx(1+\sin30^\circ)$, so $\omega^2=g(1+\sin30^\circ)/\ell_c=1.5g/\ell_c$ and
+$T=2\pi\sqrt{0.40/14.7}=\SI{1.04}{s}$. The general result for arms at angles $\alpha$ and $\beta$ to the horizontal is
+$\omega^2=g(\sin\alpha+\sin\beta)/\ell_c$; two vertical arms give (a).}
+\end{challengebox}
+
+\begin{challengebox}{A ring swinging on a nail}
+A thin ring of radius $R=\SI{10}{cm}$ hangs on a horizontal nail through its rim and swings in its own plane
+(Figure~\ref{fig:sys-physical}, right). Find its period and the length of the equivalent simple pendulum.
+\challengeans{The ring is a physical pendulum with $d=R$. About its rim, the parallel-axis theorem gives
+$I=I_{\text{cm}}+mR^2=2mR^2$. So
+\[
+T=2\pi\sqrt{\frac{2mR^2}{mgR}}=2\pi\sqrt{\frac{2R}g}=2\pi\sqrt{\frac{0.20}{9.8}}=\SI{0.90}{s},
+\]
+and the equivalent simple pendulum has length $I/(md)=2R=\SI{20}{cm}$, the diameter. Curiously this is the same
+period as the \SI{40}{cm} U-tube of the previous problem: a numerical coincidence, since the physics is entirely
+different ($\ell_{\text{eq}}=2R$ for the ring and $\ell_c/2$ for the liquid).}
+\end{challengebox}
+
+\begin{challengebox}{A very long pendulum}\label{chal:sys-longpendulum}
+The derivation of $T=2\pi\sqrt{\ell/g}$ assumed that gravity points the same way everywhere. For a pendulum whose
+length $\ell$ is comparable with the Earth's radius $R_E$, gravity on the displaced bob points towards the Earth's
+centre instead. Show that the period of small oscillations is $T=2\pi\big/\sqrt{g(1/\ell+1/R_E)}$, and find it for
+$\ell=R_E$ and for $\ell\to\infty$.
+\challengeans{Displace the bob a small horizontal distance $x$. The string now makes an angle $x/\ell$ with the
+vertical through the suspension point, so the tension (approximately $mg$) has a horizontal component $mgx/\ell$
+pulling the bob back. Gravity at the bob points towards the Earth's centre, which is at angle $x/R_E$ from the
+original vertical on the side of the equilibrium, so gravity also has a horizontal component $mgx/R_E$ pulling the
+bob back. The restoring force is $mg(1/\ell+1/R_E)x$, so $\omega^2=g(1/\ell+1/R_E)$. For $\ell=R_E$,
+$T=2\pi\sqrt{R_E/2g}=\SI{59.7}{min}$. For $\ell\to\infty$ the string supplies no restoring force and
+$T\to2\pi\sqrt{R_E/g}=\SI{84.4}{min}$: the period of the tunnel through the Earth and of a grazing satellite,
+the longest period any pendulum near the Earth can have. For ordinary pendulums $1/R_E$ is negligible beside
+$1/\ell$, which is why the uniform-field idealisation is safe.}
+\end{challengebox}
+
+\begin{challengebox}{Two blocks joined by a spring}
+Blocks of mass $m_1=\SI{1.0}{kg}$ and $m_2=\SI{2.0}{kg}$ lie on a frictionless table, joined by a spring of force
+constant \SI{60}{N/m}. They are pulled apart and released from rest. Show that each block executes SHM and find the
+period.
+\challengeans{Let the positions be $x_1$ and $x_2$ and the extension of the spring $e=x_2-x_1-\ell_s$. The spring pulls
+the blocks together: $m_1\ddot x_1=ke$ and $m_2\ddot x_2=-ke$. No external horizontal force acts, so the centre of
+mass, at rest initially, stays at rest (\chref{ch:com}). Subtracting the equations after dividing by the masses,
+\[
+\ddot e=\ddot x_2-\ddot x_1=-k\left(\frac1{m_1}+\frac1{m_2}\right)e=-\frac k{m_{\text{red}}}\,e,\qquad
+m_{\text{red}}=\frac{m_1m_2}{m_1+m_2},
+\]
+the reduced mass. So the extension oscillates with $\omega=\sqrt{k/m_{\text{red}}}$, and each block, being a fixed fraction of the
+extension away from the fixed CM, oscillates in step with the same $\omega$. Here $m_{\text{red}}=\tfrac23$\,kg,
+$\omega=\sqrt{90}=\SI{9.49}{rad/s}$ and $T=\SI{0.66}{s}$. Limiting case: as $m_2\to\infty$, $m_{\text{red}}\to m_1$ and we recover a
+single block on a spring fixed to a wall. This is the model of a vibrating diatomic molecule.}
+\end{challengebox}

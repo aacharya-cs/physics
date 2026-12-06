@@ -1,0 +1,57 @@
+% mm_equivalence: why a magnetised bar acts like a solenoid (Vol IV Ch 10, fig:mm-equivalence)
+% (a) A solenoid of N turns carrying I: its moment N I A points along the axis (right-hand
+%     rule), and outside it has the field of the bar magnet in (b).
+% (c) End-on view of a magnetised bar (moment out of the page): every atom is a tiny
+%     current loop circulating anticlockwise.  Where two loops touch, their currents run in
+%     opposite directions and cancel; only the currents on the boundary survive, so (d) the
+%     bar is equivalent to one current circulating round its surface.
+\begin{tikzpicture}
+% (a) solenoid
+\begin{scope}
+  \foreach \x in {0,0.32,...,2.24}{
+    \draw[cGrey,thin line] (\x+0.16,0.5) arc[start angle=90,end angle=270,x radius=0.13,y radius=0.5];
+  }
+  \foreach \x in {0,0.32,...,2.24}{
+    \draw[cPrim,construction] (\x,-0.5) arc[start angle=-90,end angle=90,x radius=0.13,y radius=0.5];
+  }
+  \draw[cPrim,construction] (-0.45,0.5) -- (0.16,0.5);
+  \foreach \x in {0.32,0.96,1.60}{\draw[current arrow=0.5] (\x+0.13,0.12) -- (\x+0.13,-0.12);}
+  \node[cPrim,anchor=south] at (-0.3,0.5) {$I$};
+  \draw[moment] (0.4,0) -- (2.0,0);
+  \node[anchor=west] at (2.45,0) {$\vmu$};
+  \node[anchor=north] at (1.2,-0.95) {(a) solenoid};
+\end{scope}
+% (b) bar magnet
+\begin{scope}[shift={(3.5,0)}]
+  \fill[south pole] (0,-0.35) rectangle (1.2,0.35);
+  \fill[north pole] (1.2,-0.35) rectangle (2.4,0.35);
+  \draw[outline] (0,-0.35) rectangle (2.4,0.35);
+  \node at (0.25,0) {S}; \node at (2.15,0) {N};
+  \draw[moment] (0.6,0) -- (1.8,0);
+  \node[anchor=south] at (1.2,0.35) {$\vmu$};
+  \node[anchor=north] at (1.2,-0.95) {(b) bar magnet};
+\end{scope}
+% (c) atomic loops, moment out of the page
+\begin{scope}[shift={(7.2,-0.75)}]
+  \fill[cMoon] (0,0) rectangle (2.0,1.5);
+  \foreach \i in {0,1,2,3}{\foreach \j in {0,1,2}{
+     \draw[cPrim,thin line,-smallhead] (0.5*\i+0.25,0.5*\j+0.07)
+        arc[start angle=-90,end angle=250,radius=0.18];
+  }}
+  \draw[outline] (0,0) rectangle (2.0,1.5);
+  \node[anchor=north] at (1.0,-0.2) {(c) atomic loops};
+\end{scope}
+% (d) surface current
+\begin{scope}[shift={(10.1,-0.75)}]
+  \fill[cMoon] (0,0) rectangle (2.0,1.5);
+  \draw[outline] (0,0) rectangle (2.0,1.5);
+  \draw[cPrim,construction] (-0.08,-0.08) rectangle (2.08,1.58);
+  \draw[current arrow=0.5] (-0.08,-0.08) -- (2.08,-0.08);
+  \draw[current arrow=0.5] (2.08,-0.08) -- (2.08,1.58);
+  \draw[current arrow=0.5] (2.08,1.58) -- (-0.08,1.58);
+  \draw[current arrow=0.5] (-0.08,1.58) -- (-0.08,-0.08);
+  \pic at (1.0,0.75) {out of page};
+  \node[anchor=west] at (1.1,0.75) {$\vmu$};
+  \node[anchor=north] at (1.0,-0.2) {(d) surface current};
+\end{scope}
+\end{tikzpicture}

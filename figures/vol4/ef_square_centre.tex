@@ -1,0 +1,28 @@
+% ef_square_centre: the field at the centre of a square with +q, +q on the top side and
+% -q, -q on the bottom side (Vol IV Ch 2, fig:ef-square-centre, Example ex:ef-square-centre).
+% Side a = 3.0 cm, centre O at the origin, corners at (+-1.5, +-1.5).  Each charge alone gives
+% E0 = 2q/(4 pi eps0 a^2) at O.  Along each diagonal the field of the +q (away from it) and of
+% the -q (towards it) point the same way, from the +q corner to the -q corner: 2E0 each.
+% Drawn: E0 = 0.50 cm, so each diagonal pair is 1.00 cm along (+-1,-1)/sqrt2, and the
+% resultant is 2 sqrt2 E0 = 1.414 cm straight down, from the + side towards the - side.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\h{1.5}\def\d{1.00}
+  \coordinate (O) at (0,0);
+  \coordinate (TL) at (-\h,\h); \coordinate (TR) at (\h,\h);
+  \coordinate (BL) at (-\h,-\h); \coordinate (BR) at (\h,-\h);
+  \draw[guide] (TL) -- (TR) -- (BR) -- (BL) -- cycle;
+  \draw[guide] (TL) -- (BR); \draw[guide] (TR) -- (BL);
+  \pic at (TL) {pos charge}; \pic at (TR) {pos charge};
+  \pic at (BL) {neg charge}; \pic at (BR) {neg charge};
+  \node[anchor=south east,inner sep=4pt] at (TL) {$+q$};
+  \node[anchor=south west,inner sep=4pt] at (TR) {$+q$};
+  \node[anchor=north east,inner sep=4pt] at (BL) {$-q$};
+  \node[anchor=north west,inner sep=4pt] at (BR) {$-q$};
+  \fill[cInk] (O) circle[radius=0.04];
+  \node[anchor=south,inner sep=5pt] at (O) {$O$};
+  % each diagonal: field of its +q and its -q together, 2E0, from the + corner to the - corner
+  \draw[efield] (O) -- ++({\d/sqrt(2)},{-\d/sqrt(2)}) node[anchor=south west,inner sep=1pt] {$2E_0$};
+  \draw[efield] (O) -- ++({-\d/sqrt(2)},{-\d/sqrt(2)}) node[anchor=south east,inner sep=1pt] {$2E_0$};
+  \draw[efield,resultant] (O) -- ++(0,{-\d*sqrt(2)}) node[pos=0.8,anchor=west,inner sep=3pt] {$\vE$};
+  \draw[dim] ($(TL)+(0,0.6)$) -- node[above,text=cSteel] {$a$} ($(TR)+(0,0.6)$);
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% cur_power_which: which power formula to use (Vol IV Ch 6, fig:cur-power-which).
+% (a) Resistors on the same voltage V (in parallel, or a heater on the mains):
+%     P = V^2/R, so the SMALLER resistance takes more power.
+% (b) Resistors carrying the same current I (in series): P = I^2 R, so the LARGER
+%     resistance takes more power.  Units V = I = 1.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},
+    bookplot, width=5.6cm, height=4.4cm, xmin=0, xmax=4.3, ymin=0, ymax=4.4,
+    xlabel={$R$}, ylabel={$P$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south east,rotate=-90,inner sep=2pt}]
+  \nextgroupplot
+    \addplot[cPrim,domain=0.23:4,samples=100] {1/x};
+    \node[cPrim,anchor=west] at (axis cs:1.2,2.4) {$P=\dfrac{V^2}{R}$};
+    \node[anchor=north] at (axis cs:2.1,-0.55) {(a) same voltage};
+  \nextgroupplot
+    \addplot[cCrim,domain=0:4,samples=2] {x};
+    \node[cCrim,anchor=west] at (axis cs:0.25,3.3) {$P=I^2R$};
+    \node[anchor=north] at (axis cs:2.1,-0.55) {(b) same current};
+\end{groupplot}
+\end{tikzpicture}

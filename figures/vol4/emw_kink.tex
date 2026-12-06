@@ -1,0 +1,32 @@
+% emw_kink: why an accelerated charge radiates (Vol IV Ch 13, fig:emw-kink)
+% A positive charge moving to the right at speed v is stopped abruptly at the origin, taking a
+% short time tau.  At a time t later, news of the stop has spread to radius ct (inner circle):
+% inside, the field lines are radial from the origin.  Beyond c(t + tau) (outer circle), the
+% field is still that of a charge that kept moving, radial from (vt, 0) (ghost dot).  In the
+% thin shell between, the lines are joined by a sideways kink: a transverse field moving
+% outwards at c, largest at right angles to the motion (proportional to sin theta) and zero
+% along it.  Computed (python3): 12 lines at 30 deg spacing; ct = 1.8, c(t + tau) = 2.1,
+% vt = 0.6 (v = c/3, exaggerated; the equal angles inside and outside are the low-speed
+% approximation).
+\begin{tikzpicture}
+  \draw[guide] (0,0) circle[radius=1.8];
+  \draw[guide] (0,0) circle[radius=2.1];
+\draw[E line=0.25] (0.193,0.052) -- (1.739,0.466) -- (2.063,0.392) -- (2.934,0.625);
+\draw[E line=0.25] (0.141,0.141) -- (1.273,1.273) -- (1.754,1.154) -- (2.400,1.800);
+\draw[E line=0.25] (0.052,0.193) -- (0.466,1.739) -- (1.082,1.800) -- (1.322,2.693);
+\draw[E line=0.25] (-0.052,0.193) -- (-0.466,1.739) -- (0.037,2.100) -- (-0.202,2.993);
+\draw[E line=0.25] (-0.141,0.141) -- (-1.273,1.273) -- (-1.154,1.754) -- (-1.800,2.400);
+\draw[E line=0.25] (-0.193,0.052) -- (-1.739,0.466) -- (-1.983,0.692) -- (-2.854,0.925);
+\draw[E line=0.25] (-0.193,-0.052) -- (-1.739,-0.466) -- (-1.983,-0.692) -- (-2.854,-0.925);
+\draw[E line=0.25] (-0.141,-0.141) -- (-1.273,-1.273) -- (-1.154,-1.754) -- (-1.800,-2.400);
+\draw[E line=0.25] (-0.052,-0.193) -- (-0.466,-1.739) -- (0.037,-2.100) -- (-0.202,-2.993);
+\draw[E line=0.25] (0.052,-0.193) -- (0.466,-1.739) -- (1.082,-1.800) -- (1.322,-2.693);
+\draw[E line=0.25] (0.141,-0.141) -- (1.273,-1.273) -- (1.754,-1.154) -- (2.400,-1.800);
+\draw[E line=0.25] (0.193,-0.052) -- (1.739,-0.466) -- (2.063,-0.392) -- (2.934,-0.625);
+  \pic at (0,0) {pos charge};
+  \node[dot,ghost,cCrim,minimum size=5pt] at (0.6,0) {};
+  \draw[leader] (0.62,-0.06) -- (1.0,-0.62) node[anchor=north,font=\footnotesize,align=center,knockout] {where it would\\have been};
+  \node[anchor=south west,font=\footnotesize,text=cSteel,inner sep=1pt] at ({1.8*cos(118)},{1.8*sin(118)}) {$r=ct$};
+  \draw[leader] ({2.1*cos(62)},{2.1*sin(62)}) -- (1.6,2.35) node[anchor=west,font=\footnotesize] {kink: the radiation};
+  \draw[velocity] (-2.9,-2.75) -- (-1.9,-2.75) node[anchor=west,text=cInk,font=\footnotesize,knockout] {$\vv$ before the stop};
+\end{tikzpicture}

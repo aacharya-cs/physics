@@ -1,0 +1,20 @@
+% ef_disc_plot: axial field of a uniformly charged disc (Vol IV Ch 2, fig:ef-disc-plot)
+% E in units of sigma/(2 eps0) against u = z/R:  E = 1 - u/sqrt(1+u^2).
+% Infinite-sheet value 1 (guide); point-charge field of Q = sigma pi R^2,
+% E = R^2/(2 z^2) in these units = 1/(2u^2) (dashed, u > 0.72).
+% At u = 0.1 the disc gives 0.900, at u = 3 it gives 0.0513 vs the point 0.0556.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.2cm, height=5.0cm,
+    xmin=0, xmax=4.3, ymin=0, ymax=1.15,
+    xtick={1,2,3,4}, xticklabels={$R$,$2R$,$3R$,$4R$},
+    ytick={1}, yticklabels={$\dfrac{\sigma}{2\varepsilon_0}$},
+    xlabel={distance $z$ from the disc}, ylabel={$E$},
+    ylabel style={at={(axis description cs:-0.03,0.5)}}]
+  \addplot[guide,domain=0:4.1,samples=2] {1};
+  \addplot[cAcc,thin line,dash pattern=on 3pt off 2pt,domain=0.72:4.1,samples=80] {1/(2*x^2)};
+  \addplot[cAcc,domain=0:4.1,samples=160] {1-x/sqrt(1+x^2)};
+  \node[anchor=south west,font=\footnotesize] at (axis cs:1.6,1.0) {infinite sheet};
+  \node[cAcc,anchor=west,font=\footnotesize] at (axis cs:0.95,0.62) {point charge $\sigma\pi R^2$};
+  \node[cAcc,anchor=west] at (axis cs:0.3,0.25) {disc};
+\end{axis}
+\end{tikzpicture}

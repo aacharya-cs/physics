@@ -1,0 +1,28 @@
+% wav_seismic: the S-wave shadow zone (Vol V Ch 4, fig:wav-seismic)
+% Earth radius 2.4 cm, outer core radius 2.4*3480/6371 = 1.31 cm.  Earthquake at the top
+% (angle 90 deg).  A straight chord from the source reaching angular distance D (centre angle)
+% has minimum distance R cos(D/2) from the centre; it misses the core when R cos(D/2) > Rc,
+% i.e. D < 2 acos(1.31/2.4) = 113.8 deg in this straight-ray model (real curved rays: about 104 deg).
+% S rays drawn for D = 30, 60, 90, 104 on both sides; shadow arc 104..256 deg shaded steel.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{2.4}\def\Rc{1.31}
+  \fill[cMoon] (0,0) circle (\R);
+  \fill[cAmber!45] (0,0) circle (\Rc);
+  \fill[cAmber!80] (0,0) circle (0.68);
+  \draw[outline] (0,0) circle (\R);
+  \draw[thin line,cInk] (0,0) circle (\Rc);
+  % shadow arc: from angular distance 104 to 256, measured from the source at 90 deg
+  \draw[cCrim,ultra thick,line cap=butt] (90+104:\R+0.12) arc[start angle=90+104,end angle=90+256,radius=\R+0.12];
+  % rays
+  \foreach \D in {30,60,90,104}{
+    \draw[cTeal,construction,-smallhead] (90:\R) -- (90+\D:\R);
+    \draw[cTeal,construction,-smallhead] (90:\R) -- (90-\D:\R);}
+  \node[star,star points=8,star point ratio=2,fill=cCrim,inner sep=1.4pt] at (90:\R) {};
+  \node[anchor=south] at (90:\R+0.12) {earthquake};
+  \draw[leader] (1.55,-1.25) -- (2.75,-1.75) node[anchor=west,font=\footnotesize,align=left] {mantle\\(solid)};
+  \node[font=\footnotesize,align=center] at (0,-0.98) {outer core\\(liquid)};
+  \node[anchor=north,align=center] at (0,-\R-0.2) {S-wave shadow: no S-waves arrive};
+  \draw[leader] (90+104:\R) -- (90+104:\R+0.55) node[anchor=east] {$104^\circ$};
+  \draw[leader] (90-104:\R) -- (90-104:\R+0.55) node[anchor=west] {$104^\circ$};
+  \node[cTeal,anchor=west,font=\footnotesize,align=left] at (2.65,1.6) {S-waves\\through the mantle};
+\end{tikzpicture}

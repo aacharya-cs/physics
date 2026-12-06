@@ -1,0 +1,12 @@
+% ac_impedance_triangle: the impedance triangle (Vol IV Ch 12, fig:ac-impedance-triangle)
+% The LCR phasor triangle divided by I0: legs R and X_L - X_C, hypotenuse Z,
+% angle phi with tan phi = (X_L - X_C)/R, cos phi = R/Z.  Drawn for R = 3, X_L - X_C = 1.5 (cm).
+\begin{tikzpicture}
+  \draw[outline,fill=cMoon!50] (0,0) -- (3.0,0) -- (3.0,1.5) -- cycle;
+  \draw[right angle] (2.8,0) -- (2.8,0.2) -- (3.0,0.2);
+  \node[anchor=north] at (1.5,0) {$R$};
+  \node[anchor=west] at (3.0,0.75) {$X_L-X_C$};
+  \node[anchor=south east] at (1.5,0.75) {$Z=\sqrt{R^2+(X_L-X_C)^2}$};
+  \draw[angle arc] (0.8,0) arc[start angle=0,end angle=26.6,radius=0.8];
+  \node at (13:1.05) {$\phi$};
+\end{tikzpicture}

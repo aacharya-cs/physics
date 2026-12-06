@@ -1,0 +1,41 @@
+% mf_hall: the Hall effect in a slab (Ch 8, fig:mf-hall)
+% Right-handed axes: x to the right (current), y up (B), z towards the reader
+% (drawn down and to the left).  Slab: length along x, thickness t along y,
+% width w along z.  If the carriers are electrons they drift along -x; the
+% force (-e)(-v_d x) x (B y) = e v_d B z pushes them towards the FRONT face,
+% which becomes negative; the back face is left positive.  The transverse field
+% builds up until eE_H = e v_d B; then V_H = E_H w = IB/(n e t).
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.55cm,-0.40cm)}]
+  \def\L{4.2}
+  \def\t{0.45}
+  \def\w{2.0}
+  % slab faces: top, front, right end
+  \fill[cMoon] (0,\t,0) -- (\L,\t,0) -- (\L,\t,-\w) -- (0,\t,-\w) -- cycle;
+  \fill[cMoon!80!cGrey] (0,0,0) -- (\L,0,0) -- (\L,\t,0) -- (0,\t,0) -- cycle;
+  \fill[cMoon!65!cGrey] (\L,0,0) -- (\L,0,-\w) -- (\L,\t,-\w) -- (\L,\t,0) -- cycle;
+  \draw[outline] (0,0,0) -- (\L,0,0) -- (\L,0,-\w) -- (\L,\t,-\w) -- (0,\t,-\w) -- (0,\t,0) -- cycle;
+  \draw[outline] (0,\t,0) -- (\L,\t,0) -- (\L,0,0) (\L,\t,0) -- (\L,\t,-\w);
+  % charges: front face negative, back edge positive
+  \foreach \x in {0.6,1.4,...,3.8} \node[cPrim,font=\footnotesize] at (\x,0.22,0) {$-$};
+  \foreach \x in {0.6,1.4,...,3.8} \node[cCrim,font=\footnotesize,anchor=south] at (\x,\t,-\w) {$+$};
+  % current
+  \draw[current] (-1.3,\t/2,-\w/2) -- (-0.1,\t/2,-\w/2) node[pos=0.4,anchor=south,cPrim] {$I$};
+  \draw[current] (\L+0.1,\t/2,-\w/2) -- (\L+1.1,\t/2,-\w/2);
+  % field
+  \foreach \x/\zz in {1.8/-0.6,3.6/-0.6,2.9/-1.6}
+    \draw[bfield] (\x,\t,\zz) -- (\x,\t+1.1,\zz);
+  \node[cTeal,anchor=south,inner sep=1pt] at (3.6,\t+1.1,-0.6) {$\B$};
+  % electron drift and force
+  \draw[velocity] (2.4,\t,-1.0) -- (1.7,\t,-1.0) node[anchor=south,inner sep=1pt] {$\vv_d$};
+  \draw[force] (2.4,\t,-1.0) -- (2.4,\t,-0.25);
+  \node[cCrim,anchor=west,inner sep=2pt] at (2.45,\t,-0.45) {$\vF$};
+  \pic[scale=0.55] at (2.4,\t,-1.0) {neg charge};
+  % dimensions
+  \draw[dim] (\L+0.35,0,0) -- (\L+0.35,\t,0) node[midway,anchor=west,inner sep=2pt] {$t$};
+  \draw[dim] (\L+0.25,-0.25,0) -- (\L+0.25,-0.25,-\w) node[midway,anchor=north west,inner sep=1pt] {$w$};
+  % Hall voltmeter between front and back faces (leads drawn in page coordinates)
+  \draw[circuit] (0.5,0.1,0) -- (0.5,-0.6,0) -- (-1.5,-0.6,0) -- (-1.5,0.0,0);
+  \draw[circuit] (0.3,\t,-\w) -- ++(0,0.7,0) -- (-1.5,1.95,0) -- (-1.5,0.6,0);
+  \draw[cInk,thin line,fill=white] (-1.5,0.3,0) circle[radius=0.3];
+  \node at (-1.5,0.3,0) {$V_H$};
+\end{tikzpicture}

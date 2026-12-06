@@ -1,0 +1,42 @@
+% mf_cyclotron: the cyclotron seen from above (Ch 8, fig:mf-cyclotron)
+% Two hollow D-shaped electrodes (dees) of radius R with a gap between them,
+% in a uniform B into the page.  Inside a dee there is no electric field and a
+% positive ion moves on a semicircle (anticlockwise, since F = q v x B points
+% to the centre for B into the page).  Each crossing of the gap adds qV, so
+% the radius after k half-turns is r_k = r_1 sqrt(k) (K grows linearly in k and
+% r is proportional to sqrt(K)).  Path computed in python3 from these rules:
+% r_1 = 0.62, gap 0.36, R = 2.6; each half circle starts where the last gap
+% crossing ended, so the centres drift slightly up and down, as in a real
+% machine.  The last arc leaves through the deflector.  Oscillator below.
+\begin{tikzpicture}
+  \def\g{0.36}
+  \def\R{2.6}
+  % the dees
+  \draw[conductor] (\g/2,-\R) arc[start angle=-90,end angle=90,radius=\R] -- cycle;
+  \draw[conductor] (-\g/2,\R) arc[start angle=90,end angle=270,radius=\R] -- cycle;
+  \node[anchor=north east,font=\footnotesize] at (-1.9,-1.95) {dee};
+  \node[anchor=north west,font=\footnotesize] at (2.25,-1.6) {dee};
+  % field
+  \foreach \x/\y in {-1.95/0.0,1.95/-0.6,-1.05/-1.95,-2.0/-1.2,-1.0/2.2}
+    \pic at (\x,\y) {into page};
+  \node[anchor=west,align=left] at (2.9,-0.6) {$\B$ into the page};
+  % ion path
+  \draw[cSteel,construction] (0,0) -- (0.180,0) arc[start angle=-90,end angle=90,radius=0.620] -- (-0.180,1.240) arc[start angle=90,end angle=270,radius=0.877] -- (0.180,-0.514) arc[start angle=-90,end angle=90,radius=1.074] -- (-0.180,1.634) arc[start angle=90,end angle=270,radius=1.240] -- (0.180,-0.846) arc[start angle=-90,end angle=90,radius=1.386] -- (-0.180,1.927) arc[start angle=90,end angle=270,radius=1.519] -- (0.180,-1.111) arc[start angle=-90,end angle=90,radius=1.640] -- (-0.180,2.170) arc[start angle=90,end angle=270,radius=1.754] -- (0.180,-1.337) arc[start angle=-90,end angle=90,radius=1.860] -- (-0.180,2.383) arc[start angle=90,end angle=270,radius=1.961] -- (0.180,-1.538) arc[start angle=-90,end angle=-10,radius=2.056] -- ++(80:2.2);
+  \draw[cSteel,construction,-bookhead] (2.205,0.161) ++(80:1.7) -- ++(80:0.5);
+  % deflector
+  \draw[cInk,line cap=round,construction] (2.353,0.135) -- (2.527,1.120);
+  \node[anchor=west,font=\footnotesize] at (2.75,0.5) {deflector};
+  \node[anchor=west,font=\footnotesize] at (2.65,2.15) {exit beam};
+  % source
+  \node[dot,cCrim] at (0,0) {};
+  \draw[leader] (-0.03,0.03) -- (-3.0,1.25);
+  \node[anchor=south east,font=\footnotesize,inner sep=1pt] at (-3.0,1.25) {ion source};
+  % gap
+  \draw[leader] (0,2.45) -- (0.9,3.0);
+  \node[anchor=south west,font=\footnotesize,inner sep=1pt] at (0.9,3.0) {gap: the electric field accelerates the ions here};
+  % oscillator
+  \draw[circuit] (-1.2,-2.3) -- (-1.2,-3.3) -- (1.2,-3.3) -- (1.2,-2.3);
+  \draw[cInk,thin line,fill=white] (0,-3.3) circle[radius=0.3];
+  \draw[cInk,thin line] (-0.17,-3.3) sin (-0.085,-3.22) cos (0,-3.3) sin (0.085,-3.38) cos (0.17,-3.3);
+  \node[anchor=west,align=left,font=\footnotesize] at (1.45,-3.3) {oscillator, frequency\\ $f=qB/(2\pi m)$};
+\end{tikzpicture}

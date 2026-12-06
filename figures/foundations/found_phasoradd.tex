@@ -1,0 +1,44 @@
+% found_phasoradd: adding phasors, and differentiating them (Foundations, fig:found-phasoradd)
+% Left: x1 = 4 sin(omega t) and x2 = 3 sin(omega t + 60 deg), drawn at t = 0 (0.62 cm per unit).
+%   The resultant phasor has length sqrt(4^2 + 3^2 + 2.4.3 cos 60) = sqrt 37 = 6.08 and angle
+%   atan(3 sin60 / (4 + 3 cos60)) = 25.3 deg; the parallelogram turns rigidly at omega, so
+%   x1 + x2 = 6.08 sin(omega t + 25.3 deg) at every instant.
+% Right: the phasor of x = A sin(omega t + phi) (ink, here phi = 20 deg), of v = dx/dt
+%   (forest: length omega A, turned 90 deg ahead) and of a = d2x/dt2 (primary: length
+%   omega^2 A, turned 180 deg, so a = -omega^2 x).  Drawn with omega = 1.36 in arbitrary units.
+\begin{tikzpicture}
+  % ------------------------------------------------------------ left
+  \begin{scope}
+    \def\u{0.62}
+    \coordinate (O) at (0,0);
+    \coordinate (P1) at ({4*\u},0);
+    \coordinate (P2) at (60:{3*\u});
+    \coordinate (R) at ($(P1)+(P2)$);
+    \draw[thin line,cInk,-smallhead] (-0.4,0) -- (4.9,0);
+    \draw[parallelogram] (P1) -- (R) -- (P2);
+    \draw[vector,cPrim] (O) -- (P1) node[anchor=north,pos=0.55,yshift=-2pt] {$A_1=4$};
+    \draw[vector,cTeal] (O) -- (P2) node[anchor=south east,pos=0.6,inner sep=1pt] {$A_2=3$};
+    \draw[vector,cInk] (O) -- (R) node[anchor=south west,inner sep=1pt] {$A=6.08$};
+    \draw[angle arc] (0.75,0) arc[start angle=0,end angle=60,radius=0.75];
+    \node at (38:1.05) {$60^\circ$};
+    \draw[angle arc] (1.75,0) arc[start angle=0,end angle=25.3,radius=1.75];
+    \node[anchor=west] at (11:1.8) {$25.3^\circ$};
+    \draw[rotation] (36:2.5) arc[start angle=36,end angle=56,radius=2.5];
+    \node[anchor=south,inner sep=2pt] at (56:2.5) {all turn at $\omega$};
+    \node[anchor=north] at (2.2,-0.7) {$x_1+x_2=6.08\sin(\omega t+25.3^\circ)$};
+  \end{scope}
+  % ------------------------------------------------------------ right
+  \begin{scope}[xshift=9.6cm,yshift=0.6cm]
+    \def\a{1.1}\def\w{1.36}\def\ph{20}
+    \draw[thin line,cInk,-smallhead] (-2.4,0) -- (1.8,0);
+    \draw[vector,cInk] (0,0) -- (\ph:\a) node[anchor=west,inner sep=1pt] {$x$: $A$};
+    \draw[vector,cFor] (0,0) -- ({\ph+90}:{\w*\a}) node[anchor=south,inner sep=1pt] {$v$: $\omega A$};
+    \draw[vector,cPrim] (0,0) -- ({\ph+180}:{\w*\w*\a}) node[anchor=north east,inner sep=1pt] {$a$: $\omega^2A$};
+    \draw[right angle] (\ph:0.22) -- ($(\ph:0.22)+({\ph+90}:0.22)$) -- ({\ph+90}:0.22);
+    \draw[rotation] ({\ph+10}:0.65) arc[start angle={\ph+10},end angle={\ph+80},radius=0.65];
+    \node at ({\ph+45}:0.9) {$90^\circ$};
+    \draw[rotation] ({\ph+100}:0.55) arc[start angle={\ph+100},end angle={\ph+170},radius=0.55];
+    \node at ({\ph+135}:0.85) {$90^\circ$};
+    \node[anchor=north,align=center] at (-0.3,-1.3) {each $d/dt$: turn $90^\circ$ ahead,\\ multiply by $\omega$};
+  \end{scope}
+\end{tikzpicture}

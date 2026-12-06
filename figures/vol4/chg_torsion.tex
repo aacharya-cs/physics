@@ -1,0 +1,57 @@
+% chg_torsion: Coulomb's torsion balance, 1785 (Vol IV Ch 1, fig:chg-torsion)
+% Left, side view: a light insulating rod hangs from a thin silver fibre inside a
+% glass case; a small charged ball A sits at one end, a counterweight at the other.
+% A second charged ball B is fixed in place.  Right, top view: the repulsion turns
+% the rod through an angle theta, read on the scale; the fibre's restoring torque
+% is proportional to its total twist, so the twist measures the force.  Turning the
+% torsion head brings A back closer to B, and the extra twist needed gives the force
+% at the smaller separation.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---- side view
+  \begin{scope}
+    % case
+    \draw[outline,fill=cMoon!35] (-1.8,0) rectangle (1.8,2.6);
+    \draw[outline,fill=cMoon!60] (-1.9,2.6) rectangle (1.9,2.75);
+    % tube and torsion head
+    \draw[outline,fill=cMoon!35] (-0.2,2.75) rectangle (0.2,4.4);
+    \draw[outline,fill=cGrey!40] (-0.4,4.4) rectangle (0.4,4.7);
+    % fibre
+    \draw[thin line,cSteel] (0,4.4) -- (0,1.55);
+    % rod, ball A, counterweight
+    \draw[outline] (-1.35,1.5) -- (1.35,1.5);
+    \fill[cSteel] (0,1.5) circle[radius=0.04];
+    \shade[ball color=cAmber] (1.38,1.5) circle[radius=0.13];
+    \draw[outline,fill=cGrey!50] (-1.42,1.38) rectangle (-1.32,1.62);
+    % ball B on its insulating holder, from the lid (drawn just behind A)
+    \draw[outline,fill=cAmber!40] (1.03,2.6) rectangle (1.09,1.5);
+    \shade[ball color=cAmber] (1.06,1.42) circle[radius=0.13];
+    % scale band
+    \draw[thin line,cSteel] (-1.8,1.2) -- (1.8,1.2);
+    \foreach \x in {-1.6,-1.2,...,1.7} \draw[hair line,cSteel] (\x,1.2) -- (\x,1.1);
+    % labels
+    \draw[leader] (0.4,4.55) -- (1.2,4.55) node[anchor=west] {torsion head};
+    \draw[leader] (0,3.6) -- (1.2,3.6) node[anchor=west] {silver fibre};
+    \draw[leader] (1.06,2.2) -- (2.25,2.2) node[anchor=west] {ball B (fixed)};
+    \draw[leader] (1.45,1.55) -- (2.25,1.6) node[anchor=west] {ball A};
+    \draw[leader] (1.6,1.15) -- (2.25,1.0) node[anchor=west] {scale};
+    \draw[leader] (-1.37,1.65) -- (-2.2,2.1) node[anchor=east] {counterweight};
+    \node[anchor=north] at (0,-0.1) {side view};
+  \end{scope}
+  % ---- top view
+  \begin{scope}[xshift=8.0cm,yshift=1.6cm]
+    \draw[outline,fill=cMoon!35] (0,0) circle[radius=1.5];
+    \draw[guide] (0,0) -- (0:1.5);
+    \draw[outline] (195:1.2) -- (15:1.2);
+    \shade[ball color=cAmber] (15:1.25) circle[radius=0.13];
+    \draw[outline,fill=cGrey!50,rotate=15] (-1.29,-0.1) rectangle (-1.2,0.1);
+    \shade[ball color=cAmber] (0:1.22) circle[radius=0.13];
+    \fill[cSteel] (0,0) circle[radius=0.04];
+    \draw[angle arc] (0:0.7) arc[start angle=0,end angle=15,radius=0.7];
+    \node[anchor=west] at (7.5:0.72) {$\theta$};
+    \draw[force] (15:1.4) -- ++(105:0.6);
+    \node[anchor=west,cCrim] at ($(15:1.4)+(105:0.45)+(0.08,0)$) {repulsion};
+    \node[anchor=north east,inner sep=1pt] at (-4:1.12) {B};
+    \node[anchor=south east,inner sep=1pt] at ($(15:1.18)+(0,0.08)$) {A};
+    \node[anchor=north] at (0,-1.7) {top view};
+  \end{scope}
+\end{tikzpicture}

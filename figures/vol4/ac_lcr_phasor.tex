@@ -1,0 +1,22 @@
+% ac_lcr_phasor: phasor diagram of the series LCR circuit (fig:ac-lcr-phasor)
+% Current phasor I0 along the reference (x) axis.  V_R0 = I0 R along it (3.0 cm),
+% V_L0 = I0 X_L at +90 deg (2.8 cm), V_C0 = I0 X_C at -90 deg (1.3 cm).
+% Net reactive voltage V_L0 - V_C0 = 1.5 cm; resultant V0 = sqrt(3^2 + 1.5^2) = 3.35 cm at
+% phi = atan(1.5/3) = 26.6 deg above the current: an inductive circuit (X_L > X_C).
+\begin{tikzpicture}
+  \draw[->,thin line] (-0.4,0) -- (3.5,0);
+  \draw[vector,cPrim] (0,0) -- (1.5,0);
+  \node[cPrim,anchor=north] at (1.2,-0.05) {$I_0$};
+  \draw[vector,cPlum] (0,0) -- (3.0,0);
+  \node[cPlum,anchor=north] at (2.45,-0.05) {$V_{R0}=I_0R$};
+  \draw[vector,cPlum!70] (0,0) -- (0,2.8) node[anchor=east] {$V_{L0}=I_0X_L$};
+  \draw[vector,cPlum!70] (0,0) -- (0,-1.3) node[anchor=east] {$V_{C0}=I_0X_C$};
+  \draw[component,cPlum] (3.0,0) -- (3.0,1.5);
+  \node[cPlum,anchor=west] at (3.05,0.75) {$V_{L0}-V_{C0}$};
+  \draw[guide] (0,1.5) -- (3.0,1.5);
+  \draw[vector,cPlum] (0,0) -- (3.0,1.5) node[anchor=south west,inner sep=1pt] {$V_0$};
+  \draw[angle arc] (0.9,0) arc[start angle=0,end angle=26.6,radius=0.9];
+  \node at (13:1.15) {$\phi$};
+  \draw[rotation] (150:0.9) arc[start angle=150,end angle=190,radius=0.9];
+  \node at (170:1.15) {$\omega$};
+\end{tikzpicture}

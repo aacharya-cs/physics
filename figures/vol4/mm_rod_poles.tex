@@ -1,0 +1,24 @@
+% mm_rod_poles: rods hung between the pole pieces of a strong electromagnet (Vol IV Ch 10, fig:mm-rod-poles)
+% The field is strongest in the gap between the pole faces and weaker towards the edges.
+% A paramagnetic (or ferromagnetic) rod is pulled towards the stronger field and settles
+% along the field; a diamagnetic rod is pushed towards the weaker field and settles across
+% it.  Schematic.
+\begin{tikzpicture}
+\foreach \k/\lab in {0/{(a) paramagnet: along $\B$},1/{(b) diamagnet: across $\B$}}{
+\begin{scope}[shift={(5.0*\k,0)}]
+  \fill[north pole] (-2.0,-0.9) -- (-0.9,-0.45) -- (-0.9,0.45) -- (-2.0,0.9) -- cycle;
+  \draw[outline] (-2.0,-0.9) -- (-0.9,-0.45) -- (-0.9,0.45) -- (-2.0,0.9);
+  \fill[south pole] (2.0,-0.9) -- (0.9,-0.45) -- (0.9,0.45) -- (2.0,0.9) -- cycle;
+  \draw[outline] (2.0,-0.9) -- (0.9,-0.45) -- (0.9,0.45) -- (2.0,0.9);
+  \node at (-1.6,0) {N}; \node at (1.6,0) {S};
+  \foreach \y in {-0.3,0,0.3}{\draw[B line=0.2] (-0.9,\y) -- (0.9,\y);}
+  \draw[B line=0.2] (-0.9,0.45) .. controls (-0.4,0.75) and (0.4,0.75) .. (0.9,0.45);
+  \draw[B line=0.2] (-0.9,-0.45) .. controls (-0.4,-0.75) and (0.4,-0.75) .. (0.9,-0.45);
+  \node[anchor=north] at (0,-1.1) {\lab};
+\end{scope}}
+% the rods (hung by a thread through the centre, seen from above)
+\fill[cBlock] (-0.55,-0.08) rectangle (0.55,0.08);
+\draw[thin line] (-0.55,-0.08) rectangle (0.55,0.08);
+\fill[cMoon] (4.92,-0.55) rectangle (5.08,0.55);
+\draw[thin line] (4.92,-0.55) rectangle (5.08,0.55);
+\end{tikzpicture}

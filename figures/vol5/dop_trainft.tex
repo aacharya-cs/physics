@@ -1,0 +1,29 @@
+% dop_trainft: the frequency heard as a train passes (fig:dop-trainft)
+% Whistle f = 500 Hz on a train at v_s = 40 m/s; sound speed v = 343 m/s; observer a distance d
+% from the track.  A crest emitted at time tau (tau = 0 at closest approach) leaves the train at
+% x = v_s tau, distance r = sqrt((v_s tau)^2 + d^2), with cos(alpha) = -v_s tau / r.  It is heard at
+% t = tau + r/v with frequency f' = f/(1 - (v_s/v) cos alpha) = f/(1 + v_s^2 tau/(v r)).
+% Plotted parametrically in tau for d = 10 m and d = 60 m.  Far limits: f v/(v - v_s) = 566.0 Hz,
+% f v/(v + v_s) = 447.8 Hz.  The true 500 Hz is heard at t = d/v (0.03 s, 0.17 s), after the
+% train has passed C.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=10.5cm, height=4.4cm, scale only axis,
+    xmin=-4.2, xmax=5.3, ymin=430, ymax=585, axis x line=middle, axis y line=left,
+    xlabel={$t$ (s)}, ylabel={$f'$ (Hz)},
+    xlabel style={at={(axis cs:5.3,430)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+    xtick={-4,-2,0,2,4}, ytick={447.8,500,566},
+    yticklabels={$448$,$500$,$566$}, samples=400, restrict x to domain=-4.2:4.5]
+  \draw[guide] (axis cs:-4.2,566) -- (axis cs:4.5,566);
+  \draw[guide] (axis cs:-4.2,447.8) -- (axis cs:4.5,447.8);
+  \draw[guide] (axis cs:-4.2,500) -- (axis cs:4.5,500);
+  \addplot[cPrim,domain=-5:4.5,variable=\s]
+    ({\s+sqrt((40*\s)^2+100)/343},{500/(1+1600*\s/(343*sqrt((40*\s)^2+100)))});
+  \addplot[cTeal,domain=-5:4.5,variable=\s]
+    ({\s+sqrt((40*\s)^2+3600)/343},{500/(1+1600*\s/(343*sqrt((40*\s)^2+3600)))});
+  \node[cPrim,anchor=west] at (axis cs:0.25,545) {$d=10$ m: a sudden drop};
+  \node[cTeal,anchor=west] at (axis cs:-4.0,512) {$d=60$ m: a gentler slide};
+  \node[anchor=south east,font=\footnotesize] at (axis cs:4.5,568) {far, approaching: $fv/(v-v_s)$};
+  \node[anchor=south west,font=\footnotesize] at (axis cs:-4.1,450) {far, receding: $fv/(v+v_s)$};
+\end{axis}
+\end{tikzpicture}

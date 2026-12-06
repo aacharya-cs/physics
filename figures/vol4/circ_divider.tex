@@ -1,0 +1,10 @@
+% circ_divider: a voltmeter loads a divider (Vol IV Ch 7, fig:circ-divider).
+% 12 V across two 10 kilo-ohm resistors in series: 6 V across each.  A voltmeter of
+% resistance 10 kilo-ohm across the lower one forms 10 || 10 = 5 kilo-ohm with it, so
+% it reads 12 x 5/(10 + 5) = 4 V, not 6 V.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert,l=\SI{12}{V}] (0,3.2) -- (2.0,3.2) to[R,l=\SI{10}{\kilo\ohm}] (2.0,1.6)
+     to[R,l=\SI{10}{\kilo\ohm}] (2.0,0) -- (0,0);
+  \draw[circuit] (2.0,1.6) -- (4.0,1.6) to[rmeter,t=V,l=\SI{10}{\kilo\ohm}] (4.0,0) -- (2.0,0);
+  \node[dot] at (2.0,1.6) {}; \node[dot] at (2.0,0) {};
+\end{tikzpicture}

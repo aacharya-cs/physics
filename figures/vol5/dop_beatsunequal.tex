@@ -1,0 +1,15 @@
+% dop_beatsunequal: beats between tones of unequal amplitude (fig:dop-beatsunequal)
+% y = A1 sin(2 pi f1 t) + A2 sin(2 pi f2 t), A1 = 1, A2 = 0.5, f1 = 10.5, f2 = 9.5 (T_b = 1).
+% Envelope R(t) = sqrt(A1^2 + A2^2 + 2 A1 A2 cos(2 pi Df t)), between A1 + A2 = 1.5 and A1 - A2 = 0.5.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=12.4cm, height=2.9cm, scale only axis,
+    xmin=0, xmax=2.32, ymin=-1.75, ymax=1.75, domain=0:2.2, samples=900,
+    axis x line=middle, xlabel={$t$},
+    xlabel style={at={(axis cs:2.32,0)},anchor=north east},
+    ytick={-1.5,-0.5,0.5,1.5}, yticklabels={,,$A_1-A_2$,$A_1+A_2$}]
+  \addplot[cPrim,thin line] {sin(360*10.5*x)+0.5*sin(360*9.5*x)};
+  \addplot[cInk,thin line,dash pattern=on 4pt off 2pt,samples=200] {sqrt(1.25+cos(360*x))};
+  \addplot[cInk,thin line,dash pattern=on 4pt off 2pt,samples=200] {-sqrt(1.25+cos(360*x))};
+  \draw[dimtick] (axis cs:0,0.5) -- (axis cs:0.5,0.5);
+\end{axis}
+\end{tikzpicture}

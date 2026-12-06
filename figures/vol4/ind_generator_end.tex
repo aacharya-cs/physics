@@ -1,0 +1,19 @@
+% ind_generator_end: the coil seen along its axle (Vol IV Ch 11, fig:ind-generator-end)
+% The axle points out of the page.  B is uniform, to the right.  The coil (edge-on, a
+% line through the axle) has area vector A at angle theta = omega t to B, so the flux
+% through each turn is BA cos(omega t).
+\begin{tikzpicture}
+  \def\th{50}
+  \foreach \y in {-1.1,-0.55,0.55,1.1}{\draw[B line=0.85] (-1.9,\y) -- (1.9,\y);}
+  \draw[B line=0.85] (-1.9,0) -- (1.9,0) node[right,cTeal] {$\B$};
+  \draw[cAcc!80!cInk,curve] ({-1.0*cos(\th+90)},{-1.0*sin(\th+90)}) -- ({1.0*cos(\th+90)},{1.0*sin(\th+90)});
+  \draw[moment] (0,0) -- (\th:1.35);
+  \node[anchor=west,inner sep=1pt] at (0.95,0.82) {$\A$};
+  \pic at (0,0) {out of page};
+  \draw[angle arc] (0.55,0) arc[start angle=0,end angle=\th,radius=0.55];
+  \node at ({\th/2}:0.85) {$\omega t$};
+  \draw[rotation] (150:1.45) arc[start angle=150,end angle=200,radius=1.45];
+  \node at (175:1.75) {$\omega$};
+  \node[anchor=north,font=\footnotesize] at (0,-1.25) {axle out of the page};
+  \node[anchor=north west,cAcc!80!cInk,knockout] at ({-1.0*cos(\th+90)},{-1.0*sin(\th+90)}) {coil, edge-on};
+\end{tikzpicture}
