@@ -1,0 +1,28 @@
+% semi_levels_split: from levels to bands (Vol VI Ch 8, fig:semi-levels-split).
+% Computed, not sketched: N identical atoms in a row, each with one level E0, and a
+% coupling t between neighbours, have the N levels (the simplest "tight-binding" model)
+%     E_j = E0 - 2 t cos(j pi/(N+1)),   j = 1..N,
+% which always lie within E0 +- 2t, however large N is.  Lower atomic level (crimson):
+% E0 = 0.9, t = 0.12 (cm); upper level (primary): E0 = 2.75, t = 0.24 (a more spread-out
+% orbit overlaps its neighbours more, so its band is wider).  Columns N = 1, 2, 4, 8,
+% then a solid band for N ~ 10^23 (levels too close to draw).
+\begin{tikzpicture}
+  \foreach \N/\x in {1/0,2/1.7,4/3.4,8/5.1}{
+    \foreach \j in {1,...,\N}{
+      \pgfmathsetmacro{\yl}{0.9-2*0.12*cos(180*\j/(\N+1))}
+      \pgfmathsetmacro{\yu}{2.75-2*0.24*cos(180*\j/(\N+1))}
+      \draw[cCrim,thin line] (\x,\yl) -- ++(1.1,0);
+      \draw[cPrim,thin line] (\x,\yu) -- ++(1.1,0);
+    }
+    \node[anchor=north] at (\x+0.55,0.35) {$N=\N$};
+  }
+  \fill[valence band] (6.9,0.66) rectangle (8.2,1.14);
+  \fill[conduction band] (6.9,2.27) rectangle (8.2,3.23);
+  \draw[valence band,fill=none] (6.9,0.66) rectangle (8.2,1.14);
+  \draw[conduction band,fill=none] (6.9,2.27) rectangle (8.2,3.23);
+  \node[anchor=north] at (7.55,0.35) {$N\sim10^{23}$};
+  \draw[dim] (8.5,1.14) -- node[right] {gap} (8.5,2.27);
+  \draw[dim] (8.5,2.27) -- (8.5,3.23) node[midway,right,cPrim] {band};
+  \draw[dim] (8.5,0.66) -- (8.5,1.14) node[midway,right,cCrim] {band};
+  \draw[-bookhead,thin line] (-0.5,0.3) -- (-0.5,3.5) node[above] {$E$};
+\end{tikzpicture}

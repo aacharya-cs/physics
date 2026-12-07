@@ -1,0 +1,33 @@
+% semi_two_wells: why levels split when atoms approach (Vol VI Ch 8, fig:semi-two-wells).
+% Potential energy of an electron near two ions at x = +-a (softened Coulomb wells,
+% arbitrary units): U(x) = -1/sqrt((x-a)^2+0.04) - 1/sqrt((x+a)^2+0.04).
+% (a) a = 2.2: the wells are separate; each holds the same level E = -1.4, drawn
+%     between the turning points U = E (computed: x = +-1.33 to +-3.00).
+% (b) a = 0.8: the barrier between the wells (top U(0) = -2.43) is below the level,
+%     so an electron is shared; the one level becomes two, drawn schematically at
+%     E = -1.15 and -1.65 between their turning points (+-2.04, +-1.59).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.4cm},
+    bookplot, width=6.4cm, height=4.6cm, xmin=-4, xmax=4, ymin=-4.2, ymax=0.5,
+    xlabel={$x$}, ylabel={$U$},
+    xlabel style={at={(axis description cs:1,0.9)},anchor=north east,inner sep=2pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south east,rotate=-90,inner sep=2pt},
+    axis x line=middle, axis y line=left]
+  \nextgroupplot
+    \addplot[cPlum,domain=-4:4,samples=400,restrict y to domain=-4.2:0]
+      {-1/sqrt((x-2.2)^2+0.04)-1/sqrt((x+2.2)^2+0.04)};
+    \draw[cPrim,construction] (axis cs:-3.00,-1.4) -- (axis cs:-1.33,-1.4);
+    \draw[cPrim,construction] (axis cs:1.33,-1.4) -- (axis cs:3.00,-1.4);
+    \node[cPrim,anchor=north,align=center] at (axis cs:0,-1.75) {same\\level};
+    \node[anchor=north] at (axis cs:-2.2,-4.2) {ion 1};
+    \node[anchor=north] at (axis cs:2.2,-4.2) {ion 2};
+    \node[anchor=north] at (axis cs:0,-4.95) {(a) far apart};
+  \nextgroupplot
+    \addplot[cPlum,domain=-4:4,samples=400,restrict y to domain=-4.2:0]
+      {-1/sqrt((x-0.8)^2+0.04)-1/sqrt((x+0.8)^2+0.04)};
+    \draw[cPrim,construction] (axis cs:-2.04,-1.15) -- (axis cs:2.04,-1.15);
+    \draw[cPrim,construction] (axis cs:-1.59,-1.65) -- (axis cs:1.59,-1.65);
+    \node[cPrim,anchor=west,align=left] at (axis cs:2.2,-1.4) {two\\levels};
+    \node[anchor=north] at (axis cs:0,-4.95) {(b) close together};
+\end{groupplot}
+\end{tikzpicture}

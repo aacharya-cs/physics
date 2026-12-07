@@ -1,0 +1,24 @@
+% inst_dispersion: white light dispersed by a prism (fig:inst-dispersion).
+% A = 60 deg, angle of incidence i = 50 deg.  For each colour, r1 = asin(sin i / n),
+% r2 = A - r1, e = asin(n sin r2), computed below in pgfmath.  The refractive indices
+% are exaggerated (1.50 for red to 1.60 for violet, about ten times the spread of
+% crown glass) so that the fan is visible; the order of the colours is the real one.
+% Directions from +x: left-face inward normal 330 deg, right-face outward normal 30 deg.
+\begin{tikzpicture}
+  \coordinate (P) at (0,3.4);
+  \coordinate (L) at ($(P)+(240:4.4)$);
+  \coordinate (Rv) at ($(P)+(300:4.4)$);
+  \filldraw[glass] (P) -- (L) -- (Rv) -- cycle;
+  \coordinate (Q) at ($(P)+(240:2.0)$);
+  \draw[construction,cInk!70,mid arrow] ($(Q)+(200:3.0)$) -- (Q);
+  \node[anchor=south,rotate=20] at ($(Q)+(200:2.0)$) {white light};
+  \foreach \n/\col/\name in {1.50/cCrim/red,1.52/cAcc/{},1.54/cAmber!85!cInk/{},
+                             1.56/cFor/{},1.58/cPrim/{},1.60/cPlum/violet}{
+    \pgfmathsetmacro{\ra}{asin(sin(50)/\n)}
+    \pgfmathsetmacro{\e}{asin(\n*sin(60-\ra))}
+    \coordinate (R) at (intersection of Q--{$(Q)+(330+\ra:5)$} and P--Rv);
+    \draw[thin line,\col] (Q) -- (R);
+    \draw[construction,\col] (R) -- ($(R)+(30-\e:3.6)$) node[anchor=west,font=\small,text=\col] {\name};
+  }
+  \node[cPrim!70!cInk] at ($(L)!0.5!(Rv)+(0,0.35)$) {glass};
+\end{tikzpicture}

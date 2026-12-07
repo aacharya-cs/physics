@@ -1,0 +1,35 @@
+% diff_slit_geom: the path difference across a single slit (Vol V Ch 5, fig:diff-slit-geom)
+% Slit of width a = 1.6 cm (drawn hugely enlarged), edges A (top) and B (bottom); the rays to a
+% distant point P leave at angle theta = 25 deg.  N is the foot of the perpendicular from A on the
+% ray from B, so BN = a sin(theta) = 0.676 cm, and angle NAB = theta.
+\begin{tikzpicture}
+  \def\th{25}
+  \coordinate (A) at (0,0.8); \coordinate (B) at (0,-0.8); \coordinate (M) at (0,0);
+  \coordinate (N) at ({1.6*sin(\th)*cos(\th)},{-0.8+1.6*sin(\th)*sin(\th)});
+  % screen walls
+  \fill[cRock] (-0.12,0.8) rectangle (0,1.9);  \fill[cRock] (-0.12,-0.8) rectangle (0,-1.9);
+  \draw[thin line] (-0.12,0.8) rectangle (0,1.9) (-0.12,-0.8) rectangle (0,-1.9);
+  % incident wavefronts
+  \foreach \x in {-0.5,-0.9,-1.3,-1.7}{\draw[wavefront] (\x,-1.7) -- (\x,1.7);}
+  \node[cTeal,anchor=south] at (-1.1,1.75) {plane wave};
+  % axis
+  \draw[optic axis] (0,0) -- (5.2,0);
+  % rays at theta
+  \foreach \P in {A,M,B}{\draw[ray=0.75] (\P) -- ++(\th:4.6);}
+  \node[anchor=west,align=left,font=\footnotesize] at ($(A)+(\th:4.6)$) {to a point $P$\\ far away};
+  % construction
+  \draw[guide,cInk] (A) -- (N);
+  \draw[right angle] (N) -- ++({\th+90}:0.16) -- ++(\th:0.16) -- ++({\th-90}:0.16);
+  \draw[cSteel,curve] (B) -- (N);
+  \node[cSteel,anchor=north west,inner sep=1pt] at ($(B)!0.5!(N)+(0.06,-0.04)$) {$a\sin\theta$};
+  \node[point mass] at (A) {}; \node[point mass] at (B) {}; \node[point mass] at (N) {};
+  \node[anchor=east] at (-0.15,0.8) {$A$}; \node[anchor=east] at (-0.15,-0.8) {$B$};
+  \node[anchor=east,inner sep=1pt] at ($(N)+(-0.1,0.03)$) {$N$};
+  \draw[dim] (-0.5,-0.8) -- node[left]{$a$} (-0.5,0.8);
+  % angle at A between AB and AN
+  \draw[angle arc] ($(A)+(0,-0.55)$) arc[start angle=-90,end angle={-90+\th},radius=0.55];
+  \node[font=\footnotesize] at ($(A)+({-90+\th/2}:0.82)$) {$\theta$};
+  % angle at the axis
+  \draw[angle arc] (1.6,0) arc[start angle=0,end angle=\th,radius=1.6];
+  \node at ({12.5}:1.82) {$\theta$};
+\end{tikzpicture}

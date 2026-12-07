@@ -1,0 +1,32 @@
+% atom_xspectrum: X-ray spectrum of a molybdenum target at two tube voltages (Vol VI Ch 2, fig:atom-xspectrum)
+% Continuous part: Kramers' rule (an approximate model, used only for the shape): intensity per
+% unit frequency proportional to (f_max - f), that is, per unit wavelength
+%   I(lambda) proportional to (1/lambda_min - 1/lambda)/lambda^2 for lambda > lambda_min,
+% zero below the cutoff lambda_min = hc/(eV) = 1.240/V[kV] nm:  25 kV -> 0.0496 nm,
+% 35 kV -> 0.0354 nm.  The continuum peaks at 1.5 lambda_min.
+% Characteristic lines of Mo (measured): K-alpha 17.5 keV (0.0709 nm), K-beta 19.6 keV
+% (0.0632 nm), drawn as narrow peaks (width set by the plot, not by physics) of illustrative
+% height; both voltages exceed the Mo K-shell ionisation energy (20.0 keV), so both show them,
+% at the same wavelengths.  Intensities in arbitrary units (divided by 1000).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=10cm, height=6.4cm,
+    xmin=0, xmax=0.125, ymin=0, ymax=9.6,
+    xlabel={wavelength $\lambda$ (nm)}, ylabel={intensity},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xtick={0.02,0.04,0.06,0.08,0.10,0.12},
+    xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+    samples=700]
+  \def\La{0.03543}\def\Lb{0.0496}
+  \addplot[cPrim,domain=0.03543:0.124] {((1/\La-1/x)/x^2
+      + 6000*exp(-((x-0.0709)/0.00055)^2) + 2000*exp(-((x-0.0632)/0.00055)^2))/1000};
+  \addplot[cTeal,domain=0.0496:0.124] {((1/\Lb-1/x)/x^2
+      + 2600*exp(-((x-0.0709)/0.00055)^2) + 800*exp(-((x-0.0632)/0.00055)^2))/1000};
+  \node[anchor=south,inner sep=1pt] at (axis cs:0.0709,8.85) {$K_\alpha$};
+  \node[anchor=south,inner sep=1pt] at (axis cs:0.0632,5.15) {$K_\beta$};
+  \node[cPrim,anchor=west] at (axis cs:0.085,3.1) {35 kV};
+  \node[cTeal,anchor=north] at (axis cs:0.104,0.85) {25 kV};
+  \draw[leader] (axis cs:0.03543,0) -- (axis cs:0.025,1.8) node[anchor=south,align=center,inner sep=1pt] {$\lambda_{\min}$\\at 35 kV};
+  \draw[leader] (axis cs:0.0496,0) -- (axis cs:0.045,4.6) node[anchor=south,align=center,inner sep=1pt] {$\lambda_{\min}$\\at 25 kV};
+  \node[anchor=west,align=left] at (axis cs:0.088,6.2) {continuous spectrum\\with characteristic\\lines on top};
+\end{axis}
+\end{tikzpicture}

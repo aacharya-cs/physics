@@ -1,0 +1,40 @@
+% diff_zones: dividing the slit into zones (Vol V Ch 5, fig:diff-zones)
+% Slit a = 2.4 cm, lambda = 0.9 cm (schematic, enlarged).  The line AN is perpendicular to the
+% rays, so every ray's extra path is its segment between the slit and AN: a ray leaving a depth s
+% below A has extra path s sin(theta).  The rays from the zone boundaries (steel segments) have
+% extra paths lambda/2, lambda, 3 lambda/2.
+% (a) a sin(theta) = lambda, sin(theta) = 0.375, theta = 22.0 deg: two zones, which cancel in pairs.
+% (b) a sin(theta) = 3 lambda/2, sin(theta) = 0.5625, theta = 34.2 deg: three zones; two cancel and
+%     the third (shaded) survives.
+\begin{tikzpicture}
+  \foreach \th/\nz/\xs/\lab in {22.02/2/0/{(a) $a\sin\theta=\lambda$: two zones cancel},
+                                34.23/3/6.3/{(b) $a\sin\theta=\tfrac32\lambda$: one zone left over}}{
+  \begin{scope}[xshift=\xs cm]
+    \pgfmathsetmacro{\s}{2.4*sin(\th)}
+    \coordinate (A) at (0,1.2); \coordinate (B) at (0,-1.2);
+    \coordinate (N) at ({\s*cos(\th)},{-1.2+\s*sin(\th)});
+    \ifnum\nz=3
+      \fill[cAcc!22] (0,1.2) -- ++(\th:3.7) -- ($(0,0.4)+(\th:3.7)$) -- (0,0.4) -- cycle;
+    \fi
+    \fill[cRock] (-0.12,1.2) rectangle (0,1.8);  \fill[cRock] (-0.12,-1.2) rectangle (0,-1.8);
+    \foreach \k in {0,...,\nz}{
+      \pgfmathsetmacro{\y}{1.2-2.4*\k/\nz}
+      \draw[thin line,cInk] (-0.2,\y) -- (0.2,\y);
+      \draw[ray=0.85] (0,\y) -- ++(\th:3.7);
+    }
+    \draw[guide,cInk] (A) -- (N);
+    \foreach \k in {1,...,\nz}{
+      \pgfmathsetmacro{\y}{1.2-2.4*\k/\nz}
+      \pgfmathsetmacro{\L}{2.4*\k/\nz*sin(\th)}
+      \draw[cSteel,curve] (0,\y) -- ++(\th:\L);
+      \ifcase\k\or
+        \node[cSteel,anchor=north,inner sep=2pt] at ($(0,\y)+(\th:\L/2)+(0.05,-0.03)$) {$\tfrac12\lambda$};\or
+        \node[cSteel,anchor=north,inner sep=2pt] at ($(0,\y)+(\th:\L/2)+(0.05,-0.03)$) {$\lambda$};\or
+        \node[cSteel,anchor=north,inner sep=2pt] at ($(0,\y)+(\th:\L/2)+(0.05,-0.03)$) {$\tfrac32\lambda$};\fi
+    }
+    \node[anchor=east] at (-0.2,1.2) {$A$}; \node[anchor=east] at (-0.2,-1.2) {$B$};
+    \node[anchor=south west,inner sep=1.5pt] at (N) {$N$};
+    \draw[dim] (-0.75,-1.2) -- node[left]{$a$} (-0.75,1.2);
+    \node[anchor=north] at (1.6,-2.0) {\lab};
+  \end{scope}}
+\end{tikzpicture}

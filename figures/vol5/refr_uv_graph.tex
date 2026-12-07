@@ -1,0 +1,36 @@
+% refr_uv_graph: the two graphs of the u-v method (fig:refr-uv-graph), for f = 20 cm.
+% Magnitudes are plotted (|u| for the real object, v for the real image), so the thin-lens
+% formula 1/v - 1/u = 1/f reads 1/v + 1/|u| = 1/f.
+% (a) v = f|u|/(|u| - f): a hyperbola with asymptotes |u| = f and v = f; the line v = |u|
+%     meets it at (2f, 2f) = (40, 40).
+% (b) 1/v = 1/f - 1/|u|: a straight line of slope -1 with both intercepts 1/f = 0.05 cm^-1;
+%     plotted in units of 1/f, with sample points at 1/|u| = 0.25, 0.4, 0.5, 0.6, 0.75 (1/f).
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=6.2cm, height=5.0cm, xmin=0, xmax=105, ymin=0, ymax=105,
+      xtick={20,40}, xticklabels={$f$,$2f$}, ytick={20,40}, yticklabels={$f$,$2f$},
+      xlabel={$|u|$}, ylabel={$v$},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cPrim,domain=24.5:100] {20*x/(x-20)};
+    \draw[guide] (axis cs:20,0) -- (axis cs:20,105);
+    \draw[guide] (axis cs:0,20) -- (axis cs:105,20);
+    \draw[thin line,cSteel] (axis cs:0,0) -- (axis cs:100,100);
+    \draw[guide] (axis cs:40,0) -- (axis cs:40,40) -- (axis cs:0,40);
+    \fill[cPrim] (axis cs:40,40) circle[radius=0.05];
+    \node[anchor=west,font=\footnotesize,text=cSteel] at (axis cs:100,100) {$v=|u|$};
+    \node[anchor=north,align=center] at (axis cs:52,-18) {(a) $v$ against $|u|$};
+  \end{axis}
+  \begin{scope}[xshift=7.4cm]
+  \begin{axis}[bookplot, width=6.2cm, height=5.0cm, xmin=0, xmax=1.4, ymin=0, ymax=1.35,
+      xtick={1}, xticklabels={$1/f$}, ytick={1}, yticklabels={$1/f$},
+      xlabel={$1/|u|$}, ylabel={$1/v$},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cPrim,domain=0:1,samples=2] {1-x};
+    \addplot[only marks,mark=*,mark size=1.3pt,cInk] coordinates
+      {(0.25,0.75) (0.4,0.6) (0.5,0.5) (0.6,0.4) (0.75,0.25)};
+    \node[anchor=west,font=\footnotesize,align=left] at (axis cs:0.56,0.8) {slope $-1$;\\both intercepts $1/f$};
+    \node[anchor=north,align=center] at (axis cs:0.7,-0.23) {(b) $1/v$ against $1/|u|$};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

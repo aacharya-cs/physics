@@ -1,0 +1,29 @@
+% atom_angdist: number of alpha particles scattered through angle theta (Vol VI Ch 2, fig:atom-angdist)
+% Rutherford's prediction for a point nucleus: counts per unit area of the screen at fixed
+% distance proportional to 1/sin^4(theta/2) (stated without proof in the text), normalised
+% to 1 at theta = 150 degrees.
+% Thomson atom, for comparison: many small random deflections add like a random walk and give
+% a Gaussian fall-off, proportional to exp(-(theta/theta_m)^2) with an rms angle theta_m of
+% about one degree (illustrative value).  Scaled to agree with the Rutherford curve at 3 deg.
+% At 10 degrees it is already about 10^-41 of that value; drawn only down to the axis.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.4cm, height=6.2cm,
+    ymode=log, xmin=0, xmax=180, ymin=0.3, ymax=3e6,
+    xlabel={scattering angle $\theta$ (degrees)},
+    ylabel={counts (log scale)},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xtick={0,30,60,90,120,150,180},
+    ytick={1,10,100,1000,10000,100000,1000000},
+    yticklabels={$1$,$10$,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$},
+    yminorticks=false]
+  % normalisation: 1/sin^4(75 deg) = 1.1490
+  \addplot[cPrim,domain=3.2:180,samples=200] {sin(75)^4/sin(x/2)^4};
+  \def\Aref{1.8544e6}% = sin^4(75)/sin^4(1.5)
+  \addplot[cCrim,domain=3:4.95,samples=60] {\Aref*exp(-(x^2-9))};
+  \node[cPrim,anchor=west,align=left] at (axis cs:40,8000) {nuclear atom:\\$\propto 1/\sin^4(\theta/2)$};
+  \node[cCrim,anchor=west,align=left] at (axis cs:16,6e5) {Thomson atom: falls to nothing\\within a few degrees};
+  \draw[leader,cCrim] (axis cs:15.5,6e5) -- (axis cs:3.8,1e5);
+  \draw[guide] (axis cs:90,0.3) -- (axis cs:90,{sin(75)^4/sin(45)^4});
+  \node[anchor=south west,align=left] at (axis cs:95,6) {beyond $90^\circ$: rare,\\but never zero};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+% diff_pol_states: unpolarised, polarised and partly polarised light, and the side-view notation
+% (Vol V Ch 5, fig:diff-pol-states).  Top row: the electric field seen head on (the wave comes out
+% of the page); double arrows show the directions in which E oscillates.  Unpolarised: all directions
+% equally, changing at random within about 1e-8 s; polarised: one direction; partly polarised: one
+% direction favoured.  Bottom row: seen from the side, a ray carries short double arrows for E in the
+% plane of the page and dots for E perpendicular to it.
+\begin{tikzpicture}
+  \tikzset{evib/.style={{smallhead}-{smallhead},thin line,cAcc}}
+  % head-on views
+  \begin{scope}
+    \foreach \a in {0,30,...,150}{\draw[evib] (\a:0.85) -- (\a+180:0.85);}
+    \node[anchor=north,align=center] at (0,-1.0) {(a) unpolarised};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \draw[evib] (0,-0.75) -- (0,0.75);
+    \node[anchor=north,align=center] at (0,-1.0) {(b) linearly polarised};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \draw[evib] (0,-0.8) -- (0,0.8);
+    \foreach \a in {30,150,0}{\draw[evib] (\a:0.5) -- (\a+180:0.5);}
+    \node[anchor=north,align=center] at (0,-1.0) {(c) partly polarised};
+  \end{scope}
+  % side views
+  \begin{scope}[yshift=-2.6cm]
+    \foreach \y/\kind/\lab in {0/1/{$\vE$ in the page},-0.75/2/{$\vE$ perpendicular to the page},-1.5/3/{unpolarised: both}}{
+      \draw[ray=0.97] (0,\y) -- (5.4,\y);
+      \foreach \x in {0.6,1.8,3.0,4.2}{
+        \ifnum\kind=2 \else \draw[{smallhead}-{smallhead},thin line,cAcc] (\x,\y-0.25) -- (\x,\y+0.25);\fi
+        \ifnum\kind=1 \else \node[dot,cAcc,minimum size=2.8pt] at ({\x+(\kind==3)*0.6},\y) {};\fi
+      }
+      \node[anchor=west] at (5.6,\y) {\lab};
+    }
+    \node[anchor=north] at (2.7,-1.9) {(d) side views};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% inst_accommodation: the relaxed and the accommodated eye (fig:inst-accommodation).
+% Schematic eye: eyeball of radius 1.0, lens at x = -0.72, retina at x = +0.94.  (a)
+% Relaxed: parallel light focused on the retina by a thin lens.  (b) Accommodated: the
+% ciliary muscles contract, the lens fattens (larger power), and light diverging from
+% the near point N (at 25 cm for a normal adult; drawn much closer) is focused on the
+% retina instead.
+\begin{tikzpicture}
+  \def\eyeball{\draw[outline] (0,0) circle[radius=1];
+    \draw[cCrim!70,construction] (28:0.94) arc[start angle=28,end angle=-28,radius=0.94];}
+  % (a)
+  \begin{scope}
+    \eyeball
+    \filldraw[glass] (-0.72,0) ellipse[x radius=0.13,y radius=0.5];
+    \draw[optic axis] (-3.6,0) -- (1.3,0);
+    \foreach \y in {0.36,-0.36}{
+      \draw[ray=0.5] (-3.4,\y) -- (-0.72,\y);
+      \draw[thin line,cAcc] (-0.72,\y) -- (0.94,0);}
+    \node[anchor=south] at (-2.3,0.45) {from far away};
+    \node[anchor=north,align=center] at (-1.2,-1.15) {(a) relaxed: thin lens,\\far point at infinity};
+  \end{scope}
+  % (b)
+  \begin{scope}[xshift=6.6cm]
+    \eyeball
+    \filldraw[glass] (-0.72,0) ellipse[x radius=0.24,y radius=0.5];
+    \draw[optic axis] (-3.6,0) -- (1.3,0);
+    \coordinate (N) at (-3.0,0);
+    \draw[object] (N) -- ++(0,0.5);
+    \foreach \y in {0.36,-0.36}{
+      \draw[ray=0.5] ($(N)+(0,0.0)$) -- (-0.72,\y);
+      \draw[thin line,cAcc] (-0.72,\y) -- (0.94,0);}
+    \node[anchor=north] at ($(N)+(0,-0.05)$) {$N$};
+    \node[anchor=north,align=center] at (-1.2,-1.15) {(b) accommodated: fat lens,\\object at the near point};
+  \end{scope}
+\end{tikzpicture}

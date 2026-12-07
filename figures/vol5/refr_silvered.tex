@@ -1,0 +1,26 @@
+% refr_silvered: a plano-convex lens silvered on its plane face (fig:refr-silvered).
+% Thin-lens drawing: lens of focal length f_L = 4 (drawing units) with its plane face silvered.
+% A ray parallel to the axis at height 0.8 is refracted by the lens (heading for f_L to the
+% right), reflected by the plane mirror (now heading for the mirror image of that point, 4 to
+% the left), and refracted by the lens a second time.  In powers, the system has
+% P = 2 P_L + P_M = 2/4 + 0, so it acts as a concave mirror of focal length 1/P = 2 = f_L/2.
+% The returning ray therefore crosses the axis at F, 2 to the left of the lens.
+\begin{tikzpicture}
+  % lens: curved face on the left, plane face (silvered) on the right
+  \filldraw[glass] (0.1,1.25) arc[start angle=15.0,end angle=-15.0,radius=4.83]
+     -- (0.1,-1.25) -- cycle;
+  \path[glass] (0.1,1.25) -- (0.1,-1.25);
+  \fill[mirror back] (0.1,-1.25) rectangle (0.3,1.25);
+  \draw[mirror] (0.1,-1.25) -- (0.1,1.25);
+  \filldraw[glass] (0.1,1.25) arc[start angle=165,end angle=195,radius=4.83] -- cycle;
+  \draw[optic axis] (-4.6,0) -- (1.0,0);
+  \foreach \s in {1,-1}{
+    \draw[ray] (-4.4,\s*0.8) -- (0,\s*0.8);
+    \draw[ray] (0,\s*0.8) -- (-2,0);
+    \draw[ray] (-2,0) -- (-3.6,-\s*0.64);}
+  \fill[cPrim] (-2,0) circle[radius=0.05];
+  \node[anchor=north,text=cPrim,inner sep=1pt] at (-2,-0.1) {$F$};
+  \draw[dim] (-2,-1.25) -- node[below] {$f_{\text{eq}}=f_L/2$} (0.1,-1.25);
+  \draw[dimtick] (-2,-0.55) -- (-2,-1.35);
+  \node[anchor=west,font=\footnotesize,align=left] at (0.4,0.8) {silvered\\plane face};
+\end{tikzpicture}

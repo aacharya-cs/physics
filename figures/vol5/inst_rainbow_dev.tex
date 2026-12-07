@@ -1,0 +1,24 @@
+% inst_rainbow_dev: angle from the antisolar point at which light leaves a drop, against
+% where the ray strikes the drop (fig:inst-rainbow-dev).  n = 4/3.  Impact parameter
+% b/rho = sin i.  Primary bow (one internal reflection): theta_1 = 180 - delta_1 = 4r - 2i,
+% maximum 42.03 deg at i = 59.39 deg (b/rho = 0.861).  Secondary (two reflections):
+% theta_2 = delta_2 - 180 = 180 + 2i - 6r, minimum 50.98 deg at i = 71.83 deg
+% (b/rho = 0.950).  r = asin(sin i / n).  Parametric in i, plotted against sin i.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.0cm, height=4.6cm, scale only axis,
+    xmin=0, xmax=1.08, ymin=0, ymax=75, domain=0:90, samples=300,
+    xlabel={where the ray strikes, $b/\rho=\sin i$},
+    ylabel={angle from antisolar point},
+    xtick={0,0.2,0.4,0.6,0.8,1}, ytick={0,10,20,30,42,51,60,70},
+    yticklabels={$0^\circ$,$10^\circ$,$20^\circ$,$30^\circ$,$42^\circ$,$51^\circ$,$60^\circ$,$70^\circ$},
+    restrict y to domain=0:75]
+  \fill[cInk!8] (axis cs:0,42.03) rectangle (axis cs:1.08,50.98);
+  \addplot[curve,cPrim] ({sin(x)},{4*asin(sin(x)/1.3333)-2*x});
+  \addplot[curve,cTeal] ({sin(x)},{180+2*x-6*asin(sin(x)/1.3333)});
+  \draw[guide] (axis cs:0,42.03) -- (axis cs:1.08,42.03);
+  \draw[guide] (axis cs:0,50.98) -- (axis cs:1.08,50.98);
+  \node[cPrim,anchor=north west] at (axis cs:0.42,17) {primary: one reflection};
+  \node[cTeal,anchor=west] at (axis cs:0.05,62) {secondary: two reflections};
+  \node[font=\small] at (axis cs:0.4,46.5) {dark band: no light from either bow};
+\end{axis}
+\end{tikzpicture}

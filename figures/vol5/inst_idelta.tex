@@ -1,0 +1,26 @@
+% inst_idelta: deviation against angle of incidence for a prism (fig:inst-idelta).
+% A = 60 deg, n = 1.5.  delta(i) = i + e - A with e = asin(n sin(A - asin(sin i / n))).
+% The ray emerges only for i >= i_min = asin(n sin(A - i_c)) = 27.92 deg (i_c = 41.81 deg);
+% there e = 90 deg and delta = 57.92 deg, the same as at i = 90 deg (reversibility).
+% Minimum at i = e = 48.59 deg, delta_m = 37.18 deg.  The pair i = 35.00, e = 66.00 deg
+% gives delta = 41.00 deg, as does i = 66.00 deg (then e = 35.00 deg).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.4cm, height=4.6cm, scale only axis,
+    xmin=20, xmax=95, ymin=30, ymax=62, domain=27.93:90, samples=200,
+    xlabel={angle of incidence $i$ (degrees)}, ylabel={deviation $\delta$ (degrees)},
+    xtick={30,40,50,60,70,80,90}, ytick={35,40,45,50,55,60}]
+  \addplot[curve,cPrim] {x + asin(1.5*sin(60 - asin(sin(x)/1.5))) - 60};
+  \draw[guide] (axis cs:20,37.18) -- (axis cs:48.59,37.18) -- (axis cs:48.59,30);
+  \node[stable point] at (axis cs:48.59,37.18) {};
+  \node[anchor=north west,font=\small] at (axis cs:49.5,36.9) {$\delta_m=37.2^\circ$ at $i=e=48.6^\circ$};
+  \draw[guide] (axis cs:35,41) -- (axis cs:66,41);
+  \node[dot,cAcc] at (axis cs:35,41) {};
+  \node[dot,cAcc] at (axis cs:66,41) {};
+  \node[cAcc,anchor=east,font=\small] at (axis cs:34,40.6) {$i=35^\circ$};
+  \node[cAcc,anchor=north west,font=\small] at (axis cs:66.5,40.8) {$i=66^\circ$};
+  \node[unstable point] at (axis cs:27.92,57.92) {};
+  \node[unstable point] at (axis cs:90,57.92) {};
+  \node[anchor=west,align=left,font=\small] at (axis cs:29.5,58.6) {grazing\\emergence};
+  \node[anchor=east,align=right,font=\small] at (axis cs:88.5,58.6) {grazing\\incidence};
+\end{axis}
+\end{tikzpicture}

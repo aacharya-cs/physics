@@ -1,0 +1,48 @@
+% semi_gate_combo: a combination of gates and its timing diagram
+% (Vol VI Ch 8, fig:semi-gate-combo).
+% (a) A and B feed an OR gate (output C = A + B) and a NAND gate (output D = not(A.B));
+%     C and D feed an AND gate: Y = (A + B) . not(A.B), which is 1 when exactly one input
+%     is 1 (the exclusive OR).
+% (b) Timing diagram, 8 equal intervals: A = 0 0 1 1 0 1 1 0, B = 0 1 0 1 1 1 0 0,
+%     Y = A xor B = 0 1 1 0 1 0 1 0 (computed interval by interval).
+\begin{tikzpicture}
+  \begin{scope}[circuit]
+  \node[american or port,scale=0.8] (o) at (0,0.8) {};
+  \node[american nand port,scale=0.8] (n) at (0,-0.8) {};
+  \node[american and port,scale=0.8] (a) at (2.3,0) {};
+  \draw (o.in 1) -- ++(-0.9,0) coordinate (A1);
+  \draw (o.in 2) -- ++(-0.5,0) coordinate (B1);
+  \draw (n.in 1) -- ++(-0.9,0) coordinate (A2);
+  \draw (n.in 2) -- ++(-0.5,0) coordinate (B2);
+  \draw (A1) -- (A2); \draw (B1) -- (B2);
+  \draw (A1) -- ++(-0.4,0) node[left] {$A$};
+  \node[dot] at (A1) {};
+  \draw (B2) -- ++(0,-0.4) -- ++(-0.8,0) node[left] {$B$};
+  \node[dot] at (B2) {};
+  \draw (o.out) -| ($(a.in 1)+(-0.35,0)$) -- (a.in 1);
+  \draw (n.out) -| ($(a.in 2)+(-0.35,0)$) -- (a.in 2);
+  \draw (a.out) -- ++(0.3,0) node[right] {$Y$};
+  \node[anchor=south] at ($(o.out)+(0.15,0)$) {$C$};
+  \node[anchor=north] at ($(n.out)+(0.15,0)$) {$D$};
+  \end{scope}
+  \node[anchor=north] at (0.6,-2.0) {(a) the circuit};
+  % (b) timing diagram
+  \begin{scope}[xshift=5.4cm,yshift=-1.6cm]
+    \def\w{0.62}
+    \foreach \name/\bits/\yy in {A/{0,0,1,1,0,1,1,0}/2.6,B/{0,1,0,1,1,1,0,0}/1.4,Y/{0,1,1,0,1,0,1,0}/0.2}{
+      \node[anchor=east] at (-0.15,\yy+0.25) {$\name$};
+      \draw[guide] (0,\yy) -- (8*\w,\yy);
+      \def\prev{-1}
+      \foreach \b [count=\k from 0] in \bits{
+        \draw[cPrim,construction] (\k*\w,\yy+0.5*\b) -- (\k*\w+\w,\yy+0.5*\b);
+      }
+    }
+    % vertical edges where a signal changes
+    \foreach \x/\yy/\lo/\hi in {2/2.6/0/1,4/2.6/1/0,5/2.6/0/1,7/2.6/1/0,
+                               1/1.4/0/1,2/1.4/1/0,3/1.4/0/1,6/1.4/1/0,
+                               1/0.2/0/1,3/0.2/1/0,4/0.2/0/1,5/0.2/1/0,6/0.2/0/1,7/0.2/1/0}{
+      \draw[cPrim,construction] (\x*\w,\yy) -- (\x*\w,\yy+0.5);}
+    \foreach \k in {0,...,8}{\draw[guide] (\k*\w,-0.1) -- (\k*\w,3.25);}
+    \node[anchor=north] at (4*\w,-0.4) {(b) timing diagram};
+  \end{scope}
+\end{tikzpicture}

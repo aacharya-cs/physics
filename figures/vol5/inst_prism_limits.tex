@@ -1,0 +1,33 @@
+% inst_prism_limits: the two ends of the i-delta curve (fig:inst-prism-limits).
+% A = 60 deg, n = 1.5, critical angle i_c = asin(1/1.5) = 41.81 deg.
+% (a) grazing emergence: r2 = i_c, so r1 = A - i_c = 18.19 deg and i = i_min = 27.92 deg;
+%     the ray leaves along the second face (e = 90 deg).
+% (b) grazing incidence: i = 90 deg, r1 = i_c = 41.81 deg, r2 = 18.19 deg, e = 27.92 deg.
+% Directions from +x: left-face inward normal 330 deg, right-face outward normal 30 deg.
+% Incident direction 330 + i, inside 330 + r1, emergent 30 - e.
+\begin{tikzpicture}
+  \foreach \xs/\i/\ra/\e/\lab in {0/27.92/18.19/90/{(a) grazing emergence},
+                                  6.6/90/41.81/27.92/{(b) grazing incidence}}{
+  \begin{scope}[xshift=\xs cm]
+    \coordinate (P) at (0,3.6);
+    \coordinate (L) at ($(P)+(240:4.2)$);
+    \coordinate (Rv) at ($(P)+(300:4.2)$);
+    \filldraw[glass] (P) -- (L) -- (Rv) -- cycle;
+    \coordinate (Q) at ($(P)+(240:2.0)$);
+    \coordinate (R) at (intersection of Q--{$(Q)+(330+\ra:5)$} and P--Rv);
+    \draw[guide] ($(Q)+(150:0.9)$) -- ($(Q)+(330:1.2)$);
+    \draw[guide] ($(R)+(30:0.9)$) -- ($(R)+(210:1.2)$);
+    \draw[ray] ($(Q)+(150+\i:2.0)$) -- (Q);
+    \draw[ray] (Q) -- (R);
+    \draw[ray] (R) -- ($(R)+(30-\e:1.9)$);
+    \node[anchor=north] at ($(L)!0.5!(Rv)+(0,-0.15)$) {\lab};
+  \end{scope}}
+  % labels, panel (a)
+  \node at ($(0,3.6)+(240:2.0)+(163:1.25)$) {$i_{\min}$};
+  \node[align=left,anchor=west] at ($(0,3.6)+(300:2.75)+(0.55,0.15)$) {$e=90^\circ$};
+  \node[align=left] at ($(0,3.6)+(270:2.55)+(0.35,0)$) {$r_2=i_c$};
+  % labels, panel (b)
+  \node[anchor=east] at ($(6.6,3.6)+(240:3.5)+(-0.05,0.1)$) {$i=90^\circ$};
+  \node at ($(6.6,3.6)+(270:2.55)+(-0.45,0)$) {$r_1=i_c$};
+  \node[anchor=west] at ($(6.6,3.6)+(300:1.75)+(0.75,-0.35)$) {$e=i_{\min}$};
+\end{tikzpicture}

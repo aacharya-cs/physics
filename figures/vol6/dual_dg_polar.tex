@@ -1,0 +1,25 @@
+% dual_dg_polar: scattered intensity against angle at several voltages, as polar plots
+% (Vol VI Ch 1, fig:dual-dg-polar). Smooth model of Davisson and Germer's 1927 curves:
+%   r(theta) = s [0.55 + 0.45 cos(theta) + A_V exp(-((theta - 50)/7)^2)],  0 <= theta <= 90 deg,
+% theta measured from the incident-beam line (vertical), s = 1.05 cm, with peak heights
+%   A_V = 0.12, 0.35, 0.75, 0.30, 0.06 at V = 44, 48, 54, 64, 68 V.
+% Only the peak position (50 deg) and its rise and fall with V are taken from the data;
+% the smooth background is schematic. Curves primary; the 50-degree line grey.
+\begin{tikzpicture}
+\foreach \V/\A [count=\k from 0] in {44/0.12,48/0.35,54/0.75,64/0.30,68/0.06} {
+  \begin{scope}[xshift=\k*2.75cm]
+    \draw[thin line,cInk] (0,0) -- (0,1.95);
+    \draw[thin line,cInk] (0,0) -- (1.95,0);
+    \draw[guide] (0,0) -- (40:1.95);
+    \fill[cPrim!12] (0,0) -- plot[domain=0:90,samples=91]
+      ({1.05*(0.55+0.45*cos(\x)+\A*exp(-((\x-50)/7)^2))*sin(\x)},
+       {1.05*(0.55+0.45*cos(\x)+\A*exp(-((\x-50)/7)^2))*cos(\x)}) -- cycle;
+    \draw[cPrim,curve] plot[domain=0:90,samples=91]
+      ({1.05*(0.55+0.45*cos(\x)+\A*exp(-((\x-50)/7)^2))*sin(\x)},
+       {1.05*(0.55+0.45*cos(\x)+\A*exp(-((\x-50)/7)^2))*cos(\x)});
+    \node[anchor=north] at (0.9,-0.08) {\SI{\V}{V}};
+  \end{scope}}
+\node[anchor=south,font=\footnotesize,text=cGrey] at ($(2*2.75,0)+(40:1.95)$) {$50^\circ$};
+\node[anchor=south west,font=\footnotesize] at (-0.2,1.95) {$\theta=0$ (back along the beam)};
+\node[anchor=west,font=\footnotesize] at (1.95,0) {$90^\circ$};
+\end{tikzpicture}

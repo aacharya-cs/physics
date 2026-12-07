@@ -1,0 +1,1439 @@
+\ncertchapter{2}{Atoms}\chlabel{ch:atoms}
+
+Heat a gas until it glows and look at its light through a prism, and you do not see a rainbow. You see a
+few sharp, coloured lines on a dark background, always at the same wavelengths for the same element and
+different for every element. Hydrogen, the simplest atom, gives four lines in the visible, red, blue-green
+and two violet, and nothing in between. Each element's lines are as characteristic as a fingerprint:
+helium was discovered in the spectrum of the Sun in 1868, twenty-seven years before it was found on
+Earth. Something inside an atom allows it to give out light only at certain frequencies. Explaining what
+that something is took the first quarter of the twentieth century, and the answer, the quantised atom, is
+the subject of this chapter.
+
+\begin{motivbox}{What this chapter does}
+It states the puzzle of line spectra and the empirical formula that described hydrogen's lines long before
+anyone could explain them. It then follows the experiments that found the structure of the atom: Thomson's
+model, the scattering of $\alpha$ particles by gold foil, and Rutherford's conclusion that an atom has a
+tiny, massive, positive nucleus. It shows why the nuclear atom, built on classical physics, cannot be
+right (it would collapse in a hundredth of a nanosecond, giving a continuous spectrum), and how Bohr's
+postulates rescue it. From those postulates it derives the radii, speeds and energies of the hydrogen atom
+and of hydrogen-like ions, the energy-level diagram and every series of hydrogen's spectrum, and it reads
+Bohr's quantum condition as de Broglie's standing electron wave. It closes with X-rays, whose
+characteristic lines let Moseley count the protons in a nucleus and put the periodic table in order.
+\end{motivbox}
+
+The chapter draws on four earlier pieces of the book. From \chref{ch:dualnature} it takes the photon:
+light of frequency $f$ is absorbed and emitted in quanta of energy $hf$, and a particle of momentum $p$
+has a de Broglie wavelength $\lambda=h/p$. From Volume~I it takes circular motion
+(\chref{ch:circdyn}), conservation of energy and angular momentum (\chref{ch:energy},
+\chref{ch:rotation}) and the conic orbits of an inverse-square force (\chref{ch:kepler}). From
+Volume~IV it takes Coulomb's law, the potential energy $q_1q_2/(4\pi\varepsilon_0r)$ of two charges and
+the electron-volt (\chref{ch:potential}), and the fact that an accelerated charge radiates
+(\chref{ch:emwaves}, Section~\ref{sec:em-production}). From Volume~III it takes standing waves
+(\chref{ch:standing}).
+
+Throughout, $h=\SI{6.63e-34}{J.s}$, $e=\SI{1.6e-19}{C}$, $m_e=\SI{9.1e-31}{kg}$, $c=\SI{3.0e8}{m/s}$,
+$\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$ and $e^2/(4\pi\varepsilon_0)=\SI{1.44e-9}{eV.m}$. The
+combination $hc=\SI{1240}{eV.nm}$ converts a photon energy in electron-volts to a wavelength in
+nanometres. The electron-volt (\si{eV}), the energy gained by a charge $e$ falling through \SI{1}{V}, is
+\SI{1.6e-19}{J}.
+
+\section{Atomic Spectra: the Puzzle}\label{sec:atom-spectra}
+
+Why start with spectra? Because they are the clue. Whatever model of the atom is proposed must explain
+them, and it was the failure of every classical model to do so that forced the quantum one.
+
+A \emph{spectrum} is the light from a source spread out by wavelength. Figure~\ref{fig:atom-spectroscope}
+shows how it is observed. Hydrogen gas at low pressure in a glass tube glows when a few thousand volts
+are applied across it, because the electric discharge breaks the molecules into atoms and excites them.
+The light passes through a narrow slit and a lens that makes the beam parallel; a prism (or a
+diffraction grating, \chref{ch:diffraction}) sends each wavelength in a slightly different direction; and
+a second lens forms an image of the slit for each wavelength present. Because the slit is narrow, each
+wavelength appears as a sharp line: hence the name \emph{line spectrum}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_spectroscope}
+\figcaption{fig:atom-spectroscope}{Observing a line spectrum (schematic). The prism sends each wavelength
+in its own direction, and each wavelength present forms its own image of the slit, a line, on the screen.
+Hydrogen gives only a few such lines in the visible.}
+\end{figure}
+
+Three kinds of spectrum are found, and Figure~\ref{fig:atom-linespectra} sets them side by side.
+\begin{itemize}
+\item A hot solid or a dense gas (a lamp filament, the body of the Sun) gives a \emph{continuous
+spectrum}: every wavelength is present, with a smoothly varying brightness.
+\item A hot, thin gas gives an \emph{emission line spectrum}: bright lines at a few definite wavelengths.
+\item Cool gas placed between a hot solid and the spectroscope gives an \emph{absorption line spectrum}:
+the continuous spectrum crossed by dark lines. The dark lines of a gas sit at exactly the wavelengths of
+its bright lines.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_linespectra}
+\figcaption{fig:atom-linespectra}{(a) A continuous spectrum; (b) the visible emission lines of hydrogen,
+computed from Balmer's formula; (c) the absorption lines of cool hydrogen. Notice that (b) and (c) have
+lines at the same wavelengths: an atom absorbs exactly the frequencies it can emit.}
+\end{figure}
+
+The last fact is a strong hint. An atom that absorbs light at $\SI{656.3}{nm}$ and emits light at
+$\SI{656.3}{nm}$, and at no nearby wavelength, behaves like a tuning fork that responds only to its own
+notes. Classical physics has such systems (a string has its harmonics, \chref{ch:standing}), but their
+frequencies are whole-number multiples of one fundamental, and the hydrogen lines are not.
+
+\subsection*{Balmer's formula}
+\addcontentsline{toc}{subsection}{Balmer's formula}
+
+In 1885 Johann Balmer, a Swiss schoolteacher, found by trial a formula that reproduced the four visible
+hydrogen wavelengths to one part in ten thousand. He had no theory; he was looking for a pattern in four
+numbers.
+
+\begin{keybox}{Balmer's formula (empirical)}
+The visible lines of hydrogen have wavelengths
+\begin{equation}\label{eq:atom-balmer}
+\lambda=B\,\frac{n^2}{n^2-4},\qquad n=3,4,5,\ldots,\qquad B=\SI{364.6}{nm}.
+\end{equation}
+Written for the reciprocal of the wavelength, as Rydberg did,
+\begin{equation}\label{eq:atom-balmer-rydberg}
+\frac1\lambda=R_\infty\left(\frac1{2^2}-\frac1{n^2}\right),\qquad R_\infty=\frac4B=\SI{1.097e7}{m^{-1}}.
+\end{equation}
+$R_\infty$ is the \emph{Rydberg constant}. (The subscript $\infty$ will be explained in
+Section~\ref{sec:hydrogen-spectrum}; until then, read it as part of the name.)
+\end{keybox}
+
+The second form is the revealing one. It writes $1/\lambda$, and therefore the frequency $f=c/\lambda$, as
+a \emph{difference} of two terms, each of the form (constant)$/n^2$. The formula was a fact without an
+explanation for twenty-eight years. Section~\ref{sec:hydrogen-spectrum} will derive it, constant and all.
+
+\begin{exbox}{Balmer's lines}\label{ex:atom-balmer}
+Use Balmer's formula to find the wavelengths of the first two lines and the shortest possible wavelength
+of the series.
+
+\emph{Solution.} For $n=3$: $\lambda=364.6\times9/5=\SI{656.3}{nm}$, the red line H$_\alpha$. For $n=4$:
+$\lambda=364.6\times16/12=\SI{486.1}{nm}$, blue-green H$_\beta$. As $n$ grows, $n^2/(n^2-4)\to1$, so the
+lines crowd together towards $\lambda=B=\SI{364.6}{nm}$, just beyond the violet end of the visible: the
+\emph{series limit}. The lines get closer and closer but never pass it, exactly as in
+Figure~\ref{fig:atom-linespectra}(b).
+\end{exbox}
+
+\section{Thomson's Model of the Atom}\label{sec:atom-models}
+
+To explain spectra one needs a picture of what is inside an atom, and the first evidence came from the
+electron. In 1897 J.\,J.~Thomson showed that cathode rays are streams of identical negative particles
+about two thousand times lighter than a hydrogen atom, and that they come out of every metal. Electrons
+are therefore parts of every atom. Atoms are electrically neutral, so each must also contain positive
+charge equal to the electrons' total, and since electrons are so light, that positive part must carry
+nearly all the mass.
+
+How are the two arranged? Thomson proposed in 1904 the simplest arrangement consistent with stability:
+the positive charge spread uniformly through a sphere the size of the atom, about \SI{e-10}{m} across,
+with the electrons embedded in it like seeds in a watermelon (the ``plum-pudding model'',
+Figure~\ref{fig:atom-twomodels}(a)). Inside a uniform sphere of charge the electric field grows in
+proportion to the distance from the centre, so an electron displaced from its equilibrium position feels
+a restoring force proportional to its displacement and oscillates in simple harmonic motion. An
+oscillating charge radiates at its frequency of oscillation (Section~\ref{sec:em-production}), so the
+model promised a natural source of atomic light at definite frequencies.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_twomodels}
+\figcaption{fig:atom-twomodels}{$\alpha$ particles passing (a) a Thomson atom and (b) a nuclear atom
+(schematic; the nucleus is drawn thousands of times too large). Spread-out charge can only nudge a fast
+particle. A concentrated charge deflects most particles very little too, because most pass far from it,
+but the rare particle that comes close is swung through a large angle, even turned back.}
+\end{figure}
+
+The model failed on spectra: no arrangement of electrons in a sphere of charge gave frequencies in the
+pattern of Balmer's formula. But its decisive failure was mechanical, and it came from an experiment
+designed to look inside the atom.
+
+\subsection*{What the Thomson atom does to a fast particle}
+\addcontentsline{toc}{subsection}{What the Thomson atom does to a fast particle}
+
+Suppose a fast, heavy, charged particle is fired through a Thomson atom. How much can the atom deflect
+it? The positive charge is spread out, and the field of spread-out charge is never strong.
+Figure~\ref{fig:atom-thomsonfield} compares the field of a uniform sphere of charge $Ze$, radius
+$R_{\text{at}}$, with that of the same charge concentrated at a point. Outside the sphere the two are
+identical (Gauss's law, \chref{ch:gauss}). Inside, the sphere's field falls linearly to zero at the
+centre, so its largest value, $E_{\text{s}}=Ze/(4\pi\varepsilon_0R_{\text{at}}^2)$, is reached at the
+surface. A point charge has no such ceiling: its field grows as $1/r^2$ without limit.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_thomsonfield}
+\figcaption{fig:atom-thomsonfield}{The electric field of a positive charge $Ze$ spread uniformly through
+a sphere of radius $R_{\text{at}}$ (crimson) and concentrated at a point (blue). The spread-out charge has
+a ceiling, $E_{\text{s}}$, at its surface. Near a point charge the field is unlimited: at
+$r=R_{\text{at}}/10^4$, roughly the size of a nucleus, it is $10^8$ times $E_{\text{s}}$.}
+\end{figure}
+
+\begin{derivbox}{The largest deflection a Thomson atom can give}
+Take an $\alpha$ particle (charge $2e$, mass $m_\alpha$) of kinetic energy $K$ crossing a Thomson atom of
+charge $Ze$ and radius $R_{\text{at}}$. An overestimate is enough. The force on it is never more than
+the surface value
+\[
+F_{\max}=\frac{(2e)(Ze)}{4\pi\varepsilon_0R_{\text{at}}^2},
+\]
+and it acts for at most the time the particle takes to cross the atom, about $2R_{\text{at}}/v$. The
+sideways momentum it gains is therefore at most $\Delta p=F_{\max}\,(2R_{\text{at}}/v)$. For a small
+angle the deflection is $\theta\approx\Delta p/p$ with $p=m_\alpha v$ (the triangle of momenta in
+\chref{ch:collisions}), so, using $m_\alpha v^2=2K$,
+\begin{equation}\label{eq:atom-thomson-theta}
+\theta\lesssim\frac{2R_{\text{at}}F_{\max}}{m_\alpha v^2}
+=\frac{1}{K}\,\frac{2Ze^2}{4\pi\varepsilon_0R_{\text{at}}}.
+\end{equation}
+For gold ($Z=79$, $R_{\text{at}}\approx\SI{1.0e-10}{m}$) and $K=\SI{5.0}{MeV}$:
+\[
+\theta\lesssim\frac{2(79)(\SI{1.44e-9}{eV.m})}{(\SI{5.0e6}{eV})(\SI{1.0e-10}{m})}=\SI{4.6e-4}{rad}\approx0.03^\circ.
+\]
+The bound uses the largest force for the whole crossing, so the true value is smaller still.
+\end{derivbox}
+
+The electrons do not help. They are about $7300$ times lighter than an $\alpha$ particle, and a light
+body cannot turn a heavy one, as Example~\ref{ex:atom-electrons} shows.
+
+\begin{exbox}{Can the electrons turn an \texorpdfstring{$\alpha$}{alpha} particle back?}\label{ex:atom-electrons}
+An $\alpha$ particle moving at speed $v$ collides elastically with a free electron at rest. Find an upper
+limit to the angle through which the $\alpha$ particle can be deflected. ($m_\alpha=7300\,m_e$.)
+
+\emph{Solution.} The most momentum an electron can take is in a head-on elastic collision. With the
+$\alpha$ particle far heavier, the electron then leaves at about $2v$ (\chref{ch:collisions}: a light
+ball bouncing off a massive one moving at $v$ leaves at $2v$ in the ground frame). So the electron takes
+at most $2m_ev$ of momentum, and the sideways momentum given to the $\alpha$ particle in any collision is
+less than that. The deflection is therefore less than
+\[
+\theta<\frac{2m_ev}{m_\alpha v}=\frac{2}{7300}=\SI{2.7e-4}{rad}\approx0.016^\circ.
+\]
+Even a direct hit on an electron leaves the $\alpha$ particle almost undeviated, like a bowling ball
+hitting a ping-pong ball.
+\end{exbox}
+
+A real foil is many atoms thick, so an $\alpha$ particle meets about a thousand atoms on its way through,
+and each deflects it a little in a random direction. Random steps add like a random walk: after $N$ steps
+of size $\theta_1$ the typical total is about $\sqrt N\,\theta_1$, not $N\theta_1$, because the steps
+partly cancel. A gold foil \SI{0.4}{\micro m} thick is about $1400$ atoms across; $\sqrt{1400}\times
+\SI{4.6e-4}{rad}\approx\SI{0.017}{rad}$, about one degree. So the Thomson model predicts that the
+particles come through spread over a degree or so, and almost never more. To be deflected by $90^\circ$,
+ninety times the typical value, would need the random steps to line up with a probability of order
+$e^{-(90)^2}\approx10^{-3500}$: not rare, but impossible for all practical purposes.
+
+\section{Alpha-Particle Scattering and the Nucleus}\label{sec:alpha-scattering}
+
+The Thomson model made a sharp prediction, and between 1909 and 1913 Hans Geiger and Ernest Marsden,
+working in Ernest Rutherford's laboratory at Manchester, tested it.
+
+\subsection*{The experiment}
+\addcontentsline{toc}{subsection}{The experiment}
+
+Figure~\ref{fig:atom-gmapparatus} shows the arrangement. A radioactive source (radon or polonium) inside a
+lead block emits $\alpha$ particles, which are helium nuclei of charge $+2e$ moving at about five percent
+of the speed of light with kinetic energies of a few \si{MeV} (\chref{ch:decay}). A narrow channel in the
+lead selects a thin beam. The beam strikes a gold foil less than a micrometre thick; gold was chosen
+because it can be beaten thinner than any other metal, so each particle meets as few atoms as possible.
+Scattered particles are detected one by one: each $\alpha$ particle that hits a screen coated with zinc
+sulphide makes a tiny flash of light, a \emph{scintillation}, which an observer counts through a
+microscope in a darkened room. The screen and microscope turn together about the foil, so the counting
+rate can be measured at every scattering angle $\theta$, and the whole chamber is evacuated so that air
+neither slows nor scatters the particles.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_gmapparatus}
+\figcaption{fig:atom-gmapparatus}{The Geiger--Marsden apparatus seen from above (schematic). A narrow beam of
+$\alpha$ particles strikes a thin gold foil; the zinc sulphide screen and microscope turn about the foil
+to count the particles scattered through each angle $\theta$, including angles beyond $90^\circ$, where a
+particle has been sent back towards the source.}
+\end{figure}
+
+\subsection*{What they saw}
+\addcontentsline{toc}{subsection}{What they saw}
+
+\begin{enumerate}[label=(\arabic*)]
+\item Most $\alpha$ particles went straight through the foil, deflected by a degree or less.
+\item A small fraction was deflected through large angles.
+\item A very few came back, scattered through more than $90^\circ$: in Geiger and Marsden's first
+measurement (1909, with a platinum foil), about one in eight thousand.
+\end{enumerate}
+The first observation alone fits Thomson's atom. The third does not, by a factor of something like
+$10^{3500}$. Rutherford later described his reaction: ``It was quite the most incredible event that has
+ever happened to me in my life. It was almost as incredible as if you fired a 15-inch shell at a piece of
+tissue paper and it came back and hit you.''
+
+\begin{trapbox}{The experiment did not show that the atom is empty because most particles passed through}
+Most particles would pass through a Thomson atom too, with small deflections. What rules out Thomson's
+atom is the \emph{rare large deflection}. A single back-scattered particle needs a force far larger than
+any spread-out charge can provide, and that requires a concentrated charge.
+\end{trapbox}
+
+\subsection*{Rutherford's inference}
+\addcontentsline{toc}{subsection}{Rutherford's inference}
+
+Rutherford reasoned as follows. To turn an $\alpha$ particle back in a single encounter, the atom must
+exert a force far larger than a Thomson atom can, and Figure~\ref{fig:atom-thomsonfield} shows the only way
+to get it: concentrate the charge, so that the particle can come very close to all of it. The electrons
+cannot be the cause (Example~\ref{ex:atom-electrons}), and the agent must be heavy, or it would recoil
+instead of reversing the particle. So he proposed in 1911 that nearly all the mass and all the positive
+charge of an atom are concentrated in a tiny central \emph{nucleus}, with the electrons far outside it.
+The atom is mostly empty space. An $\alpha$ particle passing far from every nucleus feels almost nothing;
+one that happens to pass close to a nucleus feels an enormous repulsion and is swung round.
+
+The path of a particle repelled by a fixed point charge is fixed by mechanics alone. The repulsion obeys
+an inverse-square law, like gravity but with the opposite sign, and \chref{ch:kepler} showed that every
+inverse-square orbit is a conic. A particle that arrives from far away with positive total energy follows
+a hyperbola. For an attractive force the centre is at the focus inside the bend, as for a comet swinging
+round the Sun; for a repulsive force it is at the focus \emph{outside} the bend, so the path curves away from
+it. Figure~\ref{fig:atom-trajectories} shows paths computed this way. The \emph{impact parameter} $b$ is
+the distance by which the particle's incoming line misses the nucleus.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_trajectories}
+\figcaption{fig:atom-trajectories}{Computed paths of $\alpha$ particles repelled by a nucleus. Each is a
+hyperbola with the nucleus at the focus outside the bend; $d$ is the head-on distance of closest approach.
+Notice how the deflection grows as the aim gets closer: a particle aimed at a distance $b=2d$ is
+turned by about $28^\circ$, at $b=d/2$ by $90^\circ$, and only an almost direct hit comes back. The
+crimson path is shown with its asymptotes, the lines along which it arrives and leaves; the angle between
+them is the scattering angle $\theta$.}
+\end{figure}
+
+Two features of the figure explain all three observations. First, the deflection depends sharply on $b$:
+only particles aimed within a distance comparable to $d$ (a few tens of femtometres for gold) are turned
+through large angles. Second, those targets are minute. A gold atom is about \SI{e-10}{m} across, so the
+area within which a particle must arrive to be scattered strongly is a fraction of order
+$(\SI{e-14}{m}/\SI{e-10}{m})^2=10^{-8}$ of each atom's area. Most particles therefore pass through
+nearly undeflected; a few, aimed by chance close to a nucleus, are swung through large angles; and very few
+come back.
+
+Rutherford turned the argument into a quantitative prediction. Counting how many particles arrive with
+impact parameters in each range, he predicted that the number scattered per unit area of screen at angle
+$\theta$ should be proportional to $1/\sin^4(\theta/2)$, and to the square of the nuclear charge. That
+result is stated here without proof, because its derivation needs the full equation of the orbit and
+some statistics of the beam. Figure~\ref{fig:atom-angdist} shows how differently it behaves from the
+Thomson prediction. Geiger and Marsden's counts followed Rutherford's curve at every angle they measured,
+from about $5^\circ$ to $150^\circ$, and for several metals. The match also told Rutherford something
+about size: since the $\alpha$ particles behaved as if the nucleus were a point, they never reached its
+surface, and the nucleus must be smaller than their closest approach. \chref{ch:nucleus} computes that
+distance from energy and angular momentum conservation, and finds the nuclear radius from it and from later
+experiments; the answer is a few femtometres ($\SI{1}{fm}=\SI{e-15}{m}$).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_angdist}
+\figcaption{fig:atom-angdist}{How many $\alpha$ particles are scattered through each angle $\theta$
+(computed; log scale). A nuclear atom gives Rutherford's $1/\sin^4(\theta/2)$ law, which falls steeply but
+never reaches zero. A Thomson atom gives only small deflections that add at random, so its curve
+(drawn for an illustrative typical deflection of one degree) collapses within a few degrees. The measured
+counts followed the blue curve.}
+\end{figure}
+
+\begin{exbox}{How empty is an atom?}\label{ex:atom-empty}
+Take a nucleus of radius \SI{7e-15}{m} (gold, \chref{ch:nucleus}) in an atom of radius \SI{1.4e-10}{m}.
+If the nucleus were enlarged to a marble \SI{1}{cm} across, how big would the atom be? What fraction of
+the atom's volume does the nucleus fill?
+
+\emph{Solution.} The ratio of radii is $1.4\times10^{-10}/7\times10^{-15}=\num{2e4}$. A \SI{1}{cm} marble
+would sit at the centre of an atom $\SI{2e4}{cm}=\SI{200}{m}$ across, the size of a large stadium, with
+the electrons in the stands. The volume fraction is $(1/\num{2e4})^3\approx\num{1e-13}$. Yet more than
+$99.9$ percent of the atom's mass is in that marble: gold's $79$ electrons have a mass of
+$79\times\SI{9.1e-31}{kg}=\SI{7.2e-29}{kg}$, against \SI{3.3e-25}{kg} for the atom, a fraction of
+$\num{2e-4}$.
+\end{exbox}
+
+\begin{remarkbox}{Counting \texorpdfstring{$Z$}{Z} from scattering}
+Because the scattered fraction at a given angle is proportional to the square of the nuclear charge,
+scattering experiments could measure $Z$ for the foil itself. In 1920 James Chadwick did this for copper,
+silver and platinum and found nuclear charges equal, within a few percent, to the element's position in
+the periodic table. The atomic number, until then just a serial number, is the number of protons in the
+nucleus. Section~\ref{sec:xrays} shows how Moseley had reached the same conclusion from X-rays seven years
+earlier, with far greater precision.
+\end{remarkbox}
+
+\section{The Nuclear Atom and Its Failures}\label{sec:nuclear-atom}
+
+Rutherford's atom has a nucleus of charge $Ze$ and $Z$ electrons outside it. Why do the electrons not
+fall into the nucleus? The obvious answer is the one that keeps the planets from falling into the Sun:
+they move in orbits. This section works out the classical orbit of hydrogen's single electron and then
+shows that the picture, sound in mechanics, is fatal in electromagnetism.
+
+\begin{derivbox}{A classical electron orbit}
+Let an electron (charge $-e$, mass $m_e$) move in a circle of radius $r$ at speed $v$ round a nucleus of
+charge $Ze$, which is so much heavier that it stays at rest. The Coulomb attraction supplies the
+centripetal force (\chref{ch:circdyn}):
+\begin{equation}\label{eq:atom-centripetal}
+\frac{m_ev^2}{r}=\frac{1}{4\pi\varepsilon_0}\frac{Ze^2}{r^2}.
+\end{equation}
+Multiplying by $r/2$ gives the kinetic energy, and the potential energy is that of the two charges
+(\chref{ch:potential}):
+\[
+K=\tfrac12m_ev^2=\frac{Ze^2}{8\pi\varepsilon_0r},\qquad U=-\frac{Ze^2}{4\pi\varepsilon_0r}.
+\]
+Hence the total energy is
+\begin{equation}\label{eq:atom-classical-energy}
+E=K+U=-\frac{Ze^2}{8\pi\varepsilon_0r},\qquad K=-E,\qquad U=2E.
+\end{equation}
+These are the same relations as for a satellite in a circular orbit (\chref{ch:gravitation}), because
+both forces fall as $1/r^2$. The energy is negative because the electron is bound: it takes positive
+energy $-E$ to pull it away to infinity. A smaller orbit means a lower (more negative) energy and a
+faster electron.
+\end{derivbox}
+
+\begin{exbox}{The classical hydrogen atom}\label{ex:atom-classical}
+Measurements of the energy needed to ionise hydrogen, \SI{13.6}{eV}, imply an orbit of radius
+$r=\SI{0.529e-10}{m}$ (Section~\ref{sec:bohr-hydrogen} explains why). For this orbit find the electron's
+speed, its orbital frequency and the wavelength of the light a classical orbiting charge would radiate.
+
+\emph{Solution.} From $K=-E=\SI{13.6}{eV}=\SI{2.18e-18}{J}$, $v=\sqrt{2K/m_e}=\SI{2.19e6}{m/s}$, less
+than one percent of $c$, so Newtonian mechanics is adequate. The orbital frequency is
+$f_{\text{orb}}=v/(2\pi r)=2.19\times10^6/(2\pi\times0.529\times10^{-10})=\SI{6.6e15}{Hz}$. A charge
+going round a circle at that rate is an oscillating dipole and radiates at that frequency, wavelength
+$c/f_{\text{orb}}=\SI{46}{nm}$, in the ultraviolet. So far, so promising: atoms do emit ultraviolet
+light. The trouble is what happens next.
+\end{exbox}
+
+\subsection*{Failure 1: the atom should collapse}
+\addcontentsline{toc}{subsection}{Failure 1: the atom should collapse}
+
+An electron in a circular orbit is accelerating (centripetally), and an accelerated charge radiates
+(Section~\ref{sec:em-production}). The radiation carries energy away, so the electron's energy $E$ must
+fall, which by Eq.~\eqref{eq:atom-classical-energy} means its orbit must shrink. A smaller orbit means a
+larger acceleration, faster radiation, and faster shrinking. The electron should spiral into the nucleus,
+as in Figure~\ref{fig:atom-spiral}. How long would it take?
+
+\begin{derivbox}{The classical collapse time}
+The power radiated by a charge $e$ with acceleration $a$ (at speeds small compared with $c$) is
+\[
+P=\frac{e^2a^2}{6\pi\varepsilon_0c^3}.
+\]
+This, Larmor's formula, is stated without proof, because its derivation needs more electromagnetism
+than this book develops; Section~\ref{sec:em-production} gave the reason it grows as $a^2$. Write
+$k_e=e^2/(4\pi\varepsilon_0)$ for hydrogen ($Z=1$). The orbit shrinks slowly compared with one
+revolution (checked below), so at each moment the electron is on a nearly circular orbit with
+$a=k_e/(m_er^2)$ and $E=-k_e/(2r)$. Energy conservation says that the orbit loses energy at the rate it is
+radiated:
+\[
+\frac{dE}{dt}=\frac{k_e}{2r^2}\frac{dr}{dt}=-P=-\frac{e^2}{6\pi\varepsilon_0c^3}\frac{k_e^2}{m_e^2r^4}
+=-\frac{2k_e^3}{3m_e^2c^3r^4},
+\]
+using $e^2/(6\pi\varepsilon_0)=\tfrac23k_e$. Hence
+\[
+r^2\frac{dr}{dt}=-\frac{4k_e^2}{3m_e^2c^3}.
+\]
+The left side is $\tfrac13\,d(r^3)/dt$, so $r^3$ falls at a constant rate (\chref{ch:toolkit},
+Section~\ref{sec:integration}):
+\begin{equation}\label{eq:atom-collapse}
+r^3=r_0^3\left(1-\frac{t}{t_c}\right),\qquad t_c=\frac{m_e^2c^3r_0^3}{4k_e^2}.
+\end{equation}
+For $r_0=\SI{0.529e-10}{m}$ and $k_e=(\num{1.6e-19})(\SI{1.44e-9}{V.m})=\SI{2.30e-28}{J.m}$:
+\[
+t_c=\frac{(\num{9.1e-31})^2(\num{3.0e8})^3(\num{0.529e-10})^3}{4(\num{2.30e-28})^2}\approx\SI{1.6e-11}{s}.
+\]
+The orbital period is $1/f_{\text{orb}}=\SI{1.5e-16}{s}$, so the electron makes about $10^5$ revolutions
+on the way in, and the assumption of a slowly shrinking circle is consistent.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_spiral}
+\figcaption{fig:atom-spiral}{The classical death of a hydrogen atom (computed from
+Eq.~\eqref{eq:atom-collapse}). (a) The radiating electron spirals inwards, turning ever faster; the number
+of turns is reduced from about $10^5$ to six so the spiral can be seen. (b) The radius falls slowly at
+first, then plunges to zero at $t=t_c\approx\SI{1.6e-11}{s}$.}
+\end{figure}
+
+\begin{trapbox}{The collapse time is a classical estimate, not a prediction}
+The number $\SI{1.6e-11}{s}$ is what classical physics predicts, and it is wrong by a factor of
+infinity: hydrogen atoms are stable for ever. The point of the estimate is the size of the failure. The
+argument uses only well-tested laws (Coulomb's law, Newton's second law, the radiation of accelerated
+charges), so one of them must fail inside an atom.
+\end{trapbox}
+
+\subsection*{Failure 2: the spectrum should be continuous}
+\addcontentsline{toc}{subsection}{Failure 2: the spectrum should be continuous}
+
+As the electron spirals in, its orbital frequency $f_{\text{orb}}=v/(2\pi r)$ rises continuously
+(Eq.~\eqref{eq:atom-centripetal} gives $v\propto r^{-1/2}$, so $f_{\text{orb}}\propto r^{-3/2}$, the
+electrical form of Kepler's third law). The light it radiates would sweep smoothly through all
+frequencies: a continuous spectrum. A gas of such atoms, caught at every stage of their collapse, would
+glow with a rainbow. Real hydrogen gives sharp lines (Figure~\ref{fig:atom-linespectra}). The nuclear
+atom, with classical physics, explains neither the stability of atoms nor their spectra.
+
+\section{Bohr's Postulates}\label{sec:bohr}
+
+In 1913 Niels Bohr, a young Dane who had worked with Rutherford, kept the nuclear atom and gave up
+classical physics inside it. He did not derive his rules from anything deeper; he postulated them,
+guided by Planck's and Einstein's quanta (\chref{ch:dualnature}) and by the need to reproduce Balmer's
+formula. Their justification was that they worked.
+
+\begin{defbox}{Bohr's postulates}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Stationary orbits.} An electron in an atom can move in certain circular orbits, called
+\emph{stationary states}, without radiating. In each it has a definite energy. The orbit is still
+governed by the Coulomb force and Newton's laws.
+\item \textbf{The quantum condition.} The allowed orbits are those in which the electron's angular
+momentum about the nucleus is a whole-number multiple of $h/2\pi$:
+\begin{equation}\label{eq:atom-quantum}
+L=m_evr=n\,\frac{h}{2\pi},\qquad n=1,2,3,\ldots
+\end{equation}
+The integer $n$ is the \emph{principal quantum number}.
+\item \textbf{Transitions.} An atom emits or absorbs radiation only when its electron jumps from one
+stationary state to another. A jump from a state of energy $E_i$ to a lower one $E_f$ emits a single
+photon of frequency $f$ given by
+\begin{equation}\label{eq:atom-transition}
+hf=E_i-E_f.
+\end{equation}
+Absorbing a photon of exactly that frequency makes the reverse jump.
+\end{enumerate}
+\end{defbox}
+
+\inwords{An atom can only be in certain states, each with its own energy; it stays in one without
+radiating; and light comes out, or goes in, one photon at a time, each carrying exactly the energy
+difference between two states.}
+
+Each postulate answers one failure. The first simply declares that the collapse does not happen. The
+third replaces the continuously rising frequency of a spiralling charge with a jump between two fixed
+energies, which can only give fixed frequencies: lines. The second, which picks out the orbits, is the one
+with content. Why angular momentum, and why $h/2\pi$? Planck's constant has the units of angular momentum
+($\si{J.s}=\si{kg.m^2.s^{-1}}$), so $h/2\pi$ is the natural unit of angular momentum in any theory
+containing $h$. Bohr found that this condition, and no other simple one, gives Balmer's formula, as the
+next section shows. Section~\ref{sec:atom-debroglie} gives it a physical reason, discovered eleven years
+later.
+
+\begin{trapbox}{The photon's frequency is not the orbital frequency}
+In classical physics an orbiting charge radiates at its orbital frequency. In Bohr's atom the frequency of
+the light, $(E_i-E_f)/h$, is fixed by the \emph{difference} of two energies and is in general different
+from the orbital frequency of either orbit. Nor does the electron radiate while in an orbit, or travel
+through the space between orbits in any picturable way.
+\end{trapbox}
+
+\section{The Bohr Model of Hydrogen}\label{sec:bohr-hydrogen}
+
+With the postulates in hand, the hydrogen atom can be computed completely. The same calculation applies
+to any \emph{hydrogen-like} ion, a nucleus of charge $Ze$ with a single electron: $\mathrm{He}^+$ ($Z=2$),
+$\mathrm{Li}^{2+}$ ($Z=3$), $\mathrm{Be}^{3+}$ ($Z=4$). Hydrogen is $Z=1$.
+
+\begin{derivbox}{Radii, speeds and energies of the Bohr orbits}
+The orbit obeys Newton's second law, Eq.~\eqref{eq:atom-centripetal}, and the quantum condition,
+Eq.~\eqref{eq:atom-quantum}:
+\[
+m_ev^2r=\frac{Ze^2}{4\pi\varepsilon_0},\qquad m_evr=\frac{nh}{2\pi}.
+\]
+Dividing the first by the second eliminates $m_e$ and $r$:
+\begin{equation}\label{eq:atom-vn}
+v_n=\frac{Ze^2}{2\varepsilon_0nh}.
+\end{equation}
+Then the quantum condition gives $r=nh/(2\pi m_ev_n)$:
+\begin{equation}\label{eq:atom-rn}
+r_n=\frac{\varepsilon_0n^2h^2}{\pi m_eZe^2}=\frac{n^2}{Z}\,a_0,\qquad
+a_0=\frac{\varepsilon_0h^2}{\pi m_ee^2}.
+\end{equation}
+Finally Eq.~\eqref{eq:atom-classical-energy}, $E=-Ze^2/(8\pi\varepsilon_0r)$, with $r=r_n$:
+\begin{equation}\label{eq:atom-en}
+E_n=-\frac{m_eZ^2e^4}{8\varepsilon_0^2n^2h^2}=-\frac{Z^2}{n^2}\,\frac{m_ee^4}{8\varepsilon_0^2h^2}.
+\end{equation}
+Check the units of $a_0$: $\varepsilon_0h^2/(m_ee^2)$ has units
+$(\si{C^2.N^{-1}.m^{-2}})(\si{J^2.s^2})/(\si{kg.C^2})=\si{J^2.s^2.N^{-1}.m^{-2}.kg^{-1}}$, and with
+$\si{J}=\si{N.m}$ and $\si{N}=\si{kg.m.s^{-2}}$ this is $\si{m}$. Good.
+\end{derivbox}
+
+Putting in the constants (with the precise values $h=\SI{6.626e-34}{J.s}$, $e=\SI{1.602e-19}{C}$,
+$m_e=\SI{9.109e-31}{kg}$, $\varepsilon_0=\SI{8.854e-12}{C^2.N^{-1}.m^{-2}}$; the rounded values of this
+chapter give \SI{0.53e-10}{m} and \SI{13.5}{eV}) turns these into the numbers every problem uses.
+
+\begin{keybox}{The Bohr atom in numbers}
+For a hydrogen-like atom of atomic number $Z$ in the state $n$:
+\begin{gather}
+r_n=\frac{n^2}{Z}\,a_0,\quad a_0=\SI{0.529e-10}{m};\qquad
+v_n=\frac{Z}{n}\,v_1,\quad v_1=\SI{2.19e6}{m/s}=\frac{c}{137};\label{eq:atom-bohr-numbers}\\
+E_n=-\frac{Z^2}{n^2}\,(\SI{13.6}{eV}).\label{eq:atom-bohr-energy}
+\end{gather}
+$a_0$ is the \emph{Bohr radius}, the radius of the hydrogen atom in its ground state. In every state
+$K=-E_n$ and $U=2E_n$.
+\end{keybox}
+
+The scalings are worth memorising as proportionalities, because most problems compare two states
+(Table~\ref{tab:atom-scaling}). They also check the model against its limits. For large $n$ the orbits
+are huge and the speeds small, and neighbouring energies differ very little: the atom begins to behave
+classically, which is as it should be, since classical physics works for large systems. For large $Z$
+the inner speed $Zv_1=Zc/137$ approaches $c$ for the heaviest nuclei, a warning that the Newtonian
+mechanics in the model fails there.
+
+\begin{tablebox}{How Bohr-orbit quantities depend on \texorpdfstring{$n$}{n} and \texorpdfstring{$Z$}{Z}}
+\centering
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Quantity} & \textbf{Formula} & \textbf{Proportional to}\\\midrule
+radius $r_n$ & $n^2a_0/Z$ & $n^2/Z$\\
+speed $v_n$ & $Zv_1/n$ & $Z/n$\\
+angular momentum $L$ & $nh/2\pi$ & $n$ (independent of $Z$)\\
+energy $E_n$, and $K=-E_n$, $U=2E_n$ & $-13.6\,Z^2/n^2$ eV & $Z^2/n^2$\\
+orbital period $T_n=2\pi r_n/v_n$ & $T_1\,n^3/Z^2$, $T_1=\SI{1.52e-16}{s}$ & $n^3/Z^2$\\
+orbital frequency $f_{\text{orb}}$ & $1/T_n$ & $Z^2/n^3$\\\bottomrule
+\end{tabular}\label{tab:atom-scaling}
+\end{tablebox}
+
+Figure~\ref{fig:atom-orbits} draws the first four orbits of hydrogen to scale: the radii grow as $n^2$, so
+the $n=4$ orbit is sixteen times the size of the ground state, while the electron moves four times more
+slowly in it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_orbits}
+\figcaption{fig:atom-orbits}{The first four Bohr orbits of hydrogen, to scale ($r_n=n^2a_0$), with the
+electron's velocity drawn in proportion ($v_n\propto1/n$). The electron does not radiate in any of them;
+a photon is emitted only in a jump, here from $n=3$ to $n=2$.}
+\end{figure}
+
+\begin{exbox}{A hydrogen-like ion}\label{ex:atom-li}
+For the doubly ionised lithium ion $\mathrm{Li}^{2+}$ ($Z=3$) in its first excited state, find the radius of
+the orbit, the electron's speed, its kinetic and potential energies, and the energy needed to remove
+the electron.
+
+\emph{Solution.} The first excited state is $n=2$. Then $r_2=(4/3)a_0=\SI{0.705e-10}{m}$, a little larger
+than hydrogen's ground state. $v_2=(3/2)v_1=\SI{3.29e6}{m/s}$. The energy is
+$E_2=-(9/4)(\SI{13.6}{eV})=\SI{-30.6}{eV}$, so $K=\SI{30.6}{eV}$ and $U=\SI{-61.2}{eV}$. Removing the
+electron means raising its energy from $E_2$ to zero, which takes \SI{30.6}{eV}. Check by limiting case:
+for $Z=1$, $n=1$ the same formulas give $a_0$, $v_1$ and \SI{13.6}{eV}, as they must.
+\end{exbox}
+
+\begin{exbox}{The orbiting electron as a current loop}\label{ex:atom-current}
+An electron in the ground state of hydrogen goes round its orbit $\num{6.6e15}$ times a second. Treat it as
+a current loop and find the current, the magnetic field it produces at the nucleus, and its magnetic
+dipole moment.
+
+\emph{Solution.} Charge $e$ passes any point of the orbit $f_{\text{orb}}$ times a second, so the current
+is $I=ef_{\text{orb}}=(\num{1.6e-19})(\num{6.6e15})=\SI{1.05e-3}{A}$, about a milliampere, flowing opposite
+to the electron's motion because the electron is negative. The field at the centre of a circular loop is
+$B=\mu_0I/2r$ (\chref{ch:magsources}):
+\[
+B=\frac{(4\pi\times10^{-7})(\num{1.05e-3})}{2(\num{0.529e-10})}=\SI{12.5}{T},
+\]
+stronger than any laboratory electromagnet outside a superconducting one. The magnetic moment is
+$\mu=I\pi r^2=(\num{1.05e-3})\pi(\num{0.529e-10})^2=\SI{9.2e-24}{A.m^2}$. Since $I=ev/(2\pi r)$, in general
+$\mu=\tfrac12evr=(e/2m_e)L$, and with $L=h/2\pi$ this is $eh/(4\pi m_e)=\SI{9.27e-24}{A.m^2}$, the
+\emph{Bohr magneton}, the natural unit of atomic magnetism (\chref{ch:magmatter}).
+\end{exbox}
+
+\subsection*{Energy levels, ionisation and excitation}
+\addcontentsline{toc}{subsection}{Energy levels, ionisation and excitation}
+
+Since only the energies matter for spectra, the atom is best pictured by an \emph{energy-level
+diagram}: a horizontal line for each allowed energy, drawn to scale on a vertical axis. Before drawing it,
+it helps to see where the levels sit. Figure~\ref{fig:atom-well} plots the electron's potential energy
+$U(r)=-e^2/(4\pi\varepsilon_0r)$ against distance: a funnel-shaped well, infinitely deep at the nucleus.
+A classical electron could have any energy in the well. Bohr's electron can have only the energies $E_n$,
+and each level reaches out as far as the point where it meets the wall of the well, at twice the Bohr
+radius of that level (since $U=2E_n$ at $r_n$).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_well}
+\figcaption{fig:atom-well}{The levels of hydrogen inside its potential-energy well (computed). Each level
+$E_n=-13.6/n^2$ eV ends where it meets the curve $U(r)$; the dot marks the Bohr orbit, at half that
+distance. Notice how the levels crowd together towards $E=0$, the top of the well, above which the
+electron is free.}
+\end{figure}
+
+Figure~\ref{fig:atom-levels} is the energy-level diagram of hydrogen. Its vocabulary:
+\begin{defbox}{Ground state, excitation and ionisation}
+\begin{itemize}
+\item The \emph{ground state} is the lowest level, $n=1$; the atom normally sits in it. Levels with
+$n\ge2$ are \emph{excited states}.
+\item The \emph{excitation energy} of a level is the energy needed to raise the atom to it from the ground
+state: $E_n-E_1$. Hydrogen's first excitation energy is $E_2-E_1=-3.4-(-13.6)=\SI{10.2}{eV}$.
+\item The \emph{ionisation energy} is the energy needed to remove the electron completely from the ground
+state, $0-E_1=\SI{13.6}{eV}$ for hydrogen, or $13.6\,Z^2$ eV for a hydrogen-like ion
+(\SI{54.4}{eV} for $\mathrm{He}^+$, \SI{122.4}{eV} for $\mathrm{Li}^{2+}$). From an excited level it is
+$-E_n$.
+\item The corresponding \emph{excitation potential} and \emph{ionisation potential} are these energies
+divided by $e$: an electron accelerated through \SI{10.2}{V} just has the energy to excite hydrogen,
+through \SI{13.6}{V} to ionise it.
+\end{itemize}
+Above $E=0$ the electron is free and may have any energy: the levels end in a continuum.
+\end{defbox}
+
+\begin{trapbox}{The energy is negative, and $-13.6$ eV is the atom's energy, not the electron's kinetic energy}
+$E_n$ is measured from the state in which the electron is at rest far from the nucleus. A bound electron
+has negative total energy; its kinetic energy is positive and equal to $-E_n$. ``Raising'' an atom to a
+higher level makes $E_n$ less negative while making the electron \emph{slower}: the potential energy rises
+by twice what the kinetic energy loses.
+\end{trapbox}
+
+\begin{exbox}{Exciting hydrogen with electrons}\label{ex:atom-electron-excite}
+A beam of electrons accelerated through \SI{12.5}{V} passes through hydrogen gas at room temperature.
+Which spectral lines does the gas emit?
+
+\emph{Solution.} At room temperature the atoms are in the ground state (Section~\ref{sec:hydrogen-spectrum}
+explains why). Each electron arrives with \SI{12.5}{eV}, of which it can give any part to an atom. The
+excitation energies are $E_2-E_1=\SI{10.2}{eV}$, $E_3-E_1=13.6(1-1/9)=\SI{12.09}{eV}$ and
+$E_4-E_1=13.6(1-1/16)=\SI{12.75}{eV}$. So atoms can be raised to $n=2$ or $n=3$ but not to $n=4$. Atoms in
+$n=3$ return by $3\to1$ or by $3\to2\to1$, and atoms in $n=2$ by $2\to1$, so three lines appear:
+$3\to1$ (\SI{102.6}{nm}), $3\to2$ (\SI{656.3}{nm}, the red H$_\alpha$) and $2\to1$ (\SI{121.5}{nm})
+(wavelengths from the Rydberg formula of the next section). An electron can share its energy with an
+atom in any proportion, unlike a photon, which must be absorbed whole: a \SI{12.5}{eV} \emph{photon} would
+not be absorbed at all, because no level lies exactly \SI{12.5}{eV} above the ground state.
+\end{exbox}
+
+\begin{remarkbox}{The Franck--Hertz experiment}
+In 1914 James Franck and Gustav Hertz sent electrons through mercury vapour and measured the current
+reaching a collector as they raised the accelerating voltage. The current rose, then dropped sharply each
+time the voltage passed a multiple of \SI{4.9}{V}, and the vapour began to emit ultraviolet light of
+wavelength \SI{254}{nm}. Electrons with less than \SI{4.9}{eV} bounced off the atoms elastically; at
+\SI{4.9}{eV} they could give up exactly that much and excite an atom. And $hc/\SI{4.9}{eV}=\SI{253}{nm}$:
+the light was the atoms returning to the ground state. It was the first direct proof, independent of
+spectra, that atoms have discrete energy levels.
+\end{remarkbox}
+
+\section{The Hydrogen Spectrum}\label{sec:hydrogen-spectrum}
+
+The levels of Section~\ref{sec:bohr-hydrogen} and the third postulate give every line of hydrogen's
+spectrum, and this is the test that made Bohr's reputation.
+
+\begin{derivbox}{The Rydberg formula from the Bohr model}
+A jump from level $n_i$ to a lower level $n_f$ emits a photon of energy $hf=E_{n_i}-E_{n_f}$. With
+$E_n=-(m_eZ^2e^4)/(8\varepsilon_0^2h^2n^2)$ from Eq.~\eqref{eq:atom-en},
+\[
+hf=\frac{m_eZ^2e^4}{8\varepsilon_0^2h^2}\left(\frac1{n_f^2}-\frac1{n_i^2}\right).
+\]
+Dividing by $hc$ and using $f/c=1/\lambda$:
+\begin{equation}\label{eq:atom-rydberg}
+\frac1\lambda=R_\infty Z^2\left(\frac1{n_f^2}-\frac1{n_i^2}\right),\qquad
+R_\infty=\frac{m_ee^4}{8\varepsilon_0^2h^3c}.
+\end{equation}
+With the precise constants, $R_\infty=\SI{1.097e7}{m^{-1}}$: the value Balmer's and Rydberg's
+measurements had given, Eq.~\eqref{eq:atom-balmer-rydberg}, now computed from $m_e$, $e$, $h$,
+$\varepsilon_0$ and $c$. Equivalently $hcR_\infty=\SI{13.6}{eV}$, and $1/R_\infty=\SI{91.2}{nm}$.
+\end{derivbox}
+
+For $Z=1$ and $n_f=2$ this is exactly Balmer's formula. The agreement of a constant built from five
+fundamental quantities with a number found by fitting four wavelengths, to the accuracy then available,
+convinced physicists that Bohr's strange postulates contained something true.
+
+\begin{keybox}{The hydrogen spectrum}
+\[
+\frac1\lambda=R_\infty Z^2\left(\frac1{n_f^2}-\frac1{n_i^2}\right),\qquad
+\frac{hc}{\lambda}=E_{n_i}-E_{n_f}=(\SI{13.6}{eV})\,Z^2\left(\frac1{n_f^2}-\frac1{n_i^2}\right),
+\]
+with $n_i>n_f$. All lines ending on one level $n_f$ form a \emph{series}. The longest wavelength of a series
+comes from $n_i=n_f+1$; the shortest, the \emph{series limit}, from $n_i\to\infty$:
+$1/\lambda_{\text{limit}}=R_\infty Z^2/n_f^2$.
+\end{keybox}
+
+Figure~\ref{fig:atom-levels} shows the series as arrows on the energy-level diagram, and
+Table~\ref{tab:atom-series} lists them. Only the Balmer series falls (mostly) in the visible, which is why
+it was found first; the others were found by looking where the formula said to look, Lyman's in the
+ultraviolet in 1906--1914 and the infrared series between 1908 and 1924.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_levels}
+\figcaption{fig:atom-levels}{The energy levels of hydrogen, drawn to scale, with the transitions of its five
+named series. Each series ends on one level. Notice the scale: the Lyman jumps, all ending on $n=1$, are
+long (ultraviolet photons of more than \SI{10.2}{eV}); the jumps among the crowded upper levels are short
+(infrared photons).}
+\end{figure}
+
+\begin{tablebox}{The series of hydrogen}
+\centering
+\begin{tabular}{@{}llllll@{}}\toprule
+\textbf{Series} & $n_f$ & $n_i$ & \textbf{Longest $\lambda$} & \textbf{Series limit} & \textbf{Region}\\\midrule
+Lyman & 1 & $2,3,\ldots$ & \SI{121.5}{nm} & \SI{91.2}{nm} & ultraviolet\\
+Balmer & 2 & $3,4,\ldots$ & \SI{656.3}{nm} & \SI{364.6}{nm} & visible (limit in near ultraviolet)\\
+Paschen & 3 & $4,5,\ldots$ & \SI{1875}{nm} & \SI{820}{nm} & infrared\\
+Brackett & 4 & $5,6,\ldots$ & \SI{4051}{nm} & \SI{1459}{nm} & infrared\\
+Pfund & 5 & $6,7,\ldots$ & \SI{7458}{nm} & \SI{2279}{nm} & infrared\\\bottomrule
+\end{tabular}\label{tab:atom-series}
+\end{tablebox}
+
+Figure~\ref{fig:atom-hspectrum} plots all five series on one wavelength axis. Each has the same shape,
+widely spaced lines at the long-wavelength end crowding towards a limit, because each is the same formula
+with a different $n_f$. The Brackett and Pfund series overlap.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_hspectrum}
+\figcaption{fig:atom-hspectrum}{The five series of hydrogen computed from the Rydberg formula, on a
+logarithmic wavelength scale. Each series crowds towards its limit (dashed). Only the Balmer series
+reaches the visible band; the Lyman series lies wholly in the ultraviolet, the rest in the infrared.}
+\end{figure}
+
+\begin{exbox}{Wavelengths and limits}\label{ex:atom-lyman}
+Find (a) the longest and shortest wavelengths of the Lyman series, and (b) the ratio of the longest
+wavelength of the Lyman series to that of the Balmer series.
+
+\emph{Solution.} (a) Longest: $n_i=2$, $1/\lambda=R_\infty(1-\tfrac14)=\tfrac34R_\infty$, so
+$\lambda=4/(3\times\num{1.097e7})=\SI{121.5}{nm}$. Equivalently, $E_2-E_1=\SI{10.2}{eV}$ and
+$\lambda=1240/10.2=\SI{121.6}{nm}$ (the last digit differs only through rounding of the constants). Shortest:
+$n_i\to\infty$, $1/\lambda=R_\infty$, $\lambda=\SI{91.2}{nm}$, the wavelength of a photon that just ionises
+hydrogen. (b) For Balmer's longest line, $1/\lambda=R_\infty(\tfrac14-\tfrac19)=\tfrac5{36}R_\infty$. The
+ratio is $\lambda_L/\lambda_B=(5/36)/(3/4)=5/27=0.185$. The constant cancels; only the fractions matter.
+\end{exbox}
+
+\begin{exbox}{A helium-ion line that looks like hydrogen}\label{ex:atom-heplus}
+Show that the transition $n=4\to2$ in $\mathrm{He}^+$ emits the same wavelength as $n=2\to1$ in hydrogen.
+
+\emph{Solution.} For $\mathrm{He}^+$, $Z^2=4$: $1/\lambda=4R_\infty(\tfrac14-\tfrac1{16})=R_\infty(1-\tfrac14)
+=\tfrac34R_\infty$, which is hydrogen's Lyman-$\alpha$ value. In general $Z^2/n^2=(1/(n/Z))^2$, so every
+level $n$ of an ion of charge $Z$ with $n/Z$ a whole number coincides with a hydrogen level. In 1896 Edward
+Pickering found a series of lines in the spectrum of a hot star that fitted Balmer's formula with
+half-integer $n$; it was ascribed to a new form of hydrogen until Bohr showed it was $\mathrm{He}^+$ with
+$n_f=4$. Ionised helium is distinguished by the extra lines with odd $n$, which hydrogen does not have.
+\end{exbox}
+
+\subsection*{How many lines?}
+\addcontentsline{toc}{subsection}{How many lines?}
+
+Suppose a sample of hydrogen has atoms excited to level $n$ and they return to the ground state. How many
+different lines can appear? A line is fixed by its pair of levels $(n_i,n_f)$ with $n\ge n_i>n_f\ge1$.
+The number of ways to choose two different levels out of $n$ is
+\begin{equation}\label{eq:atom-nlines}
+\binom n2=\frac{n(n-1)}{2}.
+\end{equation}
+Each pair gives a different wavelength, and in a gas of many atoms every route is taken by some atom, so
+all of them appear (Figure~\ref{fig:atom-cascade}(a)). A single atom is different: each jump goes down by
+at least one level, so it can emit at most $n-1$ photons on its way to the ground state, as in (b).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_cascade}
+\figcaption{fig:atom-cascade}{Lines from atoms excited to $n=4$ (levels not to scale). (a) In a gas, every
+one of the $\binom42=6$ downward pairs is taken by some atom. (b) A single atom takes one route, giving at most
+$n-1=3$ photons, or as few as one.}
+\end{figure}
+
+\begin{trapbox}{One atom does not emit the whole spectrum}
+$n(n-1)/2$ counts the lines from a large number of atoms. One atom in level $n$ emits one photon per
+jump and at most $n-1$ photons in all. Read the question for ``a hydrogen atom'' or ``a sample of
+hydrogen''.
+\end{trapbox}
+
+\subsection*{Emission and absorption}
+\addcontentsline{toc}{subsection}{Emission and absorption}
+
+The third postulate works in both directions, which explains why absorption lines coincide with emission
+lines (Figure~\ref{fig:atom-linespectra}). But at room temperature the typical thermal energy of an atom is
+of order $k_BT\approx\SI{0.025}{eV}$ (\chref{ch:kinetic}), hundreds of times less than the \SI{10.2}{eV}
+needed to reach $n=2$. Collisions almost never excite the atoms, and nearly all of them sit in the ground
+state. Cool hydrogen can therefore absorb only the lines that start on $n=1$: the Lyman series, in the
+ultraviolet. It is transparent to visible light. The Balmer absorption lines seen in the spectra of stars
+need a stellar atmosphere hot enough, about \SI{10000}{K}, for a useful fraction of the atoms to be in
+$n=2$.
+
+\begin{remarkbox}{The recoil of the atom}
+A photon of energy $hf$ carries momentum $hf/c$ (\chref{ch:emwaves}, Section~\ref{sec:em-energy}), so the
+atom that emits it recoils with equal and opposite momentum, and a little of the transition energy goes
+into the atom's kinetic energy. For hydrogen's Lyman-$\alpha$ photon (\SI{10.2}{eV}) the recoil momentum is
+$p=(10.2\times\num{1.6e-19})/(\num{3.0e8})=\SI{5.4e-27}{kg.m/s}$, which gives a hydrogen atom
+(\SI{1.67e-27}{kg}) a speed of \SI{3.3}{m/s} and a kinetic energy of
+$p^2/2M=\SI{5.5e-8}{eV}$. The photon's energy falls short of $E_2-E_1$ by that amount, a fraction
+$\num{5e-9}$, which is why problems ignore it. Because the recoil energy grows as the square of the photon
+energy, it matters for the gamma rays emitted by nuclei, which carry thousands of times more energy.
+\end{remarkbox}
+
+\begin{remarkbox}{The reduced mass, and what \texorpdfstring{$R_\infty$}{R-infinity} means}
+The derivation took the nucleus to be fixed, which is exact only for an infinitely heavy nucleus: hence the
+$\infty$ on $R_\infty$. In fact electron and nucleus both circle their common centre of mass
+(\chref{ch:com}). The same algebra goes through with $m_e$ replaced by the \emph{reduced mass}
+$m_eM/(m_e+M)$, where $M$ is the nuclear mass, so every level and every $1/\lambda$ is multiplied by
+$1/(1+m_e/M)$. For hydrogen ($M/m_e=1836$) the correction is $0.05$ percent, giving
+$R_{\mathrm{H}}=\SI{1.0968e7}{m^{-1}}$. Small as it is, it found a new isotope: in 1932 Harold Urey noticed
+faint companions of the Balmer lines shifted to shorter wavelength by the amount expected for a nucleus
+twice as heavy (\SI{0.18}{nm} for H$_\alpha$), and so discovered deuterium. Challenge
+Problem~\ref{chal:atom-deuterium} works out the shift.
+\end{remarkbox}
+
+\section{De Broglie's Explanation of the Quantum Condition}\label{sec:atom-debroglie}
+
+Bohr's second postulate was an inspired guess. Eleven years later Louis de Broglie gave it a reason. If
+an electron has a wavelength $\lambda=h/p$ (\chref{ch:dualnature}), then an electron going round an orbit
+is a wave running round a closed loop. After one circuit the wave comes back to where it started. If it
+arrives in step with itself, the circuits reinforce and the wave settles into a steady pattern; if it
+arrives out of step, successive circuits cancel and no steady state exists (Figure~\ref{fig:atom-debroglie}).
+This is the same reason a string fixed at both ends supports only those waves that fit a whole number of
+half-wavelengths into its length (\chref{ch:standing}, Section~\ref{sec:string-modes}); here the
+condition is a whole number of wavelengths round the circumference.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_debroglie}
+\figcaption{fig:atom-debroglie}{An electron wave wrapped round an orbit. (a) Four whole wavelengths fit the
+circumference, and the wave joins smoothly on itself: a standing wave, the stationary state $n=4$.
+(b) Three and a half wavelengths do not fit; the wave arrives out of step after each circuit and cancels
+itself out, so no such orbit exists.}
+\end{figure}
+
+\begin{derivbox}{Bohr's condition from de Broglie's wavelength}
+Require a whole number of wavelengths round the orbit:
+\[
+2\pi r=n\lambda,\qquad n=1,2,3,\ldots
+\]
+With $\lambda=h/(m_ev)$:
+\[
+2\pi r=\frac{nh}{m_ev}\quad\Longrightarrow\quad m_evr=n\,\frac{h}{2\pi},
+\]
+which is Bohr's quantum condition, Eq.~\eqref{eq:atom-quantum}. The integer $n$ now has a meaning: it is
+the number of electron wavelengths in the orbit.
+\end{derivbox}
+
+\begin{exbox}{The electron's wavelength in hydrogen}\label{ex:atom-db}
+Find the de Broglie wavelength of the electron in the ground state of hydrogen, and in the state $n=3$.
+
+\emph{Solution.} $\lambda_1=h/(m_ev_1)=(\num{6.63e-34})/\big((\num{9.1e-31})(\num{2.19e6})\big)=\SI{3.33e-10}{m}$.
+Check: $2\pi a_0=2\pi(\num{0.529e-10})=\SI{3.32e-10}{m}$, one wavelength round the ground-state orbit, as
+the condition requires. For $n=3$, $\lambda_3=2\pi r_3/3=2\pi(9a_0)/3=6\pi a_0=\SI{1.00e-9}{m}$: three
+times longer, because the electron is three times slower. The wavelength is comparable to the size of the
+atom, which is why the electron's wave nature cannot be ignored inside an atom, whereas it is utterly
+negligible for a thrown ball.
+\end{exbox}
+
+De Broglie's picture is a bridge, not the destination. A wave confined to a circle of definite radius is
+still half classical: a real electron wave spreads out in three dimensions, and the full theory, quantum
+mechanics (Schr\"odinger, 1926), replaces orbits by standing-wave patterns that give only the probability
+of finding the electron at each place. Remarkably, it gives the same energies $E_n=-13.6/n^2$ eV for
+hydrogen.
+
+\section{Limitations of the Bohr Model}\label{sec:bohr-limits}
+
+The Bohr model predicts hydrogen's energy levels and wavelengths, the size of the atom, the ionisation
+energies of hydrogen-like ions, and the Rydberg constant from first principles. It is also, in important
+ways, wrong, and it is worth knowing where.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Only one electron.} The model works for hydrogen and hydrogen-like ions. For helium, with two
+electrons repelling each other as well as attracting the nucleus, no simple modification gives the right
+energies, and for heavier atoms it fails completely.
+\item \textbf{No intensities.} It gives the wavelengths of the lines but not their brightness: it cannot say
+why some transitions are frequent and others rare, or how long an atom stays in an excited state.
+\item \textbf{Fine structure.} Seen with a good spectrometer, many hydrogen lines are close pairs or groups
+(the components of H$_\alpha$ lie within about \SI{0.02}{nm} of one another). The splitting comes from relativity and from the electron's
+own magnetic moment (its \emph{spin}), neither of which the model contains. Nor does it explain the
+splitting of lines in a magnetic field (the Zeeman effect) in general.
+\item \textbf{Orbits are not real.} The model gives the electron a definite path, which quantum mechanics
+denies. It even gets the ground state's angular momentum wrong: Bohr's $h/2\pi$, quantum mechanics' zero.
+\item \textbf{Ad hoc rules.} It mixes classical mechanics (Newton's law for the orbit) with rules that
+contradict classical physics (no radiation in an orbit), with no deeper principle saying when each applies.
+\item \textbf{No chemistry.} It says nothing about how atoms bond into molecules.
+\end{enumerate}
+
+\begin{trapbox}{The Bohr formulas are not for many-electron atoms}
+$E_n=-13.6\,Z^2/n^2$ eV is for one electron and one nucleus. Applying it to a neutral atom with many
+electrons (sodium, say) gives nonsense, because the other electrons screen the nucleus. The X-ray section
+shows how a modified, screened version can still be used for the innermost electrons of a heavy atom.
+\end{trapbox}
+
+The model's lasting value is the pair of ideas it introduced: stationary states of definite energy, and
+light emitted in jumps between them with $hf=E_i-E_f$. Both survive unchanged in quantum mechanics, and
+both are used throughout the rest of this volume, from the energy levels of nuclei (\chref{ch:decay}) to
+the energy bands of semiconductors (\chref{ch:semiconductors}).
+
+\section{X-Rays}\label{sec:xrays}
+
+\scopebox{X-rays (production, the continuous and characteristic spectra, and Moseley's law) are in the
+JEE Advanced syllabus. The current JEE Main and NEET syllabi do not list them; their students may read the
+section as background to the periodic table and to medical imaging.}
+
+In 1895 Wilhelm R\"ontgen noticed that a fluorescent screen across his laboratory glowed whenever his
+discharge tube was running, even with the tube wrapped in black card. The tube was emitting a penetrating
+radiation that he called X-rays, and within weeks they were photographing broken bones. They proved to be
+electromagnetic waves of wavelength around \SI{0.01}{nm} to \SI{1}{nm} (\chref{ch:emwaves},
+Section~\ref{sec:spectrum}), a thousand times shorter than visible light. The atom's structure explains how
+they are made, and in return their spectrum revealed the structure of the atom's interior.
+
+\subsection*{The Coolidge tube}
+\addcontentsline{toc}{subsection}{The Coolidge tube}
+
+Figure~\ref{fig:atom-coolidge} shows the modern form of X-ray tube, designed by William Coolidge in 1913.
+A tungsten filament, heated by a small current, emits electrons (thermionic emission, the same process as
+in the photoelectric discussion of \chref{ch:dualnature}, with heat in place of light). A potential
+difference $V$ of tens of kilovolts accelerates them across a highly evacuated tube to a metal target, the
+anode, so each arrives with kinetic energy $eV$. There they are brought to rest, and a small part of their
+energy, typically under one percent, comes out as X-rays; the rest heats the target, which is therefore
+set in a copper block and cooled by oil or water. The two controls are independent: the filament current
+sets the number of electrons and hence the \emph{intensity} of the X-rays; the accelerating voltage sets
+the electrons' energy and hence how \emph{penetrating} (``hard'') the X-rays are.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_coolidge}
+\figcaption{fig:atom-coolidge}{The Coolidge X-ray tube (schematic). Electrons from the hot filament are
+accelerated through tens of kilovolts and stopped in the target. The filament supply controls how many
+electrons arrive (intensity); the high voltage controls their energy (penetrating power). Most of the beam
+energy becomes heat, hence the cooled copper block.}
+\end{figure}
+
+The spectrum of the X-rays that leave the tube has two parts, visible in Figure~\ref{fig:atom-xspectrum}: a
+smooth \emph{continuous spectrum} that stops abruptly at a minimum wavelength, and sharp
+\emph{characteristic lines} on top of it. They have different origins.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_xspectrum}
+\figcaption{fig:atom-xspectrum}{X-ray spectrum of a molybdenum target at two tube voltages (computed from
+a simple model; line heights illustrative). The continuous spectrum stops sharply at $\lambda_{\min}$,
+which moves to shorter wavelength as the voltage rises. The characteristic lines $K_\alpha$ and $K_\beta$
+stay at the same wavelengths: they belong to molybdenum, not to the voltage.}
+\end{figure}
+
+\subsection*{The continuous spectrum and its cutoff}
+\addcontentsline{toc}{subsection}{The continuous spectrum and its cutoff}
+
+An electron entering the target is decelerated violently by the electric fields of the nuclei it passes,
+and an accelerated charge radiates (Section~\ref{sec:em-production}). This radiation is called
+\emph{bremsstrahlung}, German for ``braking radiation''. An electron may lose its energy in many small
+steps or a few large ones, so the photons have a continuous range of energies. But no photon can carry more
+energy than the electron had.
+
+\begin{derivbox}{The short-wavelength cutoff (the Duane--Hunt law)}
+An electron accelerated through $V$ reaches the target with kinetic energy $eV$ (\chref{ch:potential};
+the thermal energy it leaves the filament with, a fraction of an electron-volt, is negligible). The most
+energetic photon it can produce takes all of that energy in a single event:
+\[
+hf_{\max}=eV\qquad\Longrightarrow\qquad
+\lambda_{\min}=\frac{c}{f_{\max}}=\frac{hc}{eV}.
+\]
+With $hc=\SI{1240}{eV.nm}$ and $V$ in kilovolts,
+\begin{equation}\label{eq:atom-lambdamin}
+\lambda_{\min}=\frac{1240\ \text{eV nm}}{eV}=\frac{1.24}{V\,[\si{kV}]}\ \si{nm}.
+\end{equation}
+The cutoff depends only on the voltage, not on the target. In 1915 William Duane and Franklin Hunt
+used this relation to measure $h/e$ more precisely than had been done before.
+\end{derivbox}
+
+The cutoff is a photon effect: in a classical picture, decelerating electrons would radiate some energy at
+every wavelength, with no sharp edge. Its existence, and the fact that its position is set by $hc/eV$, is
+the photoelectric equation of \chref{ch:dualnature} run backwards: there an incoming photon gives its
+energy to an electron; here an electron gives its energy to an outgoing photon.
+
+\begin{exbox}{An X-ray tube}\label{ex:atom-tube}
+A tube runs at \SI{30}{kV} with a current of \SI{20}{mA}. Find the shortest wavelength emitted, the power
+delivered to the target, and roughly the power carried by X-rays if the conversion efficiency is one percent.
+
+\emph{Solution.} $\lambda_{\min}=1.24/30=\SI{0.0413}{nm}$. Each second $\SI{20e-3}{C}$ of electrons falls
+through \SI{30}{kV}, so the beam delivers $P=VI=(\num{30e3})(\num{20e-3})=\SI{600}{W}$. One percent, about
+\SI{6}{W}, comes out as X-rays; the other \SI{594}{W} heats the target, which is why X-ray targets are
+made of high-melting-point tungsten and why high-power tubes use a rotating anode to spread the heat.
+\end{exbox}
+
+\begin{trapbox}{Voltage and current do different things}
+Raising the accelerating voltage shortens $\lambda_{\min}$ and makes the X-rays more penetrating; raising
+the filament current only makes more of the same X-rays. $\lambda_{\min}$ depends on $V$ alone, and never on
+the current or the target material.
+\end{trapbox}
+
+\subsection*{Characteristic X-rays}
+\addcontentsline{toc}{subsection}{Characteristic X-rays}
+
+The sharp lines have wavelengths fixed by the target element: every molybdenum target gives the same lines,
+every copper target its own. They are line spectra, like hydrogen's, but a thousand times more energetic,
+and Figure~\ref{fig:atom-klines} shows where they come from.
+
+In a heavy atom the electrons are arranged in \emph{shells}, labelled by the principal quantum number:
+the K shell ($n=1$), closest to the nucleus and most tightly bound, then L ($n=2$), M ($n=3$) and so on.
+The inner electrons see nearly the whole nuclear charge, so their binding energies are of order
+$13.6\,Z^2$ eV: thousands of electron-volts for a heavy atom. A fast electron from the cathode can knock a
+K-shell electron right out of the atom, leaving a vacancy. Almost at once (in far less than a picosecond)
+an electron from a higher shell drops into the vacancy, emitting a photon whose energy is the difference between the two
+shell energies. A drop from L to K gives the $K_\alpha$ line, from M to K the $K_\beta$ line (more
+energetic, shorter wavelength, and usually weaker), and the vacancy left in L is then filled from M or
+beyond, giving the much softer L lines.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_klines}
+\figcaption{fig:atom-klines}{The origin of characteristic X-rays (levels schematic, not to scale). A fast
+electron ejects a K-shell electron. An electron from L dropping into the vacancy emits a $K_\alpha$ photon,
+one from M a $K_\beta$ photon; the new vacancy in L is filled in turn, emitting an $L_\alpha$ photon.}
+\end{figure}
+
+A line appears only if the incoming electrons can make the vacancy: the K lines need $eV$ greater than the
+K-shell binding energy (\SI{20.0}{keV} for molybdenum). Above that threshold, raising the voltage makes the
+lines stronger but never moves them.
+
+\subsection*{Moseley's law}
+\addcontentsline{toc}{subsection}{Moseley's law}
+
+In 1913 Henry Moseley, twenty-six years old and working in Rutherford's group, measured the $K_\alpha$
+wavelengths of the elements from calcium to zinc and beyond, using crystals as diffraction gratings. He
+found that the square root of the frequency rises in a straight line with the element's position in the
+periodic table. Bohr's model, published the same year, explains why.
+
+\begin{derivbox}{Moseley's law from a screened Bohr atom}
+Consider the electron that drops from L ($n=2$) to K ($n=1$) in an atom of atomic number $Z$. Before the
+drop, the K shell holds one electron (the other was knocked out). Seen from the L shell, that remaining K
+electron sits between the electron and the nucleus and cancels one unit of the nuclear charge: the
+L electron sees an effective charge of about $(Z-1)e$. This is \emph{screening}. Treat the drop as a
+transition in a hydrogen-like atom of charge $Z-1$. By Eq.~\eqref{eq:atom-rydberg},
+\[
+f=\frac c\lambda=R_\infty c\,(Z-1)^2\left(\frac1{1^2}-\frac1{2^2}\right)=\frac34R_\infty c\,(Z-1)^2,
+\]
+so
+\begin{equation}\label{eq:atom-moseley}
+\sqrt f=a\,(Z-b),\qquad a=\sqrt{\tfrac34R_\infty c}=\SI{4.97e7}{Hz^{1/2}},\qquad b=1.
+\end{equation}
+The screening argument is a model, not a derivation from first principles: the constant $b=1$ assumes the one
+K electron screens fully and the other electrons not at all. Its justification is that it works: for the $K_\alpha$ lines from
+titanium to tin it gives $\sqrt f$ to within two percent.
+\end{derivbox}
+
+\begin{keybox}{Moseley's law}
+The frequency of the $K_\alpha$ line of an element of atomic number $Z$ obeys
+\[
+\sqrt f=a\,(Z-1),\qquad f=\tfrac34R_\infty c\,(Z-1)^2=(\num{2.47e15}\ \si{Hz})\,(Z-1)^2,
+\]
+so the $K_\alpha$ photon energy is about $\tfrac34(\SI{13.6}{eV})(Z-1)^2=(\SI{10.2}{eV})(Z-1)^2$. For other
+lines the constants $a$ and $b$ differ, but $\sqrt f$ is always linear in $Z$.
+\end{keybox}
+
+Figure~\ref{fig:atom-moseley} compares the law with measured $K_\alpha$ energies. The straight line has no
+adjustable constants, yet it passes within two percent of every point (within half a percent up to zinc;
+the slight upward drift of the heavier elements is a relativistic effect that the model leaves out).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{atom_moseley}
+\figcaption{fig:atom-moseley}{Moseley's law: $\sqrt f$ of the $K_\alpha$ line against atomic number. The line
+is the screened Bohr model, $\sqrt f=a(Z-1)$, with no adjustable constant; the dots are measured $K_\alpha$
+energies converted to frequency. A missing element shows up as a missing step: in 1913 there was no known
+element with $Z=43$.}
+\end{figure}
+
+\begin{exbox}{Predicting and identifying \texorpdfstring{$K_\alpha$}{K-alpha} lines}\label{ex:atom-moseley}
+(a) Predict the $K_\alpha$ energy and wavelength of copper ($Z=29$). (b) An unknown target emits $K_\alpha$
+X-rays of wavelength \SI{0.0709}{nm}. What element is it?
+
+\emph{Solution.} (a) $E=(\SI{10.2}{eV})(28)^2=\SI{8.0}{keV}$, so $\lambda=1240/8000=\SI{0.155}{nm}$. The
+measured line is at \SI{8.05}{keV}, \SI{0.154}{nm}: copper $K_\alpha$, the most common X-ray line in
+crystallography laboratories. (b) $f=c/\lambda=(\num{3.0e8})/(\num{0.0709e-9})=\SI{4.23e18}{Hz}$ and
+$\sqrt f=\SI{2.06e9}{Hz^{1/2}}$. Then $Z-1=\sqrt f/a=2.06\times10^9/4.97\times10^7=41.4$, so $Z=42$
+(the small excess is the model's one-percent error): molybdenum.
+\end{exbox}
+
+Moseley's law changed what the atomic number meant. Until 1913, $Z$ was an element's serial number in a
+table ordered by atomic mass, with a few awkward exceptions that chemists had swapped by hand to keep
+similar elements together. Moseley's straight line showed that $Z$ is a physical quantity, the nuclear
+charge in units of $e$, which increases by exactly one from each element to the next. It settled the
+disputed orders: cobalt ($Z=27$) comes before nickel ($Z=28$) even though cobalt atoms are heavier, and
+argon comes before potassium. It counted the gaps: between hydrogen and gold there were exactly four
+missing elements, at $Z=43$, $61$, $72$ and $75$, and all were later found (the last, promethium, in
+1945). And it fixed how many rare-earth elements there could be, a question chemists, who could barely tell
+them apart, had been unable to settle. Moseley was killed at Gallipoli in 1915, at the age of twenty-seven.
+
+\begin{remarkbox}{X-rays at work}
+X-rays pass through soft tissue but are absorbed strongly by bone, whose calcium has a much larger atomic
+number than the carbon, oxygen and hydrogen of flesh; this contrast is the X-ray photograph, and computed
+tomography (CT) builds a three-dimensional map from many such pictures taken from different directions.
+Because their wavelength is comparable to the spacing of atoms in a crystal, X-rays diffract from crystals,
+and the diffraction pattern reveals the arrangement of the atoms: the structure of DNA was read this way.
+The same photon energy that makes X-rays useful makes them dangerous: each photon carries enough energy to
+ionise thousands of molecules, which is why exposures are kept short and staff stand behind shielding
+(\chref{ch:nucapps}).
+\end{remarkbox}
+
+\section{Summary}\label{sec:atom-summary}
+
+Atoms emit and absorb light only at sharp wavelengths, characteristic of each element. Scattering
+experiments showed that an atom is a tiny, massive, positive nucleus surrounded by electrons, but classical physics can neither keep
+such an atom stable nor explain its lines. Bohr's postulates of stationary states, quantised angular momentum and
+photon emission in jumps give hydrogen's energy levels and its whole spectrum, and de Broglie's electron
+waves explain the quantum condition. Inner-shell jumps in heavy atoms give characteristic X-rays, whose
+frequencies measure the nuclear charge.
+
+\begin{itemize}
+\item Balmer (empirical): $1/\lambda=R_\infty(1/2^2-1/n^2)$, $n=3,4,\ldots$; line spectra in emission and
+absorption at the same wavelengths.
+\item Thomson atom: positive charge spread through the atom; field never exceeds $Ze/(4\pi\varepsilon_0R_{\text{at}}^2)$;
+deflections $\lesssim10^{-3}$ rad per atom, about a degree after a foil.
+\item Geiger--Marsden: most $\alpha$ particles undeflected, about 1 in 8000 back-scattered; Rutherford: a
+nucleus of size $\lesssim\SI{e-14}{m}$ holds all the positive charge and nearly all the mass. Paths are
+hyperbolas with the nucleus at the outer focus; the count at angle $\theta$ goes as $1/\sin^4(\theta/2)$
+(stated). The quantitative scattering is in \chref{ch:nucleus}.
+\item Classical orbit: $K=-E$, $U=2E$, $E=-Ze^2/(8\pi\varepsilon_0r)$. Radiation would collapse it in
+$t_c=m_e^2c^3r_0^3/(4k_e^2)\approx\SI{1.6e-11}{s}$ (classical estimate) with a continuous spectrum.
+\item Bohr's postulates: stationary orbits; $m_evr=nh/2\pi$; $hf=E_i-E_f$.
+\item Hydrogen-like atom: $r_n=n^2a_0/Z$ ($a_0=\SI{0.529e-10}{m}$); $v_n=Zv_1/n$ ($v_1=c/137$);
+$E_n=-13.6\,Z^2/n^2$ eV; $T_n\propto n^3/Z^2$. Ionisation energy $13.6\,Z^2$ eV; first excitation energy of H
+\SI{10.2}{eV}.
+\item Spectrum: $1/\lambda=R_\infty Z^2(1/n_f^2-1/n_i^2)$, $R_\infty=m_ee^4/(8\varepsilon_0^2h^3c)=\SI{1.097e7}{m^{-1}}$;
+Lyman ($n_f=1$, UV), Balmer (2, visible), Paschen (3), Brackett (4), Pfund (5, all IR). Lines from level
+$n$: $n(n-1)/2$ for a gas, at most $n-1$ from one atom.
+\item De Broglie: $2\pi r=n\lambda$ gives $m_evr=nh/2\pi$. Recoil and reduced mass are small corrections
+($R_{\mathrm{H}}=R_\infty/(1+m_e/M)$).
+\item Bohr model limits: one electron only; no intensities, fine structure or bonding; orbits not real.
+\item X-rays: continuous (bremsstrahlung) with $\lambda_{\min}=hc/eV=1.24/V[\si{kV}]$ nm, independent of
+target; characteristic $K_\alpha$ (L$\to$K), $K_\beta$ (M$\to$K), independent of $V$. Moseley:
+$\sqrt f=a(Z-1)$, $f_{K\alpha}=\tfrac34R_\infty c(Z-1)^2$; $Z$ is the nuclear charge.
+\end{itemize}
+
+\section{Problem Types}\label{sec:atom-types}
+
+Ten types follow, in the order of the chapter. Most reduce to the three Bohr scalings
+$r\propto n^2/Z$, $v\propto Z/n$, $E\propto -Z^2/n^2$ and the Rydberg formula.
+
+\archq{What ruled out the Thomson atom}
+{``Which observation of the scattering experiment contradicts the Thomson model?''}
+{The Thomson atom can give only tiny deflections; the decisive evidence is the rare large-angle scattering.}
+{Choosing ``most particles pass straight through'', which a Thomson atom also predicts.}
+{In the Geiger--Marsden experiment, the observation that could not be explained by Thomson's model was that:}
+{most $\alpha$ particles passed through the foil undeflected}{the foil was not damaged}{a small fraction of
+$\alpha$ particles was scattered through more than $90^\circ$}{the scattered particles produced flashes on
+zinc sulphide\archans{C}{A spread-out positive charge cannot exert a force large enough to reverse an
+$\alpha$ particle, and multiple small deflections give back-scattering with a probability of order
+$10^{-3500}$. Option (A) is exactly what a Thomson atom predicts too; (B) says nothing about structure; (D)
+is just the detection method.}}
+
+\archq{Energy of a hydrogen-like state}
+{``Find the energy of level $n$ of an ion with atomic number $Z$.''}
+{$E_n=-13.6\,Z^2/n^2$ eV.}
+{Using $Z$ instead of $Z^2$, or forgetting the minus sign.}
+{The energy of the electron in the $n=3$ state of $\mathrm{Li}^{2+}$ ($Z=3$) is:}
+{$\SI{-13.6}{eV}$}{$\SI{-4.53}{eV}$}{$\SI{-1.51}{eV}$}{$\SI{-122.4}{eV}$\archans{A}{$E_3=-13.6\times9/9=\SI{-13.6}{eV}$,
+equal to hydrogen's ground state. Option (B) uses $Z$ instead of $Z^2$; (C) is hydrogen's $n=3$ level
+(forgets $Z$); (D) is the $n=1$ level of $\mathrm{Li}^{2+}$.}}
+
+\archq{Comparing orbit radii}
+{``Compare the radii (or speeds) of orbits in different atoms or states.''}
+{$r_n\propto n^2/Z$; $v_n\propto Z/n$. Write the ratio and cancel $a_0$ or $v_1$.}
+{Using $r\propto n$ or $r\propto Z$.}
+{The ratio of the radius of the $n=2$ orbit of $\mathrm{He}^+$ to the radius of the $n=1$ orbit of hydrogen is:}
+{$4$}{$2$}{$1$}{$1/2$\archans{B}{$r=(4/2)a_0=2a_0$. Option (A) forgets to divide by $Z$; (C) takes $r\propto
+n/Z$; (D) inverts the ratio.}}
+
+\archq{Kinetic and potential energy in an orbit}
+{``Given the total energy of a Bohr orbit, find the kinetic and potential energies.''}
+{For an inverse-square force: $K=-E$, $U=2E$.}
+{Taking $K=E$ (sign error) or $U=-K$ (forgetting the factor 2).}
+{An electron in a Bohr orbit of hydrogen has total energy $\SI{-3.4}{eV}$. Its kinetic and potential energies
+are:}
+{$\SI{-3.4}{eV}$ and $\SI{0}{eV}$}{$\SI{3.4}{eV}$ and $\SI{-3.4}{eV}$}{$\SI{1.7}{eV}$ and $\SI{-5.1}{eV}$}{$\SI{3.4}{eV}$
+and $\SI{-6.8}{eV}$\archans{D}{$K=-E=\SI{3.4}{eV}$ and $U=2E=\SI{-6.8}{eV}$, which add to $\SI{-3.4}{eV}$.
+Option (A) has a negative kinetic energy, impossible; (B) does not add up to $E$; (C) halves the kinetic
+energy.}}
+
+\archq{Series limits and ratios}
+{``Compare wavelengths of lines or limits of different series.''}
+{$1/\lambda\propto(1/n_f^2-1/n_i^2)$; for a limit $n_i\to\infty$, so $\lambda_{\text{limit}}\propto n_f^2$.}
+{Taking $\lambda$ proportional to $n_f$ instead of $n_f^2$, or proportional to $1/n_f^2$.}
+{The ratio of the shortest wavelength of the Lyman series to the shortest wavelength of the Balmer series is:}
+{$4$}{$1/2$}{$1/4$}{$5/27$\archans{C}{$\lambda_{\text{limit}}=n_f^2/R_\infty$, so the ratio is $1/4$
+(\SI{91.2}{nm} and \SI{364.6}{nm}). Option (A) inverts it; (B) uses $\lambda\propto n_f$; (D) is the ratio of
+the \emph{longest} wavelengths.}}
+
+\archq{Counting spectral lines}
+{``Atoms are excited to level $n$; how many lines can be emitted?''}
+{A gas: $n(n-1)/2$. One atom: at most $n-1$.}
+{Answering $n-1$ for a gas, or $n(n-1)/2$ for a single atom.}
+{A sample of hydrogen gas has its atoms excited to the state $n=6$. The number of different spectral lines
+that can be emitted as they return to the ground state is:}
+{$5$}{$15$}{$21$}{$30$\archans{B}{$6\times5/2=15$ pairs of levels. Option (A) is the most photons one atom
+can emit; (C) is $7\times6/2$, as if seven levels were involved; (D) forgets to divide by 2, counting each
+pair twice.}}
+
+\archq{Excitation by electron impact}
+{``Electrons of a given energy bombard ground-state hydrogen; which lines appear?''}
+{Find the highest level whose excitation energy $13.6(1-1/n^2)$ eV is below the electron's energy; then
+count all downward lines from that level.}
+{Requiring an exact energy match, as for photons: an electron can give up any part of its energy.}
+{Ground-state hydrogen atoms are bombarded with electrons of kinetic energy \SI{12.5}{eV}. The number of
+spectral lines emitted by the gas is:}
+{$3$}{$1$}{$6$}{$0$\archans{A}{$12.09<12.5<12.75$ eV, so atoms reach $n=3$, which gives $3\times2/2=3$ lines.
+Option (B) counts only the $2\to1$ line; (C) assumes $n=4$ is reached; (D) wrongly demands that
+\SI{12.5}{eV} match a level exactly, which is the rule for photons.}}
+
+\archq{De Broglie waves in an orbit}
+{``How many wavelengths fit in orbit $n$, or what is the wavelength?''}
+{$2\pi r_n=n\lambda$: exactly $n$ wavelengths; $\lambda_n=2\pi r_n/n\propto n/Z$.}
+{Thinking the number of wavelengths grows as $n^2$ because the radius does.}
+{The number of de Broglie wavelengths of the electron that fit round the circumference of the $n=3$ Bohr orbit
+of hydrogen is:}
+{$1$}{$9$}{$6$}{$3$\archans{D}{The quantum condition is $2\pi r=n\lambda$, so exactly $n=3$. Option (B)
+follows the radius ($n^2$); (A) thinks only the ground state is a single wave; (C) doubles it, as if
+counting half-wavelengths, which is the rule for a string with fixed ends, not a closed loop.}}
+
+\archq{X-ray cutoff and lines}
+{``The tube voltage is changed; what happens to $\lambda_{\min}$ and to the characteristic lines?''}
+{$\lambda_{\min}=hc/eV$ depends only on $V$; the characteristic lines depend only on the target.}
+{Thinking the characteristic lines shift with voltage, or that $\lambda_{\min}$ depends on the target.}
+{The accelerating voltage of an X-ray tube is doubled. Then:}
+{both $\lambda_{\min}$ and the $K_\alpha$ wavelength are halved}{$\lambda_{\min}$ is halved and the $K_\alpha$
+wavelength is unchanged}{$\lambda_{\min}$ is unchanged and the $K_\alpha$ wavelength is halved}{$\lambda_{\min}$ is
+doubled and the $K_\alpha$ wavelength is unchanged\archans{B}{$\lambda_{\min}\propto1/V$ halves; $K_\alpha$ is
+an energy difference of the target's shells and does not move. Option (A) shifts the line too; (C) swaps the
+two behaviours; (D) has $\lambda_{\min}$ growing with $V$.}}
+
+\archq{Moseley's law}
+{``Compare $K_\alpha$ frequencies (or wavelengths) of two elements.''}
+{$f\propto(Z-1)^2$, so $\lambda\propto1/(Z-1)^2$.}
+{Using $Z^2$ instead of $(Z-1)^2$, or $\sqrt f\propto Z$.}
+{The ratio of the $K_\alpha$ frequency of an element with $Z=11$ to that of an element with $Z=21$ is:}
+{$1/4$}{$1/2$}{$121/441$}{$11/21$\archans{A}{$f\propto(Z-1)^2$: $(10/20)^2=1/4$. Option (B) is the ratio of
+$\sqrt f$; (C) ignores screening ($Z^2$); (D) takes $f\propto Z$.}}
+
+\section{Practice Problems}\label{sec:atom-practice}
+
+The problems follow the order of the chapter. Use $h=\SI{6.63e-34}{J.s}$, $e=\SI{1.6e-19}{C}$,
+$m_e=\SI{9.1e-31}{kg}$, $c=\SI{3.0e8}{m/s}$, $hc=\SI{1240}{eV.nm}$, $e^2/(4\pi\varepsilon_0)=\SI{1.44e-9}{eV.m}$,
+$a_0=\SI{0.529e-10}{m}$, $R_\infty=\SI{1.097e7}{m^{-1}}$, and \SI{13.6}{eV} for hydrogen's ionisation energy.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:atom-balmer6} Use Balmer's formula to find the wavelength of the line with $n=6$. Is it visible?
+\item\label{pp:atom-thomsonfield} A gold atom ($Z=79$) is modelled as a Thomson sphere of radius
+\SI{1.0e-10}{m}. Find the largest electric field inside it, and compare it with the field
+\SI{1.0e-14}{m} from a point nucleus of the same charge.
+\item\label{pp:atom-thomsonK} Using Eq.~\eqref{eq:atom-thomson-theta}, estimate the largest deflection a
+Thomson silver atom ($Z=47$, $R_{\text{at}}=\SI{1.4e-10}{m}$) can give a \SI{7.7}{MeV} $\alpha$ particle. How
+many such atoms would have to deflect it in the same direction to turn it through $90^\circ$?
+\item\label{pp:atom-classical} An electron moves classically in a circle of radius \SI{0.529e-10}{m} round a
+proton. Find its speed, its orbital period and the current it constitutes.
+\item\label{pp:atom-r3} Find the radius, speed and total, kinetic and potential energies of the electron in
+the $n=3$ state of hydrogen.
+\item\label{pp:atom-heplus2} Compare the radius, speed and energy of the electron in the $n=2$ state of
+$\mathrm{He}^+$ with those in the ground state of hydrogen.
+\item\label{pp:atom-ionise} Find the ionisation energy of $\mathrm{Li}^{2+}$ from its ground state and from
+its $n=3$ state, and the wavelength of the photon that can just ionise it from the ground state.
+\item\label{pp:atom-balmerlimits} Find the shortest and longest wavelengths of the Balmer series and of the
+Paschen series.
+\item\label{pp:atom-42} Find the wavelength and energy of the photon emitted when a hydrogen atom goes from
+$n=4$ to $n=2$. What colour is it?
+\item\label{pp:atom-lines5} Hydrogen atoms are excited to $n=5$. How many lines can a large sample emit, and
+how many photons at most can one atom emit? Which line has the longest wavelength?
+\item\label{pp:atom-absorb} Ground-state hydrogen atoms absorb photons of energy \SI{12.75}{eV}. To which level
+are they raised? How many lines does the gas then emit, and what is the longest wavelength among them?
+\item\label{pp:atom-revs} An atom stays in the $n=2$ state of hydrogen for about \SI{1.6e-9}{s} before
+decaying. Using Table~\ref{tab:atom-scaling}, how many revolutions does the electron make in that time?
+\item\label{pp:atom-db3} Find the de Broglie wavelength of the electron in the $n=3$ orbit of hydrogen and
+check that three wavelengths fit round the orbit.
+\item\label{pp:atom-recoil} A hydrogen atom at rest emits the Balmer H$_\alpha$ photon (\SI{656.3}{nm}). Find
+the speed of the recoiling atom (mass \SI{1.67e-27}{kg}).
+\item\label{pp:atom-positronium} Positronium is a bound electron and positron (the electron's antiparticle,
+of equal mass and opposite charge). Using the reduced-mass remark, find its ground-state energy and the
+wavelength of its $2\to1$ transition.
+\item\label{pp:atom-tube40} An X-ray tube operates at \SI{40}{kV}. Find the shortest wavelength emitted. If the
+voltage is raised to \SI{50}{kV}, by how much does $\lambda_{\min}$ change, and what happens to the copper
+$K_\alpha$ line?
+\item\label{pp:atom-fecu} The $K_\alpha$ wavelength of copper ($Z=29$) is \SI{0.154}{nm}. Use Moseley's law to
+predict the $K_\alpha$ wavelength of iron ($Z=26$).
+\item\label{pp:atom-unknownZ} The $K_\alpha$ line of an element has energy \SI{6.4}{keV}. Use Moseley's law to
+identify the element.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $\lambda=364.6\times36/32=\SI{410.2}{nm}$: violet, just visible (H$_\delta$).
+\item $E_{\text{s}}=79\times\SI{1.44e-9}{V.m}/(\SI{1.0e-10}{m})^2=\SI{1.1e13}{V/m}$; at \SI{1.0e-14}{m},
+\SI{1.1e21}{V/m}, $10^8$ times larger.
+\item $\theta\lesssim2(47)(\num{1.44e-9})/\big((\num{7.7e6})(\num{1.4e-10})\big)=\SI{1.3e-4}{rad}$; to reach
+$\pi/2=\SI{1.57}{rad}$ would need about $\num{1.2e4}$ atoms all deflecting the same way, while the foil is
+only about a thousand atoms thick and the deflections are random.
+\item $v=\sqrt{e^2/(4\pi\varepsilon_0m_er)}=\SI{2.19e6}{m/s}$; $T=2\pi r/v=\SI{1.52e-16}{s}$;
+$I=e/T=\SI{1.05e-3}{A}$.
+\item $r_3=9a_0=\SI{4.76e-10}{m}$; $v_3=v_1/3=\SI{7.3e5}{m/s}$; $E_3=\SI{-1.51}{eV}$, $K=\SI{1.51}{eV}$,
+$U=\SI{-3.02}{eV}$.
+\item $r=4a_0/2=2a_0$ (twice hydrogen's); $v=2v_1/2=v_1$ (equal); $E=-13.6\times4/4=\SI{-13.6}{eV}$ (equal).
+\item $13.6\times9=\SI{122.4}{eV}$; from $n=3$, $\SI{13.6}{eV}$; $\lambda=1240/122.4=\SI{10.1}{nm}$.
+\item Balmer: \SI{364.6}{nm} and \SI{656.3}{nm}; Paschen: $9/R_\infty=\SI{820}{nm}$ and
+$1/\big(R_\infty(1/9-1/16)\big)=\SI{1875}{nm}$.
+\item $1/\lambda=R_\infty(1/4-1/16)$, $\lambda=\SI{486.1}{nm}$; $E=13.6\times3/16=\SI{2.55}{eV}$; blue-green
+(H$_\beta$).
+\item $5\times4/2=10$ lines; at most $4$ photons from one atom; the longest is $5\to4$,
+$1/\lambda=R_\infty(1/16-1/25)$, $\lambda=\SI{4051}{nm}$ (Brackett).
+\item $13.6(1-1/n^2)=12.75$ gives $n=4$; $6$ lines; longest $4\to3$, \SI{1875}{nm}.
+\item $T_2=8T_1=\SI{1.22e-15}{s}$; $1.6\times10^{-9}/1.22\times10^{-15}\approx\num{1.3e6}$ revolutions.
+\item $\lambda_3=h/(m_ev_3)=6.63\times10^{-34}/(9.1\times10^{-31}\times7.3\times10^5)=\SI{1.00e-9}{m}$;
+$2\pi r_3=2\pi(4.76\times10^{-10})=\SI{2.99e-9}{m}=3\lambda_3$.
+\item $p=h/\lambda=\SI{1.01e-27}{kg.m/s}$; $v=p/M=\SI{0.60}{m/s}$.
+\item Reduced mass $m_e/2$, so energies halve: $E_1=\SI{-6.8}{eV}$; $2\to1$ releases $6.8\times3/4=\SI{5.1}{eV}$,
+$\lambda=1240/5.1=\SI{243}{nm}$.
+\item $\lambda_{\min}=1.24/40=\SI{0.031}{nm}$; at \SI{50}{kV}, \SI{0.0248}{nm}, shorter by \SI{0.0062}{nm}; the
+$K_\alpha$ line stays at \SI{0.154}{nm} (and grows stronger).
+\item $\lambda\propto1/(Z-1)^2$: $\lambda_{\mathrm{Fe}}=0.154\times(28/25)^2=\SI{0.193}{nm}$ (measured \SI{0.194}{nm}).
+\item $(Z-1)^2=6400/10.2=627$, $Z-1=25.0$, $Z=26$: iron.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:atom-challenge}
+
+These join the atom to the mechanics of Volume~I and push the Bohr model to its edges.
+
+\begin{challengebox}{Exciting an atom by collision}
+A neutron of kinetic energy $K$ strikes a hydrogen atom at rest in its ground state, head-on. The neutron and
+the atom have (very nearly) equal masses. What is the least $K$ for which the collision can leave the atom
+in its first excited state? Why is the answer not \SI{10.2}{eV}?\label{chal:atom-collision}
+\challengeans{Momentum is conserved in every collision (\chref{ch:collisions}); kinetic energy need not be,
+and the kinetic energy that disappears is what is available to excite the atom. The most kinetic energy is
+lost when the two move off together (a perfectly inelastic collision). With equal masses $m$, the common
+velocity is $v/2$, and the kinetic energy left is $\tfrac12(2m)(v/2)^2=\tfrac14mv^2=K/2$. So at most $K/2$
+can be absorbed, and exciting the atom needs $K/2\ge\SI{10.2}{eV}$, that is, $K\ge\SI{20.4}{eV}$. The
+answer is not \SI{10.2}{eV} because momentum conservation forbids the neutron to stop dead while the atom
+stays still: half the energy must remain as motion of the centre of mass. (A heavy projectile does worse; a
+photon, which can be absorbed whole, needs only \SI{10.2}{eV}, apart from the tiny recoil.)}
+\end{challengebox}
+
+\begin{challengebox}{How many turns does a dying classical atom make?}
+In the classical collapse of Section~\ref{sec:nuclear-atom}, $r^3=r_0^3(1-t/t_c)$. (a) Show that the angular
+speed is $\omega=\omega_0(1-t/t_c)^{-1/2}$, where $\omega_0$ is its initial value. (b) Find the total number
+of revolutions the electron makes before reaching the nucleus, starting from $r_0=a_0$. (c) Describe the
+radiated spectrum.\label{chal:atom-turns}
+\challengeans{(a) For a circular orbit $m_e\omega^2r=k_e/r^2$, so $\omega=\sqrt{k_e/(m_er^3)}\propto r^{-3/2}$, and
+$r^{-3/2}=r_0^{-3/2}(1-t/t_c)^{-1/2}$. (b) The number of revolutions is
+$N=\int_0^{t_c}\frac{\omega}{2\pi}\,dt=f_0\int_0^{t_c}\big(1-t/t_c\big)^{-1/2}dt=f_0\,\big[-2t_c(1-t/t_c)^{1/2}\big]_0^{t_c}=2f_0t_c$,
+where $f_0=\omega_0/2\pi=\SI{6.6e15}{Hz}$. With $t_c=\SI{1.6e-11}{s}$, $N\approx\num{2e5}$. (The integral is
+finite although $\omega$ grows without limit, because the time spent at small $r$ is short.) (c) The
+radiation frequency equals the orbital frequency, which rises continuously from \SI{6.6e15}{Hz} without limit:
+a continuous spectrum, mostly ultraviolet and beyond, ending in a flash as the electron reaches the nucleus.
+Nothing like it is ever seen.}
+\end{challengebox}
+
+\begin{challengebox}{Identify the ion}
+A hydrogen-like ion is excited to level $n$. As it returns to the ground state, the most energetic photon
+it can emit has energy \SI{51.0}{eV} and the least energetic \SI{2.64}{eV}. Find $Z$ and $n$.
+\label{chal:atom-identify}
+\challengeans{The most energetic photon is the single jump $n\to1$: $13.6Z^2(1-1/n^2)=51.0$. The least
+energetic is $n\to n-1$: $13.6Z^2\big(1/(n-1)^2-1/n^2\big)=2.64$. Dividing removes $Z$:
+\[
+\frac{1-1/n^2}{1/(n-1)^2-1/n^2}=\frac{51.0}{2.64}=19.3.
+\]
+Trying values: $n=3$ gives $(8/9)/(5/36)=6.4$; $n=4$ gives $(15/16)/(7/144)=19.3$. So $n=4$, and then
+$Z^2=51.0/\big(13.6\times15/16\big)=4.0$, $Z=2$: the ion is $\mathrm{He}^+$. Check:
+$54.4(1/9-1/16)=\SI{2.64}{eV}$.}
+\end{challengebox}
+
+\begin{challengebox}{The discovery of deuterium}
+Using the reduced-mass remark of Section~\ref{sec:hydrogen-spectrum}, the Rydberg constant for a nucleus
+of mass $M$ is $R_M=R_\infty/(1+m_e/M)$. Take $M_{\mathrm{H}}=1836\,m_e$ and $M_{\mathrm{D}}=2\times1836\,m_e$
+for the hydrogen and deuterium nuclei. (a) Show that the H$_\alpha$ line of deuterium is at a shorter
+wavelength than that of hydrogen, and find the difference if $\lambda_{\mathrm{H}}=\SI{656.3}{nm}$.
+(b) Explain why the reduced mass, not the electron mass, appears.\label{chal:atom-deuterium}
+\challengeans{(a) For the same $n_i$, $n_f$, $\lambda\propto1/R_M\propto1+m_e/M$. A heavier nucleus gives a
+smaller $1+m_e/M$, so a shorter wavelength. Then
+\[
+\frac{\lambda_{\mathrm{D}}}{\lambda_{\mathrm{H}}}=\frac{1+1/3672}{1+1/1836}=\frac{1.000272}{1.000545}=0.999728,
+\]
+so $\lambda_{\mathrm{H}}-\lambda_{\mathrm{D}}=656.3\times(1-0.999728)=\SI{0.18}{nm}$, close enough to the
+bright hydrogen line to need a good spectrograph, but far larger than its width. (b) Electron and nucleus
+both orbit their centre of mass (\chref{ch:com}), at distances in the ratio $M:m_e$. Writing Newton's second
+law for the electron and the quantum condition for the total angular momentum of the pair gives exactly the
+equations of a single particle of mass $m_eM/(m_e+M)$ orbiting a fixed centre at the full separation, the
+same reduction as for two bodies orbiting under gravity. Every place $m_e$ appeared, the reduced mass now
+appears, and $E_n$ and $1/\lambda$ are multiplied by $M/(M+m_e)=1/(1+m_e/M)$.}
+\end{challengebox}
+
+\section*{Looking Back on Part A}
+\addcontentsline{toc}{section}{Looking Back on Part A}
+
+Part A asked what light and matter are made of at the smallest scale, and found the same surprising answer
+for both: they come in lumps, and the lumps behave as waves.
+
+\begin{itemize}
+\item \textbf{Dual nature (\chref{ch:dualnature}).} Light ejects electrons from a metal only if each photon,
+of energy $hf$, exceeds the work function, however intense the light; the photoelectric equation gives the
+electrons' maximum kinetic energy. Light carries energy and momentum in quanta. Conversely, a particle of
+momentum $p$ has a wavelength $h/p$, confirmed by the diffraction of electrons from a crystal.
+\item \textbf{Atoms (this chapter).} Scattering of $\alpha$ particles showed a tiny, massive, positive
+nucleus. Classical physics cannot keep electrons in orbit round it; Bohr's stationary states, with
+angular momentum $nh/2\pi$ and photons emitted in jumps $hf=E_i-E_f$, give hydrogen's levels
+$-13.6\,Z^2/n^2$ eV and its whole spectrum, and de Broglie's standing waves explain the rule. Inner-shell
+jumps give characteristic X-rays and, through Moseley's law, the meaning of the atomic number.
+\end{itemize}
+
+The two chapters together give the tools of the rest of the volume: quantised energy levels, photons
+emitted and absorbed between them, and particles that behave as waves. Part B turns from the electrons to
+the nucleus that Rutherford found. \chref{ch:nucleus} uses the scattering experiment quantitatively to
+measure how small the nucleus is, then asks what holds it together and how much energy is stored there.

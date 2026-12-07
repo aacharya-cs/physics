@@ -1,0 +1,30 @@
+% diff_telescope: two stars seen through an objective of diameter a (Vol V Ch 5, fig:diff-telescope)
+% Parallel beams from two distant stars, their directions Delta theta = 7 deg apart (hugely
+% exaggerated), pass through a thin objective (diameter a = 2.0 cm, focal length f = 5.6 cm) and
+% focus at y = 0 and y = -f tan(7 deg) = -0.69 cm in the focal plane.  Each image is not a point but
+% an Airy disc (drawn as its intensity profile, (sin/x)^2 shape, half-width f * 1.22 lambda/a,
+% schematic); the two are resolved if Delta theta >= 1.22 lambda/a.
+\begin{tikzpicture}[declare function={blob(\u)=(abs(\u)<0.001 ? 1 : (sin(180*\u)/(pi*\u))^2);}]
+  \def\f{5.6}\def\dth{7}
+  \pgfmathsetmacro{\yb}{-\f*tan(\dth)}
+  \draw[optic axis] (-2.8,0) -- (\f+1.6,0);
+  % star 1 (along the axis) and star 2 (from above, inclined by dth)
+  \foreach \y in {-0.8,0,0.8}{\draw[ray=0.3] (-2.6,\y) -- (0,\y) -- (\f,0);}
+  \foreach \y in {-0.8,0,0.8}{\draw[ray=0.3,cAcc!50] ($(0,\y)+(180-\dth:2.6)$) -- (0,\y) -- (\f,\yb);}
+  \draw[glass] (0,0) ellipse[x radius=0.16,y radius=1.0];
+  \draw[outline] (\f,-1.6) -- (\f,1.3);
+  \node[anchor=south,align=center,font=\footnotesize] at (\f,1.3) {focal plane};
+  % images: intensity profiles on the focal plane
+  \fill[cTeal!20] plot[domain=-0.62:0.62,samples=61] ({\f+0.9*blob(\x/0.31)},\x) -- cycle;
+  \draw[cTeal,thin line] plot[domain=-0.62:0.62,samples=61] ({\f+0.9*blob(\x/0.31)},\x);
+  \fill[cTeal!20] plot[domain=-0.62:0.62,samples=61] ({\f+0.9*blob(\x/0.31)},{\yb+\x}) -- cycle;
+  \draw[cTeal,thin line] plot[domain=-0.62:0.62,samples=61] ({\f+0.9*blob(\x/0.31)},{\yb+\x});
+  \node[anchor=west,align=left,font=\footnotesize] at (\f+1.0,0.5) {each image\\[-1pt]an Airy disc};
+  % angle between the beams
+  \draw[angle arc] (-2.0,0) arc[start angle=180,end angle={180-\dth},radius=2.0];
+  \draw[leader] ({180-\dth/2}:2.0) -- (-1.75,-1.3);
+  \node[anchor=north] at (-1.75,-1.3) {$\Delta\theta$};
+  \draw[dim] (-0.5,-1.0) -- node[left]{$a$} (-0.5,1.0);
+  \draw[dim] (0,-1.85) -- node[fill=white]{$f$} (\f,-1.85);
+  \node[anchor=south,font=\footnotesize] at (0,1.05) {objective};
+\end{tikzpicture}

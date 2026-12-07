@@ -1,0 +1,29 @@
+% nucapp_binomial: number of decays in one step, N = 1000 nuclei, p = 0.05 (Vol VI Ch 7, fig:nucapp-binomial)
+% Binomial distribution P(n) = C(1000,n) p^n (1-p)^(1000-n), computed with python3
+% (math.comb) for n = 28..73 and written below.  Mean Np = 50, standard deviation
+% sqrt(Np(1-p)) = 6.9; 72% of the probability lies within one standard deviation
+% (n = 44..56, bars darker), close to the "two runs in three" of a normal curve.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=10.4cm, height=5.4cm,
+    xmin=26, xmax=76, ymin=0, ymax=0.068,
+    xtick={30,40,50,60,70}, ytick={0.02,0.04},
+    yticklabels={$0.02$,$0.04$}, scaled y ticks=false,
+    xlabel={decays in the first step, $n$},
+    ylabel={probability $P(n)$},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=2pt},
+    every axis plot/.append style={ybar,bar width=1.5pt,draw=none}]
+  \addplot[fill=cPrim!40] coordinates {(28,0.00019) (29,0.00033) (30,0.00056) (31,0.00092)
+    (32,0.00146) (33,0.00226) (34,0.00338) (35,0.00492) (36,0.00693) (37,0.00951) (38,0.01268)
+    (39,0.01647) (40,0.02082) (41,0.02566) (42,0.03084) (43,0.03616)
+    (57,0.03314) (58,0.02836) (59,0.02383) (60,0.01967) (61,0.01595) (62,0.01272) (63,0.00996)
+    (64,0.00768) (65,0.00582) (66,0.00434) (67,0.00318) (68,0.00230) (69,0.00163) (70,0.00114)
+    (71,0.00079) (72,0.00054) (73,0.00036)};
+  \addplot[fill=cPrim] coordinates {(44,0.04139) (45,0.04628) (46,0.05057) (47,0.05403)
+    (48,0.05645) (49,0.05773) (50,0.05779) (51,0.05665) (52,0.05442) (53,0.05123) (54,0.04729)
+    (55,0.04281) (56,0.03802)};
+  \draw[dim] (axis cs:43.1,0.0625) -- (axis cs:56.9,0.0625);
+  \node[cSteel,anchor=south] at (axis cs:50,0.0625) {$Np\pm\sqrt{Np(1-p)}=50\pm6.9$};
+  \draw[guide] (axis cs:43.1,0) -- (axis cs:43.1,0.0625);
+  \draw[guide] (axis cs:56.9,0) -- (axis cs:56.9,0.0625);
+\end{axis}
+\end{tikzpicture}

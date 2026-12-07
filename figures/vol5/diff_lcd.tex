@@ -1,0 +1,42 @@
+% diff_lcd: one pixel of a twisted-nematic liquid-crystal display (Vol V Ch 5, fig:diff-lcd)
+% Oblique view as in fig:diff-three-pol.  Back polariser axis vertical, front polariser axis
+% horizontal (crossed).  (a) No voltage: the rod-shaped molecules twist through 90 deg from the
+% back to the front of the cell (drawn at 0, 22.5, 45, 67.5, 90 deg), and the plane of polarisation
+% follows the twist, so the light leaves through the front polariser: the pixel is bright.
+% (b) Voltage on: the molecules line up with the field, along the beam; there is no twist, the light
+% stays vertically polarised and the crossed front polariser blocks it: the pixel is dark.
+\begin{tikzpicture}
+  \def\sheet#1#2{%
+    \fill[cPrim!10,draw=cPrim!60!cInk,thin line] ({#1-0.3},-1.0) -- ({#1+0.3},-0.6) -- ({#1+0.3},1.0) -- ({#1-0.3},0.6) -- cycle;
+    \draw[cSteel,thin line,{smallhead}-{smallhead}] ({#1-0.45*0.6*sin(#2)},{-0.6*(cos(#2)+0.3*sin(#2))})
+       -- ({#1+0.45*0.6*sin(#2)},{0.6*(cos(#2)+0.3*sin(#2))});}
+  \def\rod#1#2{% a molecule at x = #1, at angle #2 from the vertical, in the plane of the cell
+    \draw[cPlum,line cap=round,construction] ({#1-0.45*0.32*sin(#2)},{-0.32*(cos(#2)+0.3*sin(#2))})
+       -- ({#1+0.45*0.32*sin(#2)},{0.32*(cos(#2)+0.3*sin(#2))});}
+  \foreach \yoff/\vstate in {0/0,-3.1/1}{
+  \begin{scope}[yshift=\yoff cm]
+    \draw[ray=0.5] (-0.6,0) -- (1.0,0);
+    \sheet{1.0}{0}
+    \fill[cPlum!8,draw=cPlum!50,thin line] (1.7,-1.0) -- (3.8,-1.0) -- (4.4,-0.6) -- (4.4,1.0) -- (2.3,1.0) -- (1.7,0.6) -- cycle;
+    \ifnum\vstate=0
+      \draw[ray=0.5] (1.7,0) -- (4.4,0);
+      \foreach \k in {0,...,4}{\pgfmathsetmacro{\xr}{2.25+0.45*\k}\pgfmathsetmacro{\ar}{22.5*\k}\rod{\xr}{\ar}}
+      \draw[ray=0.5] (1.0,0) -- (1.7,0); \draw[ray=0.5] (4.4,0) -- (5.0,0);
+      \sheet{5.0}{90}
+      \draw[ray=0.5] (5.0,0) -- (6.6,0);
+      \node[anchor=west,font=\footnotesize] at (6.65,0) {light out};
+    \else
+      \draw[ray=0.5] (1.7,0) -- (4.4,0);
+      \foreach \k in {0,...,4}{\foreach \yr in {-0.35,0.35}{\draw[cPlum,line cap=round,construction] ({2.08+0.45*\k},\yr) -- ({2.42+0.45*\k},\yr);}}
+      \draw[ray=0.5] (1.0,0) -- (1.7,0); \draw[ray=0.5] (4.4,0) -- (5.0,0);
+      \sheet{5.0}{90}
+      \node[anchor=west,font=\footnotesize] at (5.5,0) {no light};
+      \node[font=\footnotesize] at (3.15,0.72) {field on};
+    \fi
+  \end{scope}}
+  \node[anchor=south west] at (-0.6,1.05) {(a) no voltage: bright};
+  \node[anchor=south west] at (-0.6,-2.05) {(b) voltage on: dark};
+  \node[anchor=north,font=\footnotesize,align=center] at (1.0,-4.25) {back\\[-1pt]polariser};
+  \node[anchor=north,font=\footnotesize,align=center] at (3.05,-4.25) {liquid-crystal\\[-1pt]cell};
+  \node[anchor=north,font=\footnotesize,align=center] at (5.0,-4.25) {front\\[-1pt]polariser};
+\end{tikzpicture}

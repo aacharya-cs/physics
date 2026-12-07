@@ -1,0 +1,46 @@
+% inst_simple_mag: the simple microscope (fig:inst-simple-mag).  Lengths at 1/5 of
+% life size in centimetres: D = 25 cm is drawn as 5.0, f = 6.25 cm as 1.25.
+% (a) Unaided: object of height h at the near point, angle alpha = h/D.
+% (b) With the lens at x = 0 and the eye just behind it: object at u = -5.0 cm life size (-1.0 drawn), so
+% 1/v - 1/u = 1/f gives v = -25 cm: a virtual, upright image at D, five times as tall
+% (m = v/u = 5 = 1 + D/f), subtending beta = h/|u| at the eye.
+\begin{tikzpicture}
+  \def\eye{\draw[outline,fill=white] (0.25,0) circle[radius=0.25];
+           \fill[cInk] (0.04,0) circle[radius=0.05];}
+  % (a)
+  \begin{scope}
+    \draw[optic axis] (-5.4,0) -- (0.7,0);
+    \draw[object] (-5,0) -- (-5,0.4);
+    \node[anchor=east] at (-5.05,0.25) {$h$};
+    \draw[ray=0.5] (-5,0.4) -- (0.04,0);
+    \eye
+    \draw[angle arc] (-1.2,0) arc[start angle=180,end angle=175.4,radius=1.24];
+    \node[anchor=south] at (-1.55,0.03) {$\alpha$};
+    \draw[dim] (-5,-0.6) -- (0.04,-0.6);
+    \node[knockout,text=cSteel] at (-2.5,-0.6) {$D$};
+    \node[anchor=north,align=center] at (-2.4,-0.85) {(a) unaided, object at the near point};
+  \end{scope}
+  % (b)
+  \begin{scope}[xshift=7.4cm]
+    \draw[optic axis] (-5.4,0) -- (0.9,0);
+    \filldraw[glass] (0,0.75) .. controls (0.15,0.3) and (0.15,-0.3) .. (0,-0.75)
+        .. controls (-0.15,-0.3) and (-0.15,0.3) .. (0,0.75);
+    \draw[virtual image] (-5,0) -- (-5,2.0);
+    \draw[object] (-1.0,0) -- (-1.0,0.4);
+    \draw[virtual ray] (-5,2.0) -- (-1.0,0.4);
+    \draw[ray=0.6] (-1.0,0.4) -- (0,0);
+    \draw[virtual ray] (-5,2.0) -- (0,0.4);
+    \draw[ray=0.6] (-1.0,0.4) -- (0,0.4);
+    \draw[thin line,cAcc] (0,0.4) -- (0.4,0.272);
+    \begin{scope}[xshift=0.3cm]\eye\end{scope}
+    \node[anchor=east,text=cPrim] at (-5.05,1.2) {image};
+    \node[anchor=north west,text=cFor] at (-0.98,-0.02) {object};
+    \node[dot,cInk] at (-1.25,0) {};
+    \node[anchor=north east] at (-1.25,-0.03) {$F$};
+    \draw[angle arc] (-0.55,0) arc[start angle=180,end angle=158.2,radius=0.55];
+    \node[anchor=east] at (-0.6,0.13) {$\beta$};
+    \draw[dim] (-5,-0.6) -- (0,-0.6);
+    \node[knockout,text=cSteel] at (-2.5,-0.6) {$D$};
+    \node[anchor=north,align=center] at (-2.4,-0.85) {(b) with a converging lens, image at $D$};
+  \end{scope}
+\end{tikzpicture}

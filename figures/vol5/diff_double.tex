@@ -1,0 +1,28 @@
+% diff_double: the double slit as interference modulated by single-slit diffraction
+% (Vol V Ch 5, fig:diff-double).  All three against u = a sin(theta)/lambda, with slit separation
+% d = 4a, so the interference phase pi d sin(theta)/lambda = 4 pi u.
+% (a) one slit of width a: (sin(pi u)/(pi u))^2.  (b) two very narrow slits d apart: cos^2(4 pi u),
+% equal fringes.  (c) two slits of width a, d apart: the product; the fringes of order 4 fall on the
+% first diffraction minima (u = +-1) and are missing; 2(d/a) - 1 = 7 fringes lie inside the central
+% envelope.  The envelope of (c) is dashed.
+\begin{tikzpicture}[declare function={sinc(\u)=sin(180*\u)/(pi*\u);}]
+  \pgfplotsset{dsplot/.style={bookplot, width=10.5cm, height=1.45cm, scale only axis,
+    xmin=-2.3, xmax=2.5, ymin=0, ymax=1.18, samples=600, domain=-2.2:2.2,
+    xtick={-2,-1,0,1,2}, ytick=\empty}}
+  \begin{axis}[dsplot, at={(0,0)}, xticklabels={}]
+    \addplot[cTeal] {sinc(x+0.00001)^2};
+  \end{axis}
+  \begin{axis}[dsplot, at={(0,-2.25cm)}, xticklabels={}]
+    \addplot[cPrim] {cos(720*x)^2};
+  \end{axis}
+  \begin{axis}[dsplot, at={(0,-4.5cm)}, xlabel={$a\sin\theta/\lambda$},
+      xlabel style={anchor=north east, at={(axis description cs:1,0)}, yshift=-15pt}]
+    \addplot[cTeal,thin line,dash pattern=on 3pt off 2pt] {sinc(x+0.00001)^2};
+    \addplot[cPlum] {sinc(x+0.00001)^2*cos(720*x)^2};
+    \draw[-smallhead,thin line] (axis cs:1.35,0.62) -- (axis cs:1.03,0.08);
+    \node[anchor=south west,font=\footnotesize,align=left] at (axis cs:1.25,0.55) {order $4$ missing};
+  \end{axis}
+  \node[anchor=south west] at (0.2,1.6) {(a) one slit of width $a$};
+  \node[anchor=south west] at (0.2,-0.65) {(b) two very narrow slits a distance $d=4a$ apart};
+  \node[anchor=south west] at (0.2,-2.9) {(c) two slits of width $a$, $d=4a$ apart: the fringes of (b) inside the envelope of (a)};
+\end{tikzpicture}

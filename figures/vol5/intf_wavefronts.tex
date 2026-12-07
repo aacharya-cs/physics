@@ -1,0 +1,24 @@
+% intf_wavefronts: wavefronts and rays (Vol V Ch 4, fig:intf-wavefronts)
+% (a) a point source S: spherical wavefronts (circles of radius 0.6 n cm, one wavelength
+%     apart, teal) with radial rays (accent), clipped to the panel.
+% (b) far from the source the wavefronts are planes (straight lines) and the rays parallel.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a) spherical
+  \begin{scope}
+    \clip (-0.5,-1.75) rectangle (3.4,1.75);
+    \foreach \r in {0.6,1.2,...,3.6} \draw[wavefront] (0,0) circle[radius=\r];
+    \foreach \a in {-50,-25,0,25,50} \draw[ray=0.78] (0,0) -- (\a:3.9);
+  \end{scope}
+  \node[dot,cInk] at (0,0) {};
+  \node[anchor=east] at (-0.08,0) {$S$};
+  \node[anchor=north] at (1.45,-1.85) {(a) point source: spheres};
+  \node[anchor=south,text=cTeal,font=\footnotesize,fill=white,inner sep=1pt] at (2.3,1.78) {wavefronts};
+  % (b) plane
+  \begin{scope}[xshift=5.2cm]
+    \foreach \x in {0.3,0.9,...,3.3} \draw[wavefront] (\x,-1.6) -- (\x,1.6);
+    \foreach \y in {-1.2,-0.4,0.4,1.2} \draw[ray=0.62] (-0.1,\y) -- (3.6,\y);
+    \draw[dim] (0.9,1.72) -- (1.5,1.72) node[midway,anchor=south,text=cSteel] {$\lambda$};
+    \node[anchor=north] at (1.75,-1.85) {(b) far away: planes};
+    \node[anchor=west,text=cAcc,font=\footnotesize] at (3.65,0.4) {rays};
+  \end{scope}
+\end{tikzpicture}

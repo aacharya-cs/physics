@@ -1,0 +1,41 @@
+% semi_pn_profiles: charge, field and potential across a p-n junction
+% (Vol VI Ch 8, fig:semi-pn-profiles).
+% Abrupt-junction (depletion) model, units with e = epsilon = 1: acceptor density 2 on
+% the p side (x<0), donor density 1 on the n side, so the layer widths are x_p = 0.5 and
+% x_n = 1 (equal and opposite charges).  Gauss's law gives, inside the layer,
+%   E_x = -2(x + 0.5)  (p side),   E_x = -(1 - x)  (n side)        [field points -x, n to p]
+% and V = -int E_x dx:
+%   V = (x + 0.5)^2  (p side),   V = 0.75 - 0.5 (1 - x)^2  (n side),
+% so the potential rises by V_B = 0.75 from the p side to the n side; zero field outside.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 3,vertical sep=0.55cm},
+    bookplot, width=8.4cm, height=3.0cm, xmin=-1.3, xmax=1.9,
+    axis x line=middle, axis y line=none, clip=false]
+  \nextgroupplot[ymin=-2.3,ymax=1.4]
+    \addplot[cPlum,fill=cPlum!15] coordinates {(-0.5,0) (-0.5,-2) (0,-2) (0,0)};
+    \addplot[cPlum,fill=cPlum!15] coordinates {(0,0) (0,1) (1,1) (1,0)};
+    \node[anchor=east] at (axis cs:-1.3,0.6) {$\rho$};
+    \node[anchor=north,font=\footnotesize] at (axis cs:-0.25,-2.0) {$-$ ions};
+    \node[anchor=south,font=\footnotesize] at (axis cs:0.5,1.0) {$+$ ions};
+    \node[anchor=south] at (axis cs:-0.9,0.05) {p};
+    \node[anchor=south] at (axis cs:1.45,0.05) {n};
+  \nextgroupplot[ymin=-1.25,ymax=0.5]
+    \addplot[cAcc,samples=2] coordinates {(-1.3,0) (-0.5,0)};
+    \addplot[cAcc,domain=-0.5:0,samples=2] {-2*(x+0.5)};
+    \addplot[cAcc,domain=0:1,samples=2] {-(1-x)};
+    \addplot[cAcc,samples=2] coordinates {(1,0) (1.8,0)};
+    \node[anchor=east] at (axis cs:-1.3,-0.45) {$E_x$};
+    \node[anchor=west,font=\footnotesize,align=left] at (axis cs:1.05,-0.6) {field points\\from n to p};
+  \nextgroupplot[ymin=-0.1,ymax=0.95]
+    \addplot[cPlum,samples=2] coordinates {(-1.3,0) (-0.5,0)};
+    \addplot[cPlum,domain=-0.5:0,samples=40] {(x+0.5)^2};
+    \addplot[cPlum,domain=0:1,samples=40] {0.75-0.5*(1-x)^2};
+    \addplot[cPlum,samples=2] coordinates {(1,0.75) (1.8,0.75)};
+    \draw[guide] (axis cs:-1.0,0.75) -- (axis cs:1,0.75);
+    \draw[dim] (axis cs:-0.85,0) -- node[left] {$V_B$} (axis cs:-0.85,0.75);
+    \node[anchor=east] at (axis cs:-1.3,0.4) {$V$};
+    \node[anchor=north] at (axis cs:1.9,-0.02) {$x$};
+    \draw[guide] (axis cs:-0.5,-0.1) -- (axis cs:-0.5,0.85);
+    \draw[guide] (axis cs:1,-0.1) -- (axis cs:1,0.85);
+\end{groupplot}
+\end{tikzpicture}

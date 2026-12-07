@@ -1,0 +1,24 @@
+% diff_microscope: the light gathered by a microscope objective (Vol V Ch 5, fig:diff-microscope)
+% Two object points d_min apart sit in a medium of refractive index n (oil, pale fill) below the
+% objective lens.  Light from each point is accepted inside a cone of half-angle theta_0 (here 50 deg,
+% tan = 1.19, lens half-aperture 1.55 cm at height 1.3 cm).  The smallest resolvable separation is
+% d_min = 1.22 lambda/(2 n sin theta_0); n sin theta_0 is the numerical aperture.
+\begin{tikzpicture}
+  \def\h{1.3}\def\w{1.55}
+  \fill[cAmber!22] (-2.4,0) rectangle (2.4,{\h-0.12});
+  \node[anchor=west,font=\footnotesize] at (1.75,0.35) {oil, $n$};
+  \fill[cMoon] (-2.4,-0.25) rectangle (2.4,0); \draw[thin line] (-2.4,0) -- (2.4,0);
+  \node[anchor=north,font=\footnotesize] at (1.6,-0.3) {slide};
+  \draw[glass] (0,\h) ellipse[x radius=\w,y radius=0.18];
+  \node[anchor=west,font=\footnotesize] at (\w+0.05,\h) {objective};
+  \draw[ray=0.55] (0,0) -- (-\w,\h);
+  \draw[ray=0.55] (0,0) -- (\w,\h);
+  \draw[ray=0.55] (0,0) -- (0,\h);
+  \draw[guide] (0,0) -- (0,{\h+0.7});
+  \draw[angle arc] (0,0.6) arc[start angle=90,end angle={90-50},radius=0.6];
+  \node at (65:0.85) {$\theta_0$};
+  \node[point mass,cFor] at (0,0) {}; \node[point mass,cFor] at (-0.35,0) {};
+  \draw[dim] (-0.35,-0.55) -- (0,-0.55);
+  \draw[dimtick] (-0.35,0) -- (-0.35,-0.65) (0,0) -- (0,-0.65);
+  \node[anchor=north] at (-0.18,-0.62) {$d_{\min}$};
+\end{tikzpicture}

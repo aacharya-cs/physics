@@ -1,0 +1,30 @@
+% intf_lloyd: Lloyd's mirror (Vol V Ch 4, fig:intf-lloyd)
+% Source S = (0,0.6) above a mirror along y = 0 from x = 1.5 to the screen at x = 7.5; its image
+% S' = (0,-0.6) acts as the second, coherent source (d = 1.2, D = 7.5).  Reflected light reaches
+% the screen only for 0 < y < 0.6 x 6.0/1.5 = 2.4 (the overlap region).  Fringes there follow
+% I ~ sin^2(pi y / beta) (beta drawn 0.4): the reflection adds a phase change of pi, so the
+% fringe at the mirror's edge (y = 0), where the paths are equal, is dark.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[mirror back] (1.5,-0.18) rectangle (7.5,0);
+  \draw[mirror] (1.5,0) -- (7.5,0);
+  \coordinate (S) at (0,0.6); \coordinate (Si) at (0,-0.6);
+  % direct and reflected rays to two screen points
+  \draw[ray=0.4] (S) -- (7.5,2.4);
+  \draw[ray=0.6] (S) -- (3.0,0); \draw[ray=0.6] (3.0,0) -- (7.5,0.9);
+  \draw[virtual ray] (Si) -- (3.0,0);
+  \draw[ray=0.55] (S) -- (1.5,0); \draw[ray=0.6] (1.5,0) -- (7.5,2.4);
+  \draw[virtual ray] (Si) -- (1.5,0);
+  \draw[ray=0.5] (S) -- (7.5,0.9);
+  % screen and fringes
+  \foreach \y in {0.00,0.02,...,2.38}{
+    \pgfmathsetmacro{\op}{sin(180*(\y+0.01)/0.4)^2}
+    \fill[cAcc,opacity=\op] (7.55,\y) rectangle (7.8,\y+0.02);}
+  \fill[cAcc,opacity=0.25] (7.55,2.4) rectangle (7.8,3.0);
+  \draw[outline] (7.55,0) rectangle (7.8,3.0);
+  \node[dot,cInk] at (S) {}; \node[anchor=east] at (-0.08,0.6) {$S$};
+  \node[circle,draw=cInk,thin line,fill=white,inner sep=0pt,minimum size=3.2pt] at (Si) {};
+  \node[anchor=east] at (-0.08,-0.6) {$S'$ (image)};
+  \draw[dim] (8.1,0) -- (8.1,2.4) node[midway,anchor=west,text=cSteel,align=left,font=\footnotesize] {fringes};
+  \node[anchor=west,font=\footnotesize] at (7.85,-0.2) {dark};
+  \node[anchor=north,font=\footnotesize] at (4.5,-0.25) {mirror};
+\end{tikzpicture}

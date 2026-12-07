@@ -1,0 +1,43 @@
+% refl_shadow: shadows from a point source and from an extended source (Vol V Ch 1, fig:refl-shadow).
+% Straight-line propagation, by similar triangles.  (a) point source S at (0,0), obstacle of
+% half-height 0.4 at x = 2.2, screen at x = 5.28: shadow edge at y = 0.4*5.28/2.2 = 0.96.
+% (b) source from y = -0.5 to 0.5 at x = 0.  Umbra edge: top of source through top of obstacle,
+% y = 0.5 + (0.4 - 0.5)*5.28/2.2 = 0.26.  Penumbra edge: bottom of source through top of obstacle,
+% y = -0.5 + 0.9*5.28/2.2 = 1.66.  Symmetric below the axis.
+\begin{tikzpicture}
+\begin{scope}
+  \node[note,anchor=north west] at (-0.4,2.35) {(a) point source};
+  \fill[cGrey!55] (5.28,-0.96) rectangle (5.46,0.96);
+  \draw[outline] (5.28,-1.9) -- (5.28,1.9);
+  \draw[ray=0.3] (0,0) -- (5.28,0.96);
+  \draw[ray=0.3] (0,0) -- (5.28,-0.96);
+  \draw[ray=0.6] (0,0) -- (5.28,1.6);
+  \draw[ray=0.6] (0,0) -- (5.28,-1.6);
+  \fill[cSteel!70] (2.15,-0.4) rectangle (2.25,0.4);
+  \node[dot,cAmber,minimum size=6pt] at (0,0) {};
+  \node[anchor=east] at (-0.1,0) {$S$};
+  \node[anchor=north] at (2.2,-0.45) {obstacle};
+  \node[anchor=north west,align=left,small label] at (5.58,0.5) {sharp\\shadow};
+  \node[anchor=south] at (5.28,1.9) {screen};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+  \node[note,anchor=north west] at (-0.4,2.35) {(b) extended source};
+  \fill[cGrey!25] (5.28,0.26) rectangle (5.46,1.66);
+  \fill[cGrey!25] (5.28,-1.66) rectangle (5.46,-0.26);
+  \fill[cGrey!75] (5.28,-0.26) rectangle (5.46,0.26);
+  \draw[outline] (5.28,-1.9) -- (5.28,1.9);
+  \draw[ray=0.25] (0,0.5) -- (5.28,0.26);
+  \draw[ray=0.25] (0,-0.5) -- (5.28,-0.26);
+  \draw[ray=0.25,cAcc!60] (0,-0.5) -- (5.28,1.66);
+  \draw[ray=0.25,cAcc!60] (0,0.5) -- (5.28,-1.66);
+  \fill[cSteel!70] (2.15,-0.4) rectangle (2.25,0.4);
+  \fill[cAmber!55] (-0.08,-0.5) rectangle (0.08,0.5);
+  \draw[thin line,cAmber!80!cInk] (-0.08,-0.5) rectangle (0.08,0.5);
+  \node[anchor=south] at (0,0.55) {lamp};
+  \node[anchor=north] at (2.2,-0.45) {obstacle};
+  \draw[leader] (5.46,0) -- (5.78,0) node[anchor=west,small label] {umbra};
+  \draw[leader] (5.46,1.0) -- (5.78,1.0) node[anchor=west,small label] {penumbra};
+  \draw[leader] (5.46,-1.0) -- (5.78,-1.0) node[anchor=west,small label] {penumbra};
+  \node[anchor=south] at (5.28,1.9) {screen};
+\end{scope}
+\end{tikzpicture}

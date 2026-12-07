@@ -1,0 +1,33 @@
+% intf_phasor: adding two coherent waves (Vol V Ch 4, fig:intf-phasor)
+% (a) phasors E01 (length 1.6) and E02 (length 1.0) at angle phi = 60 deg, added tip to tail;
+%     the cosine rule gives E0^2 = E01^2 + E02^2 + 2 E01 E02 cos phi (resultant 2.27).
+% (b) I(phi) = I1 + I2 + 2 sqrt(I1 I2) cos phi over two cycles:
+%     equal intensities I1 = I2 = I0 (teal): from 4 I0 down to 0;
+%     I1 = 4 I0, I2 = I0 (steel, dashed): from 9 I0 down to I0.  Dotted: the averages 2 I0 and 5 I0.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[yshift=0.3cm]
+    \draw[vector,cPrim] (0,0) -- (2.0,0) node[midway,anchor=north] {$E_{01}$};
+    \draw[vector,cTeal] (2.0,0) -- ++(60:1.3) node[anchor=south,inner sep=2pt] {$E_{02}$};
+    \draw[vector,cInk] (0,0) -- ($(2.0,0)+(60:1.3)$) node[midway,anchor=south east] {$E_0$};
+    \draw[guide] (2.0,0) -- (3.0,0);
+    \draw[angle arc] (2.5,0) arc[start angle=0,end angle=60,radius=0.5];
+    \node at ($(2.0,0)+(28:0.75)$) {$\phi$};
+    \node[anchor=north] at (1.4,-1.05) {(a) phasors};
+  \end{scope}
+  \begin{scope}[xshift=4.3cm,yshift=-0.75cm]
+  \begin{axis}[bookplot, width=8.0cm, height=3.4cm, scale only axis,
+      xmin=0, xmax=760, ymin=0, ymax=12.4, domain=0:720, samples=150,
+      xlabel={$\phi$}, xlabel style={at={(axis description cs:1,0)},anchor=west},
+      ylabel={$\Inten/\Inten_0$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+      xtick={0,180,360,540,720}, xticklabels={$0$,$\pi$,$2\pi$,$3\pi$,$4\pi$},
+      ytick={0,1,2,4,9}]
+    \addplot[cTeal] {2+2*cos(x)};
+    \addplot[cSteel,dash pattern=on 4pt off 2pt] {5+4*cos(x)};
+    \addplot[thin line,cGrey,dash pattern=on 1pt off 1.5pt] {2};
+    \addplot[thin line,cGrey,dash pattern=on 1pt off 1.5pt] {5};
+    \draw[curve,cTeal] (axis cs:30,11.3) -- (axis cs:90,11.3) node[anchor=west,text=cTeal,font=\footnotesize] {$\Inten_1=\Inten_2=\Inten_0$};
+    \draw[curve,cSteel,dash pattern=on 4pt off 2pt] (axis cs:400,11.3) -- (axis cs:460,11.3) node[anchor=west,text=cSteel,font=\footnotesize] {$\Inten_1=4\Inten_0,\ \Inten_2=\Inten_0$};
+  \end{axis}
+  \node[anchor=north] at (4.0,-0.75) {(b) intensity against phase difference};
+  \end{scope}
+\end{tikzpicture}

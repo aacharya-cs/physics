@@ -1,0 +1,17 @@
+% intf_film_colours: reflected intensity of a soap film against thickness (Vol V Ch 4, fig:intf-film-colours)
+% Two-beam model at normal incidence, n = 1.33 film in air: the top reflection gains a phase pi,
+% so I_R ~ 1 - cos(4 pi n t / lambda) = 2 sin^2(2 pi n t / lambda) (plotted normalised to 1).
+% Wavelengths 450, 550, 650 nm in blue, green, red (the colours of the light: a documented exception).
+% Every colour is dark as t -> 0: the black film just before a bubble bursts.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=11cm, height=2.8cm, scale only axis,
+    xmin=0, xmax=830, ymin=0, ymax=1.3, domain=0:800, samples=300,
+    xlabel={film thickness $t$ (nm)}, xlabel style={at={(axis description cs:0.5,-0.2)},anchor=north},
+    ylabel={$\Inten_R$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+    xtick={0,100,200,300,400,500,600,700,800}, ytick=\empty]
+  \addplot[thin line,cPrim] {sin(360*1.33*x/450)^2};
+  \addplot[thin line,cFor] {sin(360*1.33*x/550)^2};
+  \addplot[thin line,cCrim] {sin(360*1.33*x/650)^2};
+  \node[anchor=south west,font=\footnotesize,align=left] at (axis cs:25,1.12) {black film at $t\to0$};
+\end{axis}
+\end{tikzpicture}

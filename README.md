@@ -7,16 +7,19 @@ A LaTeX physics textbook for JEE and NEET preparation, published as one PDF in v
   Newton's laws, energy and collisions, rotation and rolling, to gravitation and Kepler's laws.
 - **Volume II, Properties of Matter and Thermal Physics**: solids, fluids, thermal properties,
   thermodynamics and kinetic theory (5 chapters, three parts).
-- **Volume III, Nuclei and Radioactivity**: the nucleus, radioactive decay, the decay law, nuclear
-  reactions and applications (5 chapters, two parts), with a glossary.
+- **Volume III, Oscillations and Waves**: simple harmonic motion and the systems that execute it;
+  damped, forced and resonant oscillations; travelling waves, their speed, superposition and standing
+  waves, beats and the Doppler effect (7 chapters, two parts).
 - **Volume IV, Electricity and Magnetism**: charge, field, Gauss's law, potential, capacitors;
   current and circuits; the magnetic force, fields of currents, magnetism in matter; induction,
   alternating current and electromagnetic waves (13 chapters, four parts).
-- **Volume V, Oscillations and Waves**: simple harmonic motion and the systems that execute it;
-  damped, forced and resonant oscillations; travelling waves, their speed, superposition and standing
-  waves, beats and the Doppler effect (7 chapters, two parts).
+- **Volume V, Optics**: reflection and mirrors, refraction and lenses, prisms and optical instruments;
+  wavefronts and interference, diffraction and polarisation (5 chapters, two parts).
+- **Volume VI, Modern Physics**: the dual nature of radiation and matter, atoms; the nucleus,
+  radioactive decay and its law, nuclear reactions and applications; semiconductor electronics
+  (8 chapters, four parts), with a glossary.
 
-Chapter numbers restart in each volume. All 542 figures are drawn natively in TikZ/PGFPlots; every
+Volumes I-III are the Class 11 course, IV-VI Class 12. Chapter numbers restart in each volume. All 727 figures are drawn natively in TikZ/PGFPlots; every
 chapter ends with exam-style Problem Types (single-correct MCQs with the method and the trap).
 
 **Read online:** https://aacharya-cs.github.io/physics/Physics.pdf (opens in the browser)<br>
@@ -51,7 +54,7 @@ main.tex                  document skeleton: \input's the preamble and every cha
 preamble.tex              packages, page layout, box environments, macros
 chapters/frontmatter.tex  title page, how to use the book, contents
 chapters/foundations.tex  the mathematical toolkit (numbered F)
-chapters/volN/            volume.tex (divider), opening.tex (Vols II-V), chNN-*.tex one per chapter;
+chapters/volN/            volume.tex (divider), opening.tex (Vols II-VI), chNN-*.tex one per chapter;
                           a Part divider sits at the top of its first chapter
 figures/                  bookstyle.tex (shared palette and styles), preview.tex (make fig F=name),
                           foundations/ vol1/ vol2/ vol3/: one .tex per figure; cached in figures-cache/

@@ -1,0 +1,22 @@
+% semi_ni_T: intrinsic carrier density against temperature (Vol VI Ch 8, fig:semi-ni-T).
+% Computed from n_i = n_i(300 K) (T/300)^{3/2} exp[-(E_g/2k_B)(1/T - 1/300)], the form
+% quoted (without proof) in the text, with k_B = 8.617e-5 eV/K and
+%   Si: n_i(300 K) = 1.5e16 m^-3, E_g = 1.12 eV;   Ge: n_i(300 K) = 2.4e19 m^-3, E_g = 0.67 eV
+% (E_g taken as constant).  Copper's free-electron density 8.5e28 m^-3, independent of T,
+% for comparison.  Log scale: Si rises about 350-fold from 300 K to 400 K.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.6cm, height=6.0cm, ymode=log,
+    xmin=250, xmax=500, ymin=1e12, ymax=1e31,
+    xtick={300,400}, ytick={1e15,1e20,1e25,1e30},
+    xlabel={$T$ (K)}, ylabel={$n$ ($\mathrm{m^{-3}}$)},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,inner sep=2pt}]
+  \addplot[cPrim,domain=250:500,samples=100] {1.5e16*(x/300)^1.5*exp(-1.12/(2*8.617e-5)*(1/x-1/300))};
+  \addplot[cTeal,domain=250:500,samples=100] {2.4e19*(x/300)^1.5*exp(-0.67/(2*8.617e-5)*(1/x-1/300))};
+  \addplot[cInk,thin line,dash pattern=on 4pt off 2pt,domain=250:500,samples=2] {8.5e28};
+  \node[cPrim,anchor=west] at (axis cs:410,1e16) {silicon};
+  \node[cTeal,anchor=west] at (axis cs:330,3e21) {germanium};
+  \node[anchor=south] at (axis cs:375,1.2e29) {copper (free electrons)};
+  \draw[guide] (axis cs:300,1e12) -- (axis cs:300,1.5e16);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% intf_energy: interference moves energy, it does not destroy it (Vol V Ch 4, fig:intf-energy)
+% Equal coherent beams: I = 4 I0 cos^2(pi y/beta) (teal); two incoherent beams give the uniform 2 I0
+% (plum dashed).  Over each fringe the average of cos^2 is 1/2, so the shaded area under the curve
+% equals the area under the dashed line: what is missing at the dark fringes is found at the bright ones.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9cm, height=2.8cm, scale only axis,
+    xmin=-2.15, xmax=2.3, ymin=0, ymax=4.6, domain=-2:2, samples=240,
+    axis x line=bottom, axis y line=left,
+    xlabel={$y$}, xlabel style={at={(axis description cs:1,0)},anchor=west},
+    xtick={-2,-1,0,1,2}, xticklabels={$-2\beta$,$-\beta$,$0$,$\beta$,$2\beta$},
+    ytick={2,4}, yticklabels={$2\Inten_0$,$4\Inten_0$}]
+  \addplot[draw=none,fill=cTeal!15] {4*cos(180*x)^2} \closedcycle;
+  \addplot[cTeal] {4*cos(180*x)^2};
+  \addplot[thin line,cPlum,dash pattern=on 4pt off 2pt] {2};
+  \node[anchor=west,font=\footnotesize,text=cPlum] at (axis cs:2.0,2) {incoherent};
+  \node[anchor=south,font=\footnotesize,text=cTeal] at (axis cs:1.0,4.05) {coherent};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+% intf_ydse_setup: Young's double-slit experiment (Vol V Ch 4, fig:intf-ydse-setup)
+% Source slit S at (0,0); double slit S1, S2 at x = 2.5, y = +-0.6 (d = 1.2); screen at x = 8.0
+% (D = 5.5).  Crests drawn 0.24 cm apart (lambda = 0.24, so d = 5 lambda: grossly exaggerated;
+% in a real experiment d is about a thousand wavelengths).  The brightness on the screen is
+% computed exactly from the path difference: I ~ cos^2(pi dx / lambda),
+% dx = sqrt((y+0.6)^2 + 5.5^2) - sqrt((y-0.6)^2 + 5.5^2); bright fringes at sin(theta) = 0.2 m.
+% The curve beside the screen is the same intensity, plotted sideways.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \clip (0,-1.0) rectangle (2.5,1.0);
+    \foreach \r in {0.24,0.48,...,2.6} \draw[wavefront] (0,0) circle[radius=\r];
+  \end{scope}
+  \begin{scope}
+    \clip (2.5,-2.6) rectangle (8.0,2.6);
+    \foreach \r in {0.24,0.48,...,6.0}{
+      \draw[hair line,cPrim!45] (2.5,0.6) circle[radius=\r];
+      \draw[hair line,cTeal!55] (2.5,-0.6) circle[radius=\r];}
+  \end{scope}
+  % barriers
+  \fill[cRock] (-0.08,-1.2) rectangle (0.08,-0.06);  \fill[cRock] (-0.08,0.06) rectangle (0.08,1.2);
+  \fill[cRock] (2.42,-2.6) rectangle (2.58,-0.66);   \fill[cRock] (2.42,-0.54) rectangle (2.58,0.54);
+  \fill[cRock] (2.42,0.66) rectangle (2.58,2.6);
+  % screen with computed fringes
+  \foreach \y in {-2.60,-2.58,...,2.58}{
+    \pgfmathsetmacro{\dx}{sqrt((\y+0.61)^2+30.25)-sqrt((\y-0.59)^2+30.25)}
+    \pgfmathsetmacro{\op}{cos(180*\dx/0.24)^2}
+    \fill[cAcc,opacity=\op] (8.0,\y) rectangle (8.3,\y+0.02);}
+  \draw[outline] (8.0,-2.6) rectangle (8.3,2.6);
+  \draw[curve,cTeal,domain=-2.6:2.6,samples=200] plot ({8.5+0.8*cos(180*(sqrt((\x+0.6)^2+30.25)-sqrt((\x-0.6)^2+30.25))/0.24)^2},\x);
+  \draw[thin line] (8.5,-2.6) -- (8.5,2.6);
+  \node[anchor=north,font=\footnotesize,align=center] at (8.9,-2.65) {intensity};
+  % labels
+  \node[anchor=north] at (0,-1.25) {$S$};
+  \node[anchor=east,fill=white,inner sep=1pt] at (2.38,0.95) {$S_1$};
+  \node[anchor=east,fill=white,inner sep=1pt] at (2.38,-0.95) {$S_2$};
+  \draw[dim] (2.85,-0.6) -- (2.85,0.6) node[midway,anchor=west,fill=white,inner sep=1pt,text=cSteel] {$d$};
+  \draw[dim] (2.5,-3.0) -- (8.0,-3.0) node[midway,anchor=north,text=cSteel] {$D$};
+  \node[anchor=south,font=\footnotesize] at (8.15,2.65) {screen};
+  \node[anchor=west,font=\footnotesize] at (9.4,0) {central bright fringe};
+  \draw[leader] (9.4,0) -- (9.3,0);
+\end{tikzpicture}

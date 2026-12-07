@@ -1,0 +1,23 @@
+% dual_iv_frequency: photocurrent against collector potential at three frequencies
+% (Vol VI Ch 1, fig:dual-iv-frequency).
+% Same schematic model as dual_iv_intensity: I = I_s g(V), g = 1 - exp(-((V+V0)/w)^2)
+% for V > -V0, with one saturation current I_s = 2 (intensities adjusted to match) and
+% stopping potentials V0 = 0.5, 1.2, 1.9 (dots on the axis) for f1 < f2 < f3 (eV0 = hf - phi0 grows with f).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9cm, height=5.0cm,
+    xmin=-2.8, xmax=4.4, ymin=0, ymax=2.6,
+    axis x line=middle, axis y line=middle,
+    xlabel={collector potential $V$}, ylabel={photocurrent $I$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0.389,1)},anchor=south}]
+  \foreach \v/\c in {0.5/cPrim!45,1.2/cPrim!72,1.9/cPrim} {
+    \edef\temp{\noexpand\addplot[\c,domain=-2.6:4.0,samples=160]
+      {(x>-\v)*2*(1-exp(-((x+\v)/1.2)^2))};
+      \noexpand\node[dot,\c] at (axis cs:-\v,0) {};}\temp}
+  \node[anchor=south,font=\footnotesize] at (axis cs:2.8,2.05) {one saturation current};
+  \node[text=cPrim,anchor=east] at (axis cs:-1.0,1.0) {$f_3$};
+  \node[text=cPrim!72,anchor=east] at (axis cs:-0.28,1.0) {$f_2$};
+  \node[text=cPrim!45,anchor=west] at (axis cs:0.6,0.9) {$f_1$};
+  \draw[leader] (axis cs:-1.9,-0.05) -- (axis cs:-2.3,-0.3) node[anchor=north,font=\footnotesize] {stopping potentials};
+\end{axis}
+\end{tikzpicture}

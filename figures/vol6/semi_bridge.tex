@@ -1,0 +1,24 @@
+% semi_bridge: the bridge rectifier (Vol VI Ch 8, fig:semi-bridge).
+% Four diodes in a diamond; the AC is applied across the top and bottom corners, the
+% load R_L across the left and right corners (drawn inside the diamond, so no wires
+% cross).  Cathodes of D1 and D2 meet at the right corner (+ output); anodes of D3 and
+% D4 at the left corner.  Top positive: D1, R_L (right to left), D4 conduct.
+% Bottom positive: D2, R_L (right to left), D3 conduct.  The load current has one
+% direction in both halves.
+\begin{tikzpicture}
+  \coordinate (L) at (0,0); \coordinate (R) at (4,0);
+  \coordinate (Tp) at (2,1.7); \coordinate (Bt) at (2,-1.7);
+  \draw[circuit] (Tp) to[D] (R);
+  \draw[circuit] (Bt) to[D] (R);
+  \draw[circuit] (L) to[D] (Tp);
+  \draw[circuit] (L) to[D] (Bt);
+  \node at (3.45,1.2) {$D_1$}; \node at (3.45,-1.2) {$D_2$};
+  \node at (0.55,1.2) {$D_3$}; \node at (0.55,-1.2) {$D_4$};
+  \draw[circuit] (L) -- (1.0,0) to[R,l=$R_L$] (3.0,0) -- (R);
+  \draw[circuit] (Tp) -- (2,2.3) -- (-1.4,2.3) to[sV,l_=$v_s$] (-1.4,-2.3) -- (2,-2.3) -- (Bt);
+  \foreach \p in {L,R,Tp,Bt}{\node[dot] at (\p) {};}
+  \node[anchor=west] at (4.05,0) {$+$};
+  \node[anchor=east] at (-0.05,0) {$-$};
+  \draw[current arrow] (3.75,0) -- (3.15,0);
+  \node[cPrim,anchor=north] at (3.45,-0.05) {$i$};
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+% dual_dg_apparatus: the Davisson-Germer experiment (Vol VI Ch 1, fig:dual-dg-apparatus)
+% Electron gun: filament heated by a low-voltage battery (thermionic emission), electrons
+% accelerated by the potential difference V to the anode plate and out through its hole
+% as a narrow beam, which strikes a nickel crystal at normal incidence. The detector moves
+% on a circular scale; theta is measured from the incident-beam line (the outward normal),
+% so the electron beam is turned through 180 - theta. Drawn with theta = 50 degrees.
+% Battery: long (positive) plate towards the anode, filament negative.
+% Electron beam primary (electrons, book legend); circuit in circuitikz, ink.
+\begin{tikzpicture}
+  % crystal
+  \draw[conductor] (-1.0,-0.45) rectangle (1.0,0);
+  \node[anchor=north] at (0,-0.5) {nickel crystal};
+  % circular scale
+  \draw[guide] (-80:0) ++(100:2.7) arc[start angle=100,end angle=10,radius=2.7];
+  \draw[guide] (0,0) -- (0,3.4);
+  % gun
+  \draw[outline,fill=cMoon!50] (-0.45,3.1) rectangle (0.45,4.6);
+  \draw[curve,cInk] (-0.45,3.1) -- (-0.1,3.1) (0.1,3.1) -- (0.45,3.1);
+  \draw[thin line,cInk] (-0.25,4.25) -- (-0.15,4.4) -- (-0.05,4.25) -- (0.05,4.4) -- (0.15,4.25) -- (0.25,4.4);
+  \node[anchor=west,font=\footnotesize] at (0.5,4.4) {heated filament};
+  \node[anchor=west,font=\footnotesize] at (0.5,3.15) {anode with hole};
+  % beam
+  \draw[vector,cPrim] (0,3.05) -- (0,0.05);
+  \node[anchor=east,text=cPrim,font=\footnotesize,align=right] at (-0.08,1.9) {electron\\beam};
+  % accelerating supply
+  \draw[circuit] (-0.45,3.1) -- (-1.6,3.1) to[battery1,l_=$V$] (-1.6,4.9) -- (-0.25,4.9) -- (-0.25,4.4);
+  % detector at theta = 50 deg from the vertical (polar angle 40 deg)
+  \draw[vector,cPrim] (40:0.1) -- (40:2.35);
+  \begin{scope}[shift={(40:2.7)},rotate=40]
+    \draw[outline,fill=cMoon] (-0.3,-0.28) rectangle (0.45,0.28);
+  \end{scope}
+  \node[anchor=west,font=\footnotesize] at ($(40:2.7)+(0.45,0.15)$) {movable detector};
+  \draw[angle arc] (90:1.1) arc[start angle=90,end angle=40,radius=1.1];
+  \node at (65:1.4) {$\theta$};
+  \node[anchor=west,font=\footnotesize,text=cGrey] at (10:2.75) {circular scale};
+\end{tikzpicture}

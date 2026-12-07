@@ -1,0 +1,32 @@
+% intf_ar_coating: an anti-reflection coating (Vol V Ch 4, fig:intf-ar-coating)
+% Coating n_c = 1.38 (MgF2) on glass n_g = 1.5; drawn thickness 0.9 cm, i = 35 deg (oblique only to
+% separate the rays; the design is for normal incidence).  sin r = 0.5736/1.38 = 0.4156, tan r = 0.457:
+% A = (0,0), B = (0.411,-0.9), C = (0.823,0).  Both reflections are at a denser medium (phase pi each),
+% so only the extra path 2 n_c t matters: 2 n_c t = lambda/2 puts the reflected waves in antiphase.
+% Right: the two reflected waves (amplitudes 0.16 and 0.04 of the incident, relative heights 1 : 0.6
+% drawn for visibility) and their small sum.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[glass,draw=none] (-1.8,-2.0) rectangle (3.2,-0.9);
+  \fill[dielectric,draw=none] (-1.8,-0.9) rectangle (3.2,0);
+  \draw[thin line,cInk] (-1.8,0) -- (3.2,0) (-1.8,-0.9) -- (3.2,-0.9);
+  \coordinate (A) at (0,0); \coordinate (B) at (0.411,-0.9); \coordinate (C) at (0.823,0);
+  \draw[ray] (-1.2,1.714) -- (A);
+  \draw[ray=0.6] (A) -- (0.84,1.2) node[anchor=south,inner sep=1pt] {1};
+  \draw[construction,cAcc] (A) -- (B) -- (C);
+  \draw[ray=0.6] (C) -- (1.663,1.2) node[anchor=south,inner sep=1pt] {2};
+  \draw[ray=0.6,cAcc!45] (B) -- (0.83,-1.92);
+  \node[anchor=west,font=\footnotesize] at (1.0,-0.45) {coating, $n_c=1.38$};
+  \node[anchor=west,font=\footnotesize] at (1.0,-1.45) {glass, $n_g=1.5$};
+  \node[anchor=east,font=\footnotesize,align=right] at (-0.3,0.17) {phase change $\pi$};
+  \node[anchor=east,font=\footnotesize,align=right] at (0.3,-1.15) {phase change $\pi$};
+  \draw[dim] (-1.55,-0.9) -- (-1.55,0) node[midway,anchor=west,text=cSteel] {$t$};
+  % the two reflected waves
+  \begin{scope}[xshift=4.4cm]
+    \draw[thin line,cAcc,domain=0:3,samples=100] plot (\x,{1.2+0.35*sin(240*\x)});
+    \draw[thin line,cAcc,domain=0:3,samples=100] plot (\x,{0.35-0.21*sin(240*\x)});
+    \draw[curve,cTeal,domain=0:3,samples=100] plot (\x,{-0.6+0.14*sin(240*\x)});
+    \node[anchor=west,font=\footnotesize] at (3.1,1.2) {ray 1};
+    \node[anchor=west,font=\footnotesize] at (3.1,0.35) {ray 2};
+    \node[anchor=west,font=\footnotesize] at (3.1,-0.6) {sum};
+  \end{scope}
+\end{tikzpicture}

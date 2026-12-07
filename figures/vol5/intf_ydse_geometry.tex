@@ -1,0 +1,38 @@
+% intf_ydse_geometry: the path difference in Young's experiment (Vol V Ch 4, fig:intf-ydse-geometry)
+% S1 = (0,0.9), S2 = (0,-0.9) (d = 1.8, much exaggerated), O = (0,0); screen x = 7 (D = 7);
+% P = (7,2.2) at height y above the centre C of the screen.
+% N is the foot of the perpendicular from S1 onto S2P: u = (7,3.1)/7.6557 = (0.9143,0.4049),
+% N = S2 + (1.8 x 0.4049) u = (0.666,-0.605).  S2N = S2P - S1P approximately (exactly when P is
+% very far away), and S2N = d sin(theta') with theta' = 23.9 deg here; the line OP makes 17.4 deg.
+% For D >> d the lines S1P, OP, S2P are parallel and both angles become theta.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[cRock] (-0.16,-1.9) rectangle (0,-0.98); \fill[cRock] (-0.16,-0.82) rectangle (0,0.82);
+  \fill[cRock] (-0.16,0.98) rectangle (0,1.9);
+  \draw[outline] (7,-1.0) -- (7,2.9);
+  \coordinate (S1) at (0,0.9); \coordinate (S2) at (0,-0.9); \coordinate (O) at (0,0);
+  \coordinate (P) at (7,2.2); \coordinate (N) at (0.666,-0.605); \coordinate (C) at (7,0);
+  \draw[guide] (O) -- (C);
+  \draw[guide] (O) -- (P);
+  \draw[construction,cAcc] (S1) -- (P);
+  \draw[construction,cAcc] (S2) -- (P);
+  \draw[thin line,cSteel] (S1) -- (N);
+  \draw[right angle] (N) -- ++(24:0.16) -- ++(114:0.16) -- ++(204:0.16);
+  \draw[construction,cCrim] (S2) -- (N);
+  \node[anchor=north west,text=cCrim,inner sep=1pt] at ($(S2)!0.5!(N)+(0.02,-0.04)$) {$\Delta x$};
+  \draw[angle arc] (0.9,0) arc[start angle=0,end angle=17.4,radius=0.9];
+  \node at (8.7:1.18) {$\theta$};
+  \draw[angle arc] ($(S1)+(0,-0.55)$) arc[start angle=-90,end angle=-66.1,radius=0.55];
+  \node[font=\small] at ($(S1)+(-78:0.8)$) {$\theta$};
+  \node[dot,cInk] at (P) {};
+  \node[anchor=south west,inner sep=1pt] at ($(P)+(0.05,0.05)$) {$P$};
+  \node[anchor=north west,inner sep=1pt] at ($(C)+(0.05,-0.05)$) {$C$};
+  \node[anchor=east] at (-0.2,0.9) {$S_1$};
+  \node[anchor=east] at (-0.2,-0.9) {$S_2$};
+  \node[anchor=east] at (-0.2,0) {$O$};
+  \draw[dim] (7.6,0) -- (7.6,2.2) node[midway,anchor=west,text=cSteel] {$y$};
+  \draw[dimtick] (7.05,2.2) -- (7.7,2.2); \draw[dimtick] (7.05,0) -- (7.7,0);
+  \draw[dim] (0,-1.45) -- (7,-1.45) node[midway,anchor=north,text=cSteel] {$D$};
+  \draw[dim] (-1.0,-0.9) -- (-1.0,0.9) node[midway,anchor=east,text=cSteel] {$d$};
+  \node[anchor=south,text=cAcc,font=\small] at ($(S1)!0.55!(P)+(0,0.05)$) {$S_1P$};
+  \node[anchor=north,text=cAcc,font=\small] at ($(S2)!0.6!(P)+(0.15,-0.05)$) {$S_2P$};
+\end{tikzpicture}

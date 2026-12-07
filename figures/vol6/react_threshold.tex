@@ -1,0 +1,42 @@
+% react_threshold: the threshold collision seen in the laboratory and in the CM frame (Vol VI Ch 6, fig:react-threshold)
+% 14N(alpha,p)17O at threshold.  Masses 4.003 and 14.003 u, so the CM moves at
+%   v_cm = v_a m_a/(m_a + m_X) = 0.222 v_a.
+% Arrow lengths (velocity, forest): v_a = 1.8 cm; v_cm = 0.40 cm; in the CM frame the
+% alpha moves at v_a - v_cm = 1.40 cm and the nitrogen at v_cm = 0.40 cm the other way
+% (equal and opposite momenta: 4.003 x 1.40 = 14.003 x 0.40).
+% After the reaction at threshold the products are at rest in the CM frame, so in the
+% laboratory they move together at v_cm.  Alpha plum (book legend), nitrogen and oxygen
+% cMoon discs, proton the shared `proton' style.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    alpha/.style={circle,draw=cPlum,fill=cPlum!35,thin line,minimum size=4.2mm,inner sep=0pt},
+    heavy/.style={circle,draw=cSteel,fill=cMoon,thin line,minimum size=8mm,inner sep=0pt},
+    prot/.style={circle,proton,minimum size=3mm,inner sep=0pt}]
+  % column titles
+  \node at (2.0,3.55) {before};
+  \node at (8.2,3.55) {after, at threshold};
+  % row titles
+  \node[anchor=east,align=right] at (-0.4,2.5) {laboratory\\frame};
+  \node[anchor=east,align=right] at (-0.4,0.4) {CM\\frame};
+  \draw[guide] (-2.0,1.45) -- (11.0,1.45);
+  \draw[guide] (5.6,-0.4) -- (5.6,3.3);
+  % ---- lab, before
+  \node[alpha] (a1) at (0.3,2.5) {};
+  \draw[velocity] (a1.east) -- ++(1.8,0) node[anchor=south,midway] {$v_a$};
+  \node[heavy] at (3.6,2.5) {\small N};
+  \node[anchor=north] at (3.6,2.05) {at rest};
+  % ---- lab, after
+  \node[heavy] (o1) at (7.6,2.5) {\small O};
+  \node[prot] (p1) at (8.35,2.5) {};
+  \draw[velocity] (p1.east) -- ++(0.40,0) node[anchor=west] {$v_{\text{cm}}$};
+  \node[anchor=north,align=center] at (8.0,2.05) {move off together};
+  % ---- CM, before
+  \node[alpha] (a2) at (0.3,0.4) {};
+  \draw[velocity] (a2.east) -- ++(1.40,0) node[anchor=south,midway] {$v_a-v_{\text{cm}}$};
+  \node[heavy] (n2) at (3.6,0.4) {\small N};
+  \draw[velocity] (n2.west) -- ++(-0.40,0) node[anchor=south east] {$v_{\text{cm}}$};
+  \node[anchor=north] at (2.0,-0.05) {equal and opposite momenta};
+  % ---- CM, after
+  \node[heavy] at (7.6,0.4) {\small O};
+  \node[prot] at (8.35,0.4) {};
+  \node[anchor=north,align=center] at (8.0,-0.05) {both at rest: all of $K'$ became rest energy};
+\end{tikzpicture}

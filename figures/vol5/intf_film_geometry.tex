@@ -1,0 +1,36 @@
+% intf_film_geometry: the two reflected rays from a thin film (Vol V Ch 4, fig:intf-film-geometry)
+% Film thickness t = 1.4 cm (drawn), n = 1.33, in air; i = 45 deg so sin r = 0.7071/1.33, r = 32.1 deg,
+% tan r = 0.628.  A = (0,0), B = (0.879,-1.4), C = (1.758,0).  Ray 1 reflects at A; ray 2 refracts at
+% A, reflects at B, leaves at C.  CN is perpendicular to ray 1 (a wavefront of the reflected light):
+% N = A + (AC . u) u, u = (0.7071,0.7071), N = (0.879,0.879).  Beyond N and C the two rays travel
+% equal distances, so the path difference is n(AB + BC) - AN = 2 n t / cos r - 2 t tan r sin i
+% = 2 n t cos r  (3.141 - 0.888 = 2.253 = 2 x 1.33 x 1.4 x 0.847 / 1.4 per unit t: checked).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[glass,draw=none] (-2.0,-1.4) rectangle (3.8,0);
+  \draw[glass,fill=none] (-2.0,0) -- (3.8,0) (-2.0,-1.4) -- (3.8,-1.4);
+  \coordinate (A) at (0,0); \coordinate (B) at (0.879,-1.4); \coordinate (C) at (1.758,0);
+  \coordinate (N) at (0.879,0.879);
+  \draw[guide] (0,-0.9) -- (0,1.5); \draw[guide] (0.879,-1.4) -- (0.879,-0.4);
+  \draw[guide] (1.758,-0.6) -- (1.758,1.2);
+  \draw[ray] (-1.5,1.5) -- (A);
+  \draw[ray=0.55] (A) -- (2.2,2.2) node[anchor=south west,inner sep=1pt] {1};
+  \draw[ray] (A) -- (B); \draw[ray] (B) -- (C);
+  \draw[ray=0.7] (C) -- (3.2,1.442) node[anchor=south west,inner sep=1pt] {2};
+  \draw[ray=0.6,cAcc!45] (B) -- (1.75,-2.27);
+  \draw[wavefront,dash pattern=on 3pt off 2pt] (N) -- (C);
+  \draw[right angle] (N) -- ++(-45:0.16) -- ++(-135:0.16) -- ++(135:0.16);
+  % angles
+  \draw[angle arc] (0,0.65) arc[start angle=90,end angle=135,radius=0.65];
+  \node at (112.5:0.88) {$i$};
+  \draw[angle arc] (0,-0.65) arc[start angle=-90,end angle=-57.9,radius=0.65];
+  \node at (-74:0.9) {$r$};
+  % labels
+  \node[anchor=north east,fill=white,inner sep=1pt] at (-0.05,-0.05) {$A$};
+  \node[anchor=north,inner sep=2pt] at ($(B)+(0,-0.03)$) {$B$};
+  \node[anchor=north west,inner sep=1pt] at ($(C)+(0.05,-0.05)$) {$C$};
+  \node[anchor=south east,inner sep=1pt] at ($(N)+(-0.03,0.03)$) {$N$};
+  \draw[dim] (-1.4,-1.4) -- (-1.4,0) node[midway,anchor=east,text=cSteel] {$t$};
+  \node[anchor=west,font=\footnotesize] at (2.35,-0.7) {film, index $n$};
+  \node[anchor=west,font=\footnotesize] at (2.35,0.35) {air};
+  \node[anchor=west,font=\footnotesize] at (2.35,-1.75) {air};
+\end{tikzpicture}

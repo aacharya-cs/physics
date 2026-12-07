@@ -1,0 +1,30 @@
+% diff_phasor: adding the wavelets from a slit with phasors (Vol V Ch 5, fig:diff-phasor)
+% The slit is cut into 12 strips; each contributes a phasor of length L/12 (L = 2.6 cm is the
+% amplitude E_0 at theta = 0), and each is turned by phi/12 from the last, where
+% phi = 2 pi a sin(theta)/lambda is the phase difference between the edges.  The chain bends into an
+% arc of length L subtending the angle phi, radius R = L/phi; the resultant is the chord
+% 2R sin(phi/2) = L sin(phi/2)/(phi/2).
+% (a) phi = 0: chord L.  (b) phi = pi: chord 2L/pi = 0.64 L.  (c) phi = 2 pi: closed circle, chord 0
+% (first minimum).  (d) phi = 3 pi: one and a half turns, chord 2L/(3 pi) = 0.21 L (near the first
+% secondary maximum).
+\begin{tikzpicture}
+  \def\L{2.6}
+  \foreach \ph/\xs/\lab/\res in {0.0001/0/{(a) $\phi=0$}/{$E_0$},
+                                 180/3.6/{(b) $\phi=\pi$}/{$\tfrac{2}{\pi}E_0$},
+                                 360/7.0/{(c) $\phi=2\pi$}/{zero},
+                                 540/10.3/{(d) $\phi=3\pi$}/{$\tfrac{2}{3\pi}E_0$}}{
+  \begin{scope}[xshift=\xs cm]
+    \coordinate (P0) at (0,0);
+    \foreach \k in {1,...,12}{
+      \pgfmathsetmacro{\ang}{(\k-0.5)*\ph/12}
+      \draw[-smallhead,thin line,cTeal] (P0) -- ++(\ang:{\L/12}) coordinate (P0);
+    }
+    \coordinate (End) at (P0);
+    \ifdim\ph pt>359pt \ifdim\ph pt<361pt \else
+      \draw[vector,cInk] (0,0) -- (End);\fi
+    \else \draw[vector,cInk] (0,0) -- (End);\fi
+    \node[point mass] at (0,0) {};
+    \node[anchor=north] at (1.1,-0.75) {\lab};
+    \node[anchor=north] at (1.1,-1.2) {resultant \res};
+  \end{scope}}
+\end{tikzpicture}

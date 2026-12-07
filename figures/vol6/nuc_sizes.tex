@@ -1,0 +1,20 @@
+% nuc_sizes: five nuclei to scale (Vol VI Ch 3, fig:nuc-sizes).
+% Radius R = R0 A^(1/3), R0 = 1.2 fm:  4He 1.90, 12C 2.75, 16O 3.02, 56Fe 4.59,
+% 238U 7.44 fm (python3).  Spheres drawn as discs with bottoms on one line, edges
+% 2.5 fm apart.  Scale: 1 fm = 2.6 mm, so the gold atom (radius 1.4e5 fm) would be
+% 2.8e5 x 2.6 mm = 730 m across on this scale.
+\begin{tikzpicture}[x=2.6mm,y=2.6mm]
+  \foreach \c/\r/\lab/\rr in {1.90/1.90/{\iso{4}{He}}/1.90, 9.05/2.75/{\iso{12}{C}}/2.75,
+      17.32/3.02/{\iso{16}{O}}/3.02, 27.43/4.59/{\iso{56}{Fe}}/4.59, 41.96/7.44/{\iso{238}{U}}/7.44}{
+    \draw[moon] (\c,\r) circle[radius=\r];
+    \node[anchor=north] at (\c,-0.5) {$\lab$};
+    \node[anchor=north,cSteel] at (\c,-2.6) {\rr\,fm};
+  }
+  % radius of uranium marked
+  \draw[dim] (41.96,7.44) -- (49.40,7.44);
+  \node[anchor=south,cSteel] at (45.68,7.6) {$R$};
+  \fill[cInk] (41.96,7.44) circle[radius=0.25];
+  % scale bar
+  \draw[dim] (0,12.5) -- node[anchor=south] {5\,fm} (5,12.5);
+  \node[anchor=west,align=left] at (7,13) {$A$ grows $60$ times from $\iso{4}{He}$ to $\iso{238}{U}$;\\ $R$ grows $3.9$ times};
+\end{tikzpicture}

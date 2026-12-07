@@ -1,0 +1,23 @@
+% atom_orbits: the first four Bohr orbits of hydrogen, to scale (Vol VI Ch 2, fig:atom-orbits)
+% r_n = n^2 a0 (2.3 mm per a0, so radii 2.3, 9.2, 20.7, 36.8 mm);  v_n = v_1/n, drawn as
+% forest arrows of length 12/n mm.  A photon (wavy, accent) is emitted in the jump n=3 -> n=2.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \n in {1,2,3,4}{
+    \draw[orbitpath] (0,0) circle[radius={2.3*\n*\n}];}
+  \pic[scale=4] at (0,0) {pos charge};
+  % electrons and velocity arrows (tangential, anticlockwise), placed at different angles
+  \foreach \n/\a in {1/90,2/60,3/30,4/115}{
+    \pgfmathsetmacro\rr{2.3*\n*\n}
+    \pgfmathsetmacro\ll{12/\n}
+    \draw[velocity] (\a:\rr) -- ++(\a+90:\ll);
+    \node[electron] at (\a:\rr) {};}
+  \foreach \n/\a in {2/-90,3/-90,4/-90}{
+    \node[anchor=north,inner sep=1pt,fill=white] at (\a:{2.3*\n*\n}) {$n=\n$};}
+  \node[anchor=north,inner sep=1pt] at (0,-2.6) {$n=1$};
+  % the jump 3 -> 2 and the photon
+  \draw[-smallhead,thin line,cInk] (-20:20.7) -- (-20:9.6);
+  \draw[photon,->] (-20:9.2) -- ++(-70:22);
+  \node[cAcc,anchor=west,align=left] at ($(-20:9.2)+(-70:22)+(1,1)$) {photon, $hf=E_3-E_2$};
+  \node[cFor,anchor=south east,align=right] at (-30,28) {speed $v_n\propto 1/n$};
+  \draw[dim] (0,0) -- (200:36.8) node[pos=0.62,anchor=south,sloped] {$r_4=16\,a_0$};
+\end{tikzpicture}

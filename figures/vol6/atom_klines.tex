@@ -1,0 +1,30 @@
+% atom_klines: how characteristic X-ray lines arise (Vol VI Ch 2, fig:atom-klines)
+% Energy levels (shells) of the inner electrons of a heavy atom, schematic (not to scale; in
+% molybdenum K is at about -20.0 keV, L about -2.6 keV, M about -0.4 keV).
+% (1) A fast electron from the cathode knocks a K-shell electron out of the atom, leaving a
+%     vacancy (open circle).  (2) An electron from L or M drops into it, emitting one photon:
+%     L -> K is K-alpha, M -> K is K-beta; the new vacancy in L is filled from M (L-alpha), and
+%     so on.  Photon energies equal the differences of the shell energies.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \def\yK{0}\def\yL{30}\def\yM{39}\def\yN{43}\def\yfree{48}
+  \foreach \y/\s in {\yK/K\ ($n=1$),\yL/L\ ($n=2$),\yM/M\ ($n=3$)}{
+    \draw[construction] (0,\y) -- (78,\y);
+    \node[anchor=west] at (78.5,\y) {\s};}
+  \draw[construction] (0,\yN) -- (78,\yN);
+  \node[anchor=west] at (78.5,\yN+0.3) {N};
+  \draw[thin line,dash pattern=on 3pt off 1.5pt] (0,\yfree) -- (78,\yfree);
+  \node[anchor=west] at (78.5,\yfree+0.6) {free (outside the atom)};
+  % step 1: incoming electron ejects a K electron
+  \draw[thin line,cPrim,-smallhead] (-14,12) -- (7,1.5);
+  \node[anchor=south,cPrim,align=center] at (-12,12.5) {fast electron\\from cathode};
+  \node[hole,minimum size=4.5pt] at (9,\yK) {};
+  \draw[thin line,cPrim,-smallhead] (10,1.5) -- (15,\yfree+5);
+  \node[anchor=west,cPrim,inner sep=1pt] at (15,\yfree+5) {K electron ejected};
+  \node[anchor=north,align=center] at (9,-1.5) {vacancy};
+  % step 2: transitions
+  \foreach \x/\yi/\yf/\lab in {32/\yL/\yK/K_\alpha,46/\yM/\yK/K_\beta,62/\yM/\yL/L_\alpha}{
+    \draw[-smallhead,thin line,cInk] (\x,\yi) -- (\x,\yf+0.3);
+    \node[electron] at (\x,\yi) {};
+    \draw[photon,->] (\x+0.8,{(\yi+\yf)/2}) -- ++(11,0);
+    \node[anchor=south,cAcc,inner sep=1pt] at (\x+6.5,{(\yi+\yf)/2+1}) {$\lab$};}
+\end{tikzpicture}

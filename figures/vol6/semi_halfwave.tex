@@ -1,0 +1,32 @@
+% semi_halfwave: the half-wave rectifier (Vol VI Ch 8, fig:semi-halfwave).
+% Transformer secondary voltage v_s = V_m sin(wt); ideal diode (no forward drop), so
+% the load voltage is v_o = V_m sin(wt) when that is positive and 0 otherwise.
+% Waveforms computed over two cycles (wt from 0 to 4 pi, axis in units of the period T_per);
+% the dashed level is the average V_m/pi = 0.318 V_m (the DC value).
+\begin{tikzpicture}
+  \node[transformer core,circuit] (T) at (0,0) {};
+  \draw[circuit] (T.A1) -- ++(-0.5,0) node[ocirc] {};
+  \draw[circuit] (T.A2) -- ++(-0.5,0) node[ocirc] {};
+  \node[anchor=east,font=\footnotesize,align=right] at (-1.55,0) {AC\\mains};
+  \draw[circuit] (T.B1) -- ++(0.3,0) coordinate (a) to[D] ++(2.0,0) coordinate (b) -- ++(0.5,0)
+                 to[R,l_=$R_L$] ($(T.B2)+(2.8,0)$) -- (T.B2);
+  \draw[current arrow] ($(b)+(0.05,0)$) -- ($(b)+(0.55,0)$);
+  \node[cPrim,anchor=south] at ($(b)+(0.3,0.05)$) {$i$};
+  \node[anchor=east] at ($(T.B1)+(0.25,-0.5)$) {$v_s$};
+  \node[anchor=west] at ($(T.B1)!0.5!(T.B2)+(3.25,0)$) {$v_o$};
+\begin{scope}[xshift=6.6cm,yshift=-0.1cm]
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=0.5cm},
+    bookplot, width=6.2cm, height=2.9cm, xmin=0, xmax=2.15, ymin=-1.25, ymax=1.35,
+    axis x line=middle, axis y line=left, ytick={1}, yticklabels={$V_m$},
+    xtick={1,2}, xticklabels={$T_{\text{per}}$,$2T_{\text{per}}$}]
+  \nextgroupplot[xticklabels={}]
+    \addplot[cAcc,domain=0:2,samples=161] {sin(360*x)};
+    \node[anchor=west] at (axis cs:2.15,0.6) {$v_s$};
+  \nextgroupplot
+    \addplot[cPrim,domain=0:2,samples=161] {max(0,sin(360*x))};
+    \addplot[guide,domain=0:2,samples=2] {0.318};
+    \node[anchor=west] at (axis cs:2.15,1.15) {$v_o$};
+    \node[anchor=west] at (axis cs:2.15,0.25) {$V_m/\pi$};
+\end{groupplot}
+\end{scope}
+\end{tikzpicture}

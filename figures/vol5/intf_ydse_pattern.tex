@@ -1,0 +1,29 @@
+% intf_ydse_pattern: the computed intensity on the screen (Vol V Ch 4, fig:intf-ydse-pattern)
+% I(y) = 4 I0 cos^2(pi y / beta), small-angle form, for y from -2.6 beta to 2.6 beta.
+% Bright fringes at y = m beta, dark at y = (m + 1/2) beta.  Below: the same pattern as the
+% screen would show it (opacity = cos^2), in the accent of sodium-yellow light.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=11cm, height=3.0cm, scale only axis,
+    xmin=-2.75, xmax=2.95, ymin=0, ymax=5.0, domain=-2.6:2.6, samples=260,
+    axis x line=bottom, axis y line=left,
+    xlabel={$y$}, xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel={$\Inten$}, ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+    xtick={-2,-1,0,1,2}, xticklabels={$-2\beta$,$-\beta$,$0$,$\beta$,$2\beta$},
+    extra x ticks={-1.5,-0.5,0.5,1.5}, extra x tick labels={},
+    ytick={4}, yticklabels={$4\Inten_0$}]
+  \addplot[cTeal] {4*cos(180*x)^2};
+  \draw[dim] (axis cs:1,4.65) -- (axis cs:2,4.65) node[midway,anchor=south,text=cSteel] {$\beta$};
+  \node[font=\footnotesize,anchor=south] at (axis cs:-2,4.05) {$-2$};
+  \node[font=\footnotesize,anchor=south] at (axis cs:-1,4.05) {$-1$};
+  \node[font=\footnotesize,anchor=south] at (axis cs:1,4.05) {$1$};
+  \node[font=\footnotesize,anchor=south] at (axis cs:2,4.05) {$2$};
+  \node[font=\footnotesize,anchor=south] at (axis cs:0,4.05) {$m=0$};
+    \end{axis}
+\begin{scope}[yshift=-1.05cm]
+  \pgfmathsetmacro{\u}{11/5.7}
+  \foreach \s in {-2.60,-2.58,...,2.58}{
+    \pgfmathsetmacro{\op}{cos(180*(\s+0.01))^2}
+    \fill[cAcc,opacity=\op] ({(\s+2.75)*\u},0) rectangle ({(\s+2.77)*\u},0.45);}
+  \draw[thin line] ({0.15*\u},0) rectangle ({5.35*\u},0.45);
+\end{scope}
+\end{tikzpicture}

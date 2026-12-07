@@ -1,0 +1,52 @@
+% inst_prism_geom: refraction through a prism (fig:inst-prism-geom).
+% Prism angle A = 60 deg, n = 1.5, angle of incidence i = 40 deg.  Snell's law at the
+% first face gives r1 = 25.37 deg, so r2 = A - r1 = 34.63 deg and, at the second face,
+% e = 58.47 deg; the deviation is delta = i + e - A = 38.47 deg.  Directions measured
+% from the +x axis: left-face outward normal 150 deg, right-face outward normal 30 deg;
+% incident ray at -30 + i = 10 deg, ray inside at -30 + r1 = -4.63 deg, emergent ray at
+% 30 - e = -28.47 deg.  The two normals meet at S; the quadrilateral apex-Q-S-R has
+% angles at Q and R of 90 deg, so the angle at S is 180 - A, and triangle Q-S-R gives
+% r1 + r2 = A.  The incident and emergent rays, extended, meet at T (angle delta).
+\begin{tikzpicture}
+  \def\i{40}\def\ra{25.37}\def\e{58.47}
+  \coordinate (P) at (0,4.6);
+  \coordinate (L) at ($(P)+(240:5.4)$);
+  \coordinate (Rv) at ($(P)+(300:5.4)$);
+  \filldraw[glass] (P) -- (L) -- (Rv) -- cycle;
+  \coordinate (Q) at ($(P)+(240:2.5)$);
+  \coordinate (R) at (intersection of Q--{$(Q)+(-4.63:5)$} and P--Rv);
+  % normals
+  \draw[guide] ($(Q)+(150:1.1)$) -- ($(Q)+(330:2.4)$) coordinate (Qn);
+  \draw[guide] ($(R)+(30:1.1)$) -- ($(R)+(210:2.4)$);
+  \coordinate (N) at (intersection of Q--{$(Q)+(330:1)$} and R--{$(R)+(210:1)$});
+  % rays
+  \coordinate (S) at ($(Q)+(190:2.8)$);
+  \draw[ray] (S) -- (Q);
+  \draw[ray] (Q) -- (R);
+  \coordinate (E) at ($(R)+(-28.47:2.8)$);
+  \draw[ray] (R) -- (E);
+  % extensions meeting at D
+  \coordinate (D) at (intersection of S--Q and R--E);
+  \draw[virtual ray] (Q) -- ($(D)+(10:1.3)$);
+  \draw[virtual ray] (D) -- (R);
+  % angles
+  \draw[angle arc] ($(Q)+(150:0.75)$) arc[start angle=150,end angle=190,radius=0.75];
+  \node at ($(Q)+(170:1.0)$) {$i$};
+  \draw[angle arc] ($(Q)+(330:0.85)$) arc[start angle=330,end angle=355.37,radius=0.85];
+  \node at ($(Q)+(343:1.12)$) {$r_1$};
+  \draw[angle arc] ($(R)+(210:0.85)$) arc[start angle=210,end angle=175.37,radius=0.85];
+  \node at ($(R)+(193:1.12)$) {$r_2$};
+  \draw[angle arc] ($(R)+(30:0.75)$) arc[start angle=30,end angle=-28.47,radius=0.75];
+  \node at ($(R)+(2:1.0)$) {$e$};
+  \draw[angle arc] ($(P)+(240:0.6)$) arc[start angle=240,end angle=300,radius=0.6];
+  \node at ($(P)+(270:0.85)$) {$A$};
+  \draw[angle arc] ($(D)+(10:1.1)$) arc[start angle=10,end angle=-28.47,radius=1.1];
+  \node at ($(D)+(-6:1.38)$) {$\delta$};
+  \node[anchor=north] at ($(N)+(0,-0.05)$) {$S$};
+  \fill[cInk] (N) circle[radius=0.04];
+  \node[anchor=south east,inner sep=1pt] at (Q) {$Q$};
+  \node[anchor=south west,inner sep=1pt] at (R) {$R$};
+  \fill[cInk] (D) circle[radius=0.04];
+  \node[anchor=south,cInk] at ($(D)+(-0.05,0.06)$) {$T$};
+  \node[cPrim!70!cInk] at ($(L)!0.5!(Rv)+(0,0.35)$) {glass, $n$};
+\end{tikzpicture}

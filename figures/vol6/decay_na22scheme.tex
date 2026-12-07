@@ -1,0 +1,27 @@
+% decay_na22scheme: decay scheme of sodium-22 (Vol VI Ch 4, fig:decay-na22).
+% Atomic masses: M(22Na) = 21.994437 u, M(22Ne) = 21.991385 u, difference
+% 0.003052 u = 2.843 MeV = Q_EC (to the Ne-22 ground state).
+% Q_beta+ = 2.843 - 1.022 = 1.821 MeV (ground state).  The decays feed the 1.275 MeV
+% level of Ne-22 (beta+ about 90%, EC about 10%), so K_max(beta+) = 1.821 - 1.275
+% = 0.546 MeV; the level emits one 1.275 MeV gamma ray.  Energies measured from the
+% Ne-22 atomic ground state.  Vertical scale 1.55 cm/MeV.
+% Colours: positron cCrim; electron capture drawn cPrim (an electron is absorbed);
+% gamma ray in the shared wavy `photon' style.
+\begin{tikzpicture}[x=1cm,y=1.55cm,
+  level/.style={curve,cInk},
+  gamma/.style={-bookhead,construction,photon}]
+\draw[level] (-3.4,2.843) -- (-0.4,2.843)
+  node[pos=0.45,above] {$\iso{22}{Na}$\ \ ($\Thalf=2.60$\,y)};
+\node[anchor=west] at (-0.3,2.843) {$2.843\,\mathrm{MeV}$};
+% the 2 m_e c^2 step for beta+
+\draw[dim] (-2.6,2.843) -- node[anchor=east,align=right] {$2m_ec^2$\\ $=1.022$\,MeV} (-2.6,1.821);
+% Ne-22 levels
+\draw[level] (0.4,1.275) -- (4.6,1.275) node[right] {$1.275\,\mathrm{MeV}$};
+\draw[level] (0.4,0) -- (4.6,0) node[right] {$0$, ground state of $\iso{22}{Ne}$};
+% transitions
+\draw[vector,cCrim] (-2.6,1.821) -- (1.4,1.275);
+\node[cCrim,anchor=north,align=center] at (-1.0,1.50) {$\beta^+$ (90\%)\\ $K_{\max}=0.546\,\mathrm{MeV}$};
+\draw[vector,cPrim] (-1.0,2.843) -- (2.4,1.275);
+\node[cPrim,anchor=south west] at (1.0,2.15) {electron capture (10\%)};
+\draw[gamma] (3.4,1.275) -- (3.4,0) node[midway,right,text=cAcc] {$\gamma=1.275\,\mathrm{MeV}$};
+\end{tikzpicture}

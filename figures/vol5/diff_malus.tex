@@ -1,0 +1,37 @@
+% diff_malus: Malus's law (Vol V Ch 5, fig:diff-malus)
+% (a) Head-on view at the analyser.  Light from the polariser has E0 vertical; the analyser's
+% transmission axis (steel, dashed) makes the angle psi = 35 deg with it.  E0 resolves into
+% E0 cos(psi) along the axis (transmitted) and E0 sin(psi) across it (absorbed).
+% (b) I/I0 = cos^2(psi) for psi from 0 to 360 deg: full at 0 and 180 deg, zero at 90 and 270 deg
+% (crossed), average 1/2.
+\begin{tikzpicture}
+  \def\ps{35}\def\E{2.0}
+  \begin{scope}
+    \draw[thin line,cSteel,dash pattern=on 4pt off 2pt] ({90-\ps}:-1.0) -- ({90-\ps}:2.6);
+    \node[cSteel,anchor=south west,align=left,font=\footnotesize] at ({90-\ps}:2.6) {analyser's\\[-1pt]transmission axis};
+    \draw[efield] (0,0) -- (0,\E) node[anchor=south] {$E_0$};
+    \pgfmathsetmacro{\c}{\E*cos(\ps)}
+    \draw[component,cAcc] (0,0) -- ({90-\ps}:\c);
+    \draw[component,cAcc] (0,0) -- ({180-\ps}:{\E*sin(\ps)});
+    \draw[guide] (0,\E) -- ({90-\ps}:\c) (0,\E) -- ({180-\ps}:{\E*sin(\ps)});
+    \node[anchor=north west,cAcc,font=\footnotesize] at ({90-\ps}:{\c*0.62}) {$E_0\cos\psi$};
+    \node[anchor=east,cAcc,font=\footnotesize] at ({180-\ps}:{\E*sin(\ps)}) {$E_0\sin\psi$};
+    \draw[angle arc] (0,0.75) arc[start angle=90,end angle={90-\ps},radius=0.75];
+    \node at ({90-\ps/2}:1.0) {$\psi$};
+    \node[point mass] at (0,0) {};
+    \node[anchor=north] at (0.2,-1.2) {(a) resolving $E_0$};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm,yshift=-0.6cm]
+  \begin{axis}[bookplot, width=6.4cm, height=2.5cm, scale only axis,
+      xmin=0, xmax=380, ymin=0, ymax=1.2, domain=0:360, samples=181,
+      xtick={90,180,270,360}, xticklabels={$90^\circ$,$180^\circ$,$270^\circ$,$360^\circ$},
+      ytick={0.5,1}, xlabel={$\psi$}, ylabel={$\Inten/\Inten_{\text{in}}$},
+      xlabel style={anchor=north east, at={(axis description cs:1,0)}, yshift=-14pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt}]
+    \addplot[cTeal] {cos(x)^2};
+    \draw[guide] (axis cs:0,0.5) -- (axis cs:360,0.5);
+    \node[anchor=west,font=\footnotesize,align=left] at (axis cs:365,0.5) {average\\[-1pt]$\tfrac12$};
+  \end{axis}
+  \node[anchor=north] at (3.2,-0.9) {(b) $\Inten=\Inten_{\text{in}}\cos^2\psi$};
+  \end{scope}
+\end{tikzpicture}

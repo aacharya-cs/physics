@@ -31,7 +31,7 @@
 %       primary  isotherms (crimson/primary for hot/cold isotherms in a cycle)
 %       teal     adiabats;  forest  isobars
 %       reservoirs: hot cAmber!55 fill, cold cEarth fill
-%     Nuclear physics (Volume III):
+%     Nuclear physics (Volume VI):
 %       proton   pale accent disc (style `proton')   neutron  cMoon disc (`neutron')
 %       alpha    plum      beta-minus, electron  primary      beta-plus, positron  crimson
 %       neutrino teal, dashed      gamma, photon  accent, always a wavy line (`photon')
@@ -46,12 +46,26 @@
 %       ink      dipole moments p and mu, area vectors dA (`moment')
 %       charges  positive: crimson disc with +  (`pos charge' pic)
 %                negative: primary disc with -  (`neg charge' pic), matching
-%                positron/electron in Volume III
+%                positron/electron in Volume VI
 %       steel dashed outline: Gaussian surfaces and Amperian loops (`gaussian')
 %       conductors cMoon fill (`conductor'); dielectrics pale amber (`dielectric');
 %       magnets: N pole pale crimson, S pole pale primary (`north pole', `south pole')
 %       circuits: circuitikz, american symbols, drawn in ink at circuit size
 %                 (\ctikzset below); current arrows and labels as above
+%     Optics (Volume V):
+%       accent   light rays (`ray', with a mid-line arrow); their virtual
+%                extensions accent dashed (`virtual ray'); photons stay wavy
+%       grey     normals (`guide'); ink dash-dot  the principal axis (`optic axis')
+%       glass    lenses, slabs, prisms: pale primary fill, darker edge (`glass')
+%       mirrors  ink surface (`mirror') with a hatched back (`mirror back')
+%       forest   the object arrow (`object');  primary  a real image (`real image'),
+%                primary dashed  a virtual image (`virtual image')
+%       teal     wavefronts (`wavefront'); intensity patterns as the main plot curve
+%     Semiconductors (Volume VI):
+%       electron primary dot (`electron'), hole open crimson circle (`hole');
+%       conduction band pale primary (`conduction band'), valence band pale crimson
+%       (`valence band'); donor and acceptor levels dashed in their band's colour;
+%       diodes, transistors and logic gates from circuitikz (american)
 %   * Labels sit beside what they name, in the colour of what they name.
 % -----------------------------------------------------------------------------
 
@@ -201,6 +215,24 @@
     \draw[cCrim,line width=0.8pt] (-0.085,0) -- (0.085,0) (0,-0.085) -- (0,0.085);},
   neg charge/.pic={\draw[cPrim,thin line,fill=cPrim!20] (0,0) circle[radius=0.15];
     \draw[cPrim,line width=0.8pt] (-0.085,0) -- (0.085,0);},
+  % ---------------------------------------------------------------- optics ---
+  ray/.style={construction,cAcc,mid arrow=#1},
+  ray/.default=0.5,
+  virtual ray/.style={thin line,cAcc,dash pattern=on 3pt off 2pt},
+  optic axis/.style={thin line,cInk,dash pattern=on 6pt off 2pt on 1pt off 2pt},
+  glass/.style={fill=cPrim!12,draw=cPrim!70!cInk,thin line},
+  mirror/.style={line width=1.2pt,draw=cInk},
+  mirror back/.style={draw=none,pattern={Lines[angle=45,distance=2.2pt,line width=0.35pt]},
+    pattern color=cInk},
+  object/.style={-bookhead,line width=1.1pt,cFor},
+  real image/.style={-bookhead,line width=1.1pt,cPrim},
+  virtual image/.style={-bookhead,line width=1.1pt,cPrim,dash pattern=on 3pt off 1.5pt},
+  wavefront/.style={thin line,cTeal},
+  % --------------------------------------------------------- semiconductors ---
+  electron/.style={circle,fill=cPrim,inner sep=0pt,minimum size=3.6pt},
+  hole/.style={circle,draw=cCrim,fill=white,thin line,inner sep=0pt,minimum size=3.6pt},
+  conduction band/.style={fill=cPrim!15,draw=cPrim!60,thin line},
+  valence band/.style={fill=cCrim!12,draw=cCrim!60,thin line},
   % ---------------------------------------------------------------- text ----
   % every figure starts from \small (9.6pt; subscripts 6.7pt); \footnotesize (8.75pt)
   % is the floor, for plain words only

@@ -1,0 +1,42 @@
+% semi_si_lattice: silicon's covalent bonds drawn flat (Vol VI Ch 8, fig:semi-si-lattice).
+% The real crystal is three-dimensional (each atom at the centre of a tetrahedron of four
+% neighbours); the flat grid keeps what matters: every atom shares one electron with
+% each of four neighbours, two electrons per bond.  One bond is broken by thermal
+% energy (centre right): the freed electron wanders (primary dot, arrow) and leaves a
+% vacancy, the hole (open crimson circle).
+\begin{tikzpicture}
+  \def\s{1.5}
+  % bonds: two electrons on each link
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,2}{
+    \ifnum\i<3
+      \draw[cGrey,thin line] (\i*\s+0.3,\j*\s+0.05) -- (\i*\s+\s-0.3,\j*\s+0.05);
+      \draw[cGrey,thin line] (\i*\s+0.3,\j*\s-0.05) -- (\i*\s+\s-0.3,\j*\s-0.05);
+    \fi
+    \ifnum\j<2
+      \draw[cGrey,thin line] (\i*\s+0.05,\j*\s+0.3) -- (\i*\s+0.05,\j*\s+\s-0.3);
+      \draw[cGrey,thin line] (\i*\s-0.05,\j*\s+0.3) -- (\i*\s-0.05,\j*\s+\s-0.3);
+    \fi
+  }}
+  % bond electrons
+  \foreach \i in {0,...,2}{\foreach \j in {0,...,2}{
+    \ifnum\i=1 \ifnum\j=1 \else
+      \node[electron] at (\i*\s+0.6,\j*\s) {}; \node[electron] at (\i*\s+0.9,\j*\s) {};
+    \fi\else
+      \node[electron] at (\i*\s+0.6,\j*\s) {}; \node[electron] at (\i*\s+0.9,\j*\s) {};
+    \fi}}
+  \foreach \i in {0,...,3}{\foreach \j in {0,1}{
+      \node[electron] at (\i*\s,\j*\s+0.6) {}; \node[electron] at (\i*\s,\j*\s+0.9) {};}}
+  % the broken bond (between (1,1) and (2,1)): one electron left, one hole
+  \node[electron] at (1*\s+0.6,1*\s) {};
+  \node[hole,minimum size=5pt] at (1*\s+0.9,1*\s) {};
+  % the freed electron
+  \node[electron,minimum size=4.6pt] (fe) at (2*\s+0.55,1*\s+0.65) {};
+  \draw[-smallhead,thin line,cPrim] (1*\s+0.95,1*\s+0.12) to[out=60,in=180] (fe.west);
+  \draw[-smallhead,thin line,cPrim] (fe.east) to[out=0,in=200] (3*\s+0.45,1*\s+1.0);
+  % atoms
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,2}{
+    \node[circle,draw=cSteel,fill=cMoon,thin line,minimum size=7.5mm,inner sep=0pt]
+      at (\i*\s,\j*\s) {Si};}}
+  \node[cPrim,anchor=south west,font=\footnotesize] at (3*\s+0.4,1*\s+0.95) {free electron};
+  \draw[leader,cCrim] (1*\s+0.9,1*\s-0.1) -- (1*\s+0.8,0.62*\s) node[anchor=north,cCrim,font=\footnotesize] {hole};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% diff_string_slit: a transverse wave on a rope meets two slotted boards (Vol V Ch 5, fig:diff-string-slit)
+% Oblique view: x along the rope, y up, z into the page drawn as (0.45, 0.3) per unit.  The rope
+% vibrates in the vertical (xy) plane, y = 0.55 sin(2 pi x/1.5).  The first board has a vertical slot,
+% which the vibration passes; the second has a horizontal slot, which stops it: beyond it the rope is
+% still.  Only a transverse wave can be stopped this way.
+\begin{tikzpicture}
+  \def\board#1#2{% #1 = x position, #2 = 1 for a vertical slot, 2 for a horizontal slot
+    \fill[cRock!60,draw=cInk,thin line] ({#1-0.36},-1.44) -- ({#1+0.36},-0.96) -- ({#1+0.36},1.44) -- ({#1-0.36},0.96) -- cycle;
+    \ifnum#2=1
+      \fill[white,draw=cInk,hair line] ({#1-0.036},-0.874) -- ({#1+0.036},-0.826) -- ({#1+0.036},0.874) -- ({#1-0.036},0.826) -- cycle;
+    \else
+      \fill[white,draw=cInk,hair line] ({#1-0.29},-0.27) -- ({#1+0.29},0.11) -- ({#1+0.29},0.27) -- ({#1-0.29},-0.11) -- cycle;
+    \fi}
+  \draw[cTeal,curve] plot[domain=0:3,samples=80] (\x,{0.55*sin(240*\x)});
+  \board{3}{1}
+  \draw[cTeal,curve] plot[domain=3:6,samples=80] (\x,{0.55*sin(240*\x)});
+  \board{6}{2}
+  \draw[cTeal,curve] (6,0) -- (8.6,0);
+  \draw[{smallhead}-{smallhead},thin line,cInk] (0.75,-0.75) -- (0.75,0.75);
+  \node[anchor=south,font=\footnotesize,align=center] at (1.1,0.8) {rope vibrates\\[-1pt]up and down};
+  \node[anchor=north,font=\footnotesize,align=center] at (3,-1.55) {vertical slot:\\[-1pt]passes};
+  \node[anchor=north,font=\footnotesize,align=center] at (6,-1.55) {horizontal slot:\\[-1pt]stops it};
+  \node[anchor=south,font=\footnotesize] at (7.5,0.1) {no wave};
+\end{tikzpicture}

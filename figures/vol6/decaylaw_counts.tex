@@ -1,0 +1,27 @@
+% decaylaw_counts: measuring a half-life, with and without the background (Vol VI Ch 5,
+% fig:decaylaw-counts).
+% Net rate 800 x 2^{-t/20} per second (half-life 20 min, as in the worked example);
+% constant background 50 per second; raw = net + 50.  Readings every 10 min, 0 to 80 min.
+% Net: 800, 565.7, 400, 282.8, 200, 141.4, 100, 70.7, 50.
+% Raw: 850, 615.7, 450, 332.8, 250, 191.4, 150, 120.7, 100.
+% Logarithmic vertical axis: a pure exponential is a straight line.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=10.5cm, height=6cm, ymode=log,
+    xmin=0, xmax=88, ymin=30, ymax=1400,
+    xlabel={time $t$ (min)}, ylabel={count rate (per second)},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,yshift=1pt,xshift=-6pt},
+    xtick={0,20,40,60,80}, ytick={50,100,200,400,800},
+    yticklabels={$50$,$100$,$200$,$400$,$800$},
+    log basis y=10]
+  \addplot[cGrey,thin line,dash pattern=on 3pt off 2pt,domain=0:86] {50};
+  \node[cSteel,anchor=north east] at (axis cs:86,48) {background, measured with the source removed};
+  \addplot[cAcc,thin line,mark=o,mark size=2pt,mark options={solid,fill=white}] coordinates
+    {(0,850) (10,615.7) (20,450) (30,332.8) (40,250) (50,191.4) (60,150) (70,120.7) (80,100)};
+  \node[cAcc,anchor=south west,align=left] at (axis cs:46,205) {raw counts: curve flattens,\\ ``half-life'' seems to grow};
+  \addplot[cPrim,thin line,domain=0:86] {800*2^(-x/20)};
+  \addplot[cPrim,only marks,mark=*,mark size=2pt] coordinates
+    {(0,800) (10,565.7) (20,400) (30,282.8) (40,200) (50,141.4) (60,100) (70,70.7) (80,50)};
+  \node[cPrim,anchor=north west,align=left] at (axis cs:4,135) {net $=$ raw $-$ background:\\ a straight line, $\Thalf=20$\,min};
+\end{axis}
+\end{tikzpicture}

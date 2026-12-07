@@ -1,0 +1,15 @@
+% dual_current_intensity: saturation photocurrent against intensity (Vol VI Ch 1,
+% fig:dual-current-intensity). Frequency fixed above threshold, collector potential large
+% and positive. I_s = e x (photons per second x quantum efficiency), and photons per second
+% are proportional to intensity, so I_s is proportional to intensity: a line through the origin.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=6.2cm, height=4.4cm,
+    xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+    xlabel={intensity of light}, ylabel={saturation current},
+    xlabel style={at={(axis description cs:0.5,-0.04)},anchor=north},
+    ylabel style={at={(axis description cs:-0.04,0.5)},anchor=south}]
+  \addplot[cPrim,domain=0:1.0,samples=2] {x};
+  \foreach \x in {0.25,0.5,0.75,1.0} {\edef\temp{\noexpand\node[dot,cPrim] at (axis cs:\x,\x) {};}\temp}
+  \node[anchor=north west,align=left,font=\footnotesize] at (axis cs:0.42,0.38) {fixed frequency\\$f>f_0$};
+\end{axis}
+\end{tikzpicture}

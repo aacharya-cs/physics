@@ -1,0 +1,42 @@
+% dual_slit_uncertainty: uncertainty from single-slit diffraction (Vol VI Ch 1,
+% fig:dual-slit-uncertainty). Plane waves (teal wavefronts) of momentum p = h/lambda pass a
+% slit of width a; the central maximum spreads to angle theta_1 with sin theta_1 = lambda/a
+% (drawn 25 deg, so lambda/a = 0.42). Screen at distance 4.5 from the slit; the intensity
+% there is the single-slit pattern I = sinc^2(pi y / y1) with y1 = 4.5 tan 25 deg = 2.10,
+% drawn as the curve to the right. The sideways momentum of a particle heading for the edge
+% of the central maximum is p sin theta_1 = p lambda / a = h / a. Momentum teal (book legend).
+\begin{tikzpicture}
+  % wall with slit
+  \fill[cRock!60] (3,0.4) rectangle (3.2,2.6);
+  \fill[cRock!60] (3,-0.4) rectangle (3.2,-2.6);
+  \draw[outline] (3,2.6) -- (3,0.4) -- (3.2,0.4) -- (3.2,2.6);
+  \draw[outline] (3,-2.6) -- (3,-0.4) -- (3.2,-0.4) -- (3.2,-2.6);
+  % incoming plane wavefronts
+  \foreach \x in {0.6,1.2,1.8,2.4} \draw[wavefront] (\x,-1.6) -- (\x,1.6);
+  \draw[momentum] (0.2,-2.1) -- (2.2,-2.1) node[midway,anchor=north,text=cTeal] {$p=h/\lambda$};
+  % diverging wavefronts
+  \foreach \r in {0.6,1.2,1.8,2.4,3.0,3.6} \draw[wavefront] (3.2,0) ++(-38:\r) arc[start angle=-38,end angle=38,radius=\r];
+  % central maximum edges
+  \draw[guide] (3.2,0) -- ++(25:4.97);
+  \draw[guide] (3.2,0) -- ++(-25:4.97);
+  \draw[angle arc] (3.2,0) ++(0:1.0) arc[start angle=0,end angle=25,radius=1.0];
+  \node[anchor=west,font=\footnotesize] at ($(3.2,0)+(12:1.05)$) {$\lambda/a$};
+  \draw[guide] (3.2,0) -- (7.7,0);
+  % slit width
+  \draw[dim] (2.75,-0.4) -- (2.75,0.4);
+  \node[anchor=east,text=cSteel] at (2.7,0) {$a$};
+  % screen and pattern
+  \draw[thin line,cInk] (7.7,-2.7) -- (7.7,2.7);
+  % 180 samples, so y = 0 (where sinc is 0/0) is never evaluated
+  \draw[cPrim,curve] plot[domain=-2.7:2.7,samples=180]
+    ({7.7+1.1*(sin(deg(pi*\x/2.1))/(pi*\x/2.1))^2},\x);
+  \node[anchor=south,font=\footnotesize] at (8.2,2.7) {screen};
+  % momentum triangle at the edge of the central maximum
+  \begin{scope}[shift={(4.0,-2.55)}]
+    \draw[momentum] (0,0) -- (25:1.7);
+    \draw[component,cTeal] (0,0) -- ({1.7*cos(25)},0);
+    \draw[component,cTeal] ({1.7*cos(25)},0) -- ({1.7*cos(25)},{1.7*sin(25)});
+    \node[anchor=west,text=cTeal,font=\footnotesize] at ({1.7*cos(25)},{0.85*sin(25)}) {$\Delta p_y$};
+    \node[anchor=north,text=cTeal,font=\footnotesize] at (0.9,-0.05) {$\Delta p_y\approx p\lambda/a=h/a$};
+  \end{scope}
+\end{tikzpicture}

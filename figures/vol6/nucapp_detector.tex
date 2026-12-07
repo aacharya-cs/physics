@@ -1,0 +1,47 @@
+% nucapp_detector: a scintillation detector with its photomultiplier (Vol VI Ch 7, fig:nucapp-detector)
+% Not to scale.  A gamma photon (accent, wavy, book legend) is absorbed in a sodium iodide
+% crystal; the fast electron it frees makes a flash of thousands of visible photons (accent,
+% short wavy).  At the photocathode some of them eject electrons by the photoelectric effect
+% (electrons primary dots).  Each dynode, held about 100 V above the one before, releases
+% several electrons for each one that strikes it, so ten dynodes multiply the charge about
+% a million times, and the anode collects a pulse whose size is proportional to the gamma
+% ray's energy.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    dyn/.style={curve,draw=cSteel},
+    el/.style={-smallhead,hair line,cPrim}]
+  % crystal
+  \draw[glass] (0,0) rectangle (2.4,2.4);
+  \node[anchor=north,align=center] at (1.2,-0.08) {NaI crystal\\(scintillator)};
+  \draw[photon,-smallhead] (-1.6,1.6) -- (0.9,1.3);
+  \node[cAcc,anchor=south] at (-1.0,1.65) {$\gamma$ ray};
+  \node[dot,cAcc] (flash) at (1.0,1.25) {};
+  \foreach \a in {-40,-10,20,50}{
+    \draw[cAcc,decorate,decoration={snake,amplitude=0.8pt,segment length=3pt},-smallhead,hair line]
+      (flash) -- ++(\a:0.9);}
+  \node[cAcc,anchor=north] at (1.25,0.85) {flash};
+  % photomultiplier tube
+  \draw[outline,rounded corners=6pt] (2.4,0) -- (10.6,0) -- (10.6,2.4) -- (2.4,2.4);
+  \draw[curve,draw=cPrim!70!cInk] (2.55,0.1) -- (2.55,2.3);
+  \node[anchor=south,align=center] at (2.75,2.45) {photocathode};
+  % dynodes alternate bottom and top
+  \foreach \i/\x in {1/3.6,2/4.6,3/5.6,4/6.6,5/7.6,6/8.6}{
+    \pgfmathsetmacro{\yy}{mod(\i,2)==1 ? 0.45 : 1.95}
+    \draw[dyn] (\x-0.3,\yy) -- (\x+0.3,\yy);}
+  \draw[curve,draw=cInk] (9.9,0.5) -- (9.9,1.9);
+  \node[anchor=south] at (9.9,2.45) {anode};
+  \node[anchor=north] at (6.1,-0.08) {dynodes, each about \SI{100}{V} higher};
+  % electron cascade (one, then 2, 4, ...)
+  \draw[el] (2.65,1.2) -- (3.5,0.5);
+  \draw[el] (3.6,0.5) -- (4.5,1.9);  \draw[el] (3.7,0.5) -- (4.65,1.9);
+  \draw[el] (4.5,1.9) -- (5.45,0.5); \draw[el] (4.6,1.9) -- (5.55,0.5); \draw[el] (4.7,1.9) -- (5.7,0.5);
+  \foreach \k in {0,0.08,0.16,0.24}{\draw[el] (5.5+\k,0.5) -- (6.45+\k,1.9);}
+  \foreach \k in {0,0.07,0.14,0.21,0.28}{\draw[el] (6.45+\k,1.9) -- (7.4+\k,0.5);}
+  \foreach \k in {0,0.06,0.12,0.18,0.24,0.30}{\draw[el] (7.4+\k,0.5) -- (8.4+\k,1.9);}
+  \foreach \k in {0,0.06,0.12,0.18,0.24,0.30}{\draw[el] (8.45+\k,1.9) -- (9.85,1.0+\k);}
+  \node[electron] at (2.75,1.12) {};
+  \draw[leader] (2.8,1.05) -- (3.3,-0.75) node[anchor=north,align=center,text=cPrim] {photoelectron};
+  % output pulse
+  \draw[thin line] (10.6,1.2) -- (11.2,1.2);
+  \draw[thin line,cInk] (11.2,1.2) -- (11.5,1.2) -- (11.6,0.4) -- (11.8,1.05) -- (12.3,1.2);
+  \node[anchor=south,align=center] at (11.75,1.35) {pulse};
+\end{tikzpicture}

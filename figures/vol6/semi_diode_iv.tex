@@ -1,0 +1,42 @@
+% semi_diode_iv: the junction diode's I-V characteristic (Vol VI Ch 8, fig:semi-diode-iv).
+% (a) Computed from the Shockley model I = I_0 (exp(V/(eta V_T)) - 1), eta = 1,
+%     V_T = k_B T/e = 25.85 mV (300 K): silicon I_0 = 1e-14 A (5.8 mA at 0.70 V,
+%     40 mA at 0.75 V), germanium I_0 = 1e-7 A (1.6 mA at 0.25 V, 11 mA at 0.30 V).
+% (b) The whole characteristic, with DIFFERENT scales in the two quadrants (as every
+%     data sheet draws it): forward in mA against tenths of a volt (the same silicon
+%     curve, 1 cm = 0.25 V and 1 cm = 8 mA, written as exp(V/V_T - 27.408) because
+%     125e-14 = exp(-27.408) and pgfmath cannot hold exp(28)); reverse in microamps against tens of volts
+%     (1 cm = 20 V), schematic: a small, nearly constant reverse current (larger in a real
+%     diode than I_0, because of leakage), then breakdown at V_br = -50 V, where the
+%     current rises steeply (breakdown current not to the microamp scale).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=6.4cm, height=5.2cm, xmin=0, xmax=0.85, ymin=0, ymax=21,
+    xtick={0.2,0.4,0.6,0.8}, ytick={10,20},
+    xticklabel style={/pgf/number format/fixed},
+    xlabel={$V$ (V)}, ylabel={$I$ (mA)},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,inner sep=2pt,yshift=-12pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,inner sep=2pt},
+    restrict y to domain=0:21]
+  \addplot[cTeal,domain=0:0.33,samples=200] {1e-4*(exp(x/0.02585)-1)};
+  \addplot[cPrim,domain=0:0.76,samples=300] {1e-11*(exp(x/0.02585)-1)};
+  \node[cTeal,anchor=east] at (axis cs:0.26,14) {Ge};
+  \node[cPrim,anchor=east] at (axis cs:0.66,14) {Si};
+  \node[anchor=north] at (axis cs:0.42,-5.5) {(a) forward, computed};
+\end{axis}
+\begin{scope}[xshift=9.3cm,yshift=1.6cm]
+  \draw[-bookhead,thin line] (-3.6,0) -- (2.4,0) node[below] {$V$};
+  \draw[-bookhead,thin line] (0,-1.6) -- (0,2.6) node[left] {$I$};
+  % forward (1 cm = 0.25 V, 1 cm = 8 mA)
+  \draw[cPrim,curve] plot[domain=0:0.728,samples=150,smooth] ({4*\x},{exp(\x/0.02585-27.408)});
+  % reverse, schematic (1 cm = 20 V)
+  \draw[cPrim,curve] plot[domain=-2.42:0,samples=100,smooth] (\x,{-0.25*(1-exp(6*\x))+0.02*\x});
+  \draw[cPrim,curve] (-2.42,-0.298) .. controls (-2.47,-0.32) and (-2.5,-0.5) .. (-2.52,-1.5);
+  \draw[guide] (-2.5,0) -- (-2.5,-0.3);
+  \node[anchor=south] at (-2.5,0.02) {$-V_{\mathrm{br}}$};
+  \node[anchor=north,font=\footnotesize] at (-1.4,-0.4) {$\mu$A scale};
+  \node[anchor=west,font=\footnotesize] at (0.15,1.9) {mA scale};
+  \node[anchor=north east,font=\footnotesize,align=right] at (-2.6,-0.6) {break-\\down};
+  \draw[leader] (2.75,0.12) -- (2.0,0.7) node[anchor=east,font=\footnotesize,inner sep=1pt] {knee};
+  \node[anchor=north] at (-0.6,-2.15) {(b) whole characteristic};
+\end{scope}
+\end{tikzpicture}

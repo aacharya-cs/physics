@@ -1,0 +1,20 @@
+% semi_zener_reg: the Zener voltage regulator (Vol VI Ch 8, fig:semi-zener-reg).
+% Unregulated input V_in (for example a filtered rectifier output) feeds a series
+% resistor R_s; the Zener diode is REVERSE biased (cathode to the positive rail) in
+% parallel with the load R_L.  In breakdown it holds the load voltage at V_Z, and the
+% currents obey I = I_Z + I_L (junction rule); R_s takes up the difference V_in - V_Z.
+\begin{tikzpicture}
+  \draw[circuit] (0,2.4) node[ocirc] {} -- (0.4,2.4) to[R,l=$R_s$] (2.6,2.4) -- (5.0,2.4);
+  \draw[circuit] (2.6,0) to[zD] (2.6,2.4);
+  \draw[circuit] (5.0,2.4) to[R,l=$R_L$] (5.0,0) -- (0,0) node[ocirc] {};
+  \node[dot] at (2.6,2.4) {}; \node[dot] at (2.6,0) {};
+  \node at (0,1.2) {$V_{\mathrm{in}}$};
+  \node[anchor=south] at (0,2.5) {$+$}; \node[anchor=north] at (0,-0.1) {$-$};
+  \node[anchor=east] at (2.25,1.2) {$V_Z$};
+  \draw[current arrow] (1.9,2.4) -- (2.45,2.4);
+  \node[cPrim,anchor=south] at (2.05,2.5) {$I$};
+  \draw[current arrow] (2.6,0.75) -- (2.6,0.25);
+  \node[cPrim,anchor=west] at (2.75,0.45) {$I_Z$};
+  \draw[current arrow] (3.6,2.4) -- (4.3,2.4);
+  \node[cPrim,anchor=south] at (3.95,2.5) {$I_L$};
+\end{tikzpicture}

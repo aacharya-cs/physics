@@ -1,0 +1,27 @@
+% atom_well: the energy levels of hydrogen inside its potential-energy well (Vol VI Ch 2, fig:atom-well)
+% U(r) = -e^2/(4 pi eps0 r) = -27.2 eV/(r/a0)  (since e^2/(4 pi eps0 a0) = 2 x 13.6 eV).
+% Levels E_n = -13.6/n^2 eV, each drawn from r = 0 to its classical turning radius, where
+% U = E_n, that is r = 2 n^2 a0.  The Bohr orbit radius n^2 a0 (dot) is half of that.
+% x: 3.8 mm per a0 (r up to 30 a0);  y: 4.2 mm per eV (U clipped at -16 eV).
+\begin{tikzpicture}[x=3.8mm,y=4.2mm]
+  \draw[-bookhead,thin line] (0,0) -- (30,0) node[anchor=west] {$r/a_0$};
+  \draw[-bookhead,thin line] (0,-16.2) -- (0,1.8) node[anchor=south] {energy (eV)};
+  \begin{scope}
+    \clip (0,-16) rectangle (30,1);
+    \draw[curve,cPlum] plot[domain=1.7:29.5,samples=200] (\x,{-27.2/\x});
+  \end{scope}
+  \node[cPlum,anchor=west] at (16,-3.7) {$U(r)=-\dfrac{e^2}{4\pi\varepsilon_0 r}$};
+  \foreach \n in {1,2,3}{
+    \pgfmathsetmacro\E{-13.6/(\n*\n)}
+    \draw[construction,cInk] (0,\E) -- ({2*\n*\n},\E);
+    \node[dot] at ({\n*\n},\E) {};}
+  \node[anchor=west] at (2.2,-13.6) {$n=1$, $-13.6$ eV};
+  \node[anchor=south west,inner sep=1pt] at (2.2,-3.4) {$n=2$, $-3.4$ eV};
+  \node[anchor=south west,inner sep=1pt] at (11,-1.51) {$n=3$, $-1.5$ eV};
+  \foreach \y in {-15,-10,-5}{
+    \draw[thin line] (0,\y) -- (-0.3,\y) node[anchor=east] {$\y$};}
+  \foreach \x in {10,20}{
+    \draw[thin line] (\x,0) -- (\x,0.3) node[anchor=south] {$\x$};}
+  \node[anchor=south west] at (11.2,0.15) {$E>0$: ionised};
+  \draw[leader] (1.2,-13.2) -- (6.8,-11) node[anchor=west,inner sep=1pt,align=left] {dot: Bohr orbit, $r_n=n^2a_0$;\\line ends where $U=E_n$};
+\end{tikzpicture}

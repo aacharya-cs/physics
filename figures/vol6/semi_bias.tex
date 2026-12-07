@@ -1,0 +1,26 @@
+% semi_bias: forward and reverse bias (Vol VI Ch 8, fig:semi-bias).
+% (a) forward: + terminal to the p side.  The applied voltage V opposes the built-in
+%     barrier, which falls to V_B - V; the depletion layer narrows and a large current flows.
+% (b) reverse: + terminal to the n side.  The barrier rises to V_B + V; the layer widens,
+%     and only the tiny drift current of minority carriers flows.
+% Depletion layers drawn to scale with W proportional to sqrt(barrier): V_B = 0.7 V,
+% forward V = 0.5 V (W x 0.53), reverse V = 2.1 V (W x 2).  Battery: battery1, long plate +.
+\begin{tikzpicture}
+  \foreach \ox/\wl/\wr/\lab in {0/0.16/0.32/{(a) forward bias: barrier $V_B-V$},6.2/0.6/1.2/{(b) reverse bias: barrier $V_B+V$}}{
+  \begin{scope}[xshift=\ox cm]
+    \fill[cGrey!15] (2.4-\wl,0) rectangle (2.4+\wr,1.2);
+    \draw[thin line] (0.6,0) rectangle (4.2,1.2);
+    \draw[thin line] (2.4,0) -- (2.4,1.2);
+    \node at (1.2,0.6) {p}; \node at (3.6,0.6) {n};
+    \node[anchor=south,font=\footnotesize] at (2.4,1.25) {depletion layer};
+    \node[anchor=north] at (2.4,-1.8) {\lab};
+  \end{scope}}
+  % (a) forward: battery + on the left (p side)
+  \draw[circuit] (0.6,0.6) -- (0,0.6) -- (0,-1.0) to[battery1,invert] (4.8,-1.0) -- (4.8,0.6) -- (4.2,0.6);
+  % (b) reverse: battery + on the right (n side)
+  \draw[circuit] (6.8,0.6) -- (6.2,0.6) -- (6.2,-1.0) to[battery1] (11.0,-1.0) -- (11.0,0.6) -- (10.4,0.6);
+  \node at (2.05,-0.65) {$+$}; \node at (2.75,-0.65) {$-$}; \node at (2.4,-1.5) {$V$};
+  \node at (8.25,-0.65) {$-$}; \node at (8.95,-0.65) {$+$}; \node at (8.6,-1.5) {$V$};
+  \draw[current arrow] (0,-0.2) -- (0,0.4);
+  \node[cPrim,anchor=east] at (-0.05,0.0) {$I$};
+\end{tikzpicture}

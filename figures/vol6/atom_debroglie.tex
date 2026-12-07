@@ -1,0 +1,21 @@
+% atom_debroglie: electron waves on a Bohr orbit (Vol VI Ch 2, fig:atom-debroglie)
+% A wave of wavelength lambda wrapped round a circle of radius r, drawn as a displacement
+% r(phi) = r0 + A cos(k phi) of the circle (A = 2.2 mm, r0 = 17 mm).
+% (a) 2 pi r = 4 lambda (k = 4): the wave joins smoothly on itself, a standing wave, n = 4.
+% (b) 2 pi r = 3.5 lambda (k = 3.5): after one turn the wave arrives out of step with itself;
+%     successive turns would cancel, so no steady state exists.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \draw[orbitpath] (0,0) circle[radius=17];
+    \draw[curve,cPrim] plot[domain=0:360,samples=361,variable=\p] ({(17+2.2*cos(4*\p))*cos(\p)},{(17+2.2*cos(4*\p))*sin(\p)}) -- cycle;
+    \pic[scale=4] at (0,0) {pos charge};
+    \node[anchor=north,align=center] at (0,-22) {(a) $2\pi r=4\lambda$: fits,\\a stationary state};
+  \end{scope}
+  \begin{scope}[xshift=60mm]
+    \draw[orbitpath] (0,0) circle[radius=17];
+    \draw[curve,cPrim] plot[domain=0:360,samples=361,variable=\p] ({(17+2.2*cos(3.5*\p))*cos(\p)},{(17+2.2*cos(3.5*\p))*sin(\p)});
+    \pic[scale=4] at (0,0) {pos charge};
+    \draw[leader] (19.5,0) -- (26,8) node[anchor=south,align=center,inner sep=1pt] {ends\\do not meet};
+    \node[anchor=north,align=center] at (0,-22) {(b) $2\pi r=3.5\lambda$: does not fit,\\the wave cancels itself};
+  \end{scope}
+\end{tikzpicture}

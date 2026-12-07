@@ -1,0 +1,37 @@
+% refr_wavefront: wavefronts crossing a boundary (fig:refr-wavefront).
+% Plane wavefronts (teal) in air with spacing lambda1 = 0.55, incident at i = 45 deg on glass
+% of n = 1.5, where r = asin(sin 45/1.5) = 28.1 deg.  A crest meets the boundary at
+% x_m = m*lambda1/sin i; there the same crest continues into the glass.  Continuity of crests
+% along the boundary forces lambda2 = lambda1 sin r/sin i = lambda1/n = 0.367: the crests
+% arrive at the boundary at one rate (the frequency) on both sides.
+% Air side: crest m is the line through (x_m,0) along (cos i, sin i);
+% glass side: the line through (x_m,0) along (cos r, sin r), drawn below the boundary.
+\begin{tikzpicture}
+  \def\i{45}\def\lam{0.55}
+  \pgfmathsetmacro\r{asin(sin(\i)/1.5)}
+  \pgfmathsetmacro\dx{\lam/sin(\i)}
+  \fill[glass,draw=none] (-3,0) rectangle (3.2,-2.3);
+  \begin{scope}
+    \clip (-3,0) rectangle (3.2,2.3);
+    \foreach \m in {-10,...,10}{
+      \draw[wavefront] (\m*\dx,0) -- ++(\i:4);}
+  \end{scope}
+  \begin{scope}
+    \clip (-3,0) rectangle (3.2,-2.3);
+    \foreach \m in {-10,...,14}{
+      \draw[wavefront] (\m*\dx,0) -- ++(180+\r:4);}
+  \end{scope}
+  \draw[cPrim!70!cInk,thin line] (-3,0) -- (3.2,0);
+  % rays, perpendicular to the crests
+  \draw[ray=0.45] (-2.4,2.3) -- (-0.1,0);
+  \draw[ray] (-0.1,0) -- ++(-90+\r:2.4);
+  % wavelengths
+  \pgfmathsetmacro\xa{-5*\dx}
+  \draw[dim] ($(\xa,0)+(\i:1.45)$) -- ++(-45:\lam);
+  \node[anchor=south west,text=cSteel,knockout] at ($(\xa,0)+(\i:1.45)+(-45:\lam/2)+(0.08,0.06)$) {$\lambda_1$};
+  \pgfmathsetmacro\xb{4*\dx}
+  \draw[dim] ($(\xb,0)+(180+\r:1.2)$) -- ++(\r-90:\lam/1.5);
+  \node[anchor=west,text=cSteel,knockout] at ($(\xb,0)+(180+\r:1.2)+(\r-90:\lam/3)+(0.12,0)$) {$\lambda_2=\lambda_1/n$};
+  \node[anchor=east,knockout] at (3.15,1.95) {air};
+  \node[anchor=east,text=cPrim!70!cInk,knockout] at (3.15,-2.0) {glass, $n$};
+\end{tikzpicture}

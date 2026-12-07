@@ -1,0 +1,41 @@
+% intf_reflection: the law of reflection from Huygens' construction (Vol V Ch 4, fig:intf-reflection)
+% Mirror along y = 0; A = (0,0), C = (L,0), L = 4.2 cm; angle of incidence i = 40 deg.
+% Incident direction d = (sin i, -cos i); wavefront AB is perpendicular to d with B + v tau d = C,
+% so v tau = L sin i = 2.700 and B = (L cos^2 i, L sin i cos i) = (2.464, 2.068).
+% The wavelet from A has radius v tau; the tangent from C touches it at
+% E = (L sin^2 i, L sin i cos i) = (1.736, 2.068), so CE is the reflected wavefront and the
+% right triangles ABC and CEA (common hypotenuse AC, BC = AE) are congruent: r = i.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[mirror back] (-1.4,-0.22) rectangle (5.6,0);
+  \draw[mirror] (-1.4,0) -- (5.6,0);
+  \coordinate (A) at (0,0); \coordinate (C) at (4.2,0);
+  \coordinate (B) at (2.464,2.068); \coordinate (E) at (1.736,2.068);
+  % normals
+  \draw[guide] (A) -- (0,2.6); \draw[guide] (C) -- (4.2,2.6);
+  % incident rays (d = (0.643,-0.766))
+  \draw[ray] (-1.607,1.915) -- (A);
+  \draw[ray] ($(B)+(-0.900,1.072)$) -- (C);
+  % reflected rays (d' = (0.643,0.766))
+  \draw[ray=0.6] (A) -- ($(A)+(2.250,2.681)$);
+  \draw[ray] (C) -- ($(C)+(0.900,1.072)$);
+  % wavelet from A
+  \draw[cTeal!70,hair line,dash pattern=on 2pt off 1.5pt] (A) ++(22:2.7) arc[start angle=22,end angle=82,radius=2.7];
+  % wavefronts
+  \draw[wavefront,construction] (A) -- (B);
+  \draw[wavefront,construction] (C) -- (E);
+  % right angles at B and E
+  \draw[right angle] (B) -- ++(-130:0.2) -- ++(-40:0.2) -- ++(50:0.2);
+  \draw[right angle] (E) -- ++(-50:0.2) -- ++(-140:0.2) -- ++(130:0.2);
+  % angles
+  \draw[angle arc] (0.75,0) arc[start angle=0,end angle=40,radius=0.75];
+  \node at (20:1.0) {$i$};
+  \draw[angle arc] ($(C)+(-0.75,0)$) arc[start angle=180,end angle=140,radius=0.75];
+  \node at ($(C)+(160:1.0)$) {$r$};
+  % labels
+  \foreach \p/\a/\t in {A/north/A, C/north/C}{\node[anchor=\a,fill=white,inner sep=1.5pt] at ($(\p)+(0,-0.24)$) {$\t$};}
+  \node[anchor=south west,inner sep=1.5pt] at (B) {$B$};
+  \node[anchor=south east,inner sep=1.5pt] at (E) {$E$};
+  \node[anchor=west,text=cSteel,font=\small] at ($(B)!0.5!(C)+(0.08,0.05)$) {$v\tau$};
+  \node[anchor=east,text=cSteel,font=\small] at ($(A)!0.42!(E)+(-0.05,0.05)$) {$v\tau$};
+  \node[anchor=east,text=cTeal,font=\footnotesize] at (-0.1,2.75) {wavelet from $A$};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% semi_nand_universal: NOT, AND and OR built from NAND gates alone
+% (Vol VI Ch 8, fig:semi-nand-universal).
+% (a) NOT: both inputs tied, Y = not(A.A) = not A.
+% (b) AND: a NAND followed by a NAND wired as NOT: Y = not(not(A.B)) = A.B.
+% (c) OR: invert each input with a NAND-NOT, then NAND: Y = not(notA . notB) = A + B
+%     (De Morgan).
+\begin{tikzpicture}[circuit]
+  % (a) NOT
+  \node[american nand port,scale=0.8] (a1) at (0,0) {};
+  \draw (a1.in 1) -- ++(-0.3,0) coordinate (t1);
+  \draw (a1.in 2) -- ++(-0.3,0) coordinate (t2);
+  \draw (t1) -- (t2); \draw ($(t1)!0.5!(t2)$) -- ++(-0.4,0) node[left] {$A$};
+  \node[dot] at ($(t1)!0.5!(t2)$) {};
+  \draw (a1.out) -- ++(0.3,0) node[right] {$\overline{A}$};
+  \node[anchor=north] at (-0.2,-1.2) {(a) NOT};
+  % (b) AND
+  \node[american nand port,scale=0.8] (b1) at (3.4,0) {};
+  \node[american nand port,scale=0.8] (b2) at (5.2,0) {};
+  \draw (b1.in 1) -- ++(-0.3,0) node[left] {$A$};
+  \draw (b1.in 2) -- ++(-0.3,0) node[left] {$B$};
+  \draw (b2.in 1) -- ++(-0.2,0) coordinate (u1);
+  \draw (b2.in 2) -- ++(-0.2,0) coordinate (u2);
+  \draw (u1) -- (u2); \draw (b1.out) -- ($(u1)!0.5!(u2)$);
+  \node[dot] at ($(u1)!0.5!(u2)$) {};
+  \draw (b2.out) -- ++(0.3,0) node[right] {$A\cdot B$};
+  \node[anchor=north] at (4.3,-1.2) {(b) AND};
+  % (c) OR
+  \node[american nand port,scale=0.8] (c1) at (9.0,0.75) {};
+  \node[american nand port,scale=0.8] (c2) at (9.0,-0.75) {};
+  \node[american nand port,scale=0.8] (c3) at (11.0,0) {};
+  \foreach \g/\lab in {c1/A,c2/B}{
+    \draw (\g.in 1) -- ++(-0.3,0) coordinate (v1);
+    \draw (\g.in 2) -- ++(-0.3,0) coordinate (v2);
+    \draw (v1) -- (v2); \draw ($(v1)!0.5!(v2)$) -- ++(-0.4,0) node[left] {$\lab$};
+    \node[dot] at ($(v1)!0.5!(v2)$) {};}
+  \draw (c1.out) -| ($(c3.in 1)+(-0.35,0)$) -- (c3.in 1);
+  \draw (c2.out) -| ($(c3.in 2)+(-0.35,0)$) -- (c3.in 2);
+  \draw (c3.out) -- ++(0.3,0) node[right] {$A+B$};
+  \node[anchor=north] at (10.0,-1.2) {(c) OR};
+\end{tikzpicture}

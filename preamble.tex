@@ -73,10 +73,10 @@
   \iffigcache\tikzexternalenable\tikzsetnextfilename{#1}\fi
   \tikzset{every picture/.append style={bookfigure}}%
   \figfile{#1}\input{\thefigfile}\endgroup}
-% the folder of a figure: the first of figures/{foundations,vol1,vol2,vol3,vol4,vol5}/ holding NAME.tex
+% the folder of a figure: the first of figures/{foundations,vol1,vol2,vol3,vol4,vol5,vol6}/ holding NAME.tex
 \makeatletter
 \newcommand{\figfile}[1]{\def\thefigfile{figures/#1}%
-  \@for\figdir:=foundations,vol1,vol2,vol3,vol4,vol5\do{%
+  \@for\figdir:=foundations,vol1,vol2,vol3,vol4,vol5,vol6\do{%
     \IfFileExists{figures/\figdir/#1.tex}{\edef\thefigfile{figures/\figdir/#1}}{}}}
 \makeatother
 
@@ -174,6 +174,8 @@
 
 % ----------------------------------------------------------------- TOC ------
 \setcounter{tocdepth}{1}
+% room for four-digit page numbers in the contents (the book passed 1000 pages)
+\makeatletter\renewcommand{\@pnumwidth}{2.1em}\renewcommand{\@tocrmarg}{3.0em}\makeatother
 \setcounter{secnumdepth}{3}
 % \volumetocline{numeral}{title}{page}: the top level of the contents
 \newcommand{\volumetocline}[3]{\par\addvspace{20pt}\noindent

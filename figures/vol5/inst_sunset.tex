@@ -1,0 +1,31 @@
+% inst_sunset: why the noon sky is blue and the setting Sun red (fig:inst-sunset).
+% Schematic, atmosphere thickness exaggerated (the real ratio of the horizontal path
+% to the vertical one is about 40 for a uniform 8 km layer on a 6400 km Earth, not the
+% 3 or so drawn here).  Sunlight from overhead crosses a short air path; at sunset it
+% crosses a long one, and the blue is scattered out of the direct beam on the way.
+\begin{tikzpicture}
+  \def\Re{6}\def\Ra{7.1}
+  \fill[cPrim!7] (52:\Ra) arc[start angle=52,end angle=128,radius=\Ra]
+                -- (128:\Re) arc[start angle=128,end angle=52,radius=\Re] -- cycle;
+  \fill[cEarth] (52:\Re) arc[start angle=52,end angle=128,radius=\Re] -- (128:\Re-0.6) -- (52:\Re-0.6) -- cycle;
+  \draw[outline] (52:\Re) arc[start angle=52,end angle=128,radius=\Re];
+  \draw[thin line,cPrim!50] (52:\Ra) arc[start angle=52,end angle=128,radius=\Ra];
+  \node[cPrim!70!cInk,anchor=south west] at (68:\Ra) {top of the atmosphere};
+  \coordinate (O) at (90:\Re);
+  \node[point mass] at (O) {};
+  \node[anchor=north] at ($(O)+(0,-0.08)$) {observer};
+  % overhead sunlight
+  \draw[construction,cInk!70,mid arrow=0.35] ($(O)+(0,2.2)$) -- (O);
+  \node[anchor=west,align=left] at ($(O)+(0.08,1.9)$) {noon Sun:\\short path};
+  % sunset light along the horizon
+  \coordinate (H) at ($(O)+(-3.80,0)$);  % where y = Re meets the circle of radius Ra
+  \draw[construction,cInk!70] ($(H)+(-1.0,0)$) -- (H);
+  \draw[construction,cCrim,mid arrow=0.6] (H) -- (O);
+  \node[anchor=south] at ($(H)+(-0.5,0.05)$) {setting Sun};
+  \node[anchor=north,cCrim] at ($(O)+(-3.0,-0.08)$) {long path};
+  % blue scattered out of the sunset beam
+  \foreach \x in {-2.6,-1.9,-1.2}{
+    \draw[cPrim,-smallhead,thin line] ($(O)+(\x,0)$) -- ++(0,0.55);
+    \draw[cPrim,-smallhead,thin line] ($(O)+(\x,0)$) -- ++(-0.35,0.42);}
+  \node[cPrim,anchor=south] at ($(O)+(-1.9,0.6)$) {blue scattered out};
+\end{tikzpicture}

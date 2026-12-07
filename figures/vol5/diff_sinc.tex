@@ -1,0 +1,25 @@
+% diff_sinc: the single-slit intensity pattern (Vol V Ch 5, fig:diff-sinc)
+% I/I0 = (sin(alpha)/alpha)^2 with alpha = pi a sin(theta)/lambda, plotted against
+% u = a sin(theta)/lambda (pgfmath sin takes degrees, so sin(alpha) = sin(180 u)).
+% Minima at u = +-1, +-2, +-3.  Secondary maxima (roots of tan(alpha) = alpha) at u = 1.430, 2.459,
+% 3.471 with I/I0 = 0.0472, 0.0165, 0.0083; the half-integer rule u = 1.5, 2.5 (grey guides) is close
+% but not exact.  The pale curve is 20 I/I0 for |u| > 1, to make the secondary maxima visible.
+% 400 samples on [-3.6,3.6] never hit u = 0 exactly.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=10.5cm, height=4.4cm, scale only axis,
+    xmin=-3.7, xmax=3.9, ymin=0, ymax=1.12, samples=400,
+    xlabel={$a\sin\theta/\lambda$}, ylabel={$\Inten/\Inten_0$},
+    xlabel style={anchor=north east, at={(axis description cs:1,0)}, yshift=-15pt},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt},
+    xtick={-3,-2,-1,0,1,2,3}, ytick={0.5,1}]
+  \addplot[cTeal!45, domain=1:3.6, thin line] {20*(sin(180*x)/(pi*x))^2};
+  \addplot[cTeal!45, domain=-3.6:-1, thin line] {20*(sin(180*x)/(pi*x))^2};
+  \addplot[cTeal, domain=-3.6:3.6] {(sin(180*x)/(pi*x))^2};
+  \draw[guide] (axis cs:1.5,0) -- (axis cs:1.5,1.0);
+  \draw[guide] (axis cs:2.5,0) -- (axis cs:2.5,0.42);
+  \node[cTeal!80!cInk,anchor=south east,font=\footnotesize] at (axis cs:1.3,0.9) {$\times 20$};
+  \node[anchor=west,font=\footnotesize,align=left] at (axis cs:1.62,0.70) {$0.047$ at $1.43$\\[-1pt](not $1.5$)};
+  \node[anchor=west,font=\footnotesize,align=left] at (axis cs:2.62,0.38) {$0.017$\\[-1pt]at $2.46$};
+  \node[anchor=east,font=\footnotesize,align=right] at (axis cs:-1.08,0.62) {central maximum\\[-1pt]twice as wide};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% refr_slab: lateral shift through a parallel-sided slab (fig:refr-slab).
+% Slab of thickness t = 1.6 and n = 1.5; angle of incidence i = 55 deg, so r = 33.1 deg.
+% Entry point P = (0,0), exit point Q = (t tan r, -t).  At the second face Snell's law runs
+% backwards, so the emergent ray is parallel to the incident one.  The incident ray produced
+% (dashed) and the emergent ray are separated by d = PQ sin(i - r) = t sin(i - r)/cos r.
+\begin{tikzpicture}
+  \def\i{55}\def\t{1.6}
+  \pgfmathsetmacro\r{asin(sin(\i)/1.5)}
+  \pgfmathsetmacro\qx{\t*tan(\r)}
+  \filldraw[glass] (-2.2,0) rectangle (3.6,-\t);
+  \coordinate (P) at (0,0); \coordinate (Q) at (\qx,-\t);
+  \draw[guide] (0,1.2) -- (0,-\t-0.5);
+  \draw[guide] (\qx,0.5) -- (\qx,-\t-1.2);
+  \draw[ray] (90+\i:2.2) -- (P);
+  \draw[ray] (P) -- (Q);
+  \draw[ray] (Q) -- ++(-90+\i:2.3);
+  \draw[virtual ray] (P) -- ++(-90+\i:3.3) coordinate (X);
+  % perpendicular from Q to the produced incident ray
+  \coordinate (F) at ($(P)!(Q)!(X)$);
+  \draw[dim] (Q) -- (F);
+  \node[text=cSteel] at ($(Q)!0.5!(F)+(-35:0.28)$) {$d$};
+  \draw[angle arc] (0,0.75) arc[start angle=90,end angle=90+\i,radius=0.75];
+  \node at (90+\i/2:1.0) {$i$};
+  \draw[angle arc] (0,-0.8) arc[start angle=-90,end angle=-90+\r,radius=0.8];
+  \node at (-90+\r/2:1.05) {$r$};
+  \draw[angle arc] ($(Q)+(0,-0.75)$) arc[start angle=-90,end angle=-90+\i,radius=0.75];
+  \node at ($(Q)+(-90+\i/2:1.0)$) {$i$};
+  \draw[dim] (-1.9,0) -- node[left] {$t$} (-1.9,-\t);
+  \node[anchor=south west,inner sep=1.5pt] at (P) {$P$};
+  \node[anchor=north east,inner sep=1.5pt] at (Q) {$Q$};
+  \node[anchor=east,text=cPrim!70!cInk] at (3.5,-0.3) {glass, $n$};
+\end{tikzpicture}

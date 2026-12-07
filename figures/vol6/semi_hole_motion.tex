@@ -1,0 +1,24 @@
+% semi_hole_motion: how a hole moves (Vol VI Ch 8, fig:semi-hole-motion).
+% A row of bond sites, each normally holding a valence electron.  A field E points to
+% the left, so electrons are pushed to the right.  In each step the bound electron
+% to the LEFT of the vacancy hops right into it (against E); the vacancy therefore
+% moves one site to the LEFT, along E, like a positive charge.
+\begin{tikzpicture}
+  \foreach \row/\h/\lab in {0/4/(a),-1.0/3/(b),-2.0/2/(c)}{
+    \draw[cGrey,thin line] (0,\row) -- (6.0,\row);
+    \foreach \k in {0,...,5}{
+      \ifnum\k=\h
+        \node[hole,minimum size=5pt] at (\k+0.5,\row) {};
+      \else
+        \node[electron,minimum size=4.6pt] at (\k+0.5,\row) {};
+      \fi}
+    \node[anchor=east] at (-0.2,\row) {\lab};
+  }
+  % hop arrows: the electron at site h-1 hops into the vacancy at h
+  \draw[-smallhead,thin line,cPrim] (3.5,-0.25) to[out=-40,in=-140] (4.5,-0.25);
+  \draw[-smallhead,thin line,cPrim] (2.5,-1.25) to[out=-40,in=-140] (3.5,-1.25);
+  \node[anchor=west,font=\footnotesize,cPrim] at (6.2,-0.55) {electron hops};
+  \draw[efield] (3.0,0.55) -- (1.0,0.55) node[left] {$\vE$};
+  \draw[-bookhead,construction,cCrim] (4.5,-2.55) -- (2.5,-2.55);
+  \node[anchor=north,cCrim,font=\footnotesize] at (3.5,-2.65) {hole moves};
+\end{tikzpicture}

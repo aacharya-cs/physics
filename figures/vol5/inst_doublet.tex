@@ -1,0 +1,39 @@
+% inst_doublet: chromatic aberration of a lens and its cure (fig:inst-doublet).
+% Schematic, with the colour spread exaggerated.  (a) A single converging lens: since
+% 1/f = (n - 1)(1/R1 - 1/R2) and n is larger for violet, violet focuses nearer the
+% lens (F_v) than red (F_r).  (b) A converging crown lens cemented to a weaker diverging
+% flint lens with omega_1/f_1 + omega_2/f_2 = 0: red and violet share one focus F.
+\begin{tikzpicture}
+  \tikzset{flint/.style={fill=cTeal!14,draw=cTeal!70!cInk,thin line}}
+  % ---------------- (a)
+  \begin{scope}
+    \draw[optic axis] (-1.6,0) -- (4.8,0);
+    \filldraw[glass] (0,1.2) .. controls (0.32,0.6) and (0.32,-0.6) .. (0,-1.2)
+                     .. controls (-0.32,-0.6) and (-0.32,0.6) .. (0,1.2);
+    \foreach \y in {0.85,-0.85}{
+      \draw[construction,cInk!70,mid arrow] (-1.6,\y) -- (0,\y);
+      \draw[thin line,cPlum] (0,\y) -- (3.0,0) -- ($(3.0,0)!-0.35!(0,\y)$);
+      \draw[thin line,cCrim] (0,\y) -- (3.9,0) -- ($(3.9,0)!-0.2!(0,\y)$);}
+    \node[dot,cPlum] at (3.0,0) {};  \node[dot,cCrim] at (3.9,0) {};
+    \node[cPlum,anchor=north] at (2.95,-0.12) {$F_v$};
+    \node[cCrim,anchor=south] at (3.95,0.12) {$F_r$};
+    \node[anchor=north,align=center] at (1.6,-1.45) {(a) single lens:\\violet focuses nearer};
+  \end{scope}
+  % ---------------- (b)
+  \begin{scope}[xshift=7.6cm]
+    \draw[optic axis] (-1.6,0) -- (4.8,0);
+    \filldraw[glass] (0,1.2) .. controls (-0.32,0.6) and (-0.32,-0.6) .. (0,-1.2)
+                     .. controls (0.22,-0.6) and (0.22,0.6) .. (0,1.2);
+    \filldraw[flint] (0,1.2) .. controls (0.22,0.6) and (0.22,-0.6) .. (0,-1.2)
+                     -- (0.25,-1.2) .. controls (0.12,-0.6) and (0.12,0.6) .. (0.25,1.2) -- cycle;
+    \foreach \y in {0.85,-0.85}{
+      \draw[construction,cInk!70,mid arrow] (-1.6,\y) -- (-0.1,\y);
+      \draw[thin line,cPlum] (0.2,\y) -- (3.6,0) -- ($(3.6,0)!-0.3!(0.2,\y)$);
+      \draw[thin line,cCrim] (0.2,{\y*1.02}) -- (3.6,0) -- ($(3.6,0)!-0.3!(0.2,{\y*1.02})$);}
+    \node[dot,cInk] at (3.6,0) {};
+    \node[anchor=north] at (3.6,-0.12) {$F$};
+    \node[cPrim!70!cInk,anchor=south east] at (-0.02,1.25) {crown};
+    \node[cTeal!70!cInk,anchor=south west] at (0.22,1.25) {flint};
+    \node[anchor=north,align=center] at (1.6,-1.45) {(b) achromatic doublet:\\one focus for red and violet};
+  \end{scope}
+\end{tikzpicture}

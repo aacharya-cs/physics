@@ -1,0 +1,46 @@
+% intf_prism_lens: a plane wave through a prism and through a lens (Vol V Ch 4, fig:intf-prism-lens)
+% Coordinates from tools/figgen/optics/intf_prism_lens.py (exact ray trace, n = 1.5).  Wavefronts
+% (teal) join points of equal optical path length (equal travel time), Huygens' rule in effect.
+% (a) equilateral prism, side 3 cm, at minimum deviation (37.2 deg): the wavefront enters the
+%     thick part (the base) last and is held back longest there, so it swings towards the base.
+% (b) biconvex lens, R = 3 cm both faces, centre thickness 0.8 cm:
+%     the middle of the wavefront crosses the most glass and lags, so the wavefront becomes a
+%     converging sphere centred on the focus F (paraxial f = 3.14 units from the centre).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a) prism
+  \begin{scope}
+    \draw[glass] (-1.5,0) -- (1.5,0) -- (0,2.598) -- cycle;
+    \draw[ray] (-3.520,-0.236) -- (-1.182,0.550); \draw[construction,cAcc] (-1.182,0.550) -- (1.182,0.550); \draw[ray=0.6] (1.182,0.550) -- (4.026,-0.406);
+    \draw[ray] (-3.642,0.126) -- (-0.894,1.050); \draw[construction,cAcc] (-0.894,1.050) -- (0.894,1.050); \draw[ray=0.6] (0.894,1.050) -- (3.737,0.094);
+    \draw[ray] (-3.764,0.488) -- (-0.605,1.550); \draw[construction,cAcc] (-0.605,1.550) -- (0.605,1.550); \draw[ray=0.6] (0.605,1.550) -- (3.449,0.594);
+    \draw[wavefront,construction] plot coordinates {(-3.093,-0.254) (-3.434,0.760)};
+    \draw[wavefront,construction] plot coordinates {(-2.334,0.001) (-2.675,1.015)};
+    \draw[wavefront,construction] plot coordinates {(-1.576,0.256) (-1.917,1.270)};
+    \draw[wavefront,construction] plot coordinates {(-0.960,0.350) (-0.960,0.850) (-0.964,0.946) (-1.159,1.525)};
+    \draw[wavefront,construction] plot coordinates {(-0.427,0.350) (-0.427,1.750)};
+    \draw[wavefront,construction] plot coordinates {(0.106,0.350) (0.106,1.750)};
+    \draw[wavefront,construction] plot coordinates {(0.640,0.350) (0.640,1.450) (0.654,1.533) (0.703,1.678)};
+    \draw[wavefront,construction] plot coordinates {(1.173,0.350) (1.173,0.550) (1.193,0.627) (1.461,1.423)};
+    \draw[wavefront,construction] plot coordinates {(1.879,0.155) (2.220,1.168)};
+    \node[anchor=north] at (0.1,-0.75) {(a) prism: tilted towards the base};
+  \end{scope}
+  % (b) lens
+  \begin{scope}[xshift=7.4cm,yshift=1.0cm]
+    \draw[optic axis] (-2.7,0) -- (4.5,0);
+    \draw[glass] (0,1.497) arc[start angle=150.06,end angle=209.94,radius=3]
+                 arc[start angle=-29.94,end angle=29.94,radius=3];
+    \draw[ray] (-2.600,-0.770) -- (-0.299,-0.770); \draw[construction,cAcc] (-0.299,-0.770) -- (0.313,-0.716); \draw[ray=0.4] (0.313,-0.716) -- (4.367,0.381);
+    \draw[ray] (-2.600,-0.550) -- (-0.349,-0.550); \draw[construction,cAcc] (-0.349,-0.550) -- (0.357,-0.506); \draw[ray=0.4] (0.357,-0.506) -- (4.488,0.252);
+    \draw[ray] (-2.600,0.550) -- (-0.349,0.550); \draw[construction,cAcc] (-0.349,0.550) -- (0.357,0.506); \draw[ray=0.4] (0.357,0.506) -- (4.488,-0.252);
+    \draw[ray] (-2.600,0.770) -- (-0.299,0.770); \draw[construction,cAcc] (-0.299,0.770) -- (0.313,0.716); \draw[ray=0.4] (0.313,0.716) -- (4.367,-0.381);
+    \draw[wavefront,construction] (-2.1,-0.77) -- (-2.1,0.77);
+    \draw[wavefront,construction] (-1.2,-0.77) -- (-1.2,0.77);
+    \draw[wavefront,construction] plot[smooth] coordinates {(-0.300,-0.770) (-0.316,-0.548) (-0.327,-0.328) (-0.333,-0.109) (-0.333,0.109) (-0.327,0.328) (-0.316,0.548) (-0.300,0.770)};
+    \draw[wavefront,construction] plot[smooth] coordinates {(0.298,-0.718) (0.282,-0.511) (0.272,-0.306) (0.267,-0.102) (0.267,0.102) (0.272,0.306) (0.282,0.511) (0.298,0.718)};
+    \draw[wavefront,construction] plot[smooth] coordinates {(1.160,-0.487) (1.132,-0.364) (1.112,-0.224) (1.101,-0.076) (1.101,0.076) (1.112,0.224) (1.132,0.364) (1.160,0.487)};
+    \draw[wavefront,construction] plot[smooth] coordinates {(2.028,-0.252) (2.012,-0.167) (2.003,-0.087) (2.000,0.000) (2.003,0.087) (2.012,0.167) (2.028,0.252)};
+    \node[dot,cInk] at (3.14,0) {};
+    \node[anchor=north] at (3.14,-0.08) {$F$};
+    \node[anchor=north] at (0.9,-1.55) {(b) lens: a converging sphere};
+  \end{scope}
+\end{tikzpicture}

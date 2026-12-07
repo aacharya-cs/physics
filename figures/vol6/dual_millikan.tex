@@ -1,0 +1,23 @@
+% dual_millikan: the measurements of ex:dual-millikan with their best straight line
+% (Vol VI Ch 1, fig:dual-millikan).
+% Data (f in 1e14 Hz, V0 in V): (6.0,0.19) (7.0,0.60) (8.0,1.02) (9.0,1.42) (10.0,1.85).
+% Least-squares line (computed in python3): V0 = 0.414 f - 2.296, so h/e = 4.14e-15 V s,
+% h = 6.62e-34 J s, f0 = 5.55e14 Hz, phi0 = 2.30 eV (potassium).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.2cm, height=5.8cm,
+    xmin=0, xmax=11.2, ymin=-2.6, ymax=2.3,
+    axis x line=middle, axis y line=left,
+    xtick={2,4,6,8,10}, ytick={-2,-1,1,2},
+    xlabel={$f$ (\SI{e14}{Hz})}, ylabel={$V_0$ (\si{V})},
+    xlabel style={at={(axis description cs:1,0.53)},anchor=south east},
+    ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south west}]
+  \addplot[cPrim,domain=5.546:10.6,samples=2] {0.414*x-2.296};
+  \addplot[cPrim,thin line,dash pattern=on 3pt off 2pt,domain=0:5.546,samples=2] {0.414*x-2.296};
+  \addplot[only marks,mark=*,mark size=1.8pt,cInk] coordinates {(6.0,0.19) (7.0,0.60) (8.0,1.02) (9.0,1.42) (10.0,1.85)};
+  \node[dot,cPrim] at (axis cs:5.546,0) {};
+  \draw[leader] (axis cs:5.546,0) -- (axis cs:4.3,0.9) node[anchor=south,font=\footnotesize] {$f_0=\SI{5.55e14}{Hz}$};
+  \node[dot,cPrim] at (axis cs:0,-2.296) {};
+  \node[anchor=west,font=\footnotesize] at (axis cs:0.3,-2.3) {$-\phi_0/e=\SI{-2.30}{V}$};
+  \node[anchor=north west,font=\footnotesize,align=left] at (axis cs:7.4,-0.45) {slope \SI{0.414}{V}\\per \SI{e14}{Hz}};
+\end{axis}
+\end{tikzpicture}

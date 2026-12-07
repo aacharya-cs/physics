@@ -1,0 +1,36 @@
+% refr_cutlens: cutting or covering a lens (fig:refr-cutlens).
+% (a) An equiconvex lens cut along a plane containing the axis: each half keeps both curved
+%     faces, so f is unchanged (each passes half the light).
+% (b) Cut along the plane perpendicular to the axis through the centre: each half is
+%     plano-convex with one face of radius R, so 1/f' = (n-1)/R = 1/(2f): f' = 2f.
+% (c) The lower half covered: object at u = -2 (f = 1 drawing unit), image at v = 2, m = -1.
+%     Every ray from the object tip that passes the open half (heights 0.25, 0.6, 0.95 on the
+%     lens) meets at the image tip (2, -0.5); the image is whole but receives half the light.
+\begin{tikzpicture}
+  \def\lens#1{\filldraw[glass] ($(#1)+(0,1.1)$) arc[start angle=27.3,end angle=-27.3,radius=2.4]
+       arc[start angle=207.3,end angle=152.7,radius=2.4] -- cycle;}
+  % (a)
+  \lens{0,0}
+  \draw[cCrim,thin line,dash pattern=on 3pt off 2pt] (-0.6,0) -- (0.6,0);
+  \node[anchor=north,align=center] at (0,-1.35) {(a) cut along the axis:\\each half: $f$};
+  % (b)
+  \begin{scope}[xshift=3.7cm]
+    \lens{0,0}
+    \draw[cCrim,thin line,dash pattern=on 3pt off 2pt] (0,1.3) -- (0,-1.3);
+    \node[anchor=north,align=center] at (0,-1.35) {(b) cut across the axis:\\each half: $2f$};
+  \end{scope}
+  % (c)
+  \begin{scope}[xshift=9.1cm]
+    \draw[optic axis] (-2.4,0) -- (2.6,0);
+    \filldraw[glass] (0,1.1) arc[start angle=7.8,end angle=-7.8,radius=8.1]
+       arc[start angle=187.8,end angle=172.2,radius=8.1] -- cycle;
+    \fill[cInk] (-0.16,0) rectangle (0.16,-1.15);
+    \foreach \y in {0.25,0.6,0.95}{
+      \draw[ray] (-2,0.5) -- (0,\y);
+      \draw[ray] (0,\y) -- (2,-0.5);}
+    \draw[object] (-2,0) -- (-2,0.5);
+    \draw[real image] (2,0) -- (2,-0.5);
+    \node[anchor=west,font=\footnotesize] at (0.25,-0.85) {covered};
+    \node[anchor=north,align=center] at (0,-1.35) {(c) half covered: the whole image,\\with half the brightness};
+  \end{scope}
+\end{tikzpicture}

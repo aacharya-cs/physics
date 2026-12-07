@@ -1,0 +1,42 @@
+% refl_uv_lab: finding the focal length of a concave mirror on an optical bench (Vol V Ch 1,
+% fig:refl-uv-lab).  Side view, 1 unit = 1 cm on the page, the bench scale reading 0-100 cm drawn over
+% 10 page units.  Mirror at the 90 cm mark (page x = 9.0), object needle O at 65 cm (u = -25 cm), image
+% needle I at 90 - 16.7 = 73.3 cm (v = -16.7 cm for f = -10 cm).  The inverted real image of O's tip
+% (primary) is seen to coincide with the tip of I when parallax has been removed.
+\begin{tikzpicture}
+  % bench and scale
+  \fill[cBlock] (0,0) rectangle (10,0.35);
+  \draw[outline] (0,0) rectangle (10,0.35);
+  \foreach \x in {0,1,...,10}{\draw[hair line] (\x,0.35) -- (\x,0.2);}
+  \foreach \x in {0.5,1.5,...,9.5}{\draw[hair line] (\x,0.35) -- (\x,0.27);}
+  \foreach \x/\l in {0/0,2/20,4/40,6/60,8/80,10/100}{\node[anchor=north,small label] at (\x,0) {\l};}
+  \fill[cSteel!50] (0.3,-0.6) rectangle (0.55,0) (9.45,-0.6) rectangle (9.7,0);
+  % uprights
+  \foreach \x in {6.5,7.33,9.0}{\fill[cSteel!60] (\x-0.12,0.35) rectangle (\x+0.12,0.6);
+     \draw[thin line,cSteel] (\x,0.6) -- (\x,1.25);}
+  % the optic axis at the height of the mirror's pole
+  \draw[optic axis] (1.0,2.1) -- (9.5,2.1);
+  % mirror on its stand, pole at (9.0,2.1); drawn with R = 2.0 on the page (the curvature is exaggerated)
+  \pgfmathsetmacro{\a}{asin(0.75/2.0)}
+  \fill[mirror back] (7.0,2.1) ++(-\a:2.0) arc[start angle=-\a,end angle=\a,radius=2.0]
+     -- ++(0.13,0) arc[start angle=\a,end angle=-\a,radius=2.13] -- cycle;
+  \draw[mirror] (7.0,2.1) ++(-\a:2.0) arc[start angle=-\a,end angle=\a,radius=2.0];
+  \draw[thin line,cSteel] (9.0,1.25) -- (9.0,1.35);
+  % object needle (tip above the axis) and image needle (tip below the axis, at the image of O's tip)
+  \draw[construction,cFor] (6.5,1.25) -- (6.5,2.55);
+  \fill[cFor] (6.5,2.55) -- (6.46,2.45) -- (6.54,2.45) -- cycle;
+  \draw[construction,cSteel] (7.33,1.25) -- (7.33,1.80);
+  \fill[cSteel] (7.33,1.80) -- (7.29,1.70) -- (7.37,1.70) -- cycle;
+  \draw[real image] (7.33,2.1) -- (7.33,1.8);
+  % the eye, well back from the image, looking along the axis
+  \draw[thin line] (1.5,2.3) arc[start angle=120,end angle=240,radius=0.23] ;
+  \draw[thin line] (1.39,2.1) -- (1.62,2.1);
+  \draw[guide] (1.65,2.1) -- (2.6,2.1);
+  \node[anchor=east,small label] at (1.2,2.1) {eye};
+  \node[anchor=south,text=cFor] at (6.5,2.6) {$O$};
+  \node[anchor=north west,inner sep=1pt] at (7.4,1.82) {$I$};
+  \node[anchor=west,small label,align=left] at (9.2,1.05) {concave\\mirror};
+  \node[anchor=north,small label] at (5.0,-0.4) {optical bench (scale in cm)};
+  \draw[dim] (6.5,3.25) -- (9.0,3.25) node[midway,above] {$|u|$};
+  \draw[dim] (7.33,0.95) -- (9.0,0.95) node[midway,below] {$|v|$};
+\end{tikzpicture}

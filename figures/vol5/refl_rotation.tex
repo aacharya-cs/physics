@@ -1,0 +1,23 @@
+% refl_rotation: turning a mirror by theta turns the reflected ray by 2 theta (Vol V Ch 1, fig:refl-rotation).
+% Incident ray arrives from the direction 125 deg (fixed).  Mirror 1 horizontal: normal at 90 deg,
+% i = 35 deg, reflected ray along 55 deg.  Mirror 2 turned by theta = 12 deg about O: normal at 102 deg,
+% i = 23 deg, reflected ray along 102 - 23 = 79 deg.  79 - 55 = 24 deg = 2 theta.
+\begin{tikzpicture}
+  \draw[mirror,cGrey] (-2.2,0) -- (2.2,0);
+  \fill[mirror back] (12:-2.2) -- (12:2.2) -- ($(12:2.2)+(-78:0.13)$) -- ($(12:-2.2)+(-78:0.13)$) -- cycle;
+  \draw[mirror] (12:-2.2) -- (12:2.2);
+  \draw[guide] (0,0) -- (90:2.55) node[anchor=south,text=cInk] {$N_1$};
+  \draw[guide] (0,0) -- (102:2.55) node[anchor=south,text=cInk] {$N_2$};
+  \draw[ray] (125:3.0) -- (0,0);
+  \draw[ray,cAcc!45] (0,0) -- (55:3.0) node[anchor=south west,text=cInk] {$R_1$};
+  \draw[ray] (0,0) -- (79:3.0) node[anchor=south,text=cInk] {$R_2$};
+  \draw[angle arc] (1.5,0) arc[start angle=0,end angle=12,radius=1.5];
+  \node[anchor=west] at (6:1.5) {$\theta$};
+  \draw[angle arc] (90:1.1) arc[start angle=90,end angle=102,radius=1.1];
+  \node at (96:1.35) {$\theta$};
+  \draw[angle arc] (55:2.1) arc[start angle=55,end angle=79,radius=2.1];
+  \node at (67:2.4) {$2\theta$};
+  \node[anchor=north,inner sep=3pt] at (0,0) {$O$};
+  \node[anchor=east,small label] at (125:3.0) {incident};
+  \node[anchor=south,small label,text=cGrey] at (-1.75,0.03) {old position};
+\end{tikzpicture}

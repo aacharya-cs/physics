@@ -1,206 +1,334 @@
-% Volume III opening, written from the radioactivity source (sec0)
+% Volume III opening: purpose, map, foundations, examinations, outcomes, units and notation
+% Written from the source's ch01 (Why Study Oscillations and Waves?, its notation table and its
+% mathematical toolkit), on the model of chapters/vol4/opening.tex.
 \volumeopening{About This Volume}
 
-A gram of radium sitting on a bench is never quite still. Every second, about \num{3.7e10} of its nuclei
-break apart, each one firing out a helium nucleus at about five percent of the speed of light. The
-sample stays measurably warmer than its surroundings, year after year, with no fuel and no wire. In
-1903, when Pierre Curie and Albert Laborde first measured that heat, it looked like a violation of the
-conservation of energy, the principle on which the whole of Volume~I rests. It turned out to be the
-first glimpse of an energy store about a million times deeper than chemistry: the binding of the
-nucleus.
+Almost everything interesting in the world repeats. A heart beats about seventy times a minute; lungs fill
+and empty; the Earth spins once a day and circles the Sun once a year. A clock ticks, a swing swings, a
+guitar string sings, a child bounces on a trampoline. The tiny quartz crystal in a wristwatch trembles
+$32\,768$ times a second, and the watch counts those trembles to move its second hand. Look closely
+enough and the atoms of every solid, this page and the chair beneath you, are jiggling about fixed places,
+never still; look far enough and whole stars pulse in brightness. The study of \textbf{oscillations} is the
+study of all this repeating, to-and-fro motion, and the remarkable discovery at its heart is that an enormous
+part of it obeys one simple law: the acceleration is proportional to the displacement from a home position and
+directed back towards it, $a=-\omega^{2}x$.
 
-This volume follows that store from its foundation to its uses. It first establishes what a nucleus is
-made of, how big it is, and why its mass is \emph{less} than the mass of its parts. It then asks what
-happens when a nucleus is unstable: which particles come out, how much energy they carry, and what rule
-governs \emph{when} a given nucleus decays. The answer to the last question is that nothing does; only
-the statistics of many nuclei are lawful, and that one fact produces the exponential law of decay. The
-same curve of binding energy then explains both the fission reactor and the Sun. The volume ends with
-dating rocks and bones, imaging the body, protecting it from radiation, and simulating decay from pure
-randomness.
+Whenever something oscillates, it can also send its rhythm travelling. Pluck a string and the disturbance races
+along it. Speak, and your vocal cords set the air oscillating; the oscillation spreads outwards as
+\textbf{sound} and, a fraction of a second later, sets a listener's eardrum oscillating in the same pattern.
+Drop a stone in a pond and rings of \textbf{waves} carry the splash outwards; an earthquake sends waves through
+the whole planet, and seismologists read them to map the Earth's molten core. Light, radio and the signals of
+a mobile phone are waves too (Volume~IV); so is the ultrasound that lets a doctor see a baby, and the click by
+which a bat finds a moth in the dark. A \textbf{wave} is an oscillation that travels: it carries energy and
+information from place to place, but not matter.
+
+The same mathematics, a single sinusoid and a single wave equation, returns almost unchanged far beyond this
+volume: in music and hearing (pitch, harmony, why a violin and a flute playing the same note sound different);
+in communications (radio, mobile networks, optical fibres); in medicine (ultrasound, the ECG, hearing aids); in
+engineering (why bridges and buildings must be designed \emph{not} to resonate with wind or footsteps); in
+astronomy (the stretching of light from receding galaxies); in chemistry (molecular vibrations, whose spectra
+identify substances); in electronics (every clock and tuned circuit); and in quantum physics, where particles
+themselves behave as waves. By the end of the volume a reader will be able to explain from first principles why
+a heavy child and a light child on the same swing keep identical time (\chref{ch:shmsystems}), why a voice can
+shatter a wine glass (\chref{ch:damped}), why blowing across the mouth of a bottle gives a note
+(\chref{ch:standing}), and why a siren drops in pitch as it passes (\chref{ch:doppler}).
 
 \section*{The Map of the Volume}
 
-The five chapters fall into two parts. Part~A builds the nucleus and its decay; Part~B spends the
-energy that Part~A uncovers.
+The seven chapters fall into two parts. Part~A studies a single oscillator: what its motion is, what makes it,
+and what happens when friction drains it or a periodic push drives it. Part~B lets the oscillation travel.
 
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}@{}}\toprule
 \textbf{Chapter} & \textbf{What it does}\\\midrule
-\multicolumn{2}{@{}l}{\emph{Part A\quad The Nucleus and Its Decay}}\\[1pt]
-\chref{ch:nucleus}\quad The Nucleus & size from Rutherford scattering; mass and energy; mass defect,
-binding energy and the curve of binding energy per nucleon; the nuclear force\\[2pt]
-\chref{ch:decay}\quad Radioactive Decay & $\alpha$, $\beta^-$, $\beta^+$, electron capture and $\gamma$
-decay; $Q$-values and how the energy is shared; the valley of stability; decay series\\[2pt]
-\chref{ch:decaylaw}\quad The Law of Radioactive Decay & $dN/dt=-\lambda N$ from randomness; half-life,
-mean life and activity; branching; decay chains and equilibrium; production at a constant rate\\[3pt]
-\multicolumn{2}{@{}l}{\emph{Part B\quad Nuclear Energy and Its Uses}}\\[1pt]
-\chref{ch:reactions}\quad Nuclear Reactions: Fission and Fusion & reaction $Q$-values and threshold
-energies; fission and the chain reaction; reactors; fusion, the Coulomb barrier and the Sun\\[2pt]
-\chref{ch:nucapps}\quad Applications of Radioactivity & radioactive dating; tracers and medical
-isotopes; radiation dose and shielding; simulating decay with random numbers\\\bottomrule
+\multicolumn{2}{@{}l}{\emph{Part A\quad Oscillations}}\\[1pt]
+\chref{ch:shm}\quad Simple Harmonic Motion & periodic and oscillatory motion; period, frequency, angular
+frequency; SHM defined by $a=-\omega^{2}x$ and why its solution must be a sinusoid; amplitude and phase from the
+starting conditions; the reference circle; velocity, acceleration and their phase relations; perpendicular
+oscillations and Lissajous figures\\[2pt]
+\chref{ch:shmsystems}\quad Systems Executing Simple Harmonic Motion & the restoring force $F=-kx$ and the
+spring--mass system; energy in SHM; the simple, physical and torsional pendulums; combinations of springs; liquid
+columns, floating bodies and a tunnel through the Earth\\[2pt]
+\chref{ch:damped}\quad Damped, Forced and Resonant Oscillations & friction admitted: the decaying oscillation and
+critical damping; a periodic push: forced oscillations, resonance and the quality factor; resonance in the world\\[3pt]
+\multicolumn{2}{@{}l}{\emph{Part B\quad Waves}}\\[1pt]
+\chref{ch:travelling}\quad Travelling Waves & transverse and longitudinal waves; the progressive wave
+$y=A\sin(kx-\omega t)$; the wave equation; particle velocity versus wave speed; sound as a pressure wave; energy, intensity and the decibel\\[2pt]
+\chref{ch:wavespeed}\quad The Speed of Waves & waves on a stretched string, $v=\sqrt{F_T/\mu}$; the speed of
+sound from Newton to Laplace; the effects of temperature, pressure and humidity; echoes, sonar and seismology\\[2pt]
+\chref{ch:standing}\quad Superposition and Standing Waves & the principle of superposition; interference;
+reflection at fixed and free ends; standing waves; the modes of strings and of open and closed pipes; the resonance tube\\[2pt]
+\chref{ch:doppler}\quad Beats and the Doppler Effect & two nearby frequencies and the throbbing they make; the
+change of pitch with the motion of source and observer; shock waves\\\bottomrule
 \end{tabular}
 \end{center}
 
-Two threads tie the chapters together. The binding-energy curve of \chref{ch:nucleus} supplies the
-energetics of every decay in \chref{ch:decay} and of every reaction in \chref{ch:reactions}. The decay
-law of \chref{ch:decaylaw} underlies every application in \chref{ch:nucapps}, from carbon dating to the
-dose received from a medical scan. The chapters can be read in order; a reader short of time can go
-from \chref{ch:nucleus} straight to \chref{ch:reactions} for nuclear energy, or from \chref{ch:decay}
-straight to \chref{ch:decaylaw} for the decay law, at the cost of a few back-references.
+Four threads run through all seven chapters, and it helps to watch for them.
+\begin{itemize}
+\item \textbf{One equation, $a=-\omega^{2}x$.} Whenever a restoring effect is proportional to the displacement,
+the motion is a sinusoid whose period does not depend on its size (\chref{ch:shm}). Springs, pendulums, liquid in
+a U-tube and a floating cylinder all obey it (\chref{ch:shmsystems}); so does the charge in an LC circuit (\chref{ch:ac}), and near the
+bottom of \emph{any} smooth energy valley every system obeys it approximately.
+\item \textbf{Energy sloshing back and forth.} In an oscillation, energy passes continually between kinetic and
+potential forms while their sum stays fixed (\chref{ch:shmsystems}); damping drains that sum and a driving force
+feeds it (\chref{ch:damped}); and a wave carries it along without carrying the medium (\chref{ch:travelling}).
+\item \textbf{A wave as many coupled oscillators.} A string or a column of air is a chain of tiny masses joined
+by springy forces. Each element performs simple harmonic motion, a little later than its neighbour, and that
+steady lag is what we see as a travelling wave (\chref{ch:travelling}). The speed of the wave is set by the
+balance of springiness against inertia (\chref{ch:wavespeed}).
+\item \textbf{Superposition.} Displacements due to two waves simply add. That one rule gives standing waves and
+the notes of every instrument (\chref{ch:standing}), and beats (\chref{ch:doppler}); applied to two
+perpendicular oscillations it draws the Lissajous figures of \chref{ch:shm}.
+\end{itemize}
+
+The chapters are meant to be read in order. A reader in a hurry for waves can read \chref{ch:shm} and then
+go straight to Part~B, coming back to \chref{ch:shmsystems} for the energy of an oscillator when
+\chref{ch:travelling} asks for it.
 
 \section*{What This Volume Builds On}
 
-Almost nothing in this volume needs new mechanics. It needs the conservation laws of Volume~I, applied
-to particles too small to see.
+Oscillations and waves are mechanics: Newton's laws applied to a body that keeps returning, and then to a
+continuous medium. Nearly all the tools come from earlier volumes.
 \begin{itemize}
-\item \textbf{Energy} (\chref{ch:energy}): kinetic and potential energy, and the conservation of their
-sum. Every $Q$-value is an energy balance, and the distance of closest approach in Rutherford scattering is
-a turning point on a potential-energy curve.
-\item \textbf{Momentum} (\chref{ch:collisions}): conservation of momentum in collisions and explosions.
-It fixes how the energy of a decay is shared between the daughter nucleus and the emitted particle, and
-how fast neutrons lose energy in a reactor moderator.
-\item \textbf{Angular momentum and inverse-square orbits} (\chref{ch:rotation}, \chref{ch:gravitation},
-\chref{ch:kepler}): a charged particle passing a nucleus feels a repulsive inverse-square force, the
-mirror image of gravity, so its path is a conic and its angular momentum about the nucleus is conserved.
-\item \textbf{Thermal energy} (\chref{ch:kinetic}): the typical kinetic energy of a particle in a gas at
-temperature $T$ is of order $k_BT$, which decides whether nuclei in the core of the Sun can approach one
-another.
-\item \textbf{Exponentials and probability} (\chref{ch:toolkit}): the exponential function, logarithms and
-first-order equations of growth and decay (Section~\ref{sec:explog}), and averages over a distribution
-(Section~\ref{sec:averages}). The decay law is exactly the equation $dy/dt=-ky$ met there.
+\item \textbf{Newton's laws} (\chref{ch:newton}): a restoring force and $F=ma$ give the equation of every
+oscillator in \chref{ch:shmsystems}, and the net force on a small piece of string gives the wave equation.
+\item \textbf{Work and energy} (\chref{ch:energy}): the potential energy of a spring, $F=-dU/dx$, and
+potential-energy curves with their stable minima. The energy of an oscillator, and the reason almost every
+stable system oscillates harmonically, rest on these.
+\item \textbf{Circular kinematics} (\chref{ch:circkin}): angular velocity and the centripetal acceleration
+$\omega^{2}r$. Simple harmonic motion is the shadow of uniform circular motion, and that picture turns many
+problems into geometry.
+\item \textbf{Rotation} (\chref{ch:rotation}): torque, moment of inertia and the parallel-axis theorem, for the
+physical pendulum and other angular oscillators.
+\item \textbf{Gravitation} (\chref{ch:gravitation}): how $g$ varies with height and depth, which sets the period
+of a pendulum in different places and makes a body dropped into a tunnel through the Earth oscillate.
 \end{itemize}
+From Volume~II it uses the elastic moduli (\chref{ch:solids}), since Young's modulus and the bulk modulus are the
+``springiness'' that sets the speed of sound in solids and fluids; buoyancy and the pressure in a fluid
+(\chref{ch:fluids}), for floating and U-tube oscillators; and adiabatic processes and the ratio $\gamma$ of the
+heat capacities (\chref{ch:thermo}), which is the whole content of Laplace's correction to the speed of sound.
+Volume~IV will meet two oscillations of its own, and they are parallels worth keeping in mind: the LC circuit, an exact
+electrical twin of a mass on a spring (\chref{ch:ac}), and the electromagnetic wave, a travelling oscillation of
+electric and magnetic fields that needs no medium at all (\chref{ch:emwaves}). This volume does not teach
+either; it points ahead to them where the parallel helps.
 
-Some knowledge from Class~12 physics is assumed, and is used without being re-derived.
+The mathematics is collected in the Foundations (\chref{ch:toolkit}), and this volume cites it rather than
+repeating it:
 \begin{itemize}
-\item \textbf{Electrostatics:} Coulomb's law; the electric potential energy $q_1q_2/(4\pi\varepsilon_0r)$
-of two point charges a distance $r$ apart, where $\varepsilon_0$ is the permittivity of free space; and
-the electron-volt as a unit of energy.
-\item \textbf{Magnetic force:} a charge $q$ moving with velocity $\vv$ in a magnetic field $\B$ feels the
-force $q\vv\times\B$, which bends positive and negative particles in opposite directions.
-\item \textbf{Photons:} light of frequency $f$ and wavelength $\lambda_{\text{ph}}$ comes in quanta of
-energy $E=hf=hc/\lambda_{\text{ph}}$ and momentum $E/c$, where $h$ is Planck's constant.
+\item sinusoids, phase, lead and lag (Section~\ref{sec:f-sinusoid}); the equation $d^{2}x/dt^{2}=-\omega^{2}x$
+and why its only solutions are sinusoids (Section~\ref{sec:f-shm}); averages over a cycle (Section~\ref{sec:f-average});
+phasors and the addition of sinusoids (Section~\ref{sec:f-phasor}); and the travelling sinusoid $y=A\sin(kx-\omega t)$
+(Section~\ref{sec:f-wave}). Together these make up Section~\ref{sec:oscill}, worth reading just before
+\chref{ch:shm};
+\item the small-angle and binomial approximations (Section~\ref{sec:approx}), which turn a pendulum into an
+oscillator and give the small corrections to the speed of sound;
+\item exponential decay (Section~\ref{sec:explog}), for the dying amplitude of a damped oscillator;
+\item integration (Section~\ref{sec:integration}), for the energy carried by a wave and for solving the
+equation of motion from scratch.
 \end{itemize}
-Three ideas are genuinely new, and each is flagged where it enters. The equivalence of mass and energy,
-$E=mc^2$, comes from special relativity and is used as an experimentally established fact
-(\chref{ch:nucleus}). The neutrino, a neutral and nearly massless particle, is introduced to save the
-conservation of energy and momentum in $\beta$ decay (\chref{ch:decay}). And quantum tunnelling, by which
-a particle crosses an energy barrier it classically could not climb, is described but not derived
-(\chref{ch:decay} and \chref{ch:reactions}).
+Waves need one further idea, the partial derivative of a quantity that depends on both position and time; it is
+explained before its first use in \chref{ch:travelling}.
 
 \section*{Where This Volume Sits in the Examinations}
 
-The national syllabi have been trimmed in recent cycles, and the table below records what each
-examination currently lists. A thorough understanding of every chapter is still recommended: the decay
-law is also the first-order rate law of chemical kinetics, and JEE Advanced and the Physics Olympiad
-continue to examine it directly.
+Oscillations and waves form one unit in each examination, and a steady source of questions. The table below was
+checked against the official lists current when it was written: the NTA syllabus for JEE (Main) 2026, whose
+Physics units are reported unchanged in the 2027 edition; the NMC syllabus for NEET (UG) 2026; and the JEE
+(Advanced) 2026 syllabus, which is unchanged from 2025. ``No'' means only that the topic is not named in the
+syllabus, and ``partly'' that only some of the row is named. Examining bodies revise these lists, so a reader
+should \textbf{check the current information bulletin} of each examination.
+% Sources (checked 2026-12-05):
+%  JEE Main: NTA, "Syllabus for JEE (Main) - 2026", Physics Unit 10 "Oscillations and Waves" (periodic motion,
+%    periodic functions, SHM and its equation, phase, spring oscillations, energy in SHM, simple pendulum and the
+%    derivation of its period; wave motion, longitudinal and transverse waves, speed of the travelling wave,
+%    progressive wave, superposition, reflection, standing waves in strings and organ pipes, fundamental mode and
+%    harmonics, beats); Experimental Skills items 3 (simple pendulum, dissipation of energy from amplitude^2
+%    against time) and 8 (speed of sound using a resonance tube).  jeemain.nta.nic.in (copy of the official PDF).
+%    The 2027 syllabus (Oct 2026) is reported by several outlets to be unchanged from 2026.
+%  NEET: NMC (UGMEB) attachment "Syllabus for NEET UG-2026", Physics Unit 10 "Oscillations and Waves", word for
+%    word the JEE Main list; Experimental Skills items 3 and 8 as for JEE Main.  nmc.org.in / neet.nta.nic.in
+%  JEE Advanced: "JEE (Advanced) 2026 Syllabus" ("remains the same as JEE Advanced 2025"), jeeadv.ac.in,
+%    Physics, General and Mechanics: "Forced and damped oscillation (in one dimension), resonance. Linear and
+%    angular simple harmonic motions. Hooke's law ... Wave motion (plane waves only), longitudinal and transverse
+%    waves, superposition of waves; Progressive and stationary waves; Vibration of strings and air columns;
+%    Resonance; Beats; Speed of sound in gases; Doppler effect (in sound)."  Experiments: determination of g using
+%    a simple pendulum; speed of sound using a resonance column.
+%  None of the three names: Lissajous figures, the intensity of a wave, the Doppler effect for light.
+%  JEE Main and NEET do not name the Doppler effect (removed in 2024) nor damped and forced oscillations.
 
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}ccc@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.55\textwidth}ccc@{}}\toprule
 \textbf{Topic} & \textbf{JEE Main} & \textbf{NEET} & \textbf{JEE Advanced}\\\midrule
-Nuclear size, mass defect, binding energy, the $\Eb/A$ curve & yes & yes & yes\\
-Fission and fusion (energy release) & yes & yes & yes\\
-Reactions $\mathrm{X}(a,b)\mathrm{Y}$, $Q$-value, threshold energy & no & no & problem source\\
-$\alpha$, $\beta$, $\gamma$ radiation; decay law; half-life, mean life & removed & removed & yes\\
-Successive decay, equilibrium, activation & no & no & problem source\\
-First-order kinetics (Chemistry) & yes & yes & yes\\
-Dating, medical isotopes, dosimetry & enrichment & enrichment & enrichment\\\bottomrule
+Periodic motion; period, frequency; periodic functions & yes & yes & partly\\
+SHM and its equation; phase; displacement as a function of time & yes & yes & yes\\
+Spring oscillations; restoring force and force constant & yes & yes & yes\\
+Energy in SHM (kinetic and potential) & yes & yes & partly\\
+Simple pendulum and the derivation of its period & yes & yes & partly\\
+Angular SHM; physical pendulum; torsion pendulum & no & no & yes\\
+Damped and forced oscillations; resonance & partly & partly & yes\\
+Lissajous figures (perpendicular SHMs) & no & no & no\\
+Transverse and longitudinal waves; the progressive wave & yes & yes & yes\\
+Speed of a wave on a string and of sound in a gas & yes & yes & yes\\
+Energy and intensity of a wave & no & no & no\\
+Superposition and reflection of waves & yes & yes & partly\\
+Standing waves on strings and in pipes; harmonics; resonance tube & yes & yes & yes\\
+Beats & yes & yes & yes\\
+Doppler effect in sound & no & no & yes\\\bottomrule
 \end{tabular}
 \end{center}
+
+The ``partly'' entries: JEE Advanced names ``linear and angular simple harmonic motions'' and the conservation
+of mechanical energy, but not periodic functions or the energy of SHM by name, and it names the simple pendulum
+only as the experiment that measures $g$; it names superposition but not reflection. JEE Main and NEET do not name
+damped or forced oscillations, but both list the experiment in which the energy dissipated by a pendulum is found
+by plotting the square of its amplitude against time, which is damping by another name. This book keeps the
+unlisted topics as well: the intensity of a wave is needed to understand loudness and the energy a wave carries,
+Lissajous figures are the clearest picture of two perpendicular oscillations and their phase difference, and the
+Doppler effect, still in JEE Advanced, is good physics that every reader meets each time an ambulance passes.
 
 \section*{Learning Outcomes}
 
 After working through this volume, a reader should be able to:
 \begin{enumerate}[label=\arabic*.]
-\item compute nuclear radii, densities, mass defects and binding energies from tables of atomic masses,
-keeping the electron masses correctly accounted for (\chref{ch:nucleus});
-\item write balanced equations for $\alpha$, $\beta^-$, $\beta^+$, electron-capture and $\gamma$ decay, and
-compute their $Q$-values and the energy shared between the products (\chref{ch:decay});
-\item derive and apply $N(t)=N_0e^{-\lambda t}$, the half-life and mean life, activity, branching,
-successive decay and production at a constant rate (\chref{ch:decaylaw});
-\item compute $Q$-values and threshold energies of nuclear reactions; explain from the $\Eb/A$ curve why
-fission and fusion release energy; and estimate reactor fuel use, moderator collisions and stellar power
-(\chref{ch:reactions});
-\item date samples from parent and daughter amounts, and solve problems on medical dose and shielding
-(\chref{ch:nucapps});
-\item simulate radioactive decay with random numbers and explain why the exponential law emerges
-(\chref{ch:decaylaw} and \chref{ch:nucapps}).
+\item tell periodic from oscillatory motion, find the period of a periodic function, and decide whether a given
+motion is simple harmonic by testing for $a=-\omega^{2}x$ (\chref{ch:shm});
+\item write the displacement, velocity and acceleration of a simple harmonic oscillator from its starting
+conditions, read their phase relations from graphs, and use the reference circle to find times and phases
+(\chref{ch:shm});
+\item find the period and the energy of a spring--mass system, a simple pendulum, a physical pendulum and other
+oscillators, including combinations of springs (\chref{ch:shmsystems});
+\item describe how damping makes an oscillation decay, and explain forced oscillations, resonance and the
+quality factor (\chref{ch:damped});
+\item read and write the equation of a progressive wave, distinguish wave speed from particle velocity, and find
+the energy and intensity a wave carries (\chref{ch:travelling});
+\item derive the speed of a wave on a string and of sound in a gas, and explain how temperature, pressure and
+humidity affect the latter (\chref{ch:wavespeed});
+\item apply the principle of superposition to reflection and standing waves, and find the modes of strings and
+of open and closed pipes (\chref{ch:standing});
+\item calculate beat frequencies and the frequency heard from a moving source or by a moving observer
+(\chref{ch:doppler}).
 \end{enumerate}
 
-\section*{Units and Data Used Throughout}
+\section*{Units and Values Used Throughout}
 
-Nuclear physics uses a few units chosen to keep the numbers small. Every one is defined here.
-
-\begin{center}\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}@{}}\toprule
-\textbf{Unit or constant} & \textbf{Meaning}\\\midrule
-electron-volt, \si{\electronvolt} & the kinetic energy an electron gains when accelerated through a
-potential difference of \SI{1}{V}: $\SI{1}{\electronvolt}=\SI{1.602e-19}{J}$. Chemical bonds are a few
-\si{\electronvolt}.\\
-\si{\keV}, \si{\MeV} & \num{e3} and \SI{e6}{\electronvolt}; $\SI{1}{\MeV}=\SI{1.602e-13}{J}$. Nuclear
-energies are typically a few \si{\MeV}.\\
-femtometre, \si{\fm} & \SI{e-15}{m}, also called a \emph{fermi}. Nuclei are a few femtometres
-across.\\
-atomic mass unit, \si{\amu} & one-twelfth of the mass of a neutral carbon-12 atom:
-$\SI{1}{\amu}=\SI{1.66054e-27}{kg}$, whose rest energy is \SI{931.494}{\MeV}.\\
-\si{\MeV}$/c^2$ & a unit of mass: the mass whose rest energy $mc^2$ is \SI{1}{\MeV} (the electron's
-mass is $\SI{0.511}{\MeV}/c^2$).\\
-becquerel, \si{\becquerel}; curie, \si{\curie} & activity: \SI{1}{\becquerel} is one decay per second;
-$\SI{1}{\curie}=\SI{3.7e10}{\becquerel}$, close to the activity of a gram of radium-226
-(\chref{ch:decaylaw}).\\
-gray, \si{\gray}; sievert, \si{\sievert} & radiation dose: \SI{1}{\gray} is \SI{1}{J} absorbed per
-kilogram; the sievert adds a weighting for biological effect (\chref{ch:nucapps}).\\
-$h$, $\hbar$ & Planck's constant $h=\SI{6.626e-34}{J.s}$, and $\hbar=h/2\pi$; convenient combinations are
-$\hbar c=\SI{197.3}{\MeV.\fm}$ and $hc=\SI{1240}{\electronvolt.\nano\metre}$.\\
-$e^2/4\pi\varepsilon_0$ & \SI{1.44}{\MeV.\fm}, so two elementary charges $r$ femtometres apart
-have electric potential energy $1.44/r$ in \si{\MeV}.\\\bottomrule
-\end{tabular}
-\end{center}
-
-The data used throughout are these. The hydrogen \emph{atom} has mass $M(\iso{1}{H})=\SI{1.007825}{\amu}$,
-the bare proton $m_p=\SI{1.007276}{\amu}$, the neutron $m_n=\SI{1.008665}{\amu}$ and the electron $m_e=\SI{0.000549}{\amu}$, that is,
-$\SI{0.511}{\MeV}/c^2$. Avogadro's number is $N_A=\SI{6.022e23}{mol^{-1}}$, the speed of light
-$c=\SI{2.998e8}{m.s^{-1}}$, one year is \SI{3.156e7}{s}, and $R_0=\SI{1.2}{\fm}$.
-Atomic masses quoted in the text are from the 2020 Atomic Mass Evaluation, rounded. A glossary of
-every technical term appears at the end of the volume.
-
-\section*{Notation Used in This Volume}
-
-Each symbol below has one meaning throughout Volume~III. Two choices differ from many other books and
-are worth knowing in advance. The neutron number of a nucleus is always written $A-Z$, never $N$,
-because $N$ (or $N(t)$) is reserved for the number of undecayed nuclei in a sample, the central quantity
-of \chref{ch:decaylaw}. And $\lambda$, which is the mean free path in Volume~II, is here the decay
-constant; a photon's wavelength, where it is needed, is written $\lambda_{\text{ph}}$. A quantity that
-returns from an earlier volume keeps its earlier symbol (kinetic energy $K$, Boltzmann's constant $k_B$).
+Every quantity is measured in SI units. Oscillations and waves need no new base unit; all the units below are
+built from the metre, kilogram and second.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}\toprule
-\textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning}\\\midrule
-$A$, $Z$ & mass number, atomic (proton) number & $N$, $N(t)$, $N_0$ & undecayed nuclei; at time $t$; at $t=0$\\
-$A-Z$ & neutron number & $\lambda$, $\lambda_i$ & decay constant; partial decay constant of channel $i$\\
-$\nuc{A}{Z}{X}$, $\iso{A}{X}$ & nuclide notation & $\Thalf$, $T_i$ & half-life; partial half-life of channel $i$\\
-$M$, $m$ & atomic mass; particle or nuclear mass & $\tau$ & mean life, $1/\lambda$\\
-$m_p$, $m_n$, $m_e$ & proton, neutron and electron masses & $\Act$ & activity (decays per second)\\
-$\si{\amu}$ & atomic mass unit (upright) & $\Prod$ & constant production rate\\
-$\Delta m$, $\Eb$ & mass defect; binding energy & $f_i$ & branching fraction of channel $i$\\
-$S_n$, $S_p$ & neutron, proton separation energy & $\mathrm{X}\to\mathrm{Y}$ & parent to daughter; $N_X$, $\lambda_X$, \dots\\
-$Q$ & energy released in a reaction or decay & 1, 2 (subscripts) & two \emph{independent} isotopes in a mixture\\
-$K$ & kinetic energy & $T_{\text{phys}}$, $T_{\text{bio}}$, $T_{\text{eff}}$ & physical, biological, effective half-life\\
-$R$, $R_0$ & nuclear radius; \SI{1.2}{\fm} & $k$ & neutron multiplication factor\\
-$d$, $b$ & distance of closest approach; impact parameter & $\phi$ & fraction of its energy a neutron keeps per collision\\
-$U_B$ & Coulomb barrier height & $\mu$, $x_{1/2}$ & attenuation coefficient; half-value layer\\
-$\varepsilon_0$ & permittivity of free space & $\Omega$, $\varepsilon$ & detector solid angle; intrinsic efficiency\\
-$k_B$, $h$, $\hbar$ & Boltzmann's and Planck's constants; $h/2\pi$ & $D$, $H$, $w_R$ & absorbed dose (\si{\gray}); equivalent dose (\si{\sievert}); weighting factor\\
-$\B$, $L_e$ & magnetic field; electron lepton number & $N_A$ & Avogadro's number\\
-$p$ & momentum; $p$ also labels the proton & $p$ (simulation) & decay probability per time step in \chref{ch:nucapps}\\\bottomrule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}\toprule
+\textbf{Quantity} & \textbf{Symbol} & \textbf{SI unit}\\\midrule
+displacement; amplitude; wavelength & $x$, $y$; $A$; $\lambda$ & metre, \si{m}\\
+period & $T$ & second, \si{s}\\
+frequency & $f$ & hertz, $\si{Hz}=\si{s^{-1}}$ (one cycle per second)\\
+angular frequency & $\omega$ & \si{rad/s}; the radian is a pure number, so also \si{s^{-1}}\\
+phase, phase constant & $\phi$ & radian, \si{rad}\\
+spring constant & $k$ & \si{N/m}\\
+angular wave number & $k$ & \si{rad/m}\\
+wave speed; particle velocity & $v$; $v_p$ & \si{m/s}\\
+string tension & $F_T$ & newton, \si{N}\\
+linear mass density & $\mu$ & \si{kg/m}\\
+damping constant & $b$ & \si{kg/s}\\
+energy & $K$, $U$, $E$ & joule, \si{J}\\
+intensity of a wave & $\Inten$ & \si{W/m^2}\\
+bulk modulus; Young's modulus; pressure & $B$; $Y$; $P$ & pascal, $\si{Pa}=\si{N/m^2}$\\\bottomrule
 \end{tabular}
 \end{center}
 
-Three letters need a word of warning. Lepton number (\chref{ch:decay}) is written $L_e$, with its
-subscript, because plain $L$ is angular momentum in Volume~I; where angular momentum appears in this
-volume (Rutherford scattering in \chref{ch:nucleus}) it is written out in full as $mvb$. And $k$, the spring constant in
-Volume~I, is here only the neutron multiplication factor of a reactor (\chref{ch:reactions}). The letter
-$p$ is a momentum, and in reactions such as $(\alpha,p)$ it names the proton; in the simulation of
-\chref{ch:nucapps}, where no momentum appears, it is the probability that a nucleus decays in one time
-step.
+The values used in the worked examples and problems are these. Where a problem uses a rounded value, such as
+$g=\SI{10}{m/s^2}$ or a speed of sound of \SI{340}{m/s}, it says so.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}\toprule
+\textbf{Quantity} & \textbf{Value used} & \textbf{Remark}\\\midrule
+acceleration due to gravity, $g$ & \SI{9.8}{m/s^2} & $\SI{10}{m/s^2}$ only where stated\\
+speed of sound in air at \SI{20}{\celsius} & \SI{343}{m/s} & rises about \SI{0.6}{m/s} per kelvin\\
+speed of sound in air at \SI{0}{\celsius} & \SI{331}{m/s} & \SI{330}{} or \SI{332}{m/s} where a problem says so\\
+speed of sound in water & about \SI{1480}{m/s} & \\
+speed of sound in steel & about \SI{5900}{m/s} & longitudinal waves in a long bar are slower, about \SI{5100}{m/s}\\
+atmospheric pressure & \SI{1.013e5}{Pa} & \\
+density of air at \SI{0}{\celsius}; at \SI{20}{\celsius} & \SI{1.29}{kg/m^3}; \SI{1.20}{kg/m^3} & at atmospheric pressure\\
+ratio of heat capacities of air, $\gamma$ & $1.40$ & air is mostly diatomic\\
+molar mass of air & \SI{0.029}{kg/mol} & \\
+gas constant, $R$ & \SI{8.31}{J.mol^{-1}.K^{-1}} & \\
+reference intensity for the decibel scale & \SI{1e-12}{W/m^2} & roughly the faintest audible sound at \SI{1}{kHz}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Notation Used in This Volume}
+
+Each symbol below has one meaning within a chapter. A quantity that returns from an earlier volume keeps its
+earlier symbol: kinetic energy $K$, moment of inertia $I$, the moduli $B$ and $Y$, density $\rho$, the ratio of
+heat capacities $\gamma$. Three choices differ from many other books, including NCERT's, and a fourth fixes a
+convention that books do not share.
+\begin{itemize}
+\item Frequency is written $f$. NCERT and many Indian texts write it $\nu$ (the Greek letter nu), which is easily
+misread as $v$, a speed; the two sit side by side in $v=f\lambda$. Wherever a book writes $\nu$, read $f$.
+\item The tension in a string is written $F_T$, never $T$, because $T$ is the period. Most books write the speed of a
+wave on a string as $\sqrt{T/\mu}$; that $T$ is a tension, as its units (newtons) show.
+\item Lengths of pendulums, strings and pipes are written $\ell$, never $L$, which is angular momentum in Volume~I.
+\item An oscillation is written in the cosine form, $x=A\cos(\omega t+\phi)$, so that $\phi=0$ is a release from
+rest at $x=+A$; a travelling wave is written in the sine form $y=A\sin(kx-\omega t)$ of the Foundations
+(Section~\ref{sec:f-wave}). \chref{ch:shm} sets this out (Section~\ref{sec:shm-constants}); a phase constant means
+nothing until its form is known.
+\end{itemize}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning}\\\midrule
+\multicolumn{4}{@{}l}{\emph{Throughout}}\\[1pt]
+$x$ & displacement of an oscillator from equilibrium & $y(x,t)$ & transverse displacement of the medium in a wave\\
+$A$ & amplitude & $\lambda$ & wavelength\\
+$T$ & period (only the period, except in one section of \chref{ch:wavespeed}) & $k$ & spring constant (Part~A); angular wave number $2\pi/\lambda$ (Part~B)\\
+$f$ & frequency, $f=1/T$ (NCERT: $\nu$) & $v$ & velocity of an oscillator (Part~A); wave speed (Part~B)\\
+$\omega$ & angular frequency, $\omega=2\pi f$ & $m$ & mass of the oscillator\\
+$\phi$ & phase constant & $\omega t+\phi$ & phase\\
+$K$, $U$, $E$ & kinetic, potential, total energy & $g$ & acceleration due to gravity\\
+$\ell$ & length of a pendulum, string or pipe & $\rho$ & density\\
+$I$ & moment of inertia & $B$, $Y$ & bulk modulus; Young's modulus\\[2pt]
+\multicolumn{4}{@{}l}{\emph{Part~A: oscillations}}\\[1pt]
+$\theta$ & angular displacement of a pendulum & $d$ & pivot-to-CM distance of a physical pendulum (\chref{ch:shmsystems})\\
+$\kappa$ & torsion constant of a wire (\chref{ch:shmsystems}) & $\tau$ & torque (\chref{ch:shmsystems}); damping time constant $m/b$ (\chref{ch:damped})\\
+$\ell_s$ & length of a spring & $\ell_c$ & length of a liquid column in a U-tube\\
+$R_E$ & radius of the Earth & $b$ & damping constant\\
+$b_c$ & critical damping constant & $\omega_0$ & natural angular frequency\\
+$\omega_d$ & driving angular frequency & $\omega'$ & angular frequency of a damped oscillator\\
+$\beta$ & damping rate $b/2m$ & $\omega_r$ & amplitude-resonance angular frequency\\
+$F_0$ & amplitude of a driving force & $\delta$ & phase lag of a driven oscillator behind the force\\
+$\bar P$ & average power (driven oscillator; wave) & $\Qf$ & quality factor\\
+$m_{\text{red}}$ & reduced mass (\chref{ch:shmsystems}) & $k_{\text{eff}}$, $m_{\text{eff}}$ & effective force constant and mass\\[2pt]
+\multicolumn{4}{@{}l}{\emph{Part~B: waves}}\\[1pt]
+$v_p$ & velocity of a particle of the medium & $F_T$ & tension in a string\\
+$\mu$ & linear mass density of a string & $\mathcal{A}$ & cross-sectional area (a script letter, since $A$ is the amplitude)\\
+$s(x,t)$, $s_0$ & longitudinal (sound) displacement; its amplitude & $\Delta p$, $\Delta p_0$ & excess pressure in a sound wave; its amplitude\\
+$P$ & power carried by a wave (\chref{ch:travelling}, \chref{ch:standing}); pressure of a gas (\chref{ch:wavespeed}) & $P_0$ & ambient pressure\\
+$\gamma$ & ratio of heat capacities $C_p/C_v$ & $\beta$ & sound intensity level, in decibels (\chref{ch:travelling})\\
+$T$ & temperature in kelvin (in \chref{ch:wavespeed}, sound only) & $R$, $M$ & gas constant; molar mass\\
+$\Inten$ & intensity of a wave & $n$ & mode number (\chref{ch:standing})\\
+$f_n$ & frequency of the $n$th mode & $f_b$ & beat frequency\\
+$e$ & end correction of a pipe (\chref{ch:standing}) & $f'$ & frequency heard by an observer (\chref{ch:doppler})\\
+$v_o$, $v_s$ & speeds of observer and source (\chref{ch:doppler}) & $\mathrm{Ma}$ & Mach number, $v_s/v$ (\chref{ch:doppler})\\\bottomrule
+\end{tabular}
+\end{center}
+
+A few letters carry two meanings, never within one chapter; the table records which holds where.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}\toprule
+\textbf{Symbol} & \textbf{First meaning} & \textbf{Second meaning}\\\midrule
+$k$ & spring constant (Chapters~\ref{ch:shm}--\ref{ch:damped}) & angular wave number (Chapters~\ref{ch:travelling}--\ref{ch:doppler})\\
+$v$ & velocity of an oscillating body (Chapters~\ref{ch:shm}--\ref{ch:damped}) & wave speed (Chapters~\ref{ch:travelling}--\ref{ch:doppler}), with $v_p$ for a particle of the medium\\
+$T$ & period (everywhere else) & absolute temperature (the speed-of-sound section of \chref{ch:wavespeed}, where no period appears)\\
+$\tau$ & torque (\chref{ch:shmsystems}) & damping time constant $m/b$ (\chref{ch:damped})\\
+$P$ & power carried by a wave (\chref{ch:travelling}, \chref{ch:standing}) & pressure of a gas (\chref{ch:wavespeed})\\
+$\beta$ & damping rate $b/2m$ (\chref{ch:damped}) & sound intensity level (\chref{ch:travelling})\\
+$s$ & a root $s_1, s_2$ of the characteristic equation, a rate in $\mathrm{s^{-1}}$ (\chref{ch:damped}) & longitudinal displacement $s(x,t)$ of a sound wave (Chapters~\ref{ch:travelling}--\ref{ch:standing})\\\bottomrule
+\end{tabular}
+\end{center}
+
+Two more letters carry other jobs in other volumes. The subscript $o$ in $v_o$, the observer's speed in the
+Doppler effect, has nothing to do with the orbital speed $v_o$ of Volume~I. And $\lambda$, the mean free path in
+Volume~II (and later a charge density in Volume~IV and the decay constant in Volume~VI), is here only ever a wavelength.

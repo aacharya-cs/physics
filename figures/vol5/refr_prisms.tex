@@ -1,0 +1,32 @@
+% refr_prisms: right-angled isosceles glass prisms used as reflectors (fig:refr-prisms).
+% Glass n = 1.5, critical angle asin(1/1.5) = 41.8 deg.  Light enters a face along its normal
+% (no bending) and meets the next face at 45 deg > 41.8 deg, so it is totally reflected.
+% (a) one reflection, deviation 90 deg (periscopes);
+% (b) two reflections, deviation 180 deg, beam returned displaced (binoculars, road reflectors).
+\begin{tikzpicture}
+  % (a)
+  \filldraw[glass] (0,0) -- (0,2.2) -- (2.2,0) -- cycle;
+  \draw[ray] (-1.4,0.8) -- (0,0.8);
+  \draw[ray] (0,0.8) -- (1.4,0.8);
+  \draw[ray] (1.4,0.8) -- (1.4,0);
+  \draw[ray] (1.4,0) -- (1.4,-1.0);
+  \draw[guide] (1.4,0.8) -- ++(45:0.7);
+  \draw[guide] (1.4,0.8) -- ++(225:0.6);
+  \draw[angle arc] ($(1.4,0.8)+(225:0.45)$) arc[start angle=225,end angle=180,radius=0.45];
+  \node at ($(1.4,0.8)+(208:0.8)$) {$45^\circ$};
+  \node at (0.9,-1.45) {(a) turned through $90^\circ$};
+  % (b)
+  \begin{scope}[xshift=5.0cm,yshift=1.0cm]
+    \filldraw[glass] (0,-1.5) -- (0,1.5) -- (1.5,0) -- cycle;
+    \draw[ray] (-1.6,0.6) -- (0,0.6);
+    \draw[ray] (0,0.6) -- (0.9,0.6);
+    \draw[ray] (0.9,0.6) -- (0.9,-0.6);
+    \draw[ray] (0.9,-0.6) -- (0,-0.6);
+    \draw[ray] (0,-0.6) -- (-1.6,-0.6);
+    \draw[guide] (0.9,0.6) -- ++(45:0.55);
+    \draw[guide] (0.9,0.6) -- ++(225:0.5);
+    \draw[guide] (0.9,-0.6) -- ++(-45:0.55);
+    \draw[guide] (0.9,-0.6) -- ++(135:0.5);
+    \node at (0.1,-2.45) {(b) turned through $180^\circ$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+% inst_lab_pins: tracing the path of a ray through a prism with pins
+% (fig:inst-lab-pins).  The same geometry as fig:inst-prism-geom (A = 60 deg,
+% n = 1.5, i = 40 deg, e = 58.47 deg, delta = 38.47 deg), with the prism's outline
+% traced on paper.  Pins P1, P2 stand on the incident line; P3, P4 are placed in line
+% with the images of P1, P2 seen through the prism.  The emergent line through P3, P4
+% and the incident line, both extended, meet at the angle delta.
+\begin{tikzpicture}
+  \fill[cMoon!45] (-4.6,-1.75) rectangle (4.9,3.55);
+  \draw[thin line,cSteel] (-4.6,-1.75) rectangle (4.9,3.55);
+  \node[anchor=south east,text=cSteel] at (4.85,-1.72) {drawing board and paper};
+  \coordinate (P) at (0,3.2);
+  \coordinate (L) at ($(P)+(240:4.0)$);
+  \coordinate (Rv) at ($(P)+(300:4.0)$);
+  \filldraw[glass] (P) -- (L) -- (Rv) -- cycle;
+  \draw[thin line,cInk] (P) -- (L) -- (Rv) -- cycle;
+  \coordinate (Q) at ($(P)+(240:1.9)$);
+  \coordinate (R) at (intersection of Q--{$(Q)+(-4.63:5)$} and P--Rv);
+  \draw[guide] ($(Q)+(150:1.2)$) -- ($(Q)+(330:0.8)$);
+  \draw[guide] ($(R)+(30:1.2)$) -- ($(R)+(210:0.8)$);
+  \coordinate (S) at ($(Q)+(190:3.2)$);
+  \coordinate (E) at ($(R)+(-28.47:3.3)$);
+  \draw[ray] (S) -- (Q);
+  \draw[ray] (Q) -- (R);
+  \draw[ray] (R) -- (E);
+  \coordinate (D) at (intersection of S--Q and R--E);
+  \draw[virtual ray] (Q) -- ($(D)+(10:1.6)$);
+  \draw[virtual ray] (D) -- (R);
+  \draw[angle arc] ($(D)+(10:0.55)$) arc[start angle=10,end angle=-28.47,radius=0.55];
+  \node at ($(D)+(-9:0.78)$) {$\delta$};
+  \draw[angle arc] ($(Q)+(150:0.7)$) arc[start angle=150,end angle=190,radius=0.7];
+  \node at ($(Q)+(170:0.95)$) {$i$};
+  \draw[angle arc] ($(R)+(30:0.7)$) arc[start angle=30,end angle=-28.47,radius=0.7];
+  \node at ($(R)+(8:1.0)$) {$e$};
+  \coordinate (p1) at ($(Q)+(190:2.7)$);
+  \coordinate (p2) at ($(Q)+(190:1.4)$);
+  \coordinate (p3) at ($(R)+(-28.47:1.3)$);
+  \coordinate (p4) at ($(R)+(-28.47:2.7)$);
+  \foreach \c/\l/\a in {p1/{P_1}/north,p2/{P_2}/north,p3/{P_3}/north east,p4/{P_4}/north east}{
+    \draw[cInk,thin line,fill=white] (\c) circle[radius=0.08];
+    \fill[cInk] (\c) circle[radius=0.03];
+    \node[anchor=\a,inner sep=2pt] at ($(\c)+(0,-0.06)$) {$\l$};}
+\end{tikzpicture}

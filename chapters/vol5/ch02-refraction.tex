@@ -1,0 +1,1599 @@
+\ncertchapter{2}{Refraction and Lenses}\chlabel{ch:refraction}
+
+A pencil standing in a glass of water looks broken at the surface. The floor of a swimming pool looks
+nearer than it is, so that a pool always turns out deeper than it seemed from the side. A diamond flashes
+in a way that a piece of cut glass of the same shape does not. A hair-thin strand of glass carries the
+light of a laser across an ocean, round every bend of the cable, with almost nothing escaping. And a
+curved piece of glass held up to the Sun gathers its light into a spot hot enough to char paper. All of these
+are one phenomenon: light changes direction when it crosses from one transparent material into another,
+because it travels at different speeds in the two.
+
+\begin{motivbox}{What this chapter does}
+It states the laws of refraction as they are found by experiment and then derives them from the speed of
+light in matter, twice: from Fermat's principle of least time and from the motion of a wavefront. It uses
+them for a glass slab and for the apparent depth of things under water; finds the angle beyond which light
+cannot leave a dense medium at all (total internal reflection) and follows that idea into optical fibres,
+prisms, diamonds, mirages and the view of a fish. It then curves the boundary: one spherical surface, then
+two, which make a lens. The lens maker's formula, the thin-lens formula, magnification, ray diagrams for
+every object position, power, lenses in contact, lenses in liquids, silvered lenses, cut lenses and the
+aberrations that limit them all follow, and two laboratory experiments close the chapter. The rays, the
+Cartesian sign convention and the mirror formula come from \chref{ch:reflection}; that light is an
+electromagnetic wave, slower in matter, from \chref{ch:emwaves} (Section~\ref{sec:em-wave}); the relation
+between speed, frequency and wavelength of a wave from \chref{ch:travelling}; and the small-angle
+approximations $\sin\theta\approx\tan\theta\approx\theta$ from the Foundations (\chref{ch:toolkit},
+Section~\ref{sec:approx}).
+\end{motivbox}
+
+A word on symbols. The refractive index is written $n$ in this volume (many examination papers write
+$\mu$; the meaning is the same). Since $f$ is a focal length, a frequency is written $\nu$. Two letters
+change their job once, at a section boundary, and are never used both ways in one section. In
+Section~\ref{sec:refraction-laws} only, $v$ (with $v_1$, $v_2$) is the speed of light in a medium; from
+Section~\ref{sec:refraction-spherical} on, $v$ is an image distance, and a speed in a medium is written
+$c/n$. In Sections~\ref{sec:refraction-laws} and~\ref{sec:tir} (and Challenge Problem~\ref{chal:refr-oblique}),
+$h$ and $h'$ are the real and apparent depths of an object below a surface; from
+Section~\ref{sec:refraction-spherical} on, they are the object and image heights of \chref{ch:reflection}.
+Capital letters such as $A$, $C$, $I$, $O$, $P$, $Q$ label points in the figures; the one quantity among
+them, the power $P$ of a lens, appears only from Section~\ref{sec:lens-power} on, where no point is called $P$.
+
+\section{The Laws of Refraction}\label{sec:refraction-laws}
+
+\subsection*{What is observed}
+\addcontentsline{toc}{subsection}{What is observed}
+
+Send a narrow beam of light from air into a block of glass at an angle, as in
+Figure~\ref{fig:refr-snell}. At the surface the beam divides. A weak part is reflected, obeying the law of
+reflection of \chref{ch:reflection}. Most of it enters the glass, but in a new direction: it is
+\emph{refracted}, bent towards the normal. Measure the angle of incidence $i$ (between the incident ray and
+the normal) and the angle of refraction $r$ (between the refracted ray and the normal) for many values of
+$i$. The angles themselves are not proportional, but their sines are. For one pair of materials,
+$\sin i/\sin r$ has the same value whatever the angle. This was found by Willebrord Snell in 1621 from
+measurements of exactly this kind.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_snell}
+\figcaption{fig:refr-snell}{Refraction at a plane boundary between air and glass. The incident ray, the
+normal and the refracted ray lie in one plane. The refracted ray bends towards the normal ($r<i$) because
+glass has the larger refractive index; a weak reflected ray leaves at the angle $i$.}
+\end{figure}
+
+\begin{keybox}{The laws of refraction}
+When light crosses the boundary between two transparent, uniform materials:
+\begin{enumerate}[nosep]
+\item the incident ray, the normal at the point of incidence and the refracted ray lie in one plane;
+\item (Snell's law) the ratio of the sines of the angles of incidence and refraction is a constant for the
+pair of materials and the colour of the light:
+\[
+\frac{\sin i}{\sin r}=n_{21},
+\]
+where $n_{21}$ is the \emph{refractive index of medium 2 relative to medium 1}, light passing from 1 into 2.
+\end{enumerate}
+\end{keybox}
+
+Light that meets the boundary along the normal ($i=0$) goes straight on, $r=0$, whatever the materials. The
+bending happens only for oblique incidence, and it grows with the angle.
+
+\subsection*{The refractive index and the speed of light}
+\addcontentsline{toc}{subsection}{The refractive index and the speed of light}
+
+Why should one number describe a pair of materials, and what does it measure? \chref{ch:emwaves} found
+that light is an electromagnetic wave travelling in a vacuum at $c=\SI{3.0e8}{m/s}$, and more slowly in a
+transparent material, where the bound charges of the atoms respond to its field. That suggests the
+definition below; the derivations that follow show it is the right one.
+
+\begin{defbox}{Refractive index}
+The \emph{(absolute) refractive index} of a material is the ratio of the speed of light in a vacuum to its
+speed $v$ in the material:
+\[
+n=\frac{c}{v}.
+\]
+It is a pure number, at least $1$ (light is never faster in matter than in a vacuum). The refractive index of
+medium 2 relative to medium 1 is
+\[
+n_{21}=\frac{n_2}{n_1}=\frac{v_1}{v_2},
+\]
+and with it Snell's law takes its symmetric form
+\[
+n_1\sin i=n_2\sin r .
+\]
+The medium with the larger $n$ (the slower light) is called \emph{optically denser}.
+\end{defbox}
+
+Table~\ref{tab:refr-indices} lists some values. Air is so close to $1$ that in this book it is taken as $1$
+unless a problem says otherwise.
+
+\begin{tablebox}{Refractive indices for yellow light (\SI{589}{nm})}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lc@{\qquad}lc@{}}\toprule
+Material & $n$ & Material & $n$\\\midrule
+vacuum & $1$ exactly & crown glass & $1.52$\\
+air (\SI{0}{\celsius}, \SI{1}{atm}) & $1.0003$ & flint glass & $1.6$ to $1.7$\\
+ice & $1.31$ & kerosene & $1.44$\\
+water & $1.33$ & carbon disulphide & $1.63$\\
+ethanol & $1.36$ & diamond & $2.42$\\\bottomrule
+\end{tabular}\label{tab:refr-indices}
+\end{tablebox}
+
+\begin{trapbox}{Optically denser does not mean heavier}
+``Denser'' in optics refers only to the refractive index. Kerosene floats on water (its mass density is
+about $0.8$ that of water), yet its refractive index, $1.44$, is larger than water's $1.33$: light bends
+towards the normal on passing from water into kerosene. Never decide the direction of bending from which
+liquid floats.
+\end{trapbox}
+
+\subsection*{Why Snell's law holds: least time}
+\addcontentsline{toc}{subsection}{Why Snell's law holds: least time}
+
+A lifeguard on the beach sees a swimmer in trouble, out in the water and further along the shore. Running is
+faster than swimming. The straight line to the swimmer is the shortest path, but it is not the quickest: it
+pays to run a longer distance along the sand and swim a shorter distance in the water. The quickest path
+bends at the water's edge, and bends so as to spend less of the journey in the slow medium. \chref{ch:reflection}
+(Section~\ref{sec:reflection-laws}) met Fermat's principle of 1662, that light takes the quickest path, in the one case
+where it says nothing new about speed: in a single medium the quickest path is the shortest, and the shortest path by
+way of a mirror gave $r=i$. With two speeds the principle does real work, so it is worth stating with care.
+
+\begin{defbox}{Fermat's principle}
+Of all the paths between two points, light follows the one for which the time of travel is least (more
+precisely, stationary: unchanged, to first order, by any small change of the path).
+\end{defbox}
+
+Here it is taken as a principle, as Fermat did, and its consequences are tested against experiment.
+\chref{ch:interference} (Section~\ref{sec:huygens}) shows that it follows from the wave nature of light: neighbouring
+paths that take the same time deliver waves in step, and they reinforce each other. It already contains the
+straight-line travel of light and the law of reflection; applied to a boundary between two media, it gives Snell's
+law.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_fermat}
+\figcaption{fig:refr-fermat}{Fermat's principle at a boundary. Light from $A$ (speed $v_1$) to $B$ (speed
+$v_2<v_1$) could cross at any point $P$. The straight line $AB$ is shortest, but the quickest path crosses
+further along, shortening the slow part of the journey; at the quickest crossing,
+$\sin i/v_1=\sin r/v_2$.}
+\end{figure}
+
+\begin{derivbox}{Snell's law from the principle of least time}
+In Figure~\ref{fig:refr-fermat}, $A$ is at height $a$ above the boundary in medium 1 and $B$ at depth $b$
+below it in medium 2, a horizontal distance $\ell$ further on. A path that crosses at $P$, a distance $x$ along
+the boundary, takes the time
+\[
+\tau(x)=\frac{\sqrt{a^2+x^2}}{v_1}+\frac{\sqrt{b^2+(\ell-x)^2}}{v_2}.
+\]
+The least time is where $d\tau/dx=0$:
+\[
+\frac{d\tau}{dx}=\frac{x}{v_1\sqrt{a^2+x^2}}-\frac{\ell-x}{v_2\sqrt{b^2+(\ell-x)^2}}=0 .
+\]
+From the figure, $x/\sqrt{a^2+x^2}=\sin i$ and $(\ell-x)/\sqrt{b^2+(\ell-x)^2}=\sin r$, so
+\[
+\frac{\sin i}{v_1}=\frac{\sin r}{v_2},\qquad\text{that is,}\qquad
+\frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{c/n_1}{c/n_2}=\frac{n_2}{n_1}.
+\]
+This is a minimum, not a maximum: as $x$ increases, the first term of $d\tau/dx$ increases and the second
+decreases in size, so $d\tau/dx$ goes from negative to positive. The constant ratio of Snell's law is the ratio
+of the speeds, which justifies defining the refractive index as $c/v$.
+\end{derivbox}
+
+The derivation also gives the direction of bending. Light slows on entering the denser medium, so it
+crosses where it can keep the slow part short: it bends towards the normal. Leaving a denser medium it bends
+away from the normal. In 1850 Foucault compared the speeds of light in water and in air directly and found it slower
+in water, as this account requires (later measurements gave the ratio $1.33$, the refractive index). (Newton's particle theory of light had
+explained refraction by an attraction of the particles towards the denser medium, which would make light
+faster in water. The measurement decided against it.)
+
+\subsection*{Why Snell's law holds: wavefronts}
+\addcontentsline{toc}{subsection}{Why Snell's law holds: wavefronts}
+
+The same law follows from following a wave. A \emph{wavefront} is a surface on which the wave has the same
+phase, a crest for instance; for a parallel beam the wavefronts are planes, and the rays are perpendicular to
+them. Figure~\ref{fig:refr-wavefront} shows plane wavefronts meeting a boundary obliquely.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_wavefront}
+\figcaption{fig:refr-wavefront}{Plane wavefronts (crests) crossing from air into glass. Each crest in the air
+continues as a crest in the glass, meeting it on the boundary, so crests arrive and leave at the same rate:
+the frequency is unchanged. The light is slower in the glass, so the crests are closer together, by the
+factor $n$, and the front swings round, bending the ray towards the normal.}
+\end{figure}
+
+\begin{derivbox}{Snell's law from the motion of a wavefront}
+Take one wavefront just as its edge touches the boundary at a point $P$. Its far edge still has to travel a
+distance $v_1\,\Delta\tau$ through medium 1 to reach the boundary at a point $Q$. In the same time the wave that
+entered at $P$ travels $v_2\,\Delta\tau$ into medium 2, so the new wavefront runs from $Q$ to a point at
+distance $v_2\,\Delta\tau$ from $P$. The incident wavefront makes the angle $i$ with the boundary (it is
+perpendicular to the ray, as the boundary is to the normal), and the refracted front makes the angle $r$.
+In the two right-angled triangles with common hypotenuse $PQ$,
+\[
+\sin i=\frac{v_1\,\Delta\tau}{PQ},\qquad \sin r=\frac{v_2\,\Delta\tau}{PQ},\qquad\text{so}\qquad
+\frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{n_2}{n_1}.
+\]
+\end{derivbox}
+
+That every point of a wavefront acts as a source of the next is Huygens' principle, the subject of
+\chref{ch:interference} (Section~\ref{sec:huygens}); there the same construction gives the laws of reflection
+and refraction again, and much more. Both derivations agree, and both say the same thing: refraction happens
+because light changes speed.
+
+\subsection*{Frequency stays, wavelength shrinks}
+\addcontentsline{toc}{subsection}{Frequency stays, wavelength shrinks}
+
+Figure~\ref{fig:refr-wavefront} also shows what happens to the wave itself. Each crest that reaches the
+boundary continues into the glass; crests are neither created nor destroyed there. So the number of crests
+that cross the boundary each second is the same on both sides: the frequency $\nu$ does not change. The
+frequency is set by the source, exactly as for a wave on a string that runs into a heavier string
+(\chref{ch:standing}, Section~\ref{sec:reflection}): the junction is driven by the incoming wave and
+oscillates at its frequency. What changes is the speed, and since $v=\nu\lambda$ for any wave
+(\chref{ch:travelling}), the wavelength changes in proportion:
+\[
+\lambda_n=\frac{v}{\nu}=\frac{c}{n\nu}=\frac{\lambda}{n},
+\]
+where $\lambda$ is the wavelength in a vacuum. Light of vacuum wavelength \SI{600}{nm} has wavelength
+\SI{400}{nm} in glass of $n=1.5$, but it is still the same light.
+
+\begin{trapbox}{Colour belongs to the frequency}
+A diver sees a red object as red, although in water red light of vacuum wavelength \SI{650}{nm} has a
+wavelength of \SI{489}{nm}, which in air would be blue-green. The eye responds to frequency (more precisely,
+the light-sensitive molecules in the eye do, and they sit in the eye's own fluid whatever the medium outside).
+When a wavelength is used to name a colour, it means the vacuum (or air) wavelength.
+\end{trapbox}
+
+\begin{exbox}{Bending, speed and wavelength}\label{ex:refr-snell}
+Yellow-orange light of vacuum wavelength \SI{600}{nm} passes from air into glass of refractive index $1.50$ at an angle of
+incidence of $60^\circ$. Find the angle of refraction, the speed, frequency and wavelength of the light in
+the glass, and the angle at which it would leave if it entered water ($n=1.33$) from the glass.
+
+Snell's law, $1\times\sin60^\circ=1.50\sin r$, gives $\sin r=0.577$ and $r=35.3^\circ$: the ray bends
+towards the normal, by $24.7^\circ$. The speed is $v=c/n=3.0\times10^{8}/1.50=\SI{2.0e8}{m/s}$. The frequency is
+fixed by the source: $\nu=c/\lambda=3.0\times10^{8}/600\times10^{-9}=\SI{5.0e14}{Hz}$ in both media. The
+wavelength in the glass is $\lambda/n=\SI{400}{nm}$; check, $v/\nu=2.0\times10^{8}/5.0\times10^{14}=\SI{4.0e-7}{m}$.
+
+Glass to water: $1.50\sin35.3^\circ=1.33\sin r'$, so $\sin r'=0.651$ and $r'=40.6^\circ$. Notice that
+$1.50\sin35.3^\circ=1\times\sin60^\circ$: the product $n\sin\theta$ is carried unchanged from one layer to
+the next, a fact taken up next.
+\end{exbox}
+
+\subsection*{Reversibility and layered media}
+\addcontentsline{toc}{subsection}{Reversibility and layered media}
+
+Snell's law in the form $n_1\sin i=n_2\sin r$ is symmetric: if a ray in medium 2 is sent back along the
+refracted path, it leaves along the incident path. This is the \emph{principle of reversibility}, true of
+reflection and refraction alike (a path of least time is a path of least time in either direction). One
+consequence is $n_{12}=1/n_{21}$. Another concerns a stack of parallel layers. At each boundary $n\sin\theta$
+is passed on unchanged, so
+\[
+n_1\sin\theta_1=n_2\sin\theta_2=n_3\sin\theta_3=\cdots ,
+\]
+where $\theta_k$ is the angle the ray makes with the normal in layer $k$. The direction in any layer depends
+only on that layer's index and the direction in the first; the layers in between do not matter. This is the
+key to mirages, later in the chapter, where the ``layers'' are air at different temperatures.
+
+\begin{remarkbox}{Where Snell's law stops working}
+The laws of refraction assume a uniform, isotropic material (the same in every direction) and a beam much
+wider than the wavelength. Some crystals, such as calcite, are not isotropic: a ray entering them splits into
+two, one of which does not obey Snell's law (double refraction). Beams or apertures only a few wavelengths
+across spread by diffraction, and the very idea of a ray fails (\chref{ch:diffraction}). The index also
+depends on the colour, slightly: that is dispersion (\chref{ch:instruments}). Finally, the laws give only
+directions. How much light is reflected and how much transmitted needs the full electromagnetic theory; it
+is stated here without proof, because the derivation needs the boundary conditions on $\vE$ and $\B$, that at
+normal incidence the reflected fraction of the intensity is $\bigl((n_2-n_1)/(n_2+n_1)\bigr)^2$, about $4\%$
+for air and glass.
+\end{remarkbox}
+
+\subsection{Refraction through a parallel-sided slab}\label{sec:refr-slab}
+
+A window pane is a slab of glass with parallel faces. Looking through it obliquely, the world is not
+distorted, only slightly shifted. Figure~\ref{fig:refr-slab} shows why.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_slab}
+\figcaption{fig:refr-slab}{A ray through a parallel-sided slab of thickness $t$. It bends towards the normal
+on entering and away from it on leaving, by the same angles, so it emerges parallel to its original direction
+but displaced sideways by $d$, the perpendicular distance between the incident ray produced (dashed) and the
+emergent ray.}
+\end{figure}
+
+\begin{derivbox}{The lateral shift}
+At the top face, $\sin i=n\sin r$. At the bottom face the ray meets the normal at the angle $r$ (the faces
+are parallel, so the two normals are parallel), and Snell's law gives an emergent angle $e$ with
+$n\sin r=\sin e$. Hence $e=i$: the emergent ray is parallel to the incident ray. It is, however, displaced.
+Inside, the ray travels from $P$ to $Q$, a distance $PQ=t/\cos r$. The incident ray produced makes the angle
+$i-r$ with $PQ$, so the perpendicular distance from $Q$ to it is
+\[
+d=PQ\sin(i-r)=\frac{t\sin(i-r)}{\cos r}.
+\]
+\end{derivbox}
+
+\begin{keybox}{Lateral shift through a slab}
+A slab of thickness $t$ and index $n$ (in air) shifts a ray sideways by
+\[
+d=\frac{t\sin(i-r)}{\cos r},\qquad \sin r=\frac{\sin i}{n},
+\]
+without changing its direction. For small angles, $d\approx t\,i\,(1-1/n)$ ($i$ in radians).
+\end{keybox}
+
+The limiting cases check the formula. At normal incidence $i=r=0$ and $d=0$. At grazing incidence,
+$i\to90^\circ$, $d\to t\sin(90^\circ-r)/\cos r=t$: the ray is shifted by the full thickness. For a slab with
+$n=1$ (no slab at all), $r=i$ and $d=0$. The small-angle form comes from $\sin(i-r)\approx i-r$,
+$\cos r\approx1$ and $r\approx i/n$ (Section~\ref{sec:approx}).
+
+\begin{exbox}{Shift through a thick block}\label{ex:refr-slab}
+A ray meets a glass block \SI{6.0}{cm} thick ($n=1.50$) at $60^\circ$. Find the lateral shift, and the length
+of the path inside the glass.
+
+From Example~\ref{ex:refr-snell}, $r=35.3^\circ$, so $i-r=24.7^\circ$ and
+\[
+d=\frac{6.0\times\sin24.7^\circ}{\cos35.3^\circ}=\frac{6.0\times0.418}{0.816}=\SI{3.1}{cm}.
+\]
+The path inside is $t/\cos r=6.0/0.816=\SI{7.3}{cm}$. A thick block at a steep angle shifts the beam by half
+its own thickness; a \SI{4}{mm} window pane at the same angle shifts it by only \SI{2}{mm}, which is why panes do not
+visibly displace the view.
+\end{exbox}
+
+\subsection{Apparent depth}\label{sec:apparent-depth}
+
+A coin at the bottom of a bucket of water, viewed from above, seems to lie nearer the surface than it does.
+Rays from the coin bend away from the normal as they leave the water, so they diverge more steeply than
+before, and the eye, which assumes that light travels in straight lines, traces them back to a point above
+the coin. Figure~\ref{fig:refr-apparent} shows two such rays.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_apparent}
+\figcaption{fig:refr-apparent}{Apparent depth. A ray from the object $O$ bends away from the normal at the
+surface; produced back, it meets the vertical through $O$ at $I$, higher than $O$. For nearly vertical
+viewing every ray from $O$ appears to come from the same point $I$, at depth $h'=h/n$. (Angles exaggerated.)}
+\end{figure}
+
+\begin{derivbox}{Real and apparent depth}
+In Figure~\ref{fig:refr-apparent}, the object $O$ is at depth $h$ in water of index $n$, viewed from air. One
+ray goes straight up along the normal $ON$. Another leaves $O$ at a small angle $i$ to the vertical, meets the
+surface at $A$, and refracts to the angle $r$, with $n\sin i=\sin r$. Produced backwards it crosses the
+vertical at $I$, at depth $h'$. In the triangles $ONA$ and $INA$,
+\[
+NA=h\tan i=h'\tan r,\qquad\text{so}\qquad h'=h\,\frac{\tan i}{\tan r}.
+\]
+For rays close to the vertical (paraxial rays), $\tan i\approx\sin i$ and $\tan r\approx\sin r$, so
+$h'=h\sin i/\sin r=h/n$. The result does not depend on $i$, as long as $i$ is small: all the rays that enter
+the eye, looking nearly straight down, appear to come from one point, and a sharp image is seen at $I$.
+\end{derivbox}
+
+\begin{keybox}{Apparent depth}
+An object at real depth $h$ in a medium of index $n$, viewed from air along the normal, appears at depth
+\[
+h'=\frac{h}{n},\qquad\text{raised by}\qquad s=h-h'=h\Bigl(1-\frac1n\Bigr).
+\]
+More generally, viewed from a medium of index $n_{\text{obs}}$ an object in a medium of index $n_{\text{obj}}$ appears at
+$h'=h\,n_{\text{obs}}/n_{\text{obj}}$. Under several parallel layers of thickness $t_k$ and index $n_k$, viewed from air,
+$h'=\sum t_k/n_k$.
+\end{keybox}
+
+The layered form follows by applying the single-layer result one boundary at a time: each layer contributes
+its own thickness divided by its own index, because for paraxial rays the horizontal spread of a ray in a
+layer is $t_k\theta_k$ with $n_k\theta_k$ the same in every layer. A slab of glass laid over a printed page
+raises the print by $t(1-1/n)$, a third of its thickness for $n=1.5$, wherever the eye is, as long as it looks
+nearly straight down; the travelling-microscope experiment of Section~\ref{sec:refr-lab} measures $n$ this way.
+
+\begin{exbox}{A tank with two layers}\label{ex:refr-layers}
+A tank holds a \SI{6.0}{cm} glass plate ($n=1.5$) on its floor and \SI{8.0}{cm} of water ($n=4/3$) above it.
+A scratch on the floor is viewed from directly above. How deep does it appear, and how far is it raised?
+
+Each layer contributes its thickness over its index:
+\[
+h'=\frac{8.0}{4/3}+\frac{6.0}{1.5}=6.0+4.0=\SI{10.0}{cm}.
+\]
+The real depth is \SI{14.0}{cm}, so the scratch appears raised by \SI{4.0}{cm}: \SI{2.0}{cm} from the water,
+$8.0\times(1-3/4)$, and \SI{2.0}{cm} from the glass, $6.0\times(1-2/3)$.
+\end{exbox}
+
+\begin{exbox}{The bird and the fish}\label{ex:refr-bird-fish}
+A kingfisher hovers \SI{3.0}{m} above a pond; a fish swims \SI{0.60}{m} below the surface, directly beneath.
+How far away does the bird appear to the fish, and the fish to the bird? (Water $n=4/3$.)
+
+For the fish, the bird is in air ($n_{\text{obj}}=1$) and the observer is in water ($n_{\text{obs}}=4/3$), so the bird's
+height appears multiplied: $3.0\times4/3=\SI{4.0}{m}$ above the surface, and the bird seems
+$4.0+0.60=\SI{4.6}{m}$ away. For the bird, the fish's depth is divided: $0.60\times3/4=\SI{0.45}{m}$, so the
+fish seems $3.0+0.45=\SI{3.45}{m}$ away. The fish sees the bird further off than it is, and the bird sees the
+fish nearer: a kingfisher has to learn to dive deeper than it looks.
+\end{exbox}
+
+\begin{trapbox}{Multiply or divide by $n$?}
+The rule is about where the observer is, not which way the light goes. Looking from the rarer medium into the
+denser, distances along the normal shrink ($h/n$); looking from the denser into the rarer, they stretch
+($nh$). A quick check: from air, water always looks shallower than it is.
+\end{trapbox}
+
+The formula $h'=h/n$ holds only for looking nearly along the normal. Viewed obliquely, the rays from a point
+on the bottom no longer meet at one point after refraction, and the apparent depth is much less than
+$h/n$: looking across a pool at a steep slant, the far end looks shallower still. For rays leaving the
+surface at the angle $r$, the image in the plane of the rays sits at depth
+$h\cos^3r/(n\cos^3i)$, which tends to $h/n$ as $r\to0$; Challenge Problem~\ref{chal:refr-oblique} derives it
+and shows that the image is not a point but a short line, which the eye sees as slightly blurred. This is
+the first appearance of a theme of the chapter: simple formulas for images hold for paraxial rays.
+
+\section{Total Internal Reflection}\label{sec:tir}
+
+Everything so far has light entering the denser medium. Reverse it. Light leaving water or glass for air
+bends away from the normal, so the angle of refraction is larger than the angle of incidence. As $i$ grows,
+$r$ reaches $90^\circ$ first, while $i$ is still well short of it. What happens to light that meets the
+surface even more obliquely? Snell's law would need $\sin r>1$, which no angle satisfies: there can be no
+refracted ray at all.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_tir}
+\figcaption{fig:refr-tir}{Light from a source $S$ under water meeting the surface at increasing angles. Below
+the critical angle $i_c$ most of it leaves, bent away from the normal. At $i_c$ the refracted ray grazes the
+surface. Beyond $i_c$ none leaves: the surface reflects all of it.}
+\end{figure}
+
+Figure~\ref{fig:refr-tir} shows the sequence. As $i$ increases, the refracted ray swings towards the surface
+and grows fainter, while the reflected ray grows brighter. At one angle, the \emph{critical angle} $i_c$, the
+refracted ray grazes along the surface. Beyond it the light is \emph{totally internally reflected}: every bit
+of it returns into the denser medium.
+
+\begin{derivbox}{The critical angle}
+Light passes from medium 1 into medium 2 with $n_1>n_2$. At the critical angle the angle of refraction is
+$90^\circ$, so Snell's law gives
+\[
+n_1\sin i_c=n_2\sin90^\circ=n_2,\qquad \sin i_c=\frac{n_2}{n_1}.
+\]
+For $i>i_c$, $\sin r=(n_1/n_2)\sin i>1$: no refracted ray exists, and since the energy has to go somewhere,
+all of it is reflected. If $n_1<n_2$, then $n_2/n_1>1$ and there is no critical angle: light entering a denser
+medium can always get in.
+\end{derivbox}
+
+\begin{keybox}{Total internal reflection}
+Light travelling from a medium of index $n_1$ towards one of smaller index $n_2$ is totally reflected when
+its angle of incidence exceeds the critical angle
+\[
+\sin i_c=\frac{n_2}{n_1}\qquad\Bigl(\sin i_c=\frac1n\ \text{into air}\Bigr).
+\]
+Both conditions are needed: denser to rarer, and $i>i_c$.
+\end{keybox}
+
+\begin{exbox}{Critical angles}\label{ex:refr-critical}
+Find the critical angle for (a) glass ($n=1.50$) to air, (b) water ($1.33$) to air, (c) diamond ($2.42$) to
+air, (d) glass to water.
+
+(a) $\sin i_c=1/1.50=0.667$, $i_c=41.8^\circ$. (b) $\sin i_c=1/1.33$, $i_c=48.8^\circ$ (with $n=4/3$ exactly,
+$48.6^\circ$). (c) $\sin i_c=1/2.42$, $i_c=24.4^\circ$. (d) $\sin i_c=1.33/1.50=0.887$, $i_c=62.5^\circ$.
+
+The larger the ratio of the indices, the smaller the critical angle and the easier it is to trap light.
+A glass prism that reflects totally in air may fail to under water, because a glass--water boundary needs
+$62.5^\circ$ instead of $41.8^\circ$.
+\end{exbox}
+
+Total internal reflection is \emph{total}. A silvered mirror absorbs a few per cent of the light at every
+reflection, and a good aluminium mirror reflects about $90\%$; a totally reflecting glass surface, clean and in
+air, returns essentially all of it, however many times it is used. That is what makes the applications
+below possible.
+
+\begin{trapbox}{Total internal reflection needs the denser side}
+Light going from air into water is never totally reflected, however oblique: it can always enter,
+refracting towards the normal. Before using $\sin i_c=n_2/n_1$, check that the light is in the medium with the
+larger index. A second slip is to compare the angle with the surface instead of with the normal; $i_c$ is
+measured from the normal.
+\end{trapbox}
+
+\subsection*{Optical fibres}
+\addcontentsline{toc}{subsection}{Optical fibres}
+
+An optical fibre is a thread of very pure glass, typically a \emph{core} \SI{8}{\micro m} to \SI{60}{\micro m} across,
+surrounded by a \emph{cladding} of slightly lower refractive index. Light entering one end strikes the
+core--cladding boundary beyond the critical angle and is reflected, thousands of times a metre, all the way
+to the far end, following the fibre round gentle bends (Figure~\ref{fig:refr-fibre}). The cladding matters:
+without it, any dirt or scratch on the surface would let light escape where it touched, and fibres touching
+each other would leak light between them.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_fibre}
+\figcaption{fig:refr-fibre}{A ray guided along an optical fibre. It enters the end face at the acceptance
+angle $\theta_a$, refracts to $\theta'$, and meets the core--cladding wall at exactly the critical angle; rays
+entering at smaller angles meet the wall beyond $i_c$ and are guided too. The index difference is
+exaggerated so that the angles can be seen.}
+\end{figure}
+
+Not every ray that enters is guided. A ray entering the end face at a large angle to the axis meets the wall
+too nearly along the normal and leaks into the cladding. The largest angle that is still guided is the
+\emph{acceptance angle}.
+
+\begin{derivbox}{Acceptance angle and numerical aperture}
+A ray in the outside medium (index $n_0$) meets the end face at the angle $\theta$ to the axis and refracts to
+$\theta'$: $n_0\sin\theta=n_1\sin\theta'$. The end face is perpendicular to the wall, so the ray meets the wall
+at the angle $i=90^\circ-\theta'$. It is guided if $i\ge i_c$, that is, if $\sin i=\cos\theta'\ge n_2/n_1$.
+At the limit, $\cos\theta'=n_2/n_1$, so
+\[
+\sin\theta'=\sqrt{1-\frac{n_2^2}{n_1^2}},\qquad
+n_0\sin\theta_a=n_1\sin\theta'=\sqrt{n_1^2-n_2^2}.
+\]
+\end{derivbox}
+
+\begin{keybox}{Acceptance angle of a fibre}
+A fibre with core index $n_1$ and cladding index $n_2$ guides every ray that enters from a medium of index $n_0$
+within the acceptance angle $\theta_a$, where
+\[
+n_0\sin\theta_a=\sqrt{n_1^2-n_2^2}.
+\]
+The quantity $n_0\sin\theta_a$ is the \emph{numerical aperture} (NA) of the fibre.
+\end{keybox}
+
+\begin{exbox}{A communications fibre}\label{ex:refr-fibre}
+A fibre has a core of index $1.50$ and a cladding of index $1.47$. Find its critical angle, its numerical
+aperture and its acceptance angle in air and in water.
+
+$\sin i_c=1.47/1.50=0.980$, so $i_c=78.5^\circ$: a guided ray runs within $11.5^\circ$ of the axis. The
+numerical aperture is $\sqrt{1.50^2-1.47^2}=\sqrt{0.0891}=0.298$. In air, $\sin\theta_a=0.298$ and
+$\theta_a=17.4^\circ$; in water, $\sin\theta_a=0.298/1.33=0.224$ and $\theta_a=13.0^\circ$. A small index
+difference still gives a usable cone of acceptance, because what matters is $n_1^2-n_2^2$, which is about
+$2n_1(n_1-n_2)$.
+\end{exbox}
+
+\begin{remarkbox}{Fibres at work, and their limits}
+Fibres carry most of the world's telephone and internet traffic as pulses of infrared light (around
+\SI{1.55}{\micro m}, where glass is most transparent; the best fibres lose only about $4\%$ of the power per
+kilometre). Bundles of fibres, kept in order, carry images out of the body in an endoscope, and decorative
+lamps glow at the tips of fibres. The ray picture is only partly right for the thinnest fibres. When the core
+is a few wavelengths across, as in the \SI{8}{\micro m} cores used for long distances, light travels in a
+few patterns fixed by wave optics (modes), not in zigzags at any angle. Rays at different angles also take
+slightly different times to arrive, which smears out short pulses in a wide core; that is one reason
+long-distance fibres are made thin.
+\end{remarkbox}
+
+\subsection*{Prisms as reflectors, and diamonds}
+\addcontentsline{toc}{subsection}{Prisms as reflectors, and diamonds}
+
+A right-angled prism with two $45^\circ$ angles makes a better mirror than a silvered one. Light enters a short
+face along its normal, without bending, and meets the long face at $45^\circ$, which exceeds the critical angle
+of glass ($41.8^\circ$), so it is totally reflected and leaves through the other short face, turned through
+$90^\circ$ (Figure~\ref{fig:refr-prisms}(a)). Entering through the long face instead, it is reflected twice and
+comes back parallel to itself, turned through $180^\circ$ (Figure~\ref{fig:refr-prisms}(b)). Periscopes use the
+first arrangement; binoculars use pairs of the second to fold a long light path into a short body and to turn
+the inverted image of the objective upright; road-sign and bicycle reflectors are moulded from many small
+corners that return light towards its source. The prism itself is treated in \chref{ch:instruments}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_prisms}
+\figcaption{fig:refr-prisms}{Right-angled isosceles prisms as reflectors. Light enters along a normal and
+meets a reflecting face at $45^\circ$, beyond the critical angle of glass, so the reflection is total: (a) once,
+turning the beam through $90^\circ$; (b) twice, returning it displaced and reversed.}
+\end{figure}
+
+A diamond sparkles for the same reason. Its index, $2.42$, gives it a critical angle of only $24.4^\circ$, so
+light that enters through the top of a well-cut stone meets the sloping back faces beyond the critical angle,
+is totally reflected two or three times, and returns out of the top, towards the viewer. A glass copy
+($i_c\approx42^\circ$) lets much of that light leak out of the back. Diamond also spreads colours more than
+glass, which adds the flashes of colour called fire (\chref{ch:instruments}).
+
+\subsection*{Mirages}
+\addcontentsline{toc}{subsection}{Mirages}
+
+On a hot day a dry road far ahead seems to hold a pool of water in which the cars and trees are reflected
+upside down. There is no water. The road heats the air just above it, and the refractive index of air falls
+slightly as it warms (air's $n-1$ is proportional to its density, which falls as the temperature rises). So
+the air is a stack of layers whose index increases with height. A ray from a tree heading down at a shallow
+angle passes into ever lower index, bends away from the normal (that is, more nearly horizontal) at each
+layer, and by $n\sin\theta=\text{constant}$ (the layered form of Snell's law), eventually runs horizontal and
+turns upwards: a gradual total internal reflection. An observer receives it from below the horizon and sees
+the tree reflected, as in a pool (Figure~\ref{fig:refr-mirage}). The ``water'' is an image of the sky.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_mirage}
+\figcaption{fig:refr-mirage}{An inferior mirage, with the heights exaggerated. Rays from the tree dip into
+the hot layer just above the road, are bent round and rise to the eye, which traces them back to an inverted
+image below the road. The ray from the top of the tree arrives more steeply, so the top appears lowest. The
+direct ray gives the upright view.}
+\end{figure}
+
+Because the bending is gradual, the effect needs rays that meet the hot layer very obliquely, so the mirage is
+always seen far ahead, at a small angle below the horizon, and it recedes as you approach. Over cold sea the
+layering is reversed (cold, denser air below), rays bend downwards, and ships beyond the horizon can appear
+lifted into view, sometimes upside down above themselves: a superior mirage, or looming. Challenge
+Problem~\ref{chal:refr-mirage} works out the curved path.
+
+\subsection*{A fish's view: Snell's window}
+\addcontentsline{toc}{subsection}{A fish's view: Snell's window}
+
+Light from the whole sky above a pond, from overhead down to the horizon, enters the water at angles of
+incidence from $0^\circ$ to $90^\circ$. By reversibility, it is refracted to angles from $0^\circ$ up to the
+critical angle, $48.6^\circ$. So a fish looking up sees the entire sky squeezed into a cone of half-angle $i_c$,
+a bright circle on the surface overhead, called Snell's window (Figure~\ref{fig:refr-window}). The horizon
+lies round its rim, compressed and distorted. Outside the window the fish sees no sky at all: light reaching
+it from those directions has come from below and has been totally reflected at the surface, which acts as a
+mirror showing the bottom of the pond.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_window}
+\figcaption{fig:refr-window}{Snell's window. Light from the whole sky, even grazing light from the horizon,
+reaches the fish within a cone of half-angle $i_c\approx48.6^\circ$, so the sky appears as a circle overhead.
+Beyond its edge the surface reflects totally, and the fish sees the reflected bottom (the stone).}
+\end{figure}
+
+\begin{exbox}{Snell's window and a lamp under water}\label{ex:refr-window}
+(a) A fish is \SI{1.0}{m} below the surface of a still pond ($n=4/3$). Find the radius of its window. (b) A
+small lamp lies on the bottom of a pool \SI{2.0}{m} deep. What is the area of the surface through which its
+light can escape?
+
+(a) The window is the base of a cone of half-angle $i_c$, with $\sin i_c=3/4$: $\tan i_c=0.75/\sqrt{1-0.5625}
+=1.134$. Radius $=h\tan i_c=\SI{1.13}{m}$. (b) The same geometry, run the other way: light meets the surface
+at less than $i_c$ only within a circle of radius $2.0\times1.134=\SI{2.27}{m}$, area
+$\pi\times2.27^2=\SI{16.2}{m^2}$. Outside that circle the surface looks dark from above.
+\end{exbox}
+
+\begin{remarkbox}{Total, but not quite: the evanescent wave}
+Even in total internal reflection the light's field does not stop dead at the boundary: it reaches a short
+distance, about a wavelength, into the rarer medium, without carrying energy away. Bring a second block of
+glass within that distance and some light leaks across the gap (frustrated total internal reflection), a
+wave effect with no ray explanation. The ``total'' in total internal reflection is total only if the rarer
+medium extends for more than a few wavelengths.
+\end{remarkbox}
+
+\section{Refraction at a Spherical Surface}\label{sec:refraction-spherical}
+
+A flat boundary shifts images (apparent depth) but cannot gather light to a focus. A curved one can: the
+normal changes direction across the surface, so rays at different heights are bent by different amounts, and
+with the right curvature they can all be sent through one point. A lens is two such surfaces back to back.
+The plan is the same as for the curved mirror in \chref{ch:reflection}: find where one spherical surface
+images a point, then add the second.
+
+\subsection*{The sign convention, recalled}
+\addcontentsline{toc}{subsection}{The sign convention, recalled}
+
+The Cartesian sign convention of \chref{ch:reflection} (Section~\ref{sec:mirror-formula}) is used throughout:
+\begin{itemize}[nosep]
+\item light is drawn travelling from left to right, along the principal axis;
+\item all distances are measured from the pole of the surface (for a thin lens, from its optical centre);
+\item distances in the direction the incident light travels are positive, against it negative;
+\item heights above the axis are positive, below it negative.
+\end{itemize}
+A real object in front of the surface has $u<0$. A radius of curvature $R$ is positive when the centre of
+curvature lies on the side the light goes to (a surface bulging towards the incoming light) and negative
+otherwise. As for mirrors, everything below is for \emph{paraxial} rays, close to the axis and at small angles
+to it, so that $\sin\theta\approx\tan\theta\approx\theta$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_spherical}
+\figcaption{fig:refr-spherical}{Refraction at a convex spherical surface between media of indices $n_1$ and
+$n_2>n_1$. A ray from $O$ meets the surface at $A$ and is refracted towards the normal $CA$, crossing the axis at
+the image $I$. The angle of incidence is $i=\alpha+\gamma$ and the angle of refraction $r=\gamma-\beta$. (Angles
+and index exaggerated.)}
+\end{figure}
+
+\begin{derivbox}{Refraction formula for a single spherical surface}
+In Figure~\ref{fig:refr-spherical} a ray from the point object $O$ on the axis meets the surface at $A$, at
+height $y$, and is refracted to the image $I$. The normal at $A$ is the radius $CA$. The angles $\alpha$,
+$\beta$, $\gamma$ that $OA$, $IA$ and $CA$ make with the axis are small. Exterior angles of triangles give the
+angles at $A$: in triangle $OAC$, $i=\alpha+\gamma$; in triangle $AIC$, $\gamma=r+\beta$, so $r=\gamma-\beta$.
+For paraxial rays, Snell's law $n_1\sin i=n_2\sin r$ becomes $n_1i=n_2r$:
+\[
+n_1(\alpha+\gamma)=n_2(\gamma-\beta).
+\]
+With the foot of the perpendicular from $A$ taken at the pole $P$ (its distance from $P$ is of second order in
+$y$), $\alpha=y/PO$, $\beta=y/PI$ and $\gamma=y/PC$. In the sign convention $PO=-u$, $PI=v$ and $PC=R$, so
+\[
+n_1\Bigl(\frac{y}{-u}+\frac yR\Bigr)=n_2\Bigl(\frac yR-\frac yv\Bigr).
+\]
+Every term contains $y$, which cancels: all paraxial rays from $O$ pass through the same $I$, so a sharp image
+is formed. Rearranging,
+\[
+\frac{n_2}{v}-\frac{n_1}{u}=\frac{n_2-n_1}{R}.
+\]
+\end{derivbox}
+
+\begin{keybox}{Refraction at a spherical surface}
+For a spherical surface of radius $R$ separating media of index $n_1$ (on the incident side) and $n_2$, an
+object at $u$ has its image at $v$, where
+\[
+\frac{n_2}{v}-\frac{n_1}{u}=\frac{n_2-n_1}{R},
+\qquad\text{with magnification}\qquad m=\frac{h'}{h}=\frac{n_1v}{n_2u}.
+\]
+All quantities carry Cartesian signs. The formula is valid for every shape (convex or concave surface,
+either medium denser) as long as the signs are applied.
+\end{keybox}
+
+The magnification follows from the ray from the top of the object to the pole. There the normal is the axis,
+so the ray makes the angle $h/(-u)$ with it before refraction and $-h'/v$ after; Snell's law for small angles
+gives $n_1h/(-u)=n_2(-h')/v$, so $h'/h=n_1v/(n_2u)$. A check on both formulas: for a flat surface,
+$R\to\infty$, the first gives $v=(n_2/n_1)u$, which, for an object in water ($n_1=n$) seen from air
+($n_2=1$), is $v=u/n$, the apparent depth of Section~\ref{sec:apparent-depth}, and the magnification is then
+$m=1$: a flat surface lifts an object without enlarging it.
+
+\begin{exbox}{The end of a glass rod}\label{ex:refr-rod}
+One end of a long glass rod ($n=1.5$) is ground to a convex hemisphere of radius \SI{10}{cm}. A small object
+stands in air on the axis, \SI{30}{cm} from the curved end. Where is its image?
+
+Light travels from the air into the glass: $n_1=1$, $n_2=1.5$, $u=-30$\,cm, and the centre of curvature is
+inside the glass, on the outgoing side, so $R=+10$\,cm. Then
+\[
+\frac{1.5}{v}=\frac{1.5-1}{10}+\frac{1}{-30}=0.050-0.033=0.0167\ \si{cm^{-1}},\qquad v=+\SI{90}{cm}.
+\]
+A real image forms \SI{90}{cm} inside the rod, with magnification $m=(1\times90)/(1.5\times(-30))=-2$: inverted
+and twice the size. Dimensions check: each term of the formula is an index divided by a length.
+\end{exbox}
+
+\begin{exbox}{A fish in a round bowl}\label{ex:refr-fishbowl}
+A goldfish is in a spherical bowl of water ($n=4/3$) of radius \SI{15}{cm}; the glass is thin enough to ignore.
+Where does the fish appear, and how large, to someone looking in from outside, (a) when it is \SI{5.0}{cm} from
+the near side of the bowl, (b) when it is at the centre?
+
+Now the light travels from the fish, through the water, out into the air: $n_1=4/3$, $n_2=1$. Take the
+direction of the light (towards the viewer) as positive and measure from the pole on the near side. The
+centre of the bowl is behind the pole, on the incident side, so $R=-15$\,cm.
+
+(a) $u=-5.0$\,cm:
+\[
+\frac1v=\frac{1-4/3}{-15}+\frac{4/3}{-5.0}=0.0222-0.2667=-0.244\ \si{cm^{-1}},\qquad v=-\SI{4.1}{cm},
+\]
+a virtual image \SI{4.1}{cm} inside the bowl, with $m=\bigl(\tfrac43\times(-4.1)\bigr)/(1\times(-5.0))=1.09$:
+upright and slightly enlarged. (A flat side would have shown it at $5.0\times3/4=\SI{3.75}{cm}$.)
+
+(b) $u=-15$\,cm: $1/v=0.0222-0.0889=-0.0667$, $v=-\SI{15}{cm}$: the fish appears exactly where it is, at the
+centre, but magnified $m=\bigl(\tfrac43\times(-15)\bigr)/(-15)=4/3$. Every ray from the centre meets the
+surface along a normal and is not bent at all; the fish looks larger only because the rays leaving the bowl
+are spread more widely than they would be from a fish of its size in air.
+\end{exbox}
+
+\begin{trapbox}{The sign of $R$ goes with the light, not with the shape's name}
+A surface that bulges towards the incoming light has $R>0$, whichever medium is denser. The same piece of
+glass seen from the other side, with the light travelling the other way, has $R<0$. In
+Example~\ref{ex:refr-fishbowl} the bowl is ``convex'' to the viewer, but the light reaches its surface from the
+inside, so $R$ is negative. Always draw the direction of the light first.
+\end{trapbox}
+
+\section{Thin Lenses}\label{sec:thin-lens}
+
+A lens is a piece of transparent material bounded by two refracting surfaces, at least one of them curved. A
+lens thicker in the middle than at the edge (biconvex, plano-convex, or a converging meniscus) makes a
+parallel beam converge, in air; a lens thinner in the middle (biconcave, plano-concave, diverging meniscus)
+makes it diverge. A lens is \emph{thin} when its thickness is small compared with its radii of curvature and with
+the object and image distances; then both surfaces may be treated as being at one point on the axis, the
+\emph{optical centre} $O$, and every distance is measured from it. A thin lens in air has two
+\emph{principal foci}: $F_2$, where light arriving parallel to the axis converges (or from which it appears to
+diverge), and $F_1$, the point whose light leaves the lens parallel to the axis. The distance $OF_2$ is the
+\emph{focal length} $f$, positive for a converging lens and negative for a diverging one.
+
+\subsection{The lens maker's formula}\label{sec:lens-maker}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_lensmaker}
+\figcaption{fig:refr-lensmaker}{A thin lens as two refracting surfaces. The first surface alone would form an
+image $I_1$ of $O$ (here far to the right). The second surface takes $I_1$ as its object and forms the final
+image $I$. The thickness is exaggerated; in the derivation it is neglected.}
+\end{figure}
+
+\begin{derivbox}{The lens maker's formula and the thin-lens formula}
+A thin lens of index $n$ sits in air; its surfaces have radii $R_1$ (the first surface the light meets) and
+$R_2$. An object is at $u$ (Figure~\ref{fig:refr-lensmaker}).
+
+\emph{First surface}, air into glass: it would form an image at $v_1$ with
+\[
+\frac{n}{v_1}-\frac{1}{u}=\frac{n-1}{R_1}.
+\]
+\emph{Second surface}, glass into air: the light inside the glass is heading for $I_1$, so $I_1$ is the object
+for this surface, at $v_1$ (the lens is thin, so the distances from the two surfaces are equal). The final
+image is at $v$ with
+\[
+\frac{1}{v}-\frac{n}{v_1}=\frac{1-n}{R_2}.
+\]
+Adding the two equations eliminates $v_1$:
+\[
+\frac1v-\frac1u=(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr).
+\]
+The right side depends only on the lens. For an object at infinity ($u\to-\infty$), the image is at the
+second focus, $v=f$, so the right side equals $1/f$. Hence the two results below. Putting $v\to+\infty$
+instead gives $u=-f$: the first focus is at the same distance on the other side, so a thin lens in a single
+medium has one focal length, whichever way the light goes.
+\end{derivbox}
+
+\begin{keybox}{Lens maker's formula and thin-lens formula}
+A thin lens of index $n$ in air, with radii $R_1$ and $R_2$ (Cartesian signs), has focal length
+\[
+\frac1f=(n-1)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr),
+\]
+and forms the image of an object at $u$ at $v$, where
+\[
+\frac1v-\frac1u=\frac1f .
+\]
+\end{keybox}
+
+For a biconvex lens $R_1>0$ and $R_2<0$, so both terms add and $f>0$; for a biconcave lens both signs reverse
+and $f<0$. A plano-convex lens ($R_2\to\infty$) has $f=R_1/(n-1)$, which is $2R_1$ for $n=1.5$; an equiconvex
+lens of glass with $n=1.5$ has $f=R/(2(n-1))=R$. Notice that the thin-lens formula has a minus sign where the
+mirror formula of \chref{ch:reflection} has a plus: a mirror sends the light back, a lens lets it through.
+
+\begin{exbox}{Designing a lens}\label{ex:refr-lensmaker}
+A biconvex lens of glass ($n=1.5$) has radii of curvature \SI{20}{cm} and \SI{30}{cm}. Find its focal length.
+Does it matter which face is turned towards the object?
+
+With the \SI{20}{cm} face first: $R_1=+20$\,cm, $R_2=-30$\,cm, and
+\[
+\frac1f=0.5\Bigl(\frac1{20}+\frac1{30}\Bigr)=0.5\times\frac{5}{60}=\frac1{24},\qquad f=+\SI{24}{cm}.
+\]
+Turned round, $R_1=+30$\,cm and $R_2=-20$\,cm, and the bracket is the same, so $f$ is the same. (The
+aberrations of Section~\ref{sec:aberrations} do depend on the orientation; the paraxial focal length does not.)
+\end{exbox}
+
+\subsection{Magnification and ray diagrams}\label{sec:lens-rays}
+
+The ray through the optical centre is undeviated: near the axis the two faces of a thin lens are almost
+parallel, so the lens acts there as a thin slab, which by Section~\ref{sec:refr-slab} shifts a ray by a
+negligible amount and does not turn it. The ray from the top of an object, height $h$ at $u$, through the
+centre reaches the top of the image, height $h'$ at $v$, along a straight line, so by similar triangles
+$h'/v=h/u$.
+
+\begin{keybox}{Magnification by a thin lens}
+\[
+m=\frac{h'}{h}=\frac{v}{u}.
+\]
+A negative $m$ means an inverted image (real, for a real object); a positive $m$ an erect one (virtual).
+\end{keybox}
+
+Ray diagrams locate images without algebra, and they show at a glance whether an image is real or virtual,
+erect or inverted. Three rays are easy to draw, and each follows from the formula:
+\begin{enumerate}[nosep]
+\item a ray parallel to the axis leaves through the focus on the far side (a diverging lens sends it away as if it came from the focus on the near side);
+\item a ray through the focus on the near side leaves parallel to the axis (for a diverging lens, a ray heading for the focus on the far side does so);
+\item a ray through the optical centre goes straight on.
+\end{enumerate}
+Figure~\ref{fig:refr-convex-rays} shows the six cases for a converging lens, from an object at infinity to an
+object inside the focal length; each image was computed from $1/v-1/u=1/f$, and the rays are drawn through the
+computed point. Figure~\ref{fig:refr-concave-rays} shows the diverging lens, whose image of a real object is
+always virtual, erect and diminished.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_convex_rays}
+\figcaption{fig:refr-convex-rays}{Images formed by a converging lens, for every object position (images
+computed from the thin-lens formula). As the object approaches from infinity the real, inverted image moves
+out from $F_2$ and grows; it is the same size at $2F$; with the object at $F_1$ it goes to infinity; inside $F_1$
+it becomes virtual, erect and magnified, as in a magnifying glass.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_concave_rays}
+\figcaption{fig:refr-concave-rays}{A diverging lens. (a) A parallel beam spreads as if from the focus on the
+incident side. (b) For any real object the image is virtual, erect, diminished and lies between that focus
+and the lens; it moves from the focus to the lens as the object comes in from infinity.}
+\end{figure}
+
+\begin{tablebox}{Images formed by a converging lens (real object)}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllp{0.29\linewidth}@{}}\toprule
+Object at & Image at & Nature & Use\\\midrule
+infinity & $F_2$ & real, inverted, point-sized & burning glass; camera focused far away\\
+beyond $2F_1$ & between $F_2$ and $2F_2$ & real, inverted, diminished & camera, eye\\
+$2F_1$ & $2F_2$ & real, inverted, same size & copying at unit scale\\
+between $F_1$ and $2F_1$ & beyond $2F_2$ & real, inverted, magnified & projector, microscope objective\\
+$F_1$ & infinity & (parallel rays) & searchlight, collimator\\
+between $F_1$ and $O$ & object's side & virtual, erect, magnified & magnifying glass\\\bottomrule
+\end{tabular}\label{tab:refr-lens-images}
+\end{tablebox}
+
+Table~\ref{tab:refr-lens-images} collects the cases. The pattern is the same as for a concave mirror
+(\chref{ch:reflection}), with the image on the far side of the lens instead of in front of the mirror.
+
+\begin{exbox}{One lens, two objects}\label{ex:refr-convex}
+An object \SI{3.0}{cm} tall stands on the axis of a converging lens of focal length \SI{24}{cm}. Find the image
+when the object is (a) \SI{36}{cm} and (b) \SI{12}{cm} from the lens.
+
+(a) $u=-36$\,cm: $1/v=1/f+1/u=1/24-1/36=1/72$, so $v=+\SI{72}{cm}$. The image is real, on the far side, and
+$m=v/u=72/(-36)=-2$: inverted, \SI{6.0}{cm} tall. The object is between $F_1$ and $2F_1$, and the image is beyond
+$2F_2$, as Figure~\ref{fig:refr-convex-rays}(d) shows.
+
+(b) $u=-12$\,cm: $1/v=1/24-1/12=-1/24$, so $v=-\SI{24}{cm}$, a virtual image on the object's side, with
+$m=-24/(-12)=+2$: erect, \SI{6.0}{cm} tall. Same size as in (a), but this one cannot be caught on a screen.
+\end{exbox}
+
+\begin{exbox}{A diverging lens}\label{ex:refr-concave}
+An object is \SI{30}{cm} in front of a diverging lens of focal length \SI{20}{cm}. Locate the image.
+
+$f=-20$\,cm, $u=-30$\,cm: $1/v=-1/20-1/30=-5/60$, so $v=-\SI{12}{cm}$, virtual, on the object's side, between
+the focus on that side (at \SI{20}{cm}) and the lens; $m=-12/(-30)=+0.4$: erect and diminished, as in
+Figure~\ref{fig:refr-concave-rays}(b).
+\end{exbox}
+
+\begin{trapbox}{Lens, not mirror; and signs in, not out}
+Two slips cause most wrong answers. The first is using the mirror formula $1/v+1/u=1/f$ for a lens. The
+second is substituting a sign twice: write the formula with symbols, then substitute $u=-30$\,cm and
+$f=-20$\,cm with their signs, and never add a sign to the formula itself (``$-1/u$ because the object is on
+the left''). The sign of the answer then tells you which side the image is on.
+\end{trapbox}
+
+The thin-lens formula has a limit built into it at both ends. For real objects and real images, the distance
+between object and image, $v-u=v+|u|$, is never less than $4f$, reached when $u=-2f$ and $v=2f$
+(the displacement method of Section~\ref{sec:lens-power} proves this and rests on it). And the formula is exact only for paraxial rays of one colour
+through a lens of negligible thickness; Section~\ref{sec:aberrations} shows what goes wrong otherwise.
+
+\subsection{A lens in a liquid}\label{sec:lens-medium}
+
+What happens to a glass lens dropped into water? Repeat the derivation with the outside medium of index
+$n_m$ instead of air. The two surface equations become $n/v_1-n_m/u=(n-n_m)/R_1$ and
+$n_m/v-n/v_1=(n_m-n)/R_2$; adding and dividing by $n_m$,
+\[
+\frac1v-\frac1u=\Bigl(\frac{n}{n_m}-1\Bigr)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr)=\frac{1}{f_m}.
+\]
+What counts is the index of the lens \emph{relative} to its surroundings.
+
+\begin{keybox}{A lens in a medium}
+A thin lens of index $n$ in a medium of index $n_m$ has focal length
+\[
+\frac1{f_m}=\Bigl(\frac{n}{n_m}-1\Bigr)\Bigl(\frac1{R_1}-\frac1{R_2}\Bigr),\qquad
+\frac{f_m}{f_{\text{air}}}=\frac{n-1}{n/n_m-1}.
+\]
+If $n_m<n$ the lens keeps its character but is weaker; if $n_m=n$ it has no effect; if $n_m>n$ a converging
+lens becomes diverging, and the reverse.
+\end{keybox}
+
+\begin{exbox}{The same lens in water and in carbon disulphide}\label{ex:refr-medium}
+The lens of Example~\ref{ex:refr-lensmaker} ($n=1.5$, $f=\SI{24}{cm}$ in air) is immersed (a) in water,
+$n_m=4/3$, (b) in carbon disulphide, $n_m=1.63$. Find its focal length in each.
+
+The bracket $1/R_1-1/R_2=1/12$\,\si{cm^{-1}} is fixed. (a) $n/n_m-1=1.5/1.333-1=0.125$, so
+$1/f_m=0.125/12$ and $f_m=+\SI{96}{cm}$: still converging, but four times weaker. (b) $n/n_m-1=1.5/1.63-1
+=-0.080$, so $f_m=-\SI{150}{cm}$: the converging lens has become a weak diverging one, because the light now
+goes from a denser medium into a rarer one at each face, and every bend is reversed.
+\end{exbox}
+
+The same reasoning explains two familiar things. An air bubble in water is shaped like a biconvex lens but has
+$n<n_m$, so it is a diverging lens. And under water without goggles the world is blurred: most of the eye's
+focusing power comes from the curved front surface of the cornea, an air--cornea boundary, and with water
+($n=1.33$) against a cornea of index about $1.38$ that surface does almost nothing. Goggles put the air back.
+
+\subsection{Cutting and covering a lens}\label{sec:lens-cut}
+
+Two kinds of question come up often, and Figure~\ref{fig:refr-cutlens} answers both. If a lens is cut in two
+along a plane containing its axis, each half keeps both of its curved faces, so by the lens maker's formula
+each has the original focal length $f$; each passes only half the light. If an equiconvex lens is cut across,
+along the plane through its centre perpendicular to the axis, each piece is plano-convex with one face of
+radius $R$, so $1/f'=(n-1)/R$, half the original power: $f'=2f$. Put back together, the two halves act as two
+thin lenses in contact, and their powers add back to the original (Section~\ref{sec:lens-power}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_cutlens}
+\figcaption{fig:refr-cutlens}{Cutting or covering a lens. (a) Cut along the axis, each half keeps focal length
+$f$. (b) Cut across the axis, each plano-convex half has focal length $2f$. (c) With half the lens covered, every
+point of the object still sends rays through the open half to its image point: the whole image forms, with
+half the light.}
+\end{figure}
+
+\begin{trapbox}{Covering half a lens does not cut the image in half}
+The argument is the one given for a mirror in Section~\ref{sec:spherical-mirrors}: covering half the lens removes half of the rays from \emph{each} point, not all the rays from half the
+points, so the image is complete and half as bright. A fly on a camera lens does not appear in the photograph; it only
+makes the picture slightly darker. What does change, slightly, is the sharpness: a smaller opening spreads each image
+point more by diffraction (\chref{ch:diffraction}).
+\end{trapbox}
+
+\section{Power of a Lens and Combinations}\label{sec:lens-power}
+
+A strongly converging lens bends rays sharply and has a short focal length. Opticians therefore describe a lens
+by the reciprocal of its focal length, which grows as the lens gets stronger, and, more usefully, adds when lenses
+are put together.
+
+\begin{defbox}{Power of a lens}
+The \emph{power} of a lens of focal length $f$ is
+\[
+P=\frac1f .
+\]
+With $f$ in metres, $P$ is in \emph{dioptres} (D): $\SI{1}{D}=\SI{1}{m^{-1}}$. A converging lens has positive
+power, a diverging lens negative power.
+\end{defbox}
+
+A spectacle prescription of $-2.5$\,D is a diverging lens of focal length $-\SI{40}{cm}$; a $+4$\,D reading glass
+converges with $f=\SI{25}{cm}$. By the lens maker's formula, $P=(n-1)(1/R_1-1/R_2)$: the power is the sum of the
+powers $(n-1)/R_1$ and $(1-n)/R_2$ of the two surfaces, which is the first hint that powers add.
+
+\begin{derivbox}{Thin lenses in contact}
+Two thin lenses of focal lengths $f_1$ and $f_2$ touch, so that the distance between them is negligible. The
+first forms an image of an object at $u$ at $v_1$: $1/v_1-1/u=1/f_1$. That image (real or virtual) is the
+object for the second lens, at the same distance $v_1$, and the second forms the final image at $v$:
+$1/v-1/v_1=1/f_2$. Adding,
+\[
+\frac1v-\frac1u=\frac1{f_1}+\frac1{f_2}.
+\]
+The pair acts as a single thin lens with $1/F=1/f_1+1/f_2$. The magnification is the product of the two:
+$m=(v_1/u)(v/v_1)=v/u$, the same as for that single lens.
+\end{derivbox}
+
+\begin{keybox}{Lenses in contact}
+Thin lenses in contact act as one thin lens whose power is the sum of their powers:
+\[
+P=P_1+P_2+\cdots,\qquad \frac1F=\frac1{f_1}+\frac1{f_2}+\cdots,
+\]
+with each power carrying its sign. The total magnification of any series of lenses is the product of the
+individual magnifications.
+\end{keybox}
+
+\begin{exbox}{Combining a converging and a diverging lens}\label{ex:refr-contact}
+A converging lens of power $+5.0$\,D is placed in contact with a diverging lens of focal length \SI{50}{cm}.
+Find the power and focal length of the combination. Where is the image of an object \SI{1.0}{m} away?
+
+$P_2=1/(-0.50)=-2.0$\,D, so $P=5.0-2.0=+3.0$\,D and $F=1/3.0=\SI{0.333}{m}=\SI{33.3}{cm}$, converging. For
+$u=-\SI{1.0}{m}$, $1/v=3.0+1/(-1.0)=2.0$\,\si{m^{-1}}, so $v=\SI{0.50}{m}$: a real image \SI{50}{cm} beyond the pair,
+with $m=0.50/(-1.0)=-0.5$. Working the two lenses in turn gives the same answer: the first alone would image at
+$1/v_1=5.0-1.0=4.0$, $v_1=\SI{0.25}{m}$; the second then takes this as a virtual object at $+\SI{0.25}{m}$,
+$1/v=-2.0+4.0=2.0$.
+\end{exbox}
+
+\begin{remarkbox}{Lenses that do not touch}
+For two thin lenses separated by a distance $x_{12}$, the powers do not simply add: the second lens receives the light
+at a different height from the first. The effective power is $P=P_1+P_2-x_{12}P_1P_2$, stated here without proof,
+because defining the point from which the effective focal length is measured (a principal plane) is beyond this
+course; problems of this kind are best done lens by lens, as in Example~\ref{ex:refr-contact}. The formula does
+show why powers add for lenses in contact: put $x_{12}=0$. The microscope and the telescope of
+\chref{ch:instruments} are separated pairs, and are treated lens by lens.
+\end{remarkbox}
+
+The idea that a combination can stand in for a single element is used in three more ways below: to measure a focal
+length without measuring $u$ and $v$ separately, to replace a silvered lens by a single mirror, and to cancel the
+colour errors of a lens (\chref{ch:instruments}).
+
+\subsection{The displacement method}\label{sec:displacement-method}
+
+Fix an object and a screen a distance $D$ apart and slide a converging lens between them. If $D$ is large enough
+there are two positions of the lens, a distance $x$ apart, that give a sharp image on the screen: one large, one
+small (Figure~\ref{fig:refr-displacement}). Measuring $D$ and $x$ gives $f$, and the measurement avoids the
+hardest part of the $u$--$v$ method, locating the optical centre of a thick lens, because only a displacement of
+the lens is measured.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_displacement}
+\figcaption{fig:refr-displacement}{The displacement method. With object and screen fixed a distance $D>4f$ apart,
+two lens positions, a distance $x$ apart, give sharp images; the object and image distances simply exchange
+between them, so one image is magnified and the other diminished by the reciprocal factor.}
+\end{figure}
+
+\begin{derivbox}{Focal length from two positions}
+With the lens at distance $|u|$ from the object, the image distance is $v=D-|u|$, and the thin-lens formula
+$1/v+1/|u|=1/f$ becomes $1/(D-|u|)+1/|u|=1/f$, that is,
+\[
+|u|^2-D|u|+fD=0,\qquad |u|=\frac{D\pm\sqrt{D^2-4fD}}{2}.
+\]
+Real roots need $D^2\ge4fD$, that is $D\ge4f$: the object and a real image can never be closer than $4f$. For
+$D>4f$ there are two positions, symmetric about the midpoint, with $|u|$ and $v$ exchanged between them (the
+reversibility of light again). Their separation is $x=\sqrt{D^2-4fD}$, so
+\[
+f=\frac{D^2-x^2}{4D}.
+\]
+The two magnifications are $m_1=v_1/u_1$ and $m_2=v_2/u_2=u_1/v_1$ in size, so $m_1m_2=1$, and the object height is
+the geometric mean of the image heights: $h=\sqrt{h_1h_2}$.
+\end{derivbox}
+
+\begin{exbox}{Finding $f$ and the size of the object}\label{ex:refr-displacement}
+A screen is \SI{100}{cm} from a lamp filament. Sharp images of the filament are obtained with a converging lens at
+two positions \SI{40}{cm} apart; the two images are \SI{4.7}{mm} and \SI{0.86}{mm} long. Find the focal length,
+the two lens positions and the length of the filament.
+
+$f=(100^2-40^2)/(4\times100)=8400/400=\SI{21}{cm}$. The positions are $|u|=(100\pm40)/2$, \SI{30}{cm} and \SI{70}{cm}
+from the lamp; check, $1/30+1/70=10/210=1/21$. The filament is $\sqrt{4.7\times0.86}=\SI{2.0}{mm}$ long. Check with
+the magnifications: they are $70/30=2.33$ and $30/70=0.43$ in size, and $2.0\times2.33=\SI{4.7}{mm}$,
+$2.0\times0.43=\SI{0.86}{mm}$. The focal length uses only the two lengths $D$ and $x$, measured along the bench,
+so it is much more reliable than the image sizes, which are hard to measure on a screen.
+\end{exbox}
+
+\subsection{Silvered lenses and lens--mirror combinations}\label{sec:silvered-lens}
+
+Silver the back face of a lens and light that enters it is refracted, reflected and refracted again on the way
+out. The whole thing behaves like a single curved mirror, and the quickest way to find that mirror is to
+\emph{unfold} the reflection.
+
+\begin{derivbox}{The equivalent mirror}
+A mirror of focal length $f_M$ obeys $1/v+1/u=1/f_M$ (\chref{ch:reflection}, Section~\ref{sec:mirror-formula}), where $f_M=R/2$ is negative for a concave mirror and $v$ is measured, as always,
+along the direction of the incident light. After the reflection the light travels the other way. Measure the image
+distance along the reflected light instead, $v'=-v$, and the mirror formula becomes
+\[
+\frac1{v'}-\frac1u=-\frac1{f_M},
+\]
+which is the thin-lens formula for a lens of power $P_M=-1/f_M$. Unfolded, a mirror acts as a thin lens of that
+power: a concave mirror ($f_M<0$) has positive power, a converging element, as it should. A silvered lens is
+then three thin elements in contact, met in turn: the lens, the mirror and the lens again, so
+\[
+P=2P_L+P_M .
+\]
+Folding the path back, the system is a mirror whose focal length (Cartesian, measured along the incident light)
+is $f_{\text{eq}}=-1/P$.
+\end{derivbox}
+
+\begin{keybox}{A silvered lens}
+A thin lens of power $P_L$ silvered on one face, the silvered face acting as a mirror of power $P_M=-1/f_M$ (zero for
+a flat face), behaves as a single mirror of power
+\[
+P=2P_L+P_M,\qquad f_{\text{eq}}=-\frac1P .
+\]
+If $P>0$ it acts as a concave mirror of focal length $1/P$; if $P<0$, as a convex mirror.
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_silvered}
+\figcaption{fig:refr-silvered}{A plano-convex lens silvered on its plane face. A parallel ray passes through the lens,
+is reflected and passes through the lens again, so the lens acts twice: the combination is a concave mirror of focal
+length $f_L/2$.}
+\end{figure}
+
+\begin{exbox}{A plano-convex lens silvered on either face}\label{ex:refr-silvered}
+A plano-convex lens of glass ($n=1.5$) has a curved face of radius \SI{20}{cm}. Find the equivalent mirror when (a)
+the plane face, (b) the curved face is silvered, the light entering through the other face. In case (a), where is
+the image of an object \SI{30}{cm} in front of it?
+
+The lens has $f_L=R/(n-1)=\SI{40}{cm}$, $P_L=2.5$\,D.
+
+(a) A plane mirror has $P_M=0$, so $P=2\times2.5=5.0$\,D, and the system is a concave mirror of focal length
+$1/P=\SI{20}{cm}$ (Figure~\ref{fig:refr-silvered}). In general $f=R/(2(n-1))$. With $u=-\SI{30}{cm}$ and
+$f_{\text{eq}}=-\SI{20}{cm}$ in the mirror formula: $1/v=-1/20+1/30=-1/60$, so $v=-\SI{60}{cm}$: a real image
+\SI{60}{cm} in front of the silvered lens, inverted, twice the size.
+
+(b) The light enters through the plane face and meets the curved face from inside, where it is concave, radius
+\SI{20}{cm}: $f_M=-\SI{10}{cm}$, $P_M=+10$\,D. Then $P=2\times2.5+10=15$\,D, a concave mirror of focal length
+$\SI{6.7}{cm}$. In general $f=R/(2n)$.
+\end{exbox}
+
+The unfolding idea also handles a lens and a mirror some distance apart, but then the elements are not in contact
+and the problem is done step by step: image by the lens, then by the mirror, then by the lens again. One special
+case is worth remembering: an object at the focus of a converging lens backed by a plane mirror sends parallel light
+to the mirror, which returns it parallel, and the lens brings it back to the focus. The image falls on the object
+itself, at any distance of the mirror, and that gives a quick way to find $f$ (Challenge
+Problem~\ref{chal:refr-liquid}).
+
+\subsection{Aberrations: where the simple formulas stop}\label{sec:aberrations}
+
+Every formula in this chapter was derived for paraxial rays of a single colour. Real lenses use wide beams and
+white light, and both assumptions fail.
+
+\emph{Spherical aberration.} The approximation $\sin\theta\approx\theta$ is excellent near the axis but poor for
+rays near the rim, which meet the surfaces at larger angles. A spherical surface bends those
+marginal rays too much: they cross the axis nearer the lens than the paraxial rays do
+(Figure~\ref{fig:refr-aberration}). There is no single focus; the sharpest image is a small blurred disc somewhere
+between the two crossings. The remedies follow from the cause. Stopping the lens down to its central part (a smaller
+aperture) removes the worst rays, at the cost of light. Sharing the bending between the two faces helps: a
+plano-convex lens forms a much better focus of parallel light with its curved face towards the light than the other
+way round. Lens designers combine a converging and a diverging lens whose aberrations cancel, or grind
+non-spherical (aspheric) surfaces.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_aberration}
+\figcaption{fig:refr-aberration}{Spherical aberration, from an exact ray trace through a plano-convex lens
+($n=1.5$). Rays near the axis cross it at the paraxial focus; rays through the outer parts of the lens are bent too
+much and cross it nearer the lens. The thin-lens formula describes only the paraxial rays.}
+\end{figure}
+
+\emph{Chromatic aberration.} The refractive index of glass is slightly larger for violet light than for red, so by
+the lens maker's formula a lens has a slightly shorter focal length for violet than for red. White light from a point
+comes to a series of foci, violet nearest, and the image of a white object has coloured fringes. This is dispersion
+by a lens, the subject of \chref{ch:instruments}, which shows how a converging lens of crown glass and a diverging
+lens of flint glass in contact can be made to have the same focal length for two colours (an achromatic doublet).
+
+\begin{remarkbox}{Other limits of the thin-lens model}
+A real lens has thickness, which shifts the points from which distances should be measured; the thin-lens results
+are good when the thickness is a small fraction of $f$. Objects far off the axis suffer further aberrations (coma,
+astigmatism, curvature of the image surface, distortion), which grow with the angle from the axis; a camera lens
+uses several elements to control them all. And no lens, however well made, forms a perfect point image: the wave
+nature of light spreads each image point into a small diffraction pattern whose size depends on the aperture
+(\chref{ch:diffraction}). Geometrical optics is the limit of wave optics when the apertures are many wavelengths
+wide.
+\end{remarkbox}
+
+\section{In the Laboratory}\label{sec:refr-lab}
+
+Two experiments listed for the practical part of the syllabus use this chapter: the focal length of a convex lens,
+and the refractive index of a glass slab. Both turn a formula of the chapter into a measurement, and both show what
+limits the formula's accuracy in practice.
+
+\subsection{Focal length of a convex lens by the \texorpdfstring{$u$--$v$}{u-v} method}\label{sec:lab-uv}
+
+\emph{Apparatus.} An optical bench (a graduated rail) carrying three uprights: an object needle (or an illuminated
+wire gauze), the convex lens in a holder, and an image needle or a screen (Figure~\ref{fig:refr-uv-bench}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_uv_bench}
+\figcaption{fig:refr-uv-bench}{The $u$--$v$ method on an optical bench (schematic). The image needle is moved
+until its tip coincides with the tip of the real, inverted image of the object needle, judged by the absence of
+parallax as the eye moves sideways; $|u|$ and $v$ are read from the bench scale.}
+\end{figure}
+
+\emph{Procedure.} It is the procedure for the concave mirror in Section~\ref{sec:refl-lab}, step for step: a rough
+focal length from the image of a distant window; the object needle beyond $f$, its tip at the height of the lens's
+centre so that the rays stay paraxial (Figure~\ref{fig:refr-uv-bench} draws it a little above the axis, so that the
+inverted image can be seen below it); the image needle moved until it shows no parallax against the image; the index
+error corrected; five or six object distances on both sides of $2f$. Two things differ. The real image now forms on the
+\emph{far} side of the lens, so it is viewed by looking back through the lens from the end of the bench; and, with
+the light passing through, $v$ is positive while $u$ is negative.
+
+\emph{What is plotted.} With magnitudes, the thin-lens formula reads $1/v+1/|u|=1/f$. A graph of $v$ against $|u|$
+(Figure~\ref{fig:refr-uv-graph}(a)) is a hyperbola with asymptotes at $|u|=f$ and $v=f$; the line $v=|u|$ cuts it
+at $(2f,2f)$, which gives $f$. Better, plot $1/v$ against $1/|u|$ (Figure~\ref{fig:refr-uv-graph}(b)): a straight
+line of slope $-1$ meeting each axis at $1/f$. A straight line makes the best average of all the readings and
+shows any bad one at once.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_uv_graph}
+\figcaption{fig:refr-uv-graph}{The two graphs of the $u$--$v$ method. (a) $v$ against $|u|$, a hyperbola; it meets the
+line $v=|u|$ at $(2f,2f)$. (b) $1/v$ against $1/|u|$, a straight line of slope $-1$ whose intercepts on both axes are
+$1/f$.}
+\end{figure}
+
+\begin{exbox}{Reading the straight-line graph}\label{ex:refr-uv}
+A student records $(|u|,v)$ in centimetres as $(30.0,\,60.5)$, $(35.0,\,46.5)$, $(40.0,\,40.2)$, $(50.0,\,33.2)$ and
+$(60.0,\,30.1)$. Find $f$.
+
+The reciprocals, in \si{cm^{-1}}, are $1/|u|=0.0333$, $0.0286$, $0.0250$, $0.0200$, $0.0167$ and
+$1/v=0.0165$, $0.0215$, $0.0249$, $0.0301$, $0.0332$. The sums $1/|u|+1/v$, from the unrounded readings, are $0.0499$, $0.0501$, $0.0499$,
+$0.0501$ and $0.0499$, each within about $0.3\%$ of their mean, as the formula requires. The mean, $0.0500$\,\si{cm^{-1}}, is the
+intercept $1/f$, so $f=\SI{20.0}{cm}$. Graphically, the best straight line through the five points meets both axes
+at $0.050$\,\si{cm^{-1}}.
+\end{exbox}
+
+\emph{Sources of error.} Parallax not fully removed (the main one; the image is best located with $u$ and $v$ of
+similar size, near $2f$, where the image is neither tiny nor enormous); the index error; the thickness of the lens,
+which makes ``distance from the lens'' uncertain by a few millimetres; and the finite depth over which the image looks
+sharp. Object distances close to $f$ give very large, very uncertain $v$ and should be avoided.
+
+\subsection{Refractive index of a glass slab with a travelling microscope}\label{sec:lab-microscope}
+
+\emph{Apparatus.} A travelling microscope: a microscope that can be raised and lowered on a vertical scale with a
+vernier, reading to \SI{0.001}{cm}; a glass slab; a little lycopodium powder or chalk dust.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_microscope}
+\figcaption{fig:refr-microscope}{Measuring $n$ with a travelling microscope. (a) Focus on a mark: reading $r_1$. (b) With
+the slab on the mark, the mark appears raised, and the microscope must be raised to $r_2$. (c) Focus on powder on the top
+face: $r_3$. The real thickness is $r_3-r_1$ and the apparent thickness $r_3-r_2$.}
+\end{figure}
+
+\emph{Procedure} (Figure~\ref{fig:refr-microscope}).
+\begin{enumerate}[nosep]
+\item Focus the microscope on a cross marked on paper on the base; read the vertical scale: $r_1$.
+\item Place the slab over the cross without disturbing the paper. The cross appears raised; raise the microscope
+until it is sharp again: $r_2$.
+\item Sprinkle a few grains of powder on the top face of the slab and focus on them: $r_3$.
+\item Repeat each focusing several times, approaching the focus from above each time to avoid backlash in the
+screw, and average.
+\end{enumerate}
+\emph{What is calculated.} The real thickness is $t=r_3-r_1$; the apparent thickness is $r_3-r_2$ (the cross seen
+through the slab appears at $r_2$); by Section~\ref{sec:apparent-depth},
+\[
+n=\frac{\text{real thickness}}{\text{apparent thickness}}=\frac{r_3-r_1}{r_3-r_2}.
+\]
+The same method measures the index of a liquid in a beaker, with the cross on the bottom of the empty beaker and
+powder floating on the liquid.
+
+\begin{exbox}{A slab under the microscope}\label{ex:refr-microscope}
+The readings are $r_1=\SI{4.250}{cm}$, $r_2=\SI{4.950}{cm}$, $r_3=\SI{6.350}{cm}$. Find $n$, and estimate its
+uncertainty if each reading is uncertain by \SI{0.005}{cm} (the depth over which the image stays sharp).
+
+$t=6.350-4.250=\SI{2.100}{cm}$, apparent thickness $6.350-4.950=\SI{1.400}{cm}$, $n=2.100/1.400=1.500$. Each
+difference is uncertain by about $2\times0.005=\SI{0.010}{cm}$, which is $0.5\%$ of \SI{2.100}{cm} and $0.7\%$ of
+\SI{1.400}{cm}; the fractional uncertainty of the ratio is at most the sum, $1.2\%$, so $n=1.50\pm0.02$. A thicker
+slab gives a more precise result, because the same focusing error is a smaller fraction of a larger thickness.
+\end{exbox}
+
+\emph{Sources of error.} The depth of focus of the microscope (the main one); backlash in the screw; the thickness
+of the powder layer and of the ink of the mark; and viewing that is not quite paraxial with a wide-angle objective,
+which by Section~\ref{sec:apparent-depth} makes the cross appear slightly higher than $t/n$ below the top.
+
+\section{Summary}\label{sec:summary-refraction}
+
+Light changes speed when it enters a new material, and so it changes direction. One number per material, the
+refractive index $n$, the ratio of $c$ to the speed of light in the material, describes the bending, through Snell's law. From it follow the shifts of slabs and the
+apparent depth of water, the trapping of light by total internal reflection, and the images formed by curved
+surfaces and lenses, all for paraxial rays.
+
+\begin{itemize}
+\item Laws of refraction: rays and normal coplanar; $n_1\sin i=n_2\sin r$. Derived from least time (Fermat) and from
+wavefronts; $n_{21}=n_2/n_1$, the ratio of the speeds in medium 1 and medium 2. Frequency unchanged, $\lambda_n=\lambda/n$. Reversibility; in parallel layers
+$n\sin\theta$ is constant.
+\item Slab: emergent ray parallel, lateral shift $d=t\sin(i-r)/\cos r$.
+\item Apparent depth (near-normal viewing): $h'=h/n$; raised by $h(1-1/n)$; layers $h'=\sum t_k/n_k$; seen from the
+denser side, distances are multiplied by $n$. Oblique viewing: shallower still, and not a point image.
+\item Total internal reflection: denser to rarer, $i>i_c$, $\sin i_c=n_2/n_1$. Fibres: $n_0\sin\theta_a=\sqrt{n_1^2-n_2^2}$
+(numerical aperture). Reflecting prisms ($45^\circ>41.8^\circ$), diamonds ($i_c=24.4^\circ$), mirages, Snell's window
+(cone of half-angle $i_c$, radius $h\tan i_c$).
+\item Spherical surface: $n_2/v-n_1/u=(n_2-n_1)/R$, $m=n_1v/(n_2u)$ (Cartesian signs; $R>0$ if the centre is on the
+outgoing side).
+\item Thin lens in air: $1/f=(n-1)(1/R_1-1/R_2)$; $1/v-1/u=1/f$; $m=v/u$. Real object and real image at least $4f$
+apart. In a medium: $1/f_m=(n/n_m-1)(1/R_1-1/R_2)$; the lens changes character if $n_m>n$.
+\item Power $P=1/f$ (dioptres, $f$ in metres); in contact $P=P_1+P_2$; magnifications multiply.
+\item Displacement method: $f=(D^2-x^2)/(4D)$, $D>4f$, $h=\sqrt{h_1h_2}$.
+\item Silvered lens: a mirror of power $P=2P_L+P_M$ ($P_M=-1/f_M$), $f_{\text{eq}}=-1/P$. Cut along the axis: $f$
+unchanged; cut across: $2f$; half covered: whole image, half the light.
+\item Limits: paraxial rays (spherical aberration), one colour (chromatic aberration, \chref{ch:instruments}), thin
+lenses, apertures much wider than $\lambda$ (\chref{ch:diffraction}).
+\end{itemize}
+
+The next chapter, \chref{ch:instruments}, takes refraction through a prism, finds that $n$ depends on colour, and
+builds the eye, the microscope and the telescope out of the lenses of this chapter.
+
+\section{Problem Types}\label{sec:types-refraction}
+
+Eleven types follow, in the order of the chapter. Nearly all reduce to Snell's law in the form
+$n_1\sin i=n_2\sin r$, the critical angle, and the two lens formulas with careful signs.
+
+\archq{Speed, frequency and wavelength in a medium}
+{``Light of given wavelength enters a medium of index $n$: find its speed, frequency or wavelength there.''}
+{The frequency is set by the source and does not change; the speed is $c/n$ and $\lambda_n=\lambda/n$.}
+{Changing the frequency instead of the wavelength, or multiplying the wavelength by $n$.}
+{Light of wavelength \SI{480}{nm} in air enters water of refractive index $4/3$. In the water its frequency and
+wavelength are:}
+{\SI{6.25e14}{Hz} and \SI{640}{nm}}{\SI{4.7e14}{Hz} and \SI{480}{nm}}{\SI{6.25e14}{Hz} and \SI{360}{nm}}{\SI{8.3e14}{Hz}
+and \SI{360}{nm}\archans{C}{$\nu=c/\lambda=\SI{6.25e14}{Hz}$ in both media, and $\lambda_n=480\times\tfrac34=\SI{360}{nm}$.
+Option (A) multiplies the wavelength by $n$; (B) divides the frequency by $n$ and keeps the wavelength; (D)
+multiplies the frequency by $n$, as if the source changed.}}
+
+\archq{Lateral shift through a slab}
+{``A ray crosses a slab of thickness $t$ at angle $i$: find the sideways displacement.''}
+{Find $r$ from Snell's law, then $d=t\sin(i-r)/\cos r$.}
+{Forgetting the factor $1/\cos r$ (the path in the slab is $t/\cos r$, not $t$), or using the apparent-depth shift
+$t(1-1/n)$, which is a different quantity.}
+{A ray strikes a glass slab \SI{6.0}{cm} thick, of refractive index $\sqrt3$, at an angle of incidence of
+$60^\circ$. The lateral shift of the emergent ray is:}
+{$2\sqrt3$\,cm}{\SI{3.0}{cm}}{\SI{6.0}{cm}}{\SI{2.5}{cm}\archans{A}{$\sin r=\sin60^\circ/\sqrt3=1/2$, $r=30^\circ$, and
+$d=6.0\sin30^\circ/\cos30^\circ=6.0\times0.5/0.866=2\sqrt3=\SI{3.46}{cm}$. Option (B) is $t\sin(i-r)$, forgetting
+$1/\cos r$; (C) is the full thickness, the limit at grazing incidence; (D) is $t(1-1/n)$, the normal shift of an
+image seen through the slab.}}
+
+\archq{Apparent depth through layers}
+{``Several transparent layers lie one on another: how deep does the bottom appear from above?''}
+{Each layer contributes its own thickness divided by its own index: $h'=\sum t_k/n_k$.}
+{Multiplying instead of dividing, or shifting only the top layer.}
+{A beaker holds \SI{8.0}{cm} of water ($n=4/3$) with a \SI{9.0}{cm} layer of oil ($n=1.5$) floating on it. Viewed from
+directly above, the bottom of the beaker appears to be below the top surface of the oil by:}
+{\SI{17}{cm}}{\SI{24.2}{cm}}{\SI{15}{cm}}{\SI{12}{cm}\archans{D}{$h'=9.0/1.5+8.0/(4/3)=6.0+6.0=\SI{12}{cm}$. Option (A) is
+the real depth; (B) multiplies each thickness by its index, the rule for looking out of a denser medium; (C) shifts
+only the water and leaves the oil at its real thickness.}}
+
+\archq{Critical angle from speeds}
+{``Light travels at given speeds in two media: find the critical angle.''}
+{$\sin i_c=n_2/n_1$, which is the speed in medium 1 divided by the speed in medium 2, light going from the slower
+medium 1 into the faster medium 2.}
+{Using the ratio upside down, or squaring it.}
+{The speed of light is \SI{2.0e8}{m/s} in medium A and \SI{2.5e8}{m/s} in medium B. For light going from A to B the
+critical angle is:}
+{$\sin^{-1}0.64$}{$\sin^{-1}0.80$}{$\sin^{-1}0.67$}{undefined, since total internal reflection cannot happen from A to
+B\archans{B}{A is the slower, denser medium, so total internal reflection is possible, with
+$\sin i_c=n_B/n_A=2.0/2.5=0.80$ ($i_c=53.1^\circ$), the ratio of the speeds. Option (A) squares the ratio; (C) uses
+$1/n_A=2.0/3.0$, the critical
+angle from A into a vacuum; (D) has the direction of the speeds backwards.}}
+
+\archq{Acceptance angle of a fibre}
+{``Core and cladding indices are given; find the largest angle at which light can enter and be guided.''}
+{$n_0\sin\theta_a=\sqrt{n_1^2-n_2^2}$: refraction at the end face, then the critical angle at the wall.}
+{Giving the critical angle itself, or the angle inside the core, as the acceptance angle.}
+{An optical fibre has a core of index $1.60$ and a cladding of index $1.50$. In air, its acceptance angle is:}
+{$20.4^\circ$}{$69.6^\circ$}{$18.1^\circ$}{$33.8^\circ$\archans{D}{$\sin\theta_a=\sqrt{1.60^2-1.50^2}=\sqrt{0.31}=0.557$,
+$\theta_a=33.8^\circ$. Option (B) is the critical angle at the core--cladding wall; (A) is $90^\circ-i_c$, the angle
+inside the core, forgetting the refraction at the end face; (C) uses $\sin\theta_a=0.31$, forgetting the square
+root.}}
+
+\archq{Refraction at a curved surface}
+{``An object sits inside a glass sphere (or a bowl of water): where does it appear from outside?''}
+{Use $n_2/v-n_1/u=(n_2-n_1)/R$ with the light going outwards: $n_1$ is the sphere's index, $R$ is negative when the
+centre lies on the incident side.}
+{Using the flat-surface result $h/n$, or the wrong sign of $R$.}
+{A small air bubble is inside a glass sphere ($n=1.5$) of radius \SI{6.0}{cm}, \SI{4.0}{cm} from the nearest point of
+the surface. Seen from outside along that line, the bubble appears below the surface by:}
+{\SI{2.7}{cm}}{\SI{2.2}{cm}}{\SI{3.4}{cm}}{\SI{4.0}{cm}\archans{C}{Light goes from glass to air: $n_1=1.5$, $n_2=1$,
+$u=-4.0$\,cm, and the centre is on the incident side, $R=-6.0$\,cm. Then $1/v=(1-1.5)/(-6.0)+1.5/(-4.0)=0.0833-0.375$,
+$v=-\SI{3.4}{cm}$. Option (A) treats the surface as flat ($4.0/1.5$); (B) takes $R=+6.0$\,cm; (D) ignores refraction.}}
+
+\archq{A lens in a liquid}
+{``A lens of known focal length in air is immersed in a liquid: find the new focal length.''}
+{$f_m/f_{\text{air}}=(n-1)/(n/n_m-1)$: only the index relative to the surroundings counts.}
+{Scaling $f$ by $n_m$, or by $1/n_m$, as if the liquid simply slowed the light.}
+{A glass lens ($n=1.5$) has a focal length of \SI{20}{cm} in air. Immersed in water ($n=4/3$), its focal length
+becomes:}
+{\SI{26.7}{cm}}{\SI{80}{cm}}{\SI{15}{cm}}{$-\SI{80}{cm}$\archans{B}{$f_m=20\times0.5/(1.5/1.333-1)=20\times0.5/0.125=\SI{80}{cm}$,
+still converging. Option (A) multiplies $f$ by $n_m$; (C) divides by it; (D) reverses the lens's character, which
+would need a liquid denser than the glass.}}
+
+\archq{Lenses in contact}
+{``Two thin lenses touch: find the focal length or power of the combination.''}
+{Powers add with their signs: $1/F=1/f_1+1/f_2$.}
+{Adding focal lengths, or dropping the sign of the diverging lens.}
+{A converging lens of focal length \SI{10}{cm} is in contact with a diverging lens of focal length \SI{15}{cm}. The
+combination is:}
+{converging, $F=\SI{30}{cm}$}{diverging, $F=-\SI{5}{cm}$}{converging, $F=\SI{6}{cm}$}{converging,
+$F=\SI{25}{cm}$\archans{A}{$1/F=1/10-1/15=1/30$, so $F=+\SI{30}{cm}$ (power $+3.3$\,D). Option (B) adds the focal
+lengths, $10+(-15)$; (C) adds the powers but ignores the minus sign; (D) adds the magnitudes of the focal lengths.}}
+
+\archq{A cut lens}
+{``A lens is cut in two: find the focal length of each piece, or of the pieces put back together.''}
+{Ask which faces each piece keeps. Cut along the axis, each half keeps both curved faces and the focal length $f$; cut
+across, each piece is plano-convex with half the power. Pieces in contact add their powers.}
+{Using the rule for one kind of cut for the other, or adding focal lengths instead of powers.}
+{An equiconvex lens of focal length \SI{20}{cm} is cut into two pieces by the plane through its centre perpendicular to
+its axis. The focal length of each piece, and of the two pieces put back in contact, are:}
+{\SI{20}{cm} and \SI{20}{cm}}{\SI{40}{cm} and \SI{20}{cm}}{\SI{10}{cm} and \SI{20}{cm}}{\SI{40}{cm} and
+\SI{80}{cm}\archans{B}{Each piece has one curved face, so $1/f'=(n-1)/R$, half the power of the whole lens: $f'=\SI{40}{cm}$.
+In contact their powers add, $1/40+1/40=1/20$, giving back \SI{20}{cm}. Option (A) applies the rule for a cut along the
+axis; (C) halves the focal length instead of the power; (D) adds the focal lengths of the two pieces instead of their
+powers.}}
+
+\archq{The displacement method}
+{``Object and screen are fixed; a lens gives sharp images at two positions: find $f$.''}
+{$f=(D^2-x^2)/(4D)$, with $D$ the object--screen distance and $x$ the shift of the lens.}
+{Taking $f=D/4$ (true only when the two positions merge, $x=0$) or confusing $x$ with $u$.}
+{An object and a screen are \SI{90}{cm} apart. A converging lens forms sharp images on the screen at two positions
+\SI{30}{cm} apart. Its focal length is:}
+{\SI{22.5}{cm}}{\SI{30}{cm}}{\SI{20}{cm}}{\SI{15}{cm}\archans{C}{$f=(90^2-30^2)/(4\times90)=7200/360=\SI{20}{cm}$; the
+positions are \SI{30}{cm} and \SI{60}{cm} from the object, and $1/30+1/60=1/20$. Option (A) is $D/4$, which applies only
+when there is a single position; (B) takes $f=x$; (D) halves $x$.}}
+
+\archq{A silvered lens}
+{``A lens is silvered on one face: what mirror is it equivalent to?''}
+{Unfold the reflection: the lens acts twice and the mirror once, $P=2P_L+P_M$ with $P_M=-1/f_M$; the system is a
+mirror of focal length $1/P$ (concave if $P>0$).}
+{Counting the lens only once, or ignoring the curvature of the silvered face.}
+{An equiconvex lens of glass ($n=1.5$), each face of radius \SI{30}{cm}, is silvered on one face. It acts as a concave
+mirror of focal length:}
+{\SI{15}{cm}}{\SI{10}{cm}}{\SI{30}{cm}}{\SI{7.5}{cm}\archans{D}{$f_L=R/(2(n-1))=\SI{30}{cm}$, $P_L=1/30$; the silvered
+face, seen from inside, is a concave mirror of focal length \SI{15}{cm}, $P_M=1/15$ (in \si{cm^{-1}}). Then
+$P=2/30+1/15=2/15$, $f=\SI{7.5}{cm}$. Option (A) is the silvered face alone; (B) counts the lens only once; (C) is the
+lens alone.}}
+
+\section{Practice Problems}\label{sec:practice-refraction}
+
+The problems follow the order of the chapter, from routine to demanding. Use $c=\SI{3.0e8}{m/s}$; water $n=4/3$
+unless a value is given; glass $n=1.5$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:refr-speed} Yellow light of wavelength \SI{589}{nm} in air enters water of index $1.33$. Find its speed,
+frequency and wavelength in the water.
+\item\label{pp:refr-glasswater} Light in glass ($n=1.50$) meets a glass--water boundary ($n=1.33$) at $40^\circ$. Find the
+angle of refraction in the water.
+\item\label{pp:refr-relative} Light travels at \SI{2.0e8}{m/s} in medium A and \SI{2.25e8}{m/s} in medium B. Find the
+refractive index of A relative to B, and say which medium is optically denser.
+\item\label{pp:refr-slab} A ray meets a glass slab of thickness \SI{5.0}{cm} and index $1.6$ at $45^\circ$. Find the lateral
+shift.
+\item\label{pp:refr-coin} A coin lies at the bottom of a tank of water \SI{30}{cm} deep. By how much does it appear to be
+raised when viewed from directly above?
+\item\label{pp:refr-raise} A microscope is focused on a mark on a table. A glass slab \SI{4.5}{cm} thick is placed on the
+mark. By how much, and in which direction, must the microscope be moved to refocus?
+\item\label{pp:refr-birdfish} A fish \SI{1.0}{m} below the surface of a lake looks straight up at a bird, which appears to the
+fish to be \SI{9.0}{m} away. How high above the water is the bird, and how far away does the fish appear to the bird?
+\item\label{pp:refr-diamond} Find the critical angle and the speed of light in diamond ($n=2.42$).
+\item\label{pp:refr-lamp} A small lamp is at the bottom of a pond \SI{80}{cm} deep. What is the smallest opaque disc, floating
+on the surface with its centre directly above the lamp, that hides the lamp from every observer above the water?
+\item\label{pp:refr-fibre} A fibre has a core of index $1.52$ and a cladding of index $1.48$. Find its numerical aperture
+and its acceptance angle in air.
+\item\label{pp:refr-rod} One end of a long glass rod is a convex hemisphere of radius \SI{5.0}{cm}. Find the image of an
+object on the axis \SI{20}{cm} from that end (a) in air, (b) with the rod and object in water.
+\item\label{pp:refr-plano} A plano-convex lens of glass has a curved face of radius \SI{15}{cm}. Find its focal length and
+power.
+\item\label{pp:refr-magnifier} An object \SI{2.0}{cm} tall is \SI{10}{cm} from a converging lens of focal length
+\SI{15}{cm}. Find the position, nature and size of the image.
+\item\label{pp:refr-concave} A diverging lens of focal length \SI{25}{cm} forms a virtual image \SI{10}{cm} from the lens.
+Where is the object?
+\item\label{pp:refr-moving} An object moves along the axis towards a converging lens of focal length \SI{20}{cm} at
+\SI{2.0}{cm/s}. By differentiating the thin-lens formula, find the velocity of the image at the moment the object is
+\SI{30}{cm} from the lens.
+\item\label{pp:refr-specs} Lenses of power $+4.0$\,D and $-2.5$\,D are in contact. Find the power and focal length of the
+combination, and say whether it converges or diverges.
+\item\label{pp:refr-displace} An object and a screen are \SI{80}{cm} apart. Where can a converging lens of focal length
+\SI{15}{cm} be placed to give a sharp image, and what is the ratio of the two image sizes?
+\item\label{pp:refr-liquid} A glass lens ($n=1.5$) of focal length \SI{20}{cm} in air becomes a diverging lens of focal
+length \SI{60}{cm} in a certain liquid. Find the refractive index of the liquid.
+\item\label{pp:refr-silver} A plano-convex lens ($n=1.5$) with a curved face of radius \SI{24}{cm} is silvered on its curved
+face. Find the focal length of the equivalent mirror when light enters through the plane face, and state whether it
+is concave or convex.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item Speed $c/n=\SI{2.26e8}{m/s}$; $\nu=c/\lambda=\SI{5.09e14}{Hz}$ (unchanged); $\lambda_n=589/1.33=\SI{443}{nm}$.
+\item $\sin r=1.50\sin40^\circ/1.33=0.725$, $r=46.5^\circ$ (away from the normal: water is the rarer medium).
+\item $n_{AB}=n_A/n_B$, the speed in B over the speed in A, $=2.25/2.0=1.125$; A is denser (light is slower in it).
+\item $\sin r=\sin45^\circ/1.6$, $r=26.2^\circ$; $d=5.0\sin18.8^\circ/\cos26.2^\circ=\SI{1.79}{cm}$.
+\item $30(1-3/4)=\SI{7.5}{cm}$.
+\item The mark appears raised by $4.5(1-1/1.5)=\SI{1.5}{cm}$, so the microscope is raised by \SI{1.5}{cm}.
+\item For the fish the bird's height is multiplied by $4/3$: $1.0+\tfrac43H=9.0$, so $H=\SI{6.0}{m}$. The bird sees the fish at
+$6.0+1.0\times3/4=\SI{6.75}{m}$.
+\item $i_c=\sin^{-1}(1/2.42)=24.4^\circ$; speed $c/n=\SI{1.24e8}{m/s}$.
+\item Light escapes only within the circle of radius $0.80\tan48.6^\circ=\SI{0.91}{m}$, so a disc of radius \SI{0.91}{m} hides the
+lamp; beyond its edge the surface reflects totally.
+\item NA $=\sqrt{1.52^2-1.48^2}=0.346$; $\theta_a=20.3^\circ$.
+\item (a) $1.5/v=0.5/5.0-1/20=0.050$, $v=+\SI{30}{cm}$, a real image in the rod. (b) $1.5/v=(1.5-4/3)/5.0+(4/3)/(-20)=0.0333-0.0667$,
+$v=-\SI{45}{cm}$: a virtual image \SI{45}{cm} from the end, on the object's side. In water the surface is much weaker.
+\item $f=R/(n-1)=\SI{30}{cm}$; $P=1/0.30=+3.3$\,D.
+\item $1/v=1/15-1/10=-1/30$, $v=-\SI{30}{cm}$; $m=+3$: virtual, erect, \SI{6.0}{cm} tall, on the object's side.
+\item $1/u=1/v-1/f=-1/10+1/25=-0.06$, $u=-\SI{16.7}{cm}$.
+\item $-v^{-2}\,dv/dt+u^{-2}\,du/dt=0$, so $dv/dt=(v/u)^2\,du/dt=m^2\,du/dt$. At $u=-30$\,cm, $v=+60$\,cm and $m=-2$;
+$du/dt=+2.0$\,cm/s (the object approaches, so $u$ grows less negative). Then $dv/dt=+\SI{8.0}{cm/s}$: the image moves
+away from the lens, four times as fast as the object.
+\item $P=+1.5$\,D, $F=\SI{66.7}{cm}$, converging.
+\item $|u|^2-80|u|+1200=0$: $|u|=\SI{20}{cm}$ or \SI{60}{cm} from the object; the magnifications are $3$ and $1/3$ in size, so
+the images are in the ratio $9:1$.
+\item $(1.5/n_m-1)/(1.5-1)=f_{\text{air}}/f_m=20/(-60)$, so $1.5/n_m=5/6$ and $n_m=1.8$.
+\item $P_L=1/48$, $P_M=1/12$ (in \si{cm^{-1}}); $P=2/48+1/12=1/8$: a concave mirror of focal length \SI{8.0}{cm}, which is $R/(2n)$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-refraction}
+
+These go beyond the paraxial formulas or combine several ideas of the chapter.
+
+\begin{challengebox}{Looking into a pool at a slant}
+\label{chal:refr-oblique}A small pebble lies at depth $h$ in water of index $n$. It is viewed obliquely, by rays that
+leave the surface at the angle $r$ to the normal (they left the pebble at the angle $i$, with $n\sin i=\sin r$). (a)
+Two neighbouring rays in the same vertical plane, leaving the pebble at $i$ and $i+di$, appear to come from the point
+where their extensions above the water cross. Show that this point is at depth
+\[
+h_t=\frac{h\cos^3r}{n\cos^3i}.
+\]
+(b) Show that rays in the perpendicular direction (obtained by rotating the plane of the rays about the vertical
+through the pebble) appear to come from depth $h_s=h\tan i/\tan r$. (c) Evaluate $h_t$, $h_s$ and $h/n$ for $h=\SI{1.0}{m}$,
+$n=4/3$ and $r=60^\circ$, and comment.
+\challengeans{(a) A ray leaving at $i$ meets the surface at $x=h\tan i$ from the vertical through the pebble; produced
+back into the water at the angle $r$, it reaches depth $y$ at the horizontal position $X=x-y\tan r$. Two neighbouring
+rays have the same $X$ at the depth where $dx=y\,d(\tan r)$, so $y=(dx/di)/(d\tan r/di)$. Now $dx/di=h\sec^2i$, and
+from $n\cos i\,di=\cos r\,dr$, $d\tan r/di=\sec^2r\,(n\cos i/\cos r)$. Hence $y=h\sec^2i\cos^3r/(n\cos i)
+=h\cos^3r/(n\cos^3i)$. For $r\to0$ this tends to $h/n$. (b) Rotating the ray about the vertical through the pebble
+keeps it in a plane containing that vertical, so all the rotated rays, produced back, cross the vertical itself, at the
+depth $y$ where $X=0$: $y=x/\tan r=h\tan i/\tan r$. (c) $\sin i=\sin60^\circ/(4/3)=0.650$, $i=40.5^\circ$:
+$h_t=1.0\times0.125/(1.333\times0.4395)=\SI{0.21}{m}$, $h_s=0.854/1.732=\SI{0.49}{m}$, while $h/n=\SI{0.75}{m}$. Viewed at a
+slant the pebble appears much shallower than $h/n$, and the two directions give different depths: the image is not a
+point (it is astigmatic), which is why objects seen obliquely through water look blurred and distorted. Only for
+nearly vertical viewing do $h_t$ and $h_s$ both tend to $h/n$.}
+\end{challengebox}
+
+\begin{challengebox}{A glass sphere as a lens}
+\label{chal:refr-sphere}A solid glass sphere of radius $R$ and index $n<2$ is in air. (a) Treating it as two spherical
+surfaces, show that parallel paraxial light comes to a focus at the distance
+\[
+F=\frac{nR}{2(n-1)}
+\]
+from the centre of the sphere. (b) Where is the focus for $n=1.5$ and $R=\SI{1.0}{cm}$? (c) A spherical raindrop
+($n=4/3$) focuses sunlight where? What happens if $n=2$?
+\challengeans{(a) First surface ($R_1=+R$), object at infinity: $n/v_1=(n-1)/R$, $v_1=nR/(n-1)$ from the front vertex. The
+back vertex is $2R$ further on, so for the second surface the object is at $u_2=v_1-2R=R(2-n)/(n-1)$ (positive: a
+virtual object beyond it, since the light is still converging). Second surface, glass to air, $R_2=-R$:
+$1/v-n/u_2=(1-n)/(-R)$, so $1/v=n(n-1)/\bigl(R(2-n)\bigr)+(n-1)/R=2(n-1)/\bigl(R(2-n)\bigr)$ and $v=R(2-n)/\bigl(2(n-1)\bigr)$ beyond
+the back vertex. Measured from the centre, $F=R+v=nR/\bigl(2(n-1)\bigr)$. The two surfaces are not close together, so the
+thin-lens formula does not apply; the sphere is a thick lens. (b) $F=1.5\times1.0/(2\times0.5)=\SI{1.5}{cm}$ from the
+centre, \SI{0.5}{cm} beyond the glass. (c) $F=(4/3)R/(2/3)=2R$: one radius beyond the back of the drop. For $n=2$, $F=R$:
+the focus falls on the back surface itself (this is why the cat's-eye reflectors on roads use glass beads of high index).}
+\end{challengebox}
+
+\begin{challengebox}{The path of a ray in a mirage}
+\label{chal:refr-mirage}Above a hot road the refractive index of the air varies with height $y$ as $n^2=n_0^2(1+\kappa y)$,
+where $n_0$ is the index at the lowest point of a ray's path and $\kappa$ is a small positive constant. (a) Treating the air
+as many thin horizontal layers, show that along a ray $n\cos\theta$ is constant, where $\theta$ is the angle the ray makes
+with the horizontal. (b) Hence show that a ray that is horizontal at $y=0$, $x=0$ follows the parabola $y=\kappa x^2/4$. (c)
+For $\kappa=\SI{1.0e-4}{m^{-1}}$ (a temperature difference of about \SI{30}{K} between the road surface and the air
+half a metre above it), how far ahead of an observer whose eyes are \SI{1.5}{m} above that lowest level is the point where
+the ray skims the hot layer?
+\challengeans{(a) In layered media $n\sin\phi$ is constant, where $\phi$ is the angle with the normal (vertical); $\phi=90^\circ-\theta$, so
+$n\cos\theta$ is constant. (b) At the lowest point $\theta=0$, so $n\cos\theta=n_0$ everywhere on the ray. With
+$\tan\theta=dy/dx$, $\cos^2\theta=1/(1+(dy/dx)^2)$, and $n^2/\bigl(1+(dy/dx)^2\bigr)=n_0^2$ gives $(dy/dx)^2=n^2/n_0^2-1=\kappa y$. So
+$dy/dx=\sqrt{\kappa y}$, $dy/\sqrt y=\sqrt\kappa\,dx$, $2\sqrt y=\sqrt\kappa\,x$ (with $y=0$ at $x=0$), and $y=\kappa x^2/4$. (c)
+$x=\sqrt{4y/\kappa}=\sqrt{4\times1.5/1.0\times10^{-4}}=\SI{245}{m}$. The observer sees the ``pool'' about a quarter of a kilometre
+ahead, and it stays that far ahead as the observer drives on.}
+\end{challengebox}
+
+\begin{challengebox}{Measuring the refractive index of a liquid with a pin and a mirror}
+\label{chal:refr-liquid}A converging lens lies on a horizontal plane mirror, and a pin is moved up and down above it on the
+axis. (a) Explain why the inverted image of the pin coincides with the pin itself (no parallax between them) when the
+pin is at the focus of the lens, however far the lens is from the mirror. (b) An equiconvex glass lens ($n=1.5$) gives
+coincidence with the pin \SI{30.0}{cm} above it. A little liquid is then poured onto the mirror and the lens put back, so that
+the liquid fills the space between the mirror and the lower face; coincidence now occurs at \SI{45.0}{cm}. Find the radius of
+the lens faces and the refractive index of the liquid.
+\challengeans{(a) Light from a pin at the focus leaves the lens parallel to the axis, strikes the mirror normally, returns
+along its own direction, and is brought back by the lens to the focus. The rays retrace their paths, so the image falls on
+the pin, inverted, whatever the lens--mirror gap. (b) Without liquid, the coincidence distance is the focal length of the lens:
+$f_1=\SI{30.0}{cm}$, and for an equiconvex lens $1/f_1=(n-1)(2/R)$, so $R=2(0.5)(30.0)=\SI{30.0}{cm}$. The liquid forms a plano-concave
+lens in contact with the glass lens, with one face of radius \SI{30.0}{cm} and one flat: $1/f_2=-(n_\ell-1)/R$. The combination has
+$1/F=1/f_1+1/f_2$ with $F=\SI{45.0}{cm}$: $1/f_2=1/45.0-1/30.0=-1/90.0$, so $f_2=-\SI{90.0}{cm}$ and $n_\ell-1=R/90.0=1/3$:
+$n_\ell=1.33$. The liquid is water. (In the laboratory $R$ is measured with a spherometer, which gives $n$ of the glass as well.)}
+\end{challengebox}

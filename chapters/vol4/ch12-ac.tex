@@ -22,7 +22,7 @@ It describes alternating voltages and currents with the sinusoids, averages and 
 voltage, and combines them in the series LCR circuit using phasors, the rotating arrows of the Foundations. Resonance
 in that circuit is how a radio picks one station from hundreds. Power in AC circuits, the power factor, and the
 oddity of a current that carries no power come next. The LC circuit is then shown to be an exact electrical twin of a
-mass on a spring, oscillating by the equation $d^2x/dt^2=-\omega^2x$ of the Foundations. The chapter ends with the
+mass on a spring, oscillating by the equation $d^2x/dt^2=-\omega^2x$ of simple harmonic motion (\chref{ch:shm}). The chapter ends with the
 transformer and the reason power lines run at hundreds of kilovolts, which closes the account of Joule heating begun
 in \chref{ch:current}.
 \end{motivbox}
@@ -599,7 +599,7 @@ zero. The energy in each store swings between zero and the total twice in every 
 
 \subsection*{The mechanical twin}
 
-The equation $L\,d^2q/dt^2=-q/C$ has exactly the form of a mass on a spring, $m\,d^2x/dt^2=-kx$ (here $k$ is the spring constant of Volume~I),
+The equation $L\,d^2q/dt^2=-q/C$ has exactly the form of a mass on a spring, $m\,d^2x/dt^2=-kx$ (here $k$ is the spring constant of Volume~I; the spring--mass oscillator is \chref{ch:shmsystems}),
 and the analogy runs through every quantity (Table~\ref{tab:ac-analogy}). Inductance resists changes of current as mass resists changes of
 velocity; $1/C$ measures how hard it is to push charge onto a capacitor, as $k$ measures how hard it is to stretch a spring. The energy in the
 capacitor is the spring's potential energy and the energy in the coil is the kinetic energy (\chref{ch:energy}): this is why the bars in
@@ -634,8 +634,8 @@ at $t=\pi/(2\omega_0)=\SI{1.57}{ms}$.
 
 \begin{remarkbox}{Damped oscillations in an LCR circuit}
 A real circuit has resistance, which turns some energy into heat every cycle, so the oscillation dies away (Figure~\ref{fig:ac-damped}). Adding
-$-iR$ to the loop rule gives $L\,d^2q/dt^2+R\,dq/dt+q/C=0$, the electrical form of a mass on a spring with friction proportional to speed. Stated
-without its derivation (solving the equation needs more mathematics than the examinations ask for): for small resistance,
+$-iR$ to the loop rule gives $L\,d^2q/dt^2+R\,dq/dt+q/C=0$, the electrical form of a mass on a spring with friction proportional to speed, the damped oscillator solved in
+\chref{ch:damped}. Translating that solution (with $m\to L$, $b\to R$, $k\to 1/C$, Table~\ref{tab:damp-analogy}): for small resistance,
 $q=Q_0e^{-Rt/2L}\cos\omega't$ with $\omega'=\sqrt{\omega_0^2-(R/2L)^2}$, slightly below $\omega_0$. The amplitude decays with time constant $2L/R$,
 which is the time over which the transients of Section~\ref{sec:lcr} die away. If $R>2\sqrt{L/C}$ there is no oscillation at all, and the charge
 simply leaks away. An oscillator in a radio transmitter or a quartz watch replaces the lost energy every cycle from a battery, through an

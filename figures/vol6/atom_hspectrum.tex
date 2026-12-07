@@ -1,0 +1,30 @@
+% atom_hspectrum: the five series of hydrogen on one wavelength scale (Vol VI Ch 2, fig:atom-hspectrum)
+% Rydberg formula 1/lambda = R (1/nf^2 - 1/ni^2), R = 1.097e7 /m (1/R = 91.158 nm), for ni = nf+1 ... nf+16, and
+% the series limit 1/lambda = R/nf^2 (dashed, taller).  Logarithmic axis, 45 mm per factor of 10,
+% from 80 nm.  First lines and limits (nm):
+%   Lyman 121.5 / 91.2;  Balmer 656.3 / 364.6;  Paschen 1875 / 820.4;
+%   Brackett 4051 / 1459;  Pfund 7458 / 2279.  The visible band 400-700 nm is shaded.
+\begin{tikzpicture}[x=45mm,y=1mm]
+  \pgfmathsetmacro\xo{log10(80)}
+  % visible band
+  \fill[cAmber!30] ({log10(400)-\xo},-38) rectangle ({log10(700)-\xo},5);
+  \node[anchor=south,inner sep=1pt] at ({log10(530)-\xo},5) {visible};
+  \foreach \nf/\name [count=\row from 0] in {1/Lyman,2/Balmer,3/Paschen,4/Brackett,5/Pfund}{
+    \pgfmathsetmacro\yb{-8*\row}
+    \pgfmathsetmacro\lim{91.158*\nf*\nf}
+    \pgfmathsetmacro\first{91.158/(1/(\nf*\nf)-1/((\nf+1)*(\nf+1)))}
+    \draw[thin line,cGrey] ({log10(\lim)-\xo},\yb) -- ({log10(\first)-\xo},\yb);
+    \foreach \k in {1,...,16}{
+      \pgfmathsetmacro\lam{91.158/(1/(\nf*\nf)-1/((\nf+\k)*(\nf+\k)))}
+      \draw[thin line,cAcc] ({log10(\lam)-\xo},\yb) -- ++(0,4);}
+    \draw[thin line,cInk,dash pattern=on 1.5pt off 1pt] ({log10(\lim)-\xo},\yb-1) -- ++(0,6.5);
+    \node[anchor=east] at (-0.03,\yb+2) {\name\ ($n_f=\nf$)};
+  }
+  \node[anchor=east,inner sep=1pt] at ({log10(2279)-\xo-0.01},-30.5) {series limit};
+  % axis
+  \draw[thin line] (0,-38) -- ({log10(9000)-\xo},-38);
+  \foreach \t in {100,200,500,1000,2000,5000}{
+    \draw[thin line] ({log10(\t)-\xo},-38) -- ++(0,-1.2) node[anchor=north] {\t};}
+  \node[anchor=north] at ({log10(900)-\xo},-44) {wavelength $\lambda$ (nm, logarithmic scale)};
+
+\end{tikzpicture}

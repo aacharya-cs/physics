@@ -1,0 +1,20 @@
+% semi_diode_lab: circuit for the diode characteristic (Vol VI Ch 8, fig:semi-diode-lab).
+% A battery across the whole rheostat; the slider taps off a variable voltage
+% (potential divider).  Forward bias as drawn: + terminal at the top, so the slider is
+% positive with respect to the bottom rail and the diode's anode (top) is positive.
+% Milliammeter in series, voltmeter across the diode alone (for forward bias the
+% diode's current is far larger than the voltmeter's).  For reverse bias the battery
+% (a larger one) is reversed, a microammeter replaces the milliammeter, and the
+% voltmeter is moved across the diode and the microammeter together.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert] (0,3.2) -- (2.8,3.2) to[pR,n=pot,mirror] (2.8,0) -- (0,0);
+  \draw[circuit] (pot.wiper) -- (4.2,1.6) -- (4.2,3.2) to[rmeter,t=mA] (6.4,3.2) -- (7.0,3.2)
+                 to[D] (7.0,0) -- (2.8,0);
+  \draw[circuit] (7.0,3.2) -- (9.0,3.2) to[rmeter,t=V] (9.0,0) -- (7.0,0);
+  \node[dot] at (7.0,3.2) {}; \node[dot] at (7.0,0) {}; \node[dot] at (2.8,0) {};
+  \node[anchor=east] at (-0.35,2.0) {$+$}; \node[anchor=east] at (-0.35,1.2) {$-$};
+  \node[anchor=east,font=\footnotesize] at (6.55,1.6) {diode};
+  \node[anchor=east,font=\footnotesize] at (2.3,2.3) {rheostat};
+  \draw[current arrow] (4.2,2.2) -- (4.2,2.9);
+  \node[cPrim,anchor=east] at (4.1,2.55) {$I$};
+\end{tikzpicture}

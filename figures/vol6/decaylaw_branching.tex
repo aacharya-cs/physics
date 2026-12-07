@@ -1,0 +1,21 @@
+% decaylaw_branching: the two decay channels of bismuth-212 (Vol VI Ch 5,
+% fig:decaylaw-branching).
+% Bi-212: T = 60.55 min; beta- 64.06% (partial half-life 60.55/0.6406 = 94.5 min),
+% alpha 35.94% (60.55/0.3594 = 168.5 min).  Daughters: Po-212 (T = 0.30 us, alpha)
+% and Tl-208 (T = 3.05 min, beta-); both end at stable Pb-208.
+% Colours (legend): alpha plum, beta-minus primary.
+\begin{tikzpicture}[
+  nuc/.style={draw=cInk,thin line,rounded corners=2pt,fill=cMoon,align=center,inner sep=3pt,minimum width=2.6cm},
+  achan/.style={vector,cPlum}, bchan/.style={vector,cPrim}]
+  \node[nuc] (bi) at (0,0) {$\iso{212}{Bi}$\\ $\Thalf=60.55$\,min};
+  \node[nuc] (tl) at (-3.6,-2.2) {$\iso{208}{Tl}$\\ $\Thalf=3.05$\,min};
+  \node[nuc] (po) at (3.6,-2.2) {$\iso{212}{Po}$\\ $\Thalf=0.30\,\si{\micro\second}$};
+  \node[nuc] (pb) at (0,-4.4) {$\iso{208}{Pb}$\\ stable};
+  \draw[achan] (bi.south west) -- (tl.north east)
+    node[midway,anchor=south east,cPlum,align=right] {$\alpha$: $35.94\%$\\ $T_\alpha=168.5$\,min};
+  \draw[bchan] (bi.south east) -- (po.north west)
+    node[midway,anchor=south west,cPrim,align=left] {$\beta^-$: $64.06\%$\\ $T_\beta=94.5$\,min};
+  \draw[bchan] (tl.south east) -- (pb.north west) node[midway,anchor=north east,cPrim] {$\beta^-$};
+  \draw[achan] (po.south west) -- (pb.north east) node[midway,anchor=north west,cPlum] {$\alpha$};
+  \node[cSteel,align=center,font=\footnotesize] at (0,-2.2) {$\dfrac{1}{60.55}=\dfrac{1}{168.5}+\dfrac{1}{94.5}$};
+\end{tikzpicture}

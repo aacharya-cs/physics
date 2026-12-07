@@ -1,0 +1,43 @@
+% semi_fullwave: the centre-tap full-wave rectifier (Vol VI Ch 8, fig:semi-fullwave).
+% The secondary's centre tap C is the reference.  In the half cycle when end A is
+% positive (v_A = V_m sin wt > 0), D1 conducts; in the other half, end B is positive
+% (v_B = -v_A) and D2 conducts.  Both send current the same way through R_L (from P
+% to C), so v_o = |V_m sin wt|.  Ideal diodes; V_m is the peak of EACH half-winding.
+% Waveforms computed over two cycles.
+\begin{tikzpicture}
+  \node[transformer core,circuit] (T) at (0,0) {};
+  \draw[circuit] (T.A1) -- ++(-0.5,0) node[ocirc] {};
+  \draw[circuit] (T.A2) -- ++(-0.5,0) node[ocirc] {};
+  \coordinate (CT) at ($(T.B1)!0.5!(T.B2)$);
+  \draw[circuit] (T.B1) -- ++(0.3,0) to[D,l=$D_1$] ++(2.0,0) coordinate (P1) -- ++(0.6,0) coordinate (P);
+  \draw[circuit] (T.B2) -- ++(0.3,0) to[D,l_=$D_2$] ++(2.0,0) -- ++(0.6,0) coordinate (Q);
+  \draw[circuit] (P) -- (Q);
+  \coordinate (M) at ($(P)!0.5!(Q)$);
+  \draw[circuit] (M) to[R,l_=$R_L$] (M -| CT) -- ($(CT)+(-0.32,0)$);
+  \node[dot] at (M) {};
+  \node[anchor=south east] at (T.B1) {A};
+  \node[anchor=north east] at (T.B2) {B};
+  \node[anchor=north] at ($(CT)+(0.15,-0.02)$) {C};
+  \node[anchor=west] at (M) {P};
+  \draw[current arrow] ($(M)+(-0.4,0)$) -- ($(M)+(-0.9,0)$);
+  \node[cPrim,anchor=north] at ($(M)+(-0.65,-0.05)$) {$i$};
+\begin{scope}[xshift=6.6cm,yshift=-0.1cm]
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=0.5cm},
+    bookplot, width=6.2cm, height=2.9cm, xmin=0, xmax=2.15, ymin=-1.25, ymax=1.35,
+    axis x line=middle, axis y line=left, ytick={1}, yticklabels={$V_m$},
+    xtick={1,2}, xticklabels={$T_{\text{per}}$,$2T_{\text{per}}$}]
+  \nextgroupplot[xticklabels={}]
+    \addplot[cAcc,domain=0:2,samples=161] {sin(360*x)};
+    \node[anchor=west] at (axis cs:2.15,0.6) {$v_A$};
+  \nextgroupplot
+    \addplot[cPrim,domain=0:2,samples=161] {abs(sin(360*x))};
+    \addplot[guide,domain=0:2,samples=2] {0.637};
+    \node[anchor=west] at (axis cs:2.15,1.15) {$v_o$};
+    \node[anchor=west] at (axis cs:2.15,0.5) {$2V_m/\pi$};
+    \node[font=\footnotesize,anchor=south] at (axis cs:0.25,1.0) {$D_1$};
+    \node[font=\footnotesize,anchor=south] at (axis cs:0.75,1.0) {$D_2$};
+    \node[font=\footnotesize,anchor=south] at (axis cs:1.25,1.0) {$D_1$};
+    \node[font=\footnotesize,anchor=south] at (axis cs:1.75,1.0) {$D_2$};
+\end{groupplot}
+\end{scope}
+\end{tikzpicture}

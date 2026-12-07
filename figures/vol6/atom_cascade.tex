@@ -1,0 +1,29 @@
+% atom_cascade: how many lines can atoms excited to n = 4 emit? (Vol VI Ch 2, fig:atom-cascade)
+% Levels n = 1..4, spacing schematic (not to scale).  (a) A gas of many atoms: every downward
+% pair (n_i, n_f) with n_i > n_f occurs in some atom, giving C(4,2) = 4x3/2 = 6 lines.
+% (b) One atom: it steps down at most one level at a time, so it emits at most n - 1 = 3
+% photons (here 4 -> 3 -> 2 -> 1); a direct jump 4 -> 1 gives only one photon.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \def\ya{0}\def\yb{18}\def\yc{27}\def\yd{32}
+  % (a)
+  \foreach \y/\n in {\ya/1,\yb/2,\yc/3,\yd/4}{
+    \draw[construction] (0,\y) -- (44,\y);
+    \node[anchor=west] at (44.5,\y) {$n=\n$};}
+  \foreach \x/\yi/\yf in {5/\yd/\yc,10/\yd/\yb,15/\yd/\ya,22/\yc/\yb,27/\yc/\ya,36/\yb/\ya}{
+    \draw[-smallhead,thin line,cAcc] (\x,\yi) -- (\x,\yf);}
+  \node[anchor=north,align=center] at (22,-2) {(a) many atoms:\\$4\times3/2=6$ lines};
+  % (b)
+  \begin{scope}[xshift=68mm]
+    \foreach \y/\n in {\ya/1,\yb/2,\yc/3,\yd/4}{
+      \draw[construction] (0,\y) -- (36,\y);
+      \node[anchor=west] at (36.5,\y) {$n=\n$};}
+    \draw[-smallhead,thin line,cAcc] (6,\yd) -- (6,\yc);
+    \draw[guide] (6,\yc) -- (14,\yc);
+    \draw[-smallhead,thin line,cAcc] (14,\yc) -- (14,\yb);
+    \draw[guide] (14,\yb) -- (22,\yb);
+    \draw[-smallhead,thin line,cAcc] (22,\yb) -- (22,\ya);
+    \draw[-smallhead,thin line,cPlum] (30,\yd) -- (30,\ya);
+    \node[anchor=north,align=center] at (18,-2) {(b) one atom: at most\\$n-1=3$ photons};
+    \node[anchor=south,cPlum,align=center,inner sep=1pt] at (30,\yd+0.5) {or one};
+  \end{scope}
+\end{tikzpicture}

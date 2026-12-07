@@ -1,0 +1,24 @@
+% refl_field_view: what an eye can see in a small plane mirror (Vol V Ch 1, fig:refl-field-view).
+% Top view.  Mirror from (0,-0.5) to (0,0.5); eye E = (-1.6,0.2), its image E' = (1.6,0.2).  The region
+% seen is bounded by the lines from E' through the two ends of the mirror (slopes -0.1875 and 0.4375),
+% shaded out to x = -3.6.  Point Q = (-2.6,-0.6) lies inside: the line Q'E (Q' = (2.6,-0.6)) crosses the
+% mirror at y = 0.2 - 0.8*(1.6/4.2) = -0.105, so the ray Q -> (0,-0.105) -> E exists.  Point Z = (-2.4,1.5)
+% lies outside, so its line Z'E misses the mirror.
+\begin{tikzpicture}
+  \fill[cAcc!10] (0,0.5) -- (-3.6,1.175) -- (-3.6,-2.075) -- (0,-0.5) -- cycle;
+  \draw[guide] (1.6,0.2) -- (-3.6,1.175);
+  \draw[guide] (1.6,0.2) -- (-3.6,-2.075);
+  \fill[mirror back] (0,-0.5) rectangle (0.14,0.5);
+  \draw[mirror] (0,-0.5) -- (0,0.5);
+  \draw[ray] (-2.6,-0.6) -- (0,-0.105);
+  \draw[ray] (0,-0.105) -- (-1.6,0.2);
+  \draw[virtual ray] (0,-0.105) -- (2.6,-0.6);
+  \node[dot,minimum size=4pt] at (-1.6,0.2) {}; \node[anchor=south] at (-1.6,0.25) {$E$};
+  \node[circle,draw=cInk,fill=white,thin line,inner sep=0pt,minimum size=4pt] at (1.6,0.2) {};
+  \node[anchor=south] at (1.6,0.25) {$E'$};
+  \node[dot,cFor,minimum size=4pt] at (-2.6,-0.6) {}; \node[anchor=east,text=cFor] at (-2.65,-0.6) {$Q$};
+  \node[circle,draw=cPrim,fill=white,thin line,inner sep=0pt,minimum size=4pt] at (2.6,-0.6) {};
+  \node[anchor=north,text=cPrim] at (2.6,-0.65) {$Q'$};
+  \node[dot,cGrey,minimum size=4pt] at (-2.4,1.5) {}; \node[anchor=south,text=cGrey] at (-2.4,1.55) {$Z$};
+  \node[small label] at (-2.25,-1.2) {region seen};
+\end{tikzpicture}

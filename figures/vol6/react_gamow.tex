@@ -1,0 +1,31 @@
+% react_gamow: the Gamow peak for proton-proton fusion in the Sun's core (Vol VI Ch 6, fig:react-gamow)
+% T = 1.5e7 K, so k_B T = 1.293 keV.  Gamow energy for two protons
+%   E_G = 2 m_r c^2 (pi alpha Z1 Z2)^2 = 2 (469.1 MeV)(pi/137.036)^2 = 493 keV.
+% Factors (each scaled to 1 at its largest value in the window, as the caption says):
+%   Maxwell tail      exp(-E/kT)                        (primary)
+%   tunnelling        exp(-sqrt(EG/E)), scaled to 1 at E = 30 keV   (teal)
+%   product           exp(-E/kT - sqrt(EG/E)), scaled to 1 at its peak (accent)
+% Peak: E0 = (EG (kT)^2 / 4)^(1/3) = 5.91 keV = 4.57 kT; the barrier U_B = 720 keV is
+% about 120 E0, far off the right edge.
+\begin{tikzpicture}
+\pgfmathsetmacro{\kT}{1.2931}
+\pgfmathsetmacro{\EG}{493.13}
+\pgfmathsetmacro{\Ez}{5.9072}
+\begin{axis}[bookplot, width=10.4cm, height=6.0cm,
+    xmin=0, xmax=31, ymin=0, ymax=1.25,
+    xtick={0,10,20,30}, ytick={1},
+    extra x ticks={1.2931,5.9072}, extra x tick labels={$k_BT$,$E_0$},
+    extra x tick style={tick label style={yshift=-11pt}},
+    xlabel={relative kinetic energy $E$ (\si{keV})},
+    ylabel={relative size},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=2pt}]
+  \addplot[cPrim,domain=0:30,samples=150] {exp(-x/\kT)};
+  \addplot[cTeal,domain=0.4:30,samples=150] {exp(-sqrt(\EG/x)+sqrt(\EG/30))};
+  \addplot[fill=cAcc!18,draw=none,domain=0.5:30,samples=150] {exp(-x/\kT-sqrt(\EG/x)+\Ez/\kT+sqrt(\EG/\Ez))} \closedcycle;
+  \addplot[cAcc,domain=0.5:30,samples=150] {exp(-x/\kT-sqrt(\EG/x)+\Ez/\kT+sqrt(\EG/\Ez))};
+  \draw[guide] (axis cs:5.9072,0) -- (axis cs:5.9072,1);
+  \draw[leader] (axis cs:0.9,0.50) -- (axis cs:1.9,1.13) node[anchor=west,text=cPrim] {Maxwell tail $e^{-E/k_BT}$};
+  \node[cTeal,anchor=south east] at (axis cs:30,1.0) {tunnelling $e^{-\sqrt{E_G/E}}$};
+  \node[cAcc,anchor=west,align=left] at (axis cs:10.3,0.68) {product: the Gamow peak,\\where fusions happen};
+\end{axis}
+\end{tikzpicture}

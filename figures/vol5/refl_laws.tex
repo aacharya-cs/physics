@@ -1,0 +1,45 @@
+% refl_laws: (a) the laws of reflection; (b) regular and diffuse reflection (Vol V Ch 1, fig:refl-laws).
+% (a) i = r = 35 deg about the normal at O.  (b) facets of a rough surface, tilts phi =
+% 14, -20, 26, -10, 18, -24, 8 deg; every incident ray travels at -55 deg; reflecting a direction in a
+% line at angle phi gives the direction 2 phi - (-55) = 2 phi + 55 deg (law of reflection at each facet).
+\begin{tikzpicture}
+\begin{scope}
+  \node[note,anchor=north west] at (-2.4,2.75) {(a) the laws};
+  \fill[mirror back] (-2.3,0) rectangle (2.3,-0.14);
+  \draw[mirror] (-2.3,0) -- (2.3,0);
+  \draw[guide] (0,0) -- (0,2.3) node[anchor=south,text=cInk,small label] {normal};
+  \draw[ray] (125:2.5) -- (0,0);
+  \draw[ray] (0,0) -- (55:2.5);
+  \draw[angle arc] (0,0.95) arc[start angle=90,end angle=125,radius=0.95];
+  \draw[angle arc] (0,0.95) arc[start angle=90,end angle=55,radius=0.95];
+  \node at (107.5:1.22) {$i$};
+  \node at (72.5:1.22) {$r$};
+  \node[anchor=north] at (0,-0.15) {$O$};
+  \node[anchor=east,small label] at (125:2.5) {incident};
+  \node[anchor=west,small label] at (55:2.5) {reflected};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+  \node[note,anchor=north west] at (-0.3,2.75) {(b) smooth and rough};
+  % smooth surface: parallel in, parallel out
+  \begin{scope}[yshift=1.15cm]
+  \fill[mirror back] (0,0) rectangle (4.1,-0.12);
+  \draw[mirror] (0,0) -- (4.1,0);
+  \foreach \x in {0.9,1.7,2.5,3.3}{
+    \draw[ray=0.55] ($(\x,0)+(125:0.8)$) -- (\x,0);
+    \draw[ray=0.6] (\x,0) -- ($(\x,0)+(55:0.7)$);}
+  \node[anchor=west,small label] at (4.2,0.1) {regular};
+  \end{scope}
+  % rough surface
+  \begin{scope}[yshift=-1.1cm]
+  \fill[cSlope] (0,0) -- (0.602,0.150) -- (1.184,-0.062) -- (1.741,0.210) -- (2.352,0.102)
+     -- (2.942,0.294) -- (3.508,0.041) -- (4.122,0.128) -- (4.122,-0.25) -- (0,-0.25) -- cycle;
+  \draw[outline] (0,0) -- (0.602,0.150) -- (1.184,-0.062) -- (1.741,0.210) -- (2.352,0.102)
+     -- (2.942,0.294) -- (3.508,0.041) -- (4.122,0.128);
+  \foreach \mx/\my/\a in {0.301/0.075/83, 0.893/0.044/15, 1.463/0.074/107, 2.047/0.156/35,
+                          2.647/0.198/91, 3.225/0.168/7, 3.815/0.085/71}{
+    \draw[ray=0.55] ($(\mx,\my)+(125:0.8)$) -- (\mx,\my);
+    \draw[ray=0.6] (\mx,\my) -- ($(\mx,\my)+(\a:0.7)$);}
+  \node[anchor=west,small label] at (4.2,0.1) {diffuse};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}

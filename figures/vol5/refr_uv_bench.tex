@@ -1,0 +1,35 @@
+% refr_uv_bench: the u-v method on an optical bench (fig:refr-uv-bench).
+% Schematic, not to scale: object needle O, convex lens L and image needle I on uprights that
+% slide along a graduated bench.  The image needle is moved until its tip and the tip of the
+% real, inverted image show no parallax; u and v are read from the bench scale.
+\begin{tikzpicture}
+  % bench
+  \fill[cSlope] (-0.4,-0.25) rectangle (9.4,0);
+  \draw[outline] (-0.4,-0.25) rectangle (9.4,0);
+  \foreach \x in {0,0.25,...,9.0} \draw[hair line] (\x,0) -- (\x,-0.08);
+  \foreach \x in {0,1,...,9} \draw[thin line] (\x,0) -- (\x,-0.15);
+  \draw[outline] (0,-0.25) -- (0,-0.55) (9,-0.25) -- (9,-0.55);
+  % uprights
+  \foreach \x in {1.0,4.0,7.6} \fill[cRock] (\x-0.15,0) rectangle (\x+0.15,0.15);
+  \draw[thin line] (1.0,0.15) -- (1.0,1.0) (4.0,0.15) -- (4.0,0.35);
+  % object needle
+  \draw[object] (1.0,1.0) -- (1.0,1.7);
+  \node[anchor=south,text=cFor,align=center] at (1.0,1.75) {object\\needle $O$};
+  % lens
+  \filldraw[glass] (4.0,2.35) arc[start angle=8.7,end angle=-8.7,radius=6.62]
+     arc[start angle=188.7,end angle=171.3,radius=6.62] -- cycle;
+  \node[anchor=south] at (4.0,2.4) {lens $L$};
+  % image of the object needle, and the image needle meeting it tip to tip
+  % object tip 0.35 above the axis; m = -v/|u| = -1.2, so the image tip is 0.42 below it
+  \draw[real image] (7.6,1.77) -- (7.6,0.93);
+  \draw[cSteel,-bookhead,curve] (7.6,0.15) -- (7.6,0.93);
+  \node[anchor=west,text=cPrim,align=left,font=\footnotesize] at (7.75,1.6) {image of $O$\\(real, inverted)};
+  \node[anchor=west,text=cSteel,align=left,font=\footnotesize] at (7.75,0.5) {image needle $I$,\\tip to tip};
+  \draw[optic axis] (0.5,1.35) -- (7.7,1.35);
+  % u and v
+  \draw[dim] (1.0,-0.8) -- node[below] {$|u|$} (4.0,-0.8);
+  \draw[dim] (4.0,-0.8) -- node[below] {$v$} (7.6,-0.8);
+  \foreach \x in {1.0,4.0,7.6} \draw[dimtick] (\x,-0.05) -- (\x,-0.9);
+  \node[anchor=north west,font=\footnotesize] at (8.4,-0.3) {bench scale (cm)};
+  \node[anchor=south,font=\footnotesize,align=center] at (9.6,2.05) {eye, beyond $I$, moved\\sideways: no parallax};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% atom_linespectra: continuous, emission and absorption spectra (Vol VI Ch 2, fig:atom-linespectra)
+% Wavelength scale 0.34 mm per nm, 380-700 nm.  Hydrogen's visible (Balmer) lines from
+% Balmer's formula lambda = 364.6 n^2/(n^2-4) nm:  n=3: 656.3,  4: 486.1,  5: 434.0,
+% 6: 410.2,  7: 397.0.  The absorption lines of cool hydrogen in front of a hot source sit at
+% exactly the same wavelengths as the emission lines.
+\begin{tikzpicture}[x=0.34mm,y=1mm]
+  \def\lo{380}\def\hi{700}
+  % (a) continuous
+  \fill[cAmber!45] (\lo,20) rectangle (\hi,27);
+  \draw[thin line] (\lo,20) rectangle (\hi,27);
+  \node[anchor=east] at (\lo-4,23.5) {(a)};
+  \node[anchor=west,align=left] at (\hi+4,23.5) {hot solid:\\continuous};
+  % (b) emission
+  \fill[cInk] (\lo,10) rectangle (\hi,17);
+  \foreach \l in {656.3,486.1,434.0,410.2,397.0}{
+    \fill[cAmber!45] (\l-0.9,10) rectangle (\l+0.9,17);}
+  \node[anchor=east] at (\lo-4,13.5) {(b)};
+  \node[anchor=west,align=left] at (\hi+4,13.5) {hot hydrogen:\\bright lines};
+  % (c) absorption
+  \fill[cAmber!45] (\lo,0) rectangle (\hi,7);
+  \foreach \l in {656.3,486.1,434.0,410.2,397.0}{
+    \fill[cInk] (\l-0.9,0) rectangle (\l+0.9,7);}
+  \draw[thin line] (\lo,0) rectangle (\hi,7);
+  \node[anchor=east] at (\lo-4,3.5) {(c)};
+  \node[anchor=west,align=left] at (\hi+4,3.5) {absorption by cool\\hydrogen: dark lines};
+  % line names above (b)
+  \foreach \l/\n in {656.3/\alpha,486.1/\beta,434.0/\gamma}{
+    \node[anchor=south,inner sep=1pt] at (\l,27.3) {$\mathrm{H}_{\n}$};}
+  \node[anchor=south,inner sep=1pt] at (404,27.3) {$\mathrm{H}_{\delta}\ldots$};
+  \foreach \l in {656.3,486.1,434.0,410.2,397.0}{\draw[guide] (\l,17) -- (\l,20);}
+  % axis
+  \draw[thin line] (\lo,-3) -- (\hi,-3);
+  \foreach \t in {400,450,500,550,600,650,700}{
+    \draw[thin line] (\t,-3) -- (\t,-4.2);
+    \node[anchor=north] at (\t,-4.2) {\t};}
+  \node[anchor=north] at (540,-9) {wavelength $\lambda$ (nm)};
+\end{tikzpicture}

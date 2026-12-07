@@ -1,0 +1,30 @@
+% semi_emit_absorb: light out and light in (Vol VI Ch 8, fig:semi-emit-absorb).
+% (a) LED: an electron in the conduction band drops into a hole in the valence band;
+%     the energy E_g leaves as a photon (wavy, accent), so hf ~ E_g.
+% (b) photodiode / solar cell: a photon with hf > E_g lifts an electron across the gap,
+%     making an electron-hole pair; the junction field sweeps the electron to the n side
+%     and the hole to the p side (arrows), which is the photocurrent.
+\begin{tikzpicture}
+  \foreach \ox in {0,6.0}{
+    \fill[conduction band] (\ox,2.0) rectangle (\ox+3.0,2.8);
+    \fill[valence band] (\ox,0) rectangle (\ox+3.0,0.8);
+    \draw[dim] (\ox-0.3,0.8) -- node[left] {$E_g$} (\ox-0.3,2.0);
+  }
+  % (a) LED
+  \node[electron,minimum size=4.6pt] (e1) at (1.2,2.15) {};
+  \node[hole,minimum size=5pt] (h1) at (1.2,0.65) {};
+  \draw[-smallhead,construction,cPrim] (e1) -- (h1);
+  \draw[photon,-bookhead] (1.4,1.4) -- (3.1,1.4) node[right,cAcc] {$hf\approx E_g$};
+  \node[anchor=north] at (1.5,-0.25) {(a) LED: recombination emits};
+  % (b) photodiode
+  \begin{scope}[xshift=6.0cm]
+  \draw[photon,-bookhead] (-0.15,3.5) -- (1.05,1.5);
+  \node[cAcc,anchor=south] at (-0.15,3.5) {$hf>E_g$};
+  \node[electron,minimum size=4.6pt] (e2) at (1.4,2.15) {};
+  \node[hole,minimum size=5pt] (h2) at (1.4,0.65) {};
+  \draw[-smallhead,construction,cPrim,dash pattern=on 2pt off 1.5pt] (h2) -- (e2);
+  \draw[-smallhead,thin line,cPrim] (1.6,2.4) -- (2.6,2.4) node[right,font=\footnotesize] {to n};
+  \draw[-smallhead,thin line,cCrim] (1.2,0.4) -- (0.2,0.4) node[left,font=\footnotesize] {to p};
+  \node[anchor=north] at (1.5,-0.25) {(b) photodiode: absorption makes a pair};
+  \end{scope}
+\end{tikzpicture}

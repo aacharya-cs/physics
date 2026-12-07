@@ -1,0 +1,26 @@
+% dual_pressure: radiation pressure as a hail of photons (Vol VI Ch 1, fig:dual-pressure)
+% (a) absorbed photon: momentum h/lambda before, 0 after; the surface gains h/lambda.
+% (b) reflected photon (normal incidence): h/lambda in, h/lambda out the other way;
+%     the surface gains 2 h/lambda (momentum conservation, as for an elastic bounce).
+% Photons accent wavy; momenta teal (book legend); the push on the surface crimson (a force).
+\begin{tikzpicture}
+  % (a) absorber
+  \fill[cInk!80] (4.0,0) rectangle (4.3,2.4);
+  \node[anchor=south] at (4.15,2.45) {black};
+  \draw[photon,-smallhead] (0.3,1.2) -- (3.9,1.2);
+  \draw[momentum] (1.2,1.75) -- (2.6,1.75) node[anchor=south,midway,text=cTeal] {$h/\lambda$};
+  \draw[force] (4.3,1.2) -- (5.1,1.2) node[anchor=west,text=cCrim] {$h/\lambda$};
+  \node[anchor=north west] at (0,2.75) {(a)};
+  % (b) mirror
+  \begin{scope}[xshift=7.2cm]
+    \fill[mirror back] (4.0,0) rectangle (4.3,2.4);
+    \draw[mirror] (4.0,0) -- (4.0,2.4);
+    \node[anchor=south] at (4.15,2.45) {mirror};
+    \draw[photon,-smallhead] (0.3,1.6) -- (3.9,1.6);
+    \draw[photon,-smallhead] (3.9,0.8) -- (0.3,0.8);
+    \draw[momentum] (1.2,2.1) -- (2.6,2.1) node[anchor=south,midway,text=cTeal] {$h/\lambda$ in};
+    \draw[momentum] (2.6,0.3) -- (1.2,0.3) node[anchor=north,midway,text=cTeal] {$h/\lambda$ out};
+    \draw[force] (4.3,1.2) -- (5.5,1.2) node[anchor=west,text=cCrim] {$2h/\lambda$};
+    \node[anchor=north west] at (0,2.75) {(b)};
+  \end{scope}
+\end{tikzpicture}

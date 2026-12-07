@@ -1,0 +1,52 @@
+% refr_spherical: refraction at a single spherical surface (fig:refr-spherical).
+% Convex surface (towards the object), vertex P at the origin, centre C at x = R = 1.5;
+% n1 = 1 on the left, n2 = 2.0 on the right (index and angles exaggerated so the angles can be
+% seen).  Object O at u = -4.0.  Paraxial formula n2/v - n1/u = (n2 - n1)/R gives
+% 2/v = 1/1.5 - 1/4 = 0.4167, v = 4.8; I is drawn there.  A is the point of the surface at
+% height 0.9 (gamma = asin(0.9/1.5) = 36.9 deg); the derivation's angles: alpha at O, gamma at C,
+% beta at I, with i = alpha + gamma and r = gamma - beta.
+\begin{tikzpicture}
+  \def\R{1.5}\def\u{-4.0}\def\v{4.8}\def\hA{0.9}
+  \pgfmathsetmacro\g{asin(\hA/\R)}
+  \pgfmathsetmacro\xA{\R-\R*cos(\g)}
+  \coordinate (P) at (0,0); \coordinate (C) at (\R,0);
+  \coordinate (O) at (\u,0); \coordinate (I) at (\v,0); \coordinate (A) at (\xA,\hA);
+  \fill[glass,draw=none] ($(C)+(130:\R)$) arc[start angle=130,end angle=230,radius=\R] -- (5.6,-1.15) -- (5.6,1.15) -- cycle;
+  \draw[cPrim!70!cInk,thin line] ($(C)+(130:\R)$) arc[start angle=130,end angle=230,radius=\R];
+  \draw[optic axis] (-4.5,0) -- (5.7,0);
+  % normal through C and A
+  \draw[guide] (C) -- ($(C)!1.75!(A)$);
+  \draw[ray] (O) -- (A);
+  \draw[ray] (A) -- (I);
+  \draw[guide] ($(O)!1.25!(A)$) -- (A);
+  % angles
+  \pgfmathsetmacro\al{atan(\hA/(\xA-\u))}
+  \pgfmathsetmacro\be{atan(\hA/(\v-\xA))}
+  \draw[angle arc] ($(O)+(1.3,0)$) arc[start angle=0,end angle=\al,radius=1.3];
+  \node at ($(O)+(\al/2:1.55)$) {$\alpha$};
+  \draw[angle arc] ($(C)+(-0.45,0)$) arc[start angle=180,end angle=180-\g,radius=0.45];
+  \node at ($(C)+(180-\g/2:0.68)$) {$\gamma$};
+  \draw[angle arc] ($(I)+(-1.3,0)$) arc[start angle=180,end angle=180-\be,radius=1.3];
+  \node at ($(I)+(180-\be/2:1.55)$) {$\beta$};
+  \draw[angle arc] ($(A)+(180-\g:0.6)$) arc[start angle=180-\g,end angle=180+\al,radius=0.6];
+  \node at ($(A)+(180-\g/2+\al/2:0.85)$) {$i$};
+  \draw[angle arc] ($(A)+(-\g:0.7)$) arc[start angle=-\g,end angle=-\be,radius=0.7];
+  \node at ($(A)+(-\g/2-\be/2:0.95)$) {$r$};
+  % points and labels
+  \fill[cFor] (O) circle[radius=0.06]; \fill[cPrim] (I) circle[radius=0.06]; \fill (C) circle[radius=0.04];
+  \node[anchor=north,text=cFor] at (O) {$O$};
+  \node[anchor=north,text=cPrim] at (I) {$I$};
+  \node[anchor=north] at (C) {$C$};
+  \node[anchor=north east,inner sep=1pt] at (P) {$P$};
+  \node[anchor=south east,inner sep=1pt] at (A) {$A$};
+  \draw[dimtick] (A) -- (\xA,0);
+  \node[anchor=west,font=\footnotesize] at (\xA+0.03,0.3) {$y$};
+  % dimensions (signed in the Cartesian convention)
+  \draw[dim] (0,-0.75) -- node[below] {$u$ ($<0$)} (\u,-0.75);
+  \draw[dim] (0,-1.45) -- node[below] {$v$ ($>0$)} (\v,-1.45);
+  \draw[dim] (0,-0.75) -- node[below] {$R$} (\R,-0.75);
+  \draw[dimtick] (0,0) -- (0,-1.55); \draw[dimtick] (\R,-0.1) -- (\R,-0.85);
+  \node[anchor=west] at (-4.4,0.9) {$n_1$};
+  \node[anchor=west,text=cPrim!70!cInk] at (4.9,0.85) {$n_2$};
+  \draw[-smallhead,thin line,cAcc] (-4.4,1.35) -- node[above,font=\footnotesize,text=cInk] {light travels $\to$ positive} (-2.4,1.35);
+\end{tikzpicture}

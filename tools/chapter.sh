@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 ch="$1"; [ -f "chapters/$ch.tex" ] || { echo "no chapters/$ch.tex"; exit 1; }
 job="test-$(echo "$ch" | tr '/' '-')"
 vol=F
-case "$ch" in vol1/*) vol=I;; vol2/*) vol=II;; vol3/*) vol=III;; vol4/*) vol=IV;; vol5/*) vol=V;; esac
+case "$ch" in vol1/*) vol=I;; vol2/*) vol=II;; vol3/*) vol=III;; vol4/*) vol=IV;; vol5/*) vol=V;; vol6/*) vol=VI;; esac
 mkdir -p build figures-cache
 # The driver must sit in the repo root as $job.tex: TikZ externalisation
 # re-runs the job as \input{$job}, so any other location breaks figure caching.

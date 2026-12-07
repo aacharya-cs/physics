@@ -1,0 +1,31 @@
+% react_lifecycle: the neutron life cycle of a thermal reactor held critical (Vol VI Ch 6, fig:react-lifecycle)
+% Illustrative round numbers (not data for a particular reactor), chosen so that k = 1:
+%   500 fissions x 2.4 neutrons per fission      = 1200 fast neutrons
+%   - 70 leak out while fast, - 130 captured by uranium-238 while slowing
+%                                                  = 1000 thermal neutrons
+%   - 40 leak out while thermal, - 120 absorbed by moderator, control rods, structure
+%                                                  =  840 absorbed in the fuel
+%   - 340 captured in the fuel without fission     =  500 fissions  -> k = 1200/1200 = 1
+% Neutron flow forest (moving particles, as in react_chain); losses grey.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    st/.style={draw=cInk,thin line,fill=cMoon,rounded corners=2pt,align=center,
+               minimum height=9mm,minimum width=26mm,inner sep=3pt},
+    flow/.style={-smallhead,construction,cFor},
+    loss/.style={-smallhead,thin line,cGrey},
+    lab/.style={align=left,font=\small}]
+  \node[st,fill=cAmber!45] (F) at (0,3.2) {$500$ fissions};
+  \node[st] (B) at (6.4,3.2) {$1200$ fast\\neutrons};
+  \node[st] (T) at (6.4,0) {$1000$ thermal\\neutrons};
+  \node[st] (U) at (0,0) {$840$ absorbed\\in the fuel};
+  \draw[flow] (F) -- node[anchor=south,text=cInk] {$\times\,2.4$ per fission} (B);
+  \draw[flow] (B) -- node[anchor=east,text=cInk,align=right] {slowed by\\the moderator} (T);
+  \draw[flow] (T) -- (U);
+  \draw[flow] (U) -- node[anchor=west,text=cInk,align=left] {cause\\fission} (F);
+  % losses
+  \draw[loss] (6.4,2.15) -- ++(1.1,0) node[anchor=west,lab,text=cInk] {$-70$ leak out (fast)};
+  \draw[loss] (6.4,1.15) -- ++(1.1,0) node[anchor=west,lab,text=cInk] {$-130$ captured by $\iso{238}{U}$\\while slowing};
+  \draw[loss] (4.2,0) -- ++(0,-0.8) node[anchor=north west,lab,text=cInk] {$-40$ leak out\\(thermal)};
+  \draw[loss] (2.3,0) -- ++(0,-0.8) node[anchor=north east,lab,text=cInk] {$-120$ moderator,\\control rods, structure};
+  \draw[loss] (0,1.6) -- ++(-1.1,0) node[anchor=east,lab,text=cInk,align=right] {$-340$ captured\\without fission};
+  \node[align=center] at (2.5,1.6) {$k=\dfrac{1200}{1200}=1$};
+\end{tikzpicture}

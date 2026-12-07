@@ -1,0 +1,52 @@
+% semi_doping: n-type and p-type doping in the flat bond picture
+% (Vol VI Ch 8, fig:semi-doping).
+% (a) A phosphorus atom (group 15, five valence electrons) replaces a silicon atom: four
+%     electrons fill its four bonds; the fifth is held only weakly (about 0.045 eV),
+%     orbiting far out (dashed circle), and is easily freed.  The atom becomes a fixed
+%     positive ion P+ once it has given the electron away.
+% (b) A boron atom (group 13, three valence electrons) can fill only three bonds; the
+%     fourth bond lacks an electron: a hole, which a neighbour's electron can fill,
+%     leaving B- as a fixed negative ion.
+\begin{tikzpicture}
+  \def\s{1.3}
+  \foreach \ox/\dop/\lab in {0/P/(a) n-type: phosphorus in silicon,6.2/B/(b) p-type: boron in silicon}{
+  \begin{scope}[xshift=\ox cm]
+    \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+      \ifnum\i<2
+        \draw[cGrey,thin line] (\i*\s+0.3,\j*\s+0.05) -- (\i*\s+\s-0.3,\j*\s+0.05);
+        \draw[cGrey,thin line] (\i*\s+0.3,\j*\s-0.05) -- (\i*\s+\s-0.3,\j*\s-0.05);
+      \fi
+      \ifnum\j<2
+        \draw[cGrey,thin line] (\i*\s+0.05,\j*\s+0.3) -- (\i*\s+0.05,\j*\s+\s-0.3);
+        \draw[cGrey,thin line] (\i*\s-0.05,\j*\s+0.3) -- (\i*\s-0.05,\j*\s+\s-0.3);
+      \fi}}
+    \foreach \i in {0,1}{\foreach \j in {0,1,2}{
+      \node[electron] at (\i*\s+0.52,\j*\s) {}; \node[electron] at (\i*\s+0.78,\j*\s) {};}}
+    \foreach \i in {0,1,2}{\foreach \j in {0,1}{
+      \node[electron] at (\i*\s,\j*\s+0.52) {}; \node[electron] at (\i*\s,\j*\s+0.78) {};}}
+    \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+      \ifnum\i=1 \ifnum\j=1 \else
+        \node[circle,draw=cSteel,fill=cMoon,thin line,minimum size=7mm,inner sep=0pt] at (\i*\s,\j*\s) {Si};
+      \fi\else
+        \node[circle,draw=cSteel,fill=cMoon,thin line,minimum size=7mm,inner sep=0pt] at (\i*\s,\j*\s) {Si};
+      \fi}}
+    \node[anchor=north] at (\s,-0.55) {\lab};
+  \end{scope}}
+  % (a) the phosphorus atom and its loosely bound fifth electron
+  \node[circle,draw=cAcc,fill=cAcc!25,thin line,minimum size=7mm,inner sep=0pt] at (\s,\s) {P};
+  \draw[cPrim,thin line,dash pattern=on 2pt off 1.5pt] (\s,\s) circle[radius=0.62];
+  \node[electron,minimum size=4.6pt] at ({\s+0.62*cos(45)},{\s+0.62*sin(45)}) {};
+  \node[cPrim,anchor=west,font=\footnotesize,align=left] at (2*\s+0.42,1.5*\s) {fifth electron,\\weakly bound};
+  \draw[leader,cPrim] (2*\s+0.42,1.5*\s) -- ({\s+0.62*cos(45)+0.08},{\s+0.62*sin(45)+0.05});
+  % (b) the boron atom and its missing electron
+  \begin{scope}[xshift=6.2cm]
+  \node[circle,draw=cTeal,fill=cTeal!20,thin line,minimum size=7mm,inner sep=0pt] at (\s,\s) {B};
+  \fill[white] (\s+0.4,\s-0.12) rectangle (\s+0.9,\s+0.12);
+  \draw[cGrey,thin line] (\s+0.3,\s+0.05) -- (\s+\s-0.3,\s+0.05);
+  \draw[cGrey,thin line] (\s+0.3,\s-0.05) -- (\s+\s-0.3,\s-0.05);
+  \node[electron] at (\s+0.52,\s) {};
+  \node[hole,minimum size=5pt] at (\s+0.78,\s) {};
+  \node[cCrim,anchor=west,font=\footnotesize,align=left] at (2*\s+0.45,0.45*\s) {missing\\electron: hole};
+  \draw[leader,cCrim] (2*\s+0.45,0.5*\s) -- (\s+0.82,\s-0.08);
+  \end{scope}
+\end{tikzpicture}

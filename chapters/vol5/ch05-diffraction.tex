@@ -1,0 +1,1377 @@
+\ncertchapter{5}{Diffraction and Polarisation}\chlabel{ch:diffraction}
+
+Hold a hand in front of a lamp and its shadow on the wall has a crisp edge. Ray optics, the subject of
+Part~A, explains that edge perfectly: light travels in straight lines, and the hand blocks the lines that
+meet it. Yet \chref{ch:interference} showed that light is a wave, and waves do not keep to straight
+lines. The sound of a radio in the next room comes round the doorway; ripples on a pond spread into the
+calm water behind a post. If light is a wave, it too must bend round edges, and the edge of every shadow
+must be blurred. It is, but only by a fraction of a millimetre, and seeing why it is so little, and when it
+matters, is the first half of this chapter. The second half takes up a property that sound does not have
+at all: light waves are transverse, so the direction in which they vibrate can be selected and measured.
+
+\begin{motivbox}{What this chapter does}
+It explains diffraction, the spreading of a wave past an obstacle or through an opening, and works out the
+pattern made by a single slit: first where it is dark, by pairing the slit into zones, then its whole
+intensity curve, by adding phasors. It compares the single-slit pattern with the double slit of
+Section~\ref{sec:ydse} and shows that a real double slit makes both at once. It then asks how finely an
+optical instrument can see, which gives the Rayleigh criterion and the limits of telescopes, microscopes
+and the eye, and how far a beam travels before ray optics fails, which gives the Fresnel distance. The
+second half treats polarisation: polaroids, Malus's law, polarisation by reflection (Brewster's law) and by
+scattering, and their uses. The wave ideas come from \chref{ch:interference} and
+\chref{ch:standing}; the phasor sum from the Foundations (\chref{ch:toolkit}, Section~\ref{sec:f-phasor});
+the transverse electromagnetic wave from \chref{ch:emwaves}. The chapter closes Part~B and the
+volume.
+\end{motivbox}
+
+\section{Diffraction: Light Bending Round Edges}\label{sec:diffraction-intro}
+
+When a wave meets an obstacle or passes through an opening, the part of the wavefront that gets through
+is cut off at the edges. Huygens' principle (Section~\ref{sec:huygens}) says that every point of that
+surviving wavefront acts as a source of wavelets, and the wave beyond is the sum of them all. In the middle
+of a wide opening the wavelets add up to a wavefront that carries straight on, as if nothing had happened.
+At the edges there are no neighbours on one side to complete the sum, and the wave leaks sideways into the
+region that ray optics calls shadow. This spreading of a wave beyond the edges of an obstacle or opening is
+\emph{diffraction}.
+
+\begin{defbox}{Diffraction}
+\emph{Diffraction} is the spreading of a wave into the region behind an obstacle or opening that a
+straight-line (ray) picture would leave dark, together with the bright and dark bands that the
+superposition of the wavelets from the unobstructed part of the wavefront produces there.
+\end{defbox}
+
+How much a wave spreads depends on one ratio: the wavelength $\lambda$ against the size $a$ of the opening.
+Figure~\ref{fig:diff-gap} shows the Huygens construction for a gap six wavelengths wide and for a gap one
+wavelength wide. Through the wide gap the wave goes on as a beam, softened only at its edges; through the
+narrow gap it spreads in all forward directions, as if the gap were a new point source. The next section
+shows that the angle of spreading is about $\lambda/a$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_gap}
+\figcaption{fig:diff-gap}{Plane waves meeting a gap, drawn to scale by Huygens' construction. (a) A gap of
+six wavelengths lets through a beam that keeps its width, with weak wavelets (pale) curling round the
+edges. (b) A gap of one wavelength acts as a single source: the wave spreads into the whole region beyond.
+The ratio $\lambda/a$, not the size of the gap alone, decides which happens.}
+\end{figure}
+
+\subsection*{Why we rarely notice it}
+\addcontentsline{toc}{subsection}{Why we rarely notice it}
+
+Sound in air has wavelengths from about \SI{2}{cm} to \SI{17}{m}, the size of doors, windows and people, so
+$\lambda/a$ is close to $1$ and sound spreads freely round every corner. Visible light has $\lambda$ between
+\SI{400}{nm} and \SI{700}{nm} (\chref{ch:emwaves}, Section~\ref{sec:spectrum}). A doorway \SI{1}{m} wide makes
+$\lambda/a\approx5\times10^{-7}$ (the estimate of Section~\ref{sec:light-rays}), an angle of spreading far too small to see, which is why light seems to
+travel in straight lines and why the ray optics of Part~A works. Diffraction of light becomes visible only
+when the opening or obstacle is small, a fraction of a millimetre: look at a distant street lamp through
+the gap between two fingers held almost touching, or through a fine fabric, and the light fans out into
+bands. The same physics limits every instrument that forms images, because every lens is an opening of
+finite size (Section~\ref{sec:resolving-power}).
+
+\begin{remarkbox}{A bright spot in the middle of a shadow}
+In 1818 Augustin Fresnel submitted a wave theory of diffraction to a prize competition of the French
+Academy. One of the judges, Sim\'eon Poisson, a believer in Newton's particles of light, worked out a
+consequence he thought absurd: in the shadow of a small opaque disc, the wavelets from its rim all travel
+the same distance to the centre of the shadow, so they arrive in phase and there should be a bright spot
+there. Another judge, Fran\c{c}ois Arago, did the experiment and found the spot. Fresnel won the prize, and
+the spot, called Poisson's or Arago's spot, became one of the strongest early arguments that light is a wave.
+\end{remarkbox}
+
+\begin{remarkbox}{Interference and diffraction are one phenomenon}
+Both are the superposition of waves. By custom, \emph{interference} names the superposition of a few
+separate sources, such as the two slits of Young's experiment, and \emph{diffraction} the superposition of
+the continuum of wavelets from one opening. The mathematics is the same: add the waves with their phases.
+A real double slit, as Section~\ref{sec:single-slit} shows, does both at once.
+\end{remarkbox}
+
+\begin{trapbox}{Diffraction is not refraction at the edge}
+It is tempting to picture rays being ``bent'' as they graze the edge of the slit, as if the edge acted like a
+small prism. Nothing happens at the edge itself: the pattern is made by the wavelets from the whole open part
+of the wavefront, interfering beyond it. The edges matter only because they decide which part of the
+wavefront gets through.
+\end{trapbox}
+
+\section{Single-Slit Diffraction}\label{sec:single-slit}
+
+The simplest opening is a long narrow slit of width $a$, lit by a plane wave of wavelength $\lambda$ arriving
+along its normal. We look at the light that leaves it at an angle $\theta$ to that normal and arrives at a
+point $P$ on a screen. To keep the geometry simple, the screen is far away, at a distance $D$ much larger than
+$a$ (in practice a lens placed just after the slit does the same job, bringing each parallel bundle to a point
+in its focal plane). Then all the wavelets that reach $P$ leave the slit along parallel lines, and only
+their path differences matter. This far-field arrangement is called \emph{Fraunhofer diffraction}.
+
+\scopebox{When the screen is close to the slit, the wavelets reaching a point are not parallel and the
+pattern changes shape with distance. This near-field case, \emph{Fresnel diffraction}, is not named in the JEE or
+NEET syllabi; Section~\ref{sec:ray-optics-limit} uses it only to say where the far field begins.}
+
+\subsection*{The path difference across the slit}
+\addcontentsline{toc}{subsection}{The path difference across the slit}
+
+Figure~\ref{fig:diff-slit-geom} shows the slit, enlarged, with edges $A$ and $B$. Drop a perpendicular from
+$A$ onto the ray from $B$, meeting it at $N$. The line $AN$ is perpendicular to all the rays, so from $AN$
+onwards they all travel the same distance to the distant point $P$. The ray from $B$ has the extra path
+$BN$, and since the angle $NAB$ equals $\theta$ (its sides are perpendicular to the sides of the angle
+between the rays and the normal),
+\[
+BN=a\sin\theta .
+\]
+A wavelet leaving a point a distance $s$ below $A$ has the extra path $s\sin\theta$: the path difference grows
+steadily from $0$ at $A$ to $a\sin\theta$ at $B$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_slit_geom}
+\figcaption{fig:diff-slit-geom}{The geometry of single-slit diffraction (slit hugely enlarged). Rays to a
+distant point leave the slit parallel, at angle $\theta$. The line $AN$ is perpendicular to them, so the ray
+from the lower edge $B$ travels an extra $BN=a\sin\theta$; rays from points between have extra paths in
+proportion to their distance below $A$.}
+\end{figure}
+
+\subsection*{Where the pattern is dark}
+\addcontentsline{toc}{subsection}{Where the pattern is dark}
+
+Straight ahead, $\theta=0$, every wavelet travels the same distance and they all arrive in phase: the centre
+of the pattern is bright. Move off to an angle and the wavelets begin to arrive out of step. The
+key idea for finding the dark directions is to pair them off.
+
+\begin{derivbox}{The minima of a single slit, by pairing zones}
+Suppose $\theta$ is such that $a\sin\theta=\lambda$ (Figure~\ref{fig:diff-zones}(a)). Divide the slit into an
+upper and a lower half, each of width $a/2$. Take any point in the upper half and the point exactly $a/2$
+below it in the lower half. Their extra paths differ by $(a/2)\sin\theta=\lambda/2$, so their wavelets arrive at
+$P$ half a cycle apart and cancel. Every point of the upper half has such a partner in the lower half, so the
+two halves cancel completely: $P$ is dark.
+
+Now suppose $a\sin\theta=2\lambda$. Divide the slit into four zones, each of width $a/4$; the path difference
+between corresponding points of neighbouring zones is $(a/4)\sin\theta=\lambda/2$, so zone~1 cancels zone~2 and
+zone~3 cancels zone~4. Again $P$ is dark. In general, whenever $a\sin\theta=m\lambda$ with $m$ a non-zero
+integer, the slit divides into $2m$ zones that cancel in pairs.
+
+The argument fails at $m=0$: there are no zones to pair, all the wavelets are in phase, and $\theta=0$ is the
+brightest point of the pattern.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_zones}
+\figcaption{fig:diff-zones}{Dividing the slit into zones. The steel segments are the extra paths of the rays
+from the zone boundaries, up to the line $AN$. (a) When $a\sin\theta=\lambda$, the two halves are half a
+wavelength out of step point by point and cancel: a minimum. (b) When $a\sin\theta=\tfrac32\lambda$, there are
+three zones; two cancel and the third (shaded) is left over, so the direction is bright, though only
+faintly.}
+\end{figure}
+
+\begin{keybox}{Minima of a single slit}
+For a slit of width $a$ lit normally by light of wavelength $\lambda$, the intensity is zero in the directions
+\[
+a\sin\theta=m\lambda,\qquad m=\pm1,\pm2,\pm3,\ldots
+\]
+The direction $\theta=0$ is the central maximum.
+\end{keybox}
+
+\begin{trapbox}{The same equation, the opposite meaning}
+$a\sin\theta=m\lambda$ looks like the condition $d\sin\theta=m\lambda$ for the \emph{bright} fringes of a double
+slit (Section~\ref{sec:ydse}), but here it gives the \emph{dark} directions. In the double slit, $d$ is the
+distance between two sources, and a path difference of $m\lambda$ puts them in step. In the single slit, $a$ is
+the width of a continuous source, and a path difference of $m\lambda$ between its edges lets it be split into
+zones that cancel. And $m=0$ is excluded: it is the centre, the brightest point.
+\end{trapbox}
+
+\subsection*{The width of the central maximum}
+\addcontentsline{toc}{subsection}{The width of the central maximum}
+
+The first minima, on either side, are at $\sin\theta_1=\pm\lambda/a$. For light through a slit a few tenths of a
+millimetre wide, $\lambda/a$ is a few thousandths, so $\sin\theta_1\approx\theta_1$ (in radians) and the
+first minima lie at
+\[
+\theta_1\approx\frac{\lambda}{a},\qquad y_1=D\tan\theta_1\approx\frac{\lambda D}{a}
+\]
+on a screen a distance $D$ away (Figure~\ref{fig:diff-screen}). The central maximum stretches from $-y_1$ to
+$+y_1$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_screen}
+\figcaption{fig:diff-screen}{The single-slit pattern on a distant screen. The first minima are at
+$\sin\theta_1=\pm\lambda/a$, so the central maximum is $2\lambda D/a$ wide; the profile drawn on the screen is
+the computed intensity, with the side maxima magnified three times. The side bands are half as wide as the
+central one and much fainter.}
+\end{figure}
+
+\begin{keybox}{Width of the central maximum}
+\[
+\text{angular width}=\frac{2\lambda}{a},\qquad \text{linear width on a screen at distance }D=\frac{2\lambda D}{a}
+\qquad(\lambda\ll a).
+\]
+The other bright bands, between successive minima, are $\lambda D/a$ wide: half the width of the central one.
+\end{keybox}
+
+\inwords{The narrower the slit, the wider the pattern. Squeezing a wave through a gap spreads it out, and
+the angle of spreading is about the wavelength divided by the gap. This trade-off returns in
+\chref{ch:dualnature} (Section~\ref{sec:uncertainty}), where it becomes a statement about electrons and photons.}
+
+Two limits check the formula. If $a\gg\lambda$, the central maximum shrinks to the geometrical image of the
+slit: diffraction disappears and ray optics takes over. If $a$ is reduced to $\lambda$, then
+$\sin\theta_1=1$ and the first minima reach $\pm90^\circ$: the central maximum fills the whole region beyond the
+slit, as in Figure~\ref{fig:diff-gap}(b). For $a<\lambda$ there are no minima at all.
+
+\begin{exbox}{A single slit on a screen}\label{ex:diff-slit-screen}
+Light of wavelength \SI{600}{nm} falls normally on a slit \SI{0.20}{mm} wide, and the pattern is seen on a
+screen \SI{2.0}{m} away. Find the angular position of the first minimum, the width of the central maximum and
+the width of the next bright band.
+
+\emph{The first minimum.} $\sin\theta_1=\lambda/a=600\times10^{-9}/0.20\times10^{-3}=3.0\times10^{-3}$, so
+$\theta_1=\SI{3.0e-3}{rad}$ (about $0.17^\circ$). The small-angle form is excellent here.
+
+\emph{The central maximum.} $2\lambda D/a=2\times3.0\times10^{-3}\times2.0=\SI{1.2e-2}{m}=\SI{12}{mm}$.
+
+\emph{The next band.} It runs from the first to the second minimum, at $y=\lambda D/a=\SI{6.0}{mm}$ and
+$2\lambda D/a=\SI{12}{mm}$, so it is \SI{6.0}{mm} wide: half the central width. A slit a fifth of a millimetre
+wide spreads the light over a centimetre at two metres; a slit a millimetre wide would give only
+\SI{2.4}{mm}, which is why fine slits are needed to see the effect.
+\end{exbox}
+
+\subsection*{The secondary maxima, roughly}
+\addcontentsline{toc}{subsection}{The secondary maxima, roughly}
+
+Between the minima the light is bright again, but far fainter than at the centre. The zone argument gives a
+first estimate of where. When $a\sin\theta=\tfrac32\lambda$ (Figure~\ref{fig:diff-zones}(b)) the slit divides into
+three zones of width $a/3$; two of them cancel, and the third survives. Similarly, for
+$a\sin\theta=(m+\tfrac12)\lambda$ the slit splits into $2m+1$ zones, of which $2m$ cancel. So the secondary maxima
+lie roughly at
+\[
+a\sin\theta\approx\left(m+\tfrac12\right)\lambda,\qquad m=1,2,3,\ldots
+\]
+and they get fainter as $m$ grows, because the surviving zone is a smaller and smaller fraction of the slit.
+
+This estimate is the one most textbooks and examination papers use, and it is good enough to say roughly where
+the side bands are. It is not exact. Nothing in the argument shows that the brightness is greatest at the
+half-integer positions: it shows only that one zone survives there. Finding the true pattern needs every
+wavelet added with its phase, which the next subsection does.
+
+\subsection*{The intensity pattern, computed}
+\addcontentsline{toc}{subsection}{The intensity pattern, computed}
+
+The Foundations (\chref{ch:toolkit}, Section~\ref{sec:f-phasor}) showed how to add sinusoids of the same
+frequency: represent each by a rotating arrow, a phasor, whose length is its amplitude and whose angle is its
+phase, and add the arrows head to tail. Here there are infinitely many wavelets, but the idea still works.
+
+\begin{derivbox}{The single-slit intensity, by adding phasors}
+Cut the slit into $N$ equal strips. Each sends to $P$ a wavelet of the same small amplitude; let the sum of
+these amplitudes be $E_0$, the amplitude reached straight ahead, where all the strips are in phase. Their
+phasors are then $N$ short arrows, each of length $E_0/N$.
+
+Off the axis, the phase of each strip's wavelet lags behind the one above it by the same small amount, because
+the extra path grows steadily down the slit. Between the top and bottom edges the total phase difference is
+\[
+\phi=\frac{2\pi}{\lambda}\,a\sin\theta .
+\]
+Laid head to tail, the arrows each turn by $\phi/N$ from the last, so the chain bends into an arc of a circle
+(Figure~\ref{fig:diff-phasor}). As $N$ grows the arc becomes smooth; its length stays $E_0$, and the tangent turns
+through the total angle $\phi$ from one end to the other. An arc of length $E_0$ that turns through $\phi$ belongs
+to a circle of radius $R=E_0/\phi$, and it subtends the angle $\phi$ at the centre. The resultant amplitude $E$
+is the chord joining the ends of the arc:
+\[
+E=2R\sin\frac{\phi}{2}=E_0\,\frac{\sin(\phi/2)}{\phi/2}.
+\]
+Intensity is proportional to the square of the amplitude (\chref{ch:emwaves}, Section~\ref{sec:em-energy}), so, writing
+$\alpha=\phi/2=\pi a\sin\theta/\lambda$,
+\[
+\Inten=\Inten_0\left(\frac{\sin\alpha}{\alpha}\right)^2 .
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_phasor}
+\figcaption{fig:diff-phasor}{Adding the wavelets from twelve strips of the slit as phasors (teal), with
+total phase difference $\phi$ between the edges. (a) Straight ahead they line up: the resultant (ink) is $E_0$.
+(b) At $\phi=\pi$ the chain is a semicircle and the resultant is its diameter. (c) At $\phi=2\pi$ the chain
+closes into a circle and the resultant is zero: the first minimum. (d) At $\phi=3\pi$ it wraps round one and a
+half times, leaving a small resultant: near the first secondary maximum.}
+\end{figure}
+
+\begin{keybox}{Single-slit intensity}
+\[
+\Inten(\theta)=\Inten_0\left(\frac{\sin\alpha}{\alpha}\right)^2,\qquad \alpha=\frac{\pi a\sin\theta}{\lambda},
+\]
+where $\Inten_0$ is the intensity at the centre ($\theta=0$, where $\sin\alpha/\alpha\to1$). The minima are at
+$\alpha=m\pi$, that is $a\sin\theta=m\lambda$ ($m\ne0$); the secondary maxima at the roots of $\tan\alpha=\alpha$.
+\end{keybox}
+
+Figure~\ref{fig:diff-sinc} plots the result. The zeros fall exactly where the zone argument put them: at
+$\alpha=m\pi$ the arc closes into $m$ complete circles and the chord vanishes. The secondary maxima are where
+the chord, the diameter of a wrapped-up circle of shrinking radius, is largest, and differentiating
+$(\sin\alpha/\alpha)^2$ shows that this happens when $\tan\alpha=\alpha$ (Challenge
+Problem~\ref{chal:diff-halfwidth} solves it). The roots are not at the half-integers: they are at
+$a\sin\theta/\lambda=1.430$, $2.459$, $3.471$, slightly inside the positions $1.5$, $2.5$, $3.5$ of the rough rule,
+with intensities $0.047$, $0.017$ and $0.008$ of the central peak.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_sinc}
+\figcaption{fig:diff-sinc}{The computed single-slit pattern, $\Inten/\Inten_0=(\sin\alpha/\alpha)^2$, against
+$a\sin\theta/\lambda$. The pale curve is magnified twenty times to show the secondary maxima. Notice that the
+minima are exactly at the integers, that the central maximum is twice as wide as the others, and that the
+secondary maxima (\SI{4.7}{\percent} and \SI{1.7}{\percent} of the centre) lie slightly inside the half-integer
+positions marked by the grey lines.}
+\end{figure}
+
+\begin{remarkbox}{How good is the rough rule?}
+At $a\sin\theta=\tfrac32\lambda$ the phasor chain wraps one and a half times round a circle of circumference
+$E_0/1.5$; the chord is its diameter, $2E_0/(3\pi)$, giving $\Inten=4\Inten_0/(9\pi^2)=0.045\,\Inten_0$. In general the
+half-integer rule gives $\Inten\approx\Inten_0\,[2/((2m+1)\pi)]^2$: $0.045$, $0.016$, $0.008$, against the exact
+$0.047$, $0.017$, $0.008$ at the true maxima. The positions are off by under \SI{5}{\percent} for $m=1$ and less
+after that. For examination purposes the rule $a\sin\theta\approx(m+\tfrac12)\lambda$ is what is expected; it should
+simply not be mistaken for an exact result.
+\end{remarkbox}
+
+\begin{exbox}{The intensity between the centre and the first minimum}\label{ex:diff-halfway}
+In the pattern of Example~\ref{ex:diff-slit-screen}, find the intensity, as a fraction of the central intensity,
+at a point on the screen \SI{3.0}{mm} from the centre, halfway to the first minimum; and find where the first
+secondary maximum really lies.
+
+\emph{Halfway.} At $y=\SI{3.0}{mm}$, $\sin\theta\approx y/D=1.5\times10^{-3}$, so
+$\alpha=\pi a\sin\theta/\lambda=\pi\times0.20\times10^{-3}\times1.5\times10^{-3}/600\times10^{-9}=\pi/2$. Then
+$\Inten/\Inten_0=(\sin(\pi/2)/(\pi/2))^2=(2/\pi)^2=0.41$. In the phasor picture the chain is a quarter circle,
+and the chord is $\sqrt2$ times its radius $2E_0/\pi$. Not $0.5$: the intensity does not fall off linearly.
+
+\emph{The secondary maximum.} It is at $a\sin\theta=1.430\lambda$, so $y=1.430\lambda D/a=1.430\times\SI{6.0}{mm}
+=\SI{8.6}{mm}$ from the centre, not the \SI{9.0}{mm} of the half-integer rule, with intensity
+$0.047\,\Inten_0$.
+\end{exbox}
+
+\begin{exbox}{When a minimum of one colour meets a maximum of another}\label{ex:diff-two-colours}
+A slit is lit with a mixture of two wavelengths. The first minimum of red light of wavelength \SI{660}{nm}
+coincides with the first secondary maximum of the other. Using the half-integer rule, find the other
+wavelength.
+
+The two conditions refer to the same angle: $a\sin\theta=1\times\lambda_{\text{red}}$ and
+$a\sin\theta\approx\tfrac32\lambda$. Therefore $\lambda\approx\tfrac23\times660=\SI{440}{nm}$, violet. With the exact
+position $1.430\lambda$ the answer would be $660/1.430=\SI{462}{nm}$, a blue: the difference shows how
+approximate the rule is, but examination answers expect \SI{440}{nm}.
+\end{exbox}
+
+\subsection*{White light}
+\addcontentsline{toc}{subsection}{White light}
+
+Every wavelength makes its own pattern, with its first minimum at $\sin\theta_1=\lambda/a$. In white light the
+central maxima of all colours overlap at the centre, which stays white; but red, with the longest wavelength,
+spreads furthest, so the central band has reddish edges, and the faint side bands are smeared into coloured
+fringes, blue on the inside and red on the outside.
+
+\subsection{The double slit revisited}\label{sec:double-modulated}
+
+Section~\ref{sec:ydse} treated Young's two slits as if each were a single point source sending light equally in
+all directions. The fringes then all had the same brightness and the same width $\beta=\lambda D/d$, where $d$
+is the separation of the slits. A real slit has a width $a$, and each slit on its own makes the single-slit
+pattern just found. What does the pair make?
+
+\begin{derivbox}{The double slit as interference modulated by diffraction}
+Each slit, alone, sends to $P$ a wave whose amplitude is $E_1\sin\alpha/\alpha$, where $E_1$ is its amplitude
+straight ahead: this is the single-slit result. The two slits are identical, so at any angle their waves have
+the same amplitude; they differ only in phase, by $\phi_d=2\pi d\sin\theta/\lambda$, because corresponding
+points of the two slits are a distance $d$ apart. Two waves of equal amplitude $A$ and phase difference $\phi_d$
+add to an amplitude $2A\cos(\phi_d/2)$ (Section~\ref{sec:intf-superposition}; \chref{ch:standing},
+Section~\ref{sec:interference-waves}). So the amplitude at $P$ is $2E_1(\sin\alpha/\alpha)\cos(\phi_d/2)$, and the
+intensity is
+\[
+\Inten=4\Inten_1\left(\frac{\sin\alpha}{\alpha}\right)^2\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right),
+\]
+where $\Inten_1$ is the central intensity of one slit alone.
+\end{derivbox}
+
+The result is a product. The factor $\cos^2(\pi d\sin\theta/\lambda)$ is the ideal two-source pattern of
+Section~\ref{sec:ydse-intensity}, with fine fringes of width $\lambda D/d$; the factor $(\sin\alpha/\alpha)^2$ is the
+single-slit pattern of one slit, much broader because $a<d$. The fine fringes are \emph{modulated} by the broad
+envelope (Figure~\ref{fig:diff-double}): bright near the centre, fading towards the first diffraction minimum.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_double}
+\figcaption{fig:diff-double}{The double slit as interference inside a diffraction envelope, computed for
+$d=4a$. (a) One slit of width $a$: a broad central maximum. (b) Two point-like slits a distance $d$ apart:
+equal fringes forever. (c) Two real slits: the product. The fringes fade under the envelope (dashed), and the
+fourth-order fringes, which fall on the first diffraction minima, are missing.}
+\end{figure}
+
+\begin{keybox}{Fringes inside the envelope; missing orders}
+In a double slit with slits of width $a$ a distance $d$ apart, the interference maxima $d\sin\theta=m\lambda$ are
+modulated by the single-slit envelope. A fringe that falls on a diffraction minimum, $a\sin\theta=m'\lambda$, is
+missing; this happens for the orders $m=m'\,d/a$. If $d/a$ is a whole number, the central envelope contains
+$2(d/a)-1$ bright fringes.
+\end{keybox}
+
+\begin{trapbox}{Equal fringes or a double-width centre?}
+In the double slit (with narrow slits) all the bright fringes have the same width $\beta=\lambda D/d$ and nearly the
+same brightness. In the single slit, the central maximum is twice as wide as the others and twenty times
+brighter than the next. A question that asks about ``fringe width'' needs the right pattern: $\lambda D/d$ for
+interference fringes, $2\lambda D/a$ for the central diffraction band. The patterns also respond oppositely to the
+slit dimension: the double-slit fringes get narrower as the slits move apart; the single-slit pattern gets wider as
+the slit narrows.
+\end{trapbox}
+
+\begin{exbox}{Counting the fringes inside the envelope}\label{ex:diff-count}
+Two slits, each \SI{0.080}{mm} wide and \SI{0.40}{mm} apart (centre to centre), are lit with light of wavelength
+\SI{500}{nm}, and the pattern is seen \SI{1.0}{m} away. Find the fringe width, the width of the central diffraction
+envelope, the number of bright fringes inside it and the missing orders.
+
+\emph{Fringe width.} $\beta=\lambda D/d=500\times10^{-9}\times1.0/0.40\times10^{-3}=\SI{1.25}{mm}$.
+
+\emph{Envelope.} $2\lambda D/a=2\times500\times10^{-9}\times1.0/0.080\times10^{-3}=\SI{12.5}{mm}$, which is ten fringe
+widths.
+
+\emph{Fringes inside.} The first diffraction minima are at $a\sin\theta=\lambda$, where
+$d\sin\theta=(d/a)\lambda=5\lambda$: the fifth-order fringes fall exactly on them and are missing. Inside lie the
+orders $m=0,\pm1,\ldots,\pm4$: nine fringes, as $2(d/a)-1=9$ says.
+
+\emph{Missing orders.} $m=\pm5,\pm10,\pm15,\ldots$, wherever $d\sin\theta$ is a multiple of $5\lambda$.
+\end{exbox}
+
+\section{Resolving Power}\label{sec:resolving-power}
+
+Why not build a microscope with a magnification of a million and look at atoms? Why does a large telescope
+show double stars that a small one shows as single points, whatever eyepiece is used? The answer is diffraction.
+
+\scopebox{Resolving power is not named in the 2026 syllabi of JEE Main, NEET or JEE Advanced. It is kept because it
+answers the question every instrument raises, how much detail it can show, and because problems on it still appear in
+practice material.}
+
+Every lens and mirror is an opening of finite size, so it cannot focus the light from a point to a point. It
+makes a small diffraction pattern instead, and two such patterns that overlap too much look like one.
+
+\subsection*{The image of a point}
+\addcontentsline{toc}{subsection}{The image of a point}
+
+Lenses and mirrors are round, so the opening that matters is a circle of diameter $a$, not a slit. The
+diffraction pattern of a circular aperture (Figure~\ref{fig:diff-airy}) is a bright central disc, the
+\emph{Airy disc}, surrounded by faint rings. Its first dark ring is at
+\[
+\sin\theta=1.22\,\frac{\lambda}{a}.
+\]
+This is stated without proof, because adding the wavelets over a circle, rather than along a slit, needs a
+special function (the Bessel function $J_1$) that is far beyond this course; the factor $1.22$ is $3.832/\pi$,
+where $3.832$ is the first zero of $J_1$. The figure is computed from it. It is plausible that the number exceeds
+$1$: a circle of diameter $a$ is as wide as a slit of width $a$ only across its middle, and narrower everywhere
+else, so on average it behaves like a slightly narrower opening and spreads light slightly more. About
+\SI{84}{\percent} of the light falls inside the Airy disc.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_airy}
+\figcaption{fig:diff-airy}{The diffraction pattern of a circular aperture of diameter $a$, computed from the
+Bessel-function formula. (a) Face on: a bright central disc ringed by faint rings (their brightness greatly
+exaggerated here). (b) Along a diameter: the first zero is at $a\sin\theta/\lambda=1.22$, a little further out than
+the slit's $1$; the first bright ring has under \SI{2}{\percent} of the central intensity.}
+\end{figure}
+
+\subsection*{The Rayleigh criterion}
+\addcontentsline{toc}{subsection}{The Rayleigh criterion}
+
+Two stars a small angle $\Delta\theta$ apart send two sets of parallel light into a telescope, and each set makes
+its own Airy pattern in the focal plane. The two patterns do not interfere with each other, because the stars
+are independent, incoherent sources (Section~\ref{sec:coherence}): their \emph{intensities} add. If the two discs
+are well apart, the eye sees two points; if they overlap almost completely, it sees one blob. Somewhere between,
+there must be a limit, and since the transition is gradual the limit has to be chosen.
+
+\begin{defbox}{The Rayleigh criterion}
+Two point sources are \emph{just resolved} when the centre of the diffraction pattern of one falls on the first
+minimum of the diffraction pattern of the other. Their angular separation is then the \emph{limit of
+resolution}, and its reciprocal the \emph{resolving power}.
+\end{defbox}
+
+Figure~\ref{fig:diff-rayleigh} shows the three cases. At the Rayleigh limit the summed intensity dips to
+\SI{74}{\percent} of its peak between the two maxima, enough for the eye to see two. Lord Rayleigh chose this
+condition in 1879 because it is simple and agrees roughly with what observers can manage; it is a convention,
+not a law, and with careful measurement two sources somewhat closer can still be told apart.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_rayleigh}
+\figcaption{fig:diff-rayleigh}{Two equal point sources seen through a circular aperture (computed). The dashed
+curves are the two Airy patterns, the solid curve their sum. (a) Well apart: two clear peaks. (b) At the Rayleigh
+limit, $\Delta\theta=1.22\lambda/a$: each centre falls on the other's first minimum, and the sum dips to
+\SI{74}{\percent} between them. (c) Closer: one elongated blob.}
+\end{figure}
+
+\begin{keybox}{Angular limit of resolution}
+An instrument with a circular aperture of diameter $a$ just resolves two distant point sources whose angular
+separation is
+\[
+\Delta\theta_R=1.22\,\frac{\lambda}{a}\qquad(\text{radians};\ \lambda\ll a).
+\]
+Its resolving power is $1/\Delta\theta_R=a/(1.22\lambda)$. Larger apertures and shorter wavelengths resolve finer
+detail.
+\end{keybox}
+
+Examination papers often write the aperture as $D$; here $D$ is reserved for the slit-to-screen distance, and the
+aperture keeps the letter $a$ of the slit it generalises.
+
+\subsection*{Telescopes}
+\addcontentsline{toc}{subsection}{Telescopes}
+
+A telescope's objective (Section~\ref{sec:telescope}) is its aperture (Figure~\ref{fig:diff-telescope}). The eyepiece
+magnifies the image the objective forms, but it can only magnify what is there: if two Airy discs already
+overlap in the objective's focal plane, no eyepiece can separate them. Magnifying beyond the point where the
+discs become visible to the eye just makes bigger blurs, which astronomers call empty magnification. This is the
+reason, promised in Section~\ref{sec:telescope}, that resolution and not magnification is what a large objective buys,
+along with the extra light it gathers.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_telescope}
+\figcaption{fig:diff-telescope}{Two stars a small angle $\Delta\theta$ apart (exaggerated) seen through an
+objective of diameter $a$. Each parallel beam is focused not to a point but to an Airy disc in the focal plane;
+the images are resolved only if $\Delta\theta\ge1.22\lambda/a$. The eyepiece magnifies these discs; it cannot
+sharpen them.}
+\end{figure}
+
+\begin{exbox}{An amateur telescope and the Hubble Space Telescope}\label{ex:diff-telescope}
+Find the limit of resolution at \SI{550}{nm} of (a) a telescope with an objective \SI{10}{cm} across, (b) the
+Hubble Space Telescope, whose mirror is \SI{2.4}{m} across. Can (a) separate a double star whose components are
+$2.0''$ (seconds of arc) apart?
+
+(a) $\Delta\theta_R=1.22\lambda/a=1.22\times550\times10^{-9}/0.10=\SI{6.7e-6}{rad}$. One second of arc is
+$\pi/(180\times3600)=\SI{4.85e-6}{rad}$, so this is $1.4''$. The pair at $2.0''$ is wider than the limit, so it is
+resolved, though not by much.
+
+(b) $\Delta\theta_R=1.22\times550\times10^{-9}/2.4=\SI{2.8e-7}{rad}=0.058''$, twenty-four times finer. On the
+ground, a large telescope never reaches its diffraction limit in visible light: turbulence in the air blurs star
+images to about $1''$, which is one reason to put a telescope in space. The Rayleigh limit assumes a perfect
+lens in a perfect medium; real instruments can only approach it.
+\end{exbox}
+
+\subsection*{The eye}
+\addcontentsline{toc}{subsection}{The eye}
+
+The eye is an optical instrument too (Section~\ref{sec:eye}), and its aperture is the pupil, about
+\SI{2}{mm} across in bright light and up to about \SI{8}{mm} in the dark.
+
+\begin{exbox}{How far away can you tell two headlights apart?}\label{ex:diff-eye}
+Take the pupil to be \SI{3.0}{mm} across and $\lambda=\SI{550}{nm}$. Find the eye's diffraction limit, the farthest
+distance at which the two headlights of a car, \SI{1.4}{m} apart, can be seen as two, and the smallest separation
+it can resolve at the near point, \SI{25}{cm} away.
+
+$\Delta\theta_R=1.22\times550\times10^{-9}/3.0\times10^{-3}=\SI{2.2e-4}{rad}$, about $0.8$ minute of arc. The
+headlights subtend $1.4/L$ at a distance $L$; this equals $\Delta\theta_R$ when $L=1.4/2.24\times10^{-4}=\SI{6.3}{km}$.
+At \SI{25}{cm} the eye can resolve $0.25\times2.24\times10^{-4}\,\si{m}=\SI{0.056}{mm}$. Measured human acuity is
+about $1$ minute of arc, close to this limit: the spacing of the light-sensitive cones in the retina is matched to
+the blur that diffraction at the pupil makes, so a finer retina would be wasted. (On a real night road the
+headlights glare and the air shimmers, so the practical distance is smaller.)
+\end{exbox}
+
+\subsection*{Why radio telescopes are huge}
+\addcontentsline{toc}{subsection}{Why radio telescopes are huge}
+
+The limit depends on $\lambda/a$, not on $a$ alone. Radio astronomers study waves thousands to millions of times
+longer than light, such as the \SI{21}{cm} radiation of cold hydrogen gas between the stars. To match even the
+eye's $1'$ (\SI{2.9e-4}{rad}) at \SI{21}{cm} needs $a=1.22\times0.21/2.9\times10^{-4}\approx\SI{880}{m}$. The
+largest single dishes, about \SI{300}{m} to \SI{500}{m} across, are built into natural valleys, and still resolve
+only a few minutes of arc at this wavelength: $1.22\times0.21/300=\SI{8.5e-4}{rad}$, about $3'$, for a
+\SI{300}{m} dish.
+
+\begin{remarkbox}{Telescopes as wide as the Earth}
+Radio astronomers beat the size of a single dish by combining the signals of dishes far apart, recorded with
+precise clocks, so that the pair behaves, for resolution, like one aperture as wide as their separation. With
+dishes on different continents, $a$ is about $10^{7}$\,m, and even at \SI{21}{cm} the limit becomes
+$1.22\times0.21/10^{7}\approx\SI{2.6e-8}{rad}$, a few thousandths of a second of arc. In 2019 a network of this kind,
+working at a wavelength near \SI{1.3}{mm}, made the first image of the shadow of a black hole.
+\end{remarkbox}
+
+\subsection*{Microscopes}
+\addcontentsline{toc}{subsection}{Microscopes}
+
+A microscope looks at objects close to its objective, so what matters is not the smallest angle between two
+points but the smallest distance $d_{\min}$ between them. Figure~\ref{fig:diff-microscope} shows the light from an
+object point accepted by the objective: a cone of half-angle $\theta_0$, in a medium of refractive index $n$ between
+the object and the lens.
+
+\begin{derivbox}{The limit of resolution of a microscope (plausibility argument)}
+The objective, of diameter $a$, is at a distance $u$ from the object, roughly its focal length. Seen from the
+objective, two object points a distance $d$ apart are separated by the angle $d/u$. Inside the medium the
+wavelength is $\lambda/n$ (Section~\ref{sec:refraction-laws}), so by the Rayleigh criterion the points are just resolved when
+\[
+\frac{d}{u}=1.22\,\frac{\lambda/n}{a}.
+\]
+The half-angle of the cone satisfies $\tan\theta_0=(a/2)/u$. Approximating $\tan\theta_0$ by $\sin\theta_0$ gives
+$a/u\approx2\sin\theta_0$, and
+\[
+d_{\min}=\frac{1.22\,\lambda}{2n\sin\theta_0}.
+\]
+The approximation is rough for the wide cones of real objectives, where $\theta_0$ reaches $70^\circ$. The form of
+the result nevertheless survives: the full wave theory of image formation, due to Ernst Abbe, also gives
+$d_{\min}\propto\lambda/(n\sin\theta_0)$. The numerical factor depends on how the object is lit, between $0.5$
+(Abbe's value) and the $1.22/2=0.61$ found here, which is the one usually quoted; that theory is stated here
+without proof.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_microscope}
+\figcaption{fig:diff-microscope}{A microscope objective collects light from an object point within a cone of
+half-angle $\theta_0$; a drop of oil of refractive index $n$ fills the gap. The wider the cone and the higher $n$,
+the smaller the separation $d_{\min}$ of two points that can still be told apart.}
+\end{figure}
+
+\begin{keybox}{Limit of resolution of a microscope}
+\[
+d_{\min}=\frac{1.22\,\lambda}{2n\sin\theta_0},\qquad\text{resolving power}=\frac{1}{d_{\min}}=\frac{2n\sin\theta_0}{1.22\,\lambda}.
+\]
+The product $n\sin\theta_0$ is the \emph{numerical aperture} of the objective, engraved on its barrel.
+\end{keybox}
+
+\begin{exbox}{An oil-immersion objective}\label{ex:diff-microscope}
+An objective accepts a cone of half-angle $70^\circ$ and is used with immersion oil of refractive index $1.52$.
+Find its numerical aperture and its limit of resolution at \SI{550}{nm}. What would the limit be in air?
+
+$n\sin\theta_0=1.52\times\sin70^\circ=1.43$, and
+$d_{\min}=1.22\times550\,\si{nm}/(2\times1.43)=\SI{235}{nm}$. In air ($n=1$) the numerical aperture would be
+$0.94$ and $d_{\min}=\SI{357}{nm}$. No light microscope can do much better than about \SI{0.2}{\micro m}, about
+a thousand times the size of an atom: objects such as viruses, about \SI{0.1}{\micro m} across, cannot be resolved
+with visible light. Using ultraviolet helps a little; the real escape is to use electrons, whose wavelength can be
+thousands of times shorter (\chref{ch:dualnature}).
+\end{exbox}
+
+\begin{trapbox}{Resolution is not magnification}
+Magnification makes an image bigger; resolution decides how much detail is in it. A telescope's resolving power
+depends on its objective's diameter and the wavelength, not on its focal lengths or eyepiece; a microscope's
+depends on the numerical aperture and the wavelength. Note also the direction of the wavelength dependence: a
+\emph{shorter} wavelength resolves \emph{better}, so blue light gives finer detail than red.
+\end{trapbox}
+
+\section{The Limits of Ray Optics}\label{sec:ray-optics-limit}
+
+Part~A drew light as rays: straight lines that bend only at mirrors and lenses. This chapter has shown that a
+beam passing through an opening of width $a$ spreads through an angle of about $\lambda/a$. When can the spreading
+be ignored, so that ray optics is safe, and when does it take over?
+
+\begin{derivbox}{The Fresnel distance}
+A beam of width $a$ leaves an aperture (Figure~\ref{fig:diff-fresnel}). Ray optics says it keeps the width $a$.
+Diffraction spreads it through an angle of about $\lambda/a$ (the angular half-width of the central maximum), so
+after a distance $z$ the beam has widened by roughly
+\[
+\text{spread}\approx z\,\frac{\lambda}{a}.
+\]
+This spread is small compared with the beam's own width $a$ as long as $z\lambda/a\ll a$, that is for
+$z\ll a^2/\lambda$. The two become equal at the \emph{Fresnel distance}
+\[
+z_F=\frac{a^2}{\lambda}.
+\]
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_fresnel}
+\figcaption{fig:diff-fresnel}{A beam leaving an aperture of width $a$ (the spreading angle exaggerated). Up to
+about the Fresnel distance $z_F=a^2/\lambda$ the beam keeps roughly the width that ray optics predicts (grey
+dashed lines); far beyond it, diffraction dominates and the beam fans out at an angle of order $\lambda/a$.}
+\end{figure}
+
+\begin{keybox}{Validity of ray optics}
+For an aperture or obstacle of size $a$, ray optics is a good approximation at distances $z\ll z_F=a^2/\lambda$.
+Beyond $z_F$, diffraction dominates and the beam spreads at an angle of order $\lambda/a$.
+\end{keybox}
+
+The factor in $z_F$ is not to be taken seriously; the criterion is an order of magnitude, saying where one
+picture hands over to the other. Its value lies in how fast it grows: $z_F$ goes as $a^2$, so modest increases in
+the aperture push the diffraction region far away.
+
+\begin{exbox}{When can a beam be treated as rays?}\label{ex:diff-fresnel}
+Find the Fresnel distance for light of wavelength \SI{500}{nm} passing through (a) an aperture \SI{3.0}{mm}
+across, (b) a pinhole \SI{0.50}{mm} across, (c) a lens \SI{5.0}{cm} across.
+
+(a) $z_F=(3.0\times10^{-3})^2/500\times10^{-9}=\SI{18}{m}$. Across a laboratory bench a few millimetres of beam
+behaves like a bundle of rays. (b) $z_F=(0.50\times10^{-3})^2/500\times10^{-9}=\SI{0.50}{m}$: diffraction already
+matters at a metre. (c) $z_F=(0.050)^2/500\times10^{-9}=\SI{5.0}{km}$. For everyday lenses and mirrors, a few
+centimetres across, the Fresnel distance is kilometres, which is why the ray optics of Part~A works so well for
+them; it fails only near the sharp focus of a lens, where the beam narrows to a few wavelengths, and there the
+Airy disc of Section~\ref{sec:resolving-power} appears instead of a point.
+\end{exbox}
+
+\inwords{Ray optics is the short-wavelength limit of wave optics. As $\lambda/a\to0$ the Fresnel distance becomes
+infinite and diffraction vanishes everywhere. Light behaves as rays because its wavelength is tiny compared
+with the things it meets; it behaves as a wave when it meets something small, or travels far.}
+
+\section{Polarisation}\label{sec:polarisation}
+
+Everything so far would apply equally to sound: diffraction and interference happen to any wave. Light has a
+property that sound in air does not. \chref{ch:emwaves} (Section~\ref{sec:em-wave}) showed that an
+electromagnetic wave is \emph{transverse}: its electric field $\vE$ oscillates at right angles to the direction of
+travel. At right angles leaves a choice of directions, up and down, side to side or anything between, and the
+direction actually taken is a new property of the wave.
+
+\subsection*{Transverse waves can be polarised}
+\addcontentsline{toc}{subsection}{Transverse waves can be polarised}
+
+A rope shaken up and down carries a transverse wave that vibrates in a vertical plane. Pass the rope through a
+board with a vertical slot (Figure~\ref{fig:diff-string-slit}) and the wave goes through; pass it through a
+horizontal slot and the wave is stopped. A longitudinal wave, such as sound, vibrates along its direction of
+travel, and any slot it passes through treats all such waves alike. So a wave that can be filtered by
+orientation must be transverse: this test, made with light and crystals, convinced Thomas Young and Fresnel, around
+1820, that light is a transverse wave, half a century before Maxwell explained why.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_string_slit}
+\figcaption{fig:diff-string-slit}{A transverse wave on a rope, vibrating up and down, passes a vertical slot but
+is stopped by a horizontal one. Only a transverse wave has a direction of vibration that a slot can select; a
+longitudinal wave would pass both slots alike.}
+\end{figure}
+
+\begin{defbox}{Polarisation}
+A light wave is \emph{linearly polarised} (or plane polarised) when its electric field oscillates along one fixed
+direction perpendicular to the direction of travel. That direction is the \emph{direction of polarisation}; the
+plane containing it and the direction of travel is the \emph{plane of vibration}. Light whose field direction
+changes rapidly and at random, with no direction favoured, is \emph{unpolarised}; light with one direction
+favoured but not exclusive is \emph{partly polarised}.
+\end{defbox}
+
+Why is ordinary light unpolarised? A lamp or the Sun contains vast numbers of atoms, each emitting short bursts
+of light, about \SI{e-8}{s} long, with its own direction of $\vE$. The light reaching the eye is the sum of all
+these, and its direction of polarisation changes at random far faster than any detector can follow. On average
+every direction perpendicular to the beam is equally represented. Figure~\ref{fig:diff-pol-states} shows the
+pictures used for each kind of light, and the side-view notation used in the rest of the chapter: short double
+arrows for $\vE$ in the plane of the page, dots for $\vE$ perpendicular to it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_pol_states}
+\figcaption{fig:diff-pol-states}{Polarisation seen head on (the light coming out of the page) and from the side.
+(a) Unpolarised: all field directions equally, changing at random. (b) Linearly polarised: one direction. (c)
+Partly polarised: one direction favoured. (d) Side views: double arrows mark $\vE$ in the page, dots $\vE$
+perpendicular to it; unpolarised light carries both equally.}
+\end{figure}
+
+Any field direction can be resolved into two perpendicular components, so unpolarised light can always be
+described as two equal, independent, perpendicular linearly polarised parts, each with half the intensity. This
+is what the side views of Figure~\ref{fig:diff-pol-states}(d) show, and it is what makes the calculations below
+simple. It also settles a point left open in Section~\ref{sec:intf-superposition}: two beams polarised at right
+angles do not interfere. Their fields add as perpendicular vectors, so the intensity, proportional to
+$E_x^2+E_y^2$, has no cross term whatever their phase difference.
+
+\subsection*{Polaroids}
+\addcontentsline{toc}{subsection}{Polaroids}
+
+A \emph{polaroid} is a plastic sheet that transmits light polarised along one direction, its \emph{transmission
+axis}, and absorbs light polarised at right angles to it. The common kind, developed by Edwin Land from the late 1920s, is
+made of long-chain polymer molecules stretched so that they all lie parallel, and treated with iodine so that
+electrons can move freely along the chains but not across them. The component of $\vE$ along the chains drives
+these electrons, which absorb its energy; the component across the chains cannot drive them and passes. The
+transmission axis is therefore \emph{perpendicular} to the chains.
+
+\begin{trapbox}{The picket-fence picture points the wrong way}
+The rope and slot suggest that light passes along the ``slots'' of a polaroid, parallel to its molecules. It is
+the opposite: the molecules (or, for microwaves, a grid of parallel metal wires) absorb the field component
+\emph{along} them, because charges can move that way, and pass the component across them. A wire-grid polariser
+transmits microwaves polarised perpendicular to its wires.
+\end{trapbox}
+
+\begin{derivbox}{Unpolarised light through one polaroid}
+Unpolarised light of intensity $\Inten_{\text{in}}$ meets a polaroid. At any instant its field makes some angle
+$\psi$ with the transmission axis, and only the component $E\cos\psi$ along the axis passes; the transmitted
+intensity is proportional to its square, $E^2\cos^2\psi$. For unpolarised light $\psi$ takes all values equally
+often, and the average of $\cos^2\psi$ over all angles is $\tfrac12$ (\chref{ch:toolkit},
+Section~\ref{sec:f-average}). Hence the transmitted intensity is $\tfrac12\Inten_{\text{in}}$, whatever the
+orientation of the sheet. Equivalently, of the two equal perpendicular parts of the unpolarised light, the sheet
+passes the one along its axis and absorbs the other.
+\end{derivbox}
+
+\subsection*{Malus's law}
+\addcontentsline{toc}{subsection}{Malus's law}
+
+The light that leaves a polaroid is linearly polarised along its transmission axis. Send it into a second
+polaroid, the \emph{analyser}, whose axis makes an angle $\psi$ with the first (Figure~\ref{fig:diff-malus}).
+(This angle is often written $\theta$; in this chapter $\theta$ is the angle of diffraction, so the angle between
+polariser axes is called $\psi$.)
+
+\begin{derivbox}{Malus's law}
+Let the light arriving at the analyser have field amplitude $E_0$, along the first sheet's axis, and intensity
+$\Inten_{\text{in}}$. Resolve $E_0$ along and across the analyser's axis: the components are $E_0\cos\psi$ and
+$E_0\sin\psi$. The analyser passes the first and absorbs the second. Since intensity is proportional to the square
+of the amplitude,
+\[
+\frac{\Inten}{\Inten_{\text{in}}}=\frac{(E_0\cos\psi)^2}{E_0^2}=\cos^2\psi .
+\]
+Energy is conserved: the fraction $\sin^2\psi$ is absorbed in the sheet, and $\cos^2\psi+\sin^2\psi=1$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_malus}
+\figcaption{fig:diff-malus}{Malus's law. (a) Polarised light of amplitude $E_0$ meets an analyser whose axis is at
+$\psi$ to it; only the component $E_0\cos\psi$ passes. (b) The transmitted intensity $\Inten_{\text{in}}\cos^2\psi$:
+full when the axes are parallel, zero when they are crossed, and averaging one half over all angles, which is
+why unpolarised light loses half its intensity in one sheet.}
+\end{figure}
+
+\begin{keybox}{Polaroids and Malus's law}
+\begin{itemize}
+\item Unpolarised light of intensity $\Inten_{\text{in}}$ through an ideal polaroid: $\Inten=\tfrac12\Inten_{\text{in}}$,
+polarised along the transmission axis, whatever the sheet's orientation.
+\item Linearly polarised light through a polaroid whose axis is at $\psi$ to the polarisation:
+\[
+\Inten=\Inten_{\text{in}}\cos^2\psi .
+\]
+\end{itemize}
+\end{keybox}
+
+Rotating an analyser is the standard test for polarisation. If the transmitted light stays constant, the beam is
+unpolarised; if it falls to zero twice per turn, it is linearly polarised; if it varies between a maximum and a
+non-zero minimum, it is partly polarised. Real polaroids are not ideal: a good sheet passes about
+\SI{40}{\percent} of unpolarised light rather than \SI{50}{\percent}, and two crossed sheets leak a little, more at
+the blue and red ends of the spectrum.
+
+\begin{exbox}{An analyser at an angle}\label{ex:diff-malus}
+Unpolarised light of intensity \SI{40}{W/m^2} passes through two ideal polaroids whose axes are at $60^\circ$.
+Find the intensity after each. At what angle should the second be set to transmit \SI{15}{W/m^2}?
+
+After the first: $\tfrac12\times40=\SI{20}{W/m^2}$, polarised along its axis. After the second:
+$20\cos^260^\circ=20\times\tfrac14=\SI{5.0}{W/m^2}$. For \SI{15}{W/m^2}: $\cos^2\psi=15/20=0.75$, so $\cos\psi=0.866$
+and $\psi=30^\circ$ (or $150^\circ$: the law depends on $\cos^2\psi$, so $\psi$ and $180^\circ-\psi$ give the same
+result).
+\end{exbox}
+
+\subsection*{Three polarisers}
+\addcontentsline{toc}{subsection}{Three polarisers}
+
+Two crossed polaroids ($\psi=90^\circ$) let no light through. Now slide a third sheet between them, with its axis at
+$45^\circ$ (Figure~\ref{fig:diff-three-pol}). Light reappears.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_three_pol}
+\figcaption{fig:diff-three-pol}{Three polaroids with axes at $0^\circ$, $45^\circ$ and $90^\circ$. The first halves the
+unpolarised light; each of the others is at $45^\circ$ to the polarisation arriving at it, so passes
+$\cos^245^\circ=\tfrac12$. One eighth gets through, although the outer two sheets alone, being crossed, would pass
+nothing.}
+\end{figure}
+
+\begin{exbox}{Light through crossed polaroids with a third between them}\label{ex:diff-three}
+Unpolarised light of intensity $\Inten_{\text{in}}$ meets three ideal polaroids. The first and last are crossed; the
+middle one is at $45^\circ$ to the first. Find the transmitted intensity, and explain how adding a sheet can let
+more light through.
+
+After the first sheet: $\tfrac12\Inten_{\text{in}}$, polarised at $0^\circ$. After the second, at $45^\circ$ to it:
+$\tfrac12\Inten_{\text{in}}\cos^245^\circ=\tfrac14\Inten_{\text{in}}$, now polarised at $45^\circ$. After the third, at
+$90^\circ-45^\circ=45^\circ$ to that: $\tfrac14\Inten_{\text{in}}\cos^245^\circ=\tfrac18\Inten_{\text{in}}$.
+
+A polaroid does not merely block; it re-polarises. The middle sheet absorbs part of the light but turns the
+polarisation of the rest to $45^\circ$, which has a component along the last sheet's axis. Without it, the light
+arriving at the last sheet is polarised exactly across its axis, and none passes. Challenge
+Problem~\ref{chal:diff-many} pushes the idea further: many sheets in small steps can turn the polarisation through
+$90^\circ$ while losing almost nothing.
+\end{exbox}
+
+\begin{trapbox}{Apply the half once, then Malus at every later sheet}
+The factor $\tfrac12$ applies only where unpolarised light meets its first polaroid. Every sheet after that receives
+polarised light and passes $\cos^2\psi$, with $\psi$ measured from the axis of the \emph{previous} sheet, not the first.
+And $\cos^2\psi$, not $\cos\psi$: the amplitude goes as $\cos\psi$, the intensity as its square.
+\end{trapbox}
+
+\section{Polarisation by Reflection: Brewster's Law}\label{sec:brewster}
+
+Light reflected from a window, a wet road or the surface of a lake is partly polarised, and at one angle of
+incidence it is completely polarised. Photographers and anglers know this: turning a polarising filter makes the
+glare from water vanish. Why should reflection select a direction of vibration?
+
+\subsection*{The electrons that do the reflecting}
+\addcontentsline{toc}{subsection}{The electrons that do the reflecting}
+
+Light entering glass sets the electrons of its atoms oscillating along the direction of $\vE$ in the glass, that
+is, perpendicular to the refracted ray. These oscillating electrons are tiny dipole antennas. They re-radiate,
+and their radiation makes up both the refracted wave and the reflected one. \chref{ch:emwaves}
+(Section~\ref{sec:em-production}) showed that an oscillating dipole radiates most strongly at right angles to its
+axis and not at all along it, and stated without derivation that the intensity is proportional to the square of
+the sine of the angle from the axis; that result is quoted here.
+
+Split the incident light into two parts (Figure~\ref{fig:diff-brewster}): one with $\vE$ perpendicular to the plane
+of incidence (dots), and one with $\vE$ in that plane (double arrows). For the first, the electrons oscillate
+perpendicular to the page, and they radiate freely into the reflected direction, which lies in the page. For the
+second, the electrons oscillate in the page, perpendicular to the refracted ray. If the reflected ray happens to
+point along that direction of oscillation, the dipoles cannot radiate into it at all
+(Figure~\ref{fig:diff-brewster-dipole}), and the reflected light contains no in-plane part. The reflected and
+refracted rays are then at right angles.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_brewster}
+\figcaption{fig:diff-brewster}{Unpolarised light incident at Brewster's angle $i_B$ on glass. The reflected and
+refracted rays are at right angles. The reflected light is completely polarised perpendicular to the plane of
+incidence (dots only); the refracted light keeps all the in-plane part and most of the perpendicular part, so it
+is only partly polarised.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_brewster_dipole}
+\figcaption{fig:diff-brewster-dipole}{Why the in-plane part is not reflected. The refracted wave drives the
+glass's electrons to oscillate across the refracted ray (double arrow), and they radiate in the $\sin^2$ pattern of
+a dipole (lobes). At Brewster's angle the reflected direction is parallel to the dipole axis (dashed), where the
+radiation is zero.}
+\end{figure}
+
+\begin{derivbox}{Brewster's law}
+Let light in air (refractive index $1$) meet a medium of refractive index $n$ at angle of incidence $i$, refracting
+at angle $r$. The reflected ray makes the angle $i$ with the normal (Section~\ref{sec:reflection-laws}), so the angle between
+the reflected and refracted rays is $180^\circ-i-r$. These are at right angles when
+\[
+i+r=90^\circ,\qquad\text{so}\qquad r=90^\circ-i .
+\]
+Snell's law (Section~\ref{sec:refraction-laws}) gives $\sin i=n\sin r=n\sin(90^\circ-i)=n\cos i$. The angle of incidence at
+which this happens, $i_B$, therefore satisfies
+\[
+\tan i_B=n .
+\]
+For light going from a medium of index $n_1$ into one of index $n_2$, the same steps give $\tan i_B=n_2/n_1$.
+\end{derivbox}
+
+\begin{keybox}{Brewster's law}
+When unpolarised light is incident on a transparent medium of refractive index $n$ at the angle $i_B$ given by
+\[
+\tan i_B=n,
+\]
+the reflected light is completely polarised, with $\vE$ perpendicular to the plane of incidence (parallel to the
+surface), and the reflected and refracted rays are perpendicular. The refracted light is partly polarised.
+\end{keybox}
+
+\begin{exbox}{Brewster's angle for glass and for water}\label{ex:diff-brewster}
+Find Brewster's angle and the corresponding angle of refraction for glass ($n=1.50$) and water ($n=1.33$). At what
+elevation of the Sun is the light reflected from a calm lake completely polarised?
+
+Glass: $i_B=\tan^{-1}1.50=56.3^\circ$, and $r=90^\circ-56.3^\circ=33.7^\circ$. Check with Snell's law:
+$\sin56.3^\circ/\sin33.7^\circ=0.832/0.555=1.50$. Water: $i_B=\tan^{-1}1.33=53.1^\circ$, $r=36.9^\circ$. The angle of
+incidence is measured from the vertical, so the Sun must be $90^\circ-53.1^\circ=36.9^\circ$ above the horizon. Late
+morning and mid-afternoon glare from water is strongly polarised, with $\vE$ horizontal.
+\end{exbox}
+
+\begin{trapbox}{Completely polarised does not mean completely reflected}
+At Brewster's angle the reflected light is fully polarised, but there is not much of it: for glass only about
+\SI{15}{\percent} of the perpendicular part is reflected, and the rest is refracted. So the transmitted beam is only
+slightly polarised. A pile of a dozen glass plates, each reflecting away a little more of the perpendicular part,
+is one way to make a strongly polarised transmitted beam. Two further limits: away from $i_B$ the reflected light is
+only partly polarised, and the law holds for transparent insulators such as glass and water, not for metals, which
+reflect both polarisations strongly.
+\end{trapbox}
+
+\section{Polarisation by Scattering}\label{sec:pol-scattering}
+
+Look at a clear blue sky through a polaroid, at right angles to the direction of the Sun, and rotate it: the sky
+darkens and brightens. Skylight is sunlight scattered by the molecules of the air, and scattered light is
+polarised. Section~\ref{sec:scattering} explained why the scattering favours blue; here the question is its
+polarisation, and the dipole picture of the last section answers it too.
+
+Unpolarised sunlight travelling horizontally sets the electrons of an air molecule oscillating in the plane
+perpendicular to its direction of travel: up and down, and out of the page in Figure~\ref{fig:diff-sky}. An
+observer looking at that molecule from directly below, at $90^\circ$ to the sunlight, receives nothing from the
+up-and-down oscillation, which points straight at the observer and so cannot radiate towards them; only the
+out-of-page oscillation sends light. The light scattered at $90^\circ$ is therefore linearly polarised, perpendicular
+to the plane containing the Sun, the molecule and the observer. Light scattered forward, or nearly so, receives both
+oscillations and stays unpolarised; in between, it is partly polarised.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_sky}
+\figcaption{fig:diff-sky}{Polarisation by scattering. Unpolarised sunlight drives a molecule's electrons up and
+down and perpendicular to the page. Seen from below, at $90^\circ$ to the sunlight, the up-and-down oscillation sends
+nothing (a dipole does not radiate along its axis), so the scattered light is polarised perpendicular to the page.
+Forward-scattered light keeps both parts.}
+\end{figure}
+
+In the real sky the polarisation at $90^\circ$ from the Sun reaches about \SI{70}{\percent}, not \SI{100}{\percent},
+because some light is scattered more than once and some is scattered by dust and droplets, which do not behave as
+simple dipoles; this is the limit of the model. Honeybees see the polarisation of the sky and use its pattern to
+navigate when the Sun itself is hidden.
+
+\section{Uses of Polarised Light}\label{sec:pol-uses}
+
+The ideas of the last three sections are at work in several everyday technologies.
+
+\paragraph{Polarising sunglasses.} Glare from roads, water and car bonnets is light reflected from horizontal
+surfaces near Brewster's angle, so it is largely polarised with $\vE$ horizontal. Sunglasses made of polaroid with
+the transmission axis vertical absorb it, while passing half of the unpolarised light from everything else. Tilt your
+head through $90^\circ$ while wearing them and the glare returns.
+
+\paragraph{Liquid-crystal displays.} Each pixel of an LCD (Figure~\ref{fig:diff-lcd}) is a thin layer of liquid
+crystal between two crossed polaroids. The rod-shaped molecules are made to twist through $90^\circ$ from one face of
+the cell to the other, and the plane of polarisation of light passing through follows the twist, so light polarised by
+the back sheet emerges turned through $90^\circ$ and passes the front sheet: the pixel is bright. A voltage across the
+cell lines the molecules up along the field, the twist disappears, the polarisation is no longer turned, and the
+crossed front sheet blocks the light: the pixel is dark. Intermediate voltages give intermediate brightness, and colour
+filters over neighbouring pixels make a colour screen. This is why an LCD screen viewed through polarising sunglasses
+can go black at some angles of the head: its light is polarised.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{diff_lcd}
+\figcaption{fig:diff-lcd}{One pixel of a twisted-nematic liquid-crystal display between crossed polaroids. (a) With
+no voltage the molecules (plum) twist through $90^\circ$, the polarisation follows them, and light passes the front
+sheet. (b) A voltage lines the molecules up along the beam; the polarisation is not turned, and the crossed front
+sheet blocks the light.}
+\end{figure}
+
+\paragraph{Three-dimensional films.} The two eyes see a scene from slightly different positions, and the brain fuses
+the two views into depth. A 3D projector shows the left-eye and right-eye pictures on the same screen with different
+polarisations, and the viewer's glasses carry two different polaroids, so each eye receives only its own picture. Early
+systems used linear polarisation at $\pm45^\circ$, which failed when a viewer tilted the head; most modern cinemas use
+circular polarisation instead, in which $\vE$ rotates as the wave travels.
+
+\scopebox{Circular polarisation, and the double refraction of crystals such as calcite that split an unpolarised
+beam into two beams polarised at right angles, are not named in the JEE or NEET syllabi. They are mentioned here only
+so that the uses above are described honestly.}
+
+\paragraph{Seeing stress.} Clear plastics under stress change the polarisation of light passing through them by an
+amount that depends on the stress. Placed between crossed polaroids, a stressed plastic model of a bridge or a gear
+shows coloured bands that crowd together where the stress is greatest, a method engineers call photoelasticity. The
+same effect makes patterns visible in a car's rear window when viewed through polarising sunglasses.
+
+\section{Summary}\label{sec:summary-diffraction}
+
+A wave passing an opening of width $a$ spreads through an angle of about $\lambda/a$. For light this angle is tiny in
+everyday life, which is why ray optics works, but it shapes the pattern from a fine slit and limits the sharpness of
+every optical instrument. Light is a transverse wave, so it can be polarised: polaroids select a direction of
+vibration, and reflection and scattering partly or wholly polarise light.
+
+\begin{itemize}
+\item Single slit (Fraunhofer): path difference across the slit $a\sin\theta$. Minima at $a\sin\theta=m\lambda$,
+$m=\pm1,\pm2,\ldots$ (pairing zones). Central maximum angular width $2\lambda/a$, linear width $2\lambda D/a$; other bands
+half as wide.
+\item Intensity (phasor sum): $\Inten=\Inten_0(\sin\alpha/\alpha)^2$, $\alpha=\pi a\sin\theta/\lambda$. Secondary maxima at
+$\tan\alpha=\alpha$, that is $a\sin\theta/\lambda=1.43$, $2.46$, \ldots, with $\Inten/\Inten_0=0.047$, $0.017$; the rule
+$a\sin\theta\approx(m+\tfrac12)\lambda$ is approximate.
+\item Double slit with slits of width $a$: $\Inten=4\Inten_1(\sin\alpha/\alpha)^2\cos^2(\pi d\sin\theta/\lambda)$; fringes of width
+$\lambda D/d$ inside the envelope; missing orders where $d\sin\theta=m\lambda$ and $a\sin\theta=m'\lambda$ coincide;
+$2(d/a)-1$ fringes in the central envelope.
+\item Circular aperture: first dark ring at $\sin\theta=1.22\lambda/a$ (stated). Rayleigh criterion: just resolved when one
+maximum falls on the other's first minimum. Telescope: $\Delta\theta_R=1.22\lambda/a$; microscope:
+$d_{\min}=1.22\lambda/(2n\sin\theta_0)$; resolving power is the reciprocal.
+\item Fresnel distance $z_F=a^2/\lambda$: ray optics holds for $z\ll z_F$.
+\item Transverse waves can be polarised. An ideal polaroid passes $\tfrac12\Inten_{\text{in}}$ of unpolarised light, and
+$\Inten=\Inten_{\text{in}}\cos^2\psi$ of polarised light (Malus's law).
+\item Brewster's law $\tan i_B=n$: the reflected light is completely polarised perpendicular to the plane of incidence,
+and reflected and refracted rays are at $90^\circ$. Light scattered at $90^\circ$ is polarised.
+\item Uses: polarising sunglasses, LCD screens, 3D films, stress analysis.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-diffraction}
+
+Nine types follow, in the order of the chapter. Most reduce to the minimum condition $a\sin\theta=m\lambda$, the Rayleigh
+limit $1.22\lambda/a$, and the rule ``half at the first polaroid, then $\cos^2\psi$ at each sheet''.
+
+\archq{Width of the central maximum}
+{``Light of wavelength $\lambda$ passes through a slit of width $a$; find the width of the central bright band on a screen at
+distance $D$.''}
+{The first minima are at $y=\pm\lambda D/a$, so the central maximum is $2\lambda D/a$ wide.}
+{Giving the half-width $\lambda D/a$; using the double-slit fringe width.}
+{Light of wavelength \SI{500}{nm} falls normally on a slit \SI{0.10}{mm} wide. The width of the central maximum on a screen
+\SI{1.0}{m} away is:}
+{\SI{5.0}{mm}}{\SI{10}{mm}}{\SI{2.5}{mm}}{\SI{20}{mm}\archans{B}{$2\lambda D/a=2\times500\times10^{-9}\times1.0/1.0\times10^{-4}
+=\SI{10}{mm}$. Option (A) is the distance from the centre to the first minimum, the half-width; (C) halves it again; (D)
+doubles the width twice, as if the first minima were at $2\lambda D/a$.}}
+
+\archq{Changing the slit width}
+{``How do the width and brightness of the central maximum change if the slit is made wider or narrower?''}
+{Width $\propto1/a$. The amplitude at the centre is the sum of all the wavelets, $\propto a$, so the central intensity
+$\propto a^2$; the total power through the slit $\propto a$, consistent with a width $\propto1/a$.}
+{Thinking the peak intensity is unchanged, or that it doubles with the area of the slit.}
+{The width of a single slit is doubled, the illumination being unchanged. The central maximum becomes:}
+{half as wide, with the same peak intensity}{twice as wide, with four times the peak intensity}{twice as wide, with half
+the peak intensity}{half as wide, with four times the peak intensity\archans{D}{The width $2\lambda D/a$ halves. Twice as many
+wavelets arrive in phase at the centre, doubling the amplitude and quadrupling the intensity; twice the power is now
+packed into half the width, so the factor four is consistent. Option (A) ignores the extra light; (B) and (C) get the
+width backwards.}}
+
+\archq{A minimum of one colour on a maximum of another}
+{``The $m$th minimum of $\lambda_1$ coincides with a secondary maximum of $\lambda_2$; find $\lambda_2$.''}
+{Same angle, same slit: $m\lambda_1=(m'+\tfrac12)\lambda_2$, using the examination rule for the secondary maxima.}
+{Using $m'\lambda_2$ for the maximum (that is a minimum), or putting the half on the wrong side.}
+{In a single-slit pattern, the third minimum for light of wavelength \SI{500}{nm} coincides with the second secondary
+maximum for light of another wavelength. That wavelength is:}
+{\SI{750}{nm}}{\SI{1000}{nm}}{\SI{417}{nm}}{\SI{600}{nm}\archans{D}{$3\times500=\tfrac52\lambda$ gives $\lambda=\SI{600}{nm}$.
+Option (A) treats the maximum as the second minimum, $2\lambda$; (B) uses the first secondary maximum, $\tfrac32\lambda$;
+(C) puts the factors on the wrong wavelengths, $\lambda=\tfrac52\times500/3$.}}
+
+\archq{Fringes inside the diffraction envelope}
+{``A double slit has slits of width $a$ a distance $d$ apart; how many fringes lie in the central diffraction maximum, and
+which are missing?''}
+{The first diffraction minimum is at $a\sin\theta=\lambda$, where $d\sin\theta=(d/a)\lambda$: that order is missing, and the orders
+below it, on both sides, lie inside: $2(d/a)-1$ fringes.}
+{Counting the missing fringe; forgetting the central fringe or one side.}
+{In a double-slit experiment the slit separation is four times the slit width. The number of bright fringes inside the
+central diffraction maximum is:}
+{$7$}{$8$}{$9$}{$4$\archans{A}{The fourth order falls on the first diffraction minimum and is missing, leaving orders
+$0,\pm1,\pm2,\pm3$: seven. Option (B) is the ratio of the envelope width to the fringe width, $2d/a$; (C) counts the
+missing fourth-order fringes as present; (D) counts one side only.}}
+
+\archq{Limit of resolution of a telescope}
+{``Find the smallest angle a telescope (or the eye) can resolve.''}
+{$\Delta\theta_R=1.22\lambda/a$ with $a$ the diameter of the objective; for a linear separation at distance $L$, multiply by
+$L$.}
+{Dropping the $1.22$, or using the radius instead of the diameter.}
+{The limit of resolution of a telescope whose objective is \SI{1.0}{m} in diameter, for light of wavelength \SI{500}{nm},
+is:}
+{\SI{5.0e-7}{rad}}{\SI{6.1e-7}{rad}}{\SI{1.22e-6}{rad}}{\SI{3.05e-7}{rad}\archans{B}{$1.22\times500\times10^{-9}/1.0=\SI{6.1e-7}{rad}$.
+Option (A) is the slit formula $\lambda/a$ without the $1.22$; (C) uses the radius \SI{0.50}{m} for $a$; (D) halves the
+answer, as if $2a$ were used.}}
+
+\archq{Improving resolution}
+{``Which change lets an instrument resolve finer detail?''}
+{Resolution improves (the limit gets smaller) with a larger aperture, a shorter wavelength, and for a microscope a higher
+refractive index between object and objective. Focal lengths and magnification do not enter.}
+{Thinking that more magnification, or longer (redder) light, resolves better.}
+{The resolving power of a microscope is increased by:}
+{using red light instead of blue}{using a more powerful eyepiece}{filling the space between object and objective with
+oil}{reducing the diameter of the objective\archans{C}{Oil raises $n$ in $d_{\min}=1.22\lambda/(2n\sin\theta_0)$, reducing
+$d_{\min}$. Option (A) lengthens $\lambda$, which worsens it; (B) magnifies the blur without adding detail; (D) narrows the
+accepted cone, reducing $\sin\theta_0$.}}
+
+\archq{Fresnel distance}
+{``Up to what distance can a beam through an aperture of size $a$ be treated by ray optics?''}
+{$z_F=a^2/\lambda$; ray optics for $z\ll z_F$.}
+{Writing $a/\lambda$ or $\lambda/a^2$; mixing millimetres and metres.}
+{The Fresnel distance for light of wavelength \SI{500}{nm} passing through an aperture \SI{2.0}{mm} wide is:}
+{\SI{4.0}{m}}{\SI{16}{m}}{$4.0\times10^{3}$}{\SI{8.0}{m}\archans{D}{$(2.0\times10^{-3})^2/500\times10^{-9}=\SI{8.0}{m}$.
+Option (A) halves it, as if the spread had to match only half the beam's width; (B) doubles it, as if the spread on both
+sides had to add up to $a$ separately; (C) is $a/\lambda$, a pure number and not a distance at all.}}
+
+\archq{Several polaroids}
+{``Unpolarised light passes through a series of polaroids at given angles; find the intensity.''}
+{Halve at the first sheet; then multiply by $\cos^2$ of the angle between each sheet and the one before.}
+{Applying $\cos^2$ to the first sheet, measuring every angle from the first sheet, or using $\cos$ instead of $\cos^2$.}
+{Unpolarised light of intensity $\Inten_{\text{in}}$ passes through three ideal polaroids. The first and third are crossed, and
+the second makes $30^\circ$ with the first. The transmitted intensity is:}
+{$\Inten_{\text{in}}/8$}{$3\Inten_{\text{in}}/32$}{$3\Inten_{\text{in}}/8$}{zero\archans{B}{$\tfrac12\Inten_{\text{in}}\times
+\cos^230^\circ\times\cos^260^\circ=\tfrac12\times\tfrac34\times\tfrac14=\tfrac{3}{32}\Inten_{\text{in}}$. Option (A) is the answer for
+$45^\circ$; (C) omits the last sheet's factor $\cos^260^\circ$; (D) forgets that the middle sheet re-polarises the light,
+treating the outer sheets as directly crossed.}}
+
+\archq{Brewster's angle}
+{``Reflected light is completely polarised; find the refractive index, the angle of incidence or the angle of
+refraction.''}
+{$\tan i_B=n$, and $i_B+r=90^\circ$.}
+{Using $\sin i_B=n$ or $\sin i_B=1/n$ (the critical angle), or taking $r=i_B$.}
+{Light reflected from the surface of a glass of refractive index $\sqrt3$ is completely polarised. The angle of refraction
+is:}
+{$30^\circ$}{$60^\circ$}{$45^\circ$}{$35.3^\circ$\archans{A}{$\tan i_B=\sqrt3$ gives $i_B=60^\circ$, and $r=90^\circ-60^\circ=30^\circ$.
+Option (B) is the angle of incidence; (C) assumes $45^\circ$ for any glass; (D) is $\sin^{-1}(1/\sqrt3)$, the critical angle,
+which belongs to total internal reflection.}}
+
+\archq{Which waves can be polarised?}
+{``Which of these waves cannot be polarised?''}
+{Only transverse waves can be polarised. All electromagnetic waves are transverse; sound in a fluid is longitudinal.}
+{Thinking that radio waves or X-rays, being invisible, behave differently from light.}
+{Which of the following cannot be polarised?}
+{radio waves}{X-rays}{sound waves in air}{ultraviolet light\archans{C}{Sound in air is a longitudinal pressure wave; its
+vibration is along its direction of travel, so there is no transverse direction to select. Options (A), (B) and (D) are
+electromagnetic waves, all transverse, and all can be polarised (radio antennas and X-ray scattering polarise them).}}
+
+\section{Practice Problems}\label{sec:practice-diffraction}
+
+The problems follow the order of the chapter. Treat polaroids as ideal unless told otherwise.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:diff-first} Light of wavelength \SI{550}{nm} falls normally on a slit \SI{0.25}{mm} wide. Find the distance
+of the first minimum from the centre, and the width of the central maximum, on a screen \SI{1.5}{m} away.
+\item\label{pp:diff-width} The central maximum of a single-slit pattern is \SI{5.0}{mm} wide on a screen \SI{2.0}{m} away,
+for light of wavelength \SI{500}{nm}. Find the width of the slit.
+\item\label{pp:diff-third} Find the angular position of the third minimum for a slit \SI{0.050}{mm} wide lit with light of
+wavelength \SI{600}{nm}.
+\item\label{pp:diff-coincide} In a single-slit pattern, the third minimum for one wavelength falls at the same place as the
+second minimum for light of wavelength \SI{600}{nm}. Find the first wavelength.
+\item\label{pp:diff-water} A single-slit apparatus gives a central maximum \SI{6.0}{mm} wide in air. The whole apparatus is
+immersed in water ($n=1.33$). Find the new width.
+\item\label{pp:diff-exact} For the slit of Example~\ref{ex:diff-slit-screen} (\SI{0.20}{mm}, \SI{600}{nm}, \SI{2.0}{m}), find
+the intensity, as a fraction of the central intensity, at \SI{2.0}{mm} from the centre.
+\item\label{pp:diff-orders} Two slits \SI{0.15}{mm} wide have their centres \SI{0.45}{mm} apart. How many bright fringes lie
+within the central diffraction maximum, and which orders are missing?
+\item\label{pp:diff-ratio} In a double-slit pattern the fringe width is \SI{0.60}{mm} and the central diffraction maximum is
+\SI{4.8}{mm} wide. Find the ratio $d/a$ of slit separation to slit width.
+\item\label{pp:diff-yerkes} The largest refracting telescope has an objective \SI{1.02}{m} across. Find its limit of resolution
+at \SI{550}{nm}, and the smallest distance between two features on the Moon (\SI{3.84e8}{m} away) that it could resolve,
+ignoring the atmosphere.
+\item\label{pp:diff-dots} The pupil of an eye is \SI{2.5}{mm} across. Taking $\lambda=\SI{500}{nm}$, find the greatest
+distance at which two dots \SI{1.0}{mm} apart can be seen as separate.
+\item\label{pp:diff-micro} A dry objective has a numerical aperture of $0.95$. Find its limit of resolution at
+\SI{500}{nm}. Repeat for an oil-immersion objective of numerical aperture $1.40$.
+\item\label{pp:diff-fresnel} Find the Fresnel distance for light of wavelength \SI{600}{nm} through apertures \SI{1.0}{mm}
+and \SI{1.0}{cm} across. What does the comparison show?
+\item\label{pp:diff-analyser} Polarised light falls on an analyser, which transmits a quarter of it. Find the angle between
+the polarisation and the analyser's axis.
+\item\label{pp:diff-three30} Unpolarised light of intensity \SI{32}{W/m^2} passes through three polaroids whose axes are at
+$0^\circ$, $30^\circ$ and $75^\circ$ to the vertical. Find the intensity after each.
+\item\label{pp:diff-partial} A partly polarised beam is viewed through a rotating analyser, and the greatest transmitted
+intensity is three times the least. What fraction of the beam's intensity is polarised?
+\item\label{pp:diff-lake} Light travelling in water ($n=1.33$) meets a flat glass plate ($n=1.50$) lying on the bottom of a
+tank. At what angle of incidence is the light reflected from the glass completely polarised, and what is the angle of
+refraction into the glass?
+\item\label{pp:diff-critical} Brewster's angle for a certain glass is $58^\circ$. Find its refractive index and its critical
+angle.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $y_1=\lambda D/a=550\times10^{-9}\times1.5/0.25\times10^{-3}=\SI{3.3}{mm}$; central maximum \SI{6.6}{mm}.
+\item $a=2\lambda D/w=2\times500\times10^{-9}\times2.0/5.0\times10^{-3}=\SI{0.40}{mm}$.
+\item $\sin\theta=3\lambda/a=3\times600\times10^{-9}/5.0\times10^{-5}=0.036$, $\theta=2.1^\circ$.
+\item $3\lambda=2\times600$, so $\lambda=\SI{400}{nm}$.
+\item The wavelength in water is $\lambda/1.33$, and the width $\propto\lambda$: $6.0/1.33=\SI{4.5}{mm}$.
+\item $\sin\theta\approx2.0\times10^{-3}/2.0=1.0\times10^{-3}$; $\alpha=\pi a\sin\theta/\lambda=\pi\times0.20\times10^{-3}\times10^{-3}/
+600\times10^{-9}=\pi/3$; $\Inten/\Inten_0=(\sin60^\circ/(\pi/3))^2=(0.866/1.047)^2=0.68$.
+\item $d/a=3$: the third order falls on the first diffraction minimum. Five fringes ($0,\pm1,\pm2$); missing orders
+$\pm3,\pm6,\ldots$
+\item Envelope $2\lambda D/a$, fringe $\lambda D/d$; their ratio $2d/a=4.8/0.60=8$, so $d/a=4$ (and seven fringes lie inside).
+\item $\Delta\theta_R=1.22\times550\times10^{-9}/1.02=\SI{6.6e-7}{rad}$ ($0.14''$); on the Moon $3.84\times10^{8}\times6.6\times10^{-7}
+\approx\SI{250}{m}$.
+\item $\Delta\theta_R=1.22\times500\times10^{-9}/2.5\times10^{-3}=\SI{2.4e-4}{rad}$; $L=1.0\times10^{-3}/2.44\times10^{-4}=\SI{4.1}{m}$.
+\item $d_{\min}=1.22\times500\,\si{nm}/(2\times0.95)=\SI{320}{nm}$; with oil, $1.22\times500/(2\times1.40)=\SI{220}{nm}$.
+\item $z_F=(10^{-3})^2/600\times10^{-9}=\SI{1.7}{m}$; $(10^{-2})^2/600\times10^{-9}=\SI{170}{m}$. Ten times the aperture gives a
+hundred times the distance: $z_F\propto a^2$.
+\item $\cos^2\psi=\tfrac14$, $\psi=60^\circ$.
+\item \SI{16}{W/m^2}; $16\cos^230^\circ=\SI{12}{W/m^2}$; $12\cos^245^\circ=\SI{6.0}{W/m^2}$ (the third sheet is $45^\circ$ from the
+second, not $75^\circ$).
+\item Write the beam as unpolarised $\Inten_u$ plus polarised $\Inten_p$. The analyser passes $\tfrac12\Inten_u+\Inten_p$ at best and
+$\tfrac12\Inten_u$ at worst; $\tfrac12\Inten_u+\Inten_p=3\times\tfrac12\Inten_u$ gives $\Inten_p=\Inten_u$, so half the intensity is polarised.
+\item $\tan i_B=n_2/n_1=1.50/1.33=1.128$, so $i_B=48.4^\circ$, and $r=90^\circ-48.4^\circ=41.6^\circ$. (From air the angle would be
+$56.3^\circ$: what counts is the relative index.)
+\item $n=\tan58^\circ=1.60$; critical angle $\sin^{-1}(1/1.60)=38.7^\circ$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-diffraction}
+
+\begin{challengebox}{Where the secondary maxima really are, and how wide the centre is}
+\label{chal:diff-halfwidth}(a) Differentiate $\Inten=\Inten_0(\sin\alpha/\alpha)^2$ with respect to $\alpha$ and show that, away from
+the zeros, the maxima satisfy $\tan\alpha=\alpha$. (b) Solve this for the first secondary maximum by iteration, starting
+from $\alpha=1.5\pi$, and find its intensity. (c) Find the angular width of the central maximum between its half-intensity
+points, in units of $\lambda/a$, and compare it with the width $2\lambda/a$ between the first minima.
+\challengeans{(a) $d\Inten/d\alpha=2\Inten_0(\sin\alpha/\alpha)(\alpha\cos\alpha-\sin\alpha)/\alpha^2$. It vanishes at the zeros
+($\sin\alpha=0$) and where $\alpha\cos\alpha=\sin\alpha$, that is $\tan\alpha=\alpha$. (b) Write the root as $\alpha=\pi+\tan^{-1}\alpha$
+(the branch through the second positive solution) and iterate: $\alpha_0=4.712$; $\alpha_1=\pi+\tan^{-1}4.712=4.503$;
+$\alpha_2=4.494$; $\alpha_3=4.4934$. So $\alpha=4.493=1.430\pi$, that is $a\sin\theta=1.430\lambda$, and
+$\Inten/\Inten_0=(\sin4.493/4.493)^2=(-0.976/4.493)^2=0.047$. (c) Half intensity needs $\sin\alpha/\alpha=1/\sqrt2=0.7071$. By
+Newton's method from $\alpha=1$: $\alpha=1.392$. Then $\sin\theta=1.392\lambda/(\pi a)=0.443\lambda/a$, and the full width at half
+maximum is $0.886\lambda/a$, a little under half the width $2\lambda/a$ between the minima. The ``width'' of a peak depends on how
+it is defined; the minima are used in this chapter because they are sharp and easy to measure.}
+\end{challengebox}
+
+\begin{challengebox}{Turning polarisation without losing light}
+\label{chal:diff-many}Linearly polarised light passes through $N$ polaroids, the first at angle $90^\circ/N$ to the light's
+polarisation and each turned a further $90^\circ/N$ from the one before, so that the last is at $90^\circ$ to the original
+polarisation. (a) Show that the transmitted fraction is $[\cos^2(90^\circ/N)]^N$, and evaluate it for $N=1$, $2$, $5$, $10$
+and $100$. (b) Using $\cos x\approx1-x^2/2$ for small $x$ (in radians), show that the fraction tends to $1$ as $N\to\infty$.
+\challengeans{(a) Each sheet receives light polarised along the previous sheet's axis and is at $90^\circ/N$ to it, so it passes
+$\cos^2(90^\circ/N)$; $N$ sheets pass the product. $N=1$: $\cos^290^\circ=0$. $N=2$: $(\cos^245^\circ)^2=0.25$. $N=5$:
+$(\cos^218^\circ)^5=0.605$. $N=10$: $(\cos^29^\circ)^{10}=0.781$. $N=100$: $(\cos^20.9^\circ)^{100}=0.976$. (b) With
+$x=\pi/(2N)$, $\cos^2x\approx1-x^2$, and $(1-x^2)^N\approx1-Nx^2=1-\pi^2/(4N)$ for large $N$, which tends to $1$: the loss falls as
+$1/N$. Turning the polarisation in many small steps wastes almost nothing, which is the principle of the twisted liquid
+crystal in Figure~\ref{fig:diff-lcd}, where the molecules turn the polarisation smoothly through $90^\circ$.}
+\end{challengebox}
+
+\begin{challengebox}{A rotating polaroid between crossed polaroids}
+\label{chal:diff-rotating}Unpolarised light of intensity $\Inten_{\text{in}}$ passes through two crossed polaroids, between
+which a third polaroid rotates at angular speed $\Omega$. Find the transmitted intensity as a function of time, its
+greatest value, its frequency of variation and its average.
+\challengeans{After the first sheet: $\tfrac12\Inten_{\text{in}}$. If the middle sheet's axis is at $\Omega t$ to the first, it passes
+$\tfrac12\Inten_{\text{in}}\cos^2\Omega t$, and the last sheet, at $90^\circ-\Omega t$ to the middle one, passes a further
+$\cos^2(90^\circ-\Omega t)=\sin^2\Omega t$. So
+\[
+\Inten=\tfrac12\Inten_{\text{in}}\cos^2\Omega t\sin^2\Omega t=\tfrac18\Inten_{\text{in}}\sin^22\Omega t=\tfrac{1}{16}\Inten_{\text{in}}(1-\cos4\Omega t).
+\]
+The greatest value is $\Inten_{\text{in}}/8$, when the middle sheet is at $45^\circ$; the intensity varies at angular frequency
+$4\Omega$, four flashes per turn; and its average is $\Inten_{\text{in}}/16$.}
+\end{challengebox}
+
+\begin{challengebox}{A laser beam to the Moon}
+\label{chal:diff-moon}A laser beam of wavelength \SI{500}{nm} leaves a telescope used as a beam expander, with a width of
+\SI{10}{cm}, and is aimed at the Moon, \SI{3.84e8}{m} away. (a) Find the Fresnel distance, and decide whether ray optics or
+diffraction describes the beam at the Moon. (b) Estimate the diameter of the spot on the Moon, treating the beam's spread as
+the Airy disc of a \SI{10}{cm} aperture. (c) Why would a narrower beam at the start give a larger spot?
+\challengeans{(a) $z_F=(0.10)^2/500\times10^{-9}=\SI{2.0e4}{m}=\SI{20}{km}$. The Moon is $2\times10^{4}$ times further, so the beam
+there is entirely in the diffraction region. (b) The angular radius of the spread is $1.22\lambda/a=1.22\times500\times10^{-9}/0.10=
+\SI{6.1e-6}{rad}$, so the spot's diameter is about $2\times6.1\times10^{-6}\times3.84\times10^{8}\approx\SI{4.7}{km}$ (in practice the
+atmosphere makes it larger). (c) The spreading angle is $\sim\lambda/a$: a narrower beam spreads faster, so beyond its own
+Fresnel distance it grows wider. To make a small spot far away, start with a wide beam. Such beams, reflected from mirrors left
+on the Moon by the Apollo astronauts, measure the Earth--Moon distance to a few centimetres.}
+\end{challengebox}
+
+\section*{Looking Back on Part B}
+\addcontentsline{toc}{section}{Looking Back on Part B}
+
+\textbf{Part B took seriously the fact that light is a wave, and found the places where ray optics is not enough.}
+\begin{itemize}
+\item \textbf{Wavefronts and interference (\chref{ch:interference}).} Huygens' principle builds each new wavefront from
+wavelets on the old one, and rederives the laws of reflection and refraction that Part~A took from experiment and from the
+principle of least time, now with the refractive index as a ratio of wave speeds; it also shows why least time works,
+since only near a path of stationary optical path do neighbouring paths deliver their waves in step. Only beams split from one source are
+coherent, and light from two coherent sources superposes, bright where the path difference is a whole number of wavelengths and dark where it is a half-integer
+number; Young's double slit makes equally spaced fringes of width $\lambda D/d$, with intensity varying as $\cos^2$ of half the
+phase difference. A reflection from a denser medium adds half a cycle (Lloyd's mirror), and with it thin films make the
+colours of soap bubbles, Newton's rings and the anti-reflection coatings of lenses. Interference moves energy from dark
+fringes to bright ones; it never destroys it.
+\item \textbf{Diffraction and polarisation (this chapter).} One opening, too, makes a pattern, because its wavelets interfere:
+dark where the slit splits into cancelling zones, $a\sin\theta=m\lambda$, with intensity $(\sin\alpha/\alpha)^2$. A real double slit
+shows interference fringes inside a diffraction envelope. Diffraction sets the sharpness of every image through the Rayleigh
+criterion, $1.22\lambda/a$, and the Fresnel distance $a^2/\lambda$ marks where ray optics hands over to wave optics. Because light
+is transverse, it can be polarised, by polaroids, by reflection at Brewster's angle and by scattering, and Malus's law
+$\cos^2\psi$ governs what a polaroid passes.
+\end{itemize}
+The two chapters use one method throughout: add the waves, keeping track of their phases. With two sources the sum is a
+$\cos^2$ pattern; with a continuum of sources it is the phasor arc of a single slit; with sources in a circle, the Airy disc.
+
+\section*{Looking Back on the Volume}
+\addcontentsline{toc}{section}{Looking Back on the Volume}
+
+\textbf{Part A treated light as rays.} Light travels in straight lines in a uniform medium, and reflection keeps the angle of
+incidence (\chref{ch:reflection}): plane mirrors form virtual images, and spherical mirrors focus rays close to the axis
+according to $1/v+1/u=1/f$, with $f=R/2$, under the Cartesian sign convention. Refraction obeys Snell's law
+(\chref{ch:refraction}), which, like the law of reflection, also follows from the principle of least time: light bends towards
+the normal on entering a slower medium, is totally internally reflected beyond the critical angle, and a thin lens forms images
+according to $1/v-1/u=1/f$, with the lens maker's formula linking $f$ to the curvature of its surfaces and lens powers adding
+in dioptres. Prisms deviate light, with a minimum deviation that measures $n$, and disperse it; scattering colours the sky, and
+refraction with reflection inside raindrops makes the rainbow; and the eye with its spectacles, the microscope and the
+telescope, refracting or reflecting, combine lenses and mirrors to show more than the unaided eye can
+(\chref{ch:instruments}).
+
+\textbf{Part B treated light as a wave.} Huygens' wavelets explain why the ray laws hold; interference and diffraction show
+where they fail (\chref{ch:interference} and this chapter). The wave picture sets the limits that ray optics cannot see: the
+finite resolution of every instrument, and the distance $a^2/\lambda$ beyond which a beam spreads. And it reveals a property
+that rays do not have at all, polarisation, the direction in which the transverse field vibrates.
+
+\medskip
+\textbf{Links to the other volumes.} The volume rests on Volume~III's waves: superposition, path difference and phase
+(\chref{ch:standing}), and the speed of a wave in a medium (\chref{ch:wavespeed}), which here becomes the refractive index
+$n=c/v$. Volume~IV supplied the nature of light: an electromagnetic wave (\chref{ch:emwaves}), transverse, travelling at
+$c=1/\sqrt{\mu_0\varepsilon_0}$ in vacuum, carrying energy with intensity proportional to the square of its amplitude, and made
+by oscillating charges, the same dipoles that reflect and scatter light and polarise it at Brewster's angle. Volume~I's
+geometry and vectors underlie the ray constructions and the resolution of fields into components.
+
+\textbf{What comes next.} Every experiment in this volume treated light as a continuous wave, and every one agreed. \chref{ch:dualnature} begins with experiments that disagree: light ejecting electrons from a metal does so in lumps of energy
+$h\nu$ (Planck's constant times the frequency; Volume~VI, where no focal length competes for the letter, writes the
+frequency $f$ again and the energy $hf$), as if it came in particles, now called photons. The wave picture of this volume does not become wrong. It tells where the
+photons are likely to arrive: in a double-slit experiment done one photon at a time, the photons land one by one at random
+points, and the interference pattern of \chref{ch:interference} builds up from them. Read the same way, Malus's law
+gives the chance that one photon passes a polaroid. And the trade-off this chapter found, that a narrower slit spreads the
+light wider, reappears there (Section~\ref{sec:uncertainty}) as a fundamental limit on how precisely position and momentum can be known together.
+
+\begin{methodbox}{Reading an optics problem}
+Across the problem types of the volume, a few habits decide a problem before any algebra.
+\begin{enumerate}
+\item \textbf{Rays or waves?} If the sizes involved are much larger than the wavelength, and distances well within the Fresnel
+distance, draw rays and use the mirror, lens and prism formulas. If a slit, a thin film, a fine detail or a long path is
+involved, add waves with their phases.
+\item \textbf{Fix the signs first.} In ray optics, apply the Cartesian convention to every distance before substituting, and
+read the sign of the answer as real or virtual, erect or inverted.
+\item \textbf{Path difference, then phase.} In wave optics, find the path difference geometrically ($d\sin\theta$, $a\sin\theta$,
+$2nt$ in a film), add any half-wavelength from reflection, and only then apply the condition for bright or dark.
+\item \textbf{Watch the factors.} The central diffraction maximum is twice as wide as the others; $1.22$ belongs to circular
+apertures only; the factor $\tfrac12$ belongs only to the first polaroid that unpolarised light meets; intensity goes as the
+square of the amplitude.
+\end{enumerate}
+\end{methodbox}
+
+\medskip
+\textbf{The volume in five sentences.} When the things light meets are large compared with its wavelength, light travels as
+rays, reflecting with equal angles and refracting by Snell's law, and mirrors and lenses form images by bending those rays to a
+focus. Combined, lenses magnify, into the eye, the microscope and the telescope, while prisms spread white light into its
+colours. Light is nevertheless a wave, and when it meets two slits, a thin film or a single fine opening, its wavelets
+interfere, making fringes whose spacing measures the wavelength. Diffraction limits the sharpness of every image to an angle
+of about $\lambda/a$ and marks where ray optics ends. And because the wave is transverse it can be polarised, which is how
+sunglasses cut glare and how every liquid-crystal screen makes its picture.

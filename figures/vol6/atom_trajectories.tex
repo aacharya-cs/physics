@@ -1,0 +1,48 @@
+% atom_trajectories: hyperbolic paths of alpha particles past a nucleus (Vol VI Ch 2, fig:atom-trajectories)
+% A repulsive inverse-square force gives a hyperbola with the nucleus at the focus on the
+% outside of the bend (Vol I, ch:kepler: conics with e > 1).  With d the head-on distance of
+% closest approach and b the impact parameter (Vol VI ch:nucleus derives both):
+%   r = p/(e cos s - 1),  p = 2b^2/d,  e = sqrt(1 + (2b/d)^2),  s from closest approach;
+%   the particle arrives along y = b and leaves at theta = 180 - 2 acos(1/e),
+%   that is tan(theta/2) = d/(2b).
+% Drawn with d = 8 mm and b/d = 0.25, 0.5, 1, 2  (theta = 126.9, 90, 53.1, 28.1 deg).
+% The b = d path (crimson) is shown with its two asymptotes, which meet at
+%   x = -b sin(theta) + b tan(theta/2) cos(theta) = -4 mm,  y = b = 8 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \def\dd{8}\def\Rmax{90}
+  \begin{scope}
+    \clip (-48,-9) rectangle (44,40);
+    % asymptotes of the b = d path
+    \draw[guide] (-48,8) -- (44,8);
+    \draw[guide] (-4,8) -- ++(53.13:45);
+    \draw[guide] (-4,8) -- ++(233.13:9);
+    \foreach \b/\c in {2/cPlum,4/cPlum,8/cCrim,16/cPlum}{
+      \pgfmathsetmacro\ee{sqrt(1+(2*\b/\dd)^2)}
+      \pgfmathsetmacro\pp{2*\b*\b/\dd}
+      \pgfmathsetmacro\tinf{acos(1/\ee)}
+      \pgfmathsetmacro\psi{180-\tinf}
+      \pgfmathsetmacro\thm{acos((1+\pp/\Rmax)/\ee)}
+      \draw[curve,\c,mid arrow=0.15]
+        plot[domain=\thm:-\thm,samples=200,variable=\s]
+        ({\pp/(\ee*cos(\s)-1)*cos(\psi+\s)},{\pp/(\ee*cos(\s)-1)*sin(\psi+\s)});
+    }
+    % head-on path (b = 0): straight in, stops at d
+    \draw[curve,cPlum,-smallhead] (-48,0) -- (-\dd,0);
+  \end{scope}
+  % nucleus
+  \pic[scale=6] at (0,0) {pos charge};
+  \draw[leader] (1.2,-0.6) -- (12,-3) node[anchor=west,inner sep=1pt,align=left] {nucleus: the focus\\of every path};
+  % deflection angle of the highlighted path
+  \draw[angle arc,cCrim] (6,8) arc[start angle=0,end angle=53.13,radius=10];
+  \node[cCrim] at ($(-4,8)+(26:13)$) {$\theta$};
+  % labels of b/d, at the left end of each incoming line
+  \foreach \b/\lab in {16/2,8/1,4/{0.5}}{
+    \node[anchor=east,inner sep=1pt] at (-48.5,\b) {$b=\lab\,d$};}
+  \node[anchor=north west] at (-46,-0.8) {$b=0$: stops at $d$ and returns};
+  \node[anchor=east,inner sep=1pt] at (-30,28) {$b=0.25\,d$};
+  \node[anchor=west] at (24,12) {asymptotes};
+  \draw[leader] (24,12) -- (19,8.4);
+  \draw[leader] (24,13) -- (17.5,36.5);
+  \draw[dim] (-24,0) -- (-24,8);
+  \node[anchor=west,cSteel,fill=white,inner sep=1pt] at (-23.5,5.2) {$b$};
+\end{tikzpicture}

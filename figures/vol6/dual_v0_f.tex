@@ -1,0 +1,28 @@
+% dual_v0_f: stopping potential against frequency for two metals (Vol VI Ch 1, fig:dual-v0-f)
+% Einstein: V0 = (h/e) f - phi0/e, with h/e = 4.14e-15 V s, so in units of 1e14 Hz the
+% slope is 0.414 V per 1e14 Hz for every metal.
+%   potassium phi0 = 2.30 eV: f0 = 5.55e14 Hz;   copper phi0 = 4.65 eV: f0 = 11.2e14 Hz.
+% Measured part solid (f > f0); extension to f = 0 dashed, meeting the axis at -phi0/e.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9cm, height=6.2cm,
+    xmin=0, xmax=17, ymin=-5.1, ymax=4.6,
+    axis x line=middle, axis y line=left,
+    xtick={5.55,11.23}, xticklabels={$f_0$,$f_0'$},
+    xticklabel style={anchor=north west,xshift=-2pt},
+    ytick={-2.30,-4.65}, yticklabels={$-\phi_0/e$,$-\phi_0'/e$},
+    xlabel={frequency $f$}, ylabel={stopping potential $V_0$},
+    xlabel style={at={(axis description cs:1,0.53)},anchor=north east},
+    ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south west}]
+  \addplot[cPrim,domain=5.55:16,samples=2] {0.414*x-2.30};
+  \addplot[cPrim,thin line,dash pattern=on 3pt off 2pt,domain=0:5.55,samples=2] {0.414*x-2.30};
+  \addplot[cTeal,domain=11.23:16,samples=2] {0.414*x-4.65};
+  \addplot[cTeal,thin line,dash pattern=on 3pt off 2pt,domain=0:11.23,samples=2] {0.414*x-4.65};
+  \node[text=cPrim,anchor=south east] at (axis cs:15.6,4.1) {potassium};
+  \node[text=cTeal,anchor=north west] at (axis cs:15.8,1.9) {copper};
+  % slope triangle on the potassium line
+  \draw[thin line,cSteel] (axis cs:9,1.426) -- (axis cs:12,1.426) -- (axis cs:12,2.668);
+  \node[anchor=north,text=cSteel] at (axis cs:10.5,1.426) {$\Delta f$};
+  \node[anchor=west,text=cSteel] at (axis cs:12,2.05) {$\Delta V_0$};
+  \node[anchor=west,align=left,font=\footnotesize] at (axis cs:2.2,3.3) {slope $\Delta V_0/\Delta f=h/e$,\\the same for both};
+\end{axis}
+\end{tikzpicture}

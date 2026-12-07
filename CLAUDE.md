@@ -2,8 +2,11 @@
 
 This repository is a physics textbook in LaTeX (JEE/NEET level), published as one PDF in volumes:
 Foundations (the shared mathematical toolkit), Volume I Mechanics, Volume II Properties of Matter and
-Thermal Physics, Volume III Nuclei and Radioactivity, Volume IV Electricity and Magnetism (2026-12), Volume V Oscillations and Waves (2026-12, converted from a standalone
-source volume, since discarded). It was written for a student, so every change should serve a reader learning the material for the first time: say why
+Thermal Physics, Volume III Oscillations and Waves (2026-12, converted from a standalone source volume, since
+discarded), Volume IV Electricity and Magnetism (2026-12), Volume V Optics and Volume VI Modern Physics (2026-12;
+Volume VI holds the earlier Nuclei and Radioactivity volume as its Chapters 3-7). Volumes I-III are the
+Class 11 course and IV-VI Class 12; the order was set on 2026-12-06 (Nuclei was Volume III, Oscillations Volume V,
+and the folders `chapters/vol3`, `vol5` and `figures/vol3`, `vol5` were swapped to match). It was written for a student, so every change should serve a reader learning the material for the first time: say why
 before how, derive rather than quote, and be candid about where a model or method stops working.
 
 ## Build and check
@@ -14,14 +17,16 @@ grep -c "undefined" main.log               # expect 0 undefined references
 grep "Overfull" main.log                   # nothing over ~3pt is acceptable
 ```
 
-Baseline after adding Volumes IV and V (2026-12-06): 1006 pages (Foundations and Vol I to p. 250, Vol II
-pp. 251-386, Vol III pp. 387-486, Vol IV pp. 487-814, Vol V pp. 815-1006), 0 errors, 0 undefined references, no
-overfull boxes, 542 figures (all native, all cited in the text), about 400,000 words, 1794 labels. Building from an
+Baseline (2026-12-07, six volumes): 1276 pages (Foundations and Vol I to p. 250, Vol II pp. 251-386,
+Vol III Oscillations and Waves pp. 387-566, Vol IV pp. 567-894, Vol V Optics pp. 895-1046, Vol VI Modern Physics
+pp. 1047-1276), 0 errors, 0 undefined references, no overfull boxes, 727 figures (all native, all cited in the text),
+about 510,000 words, 2467 labels; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
 empty figures-cache through main.tex is very slow (each figure re-reads the whole book); fill the cache first
 with parallel single-chapter builds (`tools/chapter.sh`), which write the same cache files, then run latexmk. Every source label should appear in
 `main.aux` (a label at the very start of a box can be lost when the box starts at a page foot).
-Expected harmless warnings: about 25 tcolorbox "Discard zero height first box part" (a box starting
-at a page foot; checked, nothing visible is lost), font size substitutions for the sans-serif `\mathsf` dimension letters, and two hyperref
+Expected harmless warnings: about 50 tcolorbox "Discard zero height first box part" (a box starting
+at a page foot; checked, nothing visible is lost), each with a pdfTeX "pop empty color page stack" warning on the same
+page (the discarded empty box part takes its colour push with it; all text is black, so nothing changes), font size substitutions for the sans-serif `\mathsf` dimension letters, and two hyperref
 "bookmark levels" notes (a volume bookmark is followed directly by its unnumbered opening).
 
 Layout (chosen by the owner from three test settings): Palatino 10.5pt via the `fontsize` package,
@@ -40,11 +45,11 @@ duplicate labels); it should report 0 issues. Mark a deliberate exception with `
 
 - `main.tex` only `\input`s files; do not put content in it.
 - `preamble.tex` holds every package, environment and macro. Add new macros there, never in a chapter.
-- Layout: `main.tex` and `preamble.tex` in the root; `chapters/` (front matter, Foundations, `vol1`-`vol3`);
+- Layout: `main.tex` and `preamble.tex` in the root; `chapters/` (front matter, Foundations, `vol1`-`vol5`);
   `figures/` (`bookstyle.tex`, `preview.tex`, one folder per part); `tools/`; `archive/` (superseded,
   unused); `build/` (single-chapter PDFs and logs, ignored by git).
 - Files: `chapters/frontmatter.tex`, `chapters/foundations.tex`, then `chapters/volN/volume.tex` (the `\volumedivider`),
-  `chapters/volN/opening.tex` (Volumes II and III: an unnumbered `\volumeopening{About This Volume}`
+  `chapters/volN/opening.tex` (Volumes II-V: an unnumbered `\volumeopening{About This Volume}`
   with the volume's purpose, map and notation table; no numbered boxes or figures in it), then
   `chapters/volN/chNN-slug.tex`. `tools/chapter.sh volN/chNN-slug` builds one chapter on its own
   (jobname `test-...`, PDF in `build/`), so several chapters can be worked on at once.
@@ -57,9 +62,11 @@ duplicate labels); it should report 0 issues. Mark a deliberate exception with `
   Chapter 11" by hand.
 - Parts use `\partdivider{Letter}{Title}{thesis}{chapter list}`, the first thing in the first chapter
   file of its part. Volume I: Parts A to E (ch01, ch07, ch11, ch13, ch16). Volume II: A (ch01-ch02),
-  B (ch03), C (ch04-ch05). Volume III: A (ch01-ch03), B (ch04-ch05). Volume IV: A Electrostatics
+  B (ch03), C (ch04-ch05). Volume VI (Modern Physics): A Quanta and Atoms (ch01-ch02), B The Nucleus and Its Decay (ch03-ch05),
+  C Nuclear Energy and Its Uses (ch06-ch07), D Semiconductor Electronics (ch08). Volume V (Optics): A Ray Optics
+  (ch01-ch03), B Wave Optics (ch04-ch05). Volume IV: A Electrostatics
   (ch01-ch05), B Current Electricity (ch06-ch07), C Magnetism (ch08-ch10), D Electromagnetic Induction and
-  Waves (ch11-ch13); every Volume IV chapter has both Practice and Challenge Problems. Volume V: A Oscillations
+  Waves (ch11-ch13); every Volume IV chapter has both Practice and Challenge Problems. Volume III (Oscillations and Waves): A Oscillations
   (ch01-ch03), B Waves (ch04-ch07); both Practice and Challenge Problems in every chapter.
 - Every chapter ends in the same order: `\section{Summary}`, `\section{Problem Types}`, then
   `Practice Problems` (with `\subsection*{Answers}`) and/or `Challenge Problems`. Each part closes with
@@ -74,13 +81,30 @@ duplicate labels); it should report 0 issues. Mark a deliberate exception with `
 
 Within a volume one symbol means one quantity. Across volumes a letter may be reused only when each
 volume's notation table says so (e.g. `\lambda` is the mean free path in Volume II and the decay
-constant in Volume III; `k` is the spring constant in Volume I and the neutron multiplication factor in
-Volume III). When a quantity from an earlier volume reappears, it keeps its earlier symbol (kinetic
+constant in Volume V; `k` is the spring constant in Volume I and the neutron multiplication factor in
+Volume V). When a quantity from an earlier volume reappears, it keeps its earlier symbol (kinetic
 energy `K`, period `T_{\text{per}}` where `T` is taken, length `\ell`, spring constant `k`, CM).
 Volume II: temperature `T` (kelvin), Celsius `t_C`; `\alpha_\ell, \alpha_A, \alpha_V` expansion
 coefficients; `\gamma = C_p/C_v` only; specific heat `s`, molar heat capacity `C`; conductivity `K`;
 Boltzmann `k_B`; stress `\sigma`, Stefan's constant `\sigma_{\!s}`; Young's modulus `Y`, bulk modulus `B`, shear modulus `G`, Poisson's ratio `\nu`; surface tension `S`; reservoirs `T_h, T_c`, heats `Q_h, Q_c` (magnitudes); polytropic index `x` (`PV^x`), so `n` is always moles; `C_v, C_p`; heat current `H`, cooling constant `\kappa`. Declared double use: `\eta` is viscosity in Ch 2 and efficiency in Ch 4 (never in one chapter).
-Volume III: mass number `A`, atomic number `Z`, neutron number written `A-Z` (never `N`, which is
+Volume V (Optics): Cartesian sign convention (NCERT); object distance `u`, image distance `v`, focal length `f`
+(so frequency, where needed, is written `\nu` in Volume V only), radius of curvature `R`, refractive index `n` (JEE
+papers often write `\mu`; say so once), magnification `m`, magnifying power `M`, lens power `P` (dioptre), angles of
+incidence and refraction `i, r`, critical angle `i_c`, prism angle `A`, deviation `\delta`, minimum deviation `\delta_m`,
+dispersive power `\omega` (Ch 3 only), least distance of distinct vision `D` (Ch 3), objective and eyepiece focal
+lengths `f_o, f_e`; wavelength `\lambda`, speed of light `c`, speed in a medium `v`; slit separation `d`, slit-to-screen
+distance `D` (Ch 4-5), fringe width `\beta`, path difference `\Delta x`, phase difference `\phi`, intensity `\Inten`,
+slit width `a`, Brewster angle `i_B`.
+Volume VI (Modern Physics), new chapters: Planck's constant `h`, photon frequency `f`, work function `\phi_0`,
+threshold frequency `f_0`, stopping potential `V_0`, maximum kinetic energy `K_{\max}`, momentum `p`, de Broglie
+wavelength `\lambda`; principal quantum number `n`, orbit radius `r_n`, energy level `E_n`, Bohr radius `a_0`, Rydberg
+constant `R_\infty` (never bare `R`: that is the nuclear radius in Ch 3-7); atomic number `Z`; band gap `E_g`, carrier
+densities `n_e, n_h, n_i`, barrier potential `V_B`, Zener voltage `V_Z`, Boolean inputs and output `A, B, Y` (Ch 8 only;
+`A` is the mass number in Ch 3-7). Ch 8 also: period `T_{\text{per}}` (`T` is temperature), photocurrent `I_{ph}`, ideality
+factor `\eta`, mobilities `\mu_e, \mu_h`, donor/acceptor levels `E_d, E_a` and densities `N_d, N_a`, cross-section `S`.
+`\lambda` is a wavelength in Vol VI Ch 1, 2, 8 and the decay constant in Ch 3-7. Vol V Ch 4-5: fringe or order number
+`m` (magnification `m` belongs to Part A), Malus angle `\psi`, aperture diameter `a`.
+Volume VI (Modern Physics), Chapters 3-7 (the former nuclear volume): mass number `A`, atomic number `Z`, neutron number written `A-Z` (never `N`, which is
 the number of undecayed nuclei `N(t)`); `\nuc{A}{Z}{X}`, `\iso{A}{X}`; decay constant `\lambda`,
 half-life `\Thalf`, mean life `\tau`, activity `\Act`, production rate `\Prod`, binding energy
 `\Eb`, `Q`-value `Q`, electron lepton number `L_e` (never plain `L`, which is angular momentum); units through siunitx (`\si{\MeV}`, `\si{\fm}`, `\si{\amu}`,
@@ -99,7 +123,7 @@ magnetisation `\vM`, intensity `\vH`, susceptibility `\chi`; Earth's field `B_H,
 (carrier density is not used there), potential gradient `k` (Ch 7); stretch factor `k` (Ch 6); also tension `T` (Ch 1), resistivity `\rho` in Ch 11, spring constant `k`
 (Volume I meaning) where a real spring appears (Ch 5, 12), Planck's `h` (Ch 13). The opening's notation tables are the full
 list; keep them in step with the chapters.
-Volume V: displacement `x` (oscillations), `y(x,t)` (waves); amplitude `A`; angular frequency `\omega`, frequency `f`
+Volume III (Oscillations and Waves): displacement `x` (oscillations), `y(x,t)` (waves); amplitude `A`; angular frequency `\omega`, frequency `f`
 (NCERT writes `\nu`; say so once), period `T` (the period only, except temperature `T` in Ch 5's sound section, where no
 period appears); phase constant `\phi`; spring constant `k` (Ch 1-3), angular wave number `k` (Ch 4-7); energies
 `K, U, E`; pendulum, string and pipe length `\ell` (never `L`); string tension `F_T` (never `T`: that is the period);
@@ -212,7 +236,7 @@ The owner wants the book as close to native LaTeX as practical. Status and rules
   vectors in Ch 3, third-law pairs, Lami's three forces, cross product, paths coloured by category.
   Volume II: heat Q and heat current accent, work W plum; isotherms primary (hot/cold isotherms of a
   cycle crimson/primary), adiabats teal, isobars forest, isochores accent (they exchange only heat);
-  hot reservoir `cAmber!55` fill, cold `cEarth`. Volume III: proton pale accent disc, neutron `cMoon`
+  hot reservoir `cAmber!55` fill, cold `cEarth`. Volume V (Nuclei): proton pale accent disc, neutron `cMoon`
   disc, alpha plum, electron and beta-minus primary, positron and beta-plus crimson, neutrino teal
   dashed, gamma and photon accent and always wavy (so never confused with a proton disc).
   Volume IV: E field accent (`efield`, `E line`), B field teal (`bfield`, `B line`), forces crimson,
@@ -221,6 +245,11 @@ The owner wants the book as close to native LaTeX as practical. Status and rules
   negative primary disc (pics `pos charge`, `neg charge`); Gaussian surfaces and Amperian loops steel
   dashed (`gaussian`); `conductor`, `dielectric`, `north pole` (pale crimson), `south pole` (pale
   primary). Circuits use circuitikz (american symbols, `[circuit]` style, ink).
+  Volume V (Optics): rays accent with a mid arrow (`ray`), virtual extensions accent dashed (`virtual ray`),
+  normals grey (`guide`), principal axis (`optic axis`), lenses and slabs (`glass`), mirrors (`mirror`,
+  `mirror back`), object forest (`object`), real image primary (`real image`), virtual image primary dashed
+  (`virtual image`), wavefronts teal (`wavefront`). Volume VI semiconductors: `electron`, `hole`,
+  `conduction band`, `valence band`; diodes and logic gates from circuitikz.
 - **Shared pieces** (use them, never re-implement): `component resultant parallelogram rotation axis
   hidden slice ghost stable point unstable point U bar K bar ground strip rotation right angle contact
   point construction dot angle arc strip area fill mid arrow proton neutron photon`, pics

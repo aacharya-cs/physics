@@ -1,0 +1,22 @@
+% semi_zener_iv: the Zener diode's characteristic (Vol VI Ch 8, fig:semi-zener-iv).
+% Forward: an ordinary silicon diode (Shockley, I_0 = 1e-14 A; 1 cm = 0.5 V, 1 cm = 10 mA):
+% I/(10 mA) = 1e-12 exp(V/V_T) = exp(V/V_T - 27.631), V_T = 25.85 mV.
+% Reverse: tiny current until breakdown at -V_Z (V_Z = 6.0 V here, 1 cm = 2 V), then a
+% nearly vertical line: the dynamic resistance in breakdown is a few ohms, drawn as
+% 5 ohm (the current rises by 30 mA while the voltage changes by 0.15 V).
+% Same mA scale both ways.  The shaded band marks the working range I_Z,min to I_Z,max.
+\begin{tikzpicture}
+  \draw[-bookhead,thin line] (-4.2,0) -- (2.2,0) node[below] {$V$};
+  \draw[-bookhead,thin line] (0,-3.6) -- (0,2.4) node[left] {$I$};
+  % forward: x = 2V, y = I/(10 mA)
+  \draw[cPrim,curve] plot[domain=0:0.735,samples=120,smooth] ({2*\x},{exp(\x/0.02585-27.631)});
+  % reverse: x = V/2 (V in volts); breakdown at -6.0 V (x = -3)
+  \draw[cPrim,curve] (0,0) -- (-2.95,-0.02) .. controls (-3.0,-0.04) and (-3.02,-0.15) .. (-3.03,-0.3) -- (-3.075,-3.3);
+  \fill[cAmber!30] (-3.6,-0.5) rectangle (-2.5,-3.0);
+  \draw[cPrim,curve] (-3.03,-0.3) -- (-3.075,-3.3);
+  \draw[guide] (-3.0,0) -- (-3.0,0.35) node[above,text=cInk] {$-V_Z$};
+  \node[anchor=east,font=\footnotesize] at (-3.65,-0.5) {$I_{Z,\min}$};
+  \node[anchor=east,font=\footnotesize] at (-3.65,-3.0) {$I_{Z,\max}$};
+  \node[anchor=north west,font=\footnotesize,align=left] at (-2.4,-1.4) {voltage nearly\\constant over a\\wide range of\\current};
+  \node[anchor=west,font=\footnotesize,align=left] at (1.65,1.2) {forward:\\like any\\diode};
+\end{tikzpicture}

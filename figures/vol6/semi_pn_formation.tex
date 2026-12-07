@@ -1,0 +1,40 @@
+% semi_pn_formation: how the depletion region forms (Vol VI Ch 8, fig:semi-pn-formation).
+% p side (left): mobile holes (open crimson circles) and fixed acceptor ions (-);
+% n side (right): mobile electrons (primary dots) and fixed donor ions (+).
+% (a) the instant of contact; (b) equilibrium: holes and electrons near the junction
+% have diffused across and recombined, uncovering a layer of - ions on the p side and
+% + ions on the n side.  Their field E points from n to p (accent) and drives drift
+% back; at equilibrium diffusion and drift balance.  Acceptors drawn twice as dense as
+% donors, so the depletion layer is half as wide on the p side (the same charge each
+% side), matching fig:semi-pn-profiles.
+\begin{tikzpicture}
+  \def\H{1.5}
+  \foreach \oy in {0,-2.6}{
+    \draw[thin line] (0,\oy) rectangle (8,\oy+\H);
+    \draw[thin line] (4,\oy) -- (4,\oy+\H);
+    \node[anchor=east] at (-0.1,\oy+0.75) {p};
+    \node[anchor=west] at (8.1,\oy+0.75) {n};
+  }
+  \node[anchor=north] at (4,-0.05) {(a) at the instant of contact};
+  \node[anchor=north] at (4,-3.15) {(b) in equilibrium};
+  % depletion region shading in (b)
+  \fill[cGrey!15] (3.4,-2.6) rectangle (5.2,-1.1);
+  \draw[thin line] (0,-2.6) rectangle (8,-1.1); \draw[thin line] (4,-2.6) -- (4,-1.1);
+  % ions and carriers: p side ions every 0.3 in x, n side every 0.6
+  \foreach \oy/\dep in {0/0,-2.6/1}{
+    \foreach \x in {0.2,0.5,...,3.8}{\foreach \y in {0.4,1.1}{
+      \node[font=\footnotesize,inner sep=0pt] at (\x,\oy+\y) {$-$};
+      \pgfmathtruncatemacro{\keep}{(\dep==0 || \x<3.35) ? 1 : 0}
+      \ifnum\keep=1 \node[hole] at (\x+0.02,\oy+\y+0.32) {}; \fi}}
+    \foreach \x in {4.45,5.05,...,7.6}{\foreach \y in {0.4,1.1}{
+      \node[font=\footnotesize,inner sep=0pt] at (\x,\oy+\y) {$+$};
+      \pgfmathtruncatemacro{\keep}{(\dep==0 || \x>5.25) ? 1 : 0}
+      \ifnum\keep=1 \node[electron] at (\x+0.02,\oy+\y+0.32) {}; \fi}}
+  }
+  % annotations for (b)
+  \draw[dim] (3.4,-0.95) -- node[above,font=\footnotesize] {depletion region} (5.2,-0.95);
+  \draw[efield] (5.1,-2.85) -- (3.5,-2.85) node[left] {$\vE$};
+  % diffusion arrows in (a)
+  \draw[-bookhead,construction,cCrim] (2.6,1.75) node[left,font=\footnotesize] {holes diffuse} -- (3.8,1.75);
+  \draw[-bookhead,construction,cPrim] (5.4,1.75) node[right,font=\footnotesize] {electrons diffuse} -- (4.2,1.75);
+\end{tikzpicture}

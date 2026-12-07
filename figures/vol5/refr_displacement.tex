@@ -1,0 +1,37 @@
+% refr_displacement: the displacement method (fig:refr-displacement).
+% Object O and screen fixed a distance D = 7.0 apart; lens of f = 1.3 (drawing units), so
+% D > 4f.  Sharp images when the lens is at distance a from O with 1/f = 1/a + 1/(D - a):
+% a^2 - D a + f D = 0, a = 1.725 or 5.275; the positions are x = 3.550 apart, and u and v
+% simply exchange.  Magnifications -(D-a)/a = -3.058 and -0.327 (object height 0.35:
+% images 1.070 and 0.114).  Check: (D^2 - x^2)/(4D) = 1.300 = f.
+\begin{tikzpicture}
+  \def\D{7.0}\def\h{0.35}
+  \def\row#1#2#3{% #1 lens position a, #2 image height, #3 label
+    \draw[optic axis] (-0.3,0) -- (\D+0.4,0);
+    \filldraw[glass] (#1,0.95) arc[start angle=6.7,end angle=-6.7,radius=8.15]
+       arc[start angle=186.7,end angle=173.3,radius=8.15] -- cycle;
+    \draw[outline] (\D,-1.25) -- (\D,0.95);
+    \draw[ray] (0,\h) -- (#1,0);
+    \draw[ray] (#1,0) -- (\D,#2);
+    \draw[ray] (0,\h) -- (#1,\h);
+    \draw[ray] (#1,\h) -- (\D,#2);
+    \draw[object] (0,0) -- (0,\h);
+    \draw[real image] (\D,0) -- (\D,#2);
+    \node[anchor=west,align=left,font=\footnotesize] at (\D+0.15,0.55) {#3};}
+  \begin{scope}
+    \row{1.725}{-1.070}{screen:\\large image}
+    \draw[dim] (0,0.75) -- node[above] {$u_1$} (1.725,0.75);
+    \draw[dim] (1.725,0.75) -- node[above] {$v_1$} (\D,0.75);
+    \node[anchor=east] at (-0.35,0) {(1)};
+  \end{scope}
+  \begin{scope}[yshift=-2.9cm]
+    \row{5.275}{-0.114}{screen:\\small image}
+    \draw[dim] (0,0.75) -- node[above] {$u_2=v_1$} (5.275,0.75);
+    \draw[dim] (5.275,0.75) -- node[above] {$v_2=u_1$} (\D,0.75);
+    \node[anchor=east] at (-0.35,0) {(2)};
+    \draw[dim] (1.725,-0.9) -- node[below] {$x$} (5.275,-0.9);
+    \draw[dimtick] (1.725,2.9) -- (1.725,-1.0); \draw[dimtick] (5.275,-0.95) -- (5.275,-0.1);
+    \draw[dim] (0,-1.6) -- node[below] {$D$ (fixed)} (\D,-1.6);
+  \end{scope}
+  \node[anchor=north,text=cFor] at (0,-0.02) {$O$};
+\end{tikzpicture}

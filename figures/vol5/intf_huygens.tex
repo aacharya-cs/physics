@@ -1,0 +1,35 @@
+% intf_huygens: Huygens' construction (Vol V Ch 4, fig:intf-huygens)
+% Every point of a wavefront is a source of secondary wavelets of radius v*dt (here 0.9 cm);
+% the new wavefront is their common tangent (envelope) in the forward direction.
+% (a) plane: old wavefront x = 0, wavelets centred at y = -1.2..1.2, new wavefront x = 0.9.
+%     The backward halves (grey dashed) are discarded: see the text.
+% (b) spherical: old wavefront an arc of radius 1.6 about S, wavelets of radius 0.8 centred on it,
+%     envelope an arc of radius 2.4 about S.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a)
+  \draw[wavefront,construction] (0,-1.65) -- (0,1.65) node[anchor=south,text=cTeal] {$AB$};
+  \foreach \y in {-1.2,-0.6,0,0.6,1.2}{
+    \draw[cTeal!70,hair line] (0,\y) ++(-90:0.9) arc[start angle=-90,end angle=90,radius=0.9];
+    \draw[guide] (0,\y) ++(90:0.9) arc[start angle=90,end angle=270,radius=0.9];
+    \node[dot,cInk,minimum size=2.6pt] at (0,\y) {};}
+  \draw[wavefront,construction] (0.9,-1.65) -- (0.9,1.65) node[anchor=south,text=cTeal] {$A'B'$};
+  \draw[ray] (0.9,-0.3) -- (1.9,-0.3);
+  \draw[ray] (0.9,0.9) -- (1.9,0.9);
+  \draw[dim] (0,-1.95) -- (0.9,-1.95) node[midway,anchor=north,text=cSteel] {$v\,\Delta t$};
+  \node[anchor=north] at (0.3,-2.35) {(a) plane wavefront};
+  % (b)
+  \begin{scope}[xshift=5.6cm]
+    \coordinate (S) at (-1.6,0);
+    \node[dot,cInk] at (S) {};
+    \node[anchor=east] at ($(S)+(-0.08,0)$) {$S$};
+    \draw[wavefront,construction] (S) ++(-48:1.6) arc[start angle=-48,end angle=48,radius=1.6];
+    \foreach \a in {-36,-18,0,18,36}{
+      \draw[cTeal!70,hair line] (S) ++(\a:1.6) ++(\a-90:0.8) arc[start angle=\a-90,end angle=\a+90,radius=0.8];
+      \node[dot,cInk,minimum size=2.6pt] at ($(S)+(\a:1.6)$) {};}
+    \draw[wavefront,construction] (S) ++(-44:2.4) arc[start angle=-44,end angle=44,radius=2.4];
+    \foreach \a in {-30,0,30} \draw[ray=0.7] ($(S)+(\a:2.4)$) -- ($(S)+(\a:3.3)$);
+    \draw[guide] (S) -- ($(S)+(18:1.6)$);
+    \draw[dim] ($(S)+(-36:1.6)$) -- ($(S)+(-36:2.4)$) node[midway,anchor=north east,text=cSteel,inner sep=1pt] {$v\,\Delta t$};
+    \node[anchor=north] at (0.2,-2.35) {(b) spherical wavefront};
+  \end{scope}
+\end{tikzpicture}

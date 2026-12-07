@@ -1,0 +1,43 @@
+% dual_energy: Einstein's energy bookkeeping for the photoelectric effect
+% (Vol VI Ch 1, fig:dual-energy).
+% Well as in fig:dual-well: band top at 1.9, U = 0 at 3.0, so phi0 = 1.1 units.
+% Photon hf = 2.1 units: an electron from the band top rises to 4.0 and leaves with
+% K_max = hf - phi0 = 1.0; one from 0.6 lower rises to 3.4 and keeps only 0.4.
+% A photon of hf' = 0.7 < phi0 lifts an electron only to 2.6, below U = 0: no escape.
+% Potential energy plum, photons accent wavy, electrons primary, dimensions steel.
+\begin{tikzpicture}
+  \fill[cPrim!15] (0,-0.8) rectangle (6.5,1.9);
+  \draw[cPrim!60,thin line] (0,1.9) -- (6.5,1.9);
+  \draw[cPlum,curve] (0,-0.8) -- (6.5,-0.8) -- (6.5,3) -- (10,3);
+  \draw[dimtick] (6.5,3) -- (0.3,3);
+  \node[text=cPlum,anchor=north east] at (10,2.95) {$U=0$};
+  \node[anchor=north] at (3.2,-0.85) {metal};
+  % work function
+  \draw[dim] (0.6,1.9) -- (0.6,3);
+  \node[anchor=east,text=cSteel] at (0.55,2.45) {$\phi_0$};
+  % electron 1: from the top of the band
+  \draw[photon,-smallhead] (1.0,0.3) -- (2.3,1.8);
+  \node[text=cAcc,anchor=north] at (1.0,0.25) {$hf$};
+  \node[electron] at (2.45,1.9) {};
+  \draw[-smallhead,thin line,cPrim,dash pattern=on 2pt off 1.5pt] (2.45,2.0) -- (2.45,3.9);
+  \node[electron] at (2.45,4.0) {};
+  \draw[-smallhead,thin line,cPrim] (2.6,4.0) -- (9.5,4.0);
+  \draw[dim] (2.0,1.9) -- (2.0,4.0);
+  \node[anchor=east,text=cSteel] at (1.95,3.5) {$hf$};
+  \draw[dim] (9.75,3.0) -- (9.75,4.0);
+  \node[anchor=south,text=cSteel] at (8.0,4.05) {$K_{\max}=hf-\phi_0$};
+  % electron 2: from deeper in the band
+  \draw[photon,-smallhead] (2.55,-0.4) -- (3.4,1.2);
+  \node[electron] at (3.55,1.3) {};
+  \draw[-smallhead,thin line,cPrim,dash pattern=on 2pt off 1.5pt] (3.55,1.4) -- (3.55,3.3);
+  \node[electron] at (3.55,3.4) {};
+  \draw[-smallhead,thin line,cPrim] (3.7,3.4) -- (7.6,3.4);
+  \node[anchor=west,font=\footnotesize] at (7.65,3.4) {keeps less};
+  % low-frequency photon
+  \draw[photon,-smallhead] (6.2,0.0) -- (5.55,1.75);
+  \node[text=cAcc,anchor=north] at (5.55,-0.05) {$hf'<\phi_0$};
+  \node[electron] at (5.45,1.9) {};
+  \draw[-smallhead,thin line,cPrim,dash pattern=on 2pt off 1.5pt] (5.45,2.0) -- (5.45,2.5);
+  \node[electron] at (5.45,2.6) {};
+  \node[anchor=east,font=\footnotesize] at (5.35,2.6) {trapped};
+\end{tikzpicture}

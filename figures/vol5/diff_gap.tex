@@ -1,0 +1,38 @@
+% diff_gap: plane waves meeting a wide and a narrow gap (Vol V Ch 5, fig:diff-gap)
+% Huygens construction, drawn to scale in units of the wavelength lambda = 0.32 cm.
+% (a) gap a = 6 lambda: beyond it the wavefronts stay straight across the gap and curve only at
+%     the edges (arcs centred on the edges, drawn pale because they are weak); the beam spreads by
+%     an angle of about lambda/a = 0.17 rad.
+% (b) gap a = lambda: the gap acts as a single source and the wavefronts are semicircles centred on it.
+\begin{tikzpicture}
+  \def\lam{0.32}
+  % ---------- (a) wide gap
+  \begin{scope}
+    \fill[cRock] (0,0.96) rectangle (0.12,1.9);
+    \fill[cRock] (0,-0.96) rectangle (0.12,-1.9);
+    \draw[thin line] (0,0.96) rectangle (0.12,1.9) (0,-0.96) rectangle (0.12,-1.9);
+    \foreach \k in {1,...,6}{\draw[wavefront] ({-\k*\lam},-1.8) -- ({-\k*\lam},1.8);}
+    \foreach \k in {1,...,9}{
+      \pgfmathsetmacro{\r}{\k*\lam}
+      \draw[wavefront] ({0.12+\r},-0.96) -- ({0.12+\r},0.96);
+      \draw[wavefront,cTeal!40] ({0.12+\r},0.96) arc[start angle=0,end angle=38,radius=\r];
+      \draw[wavefront,cTeal!40] ({0.12+\r},-0.96) arc[start angle=0,end angle=-38,radius=\r];
+    }
+    \draw[dim] (-0.25,-0.96) -- node[left]{$a$} (-0.25,0.96);
+    \draw[-smallhead,thin line,cInk] (-1.9,-2.1) -- (-1.1,-2.1);
+    \node[anchor=west,font=\footnotesize] at (-1.05,-2.1) {wave travels};
+    \node[anchor=north] at (0.6,-2.35) {(a) $a=6\lambda$: a beam with soft edges};
+  \end{scope}
+  % ---------- (b) narrow gap
+  \begin{scope}[xshift=6.6cm]
+    \fill[cRock] (0,0.16) rectangle (0.12,1.9);
+    \fill[cRock] (0,-0.16) rectangle (0.12,-1.9);
+    \draw[thin line] (0,0.16) rectangle (0.12,1.9) (0,-0.16) rectangle (0.12,-1.9);
+    \foreach \k in {1,...,6}{\draw[wavefront] ({-\k*\lam},-1.8) -- ({-\k*\lam},1.8);}
+    \foreach \k in {1,...,9}{
+      \pgfmathsetmacro{\r}{\k*\lam}
+      \draw[wavefront] ({0.12+\r*cos(80)},{-\r*sin(80)}) arc[start angle=-80,end angle=80,radius=\r];
+    }
+    \node[anchor=north] at (0.6,-2.35) {(b) $a=\lambda$: spreads in all forward directions};
+  \end{scope}
+\end{tikzpicture}

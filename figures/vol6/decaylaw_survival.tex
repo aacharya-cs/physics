@@ -1,0 +1,28 @@
+% decaylaw_survival: the distribution of nuclear lifetimes (Vol VI Ch 5, fig:decaylaw-survival).
+% Fraction of nuclei with lifetimes between t and t + dt: lambda e^{-lambda t} dt.
+% Plotted as tau * (that density) = e^{-x} against x = t/tau = lambda t.
+% Median (area 1/2 on each side): x = ln 2 = 0.693, the half-life.
+% Mean: x = 1, the mean life tau (integral of x e^{-x} from 0 to infinity is 1).
+% Shaded: 0 <= x <= ln 2, area 1 - e^{-ln 2} = 1/2.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=10.5cm, height=5.4cm,
+    xmin=0, xmax=4.4, ymin=0, ymax=1.25,
+    xlabel={lifetime $t$ (in units of the mean life $\tau$)},
+    ylabel={fraction of nuclei per unit time},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,yshift=1pt,xshift=-6pt},
+    xtick={0.693,1,2,3,4}, xticklabels={$\Thalf$,$\tau$,$2\tau$,$3\tau$,$4\tau$},
+    ytick={1}, yticklabels={$\lambda$}]
+  \addplot[area fill,draw=none,domain=0:0.693,samples=40] {exp(-x)} \closedcycle;
+  \addplot[cPrim,domain=0:4.3,samples=120] {exp(-x)};
+  \draw[guide] (axis cs:0.693,0) -- (axis cs:0.693,0.5);
+  \draw[cAcc,construction] (axis cs:1,0) -- (axis cs:1,0.368);
+  \node[align=center,font=\footnotesize] at (axis cs:0.35,0.25) {half\\ the\\ nuclei};
+  \draw[leader] (axis cs:3.0,0.055) -- (axis cs:3.0,0.70);
+  \node[anchor=south west,align=left,inner sep=1pt] at (axis cs:1.95,0.70)
+    {the other half, some living\\ many mean lives: this long tail\\ pulls the mean $\tau$ beyond the median $\Thalf$};
+  \node[cAcc,anchor=west] at (axis cs:1.12,0.50) {mean life $\tau=1.44\,\Thalf$};
+  \draw[cAcc,leader] (axis cs:1.02,0.37) -- (axis cs:1.14,0.46);
+  \node[cPrim,anchor=south west] at (axis cs:0.05,1.0) {$\lambda e^{-\lambda t}$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+% atom_spectroscope: observing the line spectrum of hydrogen (Vol VI Ch 2, fig:atom-spectroscope)
+% A hydrogen discharge tube (a few kilovolts across low-pressure gas) glows; a narrow slit and
+% a collimating lens make a parallel beam; a prism (or grating) sends each wavelength in a
+% different direction; a second lens focuses each wavelength to its own image of the slit on
+% the screen.  Line positions are schematic (red deviated least by a prism).
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % discharge tube
+  \draw[glass] (0,-4) rectangle (30,4);
+  \fill[cPlum!25] (3,-2.6) rectangle (27,2.6);
+  \draw[outline] (-2,-1.5) rectangle (0,1.5) (30,-1.5) rectangle (32,1.5);
+  \node[anchor=north,align=center] at (15,-5) {hydrogen\\discharge tube};
+  \draw[thin line] (-1,1.5) -- (-1,10) -- (10,10);
+  \draw[thin line] (31,1.5) -- (31,10) -- (20,10);
+  \draw[thin line] (10,8) -- (10,12) (12,9) -- (12,11);
+  \draw[thin line] (12,10) -- (20,10);
+  \node[anchor=south] at (15,11) {a few kV};
+  % slit
+  \fill[cInk] (38,1.2) rectangle (39,8) (38,-1.2) rectangle (39,-8);
+  \node[anchor=north] at (38.5,-8.5) {slit};
+  % collimating lens
+  \draw[glass] (48,0) ellipse[x radius=1.6,y radius=8];
+  % beam: tube to slit, slit to lens
+  \draw[ray] (32,0) -- (38.5,0);
+  \draw[ray] (38.5,0) -- (48,3);
+  \draw[ray] (38.5,0) -- (48,-3);
+  \draw[ray] (48,3) -- (60.95,3);
+  \draw[ray] (48,-3) -- (58.67,-3);
+  % prism (apex up)
+  \coordinate (P1) at (56,-10); \coordinate (P2) at (72,-10); \coordinate (P3) at (64,11);
+  \draw[glass] (P1) -- (P2) -- (P3) -- cycle;
+  \node at (64,-6.5) {prism};
+  \draw[thin line,cAcc] (60.95,3) -- (67.24,2) (58.67,-3) -- (69.05,-2);
+  % dispersed beams (three representative lines), then focusing lens and screen
+  \draw[thin line,cCrim] (68,0) -- (100,-4);
+  \draw[thin line,cTeal] (68,0) -- (100,-12);
+  \draw[thin line,cPlum] (68,0) -- (100,-17);
+  \draw[glass] (88,-9) ellipse[x radius=1.6,y radius=11];
+  % screen
+  \draw[outline,fill=cInk] (104,-26) rectangle (106,6);
+  \foreach \y/\c in {-3.5/cCrim,-12.5/cTeal,-17.5/cPlum,-20/cPlum}{
+    \fill[\c!60!white] (103.6,\y-0.5) rectangle (106.4,\y+0.5);}
+  \node[anchor=west,align=left] at (107,-3.5) {red line};
+  \node[anchor=west,align=left] at (107,-12.5) {blue-green};
+  \node[anchor=west,align=left] at (107,-19) {violet lines};
+  \node[anchor=south] at (105,7) {screen};
+  \node[anchor=north,align=center] at (48,-9) {lens};
+  \node[anchor=north,align=center] at (88,-21) {lens};
+\end{tikzpicture}

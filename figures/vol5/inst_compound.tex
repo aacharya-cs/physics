@@ -1,0 +1,37 @@
+% inst_compound: ray diagram of the compound microscope (fig:inst-compound), the
+% numbers of Example ex:inst-compound, lengths along the axis at 0.42 of life size
+% (cm): objective f_o = 2.0 (0.84 drawn) at x = 0; object at u_o = -2.5 (-1.05);
+% real image at v_o = 10 (4.2), m_o = -4; eyepiece f_e = 6.25 (2.625) at x = 6.3
+% (15 cm from the objective); the intermediate image is 5 cm (2.1) in front of it, so
+% the final virtual image is at D = 25 cm (10.5) in front of the eyepiece, x = -4.2,
+% with m_e = 5.  Heights: object 0.2, intermediate image -0.8, final image -4.0.
+% Construction rays: object tip -> parallel -> through F_o' (0.84,0) -> image tip, and
+% through the centre of each lens.  Eyepiece: parallel ray -> through F_e' (8.925,0);
+% centre ray through (6.3,0); both extended back meet at (-4.2,-4.0).
+\begin{tikzpicture}
+  \draw[optic axis] (-4.6,0) -- (9.8,0);
+  \filldraw[glass] (0,0.5) .. controls (0.16,0.2) and (0.16,-0.2) .. (0,-0.5)
+     .. controls (-0.16,-0.2) and (-0.16,0.2) .. (0,0.5);
+  \filldraw[glass] (6.3,1.3) .. controls (6.5,0.5) and (6.5,-0.5) .. (6.3,-1.3)
+     .. controls (6.1,-0.5) and (6.1,0.5) .. (6.3,1.3);
+  \node[anchor=south] at (0,0.55) {objective};
+  \node[anchor=south] at (6.3,1.35) {eyepiece};
+  \foreach \x/\l in {-0.84/{F_o},0.84/{F_o'},3.675/{F_e},8.925/{F_e'}}{
+    \node[dot,cInk] at (\x,0) {}; \node[anchor=north] at (\x,-0.05) {$\l$};}
+  \draw[object] (-1.05,0) -- (-1.05,0.2);
+  \draw[real image] (4.2,0) -- (4.2,-0.8);
+  \draw[virtual image] (-4.2,0) -- (-4.2,-4.0);
+  \draw[ray=0.5] (-1.05,0.2) -- (0,0.2);
+  \draw[ray=0.5] (0,0.2) -- (4.2,-0.8);
+  \draw[ray=0.25] (-1.05,0.2) -- (4.2,-0.8);
+  \draw[ray=0.5] (4.2,-0.8) -- (6.3,-0.8);
+  \draw[ray=0.5] (6.3,-0.8) -- ($(6.3,-0.8)!1.35!(8.925,0)$);
+  \draw[ray=0.6] (4.2,-0.8) -- ($(4.2,-0.8)!1.8!(6.3,0)$);
+  \draw[virtual ray] (-4.2,-4.0) -- (6.3,-0.8);
+  \draw[virtual ray] (-4.2,-4.0) -- (4.2,-0.8);
+  \draw[dim] (0.84,0.75) -- (3.675,0.75);
+  \node[knockout,text=cSteel] at (2.26,0.75) {$L$};
+  \node[anchor=west,text=cPrim,align=left] at (-4.1,-1.9) {final image,\\at $D$};
+  \node[anchor=north,text=cPrim] at (4.2,-0.85) {$A'B'$};
+  \node[anchor=south,text=cFor] at (-1.05,0.22) {$AB$};
+\end{tikzpicture}

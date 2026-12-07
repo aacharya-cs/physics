@@ -1,0 +1,27 @@
+% diff_three_pol: three polarisers (Vol V Ch 5, fig:diff-three-pol)
+% Oblique view, x along the beam, y up, z into the page drawn as (0.45, 0.3) per unit.  Sheets at
+% x = 1.6, 4.4, 7.2 with transmission axes at 0, 45, 90 deg from the vertical (an axis at angle chi
+% in the sheet has direction (z, y) = (sin chi, cos chi), drawn as (0.45 sin chi, cos chi + 0.3 sin chi)).
+% Unpolarised I0 -> I0/2 (first sheet) -> I0/2 cos^2 45 = I0/4 -> I0/4 cos^2 45 = I0/8.  Without the
+% middle sheet the two crossed sheets would pass nothing.
+\begin{tikzpicture}
+  \def\sheet#1#2{% #1 = x, #2 = axis angle from the vertical
+    \fill[cPrim!10,draw=cPrim!60!cInk,thin line] ({#1-0.36},-1.34) -- ({#1+0.36},-0.86) -- ({#1+0.36},1.34) -- ({#1-0.36},0.86) -- cycle;
+    \draw[cSteel,thin line,{smallhead}-{smallhead}] ({#1-0.45*0.75*sin(#2)},{-0.75*(cos(#2)+0.3*sin(#2))})
+       -- ({#1+0.45*0.75*sin(#2)},{0.75*(cos(#2)+0.3*sin(#2))});}
+  \draw[ray=0.5] (-0.8,0) -- (1.6,0);
+  \sheet{1.6}{0}
+  \draw[ray=0.5] (1.6,0) -- (4.4,0);
+  \sheet{4.4}{45}
+  \draw[ray=0.5] (4.4,0) -- (7.2,0);
+  \sheet{7.2}{90}
+  \draw[ray=0.6] (7.2,0) -- (9.0,0);
+  \node[anchor=south] at (0.3,0.1) {$\Inten_{\text{in}}$};
+  \node[anchor=south] at (3.0,0.1) {$\tfrac12\Inten_{\text{in}}$};
+  \node[anchor=south] at (5.8,0.1) {$\tfrac14\Inten_{\text{in}}$};
+  \node[anchor=south] at (8.3,0.1) {$\tfrac18\Inten_{\text{in}}$};
+  \node[anchor=north,font=\footnotesize] at (0.2,-0.15) {unpolarised};
+  \node[anchor=north,font=\footnotesize,align=center] at (1.6,-1.45) {axis\\[-1pt]vertical};
+  \node[anchor=north,font=\footnotesize,align=center] at (4.4,-1.45) {axis\\[-1pt]at $45^\circ$};
+  \node[anchor=north,font=\footnotesize,align=center] at (7.2,-1.45) {axis\\[-1pt]horizontal};
+\end{tikzpicture}

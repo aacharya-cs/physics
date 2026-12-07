@@ -1,0 +1,29 @@
+% dual_well: potential energy of a free electron across a slab of metal (Vol VI Ch 1, fig:dual-well)
+% Schematic square well: U = 0 outside (an electron at rest just outside), U = -U_w inside.
+% The free electrons fill the well from the bottom to a top level (the Fermi level,
+% not named in the text); the work function phi_0 is the gap from that level to U = 0.
+% Drawn with U_w = 3.0 units and phi_0 = 1.1 units (proportions only; for potassium
+% phi_0 = 2.3 eV and the band is about 2 eV wide). Potential energy plum (book legend);
+% electrons as `electron' dots.
+\begin{tikzpicture}
+  % axis
+  \draw[-bookhead,thin line] (-0.4,-0.2) -- (-0.4,3.7) node[anchor=south] {$U$};
+  % band of filled levels
+  \fill[cPrim!15] (2,0) rectangle (6.5,1.9);
+  \draw[cPrim!60,thin line] (2,1.9) -- (6.5,1.9);
+  \foreach \x/\y in {2.3/0.3,2.9/0.9,3.4/0.4,3.9/1.3,4.5/0.7,5.0/1.6,5.6/0.5,6.1/1.1,2.6/1.6,4.2/0.2,5.3/1.0,3.1/1.7}
+    \node[electron] at (\x,\y) {};
+  % potential energy
+  \draw[cPlum,curve] (0,3) -- (2,3) -- (2,0) -- (6.5,0) -- (6.5,3) -- (8.5,3);
+  \node[text=cPlum,anchor=south] at (1.0,3.0) {$U=0$};
+  % work function
+  \draw[dim] (6.05,1.9) -- (6.05,3);
+  \node[anchor=west,text=cSteel] at (6.1,2.45) {$\phi_0$};
+  \draw[dimtick] (6.5,3) -- (5.6,3);
+  % labels
+  \node[anchor=north] at (4.25,-0.1) {metal};
+  \node[anchor=north] at (1.0,2.9) {vacuum};
+  \node[anchor=north] at (7.5,2.9) {vacuum};
+  \draw[leader] (2.2,1.9) -- (1.1,1.4) node[anchor=east,align=right] {top filled\\level};
+  \node[text=cPrim,anchor=center,font=\footnotesize] at (3.85,2.4) {free electrons fill the band};
+\end{tikzpicture}

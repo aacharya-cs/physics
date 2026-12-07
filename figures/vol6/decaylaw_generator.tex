@@ -1,0 +1,28 @@
+% decaylaw_generator: a technetium generator milked every day (Vol VI Ch 5,
+% fig:decaylaw-generator).
+% Parent Mo-99 (T_X = 66 h) feeds Tc-99m (T_Y = 6.0 h) in a fraction f = 0.88 of decays.
+% Parent: A_X/A_0 = e^{-lX t}.  After an elution at t_k (Tc removed), the Bateman solution
+% restarted from N_Y = 0 gives
+%   A_Y/A_0 = f lY/(lY - lX) [ e^{-lX t} - e^{-lX t_k} e^{-lY (t - t_k)} ],
+% lX = ln2/66, lY = ln2/6 per hour.  Elutions every 24 h, starting from a fresh column.
+% Values just before each elution (python3): 0.692, 0.538, 0.418, 0.325, 0.252, 0.196, 0.152;
+% parent after 7 days 0.171 (2.5 half-lives).  Daughter maximum after elution at 22.8 h.
+% Colours as in decaylaw_successive: parent cPrim, daughter cAcc.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=12cm, height=5.6cm,
+    xmin=0, xmax=180, ymin=0, ymax=1.18,
+    xlabel={time $t$ (h)}, ylabel={activity $/\Act_{\mathrm{Mo}}(0)$},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,yshift=1pt,xshift=-6pt},
+    xtick={0,24,48,72,96,120,144,168}, ytick={0.5,1},
+    declare function={lx=ln(2)/66; ly=ln(2)/6;
+      tc(\t,\k)=0.88*ly/(ly-lx)*(exp(-lx*\t)-exp(-lx*\k)*exp(-ly*(\t-\k)));}]
+  \addplot[cPrim,domain=0:172,samples=100] {exp(-lx*x)};
+  \node[cPrim,anchor=south west] at (axis cs:6,0.98) {$\iso{99}{Mo}$ parent ($\Thalf=66$\,h)};
+  \foreach \k in {0,24,48,72,96,120,144}{
+    \addplot[cAcc,domain=\k:\k+24,samples=50] {tc(x,\k)};
+    \edef\temp{\noexpand\draw[cAcc,thin line] (axis cs:\k+24,{tc(\k+24,\k)}) -- (axis cs:\k+24,0);}\temp
+  }
+  \node[cAcc,anchor=north,align=center] at (axis cs:136,0.86) {$\iso{99m}{Tc}$: regrows after each\\ morning's elution (vertical drops)};
+\end{axis}
+\end{tikzpicture}

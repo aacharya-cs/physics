@@ -1,0 +1,30 @@
+% refl_fermat: the shortest path from A to B by way of the mirror (Vol V Ch 1, fig:refl-fermat).
+% A = (0.8,2.0), B = (5.2,1.2), B' = (5.2,-1.2) is the image of B.  The straight line AB' meets the
+% mirror at x = 0.8 + 4.4*2.0/3.2 = 3.55 (point P).  A trial point Q at x = 2.2 gives a longer
+% path: AQ + QB = AQ + QB' > AB'.  Lengths: AP + PB = |AB'| = 5.44; AQ + QB = 2.441 + 3.231 = 5.672.
+\begin{tikzpicture}
+  \coordinate (A) at (0.8,2.0); \coordinate (B) at (5.2,1.2); \coordinate (Bp) at (5.2,-1.2);
+  \coordinate (P) at (3.55,0);   \coordinate (Q) at (2.2,0);
+  \fill[mirror back] (0,0) rectangle (6.2,-0.14);
+  \draw[mirror] (0,0) -- (6.2,0);
+  \draw[guide] (Q) -- (B);  \draw[guide] (A) -- (Q);
+  \draw[guide,cGrey!70] (Q) -- (Bp);
+  \draw[ray] (A) -- (P);
+  \draw[ray] (P) -- (B);
+  \draw[virtual ray] (P) -- (Bp);
+  \draw[guide] (P) -- ++(0,1.7);
+  \draw[guide,cGrey!70] (B) -- (Bp);
+  \draw[angle arc] ($(P)+(0,0.8)$) arc[start angle=90,end angle={180-atan(2.0/2.75)},radius=0.8];
+  \draw[angle arc] ($(P)+(0,0.8)$) arc[start angle=90,end angle={atan(1.2/1.65)},radius=0.8];
+  \node at ($(P)+(112:1.05)$) {$i$};
+  \node at ($(P)+(70:1.05)$) {$r$};
+  \node[dot] at (A) {}; \node[anchor=south east] at (A) {$A$};
+  \node[dot] at (B) {}; \node[anchor=south west] at (B) {$B$};
+  \node[dot,cGrey] at (Bp) {}; \node[anchor=north west] at (Bp) {$B'$};
+  \node[anchor=north east,inner sep=2pt] at (P) {$P$};
+  \node[anchor=north,inner sep=3pt] at (Q) {$Q$};
+  \draw[dim] (0.8,0) -- (0.8,2.0) node[midway,left] {$a$};
+  \draw[dim] (5.65,0) -- (5.65,1.2) node[midway,right] {$b$};
+  \draw[dim] (0.8,-0.45) -- (3.55,-0.45) node[midway,below] {$x$};
+  \draw[dim] (3.55,-0.45) -- (5.2,-0.45) node[midway,below] {$d-x$};
+\end{tikzpicture}

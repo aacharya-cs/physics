@@ -1,0 +1,38 @@
+% dual_dg_geometry: the crystal surface as a reflection grating (Vol VI Ch 1, fig:dual-dg-geometry)
+% Surface atoms a distance D apart (drawn D = 2.4 cm); electrons arrive normally (vertical),
+% so all rows scatter in phase. Scattered direction u = (sin th, cos th), th = 50 deg from the
+% incident-beam line. From atom B drop a perpendicular to the ray from atom A: its foot is
+% P = A + (D sin th) u, so ray A travels D sin th further (segment AP, steel). Maxima when
+% D sin th = n lambda. Electron waves primary; atoms cMoon discs; dimensions steel.
+\begin{tikzpicture}
+  \def\D{2.4}
+  \def\th{50}
+  % surface atoms
+  \foreach \i in {-1,0,1,2} \draw[neutron] (\i*\D,0) circle[radius=0.17];
+  \draw[thin line,cGrey] (-3.0,-0.3) -- (5.6,-0.3);
+  \node[anchor=north west] at (3.0,-0.35) {surface rows of atoms};
+  % incident
+  \foreach \i in {0,1} \draw[vector,cPrim] (\i*\D,2.7) -- (\i*\D,0.22);
+  \node[anchor=east,text=cPrim] at (-0.05,2.2) {incident};
+  % scattered rays
+  \foreach \i in {0,1} \draw[vector,cPrim] (\i*\D,0) ++(\th:0.0) -- ($(\i*\D,0)+({sin(\th)*2.45},{cos(\th)*2.45})$);
+  % perpendicular from B to ray A
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\D,0);
+  \coordinate (P) at ({\D*sin(\th)*sin(\th)},{\D*sin(\th)*cos(\th)});
+  \draw[guide] (B) -- (P);
+  \draw[curve,cSteel,opacity=0.8] (A) -- (P);
+  \node[anchor=south east,text=cSteel] at ($(A)!0.5!(P)$) {$D\sin\theta$};
+  % right angle at P
+  \draw[right angle] ($(P)+({-0.18*sin(\th)},{-0.18*cos(\th)})$) -- ++({0.18*cos(\th)},{-0.18*sin(\th)}) -- ++({0.18*sin(\th)},{0.18*cos(\th)});
+  % angle theta at B between vertical and scattered ray
+  \draw[guide] (B) -- ++(0,1.6);
+  \draw[angle arc] ($(B)+(0,1.1)$) arc[start angle=90,end angle={90-\th},radius=1.1];
+  \node at ($(B)+({sin(\th/2)*1.38},{cos(\th/2)*1.38})$) {$\theta$};
+  % D
+  \draw[dim] (0,-0.95) -- (\D,-0.95) node[midway,anchor=north,text=cSteel] {$D$};
+  \draw[dimtick] (0,-0.25) -- (0,-1.05) (\D,-0.25) -- (\D,-1.05);
+  \node[anchor=west,text=cPrim] at ($(B)+({sin(\th)*2.45},{cos(\th)*2.45})$) {scattered};
+  \node[anchor=north east,font=\footnotesize] at ($(A)+(-0.12,-0.02)$) {A};
+  \node[anchor=north west,font=\footnotesize] at ($(B)+(0.12,-0.02)$) {B};
+\end{tikzpicture}

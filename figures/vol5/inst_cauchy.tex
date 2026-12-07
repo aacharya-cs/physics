@@ -1,0 +1,24 @@
+% inst_cauchy: refractive index against wavelength for two glasses (fig:inst-cauchy).
+% Cauchy's form n = a + b / lambda^2 fitted through catalogue values at the hydrogen C
+% (656.3 nm) and F (486.1 nm) lines:
+%   crown (BK7-like): n_C = 1.5143, n_F = 1.5224 -> a = 1.5045, b = 4240 nm^2
+%   flint (F2-like):  n_C = 1.6150, n_F = 1.6321 -> a = 1.5942, b = 8951 nm^2
+% Both fits reproduce n_D (589.3 nm) to 1e-4 (1.5167 and 1.6200).  The flint curve is
+% higher and steeper: larger n and larger dispersion.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.0cm, height=4.4cm, scale only axis,
+    xmin=380, xmax=730, ymin=1.49, ymax=1.665, domain=400:700, samples=100,
+    xlabel={wavelength $\lambda$ (nm)}, ylabel={refractive index $n$},
+    xtick={400,500,600,700}, ytick={1.50,1.54,1.58,1.62,1.66},
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2,
+                      /pgf/number format/fixed zerofill}]
+  \addplot[curve,cPrim] {1.5942 + 8951/x^2};
+  \addplot[curve,cTeal] {1.5045 + 4240/x^2};
+  \node[cPrim,anchor=north] at (axis cs:560,1.613) {flint glass};
+  \node[cTeal,anchor=south] at (axis cs:560,1.523) {crown glass};
+  \draw[guide] (axis cs:486.1,1.49) -- (axis cs:486.1,1.6321);
+  \draw[guide] (axis cs:656.3,1.49) -- (axis cs:656.3,1.6150);
+  \node[anchor=south,font=\small] at (axis cs:486.1,1.640) {F (blue)};
+  \node[anchor=south,font=\small] at (axis cs:656.3,1.630) {C (red)};
+\end{axis}
+\end{tikzpicture}

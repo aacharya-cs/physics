@@ -1,0 +1,18 @@
+% semi_gates: the five basic logic gates (Vol VI Ch 8, fig:semi-gates).
+% circuitikz american symbols; inputs A, B, output Y; the Boolean expression under each.
+% NAND and NOR are AND and OR followed by NOT, shown by the small circle (bubble).
+\begin{tikzpicture}[circuit]
+  \foreach \x/\g/\expr/\name in {0/or/{Y=A+B}/OR,3.05/and/{Y=A\cdot B}/AND,9.45/nand/{Y=\overline{A\cdot B}}/NAND,12.55/nor/{Y=\overline{A+B}}/NOR}{
+    \node[american \g\space port,scale=0.9] (g) at (\x,0) {};
+    \draw (g.in 1) -- ++(-0.4,0) node[left] {$A$};
+    \draw (g.in 2) -- ++(-0.4,0) node[left] {$B$};
+    \draw (g.out) -- ++(0.35,0) node[right] {$Y$};
+    \node[anchor=north] at (\x-0.2,-0.75) {\name};
+    \node[anchor=north] at (\x-0.2,-1.2) {$\expr$};
+  }
+  \node[american not port,scale=0.9] (n) at (6.05,0) {};
+  \draw (n.in) -- ++(-0.3,0) node[left] {$A$};
+  \draw (n.out) -- ++(0.35,0) node[right] {$Y$};
+  \node[anchor=north] at (5.95,-0.75) {NOT};
+  \node[anchor=north] at (5.95,-1.2) {$Y=\overline{A}$};
+\end{tikzpicture}

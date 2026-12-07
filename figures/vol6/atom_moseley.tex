@@ -1,0 +1,31 @@
+% atom_moseley: Moseley's law for K-alpha lines (Vol VI Ch 2, fig:atom-moseley)
+% Line: Bohr model with one unit of screening, f = (3/4) R c (Z-1)^2, so
+%   sqrt(f) = sqrt(3Rc/4) (Z-1) = 4.966e7 Hz^{1/2} (Z-1)   (R = 1.097e7 /m, c = 2.998e8 m/s).
+% Points: measured K-alpha(1) energies (keV), converted with f = E/h:
+%   Ti 22: 4.511, Fe 26: 6.404, Ni 28: 7.478, Cu 29: 8.048, Zn 30: 8.639, Zr 40: 15.775,
+%   Mo 42: 17.479, Ag 47: 22.163, Sn 50: 25.271.
+%   sqrt(f)/1e9 = 1.044, 1.244, 1.345, 1.395, 1.445, 1.953, 2.056, 2.315, 2.472.
+% The simple model is within 1.5 percent; the small upward drift at high Z is a relativistic
+% effect not in the model.  Z = 43 (technetium) was an empty slot in 1913.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9cm, height=6.4cm,
+    xmin=15, xmax=55, ymin=0.6, ymax=2.75,
+    xlabel={atomic number $Z$}, ylabel={$\sqrt{f}$ ($10^9\,\mathrm{Hz}^{1/2}$)},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xtick={20,30,40,50}, ytick={1.0,1.5,2.0,2.5},
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill}]
+  \addplot[cPrim,domain=16:54] {0.04966*(x-1)};
+  \addplot[only marks,mark=*,mark size=1.6pt,cInk] coordinates {
+    (22,1.044) (26,1.244) (28,1.345) (29,1.395) (30,1.445) (40,1.953) (42,2.056) (47,2.315) (50,2.472)};
+  \node[anchor=north west,inner sep=1.5pt] at (axis cs:22,1.044) {Ti};
+  \node[anchor=north west,inner sep=1.5pt] at (axis cs:26,1.244) {Fe};
+  \node[anchor=north west,inner sep=1.5pt] at (axis cs:30,1.445) {Zn};
+  \node[anchor=north west,inner sep=1.5pt] at (axis cs:40,1.953) {Zr};
+  \node[anchor=south east,inner sep=1.5pt] at (axis cs:42,2.056) {Mo};
+  \node[anchor=south east,inner sep=1.5pt] at (axis cs:47,2.315) {Ag};
+  \node[anchor=south east,inner sep=1.5pt] at (axis cs:50,2.472) {Sn};
+  \draw[guide] (axis cs:43,0.6) -- (axis cs:43,2.10);
+  \node[anchor=north west,align=left,inner sep=1pt] at (axis cs:43.4,1.6) {$Z=43$: no element\\known in 1913};
+  \node[cPrim,anchor=south east,align=right] at (axis cs:33,1.75) {$\sqrt{f}=a\,(Z-1)$};
+\end{axis}
+\end{tikzpicture}

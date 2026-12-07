@@ -1,0 +1,45 @@
+% atom_levels: energy-level diagram of hydrogen with its spectral series (Vol VI Ch 2, fig:atom-levels)
+% E_n = -13.6/n^2 eV drawn to scale, 6 mm per eV:  -13.6, -3.40, -1.51, -0.850, -0.544, -0.378, 0.
+% Downward arrows (accent: each emits a photon of energy E_i - E_f) from n_i = n_f+1 ... 6 and
+% from n = infinity (the series limit) to n_f = 1 (Lyman), 2 (Balmer), 3 (Paschen),
+% 4 (Brackett), 5 (Pfund).  Labels for n >= 4 are fanned out with leaders because the levels
+% crowd together near E = 0.
+\begin{tikzpicture}[x=1mm,y=6mm]
+  \def\xr{104}
+  % levels
+  \foreach \n in {1,...,6}{
+    \pgfmathsetmacro\E{-13.6/(\n*\n)}
+    \draw[construction] (0,\E) -- (\xr,\E);}
+  \draw[construction,dash pattern=on 3pt off 1.5pt] (0,0) -- (\xr,0);
+  % labels on the right
+  \foreach \n/\E/\ly/\txt in {1/-13.6/-13.6/{-13.6},2/-3.4/-3.4/{-3.40},3/-1.511/-1.62/{-1.51},
+                              4/-0.85/-1.02/{-0.85},5/-0.544/-0.44/{-0.54},6/-0.378/0.16/{-0.38}}{
+    \draw[leader] (\xr,\E) -- (\xr+3,\ly);
+    \node[anchor=west,inner sep=1pt] at (\xr+3,\ly) {$n=\n$\quad$\txt$ eV};}
+  \draw[leader] (\xr,0) -- (\xr+3,0.76);
+  \node[anchor=west,inner sep=1pt] at (\xr+3,0.76) {$n=\infty$\quad$0$};
+  % series arrows
+  \newcommand{\series}[3]{% #1 = n_f, #2 = first x, #3 = name
+    \pgfmathsetmacro\Ef{-13.6/(#1*#1)}
+    \foreach \ni [count=\k from 0] in {7,6,...,\numexpr#1+1\relax}{
+      \pgfmathsetmacro\Ei{\ni==7 ? 0 : -13.6/(\ni*\ni)}
+      \draw[-smallhead,thin line,cAcc] (#2+2.6*\k,\Ei) -- (#2+2.6*\k,\Ef);}
+  }
+  \series{1}{20}{Lyman}
+  \series{2}{44}{Balmer}
+  \series{3}{63}{Paschen}
+  \series{4}{78}{Brackett}
+  \series{5}{90}{Pfund}
+  \node[anchor=north,align=center] at (26.5,-13.65) {Lyman (ultraviolet)};
+  \node[anchor=north,align=center] at (49,-3.45) {Balmer (visible)};
+  \node[anchor=north,align=center] at (67,-1.56) {Paschen};
+  \node[anchor=north,align=center,inner sep=1pt] at (80.6,-0.9) {Brackett};
+  \node[anchor=south,align=center,inner sep=1pt] at (91.5,0.05) {Pfund};
+  \node[anchor=south,align=center,inner sep=1pt] at (73,0.05) {infrared};
+  % ionisation and excitation energies
+  \draw[dim] (5,-13.6) -- (5,0);
+  \node[anchor=south,rotate=90,cSteel,inner sep=1pt] at (4.6,-6.8) {ionisation energy 13.6 eV};
+  \draw[dim] (12,-13.6) -- (12,-3.4);
+  \node[anchor=north,rotate=90,cSteel,inner sep=1pt] at (12.4,-8.5) {first excitation energy 10.2 eV};
+  \node[anchor=south west] at (0,0.1) {ionised};
+\end{tikzpicture}

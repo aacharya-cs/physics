@@ -1,0 +1,30 @@
+% dual_scale: de Broglie wavelengths beside the sizes of things (Vol VI Ch 1, fig:dual-scale)
+% Logarithmic scale of length in metres, x = 0.40 cm per decade, from 1e-36 m to 1 m.
+% Wavelengths (above, computed with h = 6.63e-34 J s):
+%   cricket ball 0.15 kg at 30 m/s: 1.5e-34 m        dust grain 1e-12 kg at 1 mm/s: 6.6e-19 m
+%   electron at 100 kV (relativistic): 3.7e-12 m      electron at 100 V: 1.23e-10 m
+%   thermal neutron (300 K): 1.45e-10 m               visible light (a photon, for comparison): 5e-7 m
+% Sizes (below): proton 1.7e-15 m, atom 1e-10 m, virus 1e-7 m, hair 8e-5 m, cricket ball 7e-2 m.
+\begin{tikzpicture}
+  \def\s{0.40}
+  \draw[thin line,-bookhead] (0,0) -- ({36*\s+0.3},0) node[anchor=west] {m};
+  \foreach \e in {-35,-30,...,0} {
+    \draw[thin line] ({(\e+36)*\s},-0.08) -- ({(\e+36)*\s},0.08);
+    \node[anchor=north,font=\footnotesize] at ({(\e+36)*\s},-0.1) {$10^{\e}$};}
+  % wavelengths above (matter waves primary; light accent)
+  \foreach \e/\h/\a/\t in {-33.82/0.9/south/{cricket ball},-18.18/0.9/south/{dust grain},-11.43/2.2/south east/{electron, \SI{100}{kV}},-9.91/1.55/south west/{electron, \SI{100}{V}; thermal neutron}}{
+    \draw[leader,cPrim] ({(\e+36)*\s},0) -- ({(\e+36)*\s},\h);
+    \node[dot,cPrim] at ({(\e+36)*\s},0) {};
+    \node[anchor=\a,text=cPrim,font=\footnotesize] at ({(\e+36)*\s},\h) {\t};}
+  \draw[leader,cAcc] ({(-6.3+36)*\s},0) -- ({(-6.3+36)*\s},0.9);
+  \node[dot,cAcc] at ({(-6.3+36)*\s},0) {};
+  \node[anchor=south,text=cAcc,font=\footnotesize] at ({(-6.3+36)*\s},0.9) {visible light};
+  \node[anchor=west,font=\footnotesize] at (0,2.45) {de~Broglie wavelengths};
+  % sizes below
+  \foreach \e/\h/\t in {-14.77/-1.0/{proton},-10/-1.0/{atom},-7/-1.6/{virus},-4.1/-1.0/{hair},-1.15/-1.6/{cricket ball}}{
+    \draw[leader,cSteel] ({(\e+36)*\s},0) -- ({(\e+36)*\s},\h);
+    \node[anchor=north,text=cSteel,font=\footnotesize] at ({(\e+36)*\s},\h) {\t};}
+  \node[anchor=west,font=\footnotesize] at (0,-1.35) {sizes of things};
+  \draw[dim] ({(-33.82+36)*\s},-0.55) -- ({(-14.77+36)*\s},-0.55)
+    node[midway,anchor=north,font=\footnotesize,text=cSteel] {nothing this small to diffract from};
+\end{tikzpicture}

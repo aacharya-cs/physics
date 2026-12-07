@@ -1,0 +1,26 @@
+% refr_snell: the laws of refraction at a plane boundary (Vol V Ch 2, fig:refr-snell).
+% Air (n1 = 1) above, glass (n2 = 1.5) below.  Angle of incidence i = 50 deg; Snell's law
+% sin r = sin 50 / 1.5 gives r = 30.7 deg, so the refracted ray bends towards the normal.
+% A weak reflected ray leaves at the angle of reflection i (thin, to show it is faint).
+\begin{tikzpicture}
+  \def\i{50}
+  \pgfmathsetmacro\r{asin(sin(\i)/1.5)}
+  \fill[glass,draw=none] (-3,0) rectangle (3,-2.2);
+  \draw[cPrim!70!cInk,thin line] (-3,0) -- (3,0);
+  \draw[guide] (0,2.2) -- (0,-2.2);
+  \node[anchor=south,font=\footnotesize,text=cGrey!60!cInk] at (0,2.2) {normal};
+  \draw[ray] (90+\i:2.8) -- (0,0);
+  \draw[ray] (0,0) -- (-90+\r:2.6);
+  \draw[cAcc!55,thin line,mid arrow=0.6] (0,0) -- (90-\i:2.2);
+  \draw[angle arc] (0,0.9) arc[start angle=90,end angle=90+\i,radius=0.9];
+  \node at (90+\i/2:1.18) {$i$};
+  \draw[angle arc] (0,-1.0) arc[start angle=-90,end angle=-90+\r,radius=1.0];
+  \node at (-90+\r/2:1.3) {$r$};
+  \draw[angle arc] (0,0.7) arc[start angle=90,end angle=90-\i,radius=0.7];
+  \node at (90-\i/2:0.95) {$i$};
+  \node[anchor=south west,text=cAcc] at (90+\i:2.8) {incident};
+  \node[anchor=south east,text=cAcc!70] at (90-\i:2.2) {reflected (weak)};
+  \node[anchor=north,text=cAcc] at (-90+\r:2.6) {refracted};
+  \node[anchor=west] at (1.6,0.35) {air, $n_1$};
+  \node[anchor=west,text=cPrim!70!cInk] at (1.6,-0.4) {glass, $n_2$};
+\end{tikzpicture}

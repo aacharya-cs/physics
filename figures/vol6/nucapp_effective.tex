@@ -1,0 +1,23 @@
+% nucapp_effective: physical, biological and effective removal (Vol VI Ch 7, fig:nucapp-effective)
+% Fraction of the isotope still in the body, with T_phys = 6 h and T_bio = 12 h:
+%   physical decay alone     2^(-t/6)     (primary)
+%   excretion alone          2^(-t/12)    (teal)
+%   both together            2^(-t/4),  1/T_eff = 1/6 + 1/12 = 1/4  (accent)
+% The half level crosses at 4, 6 and 12 h.  Colours only distinguish the three routes.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=8.6cm, height=5.6cm,
+    xmin=0, xmax=25, ymin=0, ymax=1.12, domain=0:24,
+    xtick={4,6,12,24}, ytick={0.5,1},
+    xlabel={time after the dose (\si{h})},
+    ylabel={fraction left in the body},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=2pt}]
+  \addplot[cTeal] {2^(-x/12)};
+  \addplot[cPrim] {2^(-x/6)};
+  \addplot[cAcc] {2^(-x/4)};
+  \draw[guide] (axis cs:0,0.5) -- (axis cs:12,0.5);
+  \foreach \T in {4,6,12}{\edef\temp{\noexpand\draw[guide] (axis cs:\T,0) -- (axis cs:\T,0.5);}\temp}
+  \draw[leader] (axis cs:24,0.25) -- (axis cs:25.2,0.27) node[anchor=west,text=cTeal] {excretion alone, $T_\text{bio}=\SI{12}{h}$};
+  \draw[leader] (axis cs:24,0.0625) -- (axis cs:25.2,0.15) node[anchor=west,text=cPrim] {decay alone, $T_\text{phys}=\SI{6}{h}$};
+  \draw[leader] (axis cs:24,0.0156) -- (axis cs:25.2,0.03) node[anchor=west,text=cAcc] {both together, $T_\text{eff}=\SI{4}{h}$};
+\end{axis}
+\end{tikzpicture}

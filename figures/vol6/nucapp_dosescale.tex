@@ -1,0 +1,37 @@
+% nucapp_dosescale: equivalent doses on a logarithmic scale (Vol VI Ch 7, fig:nucapp-dosescale)
+% Values (mSv) from Table tab:nucapp-doses and the text:
+%   chest X-ray 0.02; transcontinental flight 0.04; natural background 2.4 per year;
+%   abdominal CT 8-10 (drawn at 9); occupational limit 20 per year;
+%   deterministic effects from about 500-1000 received quickly (band);
+%   fatal to about half of those exposed 4000-5000 (band).
+% Position on the axis: x = 2 (log10 H + 2) cm, so 0.01 mSv at 0 and 10^4 mSv at 12 cm.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    mk/.style={circle,fill=cPrim,inner sep=0pt,minimum size=3.6pt},
+    lab/.style={align=center,font=\small}]
+  \pgfmathsetmacro{\Xa}{2*(log10(0.02)+2)}
+  \pgfmathsetmacro{\Xb}{2*(log10(0.04)+2)}
+  \pgfmathsetmacro{\Xc}{2*(log10(2.4)+2)}
+  \pgfmathsetmacro{\Xd}{2*(log10(9)+2)}
+  \pgfmathsetmacro{\Xe}{2*(log10(20)+2)}
+  \pgfmathsetmacro{\Xf}{2*(log10(100)+2)}
+  \pgfmathsetmacro{\Xg}{2*(log10(500)+2)}
+  \pgfmathsetmacro{\Xh}{2*(log10(1000)+2)}
+  \pgfmathsetmacro{\Xi}{2*(log10(4000)+2)}
+  \pgfmathsetmacro{\Xj}{2*(log10(5000)+2)}
+  \fill[cCrim!18] (\Xg,-0.12) rectangle (\Xh,0.12);
+  \fill[cCrim!45] (\Xi,-0.12) rectangle (\Xj,0.12);
+  \draw[-smallhead,line cap=round,outline] (-0.2,0) -- (12.5,0);
+  \foreach \e/\t in {0/$0.01$,2/$0.1$,4/$1$,6/$10$,8/$100$,10/$1000$,12/$10^4$}{
+    \draw[thin line] (\e,0) -- (\e,-0.12) node[anchor=north] {\t};}
+  \node[anchor=north] at (6,-0.65) {equivalent dose $H$ (\si{\milli\sievert}), logarithmic scale};
+  % markers above
+  \node[mk] at (\Xa,0) {}; \node[mk] at (\Xb,0) {}; \node[mk] at (\Xc,0) {};
+  \node[mk] at (\Xd,0) {}; \node[mk] at (\Xe,0) {};
+  \draw[leader] (\Xa,0.05) -- (\Xa-0.2,0.85) node[anchor=south,lab] {chest\\X-ray};
+  \draw[leader] (\Xb,0.05) -- (\Xb+0.5,0.85) node[anchor=south,lab] {long\\flight};
+  \draw[leader] (\Xc,0.05) -- (\Xc-0.1,0.85) node[anchor=south,lab] {natural\\background,\\one year};
+  \draw[leader] (\Xd,0.05) -- (\Xd+0.3,0.85) node[anchor=south,lab] {CT\\scan};
+  \draw[leader] (\Xe,0.05) -- (\Xe+0.4,2.05) node[anchor=south,lab] {work limit,\\one year};
+  \draw[leader] ({(\Xg+\Xh)/2},0.12) -- ({(\Xg+\Xh)/2},0.85) node[anchor=south,lab,text=cCrim] {radiation\\sickness\\begins};
+  \draw[leader] ({(\Xi+\Xj)/2},0.12) -- ({(\Xi+\Xj)/2},0.85) node[anchor=south,lab,text=cCrim] {fatal to\\about half};
+\end{tikzpicture}

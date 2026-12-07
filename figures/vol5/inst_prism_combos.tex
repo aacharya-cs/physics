@@ -1,0 +1,55 @@
+% inst_prism_combos: two thin prisms of crown and flint glass placed apex to base
+% (fig:inst-prism-combos).  Schematic: the prism angles and the ray bends are
+% exaggerated about five times; the flint angle is about 0.4 of the crown angle in (a)
+% and about 0.85 of it in (b), as in Example ex:inst-achromat-prisms so that they can be seen.  Directions of the red and
+% violet rays (degrees from +x) are chosen to show the two designs:
+% (a) achromatic pair: red and violet leave parallel (both at -14), so the colours
+%     recombine while the light is still deviated;
+% (b) direct-vision pair: the mean (yellow) ray leaves undeviated (0) while red (-4)
+%     and violet (+4) fan out; the flint prism dominates the dispersion, so violet is
+%     turned towards the flint's base (upwards), as in Example ex:inst-achromat-prisms.
+\begin{tikzpicture}
+  \tikzset{crown/.style={glass},flint/.style={fill=cTeal!14,draw=cTeal!70!cInk,thin line}}
+  % ---------------- (a) achromatic
+  \begin{scope}
+    \coordinate (a1) at (0,0); \coordinate (a2) at (1.7,0); \coordinate (a3) at (0.85,2.4);
+    \coordinate (b3) at (1.55,2.4);
+    \filldraw[crown] (a1) -- (a2) -- (a3) -- cycle;
+    \filldraw[flint] (a3) -- (a2) -- (b3) -- cycle;
+    \coordinate (E) at (intersection of {(-2,1.1)}--{(0,1.1)} and a1--a3);
+    \draw[construction,cInk!70,mid arrow] (-1.4,1.1) -- (E);
+    \coordinate (Rr) at (intersection of E--{$(E)+(-7:3)$} and a3--a2);
+    \coordinate (Rv) at (intersection of E--{$(E)+(-12:3)$} and a3--a2);
+    \coordinate (Sr) at (intersection of Rr--{$(Rr)+(-9:3)$} and a2--b3);
+    \coordinate (Sv) at (intersection of Rv--{$(Rv)+(-9.5:3)$} and a2--b3);
+    \draw[thin line,cCrim] (E) -- (Rr) -- (Sr);
+    \draw[thin line,cPlum] (E) -- (Rv) -- (Sv);
+    \draw[construction,cCrim] (Sr) -- ($(Sr)+(-14:2.2)$) node[anchor=south west,font=\small] {red};
+    \draw[construction,cPlum] (Sv) -- ($(Sv)+(-14:2.2)$) node[anchor=north west,font=\small] {violet};
+    \draw[guide] (E) -- ($(E)+(5.2,0)$);
+    \node[cPrim!70!cInk] at (0.85,0.45) {crown};
+    \node[cTeal!70!cInk,anchor=south] at (1.2,2.45) {flint};
+    \node[anchor=north,align=center] at (1.5,-0.45) {(a) achromatic pair:\\deviation without dispersion};
+  \end{scope}
+  % ---------------- (b) direct vision
+  \begin{scope}[xshift=7.4cm]
+    \coordinate (a1) at (0,0); \coordinate (a2) at (1.7,0); \coordinate (a3) at (0.85,2.4);
+    \coordinate (b3) at (2.28,2.4);
+    \filldraw[crown] (a1) -- (a2) -- (a3) -- cycle;
+    \filldraw[flint] (a3) -- (a2) -- (b3) -- cycle;
+    \coordinate (E) at (intersection of {(-2,1.1)}--{(0,1.1)} and a1--a3);
+    \draw[construction,cInk!70,mid arrow] (-1.4,1.1) -- (E);
+    \coordinate (Rr) at (intersection of E--{$(E)+(-8:3)$} and a3--a2);
+    \coordinate (Rv) at (intersection of E--{$(E)+(-12:3)$} and a3--a2);
+    \coordinate (Sr) at (intersection of Rr--{$(Rr)+(-2:3)$} and a2--b3);
+    \coordinate (Sv) at (intersection of Rv--{$(Rv)+(5:3)$} and a2--b3);
+    \draw[thin line,cCrim] (E) -- (Rr) -- (Sr);
+    \draw[thin line,cPlum] (E) -- (Rv) -- (Sv);
+    \draw[construction,cCrim] (Sr) -- ($(Sr)+(-4:2.0)$) node[anchor=west,font=\small] {red};
+    \draw[construction,cPlum] (Sv) -- ($(Sv)+(4:2.0)$) node[anchor=west,font=\small] {violet};
+    \draw[guide] (E) -- ($(E)+(4.3,0)$);
+    \node[cPrim!70!cInk] at (0.85,0.45) {crown};
+    \node[cTeal!70!cInk,anchor=south] at (1.55,2.45) {flint};
+    \node[anchor=north,align=center] at (1.5,-0.45) {(b) direct-vision pair:\\dispersion without deviation};
+  \end{scope}
+\end{tikzpicture}

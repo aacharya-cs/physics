@@ -1,0 +1,29 @@
+% refr_lensmaker: a thin lens as two refracting surfaces (fig:refr-lensmaker).
+% n = 1.5 in air, R1 = +1.6, R2 = -1.6 (thickness exaggerated), f = 1.6.  Object O at u = -3.6.
+% Surface 1 alone (n/v1 - 1/u = (n-1)/R1): v1 = 43.2, far to the right, so inside the glass the
+% ray heads towards I1 almost parallel to the axis.  Surface 2 takes I1 as its (virtual) object
+% and forms the final image I at v = 1/(1/f + 1/u) = 2.88.  The ray meets surface 1 at height
+% 0.70 and surface 2 at essentially the same height (x = -0.228 and +0.228 on the arcs).
+\begin{tikzpicture}
+  \def\u{-3.6}\def\v{2.88}\def\hA{0.70}
+  \coordinate (O) at (\u,0); \coordinate (I) at (\v,0);
+  % lens faces: circular arcs of radius 2.064 (half-height 1.15, half-thickness 0.35)
+  \filldraw[glass] (0,1.15) arc[start angle=33.86,end angle=-33.86,radius=2.064]
+     arc[start angle=213.86,end angle=146.14,radius=2.064] -- cycle;
+  \draw[optic axis] (-4.0,0) -- (4.6,0);
+  \coordinate (A) at (-0.228,\hA); \coordinate (B) at (0.228,\hA);
+  \draw[ray] (O) -- (A);
+  \draw[ray=0.7] (A) -- (B);
+  \draw[ray] (B) -- (I);
+  \draw[virtual ray] (B) -- (4.4,0.66);
+  \node[anchor=west,font=\footnotesize,align=left] at (3.3,0.95) {towards $I_1$\\(at $v_1$, far right)};
+  \fill[cFor] (O) circle[radius=0.06]; \fill[cPrim] (I) circle[radius=0.06];
+  \node[anchor=north,text=cFor] at (O) {$O$};
+  \node[anchor=north,text=cPrim] at (I) {$I$};
+  \node[anchor=south east,inner sep=1pt,font=\footnotesize] at (-0.2,1.0) {surface 1, $R_1$};
+  \node[anchor=south west,inner sep=1pt,font=\footnotesize] at (0.2,1.0) {surface 2, $R_2$};
+  \node[text=cPrim!70!cInk] at (0,-0.55) {$n$};
+  \draw[dim] (0,-1.35) -- node[below] {$u$} (\u,-1.35);
+  \draw[dim] (0,-1.35) -- node[below] {$v$} (\v,-1.35);
+  \draw[dimtick] (0,-1.15) -- (0,-1.45);
+\end{tikzpicture}

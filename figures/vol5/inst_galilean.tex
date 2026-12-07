@@ -1,0 +1,24 @@
+% inst_galilean: the Galilean telescope (fig:inst-galilean).  Objective f_o = 4.0 as in
+% fig:inst-telescope; diverging eyepiece f_e = -1.0 placed 3.0 behind the objective, in
+% front of the point (4, -0.562) where the objective would focus the light.  That point
+% lies in the eyepiece's (far-side) focal plane, so the rays leave parallel to the line
+% from the eyepiece centre (3,0) to (4,-0.562): tan beta = 0.562, beta = 29.3 deg,
+% falling like the incoming rays, so the image is upright.  Length f_o - |f_e| = 3.0.
+% Heights on the eyepiece: y0 + 3 s with s = (-0.562 - y0)/4: -0.271, -0.422, -0.572.
+\begin{tikzpicture}
+  \draw[optic axis] (-1.6,0) -- (6.0,0);
+  \filldraw[glass] (0,0.9) .. controls (0.2,0.35) and (0.2,-0.35) .. (0,-0.9)
+     .. controls (-0.2,-0.35) and (-0.2,0.35) .. (0,0.9);
+  \filldraw[glass] (2.88,0.85) -- (3.12,0.85) .. controls (3.0,0.3) and (3.0,-0.3) .. (3.12,-0.85)
+     -- (2.88,-0.85) .. controls (3.0,-0.3) and (3.0,0.3) .. (2.88,0.85) -- cycle;
+  \node[anchor=south] at (0,0.95) {objective};
+  \node[anchor=south] at (3,0.9) {diverging eyepiece};
+  \foreach \y/\ye in {0.6/-0.2715,0/-0.4215,-0.6/-0.5715}{
+    \draw[ray=0.5] ({-1.5},{\y+1.5*0.1405}) -- (0,\y);
+    \draw[thin line,cAcc] (0,\y) -- (3,\ye);
+    \draw[virtual ray] (3,\ye) -- (4,-0.562);
+    \draw[ray=0.6] (3,\ye) -- ++(-29.34:2.2);}
+  \node[dot,cInk] at (4,-0.562) {};
+  \draw[dim] (0,-1.2) -- (3,-1.2);
+  \node[knockout,text=cSteel] at (1.5,-1.2) {$f_o-|f_e|$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% diff_brewster_dipole: why the reflected light vanishes for one polarisation (Vol V Ch 5,
+% fig:diff-brewster-dipole).  The in-plane field of the refracted wave drives the electrons of the
+% glass to oscillate perpendicular to the refracted ray, i.e. along -90 + r + 90 = r = 33.7 deg from
+% the horizontal.  An oscillating dipole radiates with intensity proportional to sin^2 of the angle
+% from its axis (Volume IV, ch:emwaves), drawn as the polar lobes r = 1.3 sin^2(phi - 33.7 deg).
+% At Brewster's angle the reflected direction (elevation 90 - 56.3 = 33.7 deg) lies along the
+% dipole axis, where it radiates nothing.
+\begin{tikzpicture}
+  \def\r{33.69}
+  \fill[cPrim!12] (-3.0,-2.4) rectangle (3.4,0);
+  \draw[cPrim!70!cInk,thin line] (-3.0,0) -- (3.4,0);
+  \node[anchor=north west] at (-2.9,-0.05) {glass};
+  \draw[guide] (0,2.0) -- (0,-2.4);
+  % refracted ray and the dipole on it
+  \coordinate (D) at ({-90+\r}:1.55);
+  \fill[cPlum!14,draw=cPlum,thin line] plot[domain=0:360,samples=145,smooth cycle]
+     ({0.860+0.85*sin(\x-\r)^2*cos(\x)},{-1.290+0.85*sin(\x-\r)^2*sin(\x)});
+  \draw[ray=0.3] (0,0) -- ({-90+\r}:2.6);
+  \draw[{smallhead}-{smallhead},construction,cAcc] ($(D)+({\r}:0.5)$) -- ($(D)+({\r+180}:0.5)$);
+  \node[point mass] at (D) {};
+  % the reflected direction lies along the dipole axis
+  \draw[guide,cInk] ($(D)+({\r+180}:1.2)$) -- ++({\r}:3.4);
+  \draw[virtual ray] (0,0) -- ({90-56.31}:2.4);
+  \node[anchor=west,font=\footnotesize,align=left] at ({90-56.31}:2.4) {reflected direction:\\[-1pt]no in-plane light};
+  \node[anchor=north west,font=\footnotesize,align=left] at ($(D)+(0.85,-0.55)$) {electrons oscillate\\[-1pt]across the refracted ray;\\[-1pt]radiation pattern $\propto\sin^2$};
+  \node[anchor=north east,font=\footnotesize] at ({-90+\r}:2.6) {refracted};
+\end{tikzpicture}

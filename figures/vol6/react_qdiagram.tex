@@ -1,0 +1,33 @@
+% react_qdiagram: rest-energy ladders for an exoergic and an endoergic reaction (Vol VI Ch 6, fig:react-qdiagram)
+% Vertical axis: total rest energy (m_a + m_X)c^2 or (m_b + m_Y)c^2 (schematic).
+% Left, Q > 0 (e.g. 7Li(p,alpha)alpha, Q = +17.3 MeV): the products lie lower and the
+%   drop Q appears as kinetic energy (accent, the book's colour for K).
+% Right, Q < 0 (14N(alpha,p)17O, Q = -1.19 MeV), drawn to scale at 1 cm per MeV:
+%   the products lie |Q| = 1.19 MeV higher.  The projectile must bring
+%   K_th = |Q|(1 + m_a/m_X) = 1.19 (1 + 4.003/14.003) = 1.53 MeV; the extra
+%   0.34 MeV is the kinetic energy of the centre of mass, which cannot be converted.
+% Levels ink; Q and K accent; the CM share grey.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    lev/.style={construction,cInk},
+    kbar/.style={-smallhead,thin line,cAcc}]
+  % ---- left panel: exoergic
+  \node[anchor=south] at (1.5,3.45) {exoergic, $Q>0$};
+  \draw[lev] (0.3,2.6) -- (2.7,2.6) node[anchor=west] {$a+\mathrm X$};
+  \draw[lev] (0.3,0.6) -- (2.7,0.6) node[anchor=west] {$b+\mathrm Y$};
+  \draw[kbar] (1.5,2.6) -- (1.5,0.65);
+  \node[cAcc,anchor=west,align=left] at (1.6,1.6) {$Q$ released\\as kinetic energy};
+  \draw[-smallhead,thin line,cInk] (-0.25,0.2) -- (-0.25,3.1) node[midway,rotate=90,anchor=south] {rest energy};
+  % ---- right panel: endoergic, 1 cm per MeV
+  \begin{scope}[xshift=6.6cm]
+  \node[anchor=south] at (1.5,3.45) {endoergic, $Q<0$};
+  \draw[lev] (0.3,0.6) -- (2.7,0.6) node[anchor=west] {$\alpha+\iso{14}{N}$};
+  \draw[lev] (0.3,1.79) -- (2.7,1.79) node[anchor=west] {$p+\iso{17}{O}$};
+  \draw[{smallhead}-{smallhead},thin line,cInk] (0.75,0.62) -- (0.75,1.77);
+  \node[anchor=east] at (0.7,1.2) {$|Q|=\SI{1.19}{\MeV}$};
+  \draw[kbar] (1.8,0.6) -- (1.8,2.13);
+  \draw[guide] (1.55,2.13) -- (2.7,2.13);
+  \node[cAcc,anchor=west] at (2.75,2.25) {$K_{\text{th}}=\SI{1.53}{\MeV}$};
+  \fill[cGrey!45] (1.66,1.79) rectangle (1.94,2.13);
+  \draw[leader] (1.66,1.96) -- (1.1,2.75) node[anchor=east,align=right] {$\SI{0.34}{\MeV}$ stays as\\CM kinetic energy};
+  \end{scope}
+\end{tikzpicture}

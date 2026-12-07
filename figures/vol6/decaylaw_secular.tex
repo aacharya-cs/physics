@@ -1,0 +1,36 @@
+% decaylaw_secular: secular equilibrium down the radium-226 chain (Vol VI Ch 5,
+% fig:decaylaw-secular).
+% In secular equilibrium every member has the activity of the head, lambda_i N_i = lambda_Ra N_Ra,
+% so N_i/N_Ra = T_i/T_Ra.  Half-lives: Ra-226 1600 y, Rn-222 3.82 d, Po-218 3.10 min,
+% Pb-214 26.8 min, Bi-214 19.9 min, Po-214 164 us (1 y = 3.156e7 s).
+% log10(N_i/N_Ra): 0, -5.185, -8.434, -7.497, -7.626, -14.488  (python3).
+% Bars: length = (log10 + 15) x 0.52 cm, so the axis runs from 1e-15 to 1.
+\begin{tikzpicture}[x=0.52cm,y=0.62cm]
+  \foreach \row/\lab/\T/\lg in {0/{\iso{226}{Ra}}/{1600\,y}/0,
+      1/{\iso{222}{Rn}}/{3.82\,d}/-5.185, 2/{\iso{218}{Po}}/{3.10\,min}/-8.434,
+      3/{\iso{214}{Pb}}/{26.8\,min}/-7.497, 4/{\iso{214}{Bi}}/{19.9\,min}/-7.626,
+      5/{\iso{214}{Po}}/{164\,\si{\micro\second}}/-14.488}{
+    \pgfmathsetmacro\len{\lg+15}
+    \draw[strip] (0,-\row-0.3) rectangle (\len,-\row+0.3);
+    \node[anchor=east] at (-3.6,-\row) {$\lab$};
+    \node[anchor=east,cSteel] at (-0.3,-\row) {\T};
+    \draw[K bar] (17.6,-\row-0.3) rectangle (20.6,-\row+0.3);
+  }
+  % decay arrows down the left
+  \foreach \a/\b/\m in {0/1/\alpha,1/2/\alpha,2/3/\alpha,3/4/\beta^-,4/5/\beta^-}{
+    \draw[-smallhead,thin line] (-7.2,-\a-0.15) -- (-7.2,-\b+0.15);
+    \node[anchor=east,font=\footnotesize] at (-7.3,-\a-0.5) {$\m$};
+  }
+  % axis
+  \draw[thin line] (0,-5.55) -- (15,-5.55);
+  \foreach \e in {-15,-12,-9,-6,-3,0}{
+    \pgfmathsetmacro\xx{\e+15}
+    \draw[thin line] (\xx,-5.55) -- (\xx,-5.7);
+    \node[anchor=north] at (\xx,-5.7) {$10^{\e}$};
+  }
+  \node[anchor=north] at (7.5,-6.5) {number of nuclei $N_i/N_{\mathrm{Ra}}=T_i/T_{\mathrm{Ra}}$ (log scale)};
+  \node[anchor=south,cPrim] at (7.5,0.45) {number of nuclei};
+  \node[anchor=south,cAcc] at (19.1,0.45) {activity};
+  \node[anchor=north,cAcc,align=center] at (19.1,-5.55) {all equal\\ to $\Act_{\mathrm{Ra}}$};
+  \node[anchor=south east,cSteel] at (-0.3,0.45) {$\Thalf$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% intf_wavetrains: why two lamps give no fringes (Vol V Ch 4, fig:intf-wavetrains)
+% Each ordinary source emits a succession of wave trains whose phase jumps at random.
+% Drawn with a period of 0.25 cm (a real train holds 10^5 or more cycles).
+% Source 1: jumps at t = 0, 1.7, 3.1, 5.0, 6.4, 8.3 with phases 0,140,260,60,300,190 deg.
+% Source 2: jumps at t = 0, 1.1, 2.6, 4.2, 5.8, 7.5, 9.1 with phases 90,330,30,210,120,250,10 deg.
+% Bottom: the phase difference phi = phase2 - phase1 (mod 360 deg), a step function computed
+% from the two lists (90,330,190,250,130,310,150,60,180,310,60,180 deg on the merged intervals).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \a/\b/\p in {0/1.7/0, 1.7/3.1/140, 3.1/5.0/260, 5.0/6.4/60, 6.4/8.3/300, 8.3/10/190}{
+    \draw[thin line,cPrim,domain=\a:\b,samples=90] plot (\x,{2.6+0.32*sin(1440*\x+\p)});}
+  \foreach \a/\b/\p in {0/1.1/90, 1.1/2.6/330, 2.6/4.2/30, 4.2/5.8/210, 5.8/7.5/120, 7.5/9.1/250, 9.1/10/10}{
+    \draw[thin line,cTeal,domain=\a:\b,samples=90] plot (\x,{1.5+0.32*sin(1440*\x+\p)});}
+  \foreach \x in {1.7,3.1,5.0,6.4,8.3} \draw[guide] (\x,2.18) -- (\x,3.02);
+  \foreach \x in {1.1,2.6,4.2,5.8,7.5,9.1} \draw[guide] (\x,1.08) -- (\x,1.92);
+  \node[anchor=east,text=cPrim] at (-0.15,2.6) {lamp 1};
+  \node[anchor=east,text=cTeal] at (-0.15,1.5) {lamp 2};
+  % phase difference
+  \draw[thin line,-smallhead] (0,-1.0) -- (10.4,-1.0) node[anchor=north east] {time};
+  \draw[thin line,-smallhead] (0,-1.0) -- (0,0.55) node[anchor=east] {$\phi$};
+  \draw[guide] (0,0.3) -- (10,0.3);
+  \node[anchor=east,font=\footnotesize] at (-0.05,0.3) {$2\pi$};
+  \node[anchor=east,font=\footnotesize] at (-0.05,-1.0) {$0$};
+  \draw[construction,cPlum] (0,{-1+1.3*90/360}) -- (1.1,{-1+1.3*90/360})
+    \foreach \a/\b/\p in {1.1/1.7/330, 1.7/2.6/190, 2.6/3.1/250, 3.1/4.2/130, 4.2/5.0/310, 5.0/5.8/150,
+                          5.8/6.4/60, 6.4/7.5/180, 7.5/8.3/310, 8.3/9.1/60, 9.1/10/180}{
+      -- (\a,{-1+1.3*\p/360}) -- (\b,{-1+1.3*\p/360})};
+\end{tikzpicture}

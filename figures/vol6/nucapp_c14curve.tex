@@ -1,0 +1,36 @@
+% nucapp_c14curve: reading a radiocarbon age off the decay curve (Vol VI Ch 7, fig:nucapp-c14curve)
+% A/A_living = 2^(-t/5730 yr), t in thousands of years.
+% Left (linear): readings for the examples of the chapter
+%   hearth  A/A_living = 3.45/13.8 = 0.25  ->  t = 2 x 5.73 = 11.46 kyr
+%   bone    A/A_living = 0.60              ->  t = 5.73 log2(1/0.6) = 4.22 kyr
+% Right (logarithmic): the curve down to 50 kyr, where 2^(-50/5.73) = 0.0024 of the
+% carbon-14 is left, about the level of the counting background (shaded, schematic).
+\begin{tikzpicture}
+\begin{groupplot}[bookplot,
+    group style={group size=2 by 1, horizontal sep=21mm},
+    width=7.0cm, height=5.0cm]
+  \nextgroupplot[xmin=0, xmax=31, ymin=0, ymax=1.12, domain=0:30,
+      xlabel={age $t$ (thousand years)}, ylabel={$\Act/\Act_{\text{living}}$},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=2pt},
+      xtick={0,5.73,11.46,17.19,22.92}, xticklabels={$0$,$\Thalf$,$2\Thalf$,$3\Thalf$,$4\Thalf$},
+      ytick={0.25,0.6,1}, yticklabels={$\frac14$,$0.6$,$1$}]
+  \addplot[cPrim] {2^(-x/5.73)};
+  \draw[guide] (axis cs:0,0.25) -- (axis cs:11.46,0.25) -- (axis cs:11.46,0);
+  \draw[guide] (axis cs:0,0.60) -- (axis cs:4.22,0.60) -- (axis cs:4.22,0);
+  \node[dot,cPrim] at (axis cs:11.46,0.25) {};
+  \node[dot,cPrim] at (axis cs:4.22,0.60) {};
+  \node[anchor=south west] at (axis cs:11.8,0.27) {hearth};
+  \node[anchor=south west] at (axis cs:4.5,0.62) {bone};
+  \nextgroupplot[ymode=log, xmin=0, xmax=62, ymin=4e-4, ymax=1.6, domain=0:60,
+      xlabel={age $t$ (thousand years)}, ylabel={$\Act/\Act_{\text{living}}$},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=2pt},
+      xtick={0,20,40,60}, ytick={1,0.1,0.01,0.001},
+      yticklabels={$1$,$10^{-1}$,$10^{-2}$,$10^{-3}$}]
+  \fill[cGrey!35] (axis cs:0,4e-4) rectangle (axis cs:60,2.4e-3);
+  \addplot[cPrim] {2^(-x/5.73)};
+  \node[dot,cPrim] at (axis cs:50,0.00236) {};
+  \node[anchor=south west,align=left] at (axis cs:2,6e-4) {lost in the background};
+  \node[anchor=south west,align=left] at (axis cs:33,0.012) {$\approx0.2\%$ left\\at \num{50000} years};
+  \draw[leader] (axis cs:44,0.012) -- (axis cs:49.5,0.0027);
+\end{groupplot}
+\end{tikzpicture}

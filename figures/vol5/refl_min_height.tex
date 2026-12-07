@@ -1,0 +1,34 @@
+% refl_min_height: the shortest plane mirror in which a person sees the whole body (Vol V Ch 1,
+% fig:refl-min-height).  Person of height H = 3.4 (top of head T) with eye E at 3.15, standing 2.0 from
+% the mirror.  The ray from T reaches E after reflecting at height (3.4 + 3.15)/2 = 3.275; the ray from
+% the feet reflects at 3.15/2 = 1.575.  Mirror length 3.275 - 1.575 = 1.7 = H/2, whatever the distance.
+\begin{tikzpicture}
+  \fill[ground strip] (-0.9,-0.18) rectangle (4.9,0);
+  \draw[outline] (-0.9,0) -- (4.9,0);
+  % the person (simple figure), feet at (0,0), top of head at 3.4, eye at 3.15
+  \draw[outline,fill=cBlock] (0,3.15) circle[radius=0.25];
+  \draw[outline] (0,2.9) -- (0,1.4) (0,1.4) -- (-0.18,0) (0,1.4) -- (0.18,0) (0,2.55) -- (-0.4,1.7) (0,2.55) -- (0.4,1.7);
+  \node[dot,minimum size=2.6pt] at (0.08,3.15) {};
+  % its virtual image
+  \begin{scope}[cPrim,dash pattern=on 2pt off 1.5pt]
+  \draw[thin line] (4,3.15) circle[radius=0.25];
+  \draw[thin line] (4,2.9) -- (4,1.4) (4,1.4) -- (3.82,0) (4,1.4) -- (4.18,0) (4,2.55) -- (3.6,1.7) (4,2.55) -- (4.4,1.7);
+  \end{scope}
+  % wall and mirror
+  \draw[guide] (2,0) -- (2,3.9);
+  \fill[mirror back] (2,1.575) rectangle (2.14,3.275);
+  \draw[mirror] (2,1.575) -- (2,3.275);
+  \draw[ray] (0,3.4) -- (2,3.275);
+  \draw[ray] (2,3.275) -- (0.08,3.15);
+  \draw[ray] (0.05,0) -- (2,1.575);
+  \draw[ray] (2,1.575) -- (0.08,3.15);
+  \draw[virtual ray] (2,3.275) -- (4,3.4);
+  \draw[virtual ray] (2,1.575) -- (4,0);
+  \node[anchor=east] at (-0.25,3.15) {$E$};
+  \node[anchor=south east,inner sep=1pt] at (0,3.4) {$T$};
+  \draw[dim] (-0.75,0) -- (-0.75,3.4) node[midway,left] {$H$};
+  \draw[dim] (2.45,1.575) -- (2.45,3.275) node[midway,right] {$H/2$};
+  \draw[dimtick] (2.14,1.575) -- (2.6,1.575);
+  \draw[dimtick] (2.14,3.275) -- (2.6,3.275);
+  \draw[dim] (2.45,0) -- (2.45,1.575) node[midway,right] {$h_E/2$};
+\end{tikzpicture}

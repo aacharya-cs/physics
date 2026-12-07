@@ -1,0 +1,1494 @@
+\partdivider{B}{Wave Optics}{Rays are what light looks like when every obstacle and every path difference is huge compared with its wavelength; when they are not, light shows that it is a wave, and its interference, diffraction and polarisation measure wavelengths, test surfaces and explain colours that no ray can.}{\chref{ch:interference} Wavefronts and Interference\\[1.2mm]
+\chref{ch:diffraction} Diffraction and Polarisation}
+
+\ncertchapter{4}{Wavefronts and Interference}\chlabel{ch:interference}
+
+Part~A treated light as rays: straight lines that bend at a surface by rules taken from experiment. Those
+rules built every mirror, lens, eye and telescope of \chsref{ch:reflection}{ch:instruments}, and they
+never needed to say what light is. Now look at a soap bubble. Its film is colourless soapy water, yet it
+shimmers with bands of colour that shift as the film drains, and just before it bursts the top turns black.
+A drop of oil on a wet road does the same. No rule about rays can produce a colour from a colourless film,
+and certainly none can produce darkness where light is plainly falling. Thomas Young, in 1801, showed
+where the colours come from: two beams of light, added together, can make darkness. Light is a wave, and
+waves interfere.
+
+\begin{motivbox}{What this chapter does, and what it builds on}
+It opens Part~B, wave optics. It first lists what ray optics cannot explain, then gives the wave picture
+its working tool, Huygens' principle, and checks it by deriving the laws of reflection and refraction, which
+Sections~\ref{sec:reflection-laws} and~\ref{sec:refraction-laws} took from experiment and explained by the principle of
+least time (Section~\ref{sec:refraction-laws} also sketched a moving wavefront). It explains why two lamps never
+show interference and how coherent sources are made. The addition of two waves of one frequency, with its
+phasors and its rule $\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\cos\phi$, was done for waves on strings
+and in air in \chref{ch:standing} (Section~\ref{sec:interference-waves}); here it is recalled and applied to
+light, whose wave is the electromagnetic wave of \chref{ch:emwaves}. The chapter then works through Young's
+double-slit experiment and the colours of thin films, and ends with the question every student asks: where
+does the light go at a dark fringe? The phasor method comes from the Foundations
+(\chref{ch:toolkit}, Section~\ref{sec:f-phasor}). \chref{ch:diffraction} continues with diffraction and
+polarisation.
+\end{motivbox}
+
+Three notes on notation. Frequency is written $\nu$ in this volume, because $f$ is a focal length; so the
+angular frequency is $\omega=2\pi\nu$. The intensity of light, the power it carries per unit area (in
+\si{W/m^2}), is $\Inten$. And the integer that counts fringes, the \emph{order}, is $m$: magnification, which
+used the same letter in Part~A, does not appear in this chapter.
+
+% =====================================================================
+\section{Why Light Must Be a Wave}\label{sec:light-wave}
+
+Ray optics is a model, and a model is judged by what it explains. Its successes are real: straight-line
+propagation, sharp shadows, the laws of reflection and refraction, every image of Part~A. But a careful
+look turns up five facts it cannot touch.
+\begin{enumerate}
+\item \textbf{Light spreads round edges.} Light through a slit a fraction of a millimetre wide spreads far
+wider than the slit's geometric shadow, and the edge of any shadow, looked at closely, is fringed with faint
+bands. Francesco Grimaldi described this in 1665 and called it \emph{diffraction}. Rays do not bend
+in empty space.
+\item \textbf{Light added to light can give darkness.} In Young's experiment (Section~\ref{sec:ydse}) a
+screen lit through one slit is evenly bright; open a second slit beside it and dark bands appear where
+there was light before. Adding more light reduced the brightness. A stream of particles cannot do that.
+\item \textbf{Thin films are coloured.} Soap bubbles, oil films and the blue of a fresh lens coating are
+colourless materials showing colours that depend on their thickness (Section~\ref{sec:thin-films}).
+\item \textbf{Light can be polarised.} Light passed through one crystal of tourmaline is almost all
+stopped by a second, turned through a right angle: light has a direction across its line of travel. That
+is a property of a transverse wave (Section~\ref{sec:polarisation}).
+\item \textbf{Light is slower in water.} Newton's particles of light, attracted by the denser medium, had
+to speed up on entering water to bend towards the normal; Huygens' waves had to slow down. Foucault's direct
+comparison of 1850, described in Section~\ref{sec:refraction-laws}, found light slower in water, as the wave picture
+requires.
+\end{enumerate}
+Each fact fits a wave, and the last one decides between the two pictures outright. The wave is the
+electromagnetic wave of \chref{ch:emwaves} (Section~\ref{sec:em-wave}), with electric and magnetic fields
+oscillating across its direction of travel, and its wavelength sets the scale of everything in this part.
+
+\textbf{Why rays work so well.} Section~\ref{sec:light-rays} gave the reason in advance. Visible light has
+wavelengths from about \SI{400}{nm} to \SI{700}{nm}, and an opening of width $a$ spreads a wave through an angle
+of about $\lambda/a$: for a door, two million wavelengths wide, or a lens, a hundred thousand, far too little to
+notice. Ray optics is not wrong; it is the limit of wave optics when every aperture and obstacle is many
+wavelengths across, and Section~\ref{sec:ray-optics-limit} makes that limit quantitative.
+
+\begin{remarkbox}{Particles, waves, and then photons}
+Newton (1704) favoured particles: they explained straight-line propagation and sharp shadows easily, and his
+authority kept the particle picture dominant for a century. Christiaan Huygens (1678) had proposed waves.
+Young's two slits (1801), Augustin Fresnel's theory of diffraction (1815 to 1818) and Foucault's measurement
+(1850) settled the matter for the wave, and Maxwell (1865) showed what was waving. The story has a final
+turn: in its exchanges of energy with matter, light comes in lumps, \emph{photons}, as \chref{ch:dualnature}
+shows. The photon does not undo this chapter. Interference fringes build up even when the
+light is so faint that photons arrive one at a time; the wave tells where they are likely to land.
+\end{remarkbox}
+
+\begin{trapbox}{Wave optics does not overturn ray optics}
+Every result of Part~A still holds wherever apertures are large compared with the wavelength. Wave optics
+explains \emph{why} the ray rules work and tells you when they stop working. It also gives the rules
+something they lacked, a single picture behind them: the refractive index, defined as $c/v$ in
+Section~\ref{sec:refraction-laws}, comes out of the next section's construction as a ratio of wave speeds, with no
+further assumption.
+\end{trapbox}
+
+% =====================================================================
+\section{Wavefronts and Huygens' Principle}\label{sec:huygens}
+
+To turn ``light is a wave'' into predictions we need a way to follow a wave as it travels, reflects and
+refracts. Christiaan Huygens found one in 1678, two centuries before anyone knew what the wave was made of.
+It works with wavefronts.
+
+\subsection*{Wavefronts and rays}
+\addcontentsline{toc}{subsection}{Wavefronts and rays}
+
+\begin{defbox}{Wavefront}
+A \textbf{wavefront} is a surface on which every point of the wave has the same phase at a given instant:
+for example, the surface through all the crests. As the wave travels, each wavefront moves with the wave
+speed $v$ ($c$ in vacuum), and successive crests are one wavelength $\lambda$ apart.
+\end{defbox}
+
+A pebble dropped in a pond makes circular crests; a point source of light in a uniform medium makes
+spherical wavefronts, centred on the source (Figure~\ref{fig:intf-wavefronts}(a)). Far from the source, a
+small piece of a large sphere is nearly flat: sunlight and light from a distant lamp arrive as \emph{plane}
+wavefronts (Figure~\ref{fig:intf-wavefronts}(b)). A long thin source, such as a slit lit from behind, gives
+cylindrical wavefronts.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_wavefronts}
+\figcaption{fig:intf-wavefronts}{Wavefronts (teal) and rays (orange). (a) Round a point source the
+wavefronts are spheres one wavelength apart and the rays point radially outwards. (b) Far from the source a
+small part of a sphere is flat, so the wavefronts are planes and the rays parallel. Notice that in both the
+rays cross the wavefronts at right angles.}
+\end{figure}
+
+The rays of Part~A now have a meaning: a \textbf{ray} is a line drawn along the direction in which the
+wavefront travels, and in a uniform medium whose speed is the same in every direction it is perpendicular to the wavefronts. A
+bundle of rays from a point is a spherical wave; a parallel beam is a plane wave.
+
+\textbf{How the amplitude falls.} Energy conservation fixes how a wave weakens as it spreads
+(\chref{ch:travelling}, Section~\ref{sec:wave-energy}). A point source spreads its power over a sphere
+of area $4\pi s^2$ at a distance $s$, so the intensity falls as $1/s^2$; since intensity goes as the square of the
+amplitude, the amplitude falls as $1/s$. A line source spreads its power over a cylinder of area $2\pi
+s\ell$ for a length $\ell$, so $\Inten\propto1/s$ and the amplitude goes as $1/\sqrt s$. A plane wave does
+not spread at all, and (ignoring absorption) keeps its amplitude.
+
+\subsection*{Huygens' principle}
+\addcontentsline{toc}{subsection}{Huygens' principle}
+
+Given a wavefront now, where will it be a short time $\Delta t$ later? Huygens' answer treats every point
+of the wavefront as a new source.
+
+\begin{keybox}{Huygens' principle}
+\begin{enumerate}
+\item Every point on a wavefront acts as a source of \textbf{secondary wavelets}, which spread out in the
+forward direction with the speed of the wave in that medium.
+\item The new wavefront, a time $\Delta t$ later, is the surface that touches all the secondary wavelets
+(their forward \emph{envelope}). In a medium of speed $v$ each wavelet has radius $v\,\Delta t$.
+\end{enumerate}
+\end{keybox}
+
+Figure~\ref{fig:intf-huygens} shows the construction. From a plane wavefront $AB$, wavelets of radius
+$v\,\Delta t$ have a common tangent $A'B'$, a plane parallel to $AB$ and a distance $v\,\Delta t$ ahead: a
+plane wave stays plane and travels in a straight line. From a spherical wavefront of radius $s$ about $S$,
+the envelope is a sphere of radius $s+v\,\Delta t$ about the same centre: a spherical wave stays spherical.
+The construction reproduces straight-line propagation, and the reason it is worth having is that it keeps
+working when the speed changes from place to place, as it does at the surface of glass.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_huygens}
+\figcaption{fig:intf-huygens}{Huygens' construction. Each point of the old wavefront sends out a wavelet
+of radius $v\,\Delta t$; the new wavefront is their forward envelope. (a) A plane wavefront advances as a
+plane. The backward halves of the wavelets (grey, dashed) would build a wave running backwards, which is
+not observed; Huygens simply discarded them. (b) A spherical wavefront advances as a larger sphere about the
+same centre $S$.}
+\end{figure}
+
+\textbf{What the principle assumes, and where it stops.} Two parts of the construction are put in by hand.
+The wavelets are kept only in the forward direction: their backward halves (grey in
+Figure~\ref{fig:intf-huygens}(a)) would form a wavefront running back towards the source, and none is seen. And
+the construction says where a wavefront goes, but not how bright the light is anywhere. Fresnel repaired
+both defects in 1818 by letting the wavelets \emph{interfere}, adding them with their phases, and Kirchhoff
+later derived the result from the wave equation, including a factor that makes the wavelets weaker at
+large angles and zero straight backwards. That derivation is beyond this book, so the principle is used here as stated, without proof. For
+locating wavefronts, all we need in this section, it gives exactly the right answers. Its interference
+form returns in Section~\ref{sec:single-slit} to explain diffraction.
+
+\subsection*{Reflection from Huygens' principle}
+\addcontentsline{toc}{subsection}{Reflection from Huygens' principle}
+
+A plane wave strikes a plane mirror (Figure~\ref{fig:intf-reflection}). The angle of incidence $i$ is the
+angle between the incident ray and the normal; since a ray is perpendicular to its wavefront and the normal is
+perpendicular to the mirror, $i$ is also the angle between the incident wavefront and the mirror.
+
+\begin{derivbox}{The law of reflection}
+\stepn{1} \textbf{Set the clock.} Let the end $A$ of the incident wavefront $AB$ touch the mirror at time
+zero. The other end, $B$, still has a distance $BC$ to go to reach the mirror at $C$; it gets there after a
+time $\tau$, with $BC=v\tau$.
+
+\stepn{2} \textbf{Let $A$ send out a wavelet.} During that time the wavelet from $A$ spreads back into the
+same medium, with the same speed, to radius $AE=v\tau$. Every point of the mirror between $A$ and $C$ is
+reached in turn by the incident wavefront and sends out its own wavelet, smaller the later it starts.
+
+\stepn{3} \textbf{Draw the envelope.} At time $\tau$ the reflected wavefront is the tangent from $C$ to
+all these wavelets; it touches the wavelet from $A$ at $E$, so $CE$ is the reflected wavefront and $AE$ is
+perpendicular to it.
+
+\stepn{4} \textbf{Compare triangles.} Triangles $ABC$ and $CEA$ are right-angled (at $B$ and $E$), share
+the hypotenuse $AC$, and have $BC=AE=v\tau$. They are congruent, so $\angle BAC=\angle ECA$. The first is
+the angle of incidence $i$ and the second the angle of reflection $r$, the angle the reflected wavefront
+makes with the mirror. Hence
+\[
+\boxed{\;i=r\;}
+\]
+The reflected ray, perpendicular to $CE$, lies in the plane of the figure, which contains the incident ray
+and the normal.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_reflection}
+\figcaption{fig:intf-reflection}{Reflection by Huygens' construction. While $B$ travels $v\tau$ to the
+mirror at $C$, the wavelet from $A$ grows to the same radius $v\tau$. The reflected wavefront $CE$ is the
+tangent from $C$. Notice the two right triangles $ABC$ and $CEA$ on the common side $AC$: they are
+congruent, so the angle of reflection $r$ equals the angle of incidence $i$.}
+\end{figure}
+
+\subsection*{Refraction from Huygens' principle}
+\addcontentsline{toc}{subsection}{Refraction from Huygens' principle}
+
+Refraction is the more telling test, because here the two media have different wave speeds, $v_1$ above the
+surface and $v_2$ below. Section~\ref{sec:refraction-laws} already followed a wavefront across a boundary, taking for
+granted that each point of the boundary, once the wave reaches it, launches the refracted wave. That assumption is
+exactly Huygens' principle, so the construction can now be done with every step justified.
+
+\begin{derivbox}{Snell's law, and the meaning of the refractive index}
+\stepn{1} \textbf{Same start.} The incident wavefront $AB$ touches the surface at $A$ at time zero; $B$
+reaches the surface at $C$ after a time $\tau$, with $BC=v_1\tau$ (Figure~\ref{fig:intf-refraction}).
+
+\stepn{2} \textbf{The wavelet in the second medium.} Meanwhile the wavelet from $A$ spreads into the second
+medium with speed $v_2$, reaching radius $AE=v_2\tau$. The refracted wavefront is the tangent $CE$ from $C$
+to this wavelet (and to the smaller wavelets from points between $A$ and $C$).
+
+\stepn{3} \textbf{Two right triangles.} In triangle $ABC$ (right angle at $B$), $\angle BAC=i$, so
+$BC=AC\sin i$. In triangle $AEC$ (right angle at $E$), $\angle ACE=r$, the angle between the refracted
+wavefront and the surface, which equals the angle of refraction; so $AE=AC\sin r$.
+
+\stepn{4} \textbf{Divide.}
+\[
+\frac{\sin i}{\sin r}=\frac{BC}{AE}=\frac{v_1\tau}{v_2\tau}=\frac{v_1}{v_2}.
+\]
+The ratio is the same for every angle of incidence: that is Snell's law, and the constant is now
+identified. The refractive index of medium 2 relative to medium 1 is the ratio of the wave speeds,
+\[
+\boxed{\;n_{21}=\frac{\sin i}{\sin r}=\frac{v_1}{v_2}\;}
+\]
+\stepn{5} \textbf{Absolute index.} Taking medium 1 as vacuum, $n=c/v$ for any medium. Then
+$n_{21}=v_1/v_2=(c/v_2)/(c/v_1)=n_2/n_1$, and Snell's law takes its symmetric form
+$n_1\sin i=n_2\sin r$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_refraction}
+\figcaption{fig:intf-refraction}{Refraction by Huygens' construction, for $v_2=v_1/1.5$. In the time
+$\tau$ that $B$ takes to reach $C$, the wavelet from $A$ grows only to $v_2\tau$, so the refracted
+wavefront $CE$ is tilted more steeply and the ray bends towards the normal. Notice that $\sin i=BC/AC$ and
+$\sin r=AE/AC$, which is where $\sin i/\sin r=v_1/v_2$ comes from.}
+\end{figure}
+
+The result is the opposite of the particle prediction: light bends \emph{towards} the normal on entering
+glass or water ($r<i$) because it travels \emph{more slowly} there ($v_2<v_1$).
+
+\textbf{The frequency does not change.} The construction makes the argument of Section~\ref{sec:refraction-laws}
+precise: the Huygens sources on the surface are set oscillating by the incident wave, so the refracted wave they
+launch has its frequency, and with $v=\nu\lambda$ the wavelength scales with the speed,
+$\lambda_{\text{medium}}=\lambda/n$. Here and below, $\lambda$ without a label always means the wavelength in vacuum
+(or, to within $0.03\%$, in air).
+
+\begin{keybox}{Huygens' principle and refraction}
+$n=c/v$; $\;n_{21}=v_1/v_2=n_2/n_1$; $\;n_1\sin i=n_2\sin r$. Across a boundary the frequency $\nu$ is
+unchanged; the speed and the wavelength both fall by the factor $n$: $v=c/n$, $\lambda_{\text{medium}}=\lambda/n$.
+\end{keybox}
+
+\begin{exbox}{From water into flint glass}\label{ex:intf-water}
+Light of vacuum wavelength \SI{480}{nm}, travelling in water ($n=1.33$), meets a flat surface of flint glass
+($n=1.60$) at an angle of incidence of \ang{50}. Using the result of Huygens' construction, find the index of the glass
+relative to the water, the angle of refraction, the speeds and wavelengths in the two media, and the angle through
+which the wavefront turns.
+
+\emph{Relative index.} $n_{21}=v_1/v_2=n_2/n_1=1.60/1.33=1.203$. Only the ratio of the speeds matters: the
+construction never refers to vacuum.
+
+\emph{Angle.} $\sin r=\sin50^\circ/1.203=0.637$, so $r=\ang{39.6}$. The wavefront makes the angle $i$ with the
+surface before and $r$ after, so it turns through $\ang{50}-\ang{39.6}=\ang{10.4}$ as it crosses: about half as much
+as light entering the same glass from air (which would refract to \ang{28.6}), because the two speeds differ much less.
+
+\emph{Speeds and wavelengths.} In water $v_1=c/1.33=\SI{2.26e8}{m/s}$ and $\lambda/1.33=\SI{361}{nm}$; in glass
+$v_2=\SI{1.88e8}{m/s}$ and $\lambda/1.60=\SI{300}{nm}$. Check: $361/300=1.20=n_{21}$, as the wavelets of
+Figure~\ref{fig:intf-refraction} require. The frequency, $c/\lambda=\SI{6.25e14}{Hz}$, is the same in both.
+\ans{$1.203$; \ang{39.6}; \SI{361}{nm} and \SI{300}{nm}; \ang{10.4}}
+\end{exbox}
+
+\begin{trapbox}{Bending towards the normal means slowing down}
+A particle picture suggests that light bends towards the normal because the denser medium pulls it in, and so
+speeds it up. Huygens' construction says the opposite: the ray is nearer the normal on the side where the wave is
+\emph{slower} and its wavelength shorter. And the frequency never ``adjusts'' to a medium; only the speed and the
+wavelength do.
+\end{trapbox}
+
+\subsection*{Optical path, prisms and lenses}
+\addcontentsline{toc}{subsection}{Optical path, prisms and lenses}
+
+Since wavefronts are surfaces of equal phase, and the phase of a wave changes by $2\pi$ for every
+wavelength it travels, what matters along a path is not its length but the number of wavelengths that fit
+in it. In a medium of index $n$ a length $L$ holds $L/(\lambda/n)=nL/\lambda$ wavelengths, as many as a length $nL$
+of vacuum would. It is also the distance light would travel in vacuum in the time it takes to cross $L$ in
+the medium, since that time is $L/v=nL/c$.
+
+\begin{defbox}{Optical path}
+The \textbf{optical path} of a length $L$ of a medium of refractive index $n$ is $nL$: the length of vacuum
+that holds the same number of wavelengths, or that light would cross in the same time. Along a path through
+several media the optical paths add. The phase change along a path is $(2\pi/\lambda)\times(\text{optical path})$,
+with $\lambda$ the vacuum wavelength.
+\end{defbox}
+
+In this language Huygens' principle says that a wavefront joins the points reached by equal optical paths
+from an earlier wavefront. Figure~\ref{fig:intf-prism-lens} applies it, with the rays traced exactly by Snell's
+law and the wavefronts drawn through points of equal optical path. In the prism, the part of the wavefront
+that crosses near the base passes through more glass than the part near the apex, so it is held back, and
+the emerging wavefront is turned towards the base: that is the deviation of Section~\ref{sec:prism}. In a
+convex lens the middle of the wavefront crosses the thickest glass and lags behind the edges, so a plane
+wavefront emerges curved, as part of a sphere shrinking onto the focus. A lens focuses because every route from
+the incoming wavefront to the focus has the same optical path: light along the short central route goes
+through more glass, light along the longer outer routes through less.
+
+This is the wave meaning of the principle of least time of Part~A (Sections~\ref{sec:reflection-laws}
+and~\ref{sec:refraction-laws}). The time light takes along a path is its optical path divided by $c$, so least time
+means least optical path, and for a wave what a path delivers is a phase. Near a path whose optical path is
+stationary, every neighbouring path has almost the same optical path, so their wavelets arrive in step and reinforce.
+Near any other path the optical path changes to first order as the path is shifted, neighbouring paths deliver every
+phase, and their wavelets cancel. The light is found where the paths reinforce, along the ray that Fermat's principle
+picks out. For a lens every route to the focus is equally good, which is why all of them meet there.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_prism_lens}
+\figcaption{fig:intf-prism-lens}{A plane wave through a prism and a lens, computed: rays traced by
+Snell's law ($n=1.5$), wavefronts (teal) through points of equal optical path. (a) At minimum deviation in a
+\ang{60} prism the wavefront is held back longest near the base and leaves turned towards it, deviated by
+\ang{37}. (b) In a convex lens the centre of the wavefront lags, so it leaves as a converging sphere centred
+on the focus $F$. Notice that inside the glass the wavefronts are closer together: the wavelength there is
+$\lambda/n$.}
+\end{figure}
+
+\begin{exbox}{Wavelengths in a glass plate}\label{ex:intf-optical-path}
+A glass plate \SI{1.50}{mm} thick has $n=1.50$. (a) Find its optical path. (b) How many wavelengths of light
+of vacuum wavelength \SI{500}{nm} fit in the plate, and how many in the same thickness of air? (c) How much
+later does light emerge than it would through the same thickness of air?
+
+(a) $nL=1.50\times1.50=\SI{2.25}{mm}$.
+
+(b) In the glass: $nL/\lambda=2.25\times10^{-3}/500\times10^{-9}=4500$. In air: $L/\lambda=3000$. The plate
+holds $1500$ extra wavelengths, equivalent to an extra path $(n-1)L=\SI{0.75}{mm}$ of air.
+
+(c) The delay is the extra optical path divided by $c$: $0.75\times10^{-3}/3.0\times10^{8}=\SI{2.5e-12}{s}$.
+Tiny as it is, this delay is $1500$ full periods, and a slip of even half a period decides between
+brightness and darkness when two beams meet. Section~\ref{sec:ydse-intensity} uses exactly this to measure
+the thickness of a thin sheet.
+\ans{\SI{2.25}{mm}; $4500$ and $3000$; \SI{2.5}{ps}}
+\end{exbox}
+
+% =====================================================================
+\section{Coherence}\label{sec:coherence}
+
+Interference of sound is easy to hear: two loudspeakers fed by one amplifier give loud and quiet spots
+round a room (\chref{ch:standing}, Section~\ref{sec:interference-waves}). The same experiment with light
+fails. Two lamps shining on a wall give an evenly lit wall, twice as bright as one lamp, with no bands at all.
+Light does interfere, as Young showed; what the two lamps lack is a fixed phase relation.
+
+\begin{defbox}{Coherent sources}
+Two sources are \textbf{coherent} if they have the same frequency and a phase difference that stays
+constant in time. Sources whose phase difference changes at random are \textbf{incoherent}.
+\end{defbox}
+
+\textbf{Why two lamps are incoherent.} The light of a lamp is emitted by its atoms, each sending out a
+burst of wave, a \emph{wave train}, as it drops from an excited state, and each starting its burst at a moment
+and with a phase that have nothing to do with any other atom. In a hot lamp the trains are further
+interrupted by collisions and smeared by the atoms' motion. The light from the whole lamp is a sinusoid
+whose phase jumps at random, typically within a nanosecond or much less
+(Figure~\ref{fig:intf-wavetrains}). The light from a second lamp jumps independently. At any point where the
+two overlap, the phase difference $\phi$ between them takes a new random value at every jump, so the
+pattern of bright and dark bands that would exist for a fixed $\phi$ shifts to a new position many millions
+of times a second. The eye, which averages over about a twentieth of a second, and every ordinary detector
+see only the average.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_wavetrains}
+\figcaption{fig:intf-wavetrains}{The light of two ordinary lamps (drawn with far fewer cycles than a real
+wave train holds). Each is a sinusoid whose phase jumps at random moments (grey lines), independently of
+the other. Notice the phase difference $\phi$ between them (bottom): it jumps about over the whole range from
+$0$ to $2\pi$, so no interference pattern can stay put.}
+\end{figure}
+
+What does averaging do? Section~\ref{sec:intf-superposition} shows that two waves of intensities
+$\Inten_1$ and $\Inten_2$ combine to $\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\cos\phi$. If $\phi$ takes
+all values from $0$ to $2\pi$ equally often, the average of $\cos\phi$ is zero (as many negative values as
+positive), and what is seen is
+\[
+\Inten=\Inten_1+\Inten_2\qquad\text{(incoherent sources)}.
+\]
+Incoherent intensities simply add. That is the everyday rule (two lamps give twice the light of one), and it
+is why interference of light went unnoticed until Young.
+
+\textbf{Making coherent sources.} Since no two independent sources keep step, coherent beams must be made
+from \emph{one} source, by splitting its light in two and letting the halves travel different paths before
+they meet. Whatever random jump the source makes, both halves carry it, so their phase difference depends
+only on the paths. There are two ways to split light (Figure~\ref{fig:intf-division}).
+\begin{itemize}
+\item \textbf{Division of wavefront}: two different parts of one wavefront are used as the two sources.
+Young's two slits do this, and so do Lloyd's mirror and Fresnel's biprism.
+\item \textbf{Division of amplitude}: a partly reflecting surface splits one beam into a reflected and a
+transmitted part, each with part of the amplitude. Thin films, Newton's rings and the Michelson
+interferometer do this.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_division}
+\figcaption{fig:intf-division}{Two ways to make coherent beams from one source. (a) Division of
+wavefront: two slits pick out two pieces of the same wavefront from $S$, and their wavelets overlap beyond.
+(b) Division of amplitude: a thin film splits one ray into ray~1, reflected at the top surface, and ray~2,
+reflected at the bottom. Notice that in each case both beams come from one wave train, so they share its
+random phase jumps.}
+\end{figure}
+
+\textbf{How far can the paths differ?} The two halves interfere only if the same wave train is present in
+both when they meet, so the path difference must be shorter than the length of a wave train, the
+\textbf{coherence length}. A source that emits a spread $\Delta\lambda$ of wavelengths about $\lambda$ has a
+coherence length of order $\lambda^2/\Delta\lambda$ (stated here without proof; Challenge
+Problem~\ref{chal:intf-doublet} shows the idea at work). For white light, with $\lambda\approx\SI{550}{nm}$ and
+$\Delta\lambda\approx\SI{300}{nm}$, that is about a micrometre, a couple of wavelengths: white-light fringes
+are seen only near zero path difference, and only very thin films show colours. A single spectral line of a
+low-pressure lamp gives millimetres to centimetres; a laser, metres or more. A laser is also a source whose
+whole beam is in step across its width, so its light can be split at any two points of the beam.
+
+\begin{trapbox}{The same frequency is not enough}
+Two sodium lamps emit the same frequency, yet they are not coherent: coherence needs a \emph{constant}
+phase difference, and independent sources never keep one. Nor does ``monochromatic'' mean ``coherent''.
+Interference of light is always seen with two beams split from one source.
+\end{trapbox}
+
+% =====================================================================
+\section{Superposition of Two Coherent Waves}\label{sec:intf-superposition}
+
+With two coherent beams in hand, we need the rule for what they produce. It was derived for waves on a
+string in \chref{ch:standing}; here it is recalled for light. Two facts carry it over.
+\begin{itemize}
+\item \textbf{Fields add.} Where two light waves overlap, the electric field is the vector sum of their
+fields: Maxwell's equations are linear, so the sum of two solutions is a solution (\chref{ch:emwaves}). We
+take the two fields to oscillate along the same line (the same polarisation), as they do when both beams come
+from one source by nearly the same route; then the fields add as numbers. Light beams polarised at right angles
+do not interfere at all, a point \chref{ch:diffraction} returns to.
+\item \textbf{Intensity goes as the square of the amplitude.} For an electromagnetic wave of field
+amplitude $E_0$ in vacuum, $\Inten=\tfrac12c\varepsilon_0E_0^2$ (\chref{ch:emwaves},
+Section~\ref{sec:em-energy}). In a given medium the constant is different, but $\Inten\propto E_0^2$ still
+holds, and only that is needed.
+\end{itemize}
+
+At a point $P$ let the two waves have field amplitudes $E_{01}$ and $E_{02}$ and phase difference $\phi$:
+\[
+E_1=E_{01}\sin\omega t,\qquad E_2=E_{02}\sin(\omega t+\phi),
+\]
+where $\omega=2\pi\nu$ is the angular frequency of the light, so the common phase $\omega t$ advances by $2\pi$ in
+every period $1/\nu$.
+
+\begin{derivbox}{The intensity of two coherent waves}
+\stepn{1} \textbf{Phasors.} Each field is the projection of a rotating arrow, a phasor, of length equal to
+its amplitude (Foundations, Section~\ref{sec:f-phasor}). The two phasors turn together at the angular frequency
+$\omega=2\pi\nu$ with the fixed angle $\phi$ between them, and the sum $E_1+E_2$ is the projection of their
+vector sum, of length $E_0$ (Figure~\ref{fig:intf-phasor}(a)).
+
+\stepn{2} \textbf{Cosine rule.} The triangle of phasors has sides $E_{01}$ and $E_{02}$ with exterior angle
+$\phi$ between them, so
+\[
+E_0^2=E_{01}^2+E_{02}^2+2E_{01}E_{02}\cos\phi .
+\]
+\stepn{3} \textbf{Intensities.} Multiply through by the constant that turns $E_0^2$ into an intensity. With
+$\Inten_1\propto E_{01}^2$, $\Inten_2\propto E_{02}^2$ and $E_{01}E_{02}\propto\sqrt{\Inten_1\Inten_2}$,
+\[
+\boxed{\;\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\,\cos\phi\;}
+\]
+\stepn{4} \textbf{Check.} For $\phi=\pi/2$ the phasors are at right angles and the intensities simply add; for
+$\Inten_2=0$, $\Inten=\Inten_1$. Each term is an intensity, so the units agree.
+\end{derivbox}
+
+The last term, $2\sqrt{\Inten_1\Inten_2}\cos\phi$, is the \textbf{interference term}. It ranges between
+$\pm2\sqrt{\Inten_1\Inten_2}$, which gives the brightest and darkest the pattern can be:
+\[
+\Inten_{\max}=\big(\sqrt{\Inten_1}+\sqrt{\Inten_2}\big)^2\ \ (\phi=0,2\pi,4\pi,\dots),\qquad
+\Inten_{\min}=\big(\sqrt{\Inten_1}-\sqrt{\Inten_2}\big)^2\ \ (\phi=\pi,3\pi,\dots).
+\]
+For two equal waves, $\Inten_1=\Inten_2=\Inten_0$, the formula becomes
+$\Inten=2\Inten_0(1+\cos\phi)=4\Inten_0\cos^2(\phi/2)$: from four times the intensity of one beam down to
+complete darkness (Figure~\ref{fig:intf-phasor}(b)).
+
+\textbf{From path difference to phase difference.} Waves from coherent sources that start in step arrive
+out of step because they travel different optical paths. Each wavelength of path costs $2\pi$ of phase, so a
+path difference $\Delta x$ (measured as optical path, in vacuum wavelengths) gives
+\[
+\phi=\frac{2\pi}{\lambda}\,\Delta x .
+\]
+
+\begin{keybox}{Interference of two coherent waves}
+$\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\cos\phi$, with $\phi=(2\pi/\lambda)\Delta x$.
+\begin{itemize}
+\item Constructive (bright): $\Delta x=m\lambda$, $\phi=2m\pi$; $\Inten_{\max}=(\sqrt{\Inten_1}+\sqrt{\Inten_2})^2$.
+\item Destructive (dark): $\Delta x=(m+\tfrac12)\lambda$, $\phi=(2m+1)\pi$; $\Inten_{\min}=(\sqrt{\Inten_1}-\sqrt{\Inten_2})^2$.
+\item Equal beams: $\Inten=4\Inten_0\cos^2(\phi/2)$.
+\end{itemize}
+Here $m=0,\pm1,\pm2,\dots$ is the order. Incoherent beams: $\Inten=\Inten_1+\Inten_2$.
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_phasor}
+\figcaption{fig:intf-phasor}{(a) Two coherent waves as phasors, added tip to tail; the cosine rule gives the
+resultant $E_0$. (b) The resulting intensity as the phase difference changes, for equal beams (teal) and for
+beams in the ratio $4:1$ (dashed). Notice that equal beams swing all the way to zero, while unequal beams
+never cancel; yet both swing about the incoherent sum (dotted lines at $2\Inten_0$ and $5\Inten_0$).}
+\end{figure}
+
+\textbf{Fringe visibility.} How clearly the bands stand out depends on how dark the dark ones are. The
+\textbf{visibility} (or contrast) of a pattern is
+\[
+V=\frac{\Inten_{\max}-\Inten_{\min}}{\Inten_{\max}+\Inten_{\min}}=\frac{2\sqrt{\Inten_1\Inten_2}}{\Inten_1+\Inten_2},
+\]
+which is $1$ for equal beams (dark fringes truly dark) and falls towards $0$ as the beams become unequal, or
+as their coherence is lost.
+
+\begin{exbox}{Unequal beams}\label{ex:intf-unequal}
+Two coherent beams with intensities in the ratio $9:1$ interfere. Find the ratio of the maximum to the
+minimum intensity in the pattern, and its visibility. What is the intensity, as a multiple of the weaker
+beam's, where the phase difference is $\pi/3$?
+
+Let the weaker beam have intensity $\Inten_0$, so $\Inten_1=9\Inten_0$, $\Inten_2=\Inten_0$; the amplitudes are in
+the ratio $3:1$.
+
+\emph{Extremes.} $\Inten_{\max}=(3+1)^2\Inten_0=16\Inten_0$, $\Inten_{\min}=(3-1)^2\Inten_0=4\Inten_0$, so the
+ratio is $4$. A common slip is to add the intensities, $(9+1)/(9-1)$: intensities are not what add.
+
+\emph{Visibility.} $V=(16-4)/(16+4)=0.6$; check with the second form: $2\sqrt{9}/10=0.6$.
+
+\emph{At $\phi=\pi/3$.} $\Inten=9\Inten_0+\Inten_0+2\times3\Inten_0\times\cos60^\circ=13\Inten_0$.
+\ans{$4$; $0.6$; $13\Inten_0$}
+\end{exbox}
+
+\begin{trapbox}{Add amplitudes, not intensities}
+For coherent beams the amplitudes add (as phasors) and the intensity is the square of the result: two
+equal beams in step give $4\Inten_0$, not $2\Inten_0$. Intensities add only for incoherent beams, or for
+coherent ones at $\phi=\pi/2$. Using $\Inten_1+\Inten_2$ for coherent light, or
+$(\Inten_1+\Inten_2)/(\Inten_1-\Inten_2)$ for the ratio $\Inten_{\max}/\Inten_{\min}$, is the most common
+error in this chapter.
+\end{trapbox}
+
+% =====================================================================
+\section{Young's Double-Slit Experiment}\label{sec:ydse}
+
+Between 1801 and 1803 Thomas Young split a narrow beam of sunlight into two close beams, from two pinholes
+or from the two sides of a thin card, and saw where they overlapped a row of coloured bands. From their
+spacing he made the first measurements of the wavelength of light. The modern form of the experiment is the standard arrangement for seeing and
+measuring interference of light, and its geometry recurs throughout wave optics.
+
+\textbf{The arrangement} (Figure~\ref{fig:intf-ydse-setup}). Monochromatic light, for example from a
+sodium lamp ($\lambda=\SI{589}{nm}$), falls on a narrow slit $S$. The light spreading from $S$ reaches two
+narrow parallel slits $S_1$ and $S_2$, a distance $d$ apart (typically a fraction of a millimetre), placed
+symmetrically about the line through $S$. A screen at a distance $D$ (about a metre) shows a row of bright
+and dark bands, the \textbf{fringes}, parallel to the slits.
+\begin{itemize}
+\item The slit $S$ makes the two slits coherent: both are lit by the same wavefront from $S$, so they are
+copies of one source (division of wavefront). Without it, different parts of a broad lamp would light $S_1$ and
+$S_2$ with unrelated phases and the fringes from the different parts would wash each other out.
+\item With $S$ on the symmetry line, the paths $SS_1$ and $SS_2$ are equal, so $S_1$ and $S_2$ oscillate in phase.
+\item The slits are narrow so that the light from each spreads (by diffraction) over the whole region where
+the fringes are wanted. Their finite width does modulate the brightness of the fringes, a matter for
+Section~\ref{sec:double-modulated}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_ydse_setup}
+\figcaption{fig:intf-ydse-setup}{Young's experiment. The wavefronts from $S$ reach $S_1$ and $S_2$
+together; each slit then sends out its own cylindrical wavelets (crests from $S_1$ blue, from $S_2$ teal).
+The brightness on the screen is computed from the exact path difference. Notice that the bright fringes lie
+where crests from the two slits cross, and that the central fringe is bright. The scale is distorted:
+here $d$ is five wavelengths, in practice about a thousand.}
+\end{figure}
+
+\subsection*{The path difference}
+\addcontentsline{toc}{subsection}{The path difference}
+
+Take a point $P$ on the screen at height $y$ above $C$, the point opposite the midpoint $O$ of the slits
+(Figure~\ref{fig:intf-ydse-geometry}). Whether $P$ is bright or dark depends only on the path difference
+$\Delta x=S_2P-S_1P$.
+
+\begin{derivbox}{Path difference in Young's experiment}
+\stepn{1} \textbf{Exact distances.} With $S_1$ at height $d/2$ and $S_2$ at $-d/2$, Pythagoras gives
+\[
+(S_2P)^2=D^2+\Big(y+\frac d2\Big)^2,\qquad (S_1P)^2=D^2+\Big(y-\frac d2\Big)^2 .
+\]
+\stepn{2} \textbf{Subtract.} The $D^2$, $y^2$ and $d^2/4$ terms cancel:
+\[
+(S_2P)^2-(S_1P)^2=2yd .
+\]
+\stepn{3} \textbf{Factorise.} The left side is $(S_2P-S_1P)(S_2P+S_1P)$, so, still exactly,
+\[
+\Delta x=S_2P-S_1P=\frac{2yd}{S_2P+S_1P}.
+\]
+\stepn{4} \textbf{Approximate.} When $d$ and $y$ are both small compared with $D$, each path is nearly $D$,
+so $S_2P+S_1P\approx2D$ and
+\[
+\boxed{\;\Delta x\approx\frac{yd}{D}\;}
+\]
+\stepn{5} \textbf{The same in angles.} Seen from far away, $S_1P$ and $S_2P$ are almost parallel, making an
+angle $\theta$ with the axis. Drop the perpendicular $S_1N$ onto $S_2P$; then $S_2N$ is the extra distance
+travelled from $S_2$, and from the small right triangle $S_1NS_2$, $\Delta x=S_2N=d\sin\theta$. For small
+angles $\sin\theta\approx\tan\theta=y/D$, which is the boxed result again.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_ydse_geometry}
+\figcaption{fig:intf-ydse-geometry}{The geometry of the path difference (with $d$ greatly exaggerated).
+$S_1N$ is perpendicular to $S_2P$, so the extra path from $S_2$ is $S_2N=\Delta x$. Notice the small triangle
+$S_1NS_2$: when $D\gg d$ the three lines to $P$ are parallel, the angle at $S_1$ equals $\theta$, and
+$\Delta x=d\sin\theta\approx yd/D$.}
+\end{figure}
+
+\textbf{The approximations, and their size.} Two were made. (i) $D\gg d$: the lines from the two slits to
+$P$ are treated as parallel. With $d=\SI{0.5}{mm}$ and $D=\SI{1}{m}$ the ratio is $1/2000$, and the error in
+$\Delta x$ is of relative size $(d/D)^2$ or $(y/D)^2$, negligible. (ii) $y\ll D$: $\sin\theta\approx\tan\theta$. At $y=\SI{1}{cm}$ on
+a screen \SI{1}{m} away, $\theta=\ang{0.57}$ and $\sin\theta$ differs from $\tan\theta$ by $0.005\%$.
+Fringes far from the centre, at large angles, need the exact form $d\sin\theta=m\lambda$; their spacing then
+grows (Practice Problem~\ref{pp:intf-maxorder}).
+
+\subsection*{Bright and dark fringes}
+\addcontentsline{toc}{subsection}{Bright and dark fringes}
+
+Put $\Delta x=yd/D$ into the conditions of Section~\ref{sec:intf-superposition}. The slits are in phase, so
+the path difference is the whole story.
+
+\begin{keybox}{Young's fringes}
+Bright fringes: $\;y_m=m\,\dfrac{\lambda D}{d}$;\qquad dark fringes: $\;y=\big(m+\tfrac12\big)\dfrac{\lambda D}{d}$;
+\qquad $m=0,\pm1,\pm2,\dots$
+\[
+\text{fringe width}\quad\beta=\frac{\lambda D}{d},\qquad\text{angular fringe width}\quad\frac{\beta}{D}=\frac{\lambda}{d}.
+\]
+Bright and dark fringes are equally spaced (for small angles), each of width $\beta$, alternating; the centre $y=0$
+is bright. Exactly, the maxima are at $d\sin\theta=m\lambda$, with $|m|\le d/\lambda$.
+\end{keybox}
+
+The fringe width is the distance between neighbouring bright fringes, or neighbouring dark ones. Its size
+is the point of the experiment: a wavelength of half a micrometre, invisible directly, is magnified by
+$D/d$, a factor of a few thousand, into fringes a millimetre apart that can be measured with a travelling
+microscope. Young did exactly this.
+
+\begin{exbox}{Measuring with Young's fringes}\label{ex:intf-ydse-basic}
+In a Young's experiment the slits are \SI{0.50}{mm} apart and the screen is \SI{1.0}{m} away; the light has
+$\lambda=\SI{600}{nm}$. (a) Find the fringe width and the angular fringe width. (b) Find the distance from
+the central fringe of the third bright fringe and of the second dark fringe. (c) The whole apparatus is
+immersed in water ($n=1.33$). What is the fringe width now?
+
+(a) $\beta=\lambda D/d=600\times10^{-9}\times1.0/0.50\times10^{-3}=\SI{1.2e-3}{m}=\SI{1.2}{mm}$; angular width
+$\lambda/d=\SI{1.2e-3}{rad}$ (\ang{0.069}).
+
+(b) Third bright: $y_3=3\beta=\SI{3.6}{mm}$. Dark fringes are at $\tfrac12\beta,\tfrac32\beta,\dots$, so the
+second dark one is at $1.5\beta=\SI{1.8}{mm}$. (Count carefully: the first dark fringe is half a fringe width
+from the centre.)
+
+(c) In water the wavelength is $\lambda/n$, and every path is in water, so $\beta'=\beta/n=1.2/1.33=\SI{0.90}{mm}$.
+The fringes crowd together; their frequency, and so their colour, is unchanged.
+\ans{(a) \SI{1.2}{mm}, \SI{1.2e-3}{rad}; (b) \SI{3.6}{mm}, \SI{1.8}{mm}; (c) \SI{0.90}{mm}}
+\end{exbox}
+
+\subsection*{What changes the fringes}
+\addcontentsline{toc}{subsection}{What changes the fringes}
+
+The formula $\beta=\lambda D/d$ answers most questions directly.
+\begin{itemize}
+\item \textbf{Wavelength.} $\beta\propto\lambda$: red fringes ($\lambda\approx\SI{650}{nm}$) are wider than blue
+($\approx\SI{450}{nm}$) by a factor of about $1.4$.
+\item \textbf{Slit separation.} $\beta\propto1/d$: moving the slits apart crowds the fringes together; when
+$d$ is many thousands of wavelengths the fringes are too fine to see.
+\item \textbf{Screen distance.} $\beta\propto D$: the fringes widen as the screen moves back. They exist
+everywhere in the overlap region, not only on a screen (they are \emph{non-localised}), and the angular width
+$\lambda/d$ does not depend on $D$ at all.
+\item \textbf{Medium.} Filling the space with a medium of index $n$ divides $\beta$ by $n$
+(Example~\ref{ex:intf-ydse-basic}).
+\item \textbf{Slit width.} The fringe positions do not depend on the slit widths. Wider slits let through
+more light; slits of unequal width give unequal intensities and poorer visibility
+(Section~\ref{sec:ydse-intensity}).
+\item \textbf{Source slit.} Moving $S$ sideways makes $SS_1\ne SS_2$, so the slits no longer oscillate in
+phase and the whole pattern shifts, the other way (Challenge Problem~\ref{chal:intf-source}). Widening $S$
+amounts to many sources side by side, each with its own shifted pattern, and the fringes blur.
+\end{itemize}
+
+\begin{trapbox}{The fringe width does not depend on the slit width}
+Students often think wider slits give wider fringes. The fringe width $\lambda D/d$ contains the
+\emph{separation} $d$ of the slits, not their width. The width of each slit sets how much light gets through,
+and, through diffraction, the envelope of the pattern (Section~\ref{sec:double-modulated}); it does not move the fringes.
+\end{trapbox}
+
+% =====================================================================
+\section{The Intensity Pattern}\label{sec:ydse-intensity}
+
+The keybox locates the brightest and darkest lines. The rule of Section~\ref{sec:intf-superposition} gives the
+brightness everywhere in between, and with it the white-light pattern, and the effect of a thin sheet over one
+slit.
+
+\begin{derivbox}{Intensity on the screen}
+\stepn{1} \textbf{Phase difference at $P$.} The slits oscillate in phase, so at height $y$
+\[
+\phi=\frac{2\pi}{\lambda}\,\Delta x=\frac{2\pi}{\lambda}\,\frac{yd}{D}=\frac{2\pi y}{\beta}.
+\]
+\stepn{2} \textbf{Equal slits.} Each slit alone would give intensity $\Inten_0$ at $P$ (nearly the same for
+all $P$ near the centre). Two equal coherent beams give $4\Inten_0\cos^2(\phi/2)$, so
+\[
+\boxed{\;\Inten(y)=4\Inten_0\cos^2\!\Big(\frac{\pi y}{\beta}\Big)=4\Inten_0\cos^2\!\Big(\frac{\pi yd}{\lambda D}\Big)\;}
+\]
+\stepn{3} \textbf{Read it.} The intensity is $4\Inten_0$ at $y=0,\pm\beta,\pm2\beta,\dots$ and zero halfway
+between: the bright and dark fringes of the keybox, now joined by a smooth $\cos^2$ curve
+(Figure~\ref{fig:intf-ydse-pattern}).
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_ydse_pattern}
+\figcaption{fig:intf-ydse-pattern}{The intensity on the screen for two equal slits,
+$\Inten=4\Inten_0\cos^2(\pi y/\beta)$, and below it the fringes as they look. Notice that the bright fringes
+are as wide as the dark ones, that neighbouring maxima are $\beta$ apart, and that the brightness changes
+smoothly, with no sharp edges.}
+\end{figure}
+
+For unequal slits the same steps give $\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\cos(2\pi y/\beta)$:
+the fringes are in the same places, but the dark ones are no longer dark. For narrow slits the light
+through each is proportional to its width, so slit widths in the ratio $4:1$ give $\Inten_1:\Inten_2=4:1$,
+amplitudes $2:1$ and $\Inten_{\max}/\Inten_{\min}=(2+1)^2/(2-1)^2=9$.
+
+\begin{exbox}{Between the fringes}\label{ex:intf-between}
+In a Young's experiment with equal slits the central intensity is $\Inten_{\text{c}}$. Find the intensity
+(a) where the path difference is $\lambda/3$, (b) at a distance $\beta/4$ from the central fringe, and (c) at
+the point where the path difference is $\SI{2.25}{\micro m}$ for light of wavelength \SI{500}{nm}.
+
+Write the pattern as $\Inten=\Inten_{\text{c}}\cos^2(\phi/2)$ with $\Inten_{\text{c}}=4\Inten_0$ and
+$\phi=2\pi\Delta x/\lambda$.
+
+(a) $\phi=2\pi/3$, $\cos^2(\pi/3)=1/4$: $\Inten=\Inten_{\text{c}}/4$, which is just $\Inten_0$, the
+intensity of one slit alone. Two beams can give no more light than one.
+
+(b) $\phi=2\pi(\beta/4)/\beta=\pi/2$: $\cos^2(\pi/4)=1/2$, so $\Inten_{\text{c}}/2$. A quarter of a fringe from a
+maximum, the intensity is half the maximum, the incoherent value $2\Inten_0$.
+
+(c) $\Delta x/\lambda=2.25/0.500=4.5$: an odd number of half-wavelengths, so $\phi=9\pi$ and $\Inten=0$: the
+fifth dark fringe.
+\ans{(a) $\Inten_{\text{c}}/4$; (b) $\Inten_{\text{c}}/2$; (c) $0$}
+\end{exbox}
+
+\subsection*{White light}
+\addcontentsline{toc}{subsection}{White light}
+
+Young used sunlight, which contains all visible wavelengths. Each wavelength makes its own pattern, with its own
+fringe width, and the patterns add as intensities, because different wavelengths are mutually incoherent.
+At the centre, $\Delta x=0$ for every wavelength, so every colour has a maximum there and the central fringe
+is \textbf{white}. Moving out, blue light, with the narrowest fringes, reaches its first dark band first, so
+the first fringes on either side of the centre are coloured, bluish on the inner edge and reddish on the outer.
+Beyond a few fringes the maxima of some colours fall on the minima of others, the colours mix, and the
+screen looks almost uniformly white (Figure~\ref{fig:intf-ydse-white}). This is the coherence length of
+white light at work: interference is seen only within a few wavelengths of zero path difference.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_ydse_white}
+\figcaption{fig:intf-ydse-white}{Young's fringes for three wavelengths ($d=\SI{0.50}{mm}$, $D=\SI{1.0}{m}$:
+$\beta=0.90$, $1.10$ and \SI{1.30}{mm}); the curve colours stand for the colours of the light. Notice that
+all three peak together only at the centre, which is therefore white; by $y\approx\SI{4}{mm}$ the maxima of
+one colour sit near the minima of another and the colours wash out.}
+\end{figure}
+
+The central white fringe is useful: in white light it marks the point of zero path difference
+unambiguously, which a monochromatic pattern, whose bright fringes all look alike, cannot do.
+
+\begin{exbox}{Where two colours coincide}\label{ex:intf-overlap}
+A double slit with $d=\SI{0.50}{mm}$ and $D=\SI{1.0}{m}$ is lit by a mixture of light of wavelengths
+\SI{650}{nm} and \SI{520}{nm}. Find the least distance from the centre at which a bright fringe of one
+wavelength falls on a bright fringe of the other.
+
+A bright fringe of order $m_1$ for $\lambda_1$ lies on one of order $m_2$ for $\lambda_2$ when
+$m_1\lambda_1D/d=m_2\lambda_2D/d$, that is, $m_1\lambda_1=m_2\lambda_2$. So
+$m_1/m_2=\lambda_2/\lambda_1=520/650=4/5$. The smallest whole numbers are $m_1=4$, $m_2=5$: the fourth
+red maximum on the fifth green one, at the common path difference $4\times650=5\times520=\SI{2600}{nm}$.
+Then
+\[
+y=\frac{m_1\lambda_1D}{d}=\frac{2600\times10^{-9}\times1.0}{0.50\times10^{-3}}=\SI{5.2}{mm}.
+\]
+(The centre, $m=0$, also has both colours bright, but the question asks for the least distance from it.)
+\ans{\SI{5.2}{mm}}
+\end{exbox}
+
+\begin{exbox}{Missing wavelengths}\label{ex:intf-missing}
+White light (\SI{400}{nm} to \SI{700}{nm}) falls on a double slit with $d=\SI{1.5}{mm}$ and $D=\SI{0.75}{m}$.
+A spectrometer looks at the point of the screen directly in front of one slit. Which visible wavelengths are
+missing there?
+
+The point in front of $S_1$ is at $y=d/2$, so $\Delta x=yd/D=d^2/(2D)=(1.5\times10^{-3})^2/1.5=\SI{1.5e-6}{m}$.
+A wavelength is missing where it has a dark fringe, $\Delta x=(m+\tfrac12)\lambda$:
+\[
+\lambda=\frac{2\Delta x}{2m+1}=\frac{3000\ \text{nm}}{2m+1}=3000,\ 1000,\ 600,\ 429,\ 333,\ \dots\ \si{nm}.
+\]
+Two lie in the visible: \SI{600}{nm} and \SI{429}{nm}. The spectrum at that point shows two dark bands, and
+the light there is no longer white but tinted.
+\ans{\SI{600}{nm} and \SI{429}{nm}}
+\end{exbox}
+
+Two-beam interference also ties up a loose end of Part~A. The faint supernumerary arcs just inside a bright rainbow
+(Section~\ref{sec:rainbow}) come from pairs of rays that leave a drop in the same direction by slightly different paths
+through it. Where their path difference is a whole number of wavelengths they reinforce, and where it is a
+half-integer number they cancel; the path difference depends on the size of the drop, and so does the spacing of the
+arcs.
+
+\subsection*{A thin sheet over one slit}
+\addcontentsline{toc}{subsection}{A thin sheet over one slit}
+
+Cover one slit, $S_1$, with a thin transparent sheet of thickness $t$ and refractive index $n$
+(Figure~\ref{fig:intf-slab}). The sheet adds optical path to the light from $S_1$ without changing the light from
+$S_2$.
+
+\begin{derivbox}{Shift of the fringes by a thin sheet}
+\stepn{1} \textbf{Optical path from $S_1$.} Of the distance $S_1P$, a length $t$ is now in the sheet, with
+optical path $nt$ instead of $t$. The optical path from $S_1$ is $S_1P+(n-1)t$.
+
+\stepn{2} \textbf{New path difference.} At height $y$,
+\[
+\Delta x=S_2P-\big[S_1P+(n-1)t\big]=\frac{yd}{D}-(n-1)t .
+\]
+\stepn{3} \textbf{The new centre.} The central bright fringe is where $\Delta x=0$:
+\[
+y_0=\frac{(n-1)tD}{d}.
+\]
+\stepn{4} \textbf{Everything shifts together.} Every fringe condition becomes $yd/D=(n-1)t+m\lambda$ (bright),
+so all fringes move by the same $y_0$ and the fringe width is still $\lambda D/d$. The number of fringes that
+cross a given point is $y_0/\beta=(n-1)t/\lambda$.
+\end{derivbox}
+
+\begin{keybox}{A thin sheet over one slit}
+The whole pattern shifts towards the covered slit by $\;\Delta y=\dfrac{(n-1)tD}{d}=\dfrac{(n-1)t}{\lambda}\,\beta$,
+that is, by $(n-1)t/\lambda$ fringes. The fringe width is unchanged.
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_slab}
+\figcaption{fig:intf-slab}{A thin sheet over $S_1$ delays its light by an extra optical path $(n-1)t$. The
+new central fringe $C'$ is where the geometric path from $S_1$ is shorter by just that amount, so the pattern
+moves \emph{towards} the covered slit. Notice that the dashed paths to the old centre $C$ are now unequal in
+optical length.}
+\end{figure}
+
+The direction is worth seeing physically: the sheet delays the light from $S_1$, so to arrive in step with
+the light from $S_2$ it must travel a shorter geometric distance, which happens on the $S_1$ side of the screen.
+
+\begin{exbox}{Measuring the thickness of a mica sheet}\label{ex:intf-mica}
+In a Young's experiment with $\lambda=\SI{600}{nm}$, $d=\SI{0.50}{mm}$ and $D=\SI{1.0}{m}$, a mica sheet
+($n=1.58$) placed over one slit moves the central fringe to where the fifth bright fringe was. Find the
+thickness of the sheet and the distance the fringes moved. How would you tell, with monochromatic light, which
+fringe is now the central one?
+
+\emph{Thickness.} A shift of $5$ fringes means $(n-1)t=5\lambda$:
+$t=5\times600/0.58=\SI{5.17e3}{nm}=\SI{5.2}{\micro m}$.
+
+\emph{Distance.} $5\beta=5\times\SI{1.2}{mm}=\SI{6.0}{mm}$ (with $\beta$ from Example~\ref{ex:intf-ydse-basic}),
+towards the covered slit.
+
+\emph{Which fringe?} In monochromatic light all bright fringes look alike, so the shift cannot be counted from
+a single photograph. Switch to white light, find the white central fringe with and without the sheet, and
+count the fringes between them. (The sheet's index changes a little with wavelength, so in white light the
+central fringe is slightly coloured, but it is still the only fringe that is nearly white.)
+\ans{$t=\SI{5.2}{\micro m}$; \SI{6.0}{mm}}
+\end{exbox}
+
+\begin{trapbox}{The shift uses $(n-1)t$, not $nt$}
+The sheet replaces a thickness $t$ of air (optical path $t$) by glass (optical path $nt$): the extra path is
+$(n-1)t$. And the pattern moves towards the covered slit, not away from it. If the whole apparatus is
+immersed in a liquid of index $n_\ell$, the extra path becomes $(n-n_\ell)t$ and the fringe width becomes
+$\beta/n_\ell$.
+\end{trapbox}
+
+\begin{remarkbox}{Lloyd's mirror, and the phase change on reflection}
+Humphrey Lloyd (1834) made two coherent sources with a single mirror. Light from a slit $S$ reaches the screen
+both directly and after grazing reflection from a long flat mirror; the reflected light seems to come from
+the image $S'$, and $S$ and $S'$ act as the two slits, a distance $2h$ apart if $S$ is a height $h$ above
+the mirror plane (Figure~\ref{fig:intf-lloyd}). Fringes of width $\lambda D/(2h)$ appear where the direct and
+reflected beams overlap. The surprise is at the edge of the mirror: there the two paths are equal, so a
+bright fringe was expected, but the fringe is \emph{dark}, and the whole pattern is shifted by half a fringe
+from the two-slit pattern. The reflected light has gained an extra phase of $\pi$, half a cycle, on reflection.
+That is the optical counterpart of a wave on a string reflected from a fixed end
+(\chref{ch:standing}, Section~\ref{sec:reflection}), and it is the key to the colours of thin films.
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_lloyd}
+\figcaption{fig:intf-lloyd}{Lloyd's mirror. Light reaches the screen directly from $S$ and by reflection, as if
+from the image $S'$; fringes form where the two overlap. Notice that the fringe at the level of the mirror,
+where the two paths are equal, is dark: the reflection has added a phase change of $\pi$.}
+\end{figure}
+
+% =====================================================================
+\section{Interference in Thin Films}\label{sec:thin-films}
+
+The colours of a soap bubble come from interference by division of amplitude. Light falling on the film is
+partly reflected at its front surface and partly at its back surface, and the two reflected beams, coherent
+because they come from one incident beam, overlap as they leave (Figure~\ref{fig:intf-division}(b)).
+Whether a given colour is reinforced or cancelled depends on the extra path through the film, and on one
+more thing.
+
+\scopebox{Interference in thin films is not named in the 2026 syllabi of JEE Main, NEET or JEE Advanced, whose
+interference is limited to Young's experiment. The section is kept because it explains the colours of soap films and
+the coatings on every camera lens, and because problems on it still appear in practice material.}
+
+\textbf{The phase change on reflection.} Lloyd's mirror showed that light reflected from glass, when
+travelling in air, gains a phase of $\pi$. The general rule, which follows from Maxwell's equations at a
+boundary (stated here without proof, because the derivation needs the boundary conditions on the fields, beyond
+this book), matches the string:
+\begin{itemize}
+\item reflection at a medium of \textbf{higher} refractive index (from rarer to denser) adds a phase change
+of $\pi$, like a string tied to a heavier one;
+\item reflection at a medium of \textbf{lower} index (from denser to rarer) adds no phase change, like a
+string tied to a lighter one;
+\item the transmitted wave never gains a phase change.
+\end{itemize}
+A phase change of $\pi$ is the same as an extra path of $\lambda/2$.
+
+\begin{derivbox}{The path difference in a thin film}
+\stepn{1} \textbf{The two rays.} Light meets a film of thickness $t$ and index $n$, in air, at angle of
+incidence $i$ (Figure~\ref{fig:intf-film-geometry}). Ray~1 reflects at $A$ on the top surface. Ray~2
+refracts at $A$ at angle $r$, with $\sin i=n\sin r$, reflects at $B$ on the bottom surface, and leaves at $C$,
+parallel to ray~1.
+
+\stepn{2} \textbf{Where to compare.} Draw $CN$ perpendicular to ray~1. $CN$ is a wavefront of the reflected light,
+so beyond it the two rays travel equal optical paths. The optical path difference is
+\[
+\Delta=n(AB+BC)-AN .
+\]
+\stepn{3} \textbf{Geometry.} $AB=BC=t/\cos r$; $AC=2t\tan r$; and $AN=AC\sin i=2t\tan r\sin i=2t\tan r\,(n\sin r)$.
+\stepn{4} \textbf{Simplify.}
+\[
+\Delta=\frac{2nt}{\cos r}-\frac{2nt\sin^2r}{\cos r}=\frac{2nt}{\cos r}(1-\sin^2r)=2nt\cos r .
+\]
+\stepn{5} \textbf{Add the reflection.} Ray~1 reflects from the denser film (phase change $\pi$); ray~2
+reflects at the film's back surface, from denser to rarer (none). The effective path difference is
+$2nt\cos r+\lambda/2$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_film_geometry}
+\figcaption{fig:intf-film-geometry}{The two reflected rays from a thin film. Ray~2 travels the extra
+optical path $n(AB+BC)$ inside the film while ray~1 travels $AN$ in air; $CN$ is a wavefront of the
+reflected light. Notice that the extra path is not simply $2nt$: the tilt contributes the factor $\cos r$.}
+\end{figure}
+
+\begin{keybox}{Thin film in air, reflected light}
+With a phase change of $\pi$ at exactly one of the two reflections (a film in air, or oil on water),
+\[
+\text{bright:}\quad2nt\cos r=\big(m+\tfrac12\big)\lambda,\qquad\text{dark:}\quad2nt\cos r=m\lambda,\qquad m=0,1,2,\dots
+\]
+At normal incidence $\cos r=1$. In transmitted light the conditions are exchanged: what is not reflected is
+transmitted. If \emph{both} reflections (or neither) have a phase change of $\pi$, as for a coating whose index
+lies between those of air and glass, the conditions are also exchanged: $2nt\cos r=m\lambda$ gives a bright
+reflection.
+\end{keybox}
+
+Here $\lambda$ is the vacuum wavelength: the factor $n$ in $2nt$ has already turned the film thickness into
+optical path. For a given film, the reflected colour depends on $t$ and on the angle, which is why a soap
+film shows bands of colour that follow its thickness, and why they shift as you tilt your head.
+
+Figure~\ref{fig:intf-film-colours} plots the reflected intensity of a soap film against its thickness for three
+colours. As $t\to0$ every colour is dark: the path difference vanishes and only the phase change $\pi$ is left,
+so the two reflections cancel. That is the black spot at the top of a draining bubble just before it bursts,
+where the film is only a few tens of nanometres thick or less. A thicker film reflects first one colour, then another, in
+the familiar sequence of soap-film colours. Above about a micrometre the bands of different colours overlap so
+closely that their sum is white: thick films (a window pane) show no colours in white light, because the path
+difference exceeds the coherence length of white light (Section~\ref{sec:coherence}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_film_colours}
+\figcaption{fig:intf-film-colours}{Reflected intensity of a soap film ($n=1.33$, normal incidence) against
+thickness, for blue, green and red light (curve colours as the light). Notice that all three are dark
+as $t\to0$, the black film, and that the colours peak at different thicknesses, so a film of varying
+thickness shows coloured bands; for thick films the peaks interleave and the colours mix to white.}
+\end{figure}
+
+\begin{exbox}{The colour of a soap film}\label{ex:intf-soap}
+A soap film ($n=1.33$) \SI{500}{nm} thick, in air, is lit by white light at normal incidence. Which visible
+wavelengths are strongly reflected, and which are absent from the reflected light? What colour does the film look?
+
+\emph{Strong reflection}: $2nt=(m+\tfrac12)\lambda$, so $\lambda=2nt/(m+\tfrac12)=1330\ \text{nm}/(m+\tfrac12)$:
+$2660$, $887$, $532$, $380$\,nm for $m=0$ to $3$. In the visible: \SI{532}{nm} (green); \SI{380}{nm} is at
+the violet edge.
+
+\emph{Absent}: $2nt=m\lambda$, so $\lambda=1330/m$: $1330$, $665$, $443$\,nm. In the visible: \SI{665}{nm} (red) and
+\SI{443}{nm} (blue-violet).
+
+\emph{Colour}: with red and blue removed and green reinforced, the film looks green. Where the film is
+thinner or thicker, the colour changes.
+\ans{\SI{532}{nm} reflected strongly; \SI{665}{nm} and \SI{443}{nm} absent; green}
+\end{exbox}
+
+\begin{trapbox}{Count the phase changes before using a formula}
+Whether $2nt\cos r=m\lambda$ means bright or dark depends on how many of the two reflections gain a phase change
+of $\pi$. A soap film in air: one, so $m\lambda$ is dark. Oil ($n=1.40$) on water ($n=1.33$): one (only at the
+air--oil surface), so the same. A magnesium fluoride coating ($n=1.38$) on glass ($n=1.5$): two, so $m\lambda$ is
+bright and $(m+\tfrac12)\lambda$ dark. Also, use the vacuum wavelength with $2nt$, not $\lambda/n$ (that would count
+the index twice).
+\end{trapbox}
+
+\subsection*{Anti-reflection coatings}
+\addcontentsline{toc}{subsection}{Anti-reflection coatings}
+
+Every uncoated glass surface reflects about $4\%$ of the light that falls on it at normal incidence. In a camera lens with
+a dozen surfaces that loss adds up, and the stray reflections fog the image. A thin coating cures it by
+making the two reflections cancel (Figure~\ref{fig:intf-ar-coating}). A layer of magnesium fluoride
+($n_c=1.38$) on glass ($n_g=1.5$) has a phase change of $\pi$ at both its surfaces, so only the extra path
+matters, and the reflections cancel when $2n_ct=\lambda/2$:
+\[
+t=\frac{\lambda}{4n_c}.
+\]
+The coating is a quarter of a wavelength thick, measured inside it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_ar_coating}
+\figcaption{fig:intf-ar-coating}{An anti-reflection coating (drawn at an angle only to separate the rays).
+Both reflections are from a denser medium, so both gain $\pi$; a coating a quarter-wavelength thick adds
+half a wavelength of path to ray~2, putting it in antiphase with ray~1. Notice (right) that the two reflected
+waves have unequal amplitudes, so their sum is small but not zero.}
+\end{figure}
+
+\begin{exbox}{Coating a lens}\label{ex:intf-coating}
+(a) Find the least thickness of magnesium fluoride ($n_c=1.38$) that minimises the reflection of
+\SI{550}{nm} light at normal incidence from glass ($n_g=1.5$). (b) The fraction of the light reflected by a
+surface between media of indices $n_1$ and $n_2$ at normal incidence is $\big((n_1-n_2)/(n_1+n_2)\big)^2$
+(stated without proof; it comes from the same boundary conditions as the phase change). Find the reflectance of bare glass, and of the coated
+glass at \SI{550}{nm}, treating the two reflected waves as interfering in antiphase. (c) Why do coated
+lenses look purple?
+
+(a) $t=\lambda/(4n_c)=550/(4\times1.38)=\SI{99.6}{nm}$, about \SI{0.1}{\micro m}.
+
+(b) Bare glass: $(0.5/2.5)^2=0.040$, that is, $4.0\%$. Coated: the reflected amplitudes, as fractions of the incident
+amplitude, are $(1.38-1)/2.38=0.160$ at the top and $(1.5-1.38)/2.88=0.042$ at the bottom (the second is
+reduced slightly more by the double passage through the top surface, but only by about $3\%$). In antiphase they give
+$0.160-0.042=0.118$, and a reflectance of $0.118^2=0.014$, or $1.4\%$. The cancellation is incomplete
+because the two amplitudes are unequal; they would be equal for $n_c=\sqrt{n_g}=1.22$, but no hard, durable
+material has so low an index.
+
+(c) The coating is designed for the middle of the spectrum, where the eye is most sensitive. At the red and violet
+ends the path difference is no longer half a wavelength, so those colours are reflected more: the faint
+reflection from a coated lens is a mixture of red and violet, purple.
+\ans{(a) \SI{99.6}{nm}; (b) $4.0\%$, $1.4\%$}
+\end{exbox}
+
+\begin{remarkbox}{Newton's rings and wedge fringes}
+A convex lens of large radius of curvature $R$ resting on a flat glass plate traps a thin film of air whose
+thickness grows from zero at the point of contact (Figure~\ref{fig:intf-newton}). At a distance $\varrho$ from the
+contact point the gap is $t=R-\sqrt{R^2-\varrho^2}\approx\varrho^2/(2R)$ (binomial approximation, Foundations,
+Section~\ref{sec:approx}). Looked at from above in reflected light, the reflection at the bottom of the air film
+(air to glass) gains $\pi$ and the one at its top (glass to air) does not, so dark rings appear where
+$2t=m\lambda$, that is, at
+\[
+\varrho_m=\sqrt{m\lambda R},
+\]
+with a dark spot at the centre. The radii grow as $\sqrt m$, so the rings crowd together outwards. Newton
+described them in 1704 and measured them carefully, but did not recognise them as interference. Opticians still
+use them to test lens surfaces: any irregularity in the surface distorts the rings. A thin wedge of air between two
+flat plates gives straight fringes instead, parallel to the line of contact; for a wedge of small angle $\alpha$ the gap
+grows by $\lambda/2$ between neighbouring dark fringes, so they are $\lambda/(2\alpha)$ apart (Practice
+Problem~\ref{pp:intf-wedge}).
+\end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_newton}
+\figcaption{fig:intf-newton}{Newton's rings. (a) A lens of radius of curvature $R$ on a flat plate traps an
+air film of thickness $t\approx\varrho^2/(2R)$ at distance $\varrho$ from the contact point. (b) In reflected light,
+dark rings of radius $\sqrt{m\lambda R}$ around a dark centre. Notice that the rings get closer together
+further out, because the gap grows as $\varrho^2$.}
+\end{figure}
+
+% =====================================================================
+\section{Interference and Energy}\label{sec:intf-energy}
+
+At a dark fringe two beams of light meet and there is no light. Has energy been destroyed? It cannot have
+been: the light arriving at the screen per second is what the slits let through, and it must all be somewhere.
+The answer is that interference \emph{redistributes} energy across the pattern. It was given for waves on
+strings in \chref{ch:standing}; for light it can be checked directly.
+
+\begin{derivbox}{The average intensity over the pattern}
+\stepn{1} \textbf{One fringe.} For equal slits $\Inten=4\Inten_0\cos^2(\pi y/\beta)$. As $y$ goes across one
+fringe width, $\pi y/\beta$ goes through an angle $\pi$, and the average of $\cos^2$ over that is $\tfrac12$
+(Foundations, Section~\ref{sec:f-average}).
+
+\stepn{2} \textbf{Average.} So the intensity averaged over a fringe is $4\Inten_0\times\tfrac12=2\Inten_0$: exactly
+what the two slits would give if their light simply added, with no interference.
+
+\stepn{3} \textbf{In general.} For unequal beams the interference term $2\sqrt{\Inten_1\Inten_2}\cos\phi$
+averages to zero over a fringe, as $\phi$ runs through $2\pi$, and the average is $\Inten_1+\Inten_2$.
+\end{derivbox}
+
+The pattern takes energy from the dark fringes and puts it into the bright ones: at a bright fringe the
+intensity is $4\Inten_0$, twice the incoherent $2\Inten_0$, exactly making up for the zero at the dark fringe
+(Figure~\ref{fig:intf-energy}). Nothing is created or destroyed; the light is steered. The same holds in thin
+films: an anti-reflection coating does not absorb the light it stops reflecting; that light is transmitted
+instead, which is the purpose of the coating.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{intf_energy}
+\figcaption{fig:intf-energy}{Interference redistributes energy. The coherent pattern $4\Inten_0\cos^2(\pi
+y/\beta)$ (teal) and the uniform $2\Inten_0$ of two incoherent beams (dashed). Notice that over each fringe the
+shaded area under the curve equals the area under the dashed line: what the dark fringes lack, the bright
+ones gain.}
+\end{figure}
+
+\begin{exbox}{Where the light of a coated lens goes}\label{ex:intf-energy-coating}
+Using Example~\ref{ex:intf-coating}, find the fraction of \SI{550}{nm} light transmitted into the glass by a bare
+surface and by a coated one, ignoring absorption. A lens has $10$ air--glass surfaces; compare the fraction of
+the light that gets through all of them in the two cases.
+
+Bare: $1-0.040=0.960$ per surface. Coated: $1-0.014=0.986$. Through ten surfaces: $0.960^{10}=0.66$ and
+$0.986^{10}=0.87$. Coating raises the light reaching the film or sensor from about two-thirds to nearly nine-tenths,
+and the light no longer reflected back and forth between the surfaces no longer fogs the image. The energy
+``cancelled'' in reflection is all accounted for in transmission.
+\ans{$96.0\%$ and $98.6\%$ per surface; $66\%$ and $87\%$ overall}
+\end{exbox}
+
+\begin{trapbox}{Destructive interference is not destruction}
+A dark fringe is not light ``annihilated'' there; it is light that is directed elsewhere. If you block one slit,
+the dark fringes brighten (to $\Inten_0$) and the bright ones dim (from $4\Inten_0$ to $\Inten_0$); the total
+light on the screen halves, as it must when half the light is blocked.
+\end{trapbox}
+
+\textbf{Where the two-beam model stops.} The treatment of this chapter assumed: (i) waves with a single
+frequency, or several frequencies that add as intensities; (ii) both beams polarised alike; (iii) slits so narrow
+that each lights the screen evenly; (iv) films so thin, and path differences so small, that they lie within the coherence
+length; and (v) only two beams, ignoring the further reflections inside a film (each weaker in amplitude than the one
+before by a factor of about $0.02$ for glass or water, so a small correction). Real slits have width, and the pattern of each slit, its
+diffraction, sets an envelope on the fringes. That is where \chref{ch:diffraction} begins.
+
+% =====================================================================
+\section{Summary}\label{sec:summary-interference}
+
+Light is a wave, and two coherent light waves interfere. Huygens' construction, every point of a wavefront a
+source of wavelets, derives the laws of reflection and refraction and gives the refractive index its meaning,
+$n=c/v$. Coherent beams must be split from one source, by dividing its wavefront (Young's slits, Lloyd's mirror)
+or its amplitude (thin films). The resulting intensity follows from adding the waves as phasors; the energy is
+redistributed, never lost.
+
+\begin{itemize}
+\item Ray optics fails for diffraction, interference, thin-film colours and polarisation; its rules are the
+small-wavelength limit of wave optics.
+\item Wavefront: surface of equal phase; rays are perpendicular to it. Huygens: the new wavefront is the forward
+envelope of secondary wavelets of radius $v\,\Delta t$.
+\item Reflection: $i=r$. Refraction: $\sin i/\sin r=v_1/v_2=n_2/n_1$, with the frequency unchanged and
+$v=c/n$, $\lambda_{\text{medium}}=\lambda/n$. Optical path $nL$; the phase changes by $2\pi/\lambda$ per unit of
+optical path.
+\item Coherent: same frequency, constant phase difference. Incoherent intensities add. Coherence length about
+$\lambda^2/\Delta\lambda$.
+\item $\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\cos\phi$, $\phi=2\pi\Delta x/\lambda$;
+$\Inten_{\max,\min}=(\sqrt{\Inten_1}\pm\sqrt{\Inten_2})^2$; equal beams $4\Inten_0\cos^2(\phi/2)$;
+visibility $V=(\Inten_{\max}-\Inten_{\min})/(\Inten_{\max}+\Inten_{\min})$.
+\item Young: $\Delta x=d\sin\theta\approx yd/D$ ($D\gg d$, small angles); bright $y=m\lambda D/d$, dark
+$(m+\tfrac12)\lambda D/d$; $\beta=\lambda D/d$, angular width $\lambda/d$; in a medium $\beta/n$;
+$\Inten=4\Inten_0\cos^2(\pi y/\beta)$; maximum order $d/\lambda$.
+\item White light: central fringe white, a few coloured fringes, then uniform. Coincidence $m_1\lambda_1=m_2\lambda_2$;
+missing wavelengths where $\Delta x=(m+\tfrac12)\lambda$.
+\item Sheet over one slit: shift $(n-1)tD/d$ towards it, $(n-1)t/\lambda$ fringes; $\beta$ unchanged.
+\item Reflection at a denser medium adds $\pi$ (Lloyd's mirror: dark fringe at the mirror). Thin film in air,
+reflected: bright $2nt\cos r=(m+\tfrac12)\lambda$, dark $2nt\cos r=m\lambda$; swap if both reflections gain $\pi$.
+Anti-reflection coating $t=\lambda/(4n_c)$. Newton's rings $\varrho_m=\sqrt{m\lambda R}$ (dark, reflected).
+\item The interference term averages to zero: the mean intensity is $\Inten_1+\Inten_2$.
+\end{itemize}
+
+% =====================================================================
+\section{Problem Types}\label{sec:types-interference}
+
+Twelve types follow, in the order of the chapter. Nearly all of them reduce to three steps: find the optical
+path difference (including any $\lambda/2$ from reflections), turn it into a phase $\phi=2\pi\Delta x/\lambda$,
+and add the waves with $\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\cos\phi$.
+
+\archq{Optical path and phase}
+{``A transparent plate is put in the path of light; find the extra phase (or path) it introduces.''}
+{Compared with the same thickness of air, the plate adds optical path $(n-1)t$; the phase lag is
+$(2\pi/\lambda)(n-1)t$ with $\lambda$ the vacuum wavelength.}
+{Using $nt$ instead of $(n-1)t$; dividing by the wavelength in the glass as well as multiplying by $n$; forgetting the
+$2\pi$.}
+{Light of vacuum wavelength \SI{600}{nm} crosses a glass plate ($n=1.5$) \SI{3.0}{\micro m} thick. Compared with
+crossing the same thickness of air, the extra phase it acquires is:}
+{$15\pi$}{$2.5\pi$}{$5\pi$}{$7.5\pi$\archans{C}{The extra optical path is $(n-1)t=\SI{1.5}{\micro m}=2.5\lambda$, so the phase
+lag is $2\pi\times2.5=5\pi$. Option (A) uses the whole optical path $nt=7.5\lambda$; (B) is the number of extra
+wavelengths, $2.5$, written as if each were worth $\pi$; (D) divides $(n-1)t$ by the wavelength in the glass,
+$\lambda/n$, counting the index twice.}}
+
+\archq{Two independent sources}
+{``Two separate lamps (or two halves of a broad source) light the same screen.''}
+{Independent sources are incoherent: their phase difference wanders at random, the interference term averages to
+zero, and the intensities add.}
+{Expecting fringes whenever the two sources have the same frequency.}
+{Two identical sodium lamps, each giving intensity $\Inten_0$ on their own, light a screen together. The screen shows:}
+{fringes varying between $0$ and $4\Inten_0$}{uniform intensity $2\Inten_0$}{uniform intensity $4\Inten_0$}{fringes
+varying between $\Inten_0$ and $2\Inten_0$\archans{B}{The lamps are incoherent, so $\langle\cos\phi\rangle=0$ and
+$\Inten=\Inten_0+\Inten_0$, uniform. Option (A) is the pattern of two \emph{coherent} equal sources; (C) adds
+the amplitudes without the interference term averaging away; (D) is no pattern at all, an invented
+compromise.}}
+
+\archq{Ratio of maximum to minimum intensity}
+{``The intensities (or slit widths) of the two beams are in a given ratio; find $\Inten_{\max}/\Inten_{\min}$.''}
+{Take square roots to get the amplitude ratio $a$, then $\Inten_{\max}/\Inten_{\min}=(a+1)^2/(a-1)^2$. For
+narrow slits the intensity is proportional to the width.}
+{Using the intensity ratio directly, as if intensities added.}
+{The two slits of a Young's experiment have widths in the ratio $9:4$. The ratio of the maximum to the minimum
+intensity in the pattern is:}
+{$9/4$}{$169/25$}{$25$}{$13/5$\archans{C}{Intensities $9:4$, amplitudes $3:2$:
+$\Inten_{\max}/\Inten_{\min}=(3+2)^2/(3-2)^2=25$. Option (A) repeats the intensity ratio; (B) treats the width ratio
+as the amplitude ratio, $(9+4)^2/(9-4)^2$; (D) is $(9+4)/(9-4)$, adding intensities.}}
+
+\archq{Fringe width in a medium}
+{``The experiment is immersed in a liquid; find the new fringe width.''}
+{Every path is in the liquid, so $\lambda\to\lambda/n$ and $\beta\to\beta/n$.}
+{Multiplying by $n$; or thinking the fringe width is unchanged because the frequency is.}
+{In a Young's experiment in air the fringe width is \SI{1.8}{mm}. With the whole apparatus immersed in water
+($n=4/3$) the fringe width is:}
+{\SI{2.4}{mm}}{\SI{1.8}{mm}}{\SI{1.0}{mm}}{\SI{1.35}{mm}\archans{D}{$\beta/n=1.8\times3/4=\SI{1.35}{mm}$.
+Option (A) multiplies by $n$; (B) assumes nothing changes; (C) divides by $n^2$, as if both $\lambda$ and the
+distances shrank.}}
+
+\archq{Intensity at a point between fringes}
+{``Find the intensity where the path difference is a given fraction of $\lambda$.''}
+{$\phi=2\pi\Delta x/\lambda$, then $\Inten=\Inten_{\max}\cos^2(\phi/2)$ for equal beams.}
+{Using $\cos^2\phi$ instead of $\cos^2(\phi/2)$, or $\cos$ without the square.}
+{In a Young's experiment with equal slits the maximum intensity is $\Inten_{\max}$. Where the path difference is
+$\lambda/6$, the intensity is:}
+{$3\Inten_{\max}/4$}{$\Inten_{\max}/4$}{$0.87\,\Inten_{\max}$}{zero\archans{A}{$\phi=2\pi/6=\pi/3$, and
+$\cos^2(\pi/6)=3/4$. Option (B) uses $\cos^2\phi$ instead of $\cos^2(\phi/2)$; (C) uses $\cos(\pi/6)$ without squaring;
+(D) would need a path difference of $\lambda/2$.}}
+
+\archq{A thin sheet over one slit}
+{``A transparent sheet over one slit shifts the pattern by a number of fringes; find its thickness (or the
+shift).''}
+{The extra optical path is $(n-1)t$; the shift is $(n-1)t/\lambda$ fringes, towards the covered slit.}
+{Using $nt$ for the extra path; or dividing by $n$ instead of by $n-1$.}
+{A sheet of refractive index $1.5$ placed over one slit of a Young's experiment with light of wavelength
+\SI{500}{nm} moves the central fringe to the position of the eighth bright fringe. The sheet's thickness is:}
+{\SI{4.0}{\micro m}}{\SI{8.0}{\micro m}}{\SI{2.7}{\micro m}}{\SI{12}{\micro m}\archans{B}{$(n-1)t=8\lambda$ gives
+$t=8\times0.50/0.5=\SI{8.0}{\micro m}$. Option (A) is $8\lambda$, forgetting the index; (C) is $8\lambda/n$,
+using $nt$ for the extra path; (D) is $8\lambda n/(n-1)$, confusing the two.}}
+
+\archq{Coinciding bright fringes}
+{``Two wavelengths are used together; where do their bright fringes first coincide?''}
+{$m_1\lambda_1=m_2\lambda_2$ with the smallest whole numbers; then $y=m_1\lambda_1D/d$.}
+{Taking $m_1=m_2=1$; or using the product of the wavelengths.}
+{A double slit with $d=\SI{1.0}{mm}$ and $D=\SI{1.0}{m}$ is lit with \SI{600}{nm} and \SI{480}{nm} together. The
+least distance from the central fringe at which bright fringes of the two coincide is:}
+{\SI{2.4}{mm}}{\SI{0.60}{mm}}{\SI{0.12}{mm}}{\SI{1.08}{mm}\archans{A}{$600/480=5/4$, so $4\times600=5\times480=\SI{2400}{nm}$
+and $y=2400\times10^{-9}\times1.0/1.0\times10^{-3}=\SI{2.4}{mm}$. Option (B) is the first \SI{600}{nm} fringe alone;
+(C) uses the difference of the two fringe widths; (D) adds the two first-order positions.}}
+
+\archq{White-light fringes}
+{``Describe the pattern with white light.''}
+{Every wavelength has its maximum at zero path difference; elsewhere each colour has its own fringe width.}
+{Thinking the central fringe is coloured or dark; or that the colours continue to large orders.}
+{A Young's experiment is done with white light. Which statement is correct?}
+{all fringes are white, but more closely spaced than with red light}{the central fringe is dark, because the
+colours cancel}{the central fringe is red, the longest wavelength}{the central fringe is white, with a few
+coloured fringes on each side, their inner edges bluish\archans{D}{At the centre $\Delta x=0$ for every wavelength, so
+all colours are bright together; blue, with the narrowest fringes, goes dark first, colouring the inner edges.
+Option (A) ignores that $\beta\propto\lambda$; (B) confuses this with a phase change of $\pi$ (Lloyd's mirror); (C)
+would need different colours to have different centres.}}
+
+\archq{Thin film, reflected light}
+{``Find the least thickness of a film that reflects (or cancels) a given wavelength.''}
+{Count the phase changes. Film in air (one $\pi$): strong reflection at $2nt=(m+\tfrac12)\lambda$, least $t=\lambda/(4n)$.}
+{Forgetting the phase change, which gives $\lambda/(2n)$; or using $\lambda/n$ in the formula as well as $n$.}
+{A film of refractive index $1.30$ in air is lit normally by light of wavelength \SI{650}{nm}. The least thickness
+for strong reflection is:}
+{\SI{250}{nm}}{\SI{125}{nm}}{\SI{163}{nm}}{\SI{96}{nm}\archans{B}{$t=\lambda/(4n)=650/5.2=\SI{125}{nm}$. Option (A)
+forgets the phase change ($2nt=\lambda$, the condition for darkness here); (C) is $\lambda/4$, forgetting the index; (D)
+puts the wavelength in the film, $\lambda/n$, into a formula that already contains $n$.}}
+
+\archq{Anti-reflection coating}
+{``Find the least thickness of a coating that cancels a reflection.''}
+{Both reflections are at denser media (both gain $\pi$), so cancellation needs $2n_ct=\lambda/2$: $t=\lambda/(4n_c)$.}
+{Adding an extra $\lambda/2$ for one reflection only, which gives $\lambda/(2n_c)$.}
+{A lens of glass ($n=1.5$) is coated with magnesium fluoride ($n=1.38$) to reduce reflection of \SI{550}{nm} light at
+normal incidence. The least thickness of the coating is about:}
+{\SI{100}{nm}}{\SI{200}{nm}}{\SI{138}{nm}}{\SI{50}{nm}\archans{A}{$t=550/(4\times1.38)=\SI{99.6}{nm}$. Option (B) is
+$\lambda/(2n_c)$, as if only one reflection gained $\pi$; (C) is $\lambda/4$ without the index; (D) halves the correct
+thickness.}}
+
+\archq{Energy in an interference pattern}
+{``What is the average intensity over the pattern?''}
+{The interference term averages to zero over a fringe, so the average is $\Inten_1+\Inten_2$.}
+{Thinking interference creates or destroys light, so that the average is the peak value or zero.}
+{Two coherent beams, each of intensity $\Inten_0$, form a fringe pattern. The intensity averaged over many fringes is:}
+{$4\Inten_0$}{$0$}{$2\Inten_0$}{$\Inten_0$\archans{C}{The average of $4\Inten_0\cos^2$ is $2\Inten_0$: energy is moved from
+dark fringes to bright ones, not lost. Option (A) is the peak; (B) imagines the waves cancel on average; (D) is one
+beam alone.}}
+
+\archq{Lloyd's mirror}
+{``A source near a mirror; what is the fringe at the mirror's level?''}
+{The image acts as the second slit, $d=2h$; reflection from the denser mirror adds $\pi$, so equal paths give darkness.}
+{Treating $S'$ like an ordinary slit in phase with $S$, which gives a bright fringe there.}
+{In a Lloyd's mirror arrangement the source is \SI{1.0}{mm} above the plane of the mirror and the screen is \SI{1.0}{m}
+away; $\lambda=\SI{500}{nm}$. At the point of the screen level with the mirror surface there is:}
+{a bright fringe, with fringe width \SI{0.25}{mm}}{a bright fringe, with fringe width \SI{0.50}{mm}}{a dark fringe, with
+fringe width \SI{0.50}{mm}}{a dark fringe, with fringe width \SI{0.25}{mm}\archans{D}{The sources $S$ and $S'$ are
+$d=\SI{2.0}{mm}$ apart, so $\beta=\lambda D/d=\SI{0.25}{mm}$, and the phase change on reflection makes the
+equal-path point dark. Option (A) forgets the phase change; (B) and (C) take $d$ as \SI{1.0}{mm}, the height
+instead of twice it, and (B) also forgets the phase change.}}
+
+% =====================================================================
+\section{Practice Problems}\label{sec:practice-interference}
+
+The problems follow the order of the chapter, from routine to demanding. Use $c=\SI{3.0e8}{m/s}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:intf-glass} A plane wave in glass ($n=1.50$) meets a flat glass--air surface. Using Huygens'
+construction, find the angle the refracted wavefront makes with the surface when the incident wavefront makes
+(a) \ang{30}, (b) \ang{45} with it. In (b), show that no refracted wavefront can be drawn, and say what happens to
+the light.
+\item\label{pp:intf-huygens-angle} A plane wavefront in air meets a flat water surface ($n=1.33$) with the
+wavefront at \ang{30} to the surface. Using Huygens' construction, find the angle the refracted wavefront
+makes with the surface, and the ratio of the wavelengths in the two media.
+\item\label{pp:intf-optical} Light crosses \SI{2.0}{cm} of water ($n=1.33$) and then \SI{3.0}{cm} of glass
+($n=1.50$). Find the total optical path, the time taken, and the number of wavelengths of \SI{500}{nm} light
+that fit in the two layers.
+\item\label{pp:intf-two-int} Two coherent sources give intensities $\Inten_0$ and $4\Inten_0$ at a point. Find the
+resultant intensity there when the phase difference is (a) $0$, (b) $\pi/3$, (c) $\pi/2$, (d) $\pi$.
+\item\label{pp:intf-ratio} In an interference pattern $\Inten_{\max}/\Inten_{\min}=16$. Find the ratio of the
+amplitudes, and of the intensities, of the two beams.
+\item\label{pp:intf-lambda} In a Young's experiment the slits are \SI{0.28}{mm} apart and the screen is
+\SI{1.4}{m} away. The distance across $10$ fringe widths is \SI{30}{mm}. Find the wavelength.
+\item\label{pp:intf-opposite} With $\lambda=\SI{500}{nm}$, $d=\SI{1.0}{mm}$ and $D=\SI{1.0}{m}$, find the distance
+between the second bright fringe on one side of the centre and the third dark fringe on the other side.
+\item\label{pp:intf-angular} The angular fringe width in a Young's experiment with \SI{600}{nm} light is \ang{0.20}.
+Find the slit separation, and the angular fringe width when the apparatus is immersed in water ($n=1.33$).
+\item\label{pp:intf-fraction} In a Young's experiment with equal slits, find the intensity, as a fraction of the
+maximum, where the path difference is (a) $\lambda/8$, (b) $3\lambda/8$, (c) $5\lambda/2$.
+\item\label{pp:intf-maxorder} Two slits \SI{2.0}{\micro m} apart are lit by light of wavelength \SI{600}{nm}. Using
+$d\sin\theta=m\lambda$, find how many bright fringes can be formed in all, and the angles at which they appear. Are
+they equally spaced?
+\item\label{pp:intf-twocolour} A double slit with $d=\SI{0.40}{mm}$ and $D=\SI{1.2}{m}$ is lit with light of
+wavelengths \SI{600}{nm} and \SI{450}{nm}. Find the least distance from the centre at which bright fringes of the two
+coincide, and the least distance at which a dark fringe of one lies on a dark fringe of the other.
+\item\label{pp:intf-sheet} A glass sheet ($n=1.5$) over one slit of a Young's experiment ($\lambda=\SI{600}{nm}$) shifts
+the pattern by $7$ fringes. Find its thickness. By how many fringes would it shift the pattern if the whole apparatus
+were immersed in water ($n=1.33$)?
+\item\label{pp:intf-oil} A film of oil ($n=1.40$) \SI{400}{nm} thick floats on water ($n=1.33$) and is lit by white
+light at normal incidence. Which visible wavelength is most strongly reflected?
+\item\label{pp:intf-film-min} Find the least thickness of a soap film ($n=1.33$) in air that strongly reflects
+\SI{600}{nm} light at normal incidence, and the next thickness that does so.
+\item\label{pp:intf-coating} A coating of refractive index $1.25$ on a glass of index $1.6$ is to cancel the reflection
+of \SI{600}{nm} light at normal incidence. Find its least thickness. Would the cancellation be complete?
+\item\label{pp:intf-wedge} Two flat glass plates touch along one edge and are held apart at a distance of
+\SI{10}{cm} from it by a wire \SI{0.050}{mm} in diameter, forming an air wedge. Viewed normally in reflected light of
+wavelength \SI{500}{nm}, find the spacing of the dark fringes and how many dark fringes are seen.
+\item\label{pp:intf-newton} In a Newton's rings experiment the lens has $R=\SI{1.0}{m}$, and the diameter of the
+tenth dark ring is \SI{5.0}{mm}. Find the wavelength. What would the diameter become with water ($n=1.33$) in the gap?
+\item\label{pp:intf-lloyd} In a Lloyd's mirror experiment the slit is \SI{0.50}{mm} above the plane of the mirror and the
+screen is \SI{1.5}{m} away; $\lambda=\SI{600}{nm}$. Find the fringe width and the height above the mirror plane of the
+first bright fringe.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item (a) While the far end of the incident wavefront travels $BC=v_1\tau=AC\sin30^\circ$ to the surface, the
+wavelet from $A$ grows in the air to $AE=v_2\tau=1.50\,BC=0.75\,AC$, so the tangent from $C$ makes the angle $r$ with
+$\sin r=AE/AC=0.75$: $r=\ang{48.6}$. (b) Now $AE=1.50\,AC\sin45^\circ=1.06\,AC$: the wavelet from $A$ reaches beyond
+$C$, no tangent can be drawn from $C$, and there is no refracted wavefront. The light is totally reflected. The
+construction first fails when $AE=AC$, at $\sin i=1/1.50$, $i=\ang{41.8}$: the critical angle of
+Section~\ref{sec:tir}.
+\item The angle between wavefront and surface equals the angle between ray and normal, so $i=\ang{30}$ and
+$\sin r=\sin30^\circ/1.33=0.376$, $r=\ang{22.1}$: the refracted wavefront makes \ang{22.1} with the surface.
+$\lambda_{\text{water}}/\lambda_{\text{air}}=v_2/v_1=1/1.33=0.75$.
+\item $1.33\times2.0+1.50\times3.0=\SI{7.16}{cm}$; time $0.0716/3.0\times10^{8}=\SI{2.4e-10}{s}$; $0.0716/500\times10^{-9}
+=\num{1.43e5}$ wavelengths.
+\item $\Inten=5\Inten_0+4\Inten_0\cos\phi$: (a) $9\Inten_0$; (b) $7\Inten_0$; (c) $5\Inten_0$; (d) $\Inten_0$.
+\item $(a+1)/(a-1)=4$ gives amplitude ratio $a=5/3$, intensity ratio $25/9$.
+\item $\beta=\SI{3.0}{mm}$; $\lambda=\beta d/D=3.0\times10^{-3}\times0.28\times10^{-3}/1.4=\SI{600}{nm}$.
+\item $\beta=\SI{0.50}{mm}$; second bright at $2\beta$, third dark at $2.5\beta$ on the other side:
+$4.5\beta=\SI{2.25}{mm}$.
+\item $d=\lambda/\theta=600\times10^{-9}/(0.20\times\pi/180)=\SI{0.17}{mm}$; in water $\lambda/(nd)$, that is,
+$0.20/1.33=\ang{0.15}$.
+\item $\cos^2(\phi/2)$ with $\phi=2\pi\Delta x/\lambda$: (a) $\cos^2(\pi/8)=0.85$; (b) $\cos^2(3\pi/8)=0.15$; (c) $0$.
+(a) and (b) add to one: their phases lie symmetrically either side of $\pi/2$, where the intensity is half.
+\item $\sin\theta=0.3m\le1$ gives $m=0,\pm1,\pm2,\pm3$: $7$ bright fringes, at $0$, $\pm\ang{17.5}$, $\pm\ang{36.9}$,
+$\pm\ang{64.2}$. Not equally spaced: the angular gaps grow, because $\sin\theta$, not $\theta$, goes up in equal steps.
+\item Bright: $m_1\times600=m_2\times450$, so $3\times600=4\times450=\SI{1800}{nm}$, $y=1800\times10^{-9}\times1.2/0.40
+\times10^{-3}=\SI{5.4}{mm}$. Dark: $(m_1+\tfrac12)600=(m_2+\tfrac12)450$ needs $4(2m_1+1)=3(2m_2+1)$, impossible (left
+side even, right side odd): the dark fringes never coincide.
+\item $(n-1)t=7\lambda$: $t=7\times0.60/0.5=\SI{8.4}{\micro m}$. In water the extra path is $(1.5-1.33)t$ and the
+fringe width $\beta/1.33$; the shift $(1.5-1.33)tD/(1.33d)$ divided by $\lambda D/(1.33d)$ is
+$(0.17)(8.4\times10^{-6})/(0.60\times10^{-6})=2.4$ fringes.
+\item One phase change (air--oil only): bright at $2nt=(m+\tfrac12)\lambda$, $\lambda=2240/(2m+1)$\,nm $=2240$, $747$,
+$448$, $320$: \SI{448}{nm} (blue).
+\item $2nt=\lambda/2$: $t=600/(4\times1.33)=\SI{113}{nm}$; next at $2nt=3\lambda/2$: $t=\SI{338}{nm}$.
+\item Both reflections gain $\pi$: $t=\lambda/(4\times1.25)=\SI{120}{nm}$. Complete only if the two reflected amplitudes are
+equal, that is, $n_c=\sqrt{1.6}=1.26$; with $1.25$ the cancellation is almost complete (amplitudes $0.111$ and $0.123$).
+\item $\alpha=0.050/100=\num{5.0e-4}$\,rad; spacing $\lambda/(2\alpha)=\SI{0.50}{mm}$; the gap rises to \SI{50}{\micro m},
+so $2t/\lambda$ runs from $0$ to $200$: $201$ dark fringes, counting the one at the line of contact.
+\item $\varrho_{10}^2=10\lambda R$: $\lambda=(2.5\times10^{-3})^2/10=\SI{625}{nm}$. With water, $2nt=m\lambda$, so $\varrho^2=m\lambda R/n$:
+the diameter becomes $5.0/\sqrt{1.33}=\SI{4.3}{mm}$.
+\item $d=\SI{1.0}{mm}$: $\beta=\lambda D/d=\SI{0.90}{mm}$. The mirror level is dark (phase change $\pi$), so the first
+bright fringe is at $\beta/2=\SI{0.45}{mm}$.
+\end{enumerate}
+}
+
+% =====================================================================
+\section{Challenge Problems}\label{sec:challenge-interference}
+
+\begin{challengebox}{Moving the source, and moving it back}
+In a Young's experiment the source slit $S$ is a distance $D_s$ in front of the double slit, whose slits are $d$
+apart; the screen is a distance $D$ beyond them.\label{chal:intf-source} (a) The source is moved a small distance $b$
+parallel to the double slit, towards $S_1$. Show that the central fringe moves a distance $bD/D_s$ in the opposite
+direction. (b) With $d=\SI{0.50}{mm}$, $D=\SI{1.0}{m}$, $D_s=\SI{20}{cm}$ and the source back in the middle, a sheet of
+thickness \SI{6.0}{\micro m} and index $1.5$ is placed over $S_1$. Find the shift of the pattern, and the distance,
+and direction, the source must be moved to bring the central fringe back to the centre of the screen. (c) The source
+slit is now given a width $a$, so it acts as a row of independent sources across that width. Explain why the fringes
+wash out when $a$ approaches $\lambda D_s/d$.
+\challengeans{(a) With $S$ displaced by $b$ towards $S_1$, the Young geometry applied to the source side gives
+$SS_2-SS_1=bd/D_s$. At height $y$ on the screen the total path difference is $(SS_2+S_2P)-(SS_1+S_1P)=bd/D_s+yd/D$, which
+vanishes at $y=-bD/D_s$: the centre moves by $bD/D_s$, away from $S_1$'s side. (b) The sheet adds $(n-1)t=\SI{3.0}{\micro m}$
+to the path through $S_1$, shifting the pattern towards $S_1$ by $(n-1)tD/d=3.0\times10^{-6}\times1.0/0.50\times10^{-3}=
+\SI{6.0}{mm}$. To cancel it, the source must shift the pattern \SI{6.0}{mm} the other way: $bD/D_s=\SI{6.0}{mm}$ gives
+$b=6.0\times0.20/1.0=\SI{1.2}{mm}$, towards $S_1$ (the covered slit). Check: the total path difference at the centre is
+$bd/D_s-(n-1)t=1.2\times10^{-3}\times0.50\times10^{-3}/0.20-3.0\times10^{-6}=0$. (c) Each strip of the wide source produces
+its own pattern, shifted by $bD/D_s$ for a strip at $b$. When the strips span $a=\lambda D_s/d$, their patterns are shifted
+over a full fringe width $\lambda D/d$, so the maxima of some fall on the minima of others and, adding as intensities
+(they are incoherent), they fill in the dark fringes. That is why the source slit must be narrow: the condition
+$a<\lambda D_s/d$ is the spatial coherence condition for the two slits.}
+\end{challengebox}
+
+\begin{challengebox}{Maxima round a circle}
+Two coherent point sources, in phase, are $3\lambda$ apart.\label{chal:intf-circle} (a) How many points of maximum
+intensity and how many of zero intensity lie on a circle of radius much larger than $3\lambda$ centred on the
+midpoint of the sources, in the plane containing them? (b) At what angles from the line through the sources do the
+maxima lie?
+\challengeans{(a) Far away the path difference is $\Delta x=d\cos\gamma=3\lambda\cos\gamma$, where $\gamma$ is the
+angle from the line joining the sources; going once round the circle, $\Delta x$ runs from $3\lambda$ to $-3\lambda$ and
+back. Maxima need $\Delta x=m\lambda$, $m=0,\pm1,\pm2,\pm3$. For $|m|\le2$ each value is reached twice (once on each
+side of the line), giving $10$ points; $m=\pm3$ is reached only on the line itself, once each, giving $2$ more: $12$
+maxima. Zeros need $\Delta x=(m+\tfrac12)\lambda$ with $|m+\tfrac12|<3$: six values ($\pm\tfrac12,\pm\tfrac32,
+\pm\tfrac52$), each reached twice: $12$ zeros. (b) $\cos\gamma=m/3$: $\gamma=\ang{0}$ and \ang{180} ($m=\pm3$),
+\ang{48.2} and \ang{131.8} ($m=\pm2$), \ang{70.5} and \ang{109.5} ($m=\pm1$), \ang{90} ($m=0$), each with its mirror
+image below the line except $\ang{0}$ and \ang{180}. The large-angle maxima are not equally spaced: this is the
+exact $d\sin\theta=m\lambda$ of the keybox, measured from the other direction.}
+\end{challengebox}
+
+\begin{challengebox}{Why soap films are seen by reflection}
+A soap film ($n=1.33$) in air reflects a fraction $\rho$ of the amplitude at each surface, where
+$\rho=(n-1)/(n+1)$ (the reflection formula of Example~\ref{ex:intf-coating}).\label{chal:intf-transmit} The amplitude
+transmitted through a surface, and then back out through the other, is reduced by the factor $1-\rho^2$ for the two
+passages taken together (Stokes' relation, stated without proof). (a) Find the amplitudes of
+the two reflected beams of Figure~\ref{fig:intf-film-geometry}, as fractions of the incident amplitude, and of the two
+strongest transmitted beams (straight through, and after one reflection at each surface inside the film). (b) Find
+the visibility of the fringes in reflected and in transmitted light. (c) Show that, to the accuracy of the two-beam
+model, the reflected intensity at a reflection maximum plus the transmitted intensity at the same thickness is one.
+\challengeans{(a) $\rho=0.33/2.33=0.142$ and $1-\rho^2=0.980$. Reflected: $\rho=0.142$ from the top, and
+$(1-\rho^2)\rho=0.139$ from the bottom (in, reflected, out). Transmitted: $1-\rho^2=0.980$ straight through, and
+$(1-\rho^2)\rho^2=0.0197$ after two internal reflections. (b) The two reflected beams are almost equal, so
+$V_R=2(0.142)(0.139)/(0.142^2+0.139^2)=1.00$ (to three figures): dark fringes are truly dark. The transmitted beams are very
+unequal: $V_T=2(0.980)(0.0197)/(0.980^2+0.0197^2)=0.040$, so the transmitted fringes have only $4\%$ contrast and are
+barely visible. That is why soap-film colours are seen by reflection. (c) At a reflection maximum the reflected beams
+are in phase: $\Inten_R=(0.142+0.139)^2=0.0786$. At the same thickness the transmitted beams are in antiphase (the two
+internal reflections are both from denser to rarer and add no $\pi$, and the extra path is the same, but the
+reflected pair had an extra $\pi$ from the top surface): $\Inten_T=(0.980-0.0197)^2=0.922$. The sum is $1.001$: equal to
+one within the $0.1\%$ that the two-beam model neglects (the weaker beams of three or more reflections). Energy is
+conserved, and the transmitted and reflected patterns are complementary.}
+\end{challengebox}
+
+\begin{challengebox}{Fringes that fade and return}
+The yellow light of a sodium lamp is really two lines, at \SI{589.0}{nm} and \SI{589.6}{nm}, of nearly equal
+intensity.\label{chal:intf-doublet} It is used to view Newton's rings. (a) Explain why the rings are clear near the centre,
+fade out at a certain order, and become clear again further out. (b) Find the order of the ring near which they first
+fade, and the thickness of the air film there. (c) What is the analogy with beats (\chref{ch:doppler},
+Section~\ref{sec:beats})? (d) Compare the path difference at which the rings first fade with $\lambda^2/\Delta\lambda$,
+the coherence-length estimate of Section~\ref{sec:coherence}.
+\challengeans{(a) Each line makes its own set of rings, with radii $\sqrt{m\lambda R}$; the two sets add as intensities
+because different wavelengths are incoherent. Near the centre the orders are low and the two sets nearly coincide.
+Further out the longer wavelength falls behind; when its dark rings lie on the bright rings of the other the
+pattern becomes uniform. Further still it falls a whole ring behind and the rings coincide again. (b) The sets are
+half a ring out of step when $m\lambda_2-m\lambda_1=\lambda/2$ (taking $\lambda=\SI{589.3}{nm}$ for the mean):
+$m=\lambda/(2\Delta\lambda)=589.3/(2\times0.6)\approx491$. The path difference there is $2t=m\lambda=491\times589.3\,
+\text{nm}=\SI{0.29}{mm}$, so $t\approx\SI{0.14}{mm}$. They return near $m\approx982$. (c) Two close frequencies added
+give beats: a sound that swells and fades as the two waves drift in and out of step. Here two close wavelengths drift in
+and out of step as the path difference grows, and the contrast of the rings swells and fades with the order: beats in
+space instead of time. (d) $\lambda^2/\Delta\lambda=589.3^2/0.6\,\text{nm}=\SI{0.58}{mm}$, twice $0.29$\,mm: the estimate gives
+the order of magnitude of the path difference over which the fringes stay clear, which is all it claims.}
+\end{challengebox}

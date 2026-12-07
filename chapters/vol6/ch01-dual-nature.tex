@@ -1,0 +1,1291 @@
+\partdivider{A}{Quanta and Atoms}{Light is absorbed and emitted in lumps of energy $hf$, and matter travels as a wave of wavelength $h/p$; together these two facts explain why atoms have sharp energy levels and sharp spectra.}{\chref{ch:dualnature} Dual Nature of Radiation and Matter\\[1.2mm]
+\chref{ch:atoms} Atoms}
+
+\ncertchapter{1}{Dual Nature of Radiation and Matter}\chlabel{ch:dualnature}
+
+By 1900 the nature of light seemed settled. Young's two slits and the diffraction of light round obstacles
+(\chref{ch:interference}, \chref{ch:diffraction}) had shown that light is a wave, and Maxwell's equations
+(\chref{ch:emwaves}) had said what kind: an electromagnetic wave, whose energy is spread continuously
+through the fields and delivered at a rate set by its intensity. The few loose ends looked minor. One of them
+had been noticed in 1887 by Heinrich Hertz, in the very experiment that confirmed Maxwell's waves: the spark
+in his receiver jumped more easily when ultraviolet light from the transmitter's spark fell on it. Light, it
+turned out, knocks electrons out of metals. Within twenty years that small effect had forced physicists to
+accept that light delivers its energy in indivisible lumps, and soon afterwards that electrons, the
+clearest examples of particles, travel as waves.
+
+\begin{motivbox}{What this chapter does}
+It first asks how an electron can be got out of a metal at all, which introduces the \emph{work function}
+and the three ways of supplying it: heat, a strong field and light. It then follows the experiments on the
+photoelectric effect, and finds four results that the wave theory of light cannot explain. Einstein's idea
+of the \emph{photon}, a quantum of light of energy $hf$, explains all four with one line of energy
+conservation, and Millikan's measurements confirm it. The photon's momentum $h/\lambda$ follows from the
+momentum of an electromagnetic wave (\chref{ch:emwaves}, Section~\ref{sec:em-energy}). The chapter then
+turns the argument round: if waves can behave as particles, de~Broglie proposed, particles should behave as
+waves, with wavelength $h/p$. The Davisson--Germer experiment confirms this by diffracting electrons from a
+crystal, and the electron microscope puts it to work. The chapter uses energy and momentum from Volume~I
+(\chref{ch:energy}, \chref{ch:collisions}); potential, the electron-volt and the magnetic force from
+Volume~IV (\chref{ch:potential}, \chref{ch:magforce}); the kinetic theory of Volume~II
+(\chref{ch:kinetic}); and the interference and diffraction of Volume~V.
+\end{motivbox}
+
+Two warnings belong at the start. First, this chapter introduces genuinely new physics: the constant $h$
+and the rules $E=hf$ and $\lambda=h/p$ cannot be derived from anything earlier in the book. They are
+justified the only way new physics ever is, by experiment, and the chapter is careful to say which
+experiment supports which rule. Second, the full theory that reconciles waves and particles, quantum
+mechanics, is beyond the syllabus; where the chapter needs one of its results (the uncertainty principle,
+in Section~\ref{sec:uncertainty}), it says so and keeps the treatment qualitative.
+
+\section{Getting Electrons out of a Metal}\label{sec:electron-emission}
+
+A metal is full of free electrons. \chref{ch:current} pictured them as a gas, wandering through the lattice
+of positive ions and drifting when a field is applied. Yet they do not leak out of the surface: a copper
+wire left on a bench stays neutral. Something holds them in, and to understand the photoelectric effect one
+first needs to know how strongly.
+
+The holding force is electric. An electron that pokes slightly out of the surface leaves the metal
+behind it slightly positive, and is pulled back. Inside, the attractions of the ions all around roughly
+cancel, so the electron moves freely; at the surface the cancellation fails. In the language of
+\chref{ch:potential}, the potential energy of an electron is lower inside the metal than outside, by a
+step a few electron-volts high. The free electrons sit in a \emph{potential well}
+(Figure~\ref{fig:dual-well}). They do not all have the same energy: even at absolute zero they fill the
+well from the bottom up to a top level (quantum mechanics forbids two of them to share a state, a rule
+quoted here and met again in \chref{ch:semiconductors}), and the most energetic electrons are the easiest
+to remove.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_well}
+\figcaption{fig:dual-well}{The potential energy $U$ of an electron across a metal. Inside, the electron
+moves freely; at each surface the energy steps up. The free electrons fill the well up to a top level
+(shaded band), and the least energy needed to free one, from the top of the band, is the work function
+$\phi_0$. An electron deeper in the band needs more.}
+\end{figure}
+
+\begin{defbox}{Work function}
+The \emph{work function} $\phi_0$ of a metal is the minimum energy that must be given to an electron
+in the metal to remove it from the surface to a point just outside, at rest. It is usually quoted in
+electron-volts: $\SI{1}{\electronvolt}$ is the energy an electron gains in falling through a potential
+difference of \SI{1}{\volt}, $\SI{1.6e-19}{J}$ (\chref{ch:potential}, Section~\ref{sec:potential-def}).
+\end{defbox}
+
+Table~\ref{tab:dual-work-functions} lists typical values. They are a few electron-volts, the same scale as
+the energies of chemical bonds, which is no coincidence: both come from the electric attraction of
+electrons to ions at atomic distances. The alkali metals, whose outer electron is loosely held, have the
+smallest work functions; platinum one of the largest. The values depend on the state of the surface (an
+oxide layer or a film of adsorbed gas can change $\phi_0$ by a large fraction of an electron-volt), which is
+why careful experiments are done on surfaces scraped clean in a vacuum.
+
+\begin{tablebox}{Work functions of some metals}
+\centering\small
+\begin{tabular}{@{}lcc@{\hspace{2.2em}}lcc@{}}\toprule
+\textbf{Metal} & $\phi_0$ (\si{eV}) & $\lambda_0$ (\si{nm}) & \textbf{Metal} & $\phi_0$ (\si{eV}) & $\lambda_0$ (\si{nm})\\\midrule
+caesium & 2.14 & 579 & aluminium & 4.28 & 290\\
+potassium & 2.30 & 539 & tungsten & 4.5 & 276\\
+sodium & 2.75 & 451 & copper & 4.65 & 267\\
+calcium & 3.20 & 388 & platinum & 5.65 & 219\\\bottomrule
+\end{tabular}
+\label{tab:dual-work-functions}
+\end{tablebox}
+\noindent(The column $\lambda_0$, the \emph{threshold wavelength}, will be explained in
+Section~\ref{sec:einstein-photoelectric}; for now it can be ignored.)
+
+There are three ways to give the most energetic electrons the energy $\phi_0$ they need, and each is used in
+technology (Figure~\ref{fig:dual-emission}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_emission}
+\figcaption{fig:dual-emission}{Three ways out of the well. (a) Thermionic emission: heating spreads the
+electrons' energies, and the few in the high-energy tail clear the step. (b) Field emission: a strong
+external field tilts the potential outside the surface into a thin barrier, through which electrons leak.
+(c) Photoelectric emission: light hands one electron enough energy to leave.}
+\end{figure}
+
+\paragraph{Thermionic emission.} Heat the metal and the electrons share in the thermal agitation of
+\chref{ch:kinetic}: a few acquire energies well above the average, enough to clear the step. This is how
+the filament of an X-ray tube or an old television tube supplies its electrons. Because only the tail of
+the energy distribution escapes, the emission rises extremely steeply with temperature, as the next example
+shows.
+
+\begin{exbox}{Why a filament must be white-hot}\label{ex:dual-thermionic}
+A tungsten filament ($\phi_0=\SI{4.5}{eV}$) is run at \SI{2500}{K}. Compare $\phi_0$ with the typical
+thermal energy $k_BT$, where $k_B=\SI{1.38e-23}{J/K}$ is Boltzmann's constant (\chref{ch:kinetic}), and
+estimate how much the emission grows if the filament is raised to \SI{3000}{K}.
+
+At \SI{2500}{K}, $k_BT=1.38\times10^{-23}\times2500/1.6\times10^{-19}=\SI{0.216}{eV}$, about a
+twentieth of $\phi_0$. An electron needs an energy some twenty times the typical thermal energy, which only
+a tiny fraction have. The fraction of particles with energy above a value $E$ falls roughly as
+$e^{-E/k_BT}$ (the Boltzmann factor behind the Maxwell distribution of
+\chref{ch:kinetic}, Section~\ref{sec:ktmaxwell}); this is quoted, not derived here. So
+$e^{-4.5/0.216}\approx\num{9e-10}$ at \SI{2500}{K}, and at \SI{3000}{K} ($k_BT=\SI{0.259}{eV}$)
+$e^{-4.5/0.259}\approx\num{2.8e-8}$. Raising the temperature by a fifth raises the emission about thirty
+times. A filament glowing dull red emits almost nothing, which is why cathodes are run white-hot, or
+coated with oxides of low work function so that they can run cooler.
+\end{exbox}
+
+\paragraph{Field emission.} Apply a strong electric field outside the surface, pointing into the metal, so
+that it pushes electrons out. The potential energy outside then falls with distance instead of staying
+level (Figure~\ref{fig:dual-emission}(b)), and the step becomes a barrier only a nanometre or so thick.
+Electrons cannot climb it classically, but quantum mechanically they can pass through a thin barrier,
+an effect called \emph{tunnelling}, described here and not derived (it reappears in $\alpha$ decay,
+\chref{ch:decay}, in fusion in the Sun, \chref{ch:reactions}, and in the Zener diode,
+\chref{ch:semiconductors}). Fields of order \SI{e9}{V/m} are needed, which are reached at the tips of very sharp
+needles (sharp points concentrate the field, \chref{ch:potential}). Field emission supplies the electron
+beams of the best electron microscopes.
+
+\paragraph{Photoelectric emission.} Shine light of high enough frequency on the surface and electrons come
+out, at room temperature and in no field at all. The electrons so released are called
+\emph{photoelectrons}. This is the effect Hertz stumbled on, and it is the subject of the rest of the first
+half of this chapter.
+
+\begin{trapbox}{The work function is not the energy of every escaping electron}
+$\phi_0$ is the \emph{least} energy that frees an electron, the cost for one at the top of the band. An
+electron from deeper in the band needs more and so leaves with less kinetic energy. Escaping electrons
+therefore have a spread of energies, and only the fastest of them carries the full difference between the
+energy supplied and $\phi_0$.
+\end{trapbox}
+
+\section{The Photoelectric Effect}\label{sec:photoelectric}
+
+\why{The photoelectric effect is the experiment that showed light is absorbed in quanta. Every result of this
+section is a measurement; the theory comes in the next section, and the order matters, because the
+measurements are what made the theory unavoidable.}
+
+\subsection{Early observations}\label{sec:photoelectric-early}
+
+After Hertz's report, Wilhelm Hallwachs showed in 1888 that a clean zinc plate on an electroscope loses a
+negative charge when ultraviolet light falls on it, but keeps a positive one: the light removes negative
+charge from the zinc. Visible light, however bright, did nothing to zinc. In 1899 J.\,J.~Thomson measured
+the charge-to-mass ratio of the emitted particles (by bending them in a magnetic field, as in
+\chref{ch:magforce}) and found it equal to the electron's: light ejects electrons. From 1900 Philipp Lenard
+measured how many came out, and how fast, and found the results that the wave theory could not explain.
+
+\subsection{The apparatus}\label{sec:photoelectric-apparatus}
+
+The standard apparatus is shown in Figure~\ref{fig:dual-apparatus}. An evacuated glass tube (so that
+electrons are not stopped by gas molecules) holds two electrodes: a photosensitive plate C, the
+\emph{emitter}, and a plate A, the \emph{collector}. Light enters through a quartz window, which, unlike
+glass, transmits ultraviolet, and falls on C. A battery and a potential divider set the potential $V$ of A
+relative to C, positive or negative (a reversing key swaps the battery's connections), and a voltmeter reads
+it. A sensitive ammeter (a microammeter or a nanoammeter) measures the \emph{photocurrent} $I$, the
+current carried by the photoelectrons that reach A and return round the circuit.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_apparatus}
+\figcaption{fig:dual-apparatus}{Apparatus for the photoelectric effect. Light through the quartz window
+ejects electrons from the emitter C; those reaching the collector A complete the circuit, and the
+microammeter reads the photocurrent. The potential divider sets the collector's potential $V$; a reversing
+key (not shown) swaps the battery's connections, so that $V$ can be positive (accelerating) or negative
+(retarding).}
+\end{figure}
+
+Three things can be varied: the intensity of the light, its frequency $f$ (with filters or a
+monochromator), and the collector potential $V$. One can also change the emitter metal. Each experiment
+changes one of these and holds the others fixed.
+
+\subsection{What was found}\label{sec:photoelectric-results}
+
+\paragraph{Photocurrent and intensity.} With $V$ positive and large enough, so that every emitted electron
+is swept to the collector, the photocurrent is proportional to the intensity of the light
+(Figure~\ref{fig:dual-current-intensity}). Since the current counts electrons per second
+($I=e\times$ number per second), the \emph{number} of photoelectrons emitted per second is proportional to
+the intensity.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_current_intensity}
+\figcaption{fig:dual-current-intensity}{The saturation photocurrent is proportional to the intensity of
+the light (frequency fixed and above threshold): the number of electrons emitted per second is proportional
+to the intensity. The line passes through the origin, with no threshold intensity however dim the light.}
+\end{figure}
+
+\paragraph{Photocurrent and collector potential.} Now fix the frequency and intensity and vary $V$
+(Figure~\ref{fig:dual-iv-intensity}). For large positive $V$ the current is constant, the
+\emph{saturation current}: every electron emitted reaches A, and making $V$ larger cannot collect more
+than are emitted. As $V$ is lowered the current falls, slowly at first, and it does not vanish at $V=0$:
+electrons leave C with kinetic energy of their own and some reach A unaided. Making A negative repels the
+electrons. Only those leaving C with enough kinetic energy to climb the potential difference reach A, and
+the current falls further, until at a definite negative potential $V=-V_0$ it stops altogether. The
+magnitude $V_0$ is called the \emph{stopping potential} (or cut-off potential).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_iv_intensity}
+\figcaption{fig:dual-iv-intensity}{Photocurrent against collector potential for light of one frequency at
+three intensities $\Inten_1<\Inten_2<\Inten_3$. The saturation current is proportional to intensity, but all three curves reach zero at
+the same stopping potential $-V_0$: the fastest electrons have the same kinetic energy however bright the
+light. (Schematic curves: the stopping potential, the plateaus and the current at $V=0$ are the features to
+read, not the exact shape of the rise.)}
+\end{figure}
+
+The stopping potential measures the kinetic energy of the fastest electrons. An electron leaving C with
+kinetic energy $K$ and moving against the field loses energy $e|V|$ by the time it reaches A
+(\chref{ch:potential}); it arrives only if $K>e|V|$. The current stops when even the fastest electron is
+turned back, so
+\begin{equation}
+K_{\max}=eV_0 .\label{eq:dual-kmax-v0}
+\end{equation}
+A stopping potential of \SI{1.5}{V} means the fastest electrons left the plate with \SI{1.5}{eV}. This
+relation is plain energy conservation and holds whatever the theory of the emission.
+
+The surprise in Figure~\ref{fig:dual-iv-intensity} is that $V_0$ is the \emph{same} for all three
+intensities. Brighter light ejects more electrons, but not faster ones.
+
+\paragraph{Stopping potential and frequency.} Fix the intensity and change the frequency
+(Figure~\ref{fig:dual-iv-frequency}). Now the stopping potential changes: the higher the frequency, the
+larger $V_0$, so the faster the fastest electrons. Plotting $V_0$ against $f$ for one metal gives a
+straight line (Figure~\ref{fig:dual-v0-f}). It meets the frequency axis at a \emph{threshold frequency}
+$f_0$: below $f_0$ no electrons are emitted at all, however intense the light and however long it shines.
+For a different metal the line is shifted, with a different threshold, but it is \emph{parallel} to the
+first: the slope is the same for every metal.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_iv_frequency}
+\figcaption{fig:dual-iv-frequency}{Photocurrent against collector potential for light of three
+frequencies $f_1<f_2<f_3$, adjusted to give the same saturation current. The higher the frequency, the
+larger the stopping potential. (Schematic curves, drawn from the same model as
+Figure~\ref{fig:dual-iv-intensity}.)}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_v0_f}
+\figcaption{fig:dual-v0-f}{Stopping potential against frequency for potassium and copper (work functions
+from Table~\ref{tab:dual-work-functions}). Each line meets the frequency axis at that metal's threshold
+frequency, below which nothing is emitted. The two lines are parallel: the slope, $h/e$, is the same for
+every metal, and the extensions to $f=0$ (dashed) cut the axis at $-\phi_0/e$ (primes mark copper).}
+\end{figure}
+
+\paragraph{No time lag.} Finally, the emission starts the moment the light is switched on, even when the
+light is extremely dim. Later measurements put any delay below \SI{e-9}{s}.
+
+\subsection{Why the wave theory fails}\label{sec:photoelectric-observations}
+
+On the wave theory, light falling on the metal is an oscillating electric field (\chref{ch:emwaves}). The
+field shakes the electrons, and an electron that has absorbed enough energy, $\phi_0$ or more, escapes. The
+energy delivered depends on the intensity, which is proportional to the square of the field amplitude, and
+on how long the light shines. Each of the four findings contradicts this picture.
+
+\begin{tablebox}{The photoelectric effect: observations and the wave theory}
+\centering\small
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}\toprule
+ & \textbf{Observed} & \textbf{Wave theory predicts, and why}\\\midrule
+1 & $K_{\max}$ (so $V_0$) does not depend on intensity & brighter light means a stronger field, which
+should shake electrons harder and eject them faster\\[2pt]
+2 & $K_{\max}$ rises linearly with frequency & frequency should matter little; the energy delivered depends
+on amplitude and time, not on how fast the field oscillates\\[2pt]
+3 & no emission below a threshold frequency $f_0$, however intense the light & any frequency should work
+if the light is bright enough, or shines long enough, to build up the energy $\phi_0$\\[2pt]
+4 & emission is instantaneous ($<\SI{e-9}{s}$) even in dim light & in dim light an electron should take a
+long time, minutes or more, to soak up $\phi_0$ (Example~\ref{ex:dual-time-lag})\\\bottomrule
+\end{tabular}
+\label{tab:dual-wave-fails}
+\end{tablebox}
+
+The four failures are listed in Table~\ref{tab:dual-wave-fails}. The last is the most striking, because it
+can be estimated.
+
+\begin{exbox}{How long should an electron wait?}\label{ex:dual-time-lag}
+Light of intensity \SI{1.0e-2}{W/m^2} (dim: about a hundred-thousandth of sunlight) falls on potassium,
+$\phi_0=\SI{2.30}{eV}$. On the wave theory, suppose generously that an electron can absorb all the energy
+falling on the area of one atom, a disc of radius \SI{1.0e-10}{m}. How long must it wait before it has
+gathered $\phi_0$?
+
+The atom's area is $\pi(1.0\times10^{-10})^2=\SI{3.1e-20}{m^2}$, so energy arrives at
+$1.0\times10^{-2}\times3.1\times10^{-20}=\SI{3.1e-22}{W}$. The energy needed is
+$2.30\times1.6\times10^{-19}=\SI{3.7e-19}{J}$, so the wait is
+\[
+t=\frac{3.7\times10^{-19}}{3.1\times10^{-22}}\approx\SI{1.2e3}{s},
+\]
+about twenty minutes. Experiment finds electrons within a nanosecond, a factor of $10^{12}$ sooner. No
+reasonable change of the assumptions closes such a gap: the energy is not arriving spread evenly over the
+wave front.
+\end{exbox}
+
+\begin{trapbox}{Intensity and frequency do different jobs}
+Intensity controls \emph{how many} electrons come out per second (the saturation current); frequency
+controls \emph{how fast} the fastest one is (the stopping potential). Doubling the intensity doubles the
+saturation current and leaves $V_0$ unchanged; raising the frequency raises $V_0$. A common slip is to let
+brighter light raise $V_0$.
+\end{trapbox}
+
+\section{Einstein's Photoelectric Equation}\label{sec:einstein-photoelectric}
+
+\subsection{Planck's quanta}\label{sec:planck}
+
+The way out had been found, without anyone realising it, in a different problem. A hot body glows, and the
+spectrum of the glow, the intensity at each wavelength, depends only on temperature for an ideal absorber, a
+\emph{black body} (\chref{ch:thermal}, Section~\ref{sec:radiation}). The wave theory, combined with the equipartition
+of energy of \chref{ch:kinetic}, gave each possible wave mode in a hot cavity the same average energy $k_BT$.
+There are more and more modes at shorter and shorter wavelengths, so the theory predicted an intensity
+growing without limit towards the ultraviolet: an infinite total energy, later called the
+\emph{ultraviolet catastrophe}. Real black bodies show a peak (at the wavelength given by Wien's law) and a
+fall at short wavelengths.
+
+In 1900 Max Planck found a formula that fitted the measured spectrum exactly. To derive it he had to assume
+that the material of the walls could exchange energy with radiation of frequency $f$ only in whole
+multiples of a smallest amount,
+\[
+E=hf,
+\]
+where $h$ is a new constant of nature, now called \emph{Planck's constant}:
+\[
+h=\SI{6.63e-34}{J.s}.
+\]
+At short wavelengths (high $f$) the quantum $hf$ is much larger than $k_BT$, so the walls can hardly ever
+afford to emit one, and the catastrophe disappears. Planck regarded the quantisation as a mathematical
+device about the walls, not a property of light. (The derivation of Planck's formula is beyond this book.)
+
+\subsection{Einstein's hypothesis}\label{sec:einstein-hypothesis}
+
+In 1905 Albert Einstein took the quantum seriously as a property of light itself.
+
+\begin{defbox}{The photon hypothesis}
+Light of frequency $f$ carries its energy in indivisible quanta, each of energy
+\[
+E=hf=\frac{hc}{\lambda},
+\]
+where $\lambda$ is the wavelength and $c=f\lambda$ the speed of light. A quantum is absorbed whole, by a
+single electron, or not at all. The quanta were later named \emph{photons}.
+\end{defbox}
+
+On this picture the intensity of a beam measures how many photons cross unit area per second, each
+carrying $hf$; the energy of each photon depends only on the frequency. The photoelectric effect then follows
+from one balance of energy.
+
+\begin{derivbox}{The photoelectric equation from energy conservation}
+\stepn{1} \textbf{Absorption.} A photon of energy $hf$ is absorbed by one electron in the metal, which
+gains exactly $hf$.
+
+\stepn{2} \textbf{Escape.} To leave, the electron must spend at least the work function $\phi_0$. An
+electron from the top of the band spends exactly $\phi_0$; one from deeper spends more, and one that
+collides on its way to the surface loses more still.
+
+\stepn{3} \textbf{Balance.} By conservation of energy, the electron's kinetic energy outside is
+$hf$ minus what it spent. The fastest electrons are those that spent the least, $\phi_0$:
+\[
+K_{\max}=hf-\phi_0 .
+\]
+
+\stepn{4} \textbf{Measured form.} With $K_{\max}=eV_0$ from equation~\eqref{eq:dual-kmax-v0},
+$eV_0=hf-\phi_0$, or $V_0=(h/e)f-\phi_0/e$.
+
+\stepn{5} \textbf{Threshold.} Emission needs $K_{\max}\ge0$, that is, $hf\ge\phi_0$. The threshold
+frequency and threshold wavelength are $f_0=\phi_0/h$ and $\lambda_0=c/f_0=hc/\phi_0$.
+
+\stepn{6} \textbf{Checks.} Units: $hf$ is $\si{J.s}\times\si{s^{-1}}=\si{J}$, an energy, as are $\phi_0$ and
+$K_{\max}$. Limiting case: at $f=f_0$, $K_{\max}=0$, and the electron just escapes, at rest.
+\end{derivbox}
+
+\begin{keybox}{Einstein's photoelectric equation}
+\[
+K_{\max}=\tfrac12m_ev_{\max}^2=hf-\phi_0=eV_0,\qquad f_0=\frac{\phi_0}{h},\qquad\lambda_0=\frac{hc}{\phi_0}.
+\]
+Light of frequency below $f_0$ (wavelength above $\lambda_0$) ejects no electrons. In practical units
+$hc=\SI{1240}{eV.nm}$, so a photon of wavelength $\lambda$ in nanometres has energy $1240/\lambda$ in
+electron-volts, and $\lambda_0\,(\si{nm})=1240/\phi_0\,(\si{eV})$.
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_energy}
+\figcaption{fig:dual-energy}{Einstein's energy bookkeeping. A photon of energy $hf$ (wavy arrow) is
+absorbed by one electron. From the top of the band, the electron spends $\phi_0$ to escape and keeps
+$K_{\max}=hf-\phi_0$; from deeper in the band it keeps less. If $hf<\phi_0$ no single electron can
+escape, however many photons arrive.}
+\end{figure}
+
+Figure~\ref{fig:dual-energy} shows the bookkeeping. Each of the four puzzles of
+Table~\ref{tab:dual-wave-fails} is now answered.
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Intensity.} Brighter light means more photons per second, so more electrons per second and a
+larger saturation current; but each photon still carries $hf$, so $K_{\max}$ is unchanged.
+\item \textbf{Frequency.} $K_{\max}=hf-\phi_0$ is a straight line in $f$, of slope $h$; $V_0$ against $f$
+has slope $h/e$, the same for every metal, as Figure~\ref{fig:dual-v0-f} shows.
+\item \textbf{Threshold.} A photon with $hf<\phi_0$ cannot free an electron, and an electron cannot pool the
+energy of two photons (the chance of absorbing a second before the first is lost is negligible at
+ordinary intensities), so there is no emission below $f_0$ however many photons arrive.
+\item \textbf{No time lag.} The energy arrives in one packet, delivered to one electron, so emission starts
+as soon as the first photon is absorbed.
+\end{enumerate}
+
+\begin{exbox}{Violet and orange light on potassium}\label{ex:dual-potassium}
+Potassium has $\phi_0=\SI{2.30}{eV}$. Find (a) its threshold wavelength; (b) the stopping potential and the
+greatest speed of the photoelectrons for violet light of wavelength \SI{400}{nm}; (c) whether orange light of
+\SI{600}{nm} ejects electrons. Use $hc=\SI{1240}{eV.nm}$ and $m_e=\SI{9.1e-31}{kg}$.
+
+(a) $\lambda_0=1240/2.30=\SI{539}{nm}$, in the green. (b) The photon energy is $1240/400=\SI{3.10}{eV}$,
+so $K_{\max}=3.10-2.30=\SI{0.80}{eV}$ and $V_0=\SI{0.80}{V}$. In joules $K_{\max}=0.80\times1.6\times10^{-19}
+=\SI{1.28e-19}{J}$, so
+\[
+v_{\max}=\sqrt{\frac{2K_{\max}}{m_e}}=\sqrt{\frac{2\times1.28\times10^{-19}}{9.1\times10^{-31}}}=\SI{5.3e5}{m/s}.
+\]
+This is under $0.2\%$ of $c$, so the Volume~I formula $K=\tfrac12mv^2$ is safe. (c) A \SI{600}{nm} photon
+carries $1240/600=\SI{2.07}{eV}<\phi_0$: no emission, at any intensity. The wavelength is longer than
+$\lambda_0$, and that is the test.
+\end{exbox}
+
+\begin{trapbox}{Linear is not proportional}
+$K_{\max}$ rises \emph{linearly} with $f$ but is not \emph{proportional} to $f$: doubling the frequency more
+than doubles $K_{\max}$, because the fixed cost $\phi_0$ is subtracted. In Example~\ref{ex:dual-potassium}
+the photon energy \SI{3.10}{eV} gives $K_{\max}=\SI{0.80}{eV}$; doubling it to \SI{6.20}{eV} gives
+\SI{3.90}{eV}, almost five times as much. Likewise $V_0$ is not proportional to $1/\lambda$.
+\end{trapbox}
+
+\begin{exbox}{Photocurrent from a beam}\label{ex:dual-photocurrent}
+A beam of \SI{400}{nm} light of power \SI{2.0}{mW} falls on a potassium cathode. (a) How many photons
+arrive per second? (b) If every photon ejected an electron, what would the saturation current be? (c) The
+measured saturation current is \SI{6.4}{\micro A}. What fraction of the photons eject an electron?
+
+(a) One photon carries $hc/\lambda=6.63\times10^{-34}\times3.0\times10^{8}/400\times10^{-9}=
+\SI{4.97e-19}{J}$, so the number per second is $2.0\times10^{-3}/4.97\times10^{-19}=\SI{4.0e15}{s^{-1}}$.
+(b) $I=4.0\times10^{15}\times1.6\times10^{-19}=\SI{0.64}{mA}$. (c) $6.4\times10^{-6}/0.64\times10^{-3}=0.010$,
+one photon in a hundred. This fraction, the \emph{quantum efficiency}, is usually well below one: most
+photons are reflected, or absorbed by electrons that lose their energy in collisions before reaching the
+surface. That is why the photoelectric equation speaks of the \emph{fastest} electrons only.
+\end{exbox}
+
+\subsection{Millikan's test}\label{sec:millikan}
+
+Einstein's equation made a sharp prediction: $V_0$ against $f$ is a straight line whose slope is $h/e$,
+the same for every metal, with $h$ the constant Planck had found from black-body radiation. Robert Millikan,
+who did not believe in light quanta, spent ten years testing it. He cut fresh surfaces of the alkali metals
+with a knife worked by an electromagnet inside the vacuum, to keep them free of oxide, and measured stopping
+potentials over a wide range of frequencies. In 1916 he reported that the line was straight and that its
+slope, which measures $h/e$, combined with his own value of $e$ from the oil-drop experiment, gave
+$h\approx\SI{6.6e-34}{J.s}$, in agreement with Planck's value from black-body radiation to within the
+accuracy of either measurement, about a percent. He accepted the equation as experimentally confirmed,
+though he wrote that he still doubted the physical idea behind it. Einstein's Nobel Prize of 1921 was awarded for this law of the photoelectric effect.
+
+\begin{methodbox}{Finding $h$ and $\phi_0$ from stopping potentials}
+\begin{enumerate}[label=\arabic*.]
+\item Measure $V_0$ for several frequencies above threshold.
+\item Plot $V_0$ (vertical) against $f$ (horizontal) and draw the best straight line.
+\item The slope is $h/e$, so $h=e\times\text{slope}$.
+\item The intercept on the $f$ axis is $f_0$; the intercept on the $V_0$ axis (extended back to $f=0$) is
+$-\phi_0/e$. Either gives $\phi_0=hf_0$.
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{Planck's constant from a set of measurements}\label{ex:dual-millikan}
+A student measures these stopping potentials for one metal:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$f$ (\SI{e14}{Hz}) & 6.0 & 7.0 & 8.0 & 9.0 & 10.0\\
+$V_0$ (\si{V}) & 0.19 & 0.60 & 1.02 & 1.42 & 1.85\\\bottomrule
+\end{tabular}
+\end{center}
+Find $h$, the threshold frequency and the work function, and identify the metal from
+Table~\ref{tab:dual-work-functions}.
+
+The points lie on a straight line (Figure~\ref{fig:dual-millikan}). The best-fit slope is
+\SI{0.414}{V} per \SI{e14}{Hz}, that is, $h/e=\SI{4.14e-15}{V.s}$, so
+$h=1.6\times10^{-19}\times4.14\times10^{-15}=\SI{6.62e-34}{J.s}$. Extending the line, it meets $V_0=0$ at
+$f_0=\SI{5.55e14}{Hz}$, and meets $f=0$ at $V_0=\SI{-2.30}{V}$, so $\phi_0=\SI{2.30}{eV}$: the metal is
+potassium. (Taking just the end points gives $h=1.6\times10^{-19}\times1.66/(4.0\times10^{14})=
+\SI{6.6e-34}{J.s}$, nearly as good; a straight line drawn through all five points averages out the
+scatter.)
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_millikan}
+\figcaption{fig:dual-millikan}{The measurements of Example~\ref{ex:dual-millikan} with their best straight
+line. The slope gives $h/e$, the intercept on the frequency axis gives $f_0$, and the extension back to
+$f=0$ (dashed) gives $-\phi_0/e$.}
+\end{figure}
+
+\begin{remarkbox}{Why the slope, not the intercept}
+In a real tube the emitter and collector are usually different metals, and a small \emph{contact potential}
+(the difference of their work functions, divided by $e$) adds to the applied voltage. It shifts every
+measured $V_0$ by the same amount, so it moves the line up or down but leaves its slope untouched. That is
+why Millikan's value of $h$ came from the slope, and why the intercept, which does depend on the contact
+potential, gives the emitter's work function only after a correction. At room temperature the thermal spread
+of electron energies also rounds off the foot of the current curve, which makes the exact point where $I$
+reaches zero slightly uncertain.
+\end{remarkbox}
+
+\begin{remarkbox}{Photocells at work}
+A photocell is a photoelectric tube used as a switch or a meter: the current flows only while light falls on
+it, in proportion to the intensity. Photocells once opened automatic doors, counted objects on conveyor belts
+and read the optical sound track of cinema films. The photomultiplier tube adds a chain of electrodes, each
+of which releases several electrons for every one that strikes it; a single photon can then produce a
+measurable pulse of a million electrons, and such tubes count individual photons in medical scanners and
+particle detectors (\chref{ch:nucapps}). Most modern light sensors, the camera chip and the solar cell, use
+the same idea inside a semiconductor, where the electron is freed within the material rather than ejected
+from it (\chref{ch:semiconductors}).
+\end{remarkbox}
+
+\section{The Photon}\label{sec:photon}
+
+The photoelectric effect shows that light is \emph{absorbed} in quanta of energy $hf$. If a photon is a
+packet of energy that travels at $c$, it should also carry momentum, and a beam of photons should push on
+what it strikes. This section collects the properties of the photon and checks them against what
+\chref{ch:emwaves} found for the wave.
+
+\subsection{Energy and momentum}\label{sec:photon-momentum}
+
+\chref{ch:emwaves} showed (Section~\ref{sec:em-energy}) that an electromagnetic wave carrying energy $U$
+carries momentum $U/c$ along its direction of travel. Apply this to the smallest possible amount of light,
+one photon of energy $hf$.
+
+\begin{keybox}{Properties of the photon}
+A photon of light of frequency $f$ and wavelength $\lambda$, in vacuum:
+\begin{itemize}
+\item travels at $c=\SI{3.0e8}{m/s}$ in vacuum;
+\item has energy $E=hf=hc/\lambda$;
+\item has momentum of magnitude $p=E/c=hf/c=h/\lambda$, along its direction of travel;
+\item is electrically neutral, so electric and magnetic fields do not deflect it;
+\item can be created (emitted) or destroyed (absorbed): the number of photons is \emph{not} conserved,
+though energy and momentum are conserved in every emission, absorption and collision.
+\end{itemize}
+\end{keybox}
+
+The relation $p=E/c$ is the relation for anything that travels at the speed of light; a photon has no rest
+mass, a statement from special relativity that is quoted here and not proved. One should not try to give it
+a mass through $p=mv$: the momentum $h/\lambda$ is what experiments measure, for example in the recoil of
+electrons struck by X-ray photons (the Compton effect, beyond the syllabus).
+
+\begin{trapbox}{Photon energy belongs to the frequency, not the intensity}
+A dim violet beam has more energetic photons than a bright red one; the red beam simply has more of them.
+Likewise, when light passes from air into glass its speed and wavelength fall (\chref{ch:refraction}) but
+its frequency does not, so the energy $hf$ of each photon is unchanged. Use the vacuum wavelength in
+$E=hc/\lambda$.
+\end{trapbox}
+
+\subsection{Counting photons}\label{sec:photon-flux}
+
+A beam of power $P$ made of photons of energy $hf$ must deliver $P/hf$ photons per second; a beam of
+intensity $\Inten$ (power per unit area, \chref{ch:emwaves}) delivers a \emph{photon flux}
+\[
+\Phi=\frac{\Inten}{hf}\quad\text{photons per square metre per second.}
+\]
+Because $hf$ is so small, the numbers are enormous, which is why light seems continuous.
+
+\begin{exbox}{Photons from a laser pointer}\label{ex:dual-laser}
+A helium--neon laser emits \SI{1.0}{mW} at \SI{633}{nm}. Find the energy and momentum of each photon, the
+number emitted per second, and the force on a black screen that absorbs the whole beam.
+
+$E=hc/\lambda=6.63\times10^{-34}\times3.0\times10^{8}/633\times10^{-9}=\SI{3.14e-19}{J}$, or
+\SI{1.96}{eV}. $p=h/\lambda=6.63\times10^{-34}/633\times10^{-9}=\SI{1.05e-27}{kg.m/s}$. The number per
+second is $1.0\times10^{-3}/3.14\times10^{-19}=\SI{3.2e15}{s^{-1}}$. The force is the momentum absorbed per
+second: $3.2\times10^{15}\times1.05\times10^{-27}=\SI{3.3e-12}{N}$, equal to $P/c$, as it must be. Three
+million million photons a second, each pushing by $10^{-27}$ in SI units: far too many to see as
+separate, and far too gentle to feel.
+\end{exbox}
+
+\subsection{The photon picture of radiation pressure}\label{sec:photon-pressure}
+
+\chref{ch:emwaves} found that light of intensity $\Inten$ falling normally on a surface exerts a pressure
+$\Inten/c$ if absorbed and $2\Inten/c$ if reflected. The photon picture gives the same result as a hail of
+tiny balls (Figure~\ref{fig:dual-pressure}), and it is worth checking that the two pictures agree.
+
+\begin{derivbox}{Radiation pressure from photons}
+A photon flux $\Phi=\Inten/hf$ strikes unit area per second. Each absorbed photon gives the surface its
+momentum $h/\lambda$; each reflected photon reverses its momentum and gives $2h/\lambda$, like a ball
+bouncing elastically off a wall (\chref{ch:collisions}). Force per unit area is momentum delivered per unit
+area per second, so for absorption
+\[
+P_{\text{rad}}=\Phi\,\frac{h}{\lambda}=\frac{\Inten}{hf}\cdot\frac{h}{\lambda}=\frac{\Inten}{f\lambda}=\frac{\Inten}{c},
+\]
+and twice this for reflection. The constant $h$ cancels: the pressure does not depend on how the energy is
+divided into photons, which is why the wave theory could get it right.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_pressure}
+\figcaption{fig:dual-pressure}{Radiation pressure as a hail of photons. (a) An absorbed photon hands its
+momentum $h/\lambda$ to the surface. (b) A reflected photon leaves with momentum $h/\lambda$ the other
+way, so the surface receives $2h/\lambda$: a mirror is pushed twice as hard as a black surface.}
+\end{figure}
+
+\begin{exbox}{Sunlight as photons}\label{ex:dual-sunlight}
+Sunlight at the top of the atmosphere has intensity \SI{1360}{W/m^2}. Treating it all as photons of
+wavelength \SI{550}{nm} (the middle of the visible band), find the photon flux and the pressure on a black
+surface.
+
+Each photon carries $hc/\lambda=\SI{3.62e-19}{J}$ (\SI{2.26}{eV}), so $\Phi=1360/3.62\times10^{-19}=
+\SI{3.8e21}{m^{-2}.s^{-1}}$. Each brings $h/\lambda=\SI{1.21e-27}{kg.m/s}$, so the pressure is
+$3.8\times10^{21}\times1.21\times10^{-27}=\SI{4.5e-6}{Pa}$, exactly $\Inten/c$, the value found for the wave in
+\chref{ch:emwaves}. The choice of \SI{550}{nm} affects the photon count but not the pressure.
+\end{exbox}
+
+\section{Wave--Particle Duality}\label{sec:duality}
+
+Light now has two descriptions, and both are backed by experiment. Interference and diffraction
+(\chref{ch:interference}, \chref{ch:diffraction}) need a wave: two beams can cancel, which two streams of
+particles never do. The photoelectric effect needs particles: energy delivered whole, at a point, to one
+electron. Neither picture can be dropped. This is called \emph{wave--particle duality}.
+
+The two pictures are reconciled by an experiment that can now be done routinely: Young's double slit with
+light so dim that only one photon is in the apparatus at a time, and a screen that records each arrival
+(a sensitive camera). Each photon arrives at a single point, as a particle. But the points are not
+scattered at random. As they accumulate, they build up the interference fringes of Young's experiment (\chref{ch:interference}, Section~\ref{sec:ydse})
+(Figure~\ref{fig:dual-buildup}). The wave does not describe where any one photon will land; it gives the
+\emph{probability} of its landing at each point, which is proportional to the intensity the wave theory
+calculates. Bright fringes are where photons are likely to land, dark fringes where they never do.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_buildup}
+\figcaption{fig:dual-buildup}{A double-slit pattern recorded one photon at a time (simulated: each dot is
+drawn at random with probability proportional to the two-slit intensity). (a) With 30 photons the arrivals
+look random. (b) With 300 the fringes begin to show. (c) With 3000 the pattern is the wave theory's
+intensity curve (shown below). Each photon lands as a particle; the wave fixes where it is likely to land.}
+\end{figure}
+
+\begin{inwords}{Light travels as a wave and arrives as particles. The wave picture tells us where light is
+likely to be found; the photon picture tells us how its energy and momentum are handed over. Which aspect
+an experiment shows depends on what it measures: interference shows the wave, emission and absorption show
+the photon.}\end{inwords}
+
+\begin{trapbox}{Duality does not mean ``sometimes a wave, sometimes a particle''}
+Light does not switch between being a wave and being a particle. In the one-photon experiment each photon
+both lands at a point and obeys the interference pattern. The wave and particle descriptions are two
+aspects of one thing, and the mathematics that joins them (quantum mechanics) is beyond this book.
+\end{trapbox}
+
+\section{Matter Waves: de~Broglie's Hypothesis}\label{sec:de-broglie}
+
+\subsection{The hypothesis}\label{sec:de-broglie-hypothesis}
+
+In 1924 Louis de~Broglie, then a graduate student, turned the argument round. Nature is fond of symmetry,
+he reasoned: if light, long thought a wave, has particle properties, perhaps electrons, long thought
+particles, have wave properties. For the photon $p=h/\lambda$. He proposed that the same relation, read
+backwards, gives the wavelength of \emph{any} moving particle.
+
+\begin{keybox}{The de~Broglie relation}
+A particle of momentum $p$ has associated with it a wave, the \emph{matter wave}, of wavelength
+\[
+\lambda=\frac{h}{p}=\frac{h}{mv}\qquad(v\ll c).
+\]
+This is a hypothesis, not a derivation: nothing earlier in the book implies it. Its justification is
+experiment (Section~\ref{sec:davisson-germer}).
+\end{keybox}
+
+De~Broglie also showed what the hypothesis could do. In Bohr's model of the hydrogen atom
+(\chref{ch:atoms}) the electron may only occupy orbits of particular sizes, a rule Bohr had simply
+postulated. If the electron is a wave, an orbit is allowed when a whole number of wavelengths fits round
+it, so that the wave joins up with itself. \chref{ch:atoms} shows that this reproduces Bohr's rule
+exactly.
+
+What does the matter wave describe? As for the photon, its intensity gives the probability of finding the
+particle at a point: a stream of electrons through two slits builds up fringes one electron at a time, as
+in Figure~\ref{fig:dual-buildup}. Nothing physical oscillates in the way a string or the electromagnetic
+field does; the wave is a wave of probability.
+
+\subsection{Electrons accelerated through a potential difference}\label{sec:de-broglie-electron}
+
+The commonest case in practice is an electron accelerated from rest through a potential difference $V$.
+
+\begin{derivbox}{Wavelength of an accelerated electron}
+\stepn{1} \textbf{Energy.} Falling through a potential difference $V$ the electron gains kinetic energy
+$K=eV$ (\chref{ch:potential}).
+
+\stepn{2} \textbf{Momentum.} With $K=p^2/2m_e$ (Volume~I, \chref{ch:collisions}), $p=\sqrt{2m_eK}=\sqrt{2m_eeV}$.
+
+\stepn{3} \textbf{Wavelength.} $\lambda=h/p=h/\sqrt{2m_eeV}$.
+
+\stepn{4} \textbf{Numbers.} With $h=\SI{6.6261e-34}{J.s}$, $m_e=\SI{9.1094e-31}{kg}$ and
+$e=\SI{1.6022e-19}{C}$,
+\[
+\frac{h}{\sqrt{2m_ee}}=\frac{6.6261\times10^{-34}}{\sqrt{2\times9.1094\times10^{-31}\times1.6022\times10^{-19}}}
+=\SI{1.226e-9}{m.V^{1/2}},
+\]
+so, with $V$ in volts, $\lambda=1.226/\sqrt V$ nanometres. (Many books write $1.227$, which comes from rounding
+the constants to four figures before dividing; the rounded values $6.63$, $9.1$ and $1.6$ give $1.229$. The
+differences are in the fourth figure and never matter in a problem.)
+
+\stepn{5} \textbf{Checks.} Units: $\si{J.s}/\sqrt{\si{kg.C.V}}=\si{J.s}/\sqrt{\si{kg.J}}=\si{s}\sqrt{\si{J/kg}}
+=\si{m}$. Limiting case: as $V\to0$ the electron stops and $\lambda\to\infty$; a particle at rest has no
+definite wavelength.
+\end{derivbox}
+
+\begin{keybox}{de~Broglie wavelengths in practice}
+For a particle of mass $m$ and kinetic energy $K$ ($v\ll c$), and for a charge $q$ accelerated from rest
+through $V$:
+\[
+\lambda=\frac{h}{\sqrt{2mK}}=\frac{h}{\sqrt{2mqV}};\qquad\text{electron: }\lambda=\frac{1.226}{\sqrt{V}}\ \si{nm}\ (V\text{ in volts}).
+\]
+For particles in thermal equilibrium at temperature $T$, with the rms kinetic energy $\tfrac32k_BT$ of
+\chref{ch:kinetic}, $\lambda=h/\sqrt{3mk_BT}$.
+\end{keybox}
+
+An electron accelerated through \SI{100}{V} has $\lambda=1.226/10=\SI{0.123}{nm}$, about the spacing of
+atoms in a solid. Figure~\ref{fig:dual-lambda-v} shows how the wavelength falls with accelerating voltage
+for the electron, the proton and the $\alpha$ particle: at the same voltage the heavier particles have far
+shorter wavelengths.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_lambda_v}
+\figcaption{fig:dual-lambda-v}{De~Broglie wavelength against accelerating potential difference, on
+logarithmic scales, for an electron, a proton and an $\alpha$ particle. Each line has slope $-\tfrac12$
+($\lambda\propto V^{-1/2}$). At \SI{100}{V} the electron's wavelength (dot) is about the spacing of atoms in
+a crystal (shaded band), which is what makes electron diffraction possible.}
+\end{figure}
+
+\begin{exbox}{Electron, proton and alpha particle}\label{ex:dual-ratios}
+An electron, a proton and an $\alpha$ particle (charge $2e$, mass $4m_p$, where $m_p=1836m_e$) are each
+accelerated from rest through the same potential difference. Find the ratios of their de~Broglie wavelengths.
+What would the ratios be if instead they had the same kinetic energy?
+
+Through the same $V$, $\lambda=h/\sqrt{2mqV}\propto1/\sqrt{mq}$. Relative to the proton ($mq=m_pe$), the
+electron has $mq=m_pe/1836$ and the $\alpha$ particle $mq=8m_pe$. So
+$\lambda_e:\lambda_p:\lambda_\alpha=\sqrt{1836}:1:1/\sqrt8=42.8:1:0.354$. With equal kinetic energies,
+$\lambda\propto1/\sqrt m$, so the charge drops out: $\lambda_e:\lambda_p:\lambda_\alpha=\sqrt{1836}:1:\tfrac12
+=42.8:1:0.5$. The light electron always has the longest wavelength, which is why electrons, not protons,
+were the first particles to be diffracted.
+\end{exbox}
+
+\begin{exbox}{Thermal neutrons}\label{ex:dual-neutron}
+Neutrons that have been slowed down to room temperature, \SI{300}{K}, in a reactor moderator
+(\chref{ch:reactions}) are used to study crystals. Find their typical de~Broglie wavelength, taking
+$m_n=\SI{1.675e-27}{kg}$ and $k_B=\SI{1.38e-23}{J/K}$.
+
+$\lambda=h/\sqrt{3m_nk_BT}=6.63\times10^{-34}/\sqrt{3\times1.675\times10^{-27}\times1.38\times10^{-23}\times300}
+=6.63\times10^{-34}/\SI{4.56e-24}{kg.m/s}=\SI{0.145}{nm}$. This is again comparable with atomic spacings, so
+thermal neutrons diffract from crystals as X-rays do. Being neutral, they penetrate deep into a sample, and
+because they carry a magnetic moment they reveal the magnetic order of the atoms too.
+\end{exbox}
+
+\subsection{Why we do not see matter waves}\label{sec:de-broglie-everyday}
+
+If every moving body has a wavelength, why does a cricket ball not diffract round a batsman? Because the
+wavelength is absurdly small. Wave effects show up only when the wave meets an obstacle or opening not much
+larger than its wavelength (\chref{ch:diffraction}): light, of wavelength about \SI{500}{nm}, diffracts
+noticeably through slits a fraction of a millimetre wide and not through doorways.
+
+\begin{exbox}{A cricket ball and an electron}\label{ex:dual-ball}
+Find the de~Broglie wavelength of (a) a \SI{0.15}{kg} cricket ball bowled at \SI{30}{m/s}; (b) an electron
+moving at \SI{5.9e6}{m/s}, the speed it gains from \SI{100}{V}.
+
+(a) $\lambda=h/mv=6.63\times10^{-34}/(0.15\times30)=\SI{1.5e-34}{m}$. This is about $10^{-19}$ of the size of
+a proton; nothing in nature is small enough to diffract it, and no experiment could detect the effect.
+(b) $\lambda=6.63\times10^{-34}/(9.1\times10^{-31}\times5.9\times10^{6})=\SI{0.123}{nm}$, the same as
+$1.226/\sqrt{100}$ nm. The electron's wavelength is about the size of an atom, so a crystal, a regular array
+of atoms, is just the right grating to show it. The difference is the mass: the ball is $10^{29}$ times
+heavier.
+\end{exbox}
+
+Figure~\ref{fig:dual-scale} places some de~Broglie wavelengths beside the sizes of things they might
+diffract from. The larger the object and the faster it moves, the more hopeless the search for its wave
+nature; the experiments that succeed use electrons, neutrons, atoms and, at the limit of present technique,
+molecules of a few thousand atoms.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_scale}
+\figcaption{fig:dual-scale}{De~Broglie wavelengths (above the scale) beside the sizes of things (below),
+on a logarithmic scale of metres. Matter waves can be detected only where a wavelength meets an object of
+similar size: electrons and thermal neutrons meet atoms, but a cricket ball's wavelength is smaller than
+anything that exists by some nineteen powers of ten.}
+\end{figure}
+
+\begin{trapbox}{Photon and electron of the same energy have different wavelengths}
+For a photon $\lambda=hc/E$; for an electron of kinetic energy $K$, $\lambda=h/\sqrt{2m_eK}$. The two
+formulas are different and must not be mixed. At \SI{100}{eV} the photon's wavelength is
+$1240/100=\SI{12.4}{nm}$, a hundred times the electron's \SI{0.123}{nm}. The formula $\lambda=h/p$ is common to
+both; it is the link between $p$ and the energy that differs ($p=E/c$ for the photon, $p=\sqrt{2mK}$ for a slow
+particle).
+\end{trapbox}
+
+\begin{scopebox}{The formulas $p=\sqrt{2mK}$ and $\lambda=1.226/\sqrt V$ nm assume $v\ll c$. For an
+electron the error is $0.05\%$ at \SI{1}{kV} but $5\%$ at \SI{100}{kV}, the voltage of an electron microscope,
+where the relativistic formula $\lambda=h/\sqrt{2m_eeV(1+eV/2m_ec^2)}$ must be used. Problems in the JEE and
+NEET use the non-relativistic form.}
+\end{scopebox}
+
+\section{The Davisson--Germer Experiment}\label{sec:davisson-germer}
+
+De~Broglie's hypothesis predicted that electrons of about \SI{100}{eV} have wavelengths of the order of
+\SI{0.1}{nm}, the spacing of atoms in a crystal. A crystal surface, with its regular rows of atoms, should
+then act on electrons as a diffraction grating acts on light. In 1927 Clinton Davisson and Lester Germer, at
+Bell Telephone Laboratories, found exactly this, partly by accident: a vacuum accident had forced them to
+heat their nickel target, which recrystallised it into a few large crystals, and the electron scattering
+suddenly showed sharp peaks.
+
+\subsection{The apparatus}\label{sec:dg-apparatus}
+
+An \emph{electron gun} (Figure~\ref{fig:dual-dg-apparatus}) produces the beam: a filament heated by a
+low-voltage battery emits electrons thermionically (Section~\ref{sec:electron-emission}), and a potential
+difference $V$ accelerates them through holes in a series of plates into a narrow beam of known energy
+$eV$. The beam strikes a nickel crystal at normal incidence. A detector, which collects only electrons
+that have kept their full energy, can be swung round on a circular scale to measure the intensity of
+electrons scattered at each angle $\theta$ from the incident direction. The whole apparatus is in a
+vacuum.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_dg_apparatus}
+\figcaption{fig:dual-dg-apparatus}{The Davisson--Germer experiment. Electrons from a heated filament are
+accelerated through a potential difference $V$ into a narrow beam that strikes a nickel crystal normally.
+A movable detector measures the number of electrons scattered at each angle $\theta$.}
+\end{figure}
+
+\subsection{The results}\label{sec:dg-results}
+
+At most accelerating voltages the scattered intensity varied smoothly with angle. But near \SI{44}{V} a
+bump appeared in the intensity at about $50^\circ$; it grew to a sharp peak at \SI{54}{V}, and faded again
+by \SI{68}{V} or so (Figure~\ref{fig:dual-dg-polar}). Particles bouncing off a surface would not prefer
+one angle at one energy; a wave diffracted by a regular array would.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_dg_polar}
+\figcaption{fig:dual-dg-polar}{Scattered intensity against angle, as polar plots: the distance of the curve
+from the centre is the intensity at that angle, measured from the line of the incident beam. The peak at
+$\theta=50^\circ$ appears near \SI{44}{V}, grows through \SI{48}{V}, is sharpest at \SI{54}{V} and fades by
+\SI{68}{V}. (The curves are a smooth model of the published data;
+the position and the growth and decline of the peak are the measured features.)}
+\end{figure}
+
+\subsection{Interpreting the peak}\label{sec:dg-analysis}
+
+The surface of the crystal has rows of atoms a distance $D=\SI{0.215}{nm}$ apart, known from X-ray
+diffraction. Each row scatters part of the electron wave in all directions, so the surface acts as a
+reflection grating (Figure~\ref{fig:dual-dg-geometry}). Waves scattered at angle $\theta$ from neighbouring
+rows travel paths that differ by $D\sin\theta$ (the incident wave reaches every row in step, since it
+arrives normally). They reinforce when this path difference is a whole number of wavelengths, exactly as
+for the slits of a grating or of Young's experiment (\chref{ch:interference}):
+\[
+D\sin\theta=n\lambda,\qquad n=1,2,\ldots
+\]
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_dg_geometry}
+\figcaption{fig:dual-dg-geometry}{The crystal surface as a grating. Electrons arrive normally, so every row
+of atoms scatters in step. Waves leaving neighbouring rows at angle $\theta$ differ in path by $D\sin\theta$
+(the short side marked in the right-angled triangle), and the scattered waves reinforce when this equals a
+whole number of wavelengths.}
+\end{figure}
+
+\begin{exbox}{Testing de~Broglie with the \SI{54}{V} peak}\label{ex:dual-dg}
+Find the wavelength of the electrons from the first-order peak at $\theta=50^\circ$ with $D=\SI{0.215}{nm}$,
+and compare it with the de~Broglie wavelength of electrons accelerated through \SI{54}{V}.
+
+From the grating condition with $n=1$: $\lambda=D\sin\theta=0.215\times\sin50^\circ=0.215\times0.766=
+\SI{0.165}{nm}$. From de~Broglie: $\lambda=1.226/\sqrt{54}=1.226/7.35=\SI{0.167}{nm}$. The two agree to about
+one percent. The small difference is real and understood: inside the crystal the electrons are attracted by
+the positive ions, speed up, and their wavelength shortens slightly, which shifts the peak a little.
+\end{exbox}
+
+The same peak can also be described in terms of planes of atoms inside the crystal, which reflect the wave
+as in the Bragg analysis of X-ray diffraction: planes $d=\SI{0.091}{nm}$ apart, met at a glancing angle of
+$65^\circ$, give $2d\sin65^\circ=2\times0.091\times0.906=\SI{0.165}{nm}$, the same wavelength. The two
+descriptions are two ways of adding up the same scattered waves.
+
+Davisson and Germer also checked that the peak moves as predicted: at higher voltage the wavelength is
+shorter and $\sin\theta=\lambda/D$ smaller. In the same year G.\,P.~Thomson, son of the J.\,J.~Thomson who had
+discovered the electron as a particle, passed fast electrons through thin metal foils and photographed
+diffraction rings like those of X-rays. Davisson and Thomson shared the Nobel Prize in 1937. Since then
+neutrons, helium atoms and even molecules of sixty carbon atoms have been diffracted, always with
+$\lambda=h/p$.
+
+\begin{trapbox}{The scattering angle and the Bragg angle are different angles}
+In the Davisson--Germer analysis $\theta=50^\circ$ is the angle between the incident and the scattered beams.
+In the Bragg description the angle in $2d\sin\theta_B=n\lambda$ is the glancing angle between the beam and the
+planes, here $65^\circ$, related by $\theta_B=90^\circ-\theta/2$. Using $50^\circ$ in the Bragg formula, or
+the plane spacing $d$ in the surface-grating formula, gives a wrong wavelength.
+\end{trapbox}
+
+\section{The Electron Microscope}\label{sec:electron-microscope}
+
+Why build microscopes with electrons? The answer lies in the limit on any microscope set by diffraction.
+\chref{ch:diffraction} showed (Section~\ref{sec:resolving-power}) that a lens cannot separate two points much
+closer than about a wavelength of the light used: an optical microscope, working with visible light of
+wavelength around \SI{500}{nm}, cannot resolve details smaller than about \SI{200}{nm}, however good its
+lenses. To see viruses, molecules and atoms one needs a far shorter wavelength.
+
+Electrons provide it. At \SI{100}{kV} an electron's wavelength is \SI{0.0037}{nm} (with the relativistic
+correction of the scope note above), more than $10^5$ times shorter than that of visible light. Electrons are charged, so they can be
+focused, not by glass, which would stop them, but by the magnetic fields of coils, which bend their paths
+through the force $q\vv\times\B$ (\chref{ch:magforce}). A \emph{transmission electron microscope}
+(Figure~\ref{fig:dual-microscope}) is laid out like an optical one: an electron gun in place of the lamp, a
+condenser coil that directs the beam on to a thin specimen, an objective coil that forms a magnified image,
+and a projector coil that enlarges it again on to a fluorescent screen or a camera. The column is evacuated
+so the electrons are not scattered by air.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_microscope}
+\figcaption{fig:dual-microscope}{An optical microscope (left) and a transmission electron microscope
+(right) compared. The electron gun replaces the lamp, and magnetic coils replace glass lenses; the electron
+paths are bent by the coils' fields exactly as rays are bent by lenses. The shorter wavelength, not the
+magnification, is what lets the electron microscope resolve finer detail.}
+\end{figure}
+
+\begin{exbox}{Choosing the voltage}\label{ex:dual-microscope}
+What accelerating voltage gives electrons a wavelength of \SI{0.010}{nm}, ignoring relativity? Is ignoring it
+reasonable?
+
+From $\lambda=1.226/\sqrt V$ nm, $\sqrt V=1.226/0.010=122.6$, so $V=\SI{1.5e4}{V}$, \SI{15}{kV}. The kinetic
+energy, \SI{15}{keV}, is $3\%$ of the electron's rest energy $m_ec^2=\SI{511}{keV}$ (a figure from the
+nuclear chapters, \chref{ch:nucleus}), so the wavelength from the full formula, $\lambda=h/\sqrt{2m_eeV(1+eV/2m_ec^2)}$, is shorter by a factor $1/\sqrt{1.015}$, about $0.7\%$:
+ignoring relativity is acceptable here, but not at the \SI{100}{kV} or more used in practice.
+\end{exbox}
+
+\begin{remarkbox}{What limits an electron microscope}
+In practice the resolution of an electron microscope is set not by the wavelength but by the imperfection of
+magnetic lenses, which focus electrons far less precisely than good glass focuses light, and by damage to the
+specimen from the beam. The best instruments, with correcting coils for the lens defects, resolve about
+\SI{0.05}{nm}, enough to see individual atoms: still more than ten times the electron wavelength. A
+\emph{scanning} electron microscope instead sweeps a fine beam over the surface of a solid specimen and
+builds a picture from the electrons knocked out at each point, giving the vivid three-dimensional images of
+insects and pollen grains familiar from biology texts.
+\end{remarkbox}
+
+\section{The Uncertainty Principle}\label{sec:uncertainty}
+
+\begin{scopebox}{This section is a qualitative remark. The uncertainty principle is not named in the JEE
+or NEET syllabi, and nothing later in the book depends on its precise form.}
+\end{scopebox}
+
+If a particle is a wave, it cannot have a sharp position and a sharp momentum at once. A wave of a single
+definite wavelength, and so a definite momentum $h/\lambda$, goes on for ever, with no position at all; a
+wave confined to a small region must be built from many wavelengths, and so has a spread of momenta. Werner
+Heisenberg made this precise in 1927.
+
+Single-slit diffraction (\chref{ch:diffraction}, Section~\ref{sec:single-slit}) shows the idea at work
+(Figure~\ref{fig:dual-slit-uncertainty}). Send particles of momentum $p$ through a slit of width $a$. Passing
+the slit fixes each particle's sideways position to within about $\Delta y\approx a$. But the wave spreads
+into a central maximum of angular half-width $\lambda/a$, so a particle may leave with a sideways momentum
+anywhere up to about $p\lambda/a=h/a$. Narrowing the slit pins down the position better and spreads the
+momentum more: the product $\Delta y\,\Delta p_y\approx a\times h/a=h$ does not depend on the slit at all.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_slit_uncertainty}
+\figcaption{fig:dual-slit-uncertainty}{Uncertainty from diffraction. A slit of width $a$ fixes a particle's
+sideways position to about $a$, but diffraction spreads the wave over angles up to about $\lambda/a$, so the
+sideways momentum is uncertain by about $p\lambda/a=h/a$. A narrower slit means a wider spread: the product
+stays about $h$.}
+\end{figure}
+
+\begin{keybox}{The uncertainty principle (stated without proof)}
+The uncertainties in a particle's position and momentum along the same direction satisfy
+\[
+\Delta x\,\Delta p_x\gtrsim\frac{h}{4\pi},
+\]
+with the precise meaning of $\Delta$ and the factor $4\pi$ coming from quantum mechanics, beyond this book.
+For estimates, $\Delta x\,\Delta p_x\sim h/2\pi$ is enough.
+\end{keybox}
+
+The principle is not a statement about clumsy instruments; it is a property of waves. Its most important use
+is to estimate energies. An electron confined to an atom, $\Delta x\approx\SI{0.1}{nm}$, has
+$\Delta p\sim h/(2\pi\Delta x)=\SI{1.1e-24}{kg.m/s}$, so a momentum at least of this size and a kinetic energy
+$p^2/2m_e\sim\SI{6e-19}{J}$, about \SI{4}{eV}. This is just the scale of atomic energies and of the work
+functions of Table~\ref{tab:dual-work-functions}: the size of an atom and the energy of its electrons are tied
+together by $h$. \chref{ch:atoms} finds the precise values for hydrogen. For a cricket ball confined to a
+millimetre the same estimate gives a speed of order \SI{e-30}{m/s}: utterly invisible, which is why the
+mechanics of Volume~I never needed $h$.
+
+\section{Summary}\label{sec:summary-dualnature}
+
+Light delivers energy in quanta of $hf$, and matter travels as waves of wavelength $h/p$. The photoelectric
+effect revealed the first; the Davisson--Germer experiment confirmed the second. Neither description alone is
+complete: light and electrons both travel as waves, which give the probability of where they will be found,
+and both exchange energy and momentum as particles.
+
+\begin{itemize}
+\item Work function $\phi_0$: least energy to free an electron (a few \si{eV}). Emission by heating
+(thermionic), strong fields (field emission, by tunnelling) or light (photoelectric).
+\item Photoelectric experiments: saturation current $\propto$ intensity; stopping potential $V_0$ independent
+of intensity; $V_0$ linear in $f$, with a threshold $f_0$; no time lag. The wave theory fails all four.
+\item $K_{\max}=eV_0$ (energy conservation). Einstein: $K_{\max}=hf-\phi_0$; $f_0=\phi_0/h$;
+$\lambda_0=hc/\phi_0$; $hc=\SI{1240}{eV.nm}$. Slope of $V_0$ against $f$ is $h/e$ for every metal (Millikan).
+\item Photon: $E=hf=hc/\lambda$, $p=E/c=h/\lambda$, speed $c$, neutral, number not conserved. Photons per
+second $P/hf$; flux $\Inten/hf$; radiation pressure $\Inten/c$ (absorbed), $2\Inten/c$ (reflected), with $h$
+cancelling.
+\item Duality: waves give the probability of arrival; particles carry the energy and momentum.
+\item de~Broglie: $\lambda=h/p=h/\sqrt{2mK}=h/\sqrt{2mqV}$; electron $\lambda=1.226/\sqrt V$ nm; thermal
+$\lambda=h/\sqrt{3mk_BT}$. Everyday objects have immeasurably short wavelengths.
+\item Davisson--Germer: \SI{54}{V} electrons on nickel, peak at $50^\circ$; $D\sin\theta=n\lambda$ gives
+\SI{0.165}{nm}, against $h/p=\SI{0.167}{nm}$.
+\item Electron microscope: resolution limited by wavelength, so short electron wavelengths and magnetic
+lenses resolve atoms. Uncertainty: $\Delta x\,\Delta p_x\gtrsim h/4\pi$ (qualitative).
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-dualnature}
+
+Ten types follow, in the order of the chapter. Most reduce to three relations: $K_{\max}=hf-\phi_0=eV_0$,
+the photon's $E=hc/\lambda$ and $p=h/\lambda$, and de~Broglie's $\lambda=h/\sqrt{2mK}$. Use
+$hc=\SI{1240}{eV.nm}$ throughout.
+
+\archq{Stopping potential from wavelength and work function}
+{``Light of wavelength $\lambda$ falls on a metal of work function $\phi_0$; find $V_0$ or $v_{\max}$.''}
+{Photon energy $1240/\lambda$ in \si{eV}; subtract $\phi_0$; the result in \si{eV} is $V_0$ in volts.}
+{Forgetting to subtract $\phi_0$, or mixing joules and electron-volts.}
+{Ultraviolet light of wavelength \SI{248}{nm} falls on a metal of work function \SI{2.0}{eV}. The stopping
+potential is:}
+{\SI{5.0}{V}}{\SI{3.0}{V}}{\SI{7.0}{V}}{\SI{2.5}{V}\archans{B}{The photon energy is $1240/248=\SI{5.0}{eV}$,
+so $eV_0=5.0-2.0=\SI{3.0}{eV}$ and $V_0=\SI{3.0}{V}$. Option (A) forgets the work function; (C) adds it;
+(D) divides the photon energy by the work function.}}
+
+\archq{Changing the intensity}
+{``The intensity of the light is doubled (frequency fixed); what happens to the stopping potential and the
+saturation current?''}
+{Intensity sets the number of photons, so the current; frequency sets $K_{\max}$, so $V_0$.}
+{Letting brighter light make faster electrons.}
+{Light of fixed frequency above threshold falls on a photocell. If its intensity is doubled:}
+{the stopping potential doubles and the saturation current is unchanged}
+{both the stopping potential and the saturation current double}
+{the stopping potential is unchanged and the saturation current doubles}
+{neither changes\archans{C}{More photons per second eject more electrons per second, doubling the
+saturation current, but each photon still carries $hf$, so $K_{\max}$ and $V_0$ are unchanged. Option (A)
+swaps the roles of intensity and frequency; (B) is the wave-theory expectation for $V_0$; (D) ignores the
+number of photons.}}
+
+\archq{Reading the $V_0$--$f$ graph}
+{``A graph of stopping potential against frequency is given or described; find $h$, $f_0$ or $\phi_0$.''}
+{Slope $=h/e$; intercept on the $f$ axis $=f_0$; extension to $f=0$ gives $-\phi_0/e$.}
+{Taking the slope as $h$ itself, or the slope as depending on the metal.}
+{In a photoelectric experiment the stopping potential rises by \SI{1.24}{V} when the frequency rises by
+\SI{3.0e14}{Hz}. With $e=\SI{1.6e-19}{C}$, Planck's constant is about:}
+{\SI{4.1e-15}{J.s}}{\SI{6.6e-34}{J.s}}{\SI{1.1e-34}{J.s}}{\SI{6.6e-34}{J.s} for this metal only; another
+metal would give a different slope\archans{B}{The slope is $1.24/3.0\times10^{14}=\SI{4.13e-15}{V.s}=h/e$, so
+$h=1.6\times10^{-19}\times4.13\times10^{-15}=\SI{6.6e-34}{J.s}$. Option (A) is the slope $h/e$ in \si{V.s}
+mistaken for $h$; (C) is $h/2\pi$, as if the slope were $h/(2\pi e)$; (D) has the right number but the wrong physics: the slope is the same for every metal.}}
+
+\archq{Threshold wavelength}
+{``Which metals emit electrons under light of a given wavelength?'' or ``find $\lambda_0$''.}
+{$\lambda_0=1240/\phi_0$ nm; emission only if $\lambda<\lambda_0$, that is, if $hc/\lambda>\phi_0$.}
+{Thinking that longer wavelengths, or more intense light, help.}
+{Light of wavelength \SI{500}{nm} falls in turn on caesium ($\phi_0=\SI{2.14}{eV}$), potassium
+(\SI{2.30}{eV}), sodium (\SI{2.75}{eV}) and copper (\SI{4.65}{eV}). Photoelectrons are emitted by:}
+{all four metals}{copper only}{none of them}
+{caesium and potassium only\archans{D}{The photon energy is $1240/500=\SI{2.48}{eV}$, which exceeds the work
+functions of caesium and potassium only (equivalently, \SI{500}{nm} is shorter than their thresholds of
+\num{579} and \SI{539}{nm}). Option (A) assumes any light works if bright enough; (B) picks the metal with the
+largest work function, as if more binding helped; (C) would hold only for $\lambda$ above \SI{579}{nm}.}}
+
+\archq{Photons per second}
+{``A source of power $P$ emits light of wavelength $\lambda$; how many photons per second?''}
+{$N=P/(hc/\lambda)=P\lambda/hc$.}
+{Using $hf$ with $f$ in the wrong units, or dividing by $hc$ without $\lambda$.}
+{A \SI{100}{W} sodium lamp radiates $20\%$ of its power as light of wavelength \SI{590}{nm}. The number of such
+photons emitted per second is about:}
+{\num{5.9e19}}{\num{3.0e20}}{\num{1.2e19}}{\num{9.5}\archans{A}{Each photon carries
+$hc/\lambda=6.63\times10^{-34}\times3.0\times10^{8}/590\times10^{-9}=\SI{3.37e-19}{J}$; the light power is
+\SI{20}{W}, so $N=20/3.37\times10^{-19}=\num{5.9e19}$ per second. Option (B) uses the full \SI{100}{W};
+(C) is $20\%$ of the right answer, applying the efficiency twice; (D) divides the power by the photon energy in electron-volts (\SI{2.10}{eV}) instead of joules.}}
+
+\archq{Force from absorbed or reflected light}
+{``A beam of power $P$ falls on a surface; find the force.''}
+{Force $=$ momentum delivered per second $=(P/hf)(h/\lambda)=P/c$ if absorbed, $2P/c$ if reflected.}
+{Forgetting the factor 2 for reflection, or thinking the photon energy matters.}
+{A \SI{30}{W} laser beam falls normally on a perfect mirror. The force on the mirror is:}
+{\SI{1.0e-7}{N}}{\SI{2.0e-7}{N}}{\SI{9.0e9}{N}}{zero, because photons have no mass\archans{B}{Each
+reflected photon delivers $2h/\lambda$, so the force is $2P/c=2\times30/3.0\times10^{8}=\SI{2.0e-7}{N}$.
+Option (A) treats the mirror as absorbing; (C) multiplies the power by $c$ instead of dividing; (D) forgets that
+photons carry momentum $h/\lambda$ though they have no rest mass.}}
+
+\archq{de~Broglie wavelength after acceleration}
+{``A particle of charge $q$ and mass $m$ is accelerated through $V$; find or compare $\lambda$.''}
+{$\lambda=h/\sqrt{2mqV}$; for the electron $1.226/\sqrt V$ nm; ratios go as $1/\sqrt{mq}$.}
+{Using $\lambda\propto1/V$, or forgetting the charge when comparing particles accelerated through the same
+$V$.}
+{A proton and an $\alpha$ particle are accelerated from rest through the same potential difference. The ratio
+$\lambda_p/\lambda_\alpha$ of their de~Broglie wavelengths is:}
+{$2$}{$\sqrt2$}{$4$}{$2\sqrt2$\archans{D}{$\lambda\propto1/\sqrt{mq}$, and the $\alpha$ particle has four times
+the mass and twice the charge, so $mq$ is $8$ times larger and $\lambda_p/\lambda_\alpha=\sqrt8=2\sqrt2$.
+Option (A) is the ratio for equal kinetic energies ($\sqrt4$); (B) uses the charge only; (C) uses the mass
+alone without the square root.}}
+
+\archq{Changing the kinetic energy}
+{``The kinetic energy of a particle is changed by a factor; how does $\lambda$ change?''}
+{$\lambda\propto1/\sqrt K$ (non-relativistic); $\lambda\propto1/p$.}
+{Taking $\lambda\propto1/K$, which holds for a photon's energy, not a particle's.}
+{The kinetic energy of an electron is increased by $44\%$. Its de~Broglie wavelength:}
+{decreases by about $17\%$}{decreases by $44\%$}{decreases by about $31\%$}{increases by about $20\%$
+\archans{A}{$\lambda\propto1/\sqrt K$, so the new wavelength is $\lambda/\sqrt{1.44}=\lambda/1.2=0.833\lambda$,
+a decrease of about $17\%$. Option (B) takes $\lambda\propto1/K$ linearly in the percentage; (C) takes
+$\lambda\propto1/K$ ($1/1.44=0.69$); (D) inverts the dependence.}}
+
+\archq{Electron diffraction by a crystal}
+{``Electrons of energy $eV$ strike a crystal of row spacing $D$; find the angle of the diffraction peak (or
+the reverse).''}
+{$\lambda=1.226/\sqrt V$ nm, then $D\sin\theta=n\lambda$ with $\theta$ the angle between the incident and
+scattered beams (normal incidence).}
+{Using the Bragg formula with the scattering angle, or forgetting that $\sin\theta\le1$ limits which orders
+appear.}
+{In a Davisson--Germer arrangement with $D=\SI{0.215}{nm}$, electrons accelerated through \SI{150}{V} strike
+the crystal normally. The first-order diffraction peak is at a scattering angle of about:}
+{$50^\circ$}{$62^\circ$}{$28^\circ$}{$35^\circ$\archans{C}{$\lambda=1.226/\sqrt{150}=\SI{0.100}{nm}$, so
+$\sin\theta=0.100/0.215=0.466$ and $\theta=28^\circ$. Option (A) is the \SI{54}{V} result, as if the angle did
+not depend on the energy; (B) is $90^\circ-28^\circ$, from writing $D\cos\theta$ for the path difference; (D) is
+the angle for \SI{100}{V} electrons.}}
+
+\archq{Photon and electron of the same wavelength}
+{``A photon and an electron have the same wavelength (or energy); compare their energies (or wavelengths).''}
+{Photon: $E=pc$; electron: $K=p^2/2m_e$; same $\lambda$ means same $p$, so $K/E=p/2m_ec=h/(2m_ec\lambda)$.}
+{Assuming equal wavelengths mean equal energies.}
+{A photon and an electron each have wavelength \SI{1.0}{nm}. The ratio of the photon's energy to the
+electron's kinetic energy is about:}
+{$1$}{$0.0012$}{$1.0\times10^{3}$}{$830$\archans{D}{Equal wavelengths mean equal momenta $p=h/\lambda$. The photon has
+$E=pc=1240/1.0=\SI{1240}{eV}$; the electron has $K=p^2/2m_e=(1.226/1.0)^2=\SI{1.50}{eV}$ (inverting
+$\lambda=1.226/\sqrt V$). The ratio is about $830$. Option (A) assumes equal energies; (B) inverts the ratio;
+(C) inverts $\lambda=1.226/V$ without the square root, giving the electron \SI{1.23}{eV}.}}
+
+\section{Practice Problems}\label{sec:practice-dualnature}
+
+The problems follow the order of the chapter. Use $h=\SI{6.63e-34}{J.s}$, $e=\SI{1.6e-19}{C}$,
+$m_e=\SI{9.1e-31}{kg}$, $c=\SI{3.0e8}{m/s}$, $hc=\SI{1240}{eV.nm}$, $m_p=\SI{1.67e-27}{kg}$ and
+$k_B=\SI{1.38e-23}{J/K}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:dual-photon-energy} Find the energy, in joules and electron-volts, and the momentum of a photon
+of (a) red light, \SI{700}{nm}; (b) an X-ray, \SI{0.10}{nm}.
+\item\label{pp:dual-threshold} The threshold wavelength of a metal is \SI{310}{nm}. Find its work function in
+electron-volts and its threshold frequency.
+\item\label{pp:dual-stop} Light of frequency \SI{1.5e15}{Hz} falls on a metal of work function \SI{3.2}{eV}.
+Find the stopping potential and the greatest speed of the photoelectrons.
+\item\label{pp:dual-two-wavelengths} When light of wavelength \SI{300}{nm} falls on a metal the stopping
+potential is \SI{1.85}{V}; with \SI{400}{nm} it is \SI{0.82}{V}. Find $h$ (using only $e$ and $c$) and the
+work function.
+\item\label{pp:dual-double-f} A metal has work function \SI{2.0}{eV}. Light of photon energy \SI{3.0}{eV}
+gives photoelectrons of maximum kinetic energy $K$. What is the maximum kinetic energy if the photon energy is
+doubled? Explain why the answer is not $2K$.
+\item\label{pp:dual-timelag} A sodium surface ($\phi_0=\SI{2.75}{eV}$) is lit with intensity
+\SI{1.0e-4}{W/m^2}. On the wave theory, with each electron gathering the energy falling on a disc of radius
+\SI{0.10}{nm}, how long would emission take to begin?
+\item\label{pp:dual-solar-photons} A \SI{60}{W} lamp converts $5.0\%$ of its power into light of average
+wavelength \SI{560}{nm}, radiated uniformly. How many photons enter the pupil of an eye (diameter
+\SI{4.0}{mm}) \SI{10}{m} away each second?
+\item\label{pp:dual-photocurrent} A photocell is lit by \SI{1.5}{mW} of \SI{450}{nm} light and gives a
+saturation current of \SI{27}{\micro A}. Find the quantum efficiency.
+\item\label{pp:dual-sail} A spacecraft carries a perfectly reflecting sail of area \SI{1.0e4}{m^2} facing the
+Sun where the intensity is \SI{1360}{W/m^2}. Find the number of photons striking the sail per second (take
+\SI{550}{nm}) and the force on it.
+\item\label{pp:dual-lambda-electron} Find the de~Broglie wavelength of an electron accelerated through
+(a) \SI{25}{V}; (b) \SI{2.5}{kV}. What voltage gives \SI{0.050}{nm}?
+\item\label{pp:dual-proton} Find the de~Broglie wavelength of a proton moving at \SI{2.0e5}{m/s}, and the
+potential difference that would give an electron the same wavelength.
+\item\label{pp:dual-thermal} Find the de~Broglie wavelength of a helium atom (mass \SI{6.7e-27}{kg}) moving
+with the rms speed at \SI{300}{K}, and compare it with the average spacing of atoms in helium gas at room
+temperature and atmospheric pressure (about \SI{3.4}{nm}).
+\item\label{pp:dual-same-lambda} An electron and a photon have the same de~Broglie wavelength,
+\SI{0.20}{nm}. Find the electron's kinetic energy and the photon's energy, both in electron-volts.
+\item\label{pp:dual-dg} In a Davisson--Germer experiment with $D=\SI{0.215}{nm}$, at what accelerating
+voltage does the first-order peak appear at $\theta=60^\circ$? Below what voltage can no first-order peak be
+seen at all?
+\item\label{pp:dual-dust} A dust grain of mass \SI{1.0e-12}{kg} drifts at \SI{1.0}{mm/s}. Find its de~Broglie
+wavelength and explain why its wave nature can never be observed.
+\item\label{pp:dual-microscope} An electron microscope must resolve detail of about \SI{0.20}{nm}, and its
+electron wavelength should be at most a tenth of this. Ignoring relativity, find the least accelerating
+voltage.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item (a) $E=hc/\lambda=\SI{2.84e-19}{J}=\SI{1.77}{eV}$; $p=h/\lambda=\SI{9.5e-28}{kg.m/s}$. (b)
+$E=\SI{1.99e-15}{J}=\SI{12.4}{keV}$; $p=\SI{6.6e-24}{kg.m/s}$.
+\item $\phi_0=1240/310=\SI{4.0}{eV}$; $f_0=c/\lambda_0=\SI{9.7e14}{Hz}$.
+\item $hf=6.63\times10^{-34}\times1.5\times10^{15}=\SI{9.9e-19}{J}$, that is, \SI{6.2}{eV}; so
+$V_0=6.2-3.2=\SI{3.0}{V}$ and $v_{\max}=\sqrt{2\times3.0\times1.6\times10^{-19}/9.1\times10^{-31}}=\SI{1.0e6}{m/s}$.
+\item $e(V_1-V_2)=hc(1/\lambda_1-1/\lambda_2)$, and $1/\lambda_1-1/\lambda_2=(1/300-1/400)\,\si{nm^{-1}}=\SI{8.33e5}{m^{-1}}$, so
+$h=1.6\times10^{-19}\times1.03/(3.0\times10^{8}\times8.33\times10^{5})=\SI{6.6e-34}{J.s}$. Then
+$\phi_0=hc/\lambda_1-eV_1$: with $hc=\SI{1240}{eV.nm}$, $\phi_0=4.13-1.85=\SI{2.28}{eV}$ (or $3.10-0.82=2.28$).
+\item $K=3.0-2.0=\SI{1.0}{eV}$; at \SI{6.0}{eV}, $K_{\max}=\SI{4.0}{eV}=4K$. The work function is a fixed cost
+subtracted from each photon's energy, so $K_{\max}$ is linear in $f$, not proportional to it.
+\item Power on the disc: $1.0\times10^{-4}\times\pi(1.0\times10^{-10})^2=\SI{3.1e-24}{W}$; energy needed
+$2.75\times1.6\times10^{-19}=\SI{4.4e-19}{J}$; $t=\SI{1.4e5}{s}$, about \num{39} hours. Observed: under
+\SI{e-9}{s}.
+\item Light power \SI{3.0}{W}; photons per second $3.0/(hc/\lambda)=3.0/3.55\times10^{-19}=\num{8.4e18}$;
+fraction entering the pupil $\pi(2.0\times10^{-3})^2/(4\pi\times10^2)=\num{1.0e-8}$; about \num{8.4e10} per
+second.
+\item Photons per second $1.5\times10^{-3}/(4.42\times10^{-19})=\num{3.4e15}$; electrons per second
+$27\times10^{-6}/1.6\times10^{-19}=\num{1.7e14}$; efficiency $0.050$, that is, $5\%$.
+\item Photon energy \SI{3.62e-19}{J}; photons per second $1360\times10^4/3.62\times10^{-19}=\num{3.8e25}$; force
+$2\Inten A/c=\SI{0.091}{N}$.
+\item (a) $1.226/5=\SI{0.245}{nm}$; (b) $1.226/50=\SI{0.0245}{nm}$; $V=(1.226/0.050)^2=\SI{601}{V}$, about
+\SI{600}{V}.
+\item $\lambda=h/m_pv=6.63\times10^{-34}/(1.67\times10^{-27}\times2.0\times10^{5})=\SI{1.99e-12}{m}$
+($\SI{0.0020}{nm}$); for an electron $V=(1.226/0.00199)^2=\SI{3.8e5}{V}$ (so fast that relativity would in fact
+matter).
+\item $v_{\text{rms}}=\sqrt{3k_BT/m}=\SI{1.36e3}{m/s}$; $\lambda=h/mv=\SI{0.073}{nm}$, about $50$ times smaller
+than the spacing, so the gas behaves classically. (Only when cooled to a few kelvin does helium's wavelength
+approach the spacing, where its quantum behaviour, superfluidity, appears.)
+\item $p=h/\lambda$ is the same. Electron: $V=(1.226/0.20)^2$, so $K=\SI{37.6}{eV}$. Photon: $1240/0.20=\SI{6200}{eV}$.
+\item $\lambda=0.215\sin60^\circ=\SI{0.186}{nm}$, so $V=(1.226/0.186)^2=\SI{43}{V}$. A first-order peak needs
+$\lambda\le D$: $V\ge(1.226/0.215)^2=\SI{32.5}{V}$; below about \SI{33}{V} there is none.
+\item $\lambda=6.63\times10^{-34}/(1.0\times10^{-12}\times1.0\times10^{-3})=\SI{6.6e-19}{m}$, a thousandth of the
+size of a proton; no opening or obstacle is that small, so no diffraction can be seen.
+\item $\lambda\le\SI{0.020}{nm}$ requires $V\ge(1.226/0.020)^2=\SI{3.8e3}{V}$, about \SI{3.8}{kV}.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-dualnature}
+
+These combine the photoelectric effect and matter waves with electrostatics and magnetism from Volume~IV.
+
+\begin{challengebox}{A sphere that charges itself}
+An isolated copper sphere of radius \SI{1.0}{cm} ($\phi_0=\SI{4.65}{eV}$) is illuminated by ultraviolet light
+of wavelength \SI{200}{nm}.\label{chal:dual-sphere} (a) Explain why emission eventually stops. (b) Find the
+final potential of the sphere and the number of electrons it has lost. Take
+$1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$ (\chref{ch:potential}).
+\challengeans{(a) Each emitted electron leaves the sphere more positive. An electron leaving the surface must
+then climb out of the sphere's potential as well as overcome $\phi_0$. When the sphere's potential $V$ equals
+the stopping potential, even the fastest photoelectrons ($K_{\max}=eV_0$) are pulled back, and the net
+emission stops. (b) The photon energy is $1240/200=\SI{6.20}{eV}$, so $K_{\max}=6.20-4.65=\SI{1.55}{eV}$ and
+the final potential is $V=\SI{1.55}{V}$. The charge on a sphere at potential $V$ is $Q=4\pi\varepsilon_0rV=
+0.010\times1.55/9.0\times10^{9}=\SI{1.7e-12}{C}$, so the number of electrons lost is
+$Q/e=1.7\times10^{-12}/1.6\times10^{-19}=\num{1.1e7}$. A mere ten million electrons from a sphere holding some
+$10^{23}$ free electrons: the effect is self-limiting long before the metal is noticeably depleted.}
+\end{challengebox}
+
+\begin{challengebox}{Photoelectrons in a magnetic field}
+Light of wavelength \SI{250}{nm} falls on a plate of work function \SI{2.5}{eV}. A uniform magnetic field
+$B$, parallel to the plate, is applied (\chref{ch:magforce}).\label{chal:dual-magnetic} (a) Find the radius of
+the circular path of the fastest photoelectrons, moving perpendicular to $B$, when $B=\SI{1.0e-4}{T}$.
+(b) Show that this radius can be written $r=\sqrt{2m_eV_0/e}/B$, so that measuring $r$ and $B$ gives the stopping
+potential without a retarding field. (c) How far from the plate can the fastest electrons travel?
+\challengeans{(a) Photon energy $1240/250=\SI{4.96}{eV}$, $K_{\max}=\SI{2.46}{eV}=\SI{3.94e-19}{J}$, so
+$v_{\max}=\sqrt{2K_{\max}/m_e}=\SI{9.3e5}{m/s}$ and $r=m_ev/(eB)=9.1\times10^{-31}\times9.3\times10^{5}/(1.6\times10^{-19}\times
+1.0\times10^{-4})=\SI{5.3}{cm}$. (b) $r=p/(eB)$ with $p=\sqrt{2m_eK_{\max}}=\sqrt{2m_eeV_0}$, so
+$r=\sqrt{2m_eeV_0}/(eB)=\sqrt{2m_eV_0/e}/B$. (c) The centre of each circle is a distance $r$ from the starting point, at right angles to the starting
+velocity. An electron leaving perpendicular to the plate has its centre on the plate, so it gets only $r$ away
+before curving back. One leaving almost along the plate, in the sense that the force turns it away from the
+plate, has its centre $r$ out from the plate and reaches $2r=\SI{10.6}{cm}$, the farthest of all; slower
+electrons return sooner. A collector placed beyond
+$2r$ receives no current: the magnetic field, like the stopping potential, sorts the electrons by speed.}
+\end{challengebox}
+
+\begin{challengebox}{Where does the first diffraction peak appear?}
+Electrons accelerated through $V$ strike a crystal surface normally; its rows of atoms are $D=\SI{0.215}{nm}$
+apart.\label{chal:dual-dg-orders} (a) Find the angle of the first-order peak at \SI{54}{V} and at
+\SI{100}{V}. (b) Find the voltage at which a second-order peak first appears, and the angle of that peak
+at \SI{200}{V}. (c) Davisson and Germer saw the peak at \SI{54}{V} grow and fade over a range of voltages
+rather than simply move. Suggest why. (Hint: the scattering also involves planes of atoms below the
+surface, which reinforce only for particular wavelengths, as in the Bragg condition.)
+\challengeans{(a) $\lambda=1.226/\sqrt V$: at \SI{54}{V}, \SI{0.167}{nm}, $\sin\theta=0.776$, $\theta=51^\circ$
+(the observed $50^\circ$, as in Example~\ref{ex:dual-dg}); at \SI{100}{V}, \SI{0.123}{nm}, $\sin\theta=0.570$,
+$\theta=35^\circ$. (b) $n=2$ needs $2\lambda\le D$, $\lambda\le\SI{0.1075}{nm}$, so
+$V\ge(1.226/0.1075)^2=\SI{130}{V}$. At \SI{200}{V}, $\lambda=\SI{0.0867}{nm}$ and
+$\sin\theta=2\times0.0867/0.215=0.806$, $\theta=54^\circ$. (c) The surface rows alone would give a peak at
+every voltage above \SI{32.5}{V}, merely moving in angle. But the electrons also penetrate several layers,
+and waves from successive layers add in step only when the Bragg condition for the planes is also met. That
+happens for one wavelength at a given angle, so the peak is strong only near \SI{54}{V} and weak elsewhere,
+exactly as for X-rays reflected from a crystal.}
+\end{challengebox}
+
+\begin{challengebox}{Two lamps, one cell}
+A photocell with a potassium cathode ($\phi_0=\SI{2.30}{eV}$) is lit by two lamps at once: lamp~1 gives
+\SI{0.50}{mW} at \SI{400}{nm}, lamp~2 gives \SI{2.0}{mW} at \SI{500}{nm}.\label{chal:dual-two-lamps} The quantum
+efficiency is $1.0\%$ for both. (a) Find the stopping potential. (b) Find the saturation current. (c) Sketch
+(in words) the current against the collector potential, and say what changes when lamp~2 is switched off.
+\challengeans{(a) The stopping potential is set by the most energetic photons, those of lamp~1:
+$1240/400-2.30=\SI{0.80}{V}$. Lamp~2's photons ($1240/500=\SI{2.48}{eV}$) give at most \SI{0.18}{eV}. (b)
+Photons per second: lamp~1, $0.50\times10^{-3}/4.97\times10^{-19}=\num{1.0e15}$; lamp~2,
+$2.0\times10^{-3}/3.98\times10^{-19}=\num{5.0e15}$. Electrons per second $0.010\times6.0\times10^{15}=\num{6.0e13}$,
+so $I=\SI{9.7}{\micro A}$. (c) For retarding potentials beyond \SI{0.18}{V} only lamp~1's electrons arrive, so the
+curve has a small tail out to $-\SI{0.80}{V}$ and a large step of current between $-\SI{0.18}{V}$ and the
+saturation region. Switching off lamp~2 removes five-sixths of the saturation current and the steep part
+near $-\SI{0.18}{V}$, but leaves the stopping potential at \SI{0.80}{V}: the stopping potential reports the
+highest frequency present, the saturation current the total number of photons.}
+\end{challengebox}

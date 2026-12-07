@@ -1,0 +1,27 @@
+% refl_plane_image: the image of a point in a plane mirror (Vol V Ch 1, fig:refl-plane-image).
+% Mirror along x = 0 (reflecting face on the left).  Object O = (-2.2,0).  Rays meet the mirror at
+% heights 1.2, 0.5 and -0.9; each reflected ray leaves along the line from I = (2.2,0) through the
+% point of incidence (law of reflection), so all of them, extended back, pass through I.
+\begin{tikzpicture}
+  \fill[mirror back] (0,-1.6) rectangle (0.14,1.7);
+  \draw[mirror] (0,-1.6) -- (0,1.7);
+  \coordinate (O) at (-2.2,0); \coordinate (I) at (2.2,0);
+  \draw[guide] (O) -- (I);
+  \foreach \y/\len in {1.2/1.0, 0.5/1.05, -0.9/0.95}{
+    \draw[ray] (O) -- (0,\y);
+    \draw[ray] (0,\y) -- ($(0,\y)!\len!($(0,\y)+(-2.2,\y)$)$);
+    \draw[virtual ray] (0,\y) -- (I);}
+  % angles at the top point
+  \draw[guide] (0,1.2) -- (-0.9,1.2);
+  \draw[angle arc] (-0.6,1.2) arc[start angle=180,end angle={180+atan(1.2/2.2)},radius=0.6];
+  \draw[angle arc] (-0.6,1.2) arc[start angle=180,end angle={180-atan(1.2/2.2)},radius=0.6];
+  \node at ($(0,1.2)+({180+atan(1.2/2.2)/2}:0.85)$) {$i$};
+  \node at ($(0,1.2)+({180-atan(1.2/2.2)/2}:0.85)$) {$r$};
+  \node[dot,cFor,minimum size=4.5pt] at (O) {};
+  \node[anchor=east,text=cFor] at (O) {$O$};
+  \node[circle,draw=cPrim,fill=white,thin line,inner sep=0pt,minimum size=4.5pt] at (I) {};
+  \node[anchor=west,text=cPrim] at (I) {$I$};
+  \node[anchor=north east,inner sep=2pt] at (0,0) {$N$};
+  \draw[dim] (-2.2,-2.0) -- (0,-2.0) node[midway,below] {$s$};
+  \draw[dim] (0.14,-2.0) -- (2.2,-2.0) node[midway,below] {$s$};
+\end{tikzpicture}

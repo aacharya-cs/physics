@@ -1,0 +1,44 @@
+% atom_gmapparatus: the Geiger-Marsden scattering apparatus, seen from above (Vol VI Ch 2, fig:atom-gmapparatus)
+% Schematic, after Geiger and Marsden (1913).  A radioactive source in a lead block sends a
+% narrow beam of alpha particles (plum) on to a thin gold foil.  A zinc sulphide screen and a
+% microscope, fixed together on an arm that turns about the foil, count the flashes made by
+% alpha particles scattered through the angle theta.  The whole chamber is evacuated so the
+% alpha particles are not slowed or scattered by air.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % chamber
+  \draw[outline,fill=cMoon!45] (0,0) circle[radius=30];
+  % lead block with channel
+  \fill[cRock] (-27,-6) rectangle (-12,6);
+  \fill[cMoon!45] (-24,-0.9) rectangle (-12,0.9);
+  \draw[outline] (-27,-6) rectangle (-12,6);
+  \node[dot,cPlum,minimum size=4pt] at (-24.5,0) {};
+  % beam
+  \draw[curve,cPlum,mid arrow=0.6] (-24,0) -- (-0.6,0);
+  \draw[guide] (0,0) -- (24,0);
+  % foil
+  \fill[cAmber] (-0.5,-8) rectangle (0.5,8);
+  % arm at theta = 50 degrees
+  \def\th{50}
+  \draw[thin line,cSteel] (0,0) -- (\th:27);
+  \draw[curve,cPlum,-smallhead] (0.5,0.6) -- (\th:25.2);
+  % screen (tangential) and microscope (radial)
+  \begin{scope}[rotate=\th]
+    \fill[cTeal!45] (25.5,-4) rectangle (26.6,4);
+    \draw[thin line,cTeal] (25.5,-4) rectangle (26.6,4);
+    \draw[outline,fill=white] (26.6,-2.4) rectangle (40,2.4);
+    \draw[outline,fill=white] (40,-3.2) rectangle (43,3.2);
+  \end{scope}
+  % angle arc
+  \draw[angle arc] (11,0) arc[start angle=0,end angle=\th,radius=11];
+  \node at (25:14) {$\theta$};
+  % rotation sense of the arm
+  \draw[rotation] (75:22) arc[start angle=75,end angle=105,radius=22];
+  \draw[rotation] (25:22) arc[start angle=25,end angle=-5,radius=22];
+  % labels
+  \node[anchor=north,align=center] at (-19.5,-7) {radioactive source\\in a lead block};
+  \draw[leader] (0.3,-7.5) -- (6,-17) node[anchor=north,align=center,inner sep=1pt] {thin gold\\foil};
+  \draw[leader] ($(\th:26)+(\th-90:3.5)$) -- (8,36) node[anchor=east,align=right,inner sep=1pt] {zinc sulphide\\screen};
+  \node[anchor=west] at ($(\th:43)+(2,0)$) {microscope};
+  \node[anchor=north west,align=left] at (22,-22) {evacuated chamber;\\screen and microscope\\turn about the foil};
+  \node[anchor=south,cPlum] at (-6,0.8) {$\alpha$ beam};
+\end{tikzpicture}

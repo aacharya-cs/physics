@@ -1,0 +1,32 @@
+% nuc_sepenergy: neutron separation energies of oxygen isotopes (Vol VI Ch 3,
+% fig:nuc-sepenergy).
+% S_n(A) = [M(A-1) + m_n - M(A)] (931.494 MeV/u), atomic masses (AME):
+%   14O 14.008596, 15O 15.003066, 16O 15.994915, 17O 16.999132, 18O 17.999160,
+%   19O 19.003578, 20O 20.004075 u;  m_n = 1.008665 u,  M(1H) = 1.007825 u.
+% S_n (MeV): 15O 13.223, 16O 15.664, 17O 4.143, 18O 8.045, 19O 3.956, 20O 7.608.
+% E_b/A (MeV): 15O 7.464, 16O 7.976, 17O 7.751, 18O 7.767, 19O 7.567, 20O 7.569.
+% Plotted against the neutron number A - Z (Z = 8).  Computed in python3.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=10.5cm, height=6cm,
+    xmin=6.3, xmax=12.8, ymin=0, ymax=18.5,
+    xlabel={neutron number $A-Z$}, ylabel={energy (MeV)},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xtick={7,8,9,10,11,12}, ytick={0,4,8,12,16}]
+  \draw[guide] (axis cs:8.5,0) -- (axis cs:8.5,18);
+  \node[anchor=west,align=left] at (axis cs:8.6,15.5) {shell of 8 neutrons\\ full here};
+  \addplot[cGrey,thin line,mark=square*,mark size=1.6pt] coordinates
+    {(7,7.464) (8,7.976) (9,7.751) (10,7.767) (11,7.567) (12,7.569)};
+  \node[cSteel,anchor=north west] at (axis cs:6.9,7.1) {average $\Eb/A$};
+  \addplot[cPrim,construction,mark=*,mark size=2pt] coordinates
+    {(7,13.223) (8,15.664) (9,4.143) (10,8.045) (11,3.956) (12,7.608)};
+  \node[cPrim,anchor=north] at (axis cs:7.5,12.9) {$S_n$};
+  \node[anchor=south,font=\footnotesize] at (axis cs:7,13.723) {$\iso{15}{O}$};
+  \node[anchor=south,font=\footnotesize] at (axis cs:8,16.164) {$\iso{16}{O}$};
+  \node[anchor=north,font=\footnotesize] at (axis cs:9,3.643) {$\iso{17}{O}$};
+  \node[anchor=south,font=\footnotesize] at (axis cs:10,8.545) {$\iso{18}{O}$};
+  \node[anchor=north,font=\footnotesize] at (axis cs:11,3.456) {$\iso{19}{O}$};
+  \node[anchor=south,font=\footnotesize] at (axis cs:12,8.108) {$\iso{20}{O}$};
+  \node[font=\footnotesize,align=center] at (axis cs:10.3,0.9) {odd $A-Z$: weakly bound};
+\end{axis}
+\end{tikzpicture}

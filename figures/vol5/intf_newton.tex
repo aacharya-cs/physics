@@ -1,0 +1,31 @@
+% intf_newton: Newton's rings (Vol V Ch 4, fig:intf-newton)
+% (a) a plano-convex lens of radius R = 4 cm (drawn) rests on a flat plate; the air gap at distance rho
+%     from the contact point has thickness t = R - sqrt(R^2 - r^2) ~ r^2/(2R); at r = 2: t = 0.536.
+% (b) the rings seen in reflected light: dark rings at r_m = sqrt(m lambda R), drawn with
+%     r_m = 0.42 sqrt(m) cm for m = 1..9, and a dark centre (m = 0).  Notice the rings crowd outwards.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a)
+  \begin{scope}
+    \fill[glass] (-3.0,-0.5) rectangle (3.0,0);
+    \draw[glass] (-2.646,1.0) arc[start angle=-131.41,end angle=-48.59,radius=4] -- cycle;
+    \coordinate (P) at (2,0.536);
+    \draw[guide] (0,0) -- (0,1.7);
+    \draw[guide] (P) -- ($(P)!0.42!(0,4)$);
+    \draw[thin line,cSteel,-smallhead] (P) -- ($(P)!0.32!(0,4)$) node[anchor=south west,inner sep=1pt,text=cSteel] {$R$};
+    \draw[dim] (0,-0.75) -- (2,-0.75) node[midway,anchor=north,text=cSteel] {$\varrho$};
+    \draw[dimtick] (2,0) -- (2,-0.8);
+    \draw[dim] (2.25,0) -- (2.25,0.536);
+    \node[anchor=west,text=cSteel] at (2.3,0.27) {$t$};
+    \draw[dimtick] (2,0.536) -- (2.35,0.536);
+    \node[anchor=south,font=\footnotesize] at (-1.6,1.05) {lens};
+    \node[anchor=west,font=\footnotesize] at (-2.95,-0.25) {plate};
+    \node[anchor=north] at (0,-1.3) {(a) the air wedge};
+  \end{scope}
+  % (b)
+  \begin{scope}[xshift=6.0cm,yshift=0.5cm]
+    \fill[cAcc!30] (0,0) circle[radius=1.4];
+    \fill[cInk] (0,0) circle[radius=0.15];
+    \foreach \m in {1,...,9} \draw[construction,cInk] (0,0) circle[radius={0.42*sqrt(\m)}];
+    \node[anchor=north] at (0,-1.8) {(b) rings in reflected light};
+  \end{scope}
+\end{tikzpicture}

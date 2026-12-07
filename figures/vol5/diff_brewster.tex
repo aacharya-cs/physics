@@ -1,0 +1,37 @@
+% diff_brewster: polarisation by reflection at Brewster's angle (Vol V Ch 5, fig:diff-brewster)
+% Air above, glass n = 1.50 below.  i_B = arctan(1.50) = 56.3 deg; r = 90 - i_B = 33.7 deg, so the
+% reflected and refracted rays are at 90 deg.  Incident light unpolarised (double arrows in the
+% plane of incidence and dots perpendicular to it); reflected light dots only (polarised
+% perpendicular to the plane of incidence); refracted light keeps all the in-plane light and most of
+% the perpendicular, so it is only partly polarised (fewer dots drawn).
+\begin{tikzpicture}
+  \def\iB{56.31}\def\r{33.69}\def\L{3.0}
+  \fill[cPrim!12] (-3.4,-2.6) rectangle (3.6,0);
+  \draw[cPrim!70!cInk,thin line] (-3.4,0) -- (3.6,0);
+  \node[anchor=south west] at (-3.3,0.05) {air};
+  \node[anchor=north west] at (-3.3,-0.05) {glass, $n$};
+  \draw[guide] (0,2.6) -- (0,-2.6);
+  \coordinate (I) at ({90+\iB}:\L); \coordinate (Rf) at ({90-\iB}:\L); \coordinate (T) at ({-90+\r}:\L);
+  \draw[ray=0.4] (I) -- (0,0); \draw[ray=0.3] (0,0) -- (Rf); \draw[ray=0.3] (0,0) -- (T);
+  % polarisation marks
+  \foreach \t in {0.22,0.55}{
+    \coordinate (P) at ($(I)!\t!(0,0)$);
+    \draw[{smallhead}-{smallhead},thin line,cAcc] ($(P)+({\iB}:0.28)$) -- ($(P)+({\iB+180}:0.28)$);
+    \node[dot,cAcc,minimum size=2.8pt] at ($(I)!{\t+0.14}!(0,0)$) {};}
+  \foreach \t in {0.5,0.63,0.8,0.93}{\node[dot,cAcc,minimum size=2.8pt] at ($(0,0)!\t!(Rf)$) {};}
+  \foreach \t in {0.5,0.85}{
+    \coordinate (Q) at ($(0,0)!\t!(T)$);
+    \draw[{smallhead}-{smallhead},thin line,cAcc] ($(Q)+({\r}:0.28)$) -- ($(Q)+({\r+180}:0.28)$);}
+  \node[dot,cAcc,minimum size=2.8pt] at ($(0,0)!0.675!(T)$) {};
+  % angles
+  \draw[angle arc] (0,0.9) arc[start angle=90,end angle={90+\iB},radius=0.9];
+  \node at ({90+\iB/2}:1.15) {$i_B$};
+  \draw[angle arc] (0,1.2) arc[start angle=90,end angle={90-\iB},radius=1.2];
+  \node at ({90-\iB/2}:1.45) {$i_B$};
+  \draw[angle arc] (0,-0.9) arc[start angle=-90,end angle={-90+\r},radius=0.9];
+  \node at ({-90+\r/2}:1.15) {$r$};
+  \draw[right angle] ({90-\iB}:0.4) -- ($({90-\iB}:0.4)+({-90+\r}:0.4)$) -- ({-90+\r}:0.4);
+  \node[anchor=south east,font=\footnotesize] at (I) {unpolarised};
+  \node[anchor=south west,font=\footnotesize,align=left] at (Rf) {polarised perpendicular\\[-1pt]to the plane of incidence};
+  \node[anchor=north west,font=\footnotesize] at (T) {partly polarised};
+\end{tikzpicture}

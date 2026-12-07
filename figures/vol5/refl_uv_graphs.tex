@@ -1,0 +1,47 @@
+% refl_uv_graphs: (a) v against u, (b) 1/v against 1/u, for a concave mirror of f = -10 cm
+% (Vol V Ch 1, fig:refl-uv-graphs).  (a) v = u f/(u - f): a rectangular hyperbola with asymptotes
+% u = f and v = f; the line v = u meets the real branch at u = v = 2f = -20 cm.  For f < u < 0 the
+% image is virtual (v > 0).  (b) 1/v = 1/f - 1/u: a straight line of slope -1 with both intercepts
+% 1/f = -0.1 per cm; the marks are the readings of Example ex:refl-lab-data
+% (u = -15, -20, -25, -30, -40 cm; v = -30.4, -19.8, -16.6, -15.1, -13.2 cm).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=6.2cm, height=5.2cm, scale only axis,
+    axis lines=middle, xmin=-62, xmax=8, ymin=-62, ymax=40, domain=-60:-0.5,
+    xlabel={$u$ (cm)}, ylabel={$v$ (cm)},
+    xlabel style={anchor=north west,at={(axis cs:1,-1)}},
+    ylabel style={anchor=south west},
+    xtick={-60,-40,-20}, ytick={-60,-40,-20,20},
+    x tick label style={anchor=south,yshift=2pt},
+    y tick label style={anchor=west,xshift=2pt},
+    title style={font=\small\itshape}, title={(a) $v$ against $u$}]
+  \addplot[cGrey,thin line,dash pattern=on 3pt off 2pt,domain=-60:5] {-10};
+  \draw[cGrey,thin line,dash pattern=on 3pt off 2pt] (axis cs:-10,-60) -- (axis cs:-10,40);
+  \draw[cSteel,thin line] (axis cs:-60,-60) -- (axis cs:0,0);
+  \addplot[cPrim,domain=-60:-11.95,samples=100] {x*(-10)/(x+10)};
+  \addplot[cPrim,domain=-8.05:-0.01,samples=150] {x*(-10)/(x+10)};
+  \fill[cInk] (axis cs:-20,-20) circle[radius=1.6pt];
+  \node[anchor=north west,font=\footnotesize] at (axis cs:-20,-20) {$(2f,2f)$};
+  \node[anchor=south west,font=\footnotesize,cGrey] at (axis cs:-60,-10) {$v=f$};
+  \node[anchor=west,font=\footnotesize,cGrey] at (axis cs:-9.5,-55) {$u=f$};
+  \node[anchor=west,font=\footnotesize] at (axis cs:-7,30) {virtual};
+  \node[anchor=north,font=\footnotesize] at (axis cs:-40,-30) {real};
+\end{axis}
+\begin{axis}[bookplot, xshift=9.6cm, width=5.6cm, height=5.2cm, scale only axis,
+    axis lines=middle, xmin=-0.115, xmax=0.012, ymin=-0.115, ymax=0.012, domain=-0.11:0.0,
+    xlabel={$1/u$ (cm$^{-1}$)}, ylabel={$1/v$ (cm$^{-1}$)},
+    xlabel style={anchor=east,at={(axis description cs:0,0.905)}},
+    ylabel style={anchor=north,at={(axis description cs:0.905,0)}},
+    xtick={-0.1,-0.05}, ytick={-0.1,-0.05},
+    xticklabels={$-0.10$,$-0.05$}, yticklabels={$-0.10$,$-0.05$},
+    x tick label style={anchor=south,yshift=2pt},
+    y tick label style={anchor=west,xshift=2pt},
+    title style={font=\small\itshape}, title={(b) $1/v$ against $1/u$}]
+  \addplot[cPrim,domain=-0.1:0] {-0.1-x};
+  \addplot[only marks,mark=*,mark size=1.6pt,cInk] coordinates
+     {(-0.06667,-0.03289) (-0.05,-0.05051) (-0.04,-0.06024) (-0.03333,-0.06623) (-0.025,-0.07576)};
+  \node[anchor=north east,font=\footnotesize] at (axis cs:-0.101,-0.001) {$1/f$};
+  \node[anchor=north east,font=\footnotesize] at (axis cs:-0.001,-0.101) {$1/f$};
+  \fill[cInk] (axis cs:-0.1,0) circle[radius=1.3pt];
+  \fill[cInk] (axis cs:0,-0.1) circle[radius=1.3pt];
+\end{axis}
+\end{tikzpicture}

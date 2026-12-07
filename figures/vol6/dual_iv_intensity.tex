@@ -1,0 +1,26 @@
+% dual_iv_intensity: photocurrent against collector potential at three intensities
+% (Vol VI Ch 1, fig:dual-iv-intensity).
+% Schematic model (the text quotes no formula): I(V) = I_s g(V) with
+%   g(V) = 1 - exp(-((V + V0)/w)^2) for V > -V0, and 0 for V <= -V0,
+% V0 = 1.0 (stopping potential, same for all three), w = 1.2 (sets how fast the current
+% saturates). What is physical: I = 0 at and below -V0; plateau I_s proportional to
+% intensity (I_s = 1, 2, 3 for intensities \Inten_1 < \Inten_2 < \Inten_3); I > 0 at V = 0.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9cm, height=5.4cm,
+    xmin=-2.2, xmax=4.4, ymin=0, ymax=3.6,
+    axis x line=middle, axis y line=middle,
+    xtick={-1}, xticklabels={$-V_0$},
+    xlabel={collector potential $V$}, ylabel={photocurrent $I$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0.33,1)},anchor=south}]
+  \foreach \s/\c in {1/cPrim!45,2/cPrim!72,3/cPrim} {
+    \edef\temp{\noexpand\addplot[\c,domain=-2.0:4.0,samples=160]
+      {(x>-1)*\s*(1-exp(-((x+1)/1.2)^2))};}\temp}
+  \node[text=cPrim!45,anchor=west] at (axis cs:4.0,1) {$\Inten_1$};
+  \node[text=cPrim!72,anchor=west] at (axis cs:4.0,2) {$\Inten_2$};
+  \node[text=cPrim,anchor=west] at (axis cs:4.0,3) {$\Inten_3$};
+  \node[anchor=south,font=\footnotesize,align=center] at (axis cs:2.4,3.05) {saturation currents};
+  \node[anchor=north west,font=\footnotesize,align=left] at (axis cs:-2.15,1.6) {retarding\\($V<0$)};
+  \node[anchor=north west,font=\footnotesize,align=left] at (axis cs:0.45,0.85) {accelerating ($V>0$)};
+\end{axis}
+\end{tikzpicture}

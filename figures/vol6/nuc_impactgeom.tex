@@ -1,0 +1,38 @@
+% nuc_impactgeom: geometry of closest approach at impact parameter b (Vol VI Ch 3,
+% fig:nuc-impactgeom).  Drawn for b = d (units of d, 1 d = 1.3 cm).
+% Repulsive inverse-square orbit, nucleus at the outer focus (as in nuc_rutherford):
+%   r(s) = p/(e cos s - 1),  p = 2b^2/d = 2,  e = sqrt(1 + (2b/d)^2) = sqrt5 = 2.2361,
+%   polar angle psi + s with psi = 180 - acos(1/e) = 116.565 deg (closest approach).
+% r_min = p/(e - 1) = 1.618 d = (d/2)(1 + sqrt5);  v = v0 b/r_min = 0.618 v0.
+% Closest point (-0.7236, 1.4472); velocity there perpendicular to the radius,
+% direction (0.8944, 0.4472) (motion is clockwise about the nucleus).
+% The path is drawn out to r = 5.5 d.
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+  \begin{scope}
+    \clip (-4.6,-0.9) rectangle (3.4,3.7);
+    \draw[guide] (-4.6,1) -- (0.6,1) node[anchor=west,cGrey,font=\footnotesize] {incoming line};
+    \draw[cPlum,construction] plot[domain=60.0:-60.0,samples=200,variable=\s]
+      ({2/(2.23607*cos(\s)-1)*cos(116.565+\s)},{2/(2.23607*cos(\s)-1)*sin(116.565+\s)});
+  \end{scope}
+  % head-on distance d
+  \draw[cGrey,thin line,dash pattern=on 1pt off 1.5pt] (0,0) circle[radius=1];
+  \node[cSteel,anchor=north] at (0.75,-0.72) {radius $d$};
+  % nucleus
+  \fill[cInk] (0,0) circle[radius=2.2pt];
+  \node[anchor=north] at (0,-0.08) {nucleus};
+  % axis through nucleus parallel to the incoming line
+  \draw[guide] (-4.6,0) -- (-0.15,0);
+  % impact parameter
+  \draw[dim] (-3.8,0) -- node[anchor=east] {$b$} (-3.8,1);
+  % incoming velocity
+  \draw[velocity] (-3.1,1) -- (-2.1,1) node[anchor=south east,cFor,yshift=1pt] {$v_0$};
+  % r_min
+  \draw[dim] (0,0) -- (-0.7236,1.4472);
+  \node[cSteel,anchor=east] at (-0.42,0.62) {$r_{\min}$};
+  \fill[cInk] (-0.7236,1.4472) circle[radius=1.6pt];
+  % right angle between radius and velocity
+  \draw[right angle] ($(-0.7236,1.4472)+0.22*(0.8944,0.4472)$) -- ++($0.22*(-0.4472,0.8944)$) -- ++($-0.22*(0.8944,0.4472)$);
+  % velocity at closest approach
+  \draw[velocity] (-0.7236,1.4472) -- ++($0.618*(0.8944,0.4472)$) node[anchor=north west,cFor] {$v$};
+  \node[cSteel,align=left,anchor=west] at (1.1,2.0) {at closest approach\\ $v\perp r_{\min}$, $v\neq0$};
+\end{tikzpicture}

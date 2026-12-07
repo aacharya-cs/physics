@@ -1,0 +1,35 @@
+% refr_microscope: refractive index of a slab with a travelling microscope (fig:refr-microscope).
+% Slab thickness t = 1.2, n = 1.5 (drawing units); the microscope always focuses a fixed
+% working distance 1.0 below its objective.  (a) Focused on a mark on the table: objective at
+% 1.0, reading r1.  (b) Slab placed on the mark: the mark's image is raised by t(1 - 1/n) = 0.4,
+% so the microscope is raised to focus at y = 0.4: objective at 1.4, reading r2.
+% (c) Focused on powder on the top face (y = 1.2): objective at 2.2, reading r3.
+% Real thickness t = r3 - r1 = 1.2; apparent depth r3 - r2 = 0.8; n = 1.2/0.8 = 1.5.
+\begin{tikzpicture}
+  \def\mpanel#1#2#3#4{% #1 x shift, #2 focus height, #3 reading name, #4 caption
+    \begin{scope}[xshift=#1cm]
+      \fill[ground strip] (-1.2,-0.2) rectangle (1.2,0);
+      \draw[outline] (-1.2,0) -- (1.2,0);
+      \draw[cInk,thin line] (-0.08,-0.06) -- (0.08,0.06) (-0.08,0.06) -- (0.08,-0.06);
+      \pgfmathsetmacro\ob{#2+1.0}
+      % microscope tube
+      \filldraw[fill=cMoon,draw=cInk,thin line] (-0.22,\ob+0.25) rectangle (0.22,\ob+1.5);
+      \filldraw[fill=cRock,draw=cInk,thin line] (-0.14,\ob) rectangle (0.14,\ob+0.25);
+      \draw[guide] (-0.14,\ob) -- (0,#2) -- (0.14,\ob);
+      % vertical scale and reading
+      \draw[thin line] (-0.95,0.2) -- (-0.95,3.5);
+      \foreach \y in {0.4,0.6,...,3.4} \draw[hair line] (-0.95,\y) -- (-0.85,\y);
+      \draw[cSteel,-smallhead,thin line] (-0.14,\ob) -- (-0.93,\ob);
+      \node[anchor=east,text=cSteel] at (-1.0,\ob) {$#3$};
+      \node[anchor=north,align=center] at (0,-0.3) {#4};
+    \end{scope}}
+  \mpanel{0}{0}{r_1}{(a) focus on\\the mark}
+  % slab for (b) and (c)
+  \filldraw[glass] (2.95,0) rectangle (5.05,1.2);
+  \filldraw[glass] (6.45,0) rectangle (8.55,1.2);
+  \mpanel{4.0}{0.4}{r_2}{(b) slab on the mark:\\focus on its image}
+  \fill[cPrim] (4.0,0.4) circle[radius=0.035];
+  \mpanel{7.5}{1.2}{r_3}{(c) powder on top:\\focus on the top face}
+  \foreach \x in {-0.5,-0.3,-0.1,0.15,0.35,0.55} \fill[cAmber!80!cInk] (7.5+\x,1.235) circle[radius=0.03];
+  \draw[dim] (8.75,0) -- node[right] {$t$} (8.75,1.2);
+\end{tikzpicture}

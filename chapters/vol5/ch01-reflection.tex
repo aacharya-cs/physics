@@ -1,0 +1,1489 @@
+\partdivider{A}{Ray Optics}{Wherever light meets objects much larger than its wavelength it travels in straight lines that bend only at surfaces, and two laws, of reflection and of refraction, then build every mirror, lens, prism, eye and telescope.}{\chref{ch:reflection} Reflection and Mirrors\\[1.2mm]
+\chref{ch:refraction} Refraction and Lenses\\[1.2mm]
+\chref{ch:instruments} Prisms, Dispersion and Optical Instruments}
+
+\ncertchapter{1}{Reflection and Mirrors}\chlabel{ch:reflection}
+
+Look into the bowl of a polished steel spoon and your face looks back at you upside down. Turn the spoon
+over and it is the right way up again, but small, with the whole room squeezed in around it. A dentist's
+little mirror shows a tooth enlarged; the mirror on the passenger side of a car warns that objects in it
+are closer than they appear; a dish of mirrors in the Pyrenees concentrates sunlight hot enough to melt
+steel. All of these are one law at work, the law of reflection, applied to surfaces of different shapes.
+
+Volume~IV ended by showing that light is an electromagnetic wave, with a wavelength between about
+\SI{400}{nm} and \SI{700}{nm} (\chref{ch:emwaves}, Section~\ref{sec:spectrum}). That is tiny compared
+with a spoon, a mirror or an eye, and this chapter takes advantage of it. When the wavelength is
+negligible, light can be described by \emph{rays}, straight lines along which it travels, and the whole
+of the wave physics shrinks to two rules for what happens at a surface. This chapter treats the first
+rule, reflection; \chref{ch:refraction} treats the second.
+
+\begin{motivbox}{What this chapter does}
+It starts by asking what a ray is, what evidence shows that light travels in straight lines (shadows and
+the pinhole camera), and when that picture fails. It states the laws of reflection, shows that they follow
+from a principle of least time, and writes them in vector form with the tools of \chref{ch:vectors} and
+\chref{ch:toolkit} (Section~\ref{sec:vecalg}). It then works through the plane mirror: where the image is,
+what is reversed, how fast the image moves, what happens when the mirror turns or when two mirrors meet
+at an angle, and how tall a mirror must be. The second half is about curved mirrors: the focus and why
+$f=R/2$ only for rays near the axis (a small-angle argument from Section~\ref{sec:approx}), ray diagrams,
+the sign convention, the mirror formula and magnification, the graphs and speeds of images, and the
+spherical aberration that limits all of it. It ends in the laboratory with the measurement of a focal
+length. The sign convention and the method of ray diagrams set up here are used unchanged for lenses in
+\chref{ch:refraction}.
+\end{motivbox}
+
+\section{Light Rays}\label{sec:light-rays}
+
+Before any mirror, we need a language for where light goes. A full description of light as an
+electromagnetic wave (Volume~IV) is far more than is needed to say where the image in a bathroom mirror
+is. What is needed is a simpler model that keeps only the direction in which the light's energy travels.
+
+\subsection{Rays and beams}
+
+Think of the ripples spreading from a stone dropped in a pond (\chref{ch:travelling}). The crests are
+circles, the \emph{wavefronts}, and energy flows outwards at right angles to them. Light from a small lamp
+does the same in three dimensions, with spherical wavefronts. A line drawn everywhere perpendicular to
+the wavefronts, in the direction the energy flows, is a ray.
+
+\begin{defbox}{Ray and beam}
+A \emph{ray} is a line showing the direction in which light energy travels; in a uniform medium it is
+perpendicular to the wavefronts and straight. A \emph{beam} is a bundle of rays: \emph{parallel} (from a
+very distant source, such as the Sun, with plane wavefronts), \emph{divergent} (spreading from a point,
+as from a small lamp) or \emph{convergent} (closing towards a point, as after a burning glass). A
+\emph{point source} is a source small enough that all its rays may be taken to start from one point.
+\end{defbox}
+
+A ray is a mathematical line, not a physical object; it cannot be isolated by itself, as the end of this
+section explains. But two facts make rays extremely useful. First, rays cross without affecting each other:
+two torch beams pass straight through each other. Second, every ray path can be travelled backwards.
+\begin{keybox}{Reversibility of light paths}
+If a ray travels from $A$ to $B$ along some path, through any number of reflections and refractions, a ray
+sent back from $B$ along the reversed final direction retraces the same path to $A$.
+\end{keybox}
+Reversibility follows from the laws of reflection and refraction themselves, since each law is unchanged
+if incident and outgoing rays swap roles. It is the reason you can see the eyes of anyone who can see
+yours in a mirror, and it is used repeatedly in this chapter.
+
+\subsection{Rectilinear propagation: shadows}
+
+In a uniform medium, light travels in straight lines. The evidence is everywhere: a sunbeam through a
+gap in a curtain is straight, and an opaque body casts a shadow whose shape is the outline the body would
+have if straight lines were drawn from the source past its edges.
+
+Figure~\ref{fig:refl-shadow} shows the two cases. A point source (a) gives a sharp shadow. An extended
+source (b), such as a frosted lamp, gives a dark central \emph{umbra}, which no part of the source can
+reach, surrounded by a partly lit \emph{penumbra}, which some parts of the source reach and others do
+not. Both boundaries are found by drawing straight lines from the edges of the source past the edges of
+the obstacle: lines from the same side bound the umbra, lines that cross between them bound the penumbra.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_shadow}
+\figcaption{fig:refl-shadow}{Shadows are drawn with straight lines. (a) A point source gives a sharp
+shadow, bounded by the rays that graze the obstacle. (b) An extended source gives a dark umbra (bounded
+by rays from the same side of the source, dark orange) and a penumbra (bounded by rays that cross over,
+pale orange), lit by only part of the source. The penumbra is what makes the edge of a real shadow soft.}
+\end{figure}
+
+\begin{exbox}{The shadow of a coin, and why umbras can vanish}\label{ex:refl-coin}
+A frosted bulb of diameter \SI{6.0}{cm} lights a coin of diameter \SI{2.0}{cm} held face-on
+\SI{30}{cm} from it, with the coin's centre on the line from the bulb's centre to a wall \SI{40}{cm}
+from the bulb. Find the diameters of the umbra and of the outer edge of the penumbra on the wall. How far
+away must the wall be for the umbra to disappear?
+
+\emph{Reasoning.} Take an axis through the centres, with distance $x$ from the bulb and height $y$. The
+umbra's edge is the straight line from the top of the bulb ($y=3.0$) through the top of the coin
+($y=1.0$ at $x=30$): $y=3.0-2.0x/30$. At the wall, $x=40$ and $y=0.33$~cm, so the umbra has diameter
+\SI{0.67}{cm}. The penumbra's outer edge is the crossing line from the bottom of the bulb ($y=-3.0$)
+through the top of the coin: $y=-3.0+4.0x/30$, which at the wall gives $2.33$~cm, a diameter of
+\SI{4.7}{cm}.
+
+The umbra's edge reaches the axis, $y=0$, at $x=45$~cm. On a wall farther away than \SI{45}{cm} there is no
+point that is hidden from the whole bulb: the umbra has shrunk to nothing, and only penumbra is left.
+This is exactly what happens in an \emph{annular} eclipse of the Sun, when the Moon is far enough from the
+Earth that its umbra ends before reaching the ground, and a ring of Sun stays visible around the Moon.
+\end{exbox}
+
+\subsection{The pinhole camera}
+
+A box with a small hole in one face and a screen (or film) on the opposite face forms a picture of the
+scene outside without any lens. Each point of the scene sends light in all directions, but only the
+narrow pencil of rays that passes through the hole reaches the screen, and it lands at one point
+(Figure~\ref{fig:refl-pinhole}). Rays from the top of an object reach the bottom of the screen, so the
+image is \emph{inverted}. Similar triangles give its size: for an object of height $h$ at distance $s$ from
+the hole and a screen at distance $s'$ behind it, the image has height
+\[
+h'=h\,\frac{s'}{s}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_pinhole}
+\figcaption{fig:refl-pinhole}{The pinhole camera. Only rays through the hole reach the screen, and since
+they are straight, each point of the object lights one small patch of the screen. The image is inverted,
+and similar triangles give $h'/h=s'/s$. A larger hole lets in more light but makes each patch larger, so
+the picture blurs.}
+\end{figure}
+
+The hole is not a point, so each object point lights a small patch the size of the hole, and the image is
+slightly blurred. Making the hole smaller sharpens the picture and dims it, but only up to a point:
+below a certain size the image starts to blur again, because the light spreads out after passing through
+the hole. That spreading, diffraction, is a wave effect, studied in \chref{ch:diffraction}. As an
+estimate, the light spreads through an angle of about $\lambda/a$ for a hole of width $a$, so on a screen
+at distance $s'$ the diffraction blur is about $\lambda s'/a$, while the geometric blur is about $a$. The two
+are equal when $a\approx\sqrt{\lambda s'}$; for $\lambda=\SI{550}{nm}$ and $s'=\SI{10}{cm}$ that is about
+\SI{0.2}{mm}, which is indeed the size that pinhole photographers use.
+
+\begin{exbox}{Images of the Sun under a tree}\label{ex:refl-sun-pinhole}
+On a sunny day the shade under a tree is dotted with bright patches, and when the Sun is nearly overhead
+they are almost all circles of the same size, whatever the shapes of the gaps between the leaves. Explain
+this, and find the diameter of the patches cast by gaps \SI{6.0}{m} above the ground. (The Sun's diameter
+is \SI{1.39e9}{m} and its distance \SI{1.50e11}{m}.)
+
+\emph{Reasoning.} Each small gap acts as a pinhole, and each bright patch is an image of the Sun, not of the
+gap. The Sun is round, so the images are round. With $h=\SI{1.39e9}{m}$, $s=\SI{1.50e11}{m}$ and
+$s'=\SI{6.0}{m}$,
+\[
+h'=h\frac{s'}{s}=\SI{1.39e9}{m}\times\frac{6.0}{1.50\times10^{11}}=\SI{0.056}{m},
+\]
+about \SI{5.6}{cm}. The ratio $h/s=0.0093$ is the angle the Sun subtends at the Earth, about half a
+degree, so the patches are always about $1/108$ of the height of the leaves. When the Sun is low the patches
+are ellipses, because the round cone of light meets the ground obliquely. During a partial eclipse every
+patch becomes a crescent.
+\end{exbox}
+
+\subsection{When the ray model holds}
+
+The ray model works when everything the light meets (apertures, obstacles, mirrors) is much larger than
+the wavelength. Light passing through an opening of width $a$ spreads by an angle of order $\lambda/a$.
+For a doorway, $a\approx\SI{1}{m}$, the spread is about $5\times10^{-7}$~rad and is invisible; for a slit
+of \SI{0.1}{mm}, it is about $5\times10^{-3}$~rad, which is a few millimetres on a screen a metre away
+and easy to see. Sound, with wavelengths of about a metre, bends round doorways for the same reason that
+light does not (\chref{ch:travelling}).
+
+\begin{keybox}{The domain of ray optics}
+The ray model of light is the limit of wave optics when the wavelength $\lambda$ is negligible compared
+with the sizes $a$ of the apertures and obstacles. Its error is of order $\lambda/a$ in angle.
+\end{keybox}
+
+\begin{trapbox}{a ray cannot be isolated}
+It is tempting to think that a ray is a very thin beam, which can be made by passing light through a
+narrower and narrower hole. It cannot: once the hole is comparable with the wavelength, the light spreads
+out, and the narrower the hole the wider the spread. A ray is the direction in which energy flows, not a
+thing. \chref{ch:diffraction} returns to this point and shows exactly how ray optics emerges from wave
+optics when $\lambda/a\to0$.
+\end{trapbox}
+
+Light travels in vacuum at $c=\SI{3.0e8}{m/s}$ (\chref{ch:emwaves}), and more slowly in matter, which is
+the cause of refraction (\chref{ch:refraction}). Where the speed matters in this chapter, the light travels
+in one medium throughout, so the time along any path is its length divided by one constant speed.
+
+\section{The Laws of Reflection}\label{sec:reflection-laws}
+
+Rays are straight until they meet a surface. At a surface, some light is reflected, some is transmitted
+and some is absorbed. A polished metal or a silvered glass surface reflects most of the light falling on
+it (about 90 to 95 per cent for silver and aluminium), and the reflected light leaves in a single,
+well-defined direction. What decides that direction?
+
+\subsection{The laws}
+
+Experiment, going back to Euclid and Hero of Alexandria, gives two laws. The angles are measured from
+the \emph{normal}, the line perpendicular to the surface at the point where the ray strikes it, and not
+from the surface (Figure~\ref{fig:refl-laws}a).
+
+\begin{keybox}{The laws of reflection}
+\begin{enumerate}[label=(\roman*),nosep]
+\item The incident ray, the reflected ray and the normal to the surface at the point of incidence all lie
+in one plane, the \emph{plane of incidence}.
+\item The angle of reflection $r$ equals the angle of incidence $i$, both measured from the normal:
+$r=i$.
+\end{enumerate}
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_laws}
+\figcaption{fig:refl-laws}{(a) The laws of reflection: the angles $i$ and $r$ are measured from the
+normal, and the two rays lie on opposite sides of it, in one plane. (b) Parallel rays on a smooth surface
+stay parallel after reflection (regular reflection); on a rough surface each small facet obeys $r=i$
+about its own normal, and since the normals point every which way the reflected rays scatter (diffuse
+reflection).}
+\end{figure}
+
+The laws apply to curved surfaces too: at each point, the normal is the line perpendicular to the
+surface there. For a sphere, the normal at every point is the radius, which is why spherical mirrors are
+easy to analyse (Section~\ref{sec:spherical-mirrors}).
+
+\subsection{Regular and diffuse reflection}
+
+A mirror gives a clear image because its surface is smooth on the scale of the wavelength, so parallel
+rays stay parallel after reflection. Paper, cloth and painted walls are rough on that scale: each tiny
+facet obeys the law of reflection, but the facets face in all directions, so a parallel beam is sent off in
+all directions (Figure~\ref{fig:refl-laws}b). This \emph{diffuse reflection} is how we see nearly every
+object around us: it sends light from each point of the object towards every eye in the room.
+
+\begin{trapbox}{diffuse reflection does not break the law}
+A rough wall seems to send light ``everywhere'', and students sometimes conclude that the law of
+reflection fails for it. It does not: at each microscopic facet $r=i$ holds exactly. What varies is the
+direction of the normal from facet to facet. Whether a surface counts as smooth depends on the
+wavelength: a sheet of metal that is rough for light can be a perfect mirror for radio waves.
+\end{trapbox}
+
+\subsection{The law in vector form}
+
+In three dimensions it helps to write the law with vectors (\chref{ch:vectors}; the dot product is
+Section~\ref{sec:vecalg}). Let $\uhat{d}$ be a unit vector along the incident ray and $\uhat{n}$ the
+unit normal to the surface.
+
+\begin{derivbox}{The reflected direction}
+Split the incident direction into a part along the normal and a part along the surface:
+\[
+\uhat{d}=(\uhat{d}\cdot\uhat{n})\,\uhat{n}+\big[\uhat{d}-(\uhat{d}\cdot\uhat{n})\,\uhat{n}\big].
+\]
+Reflection leaves the part along the surface unchanged and reverses the part along the normal: that is
+exactly the statement $r=i$ with both rays in one plane, since the two rays then have the same tangential
+part and equal and opposite normal parts, so they make equal angles with the normal on opposite sides of it. So the reflected direction is
+\[
+\uhat{d}'=\big[\uhat{d}-(\uhat{d}\cdot\uhat{n})\,\uhat{n}\big]-(\uhat{d}\cdot\uhat{n})\,\uhat{n}
+=\uhat{d}-2(\uhat{d}\cdot\uhat{n})\,\uhat{n}.
+\]
+It does not matter which of the two unit normals is used, since $\uhat{n}$ appears twice. The magnitude
+is unchanged: $|\uhat{d}'|^2=1-4(\uhat{d}\cdot\uhat{n})^2+4(\uhat{d}\cdot\uhat{n})^2=1$.
+\end{derivbox}
+
+\begin{keybox}{Reflection of a direction}
+A ray along the unit vector $\uhat{d}$, reflected by a surface with unit normal $\uhat{n}$, leaves along
+\[
+\uhat{d}'=\uhat{d}-2(\uhat{d}\cdot\uhat{n})\,\uhat{n}.
+\]
+The component along the normal is reversed; the components along the surface are kept.
+\end{keybox}
+
+\begin{exbox}{A corner reflector sends light straight back}\label{ex:refl-corner}
+A ray travelling along $\uhat{d}=\tfrac13(2\ihat-2\jhat+\khat)$ strikes a plane mirror lying in the
+$xz$-plane. (a) Find the reflected direction. (b) Three plane mirrors form the inside corner of a cube, in
+the planes $x=0$, $y=0$ and $z=0$. Show that a ray that reflects once from each leaves exactly opposite to
+the way it came in.
+
+\emph{Reasoning.} (a) The normal to the $xz$-plane is $\uhat{n}=\jhat$, and $\uhat{d}\cdot\jhat=-\tfrac23$.
+So $\uhat{d}'=\uhat{d}+\tfrac43\jhat=\tfrac13(2\ihat+2\jhat+\khat)$: only the $y$ component has changed sign,
+as the key result says.
+
+(b) Each mirror reverses one component and keeps the other two. The mirror in the plane $x=0$ reverses
+$d_x$, the one in $y=0$ reverses $d_y$ and the one in $z=0$ reverses $d_z$, in whatever order the ray meets
+them. After all three, $\uhat{d}'=-\uhat{d}$, for every incoming direction. Such \emph{corner reflectors}
+are used in bicycle reflectors and road signs, and arrays of them left on the Moon by the Apollo
+astronauts send laser pulses back to the telescope that fired them, giving the Earth--Moon distance to a
+few millimetres.
+\end{exbox}
+
+\subsection{Why the law holds: the path of least time}
+
+Why should the angles be equal? Around 60~CE Hero of Alexandria noticed that the path a reflected ray
+takes from one point to another, by way of the mirror, is the \emph{shortest} such path. In 1662 Pierre
+de Fermat generalised this: light travels between two points along the path that takes the least time.
+In one medium, at one speed, least time means least length.
+
+\begin{derivbox}{Equal angles from the shortest path}
+Let $A$ and $B$ be at heights $a$ and $b$ above a plane mirror, with feet a distance $d$ apart, and let
+the light reflect at a point $P$ a distance $x$ along the mirror from the foot of $A$
+(Figure~\ref{fig:refl-fermat}). The length of the path $APB$ is
+\[
+L(x)=\sqrt{a^2+x^2}+\sqrt{b^2+(d-x)^2}.
+\]
+The shortest path has $dL/dx=0$ (\chref{ch:toolkit}):
+\[
+\frac{dL}{dx}=\frac{x}{\sqrt{a^2+x^2}}-\frac{d-x}{\sqrt{b^2+(d-x)^2}}=0.
+\]
+The first fraction is $\sin i$ and the second is $\sin r$ (each is the horizontal side over the
+hypotenuse in its triangle). So $\sin i=\sin r$, and since both angles lie between $0$ and $90^\circ$,
+$i=r$. The second derivative is positive (each square root is a convex function of $x$), so this is
+indeed a minimum.
+
+There is a quicker way to see it. Let $B'$ be the point as far below the mirror as $B$ is above it. For
+any point $Q$ on the mirror, $QB=QB'$, so the length of the path $AQB$ equals that of $AQB'$. That is
+least when $AQB'$ is a straight line, and the straight line from $A$ to $B'$ crosses the mirror at the
+point where the angles are equal.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_fermat}
+\figcaption{fig:refl-fermat}{The path of least time. Every path from $A$ to $B$ by way of the mirror
+has the same length as the corresponding path to $B'$, the point as far below the mirror as $B$ is above
+it. The straight line $AB'$ is the shortest, and it crosses the mirror at $P$, where $i=r$. A trial point
+$Q$ (grey) gives a longer path: here $5.67$ units against $5.44$.}
+\end{figure}
+
+Fermat's principle is more than a curiosity. Applied to light crossing from one medium to another,
+where the speeds differ, it gives the law of refraction (\chref{ch:refraction}); and the same equal-time
+idea explains why a paraboloid focuses parallel light perfectly (Challenge~\ref{chal:refl-parabola}).
+A third derivation, from wavefronts, is given by Huygens' construction in \chref{ch:interference}.
+The point $B'$ of Figure~\ref{fig:refl-fermat} is, as the next section shows, the image of $B$ in the
+mirror.
+
+\begin{exbox}{The shortest way to the river}\label{ex:refl-river}
+A girl at $A$, \SI{30}{m} from a straight river bank, wants to fill a bucket at the river and carry it
+to a tent at $B$, \SI{50}{m} from the bank on the same side. The points of the bank nearest $A$ and $B$
+are \SI{120}{m} apart. Where should she go to the bank to make her walk as short as possible, and how long
+is the walk?
+
+\emph{Reasoning.} This is the reflection problem with the bank as the mirror. Reflect $B$ in the bank to
+$B'$, \SI{50}{m} on the other side; the shortest walk is the straight line $AB'$, whose length is
+$\sqrt{120^2+(30+50)^2}=\SI{144}{m}$. By similar triangles, the line crosses the bank at a distance
+$120\times30/80=\SI{45}{m}$ along the bank from the point nearest $A$. At that point her paths to and from
+the bank make equal angles with the bank, just like a reflected ray.
+\end{exbox}
+
+\section{Plane Mirrors}\label{sec:plane-mirror}
+
+The simplest mirror is flat. It already shows the idea on which every optical instrument rests, the
+\emph{image}: a point from which light appears to come, or through which it really passes.
+
+\subsection{The image of a point}
+
+\begin{derivbox}{Where a plane mirror puts the image}
+Let a point object $O$ be a distance $s$ in front of a plane mirror, and let $N$ be the foot of the
+perpendicular from $O$ to the mirror (Figure~\ref{fig:refl-plane-image}). Take any ray from $O$ that strikes
+the mirror at a point $M$. The reflected ray makes the same angle with the normal at $M$ as the incident
+ray. Extend the reflected ray backwards, behind the mirror, until it meets the line $ON$ extended, at a
+point $I$.
+
+The triangles $OMN$ and $IMN$ share the side $MN$ and both have a right angle at $N$. The angle $OMN$
+equals $90^\circ-i$, and the angle $IMN$ equals $90^\circ-r$ (it is vertically opposite the angle the
+reflected ray makes with the mirror surface). Since $r=i$, the triangles are congruent, and $IN=ON=s$.
+
+The position of $I$ does not depend on which ray was chosen. Every ray from $O$, after reflection, travels
+as if it came from the single point $I$, as far behind the mirror as $O$ is in front of it, on the same
+normal.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_plane_image}
+\figcaption{fig:refl-plane-image}{The image in a plane mirror. Every ray from $O$ leaves the mirror as if
+it came from $I$ (dashed extensions), the point on the normal $ON$ as far behind the mirror as $O$ is in
+front. No light actually reaches $I$: the image is virtual. Because this holds for every ray, not just
+rays near the normal, the plane mirror's image is perfect.}
+\end{figure}
+
+No light passes through $I$; the rays only appear to come from it. An eye that receives the reflected rays
+cannot tell them from rays leaving a real point at $I$, so it sees the object there.
+
+\begin{defbox}{Real and virtual images}
+A point $I$ is the \emph{image} of a point object $O$ if the rays from $O$, after reflection (or
+refraction), either pass through $I$ or travel as if they came from $I$. The image is \emph{real} if the
+rays actually pass through it; a real image can be caught on a screen placed there. It is \emph{virtual}
+if the rays only appear to diverge from it; a virtual image can be seen and photographed, but a screen
+placed there shows nothing.
+\end{defbox}
+
+\begin{keybox}{The plane mirror}
+The image of a point is virtual, on the normal through the object, as far behind the mirror as the object
+is in front. An extended object therefore has an image of the same size and shape, the same way up, and
+reversed front to back. This holds for every ray, with no approximation.
+\end{keybox}
+
+\begin{trapbox}{a virtual image is not ``not there''}
+A virtual image is not an illusion of the brain. The rays really do leave the mirror exactly as if they
+came from the image, so a camera focused on it records it sharply. What is missing is light at the image
+point itself: a sheet of paper held there, behind the mirror, stays dark.
+\end{trapbox}
+
+\subsection{What is reversed}
+
+People often say a mirror ``swaps left and right''. It does not: your image's head is still at the top and
+its left hand is still on your left side. What a mirror reverses is the direction perpendicular to it.
+Each point keeps its position along the mirror and has its distance from the mirror reversed, so a
+right-handed set of directions (up, side, front) becomes left-handed
+(Figure~\ref{fig:refl-lateral}b). We describe the result as left--right reversal, \emph{lateral
+inversion}, because to face our image we imagine ourselves turned round about a vertical axis, which
+would swap left and right; the mirror has instead swapped front and back.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_lateral}
+\figcaption{fig:refl-lateral}{What a plane mirror reverses. (a) A page lying flat beside an upright
+mirror, seen from above: each point is reflected across the mirror line, so the word written reversed on
+the page (as on the front of an ambulance) reads correctly in the mirror, for example a driver's
+rear-view mirror. (b) Of three perpendicular arrows, the two parallel to the mirror (up, and side, which
+points into the page) are unchanged, and the one along the normal (front) is reversed.}
+\end{figure}
+
+\subsection{How the image moves}
+
+Because the image is the reflection of the object through the plane of the mirror, its velocity follows
+from the vector form of reflection: the component along the mirror's normal is reversed and the components
+along the mirror are kept. If the mirror itself moves along its normal, the plane of reflection moves.
+
+\begin{derivbox}{Velocity of the image}
+Put the mirror in the plane $x=x_m$, with the $x$ axis along its normal. An object at $x_o$ has its image
+at $x_i=2x_m-x_o$, because the mirror is halfway between them. Differentiating with respect to time,
+\[
+v_{i,x}=2v_{m,x}-v_{o,x},
+\]
+while the components along the mirror are equal: $v_{i,y}=v_{o,y}$, $v_{i,z}=v_{o,z}$. (Sliding the
+mirror within its own plane changes nothing.) For a fixed mirror, the image moves with the normal
+component of the object's velocity reversed; if the object is fixed and the mirror moves along its normal
+with speed $v_m$, the image moves the same way with speed $2v_m$.
+\end{derivbox}
+
+\begin{exbox}{Running towards a moving mirror}\label{ex:refl-run}
+A boy runs at \SI{3}{m/s} towards a large plane mirror, which is being pushed towards him at
+\SI{2}{m/s}. (a) Find the velocity of his image relative to the ground and relative to him. (b) A ball
+moves with velocity $(3\ihat+4\jhat)$~\si{m/s} in front of a fixed mirror in the $yz$-plane. Find the
+velocity of its image.
+
+\emph{Reasoning.} (a) Take $+x$ from the boy towards the mirror. Then $v_{o,x}=+3$ and
+$v_{m,x}=-2$~\si{m/s}, so $v_{i,x}=2(-2)-3=\SI{-7}{m/s}$: the image moves towards the boy at
+\SI{7}{m/s} relative to the ground, and at $7+3=\SI{10}{m/s}$ relative to him. Check: the gap between boy and
+mirror closes at \SI{5}{m/s}, and the boy--image distance is twice that gap, so it closes at
+\SI{10}{m/s}. (Relative velocity is \chref{ch:relative}.)
+
+(b) The normal is along $x$: the $x$ component reverses and the $y$ component stays, so the image moves
+with $(-3\ihat+4\jhat)$~\si{m/s}. Its speed is the same \SI{5}{m/s}, but its direction has been reflected.
+\end{exbox}
+
+\subsection{Turning the mirror: the optical lever}
+
+When a mirror turns, the reflected ray turns twice as fast. This doubling is used to measure tiny
+rotations.
+
+\begin{derivbox}{Rotating a mirror by $\theta$ turns the reflected ray by $2\theta$}
+Work in the plane of incidence and measure every direction as an angle from one fixed line in that plane.
+Let the incident ray arrive from the direction $\beta$ (so $\beta$ points back along the incident ray, towards the source), and let the
+normal point in the direction $\psi$. By the law of reflection, the reflected ray lies in the plane, on the
+other side of the normal, at the same angle from it: if the reversed incident ray is at $\psi+i$, the
+reflected ray is at $\psi-i$. With $i=\beta-\psi$, the reflected ray points in the direction
+\[
+\psi-(\beta-\psi)=2\psi-\beta.
+\]
+Now turn the mirror through $\theta$ about an axis in its surface, perpendicular to the plane of incidence,
+keeping the incident ray fixed (Figure~\ref{fig:refl-rotation}). The normal turns with the mirror, so
+$\psi$ becomes $\psi+\theta$ while $\beta$ is unchanged, and the reflected direction becomes
+$2\psi+2\theta-\beta$. The reflected ray has turned through $2\theta$, in the same sense as the mirror.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_rotation}
+\figcaption{fig:refl-rotation}{Turning a mirror by $\theta$ (here $12^\circ$) turns its normal by
+$\theta$ and the reflected ray by $2\theta$, from $R_1$ (pale) to $R_2$, while the incident ray stays
+fixed. The angle of incidence falls from $35^\circ$ to $23^\circ$ and the reflected ray moves from
+$55^\circ$ to $79^\circ$ above the old mirror.}
+\end{figure}
+
+\begin{keybox}{Rotating mirror}
+If the incident ray is fixed and the mirror turns through $\theta$, the reflected ray turns through
+$2\theta$ in the same sense.
+\end{keybox}
+
+\begin{exbox}{An optical lever}\label{ex:refl-lever}
+A small mirror is fixed to the suspended coil of a sensitive galvanometer (\chref{ch:magforce}), and a
+beam of light reflected from it makes a spot on a scale \SI{1.0}{m} away. When a current flows, the spot
+moves \SI{3.0}{cm}. Through what angle has the coil turned?
+
+\emph{Reasoning.} The reflected beam has turned through $\SI{3.0}{cm}/\SI{1.0}{m}=0.030$~rad (the angle is
+small, so its tangent equals the angle; Section~\ref{sec:approx}). The mirror, and the coil, have turned
+through half of that, $0.015$~rad, or $0.86^\circ$. The weightless ``pointer'' of light is a metre long,
+and the doubling makes it twice as sensitive again.
+\end{exbox}
+
+\subsection{Two mirrors at an angle}
+
+Stand between two mirrors hinged at an angle, as in a clothes shop, and you see several images of
+yourself. Each mirror forms an image of the object; each image then acts as an object for the other mirror,
+which forms an image of the image, and so on.
+
+\begin{derivbox}{How many images}
+Let the mirrors meet along a line (the hinge) at an angle $\theta$, and let the object $O$ be at angular
+position $\alpha$ between them, measured from mirror~1 (Figure~\ref{fig:refl-inclined}). Every image lies on
+the circle through $O$ centred on the hinge, because reflection in a plane through the hinge keeps the
+distance from the hinge. Reflection in mirror~1 (at angle $0$) sends the angle $\alpha$ to $-\alpha$;
+reflection in mirror~2 (at angle $\theta$) sends $\alpha$ to $2\theta-\alpha$. Following the chain that starts
+with mirror~1 and the chain that starts with mirror~2, the images lie at the angles $2k\theta\pm\alpha$
+for whole numbers $k$.
+
+A chain stops when an image lies behind the mirror that would reflect it next, because a mirror forms an
+image only of a point in front of its reflecting face. Both chains end in the sector between the backs of
+the mirrors.
+
+When $N=360^\circ/\theta$ is an even whole number, the lines of the mirrors and of all their images divide
+the plane into $N$ equal sectors, and the angles $2k\theta\pm\alpha$ put exactly one copy of the object in
+each sector. One of these copies is the object itself, so there are $N-1$ images, wherever the object is.
+When $N$ is odd, the chains are unequal: one of them has one image more than the other, and its last two
+images lie on either side of the plane of one mirror (extended behind the hinge), each the reflection of the
+other in that plane. If the object is on the bisector of the mirrors, those two images fall on the plane
+itself and merge into one, so there are $N-1$ images; otherwise there are $N$.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_inclined}
+\figcaption{fig:refl-inclined}{Images in two mirrors at angle $\theta$. All images lie on the circle through
+$O$ about the hinge. The subscripts give the mirrors in order: $I_{12}$ is the image in mirror~2 of the
+image in mirror~1 (the horizontal one). (a) At $90^\circ$ the two chains meet in one image, $I_{12}=I_{21}$,
+behind the corner: three images. (b) At $60^\circ$ the chains meet after three reflections: five images.
+In both cases $360^\circ/\theta$ is even, and there are $360^\circ/\theta-1$ images wherever $O$ is.}
+\end{figure}
+
+\begin{keybox}{Images in two inclined mirrors}
+For two plane mirrors at an angle $\theta$, with $N=360^\circ/\theta$ a whole number, the number of images is
+$N-1$ if $N$ is even; if $N$ is odd it is $N-1$ for an object on the bisector and $N$ otherwise. Parallel
+mirrors ($\theta\to0$) give infinitely many images.
+\end{keybox}
+
+The derivation for even $N$ is complete; for odd $N$ the counting of the two chains is set out in
+Practice Problem~\ref{pp:refl-odd} rather than here, because it is a matter of bookkeeping rather than
+of physics. When $360^\circ/\theta$ is not a whole number, the number is found the same way, by following
+both chains until they stop. In a real pair of mirrors the farther images are fainter, because each
+reflection loses a few per cent of the light, and some of them can be seen only from certain places.
+
+\begin{exbox}{Counting images}\label{ex:refl-count}
+(a) Two mirrors are hinged at $72^\circ$. How many images of a coin are formed if the coin is (i) on the
+bisector of the mirrors, (ii) closer to one mirror? (b) Two mirrors form five images of an object on their
+bisector. What is the angle between them?
+
+\emph{Reasoning.} (a) $N=360/72=5$, odd: (i) $5-1=4$ images on the bisector, where the last two images of one chain merge on
+the plane of a mirror behind the hinge; (ii) $5$ images otherwise. (b) For an object on the bisector, five
+images means $N-1=5$, so $N=6$ (even, consistent) and $\theta=60^\circ$. (If $N$ were odd, an object on the
+bisector would give $N-1$ images, an even number, so five images on the bisector cannot come from odd $N$.)
+\end{exbox}
+
+\subsection{How tall a mirror you need, and what it shows}
+
+A plane mirror shows only what lies in a certain region in front of it. Seen from the eye, the mirror is a
+window into a ``mirror world'' behind it. An object is visible in the mirror if the straight line from its
+image to the eye passes through the mirror.
+
+\begin{derivbox}{The shortest full-length mirror}
+A person of height $H$ stands upright in front of a vertical plane mirror, with eyes at height $h_E$
+(Figure~\ref{fig:refl-min-height}). To see the top of the head $T$, the ray from $T$ must reflect into the
+eye. By the law of reflection the point of reflection is level with the midpoint between $T$ and the eye,
+since the triangle formed by $T$, the eye and the point of reflection is isosceles (equal angles to the
+normal). So the mirror must reach up to height $h_E+\tfrac12(H-h_E)$. Likewise, to see the feet, the
+reflection point is halfway between the feet and the eyes, at height $\tfrac12h_E$. The mirror must
+therefore run from $\tfrac12h_E$ to $\tfrac12(H+h_E)$, a length of $\tfrac12H$.
+
+Neither height involves the distance to the mirror: stepping back does not let you see more of yourself.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_min_height}
+\figcaption{fig:refl-min-height}{The shortest mirror in which a person sees the whole body is half the
+person's height. The ray from the top of the head $T$ reflects halfway between $T$ and the eye $E$; the ray
+from the feet reflects halfway between the feet and the eye. Moving towards or away from the mirror
+changes neither height.}
+\end{figure}
+
+\begin{exbox}{A full-length mirror}\label{ex:refl-full}
+A man \SI{1.80}{m} tall, whose eyes are \SI{1.68}{m} above the floor, wants to see his whole body in a
+wall mirror. Find the least length of the mirror and the height of its lower edge. Does he need a longer
+mirror if he stands farther away?
+
+\emph{Reasoning.} Length $\tfrac12H=\SI{0.90}{m}$; lower edge at $\tfrac12h_E=\SI{0.84}{m}$; so the top edge
+is at \SI{1.74}{m}, halfway between his eyes and the top of his head. No: neither result involves his
+distance from the mirror. A taller mirror is useful only for people of other heights.
+\end{exbox}
+
+The same idea gives the \emph{field of view} of any plane mirror. Draw the image $E'$ of the eye, and draw
+lines from $E'$ through the edges of the mirror (Figure~\ref{fig:refl-field-view}). Any point inside the
+region between those lines, in front of the mirror, is seen; a point outside it is not, because the line
+from its image to the eye misses the mirror. The region is wider the closer the eye is to the mirror,
+which is why you lean towards a small mirror to see more of the room.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_field_view}
+\figcaption{fig:refl-field-view}{The field of view of a small plane mirror, seen from above. The
+region seen (shaded) is bounded by lines from the eye's image $E'$ through the ends of the mirror. A point
+$Q$ inside it is seen, along the real ray $Q\to$ mirror $\to E$ whose backward extension runs to $Q'$; the
+point $Z$ outside it is not.}
+\end{figure}
+
+\begin{remarkbox}{Plane mirrors at work}
+A \emph{periscope} uses two parallel mirrors at $45^\circ$ to raise the line of sight, each turning the
+light through $90^\circ$. A \emph{kaleidoscope} is two or three mirrors at $60^\circ$ inside a tube, with
+coloured chips at one end, so the five images of Figure~\ref{fig:refl-inclined}b fill a hexagon. The
+optical lever of Example~\ref{ex:refl-lever} reads the turning of galvanometers and of torsion balances,
+such as those used since the 1890s to repeat Cavendish's measurement of the gravitational constant
+(\chref{ch:gravitation}). The barber's facing
+mirrors, almost parallel, give the long line of ever fainter images.
+\end{remarkbox}
+
+\section{Spherical Mirrors}\label{sec:spherical-mirrors}
+
+A plane mirror always gives a virtual image of the same size. To make light converge to a point (to
+concentrate sunlight, or to form a real image that can be caught on film), or to make an image larger or
+smaller, the mirror must be curved. The simplest curve to grind and polish accurately is part of a sphere.
+
+\subsection{The vocabulary}
+
+\begin{defbox}{Spherical mirror}
+A \emph{spherical mirror} is a reflecting surface that is part of a sphere (Figure~\ref{fig:refl-spherical-terms}).
+It is \emph{concave} if it reflects on the inside of the sphere (the side towards the centre) and
+\emph{convex} if it reflects on the outside.
+\begin{itemize}[nosep]
+\item The \emph{pole} $P$ is the centre of the reflecting surface.
+\item The \emph{centre of curvature} $C$ is the centre of the sphere, and the \emph{radius of curvature}
+$R$ is its radius.
+\item The \emph{principal axis} is the line through $P$ and $C$.
+\item The \emph{aperture} is the width of the mirror.
+\item The \emph{principal focus} $F$ is the point on the axis through which rays parallel to the axis
+pass after reflection (concave) or from which they appear to diverge (convex). The \emph{focal length}
+$f$ is the distance $PF$, and the plane through $F$ perpendicular to the axis is the \emph{focal plane}.
+\end{itemize}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_spherical_terms}
+\figcaption{fig:refl-spherical-terms}{A spherical mirror is a cap cut from a sphere. (a) A concave mirror
+reflects on the inside: its centre of curvature $C$ and focus $F$ are in front of it, on the side the light
+comes from. (b) A convex mirror reflects on the outside: $C$ and $F$ are behind it. In both, the radius of
+curvature $CP$ is $R$ and the focus lies halfway between $C$ and $P$.}
+\end{figure}
+
+The normal at any point of a spherical mirror is the radius through that point, since a radius is
+perpendicular to the sphere. That single fact, together with $r=i$, decides everything that follows.
+
+\subsection{The focus, and why only rays near the axis}
+
+\begin{derivbox}{The focal length of a spherical mirror}
+A ray parallel to the axis, at height $h$, strikes a concave mirror at $M$
+(Figure~\ref{fig:refl-focus-geom}). The normal at $M$ is the radius $MC$. Let $\theta$ be the angle of
+incidence. Then:
+\begin{itemize}[nosep]
+\item the angle of reflection is also $\theta$, so the reflected ray makes $\theta$ with $MC$;
+\item the incident ray is parallel to the axis, so the angle $MCP$ is also $\theta$ (alternate angles);
+\item the reflected ray crosses the axis at a point $F$. In the triangle $MFC$, the angles at $M$ and at $C$
+are both $\theta$, so the triangle is isosceles, with $FM=FC$.
+\end{itemize}
+Dropping a perpendicular from $F$ to $MC$ bisects $MC$ (an isosceles triangle), so
+$FC\cos\theta=\tfrac12R$, and
+\[
+CF=\frac{R}{2\cos\theta},\qquad PF=R-\frac{R}{2\cos\theta}.
+\]
+This depends on $\theta$, and so on the height $h=R\sin\theta$: rays at different heights cross the axis at
+different points. But for rays close to the axis, $\theta$ is small and $\cos\theta\approx1-\tfrac12\theta^2\approx1$
+(Section~\ref{sec:approx}). Then $CF\approx\tfrac12R$, and all such rays pass through one point, halfway
+between $C$ and $P$:
+\[
+f=\frac{R}{2}.
+\]
+Keeping the next term, $1/\cos\theta\approx1+\tfrac12\theta^2$, gives
+$PF\approx\tfrac12R-\tfrac14R\theta^2\approx\tfrac12R-h^2/4R$: a ray at height $h$ crosses the axis closer to the
+mirror by about $h^2/4R$.
+
+The same argument for a convex mirror, with the reflected rays extended backwards behind the mirror,
+puts the point from which they appear to diverge halfway between $P$ and $C$, behind the mirror.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_focus_geom}
+\figcaption{fig:refl-focus-geom}{Why $f=R/2$. A ray parallel to the axis meets the mirror at $M$, where
+the normal is the radius $CM$. The three angles marked $\theta$ are equal (reflection, then alternate
+angles), so the triangle $MFC$ is isosceles and $CF=R/(2\cos\theta)$. For small $\theta$ this tends to
+$R/2$. The angle here is exaggerated, $\theta=17.5^\circ$, and $F$ lies $0.024R$ (about 5~per cent of
+$f$) closer to the mirror than $R/2$.}
+\end{figure}
+
+\begin{defbox}{Paraxial rays}
+\emph{Paraxial rays} are rays that stay close to the principal axis and make small angles with it, so that
+$\sin\theta\approx\tan\theta\approx\theta$ and $\cos\theta\approx1$. Every formula in the rest of this
+chapter (and of \chref{ch:refraction}) is exact only for paraxial rays.
+\end{defbox}
+
+\begin{keybox}{Focal length of a spherical mirror}
+For paraxial rays a spherical mirror of radius of curvature $R$ has focal length $f=R/2$. A concave
+mirror's focus is real, in front of it; a convex mirror's is virtual, behind it.
+\end{keybox}
+
+\begin{exbox}{How paraxial is paraxial?}\label{ex:refl-paraxial}
+A concave mirror has $R=\SI{40}{cm}$, so $f$ is nominally \SI{20}{cm}. Where do rays parallel to the axis
+at heights \SI{4}{cm} and \SI{10}{cm} cross the axis?
+
+\emph{Reasoning.} For $h=\SI{4}{cm}$, $\sin\theta=4/40=0.10$, $\cos\theta=0.9950$, so
+$PF=40-40/(2\times0.9950)=\SI{19.90}{cm}$, only \SI{0.10}{cm} short of $R/2$; the estimate $h^2/4R$ gives
+$16/160=\SI{0.10}{cm}$. For $h=\SI{10}{cm}$, $\sin\theta=0.25$, $\cos\theta=0.9682$ and
+$PF=\SI{19.34}{cm}$, now \SI{0.66}{cm} short (the estimate gives \SI{0.63}{cm}). Rays within a tenth of
+$R$ of the axis focus to within half a per cent of $f$; rays at a quarter of $R$ miss by over three per cent.
+That is why good mirrors have apertures small compared with $R$, or are not spherical at all
+(Section~\ref{sec:refl-limits}).
+\end{exbox}
+
+\subsection{Ray diagrams}
+
+The image of a point is where the rays from it meet after reflection, or appear to diverge from. To find
+it, two rays are enough, and four rays have paths that can be drawn without calculation
+(Figure~\ref{fig:refl-ray-rules}).
+
+\begin{methodbox}{Drawing a ray diagram for a spherical mirror}
+From the top of the object, draw any two of these rays, and find where the reflected rays (or their
+backward extensions, dashed) meet. That point is the top of the image; the image of a point on the axis is
+on the axis.
+\begin{enumerate}[label=(\alph*),nosep]
+\item A ray \emph{parallel to the axis} reflects \emph{through} $F$ (concave) or as if \emph{from} $F$
+(convex).
+\item A ray \emph{through} $F$ (or heading towards $F$, for a convex mirror) reflects \emph{parallel} to the
+axis. (This is (a) reversed.)
+\item A ray \emph{through} $C$ (or heading towards $C$) strikes the mirror along a normal and returns along
+itself.
+\item A ray \emph{to the pole} $P$ reflects at an equal angle on the other side of the axis, which is the
+normal at $P$.
+\end{enumerate}
+Draw the mirror as a curve, but remember that the construction is paraxial: the figures exaggerate
+heights so that the rays can be seen.
+\end{methodbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_ray_rules}
+\figcaption{fig:refl-ray-rules}{The four rays whose paths through a concave mirror are known in
+advance. (a) Parallel to the axis, then through $F$. (b) Through $F$, then parallel: (a) reversed. (c)
+Through $C$: it meets the mirror along a radius, normally, and comes straight back. (d) To the pole: the
+axis is the normal there, so the ray leaves at an equal angle below it.}
+\end{figure}
+
+\subsection{Every position of the object}
+
+Figures~\ref{fig:refl-concave-real} and~\ref{fig:refl-concave-near} apply the method to a concave mirror
+for every position of the object, from very far away to just in front of the mirror. They are drawn to
+scale: the image in each is at the position given by the mirror formula of the next section, and the rays
+really do meet there. Follow the image as the object comes in. It starts as a point at $F$, real and
+inverted; it moves out from $F$ towards $C$ and grows; it is the same size as the object when both are at
+$C$; it races out to infinity as the object approaches $F$; and once the object is inside $F$ the image
+jumps behind the mirror, virtual, upright and enlarged.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_concave_real}
+\figcaption{fig:refl-concave-real}{A concave mirror forms a real, inverted image of an object beyond $F$.
+(a) A very distant object: parallel rays meet in the focal plane, below the axis. (b) Object beyond
+$C$: image between $F$ and $C$, diminished ($m=-0.5$ here). (c) Object at $C$: image at $C$, same size
+($m=-1$). (d) Object between $C$ and $F$: image beyond $C$, enlarged ($m=-2$). Drawn with $f=-1.6$ units;
+image positions from the mirror formula. Object green, image blue.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_concave_near}
+\figcaption{fig:refl-concave-near}{The last two positions. (e) Object at $F$: the reflected rays are
+parallel, so the image is at infinity (very large and far away). (f) Object between $F$ and $P$: the
+reflected rays diverge, and their backward extensions (dashed) meet behind the mirror in a virtual, erect,
+enlarged image ($m=+2.5$ here). This is the shaving or make-up mirror.}
+\end{figure}
+
+A convex mirror is simpler. Whatever the position of the object, the reflected rays diverge, and their
+extensions meet behind the mirror between $P$ and $F$, in a virtual, upright, diminished image
+(Figure~\ref{fig:refl-convex}). As the object comes in from far away, the image moves from $F$ to $P$ and grows
+towards the size of the object.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_convex}
+\figcaption{fig:refl-convex}{A convex mirror always gives a virtual, erect, diminished image between
+$P$ and $F$. The parallel ray leaves as if from $F$; the ray aimed at $F$ leaves parallel; the ray to the
+pole leaves at an equal angle. Here $u=-2f$ and $m=+\tfrac13$. A wide stretch of the world is squeezed into a
+small image, which is why convex mirrors watch blind corners and car flanks.}
+\end{figure}
+
+\begin{tablebox}{Images formed by spherical mirrors}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}\toprule
+\textbf{Object} & \textbf{Image} & \textbf{Nature and size}\\\midrule
+\multicolumn{3}{@{}l}{\emph{Concave mirror}}\\[1pt]
+at infinity & at $F$ & real, inverted, a point (highly diminished)\\
+beyond $C$ & between $F$ and $C$ & real, inverted, diminished\\
+at $C$ & at $C$ & real, inverted, same size\\
+between $C$ and $F$ & beyond $C$ & real, inverted, enlarged\\
+at $F$ & at infinity & real, inverted, highly enlarged\\
+between $F$ and $P$ & behind the mirror & virtual, erect, enlarged\\[2pt]
+\multicolumn{3}{@{}l}{\emph{Convex mirror}}\\[1pt]
+anywhere in front & behind, between $P$ and $F$ & virtual, erect, diminished\\\bottomrule
+\end{tabular}
+\label{tab:refl-images}
+\end{tablebox}
+
+\begin{trapbox}{covering half the mirror does not remove half the image}
+If the top half of a concave mirror is covered, the image is still complete: every point of the object
+sends rays to every part of the mirror, and the rays reaching the uncovered half still meet at the same
+image point. Only half as much light arrives, so the whole image is dimmer. The same holds for a lens. (A
+plane mirror is different only in that a small mirror limits the field of view, as
+Figure~\ref{fig:refl-field-view} showed.)
+\end{trapbox}
+
+\section{The Mirror Formula}\label{sec:mirror-formula}
+
+Ray diagrams show what kind of image to expect, but a drawing is only as accurate as the pencil. To get
+numbers, the geometry must be turned into an equation, and to make one equation serve concave and convex
+mirrors, real and virtual images, distances must carry signs.
+
+\subsection{The sign convention}
+
+\begin{methodbox}{The Cartesian sign convention}
+Place the pole $P$ at the origin, with the principal axis as the $x$ axis (Figure~\ref{fig:refl-sign}).\label{box:refl-signs}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Draw the incident light travelling from left to right, and take that direction as $+x$.
+\item Measure every distance along the axis from the pole: distances in the direction of the incident light
+(to the right) are positive; distances against it (to the left) are negative.
+\item Heights above the axis are positive; heights below it are negative.
+\end{enumerate}
+Write the object distance $u$, the image distance $v$, the focal length $f$ and the radius $R$ as these
+signed coordinates. Substitute known values with their signs, and read the signs of the answers: they tell
+where the image is and which way up.
+\end{methodbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_sign}
+\figcaption{fig:refl-sign}{The Cartesian sign convention. The pole is the origin and the incident light
+travels in $+x$. For a mirror the object is always on the left, so $u<0$; a concave mirror has $f<0$ and
+$R<0$, a convex mirror $f>0$ and $R>0$. A real image of a mirror is in front ($v<0$), a virtual image behind
+($v>0$). Heights up are positive: here the object height $h>0$ and the inverted image height $h'<0$.}
+\end{figure}
+
+For a mirror, the real objects of this chapter are always in front, so $u$ is negative. A concave mirror has its
+focus and centre in front, so $f=R/2<0$; a convex mirror has $f>0$. A real image, being in front, has
+$v<0$; a virtual image, behind the mirror, has $v>0$. These are consequences of the convention, not extra rules to memorise.
+
+\begin{trapbox}{signs go in once}
+Students often write $1/v-1/u=1/f$ ``because $u$ is negative'' and then substitute a negative $u$ as well,
+counting the sign twice. The formula below is written for signed coordinates and holds for every case;
+the only place signs enter is when numbers are substituted. Also, $f$ is negative for a concave mirror
+even when the question says ``a concave mirror of focal length \SI{20}{cm}''.
+\end{trapbox}
+
+\subsection{The formula}
+
+\begin{derivbox}{The mirror formula and the magnification}
+Take a concave mirror and an object $AB$ standing on the axis beyond $C$, with its image $A'B'$ between
+$C$ and $F$ (Figure~\ref{fig:refl-formula-geom}). Two rays from $B$ fix $B'$: the ray $BM$ parallel to the
+axis reflects through $F$, and the ray $BP$ to the pole reflects at an equal angle. Let $D$ be the foot of
+the perpendicular from $M$ to the axis. For paraxial rays the mirror is nearly flat near the axis, and $D$
+may be taken at $P$; this is the only approximation.
+
+\emph{Triangles at the pole.} The ray $BP$ and its reflection $PB'$ make equal angles with the axis, so the
+right triangles $BAP$ and $B'A'P$ are similar:
+\[
+\frac{A'B'}{AB}=\frac{PA'}{PA}.
+\]
+\emph{Triangles at the focus.} The triangles $B'A'F$ and $MDF$ have vertically opposite angles at $F$ and
+right angles at $A'$ and $D$, so they are similar; and $MD=AB$, since $BM$ is parallel to the axis:
+\[
+\frac{A'B'}{AB}=\frac{A'B'}{MD}=\frac{FA'}{FD}=\frac{FA'}{FP}\quad(\text{with }D\text{ at }P).
+\]
+Equate the two ratios: $PA'/PA=FA'/FP$. Now put in the sign convention. All the points are to the left
+of $P$, so $PA=-u$, $PA'=-v$ and $PF=-f$ are positive lengths, and $FA'=PA'-PF=-v+f$. So
+\[
+\frac{-v}{-u}=\frac{-v+f}{-f}\quad\Longrightarrow\quad\frac vu=\frac{v-f}{f}=\frac vf-1.
+\]
+Divide by $v$: $\dfrac1u=\dfrac1f-\dfrac1v$, that is,
+\[
+\frac1v+\frac1u=\frac1f.
+\]
+The \emph{magnification} is the ratio of image height to object height, with signs. Here $h=AB>0$ and
+$h'=-A'B'<0$ (inverted), so from the first pair of triangles $h'/h=-A'B'/AB=-PA'/PA=-(-v)/(-u)$:
+\[
+m=\frac{h'}{h}=-\frac vu.
+\]
+The same steps for the other positions of the object, and for a convex mirror, with the lengths written
+from their own figures, give the same two equations: the signs of the convention absorb all the
+differences between the diagrams. Practice Problem~\ref{pp:refl-convex-proof} asks you to check this for a
+convex mirror.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_formula_geom}
+\figcaption{fig:refl-formula-geom}{The geometry of the mirror formula. Ray $BM$, parallel to the axis,
+reflects through $F$; ray $BP$ reflects at the pole at an equal angle. Both reach $B'$. The triangles at
+$P$ ($BAP$ and $B'A'P$) and at $F$ ($MDF$ and $B'A'F$) are similar; the paraxial approximation puts $D$
+at $P$. Drawn to scale for $f=-2$, $u=-5$: $v=-3.33$, $m=-0.67$.}
+\end{figure}
+
+\begin{keybox}{The mirror formula}
+For a spherical mirror, with paraxial rays and the Cartesian sign convention,
+\[
+\frac1v+\frac1u=\frac1f=\frac2R,\qquad m=\frac{h'}{h}=-\frac vu.
+\]
+Eliminating $v$ or $u$, $m=\dfrac{f}{f-u}=\dfrac{f-v}{f}$. A negative $m$ means an inverted (and, for one
+mirror, real) image; a positive $m$ an erect, virtual one; $|m|>1$ means enlarged.
+\end{keybox}
+
+\paragraph{Checks.} Every formula should pass its limiting cases.
+\begin{itemize}[nosep]
+\item Object very far away, $u\to-\infty$: $1/v\to1/f$, so $v=f$. Parallel rays meet at the focus, as
+defined.
+\item Object at $C$, $u=2f$: $1/v=1/f-1/(2f)=1/(2f)$, so $v=2f$ and $m=-1$, as in
+Figure~\ref{fig:refl-concave-real}c.
+\item Object at $F$, $u=f$: $1/v=0$, so $v\to\infty$: the reflected rays are parallel.
+\item A plane mirror is a sphere of infinite radius, $f\to\infty$: then $v=-u$ and $m=+1$, the image as far
+behind as the object is in front, upright, the same size. The formula contains the plane mirror.
+\item Dimensions: each term is an inverse length, and $m$ is a ratio of lengths.
+\end{itemize}
+
+\begin{exbox}{A concave mirror}\label{ex:refl-concave}
+An object \SI{2.0}{cm} tall stands \SI{25}{cm} in front of a concave mirror of focal length \SI{15}{cm}.
+Find the position, nature and size of the image.
+
+\emph{Reasoning.} Signs first: $u=\SI{-25}{cm}$, $f=\SI{-15}{cm}$. Then
+\[
+\frac1v=\frac1f-\frac1u=-\frac1{15}+\frac1{25}=\frac{-5+3}{75}=-\frac{2}{75},\qquad v=\SI{-37.5}{cm}.
+\]
+The negative sign puts the image \SI{37.5}{cm} in front of the mirror: real. Magnification
+$m=-v/u=-(-37.5)/(-25)=-1.5$: inverted, $1.5$ times as tall, so $h'=\SI{-3.0}{cm}$. Check with the table:
+the object, at \SI{25}{cm}, is between $F$ (\SI{15}{cm}) and $C$ (\SI{30}{cm}), so the image should be beyond
+$C$, real, inverted and enlarged. It is.
+\end{exbox}
+
+\begin{exbox}{Closer than they appear}\label{ex:refl-rearview}
+A car's convex wing mirror has a radius of curvature of \SI{2.0}{m}. A truck is \SI{10}{m} behind the
+mirror. (a) Where is its image, and what is the magnification? (b) The driver's eye is \SI{1.0}{m} from
+the mirror. Compare the angle the truck's image subtends at the eye with what a plane mirror would give,
+and explain the warning printed on the mirror.
+
+\emph{Reasoning.} (a) $f=R/2=\SI{+1.0}{m}$, $u=\SI{-10}{m}$:
+$1/v=1/1.0-1/(-10)=1.1$, so $v=\SI{+0.91}{m}$, behind the mirror (virtual), and
+$m=-0.91/(-10)=+0.091$: erect, about a tenth of the size.
+
+(b) Let the truck have height $h$. The image, of height $0.091h$, is $1.0+0.91=\SI{1.91}{m}$ from the eye,
+so it subtends an angle of about $0.091h/1.91=0.048h$ (in radians, with $h$ in metres). In a plane mirror the image would be
+full size, $10+1.0=\SI{11}{m}$ from the eye, subtending $h/11=0.091h$. The convex mirror makes the truck
+look about half as large in angle, and the brain, which judges distance partly by apparent size, reads it
+as a truck about $1.91/0.091=\SI{21}{m}$ away. Hence ``objects in mirror are closer than they appear''. The
+price buys a much wider field of view.
+\end{exbox}
+
+\begin{exbox}{Designing a make-up mirror}\label{ex:refl-makeup}
+A concave mirror has focal length \SI{12}{cm}. Where must a face be placed to see an upright image three
+times life size, and where is that image? Where would the face have to be for a real image three times
+life size?
+
+\emph{Reasoning.} Use $m=f/(f-u)$ with $f=\SI{-12}{cm}$. Upright, $m=+3$: $f-u=f/3$, so
+$u=\tfrac23f=\SI{-8}{cm}$, inside the focal length as the table requires, and $v=-mu=\SI{+24}{cm}$, an image
+\SI{24}{cm} behind the mirror. Real and inverted, $m=-3$: $f-u=-f/3$, so $u=\tfrac43f=\SI{-16}{cm}$ and
+$v=-mu=\SI{-48}{cm}$. Only the first is any use for make-up: the second puts an inverted face in the air
+\SI{48}{cm} in front of the mirror.
+\end{exbox}
+
+\subsection{The \texorpdfstring{$u$--$v$}{u-v} and \texorpdfstring{$1/u$--$1/v$}{1/u-1/v} graphs}
+
+Solving the formula for $v$ gives
+\[
+v=\frac{uf}{u-f}.
+\]
+Plotted against $u$, this is a rectangular hyperbola (Figure~\ref{fig:refl-uv-graphs}a). As $u\to f$ the
+denominator vanishes and $v\to\pm\infty$: the line $u=f$ is an asymptote. As $u\to-\infty$, $v\to f$: the
+line $v=f$ is the other. The curve meets the line $v=u$ where $1/u+1/u=1/f$, that is, at
+$u=v=2f$, the object at the centre of curvature; that point gives a quick graphical measurement of $f$.
+For a concave mirror the branch with $u<f$ (object beyond $F$) has $v<0$, real; the branch with $f<u<0$ has
+$v>0$, virtual.
+
+Plotting the reciprocals instead turns the curve into a straight line: $1/v=1/f-1/u$ is a line of slope $-1$
+that cuts both axes at $1/f$ (Figure~\ref{fig:refl-uv-graphs}b). A straight line is much easier to fit to
+scattered readings than a hyperbola, which is why the laboratory method plots it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_uv_graphs}
+\figcaption{fig:refl-uv-graphs}{The mirror formula as graphs, for a concave mirror with $f=\SI{-10}{cm}$.
+(a) $v$ against $u$ is a rectangular hyperbola with asymptotes $u=f$ and $v=f$ (dashed); it crosses the
+line $v=u$ at $(2f,2f)$. Objects beyond $F$ give real images ($v<0$), objects inside $F$ virtual ones.
+(b) $1/v$ against $1/u$ is a straight line of slope $-1$ with both intercepts equal to $1/f$. The dots are
+the readings of Example~\ref{ex:refl-lab-data}.}
+\end{figure}
+
+\subsection{Images of moving objects, and of objects along the axis}
+
+When an object moves along the axis, its image moves too, and not at the same speed.
+
+\begin{derivbox}{Speed of the image along the axis}
+Differentiate $1/v+1/u=1/f$ with respect to time; $f$ is constant:
+\[
+-\frac{1}{v^2}\frac{dv}{dt}-\frac{1}{u^2}\frac{du}{dt}=0
+\qquad\Longrightarrow\qquad
+\frac{dv}{dt}=-\frac{v^2}{u^2}\frac{du}{dt}=-m^2\,\frac{du}{dt}.
+\]
+The image moves along the axis $m^2$ times as fast as the object, and in the opposite direction
+along $x$ (the minus sign): when the object approaches the mirror, a real image recedes from it. The same
+relation for small displacements, $\Delta v\approx-m^2\Delta u$, says that a short object lying along the
+axis has an image of length $m^2$ times its own: the \emph{longitudinal magnification} is $-m^2$, while
+the \emph{transverse} magnification is $m$.
+\end{derivbox}
+
+\begin{keybox}{Moving and axial objects}
+Along the axis, $\dfrac{dv}{dt}=-m^2\dfrac{du}{dt}$ and, for a short object lying along the axis,
+$\Delta v\approx-m^2\Delta u$. Perpendicular to the axis, at fixed $u$, the image moves $m$ times as fast as
+the object: $dh'/dt=m\,dh/dt$.
+\end{keybox}
+
+\begin{exbox}{A receding image}\label{ex:refl-speed}
+An object moves along the axis towards a concave mirror of focal length \SI{10}{cm} at \SI{2.0}{cm/s}.
+How fast, and which way, does its image move when the object is \SI{30}{cm} from the mirror?
+
+\emph{Reasoning.} $f=\SI{-10}{cm}$, $u=\SI{-30}{cm}$: $1/v=-1/10+1/30=-1/15$, so $v=\SI{-15}{cm}$ and
+$m=-v/u=-0.5$. The object moves in $+x$ (towards the mirror, $u$ increasing from $-30$ towards $0$), so
+$du/dt=+2.0$~\si{cm/s}. Then
+\[
+\frac{dv}{dt}=-m^2\frac{du}{dt}=-(0.25)(2.0)=\SI{-0.50}{cm/s}.
+\]
+The image moves at \SI{0.50}{cm/s} in $-x$, away from the mirror. That fits the table: as the object comes
+in from beyond $C$ towards $C$, the image moves out from near $F$ towards $C$, and the two meet at $C$, where
+$m^2=1$ and their speeds are equal.
+\end{exbox}
+
+\begin{exbox}{The image of a rod along the axis}\label{ex:refl-rod}
+A thin rod \SI{10}{cm} long lies along the axis of a concave mirror of focal length \SI{20}{cm}, with its
+ends \SI{30}{cm} and \SI{40}{cm} from the mirror. Find the length of its image, exactly and with the
+longitudinal magnification.
+
+\emph{Reasoning.} Exactly: the end at $u=-30$ has $1/v=-1/20+1/30=-1/60$, $v=\SI{-60}{cm}$; the end at
+$u=-40$ has $1/v=-1/20+1/40=-1/40$, $v=\SI{-40}{cm}$. The image runs from $-60$ to $-40$: it is
+\SI{20}{cm} long, and reversed end for end (the near end of the rod gives the far end of the image). With
+$m$ at the midpoint, $u=-35$: $v=-46.7$, $m=-1.33$, $m^2=1.78$, giving \SI{17.8}{cm}. The estimate is
+11~per cent low because $m$ changes a lot along this rod; $\Delta v\approx-m^2\Delta u$ is reliable only
+for objects short compared with their distance from $F$.
+\end{exbox}
+
+\section{Where the Mirror Model Stops Working}\label{sec:refl-limits}
+
+Every result about curved mirrors in this chapter was derived for paraxial rays. Real mirrors
+depart from it in several ways, and knowing them is what lets an optician design around them.
+
+\paragraph{Spherical aberration.} Rays far from the axis cross it closer to the mirror than $F$, by about
+$h^2/4R$ (Example~\ref{ex:refl-paraxial}). A wide parallel beam therefore does not come to a point but to a
+blurred patch, with a bright curved envelope called a caustic, the bright curve seen on the surface of
+coffee in a cup lit from the side (Figure~\ref{fig:refl-aberration}a). This is \emph{spherical aberration}.
+It is reduced by keeping the aperture small compared with $R$, at the cost of collecting less light.
+
+\paragraph{The paraboloid.} A mirror shaped as a paraboloid of revolution, the surface made by spinning a
+parabola about its axis, sends every ray parallel to its axis exactly through its focus, at any height
+(Figure~\ref{fig:refl-aberration}b; Challenge~\ref{chal:refl-parabola} proves it). Near its vertex a
+paraboloid and a sphere of radius $R=2f$ agree to second order in $h$, which is why the paraxial theory is
+the same for both. Large telescope mirrors, satellite dishes and searchlight reflectors are paraboloids.
+They are perfect only for light parallel to the axis: for a star off the axis, a paraboloid blurs the
+image into a comet shape (\emph{coma}), so the field of a paraboloidal telescope is small.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_aberration}
+\figcaption{fig:refl-aberration}{(a) A spherical mirror with a wide aperture: rays parallel to the axis,
+reflected exactly, cross it at different points, and the farther from the axis the closer to the mirror.
+Only rays near the axis pass through $F$, at $R/2$; the envelope of the rays is a caustic. (b) A
+paraboloidal mirror of the same focal length sends every parallel ray through $F$. The apertures are
+exaggerated to show the effect.}
+\end{figure}
+
+\paragraph{Other limits.} Even a perfect mirror forms a sharp image only of points near the axis; off-axis
+points suffer further aberrations (astigmatism and coma) whose theory is beyond this book. A real mirror
+reflects 90 to 95~per cent of the light, not all of it. An ordinary looking-glass is silvered
+on the back, so light is also reflected weakly (about 4~per cent) from the front glass surface, which
+gives a faint second image, and refraction in the glass displaces the main image slightly
+(\chref{ch:refraction}). Finally, the mirror's finite size means that light spreads by diffraction, so no
+image point can be smaller than about $\lambda|f|/a$ for a mirror of aperture $a$ (\chref{ch:diffraction});
+this sets the ultimate sharpness of a telescope.
+
+\begin{remarkbox}{Curved mirrors at work}
+\emph{Convex mirrors} give a wide field of view in a small image: wing mirrors of cars, mirrors at blind
+bends and in shops. \emph{Concave mirrors} inside their focal length give enlarged upright images: shaving
+and make-up mirrors, and the dentist's mirror. With a lamp at the focus, a concave (ideally paraboloidal)
+mirror sends out a parallel beam: torches, car headlights and searchlights, which is the principle of
+reversibility at work. Run the other way, a concave mirror concentrates parallel sunlight onto its focus:
+solar cookers, solar furnaces such as the one at Odeillo in France, and solar power towers. Astronomical
+telescopes have used concave mirrors since Newton built one in 1668, because a mirror reflects every colour
+alike and can be supported from behind; \chref{ch:instruments} explains the reflecting telescope.
+\end{remarkbox}
+
+\begin{exbox}{A solar concentrator}\label{ex:refl-solar}
+A concave mirror of aperture \SI{1.0}{m} and focal length \SI{0.50}{m} faces the Sun. Find the diameter of the
+Sun's image, and estimate by what factor the mirror concentrates the sunlight. (The Sun subtends
+$0.0093$~rad.)
+
+\emph{Reasoning.} Rays from the two opposite edges of the Sun arrive as two parallel beams $0.0093$~rad apart.
+Each focuses at a point of the focal plane, where the ray through $C$ meets it, so the two points are
+$|f|\times0.0093=\SI{4.7}{mm}$ apart: the Sun's image is a disc \SI{4.7}{mm} across. All the light that falls on
+the \SI{1.0}{m} aperture lands on that disc, so the intensity is raised by the ratio of the areas,
+$(1000/4.7)^2\approx5\times10^4$. Aberrations and imperfect polishing reduce this in practice, but even a
+tenth of it melts metal. (No arrangement of mirrors, however large, can heat its focus above the temperature
+of the Sun's surface, about \SI{5800}{K}: that would make heat flow on its own from a cooler body to a hotter one,
+which the second law of thermodynamics forbids, \chref{ch:thermo}.)
+\end{exbox}
+
+\section{In the Laboratory: The Focal Length of a Concave Mirror}\label{sec:refl-lab}
+
+The \emph{$u$--$v$ method} measures the focal length of a concave mirror from pairs of object and image
+distances. It is listed among the experiments of all three examinations.
+
+\paragraph{Apparatus.} An optical bench (a horizontal rail with a centimetre scale) carries three uprights:
+one holds the mirror, one an \emph{object needle} and one an \emph{image needle}
+(Figure~\ref{fig:refl-uv-lab}). The needle tips are set close to the height of the pole,
+so that the needles and their images stay near the principal axis (paraxial rays); the figure draws the object
+tip a little above the axis, so that its inverted image can be seen below it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_uv_lab}
+\figcaption{fig:refl-uv-lab}{The $u$--$v$ method on an optical bench. The object needle $O$ is set beyond
+$F$; looking along the axis from well back, the observer sees its real, inverted image (blue) hanging
+upside down in the air, and slides the image needle $I$ until its tip touches the image's tip with no
+parallax. The bench scale gives $|u|$ and $|v|$. Here $u=\SI{-25}{cm}$ and $v=\SI{-16.7}{cm}$; the mirror's
+curvature is exaggerated.}
+\end{figure}
+
+\paragraph{Procedure.}
+\begin{enumerate}[nosep]
+\item Find a rough focal length first, by focusing the image of a distant window or tree on a screen: the
+image is then at about $F$.
+\item Place the object needle beyond $F$ (between $F$ and $2F$, or beyond $C$). Look into the mirror along
+the axis from a distance: an inverted real image of the needle is seen, apparently hanging in the air.
+\item Move the image needle until its tip and the tip of the image coincide \emph{without parallax}: as the
+eye moves sideways, the two tips stay together, instead of one moving relative to the other. Then the needle
+is exactly at the image.
+\item Read the positions of mirror, object needle and image needle on the scale, and so find $|u|$ and
+$|v|$. Repeat for five or six object positions.
+\item Correct each distance for the \emph{index error} (bench correction): the scale difference between two
+uprights is not exactly the distance between the needle tip and the pole. Measure it once by placing a rod
+of known length between them.
+\end{enumerate}
+
+\paragraph{What is plotted.} Either $v$ against $u$, where the line $v=u$ cuts the hyperbola at $(2f,2f)$;
+or, better, $1/v$ against $1/u$, a straight line of slope $-1$ whose two intercepts are both $1/f$. Reading
+$f$ from each pair as $1/f=1/u+1/v$ and averaging is the quickest check.
+
+\paragraph{Errors.} The main sources of error are residual parallax (judging when the tips coincide), the
+index error if it is not corrected, a mirror aperture that is not small (so that the paraxial formula is
+only approximate), and needles that are not at the height of the pole. Readings with the object near $F$
+are poor, because the image is then far away and very sensitive to the object's position.
+
+\begin{exbox}{Analysing a set of readings}\label{ex:refl-lab-data}
+A student records these distances (in cm) from the pole for a concave mirror:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$|u|$ & 15.0 & 20.0 & 25.0 & 30.0 & 40.0\\
+$|v|$ & 30.4 & 19.8 & 16.6 & 15.1 & 13.2\\\bottomrule
+\end{tabular}
+\end{center}
+Find the focal length.
+
+\emph{Reasoning.} Both $u$ and $v$ are negative (object and real image in front). For each pair,
+$1/f=1/u+1/v$: the first gives $1/f=-1/15.0-1/30.4=-0.0996$, so $f=\SI{-10.04}{cm}$; the others give
+$-9.95$, $-9.98$, $-10.04$ and $-9.92$~cm. The mean is $f=\SI{-9.99}{cm}$, so the focal length is
+\SI{10.0}{cm}, with a spread of about \SI{0.1}{cm} between readings. Plotted as $1/v$ against $1/u$
+(Figure~\ref{fig:refl-uv-graphs}b), the points lie on a line of slope $-1.02$, close to the $-1$ the formula
+predicts, and the intercepts give $f=\SI{-9.9}{cm}$ and $\SI{-10.1}{cm}$. The second pair is close to $u=v$,
+so that object was nearly at $C$, giving $R\approx\SI{20}{cm}$ directly.
+\end{exbox}
+
+\paragraph{A convex mirror.} A convex mirror forms only virtual images of real objects, so its focal length
+cannot be found this way directly. One method uses a convex lens (\chref{ch:refraction}) to make a real image
+$I$ of a needle on the axis. The convex mirror is placed between the lens and $I$ and moved until the light
+retraces its path, so that the needle and its final image coincide without parallax. The rays are then
+heading for the mirror's centre of curvature, rule (c) of the ray-diagram method, so $C$ is at $I$: the distance from the
+mirror to where $I$ was formed is $R$, and $f=R/2$.
+
+\section{Summary}\label{sec:summary-reflection}
+
+Light in a uniform medium travels in straight rays, and at a smooth surface it reflects with $r=i$; a plane
+mirror then gives a perfect virtual image, and a spherical mirror, for rays near its axis, obeys
+$1/v+1/u=1/f$ with $f=R/2$. \chref{ch:refraction} keeps the rays, the ray diagrams and the sign convention,
+and adds the second law of ray optics: what happens when light crosses into a new medium.
+
+\begin{itemize}
+\item A ray is the direction of energy flow, perpendicular to the wavefronts. Ray optics is the limit of
+wave optics for $\lambda\ll a$; its error is of order $\lambda/a$. Light paths are reversible.
+\item Straight-line propagation explains umbra and penumbra and the pinhole camera, $h'/h=s'/s$
+(inverted image).
+\item Laws of reflection: incident ray, reflected ray and normal coplanar; $r=i$. In vectors,
+$\uhat{d}'=\uhat{d}-2(\uhat{d}\cdot\uhat{n})\uhat{n}$. They follow from the path of least time (Fermat).
+Diffuse reflection is the same law on a rough surface.
+\item Plane mirror: virtual image as far behind as the object is in front, same size, upright, reversed
+front to back. Image velocity: normal component $v_{i,x}=2v_{m,x}-v_{o,x}$, components along the mirror
+unchanged.
+\item Turning the mirror by $\theta$ turns the reflected ray by $2\theta$ (optical lever).
+\item Two mirrors at $\theta$, $N=360^\circ/\theta$: $N-1$ images for even $N$; for odd $N$, $N-1$ on the
+bisector and $N$ otherwise.
+\item A full-length view needs a mirror half the person's height, at any distance.
+\item Spherical mirror: normal along the radius; for paraxial rays $f=R/2$. Rays at height $h$ focus
+closer by about $h^2/4R$ (spherical aberration); a paraboloid has none for axial rays.
+\item Ray diagrams: parallel $\to$ through $F$; through $F$ $\to$ parallel; through $C$ $\to$ back on
+itself; to $P$ $\to$ equal angle. Table~\ref{tab:refl-images} lists the images.
+\item Cartesian convention: origin at $P$, incident light along $+x$; $u<0$ for real objects; $f<0$
+concave, $f>0$ convex; $v<0$ real, $v>0$ virtual (for a mirror).
+\item $\dfrac1v+\dfrac1u=\dfrac1f$, $m=-\dfrac vu=\dfrac{f}{f-u}$. The $u$--$v$ graph is a hyperbola through
+$(2f,2f)$; the $1/u$--$1/v$ graph is a line of slope $-1$ with intercepts $1/f$.
+\item Moving object: $dv/dt=-m^2\,du/dt$; axial length is multiplied by $m^2$ (for short objects).
+\item The $u$--$v$ method on an optical bench, with parallax removal and index correction, measures $f$.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-reflection}
+
+Nine types follow. For any curved mirror, write the signs down before any arithmetic, and check the
+answer against Table~\ref{tab:refl-images}.
+
+\archq{Turning a mirror}
+{A mirror is rotated while the incident ray stays fixed; ``through what angle does the reflected ray
+turn?''}
+{The normal turns with the mirror, and the reflected ray turns through twice the mirror's angle.}
+{Answering with the mirror's angle, or doubling twice by also doubling the change in the angle of
+incidence.}
+{A ray falls on a plane mirror. Keeping the ray fixed, the mirror is turned through $10^\circ$ about an
+axis in its surface perpendicular to the plane of incidence. The reflected ray turns through:}
+{$10^\circ$}{$5^\circ$}{$20^\circ$}{$40^\circ$\archans{C}{The reflected direction is $2\psi-\beta$, so
+turning the normal by $10^\circ$ turns the ray by $20^\circ$. Option (A) is the mirror's own rotation;
+(B) halves instead of doubling; (D) doubles twice.}}
+
+\archq{Images in inclined mirrors}
+{Two plane mirrors at an angle and a question about the number of images.}
+{Compute $N=360^\circ/\theta$. If $N$ is even: $N-1$ images. If odd: $N-1$ on the bisector, $N$
+otherwise.}
+{Using $N$ when $N$ is even, or forgetting to ask whether the object is on the bisector when $N$ is odd.}
+{Two plane mirrors are inclined at $45^\circ$. A small object is placed between them, closer to one mirror
+than the other. The number of images formed is:}
+{$7$}{$8$}{$9$}{$6$\archans{A}{$N=360/45=8$ is even, so there are $N-1=7$ images wherever the object is.
+Option (B) counts the object as an image; (C) adds one more; (D) is the answer for $60^\circ$ less one.}}
+
+\archq{Height of a full-length mirror}
+{``Least length of mirror to see the whole body'' or ``does the answer change with distance?''}
+{The reflection points are halfway between the eye and the top of the head and halfway between the eye
+and the feet: length $H/2$, independent of distance.}
+{Thinking a farther observer needs a smaller (or larger) mirror.}
+{A girl \SI{1.6}{m} tall stands \SI{2.0}{m} from a vertical wall. The shortest wall mirror in which she can
+see her whole height is:}
+{\SI{1.6}{m}}{\SI{0.4}{m}}{\SI{0.8}{m}, but only at \SI{2.0}{m}; less if she stands farther away}{\SI{0.8}{m},
+at any distance\archans{D}{The mirror spans from half her eye height to halfway between her eyes and the
+top of her head: $H/2=\SI{0.8}{m}$, with no distance in the result. Option (A) is her full height; (B)
+divides by four; (C) wrongly makes the length depend on distance.}}
+
+\archq{Image velocity in a plane mirror}
+{A plane mirror or an object moves; ``velocity of the image''.}
+{Along the normal $v_i=2v_m-v_o$; along the mirror, the image moves with the object.}
+{Giving the image the mirror's velocity, or forgetting the factor $2$.}
+{A plane mirror moves at \SI{5}{cm/s} directly away from a fixed object. Relative to the ground, the
+image moves:}
+{at \SI{5}{cm/s}, away from the object}{at \SI{10}{cm/s}, away from the object}{at \SI{10}{cm/s},
+towards the object}{not at all\archans{B}{With $v_o=0$, $v_i=2v_m$: \SI{10}{cm/s} in the mirror's direction
+of motion, away from the object. Option (A) forgets the factor $2$; (C) reverses the direction; (D) treats
+the image as fixed to the object.}}
+
+\archq{Mirror formula, concave}
+{A focal length and an object distance; ``find the image''.}
+{Put in signs ($u<0$; concave $f<0$), use $1/v=1/f-1/u$ and $m=-v/u$, then read the signs.}
+{Using a positive $f$ for a concave mirror, or adding the reciprocals instead of subtracting.}
+{An object stands \SI{20}{cm} in front of a concave mirror of focal length \SI{15}{cm}. The image is:}
+{\SI{60}{cm} in front, real, inverted, three times the size}{\SI{60}{cm} behind, virtual, erect, three times the
+size}{\SI{8.6}{cm} in front, real, inverted, diminished}{\SI{60}{cm} in front, real, erect, three times the
+size\archans{A}{$1/v=-1/15+1/20=-1/60$, so $v=\SI{-60}{cm}$, in front (real), and $m=-(-60)/(-20)=-3$: inverted,
+tripled. Option (B) subtracts the reciprocals the wrong way round, $1/v=1/u-1/f=+1/60$; (C) adds them,
+$1/15+1/20=1/8.6$; (D) loses the sign of $m$.}}
+
+\archq{Convex mirror}
+{A convex mirror and an object anywhere in front.}
+{$f>0$. The image is always virtual ($v>0$), erect and diminished, between $P$ and $F$.}
+{Treating $u=f$ as giving an image at infinity, which is true only for a concave mirror.}
+{An object is placed \SI{20}{cm} in front of a convex mirror of focal length \SI{20}{cm}. Its image is:}
+{at infinity}{\SI{10}{cm} in front, real}{\SI{10}{cm} behind, erect, half the size}{\SI{20}{cm} behind,
+same size\archans{C}{$1/v=1/20+1/20=1/10$, $v=\SI{+10}{cm}$ (behind, virtual), $m=-10/(-20)=+\tfrac12$.
+Option (A) uses the concave rule for an object at $F$; (B) loses the sign of $v$; (D) is a plane mirror's
+image.}}
+
+\archq{Speed of an image along the axis}
+{An object moves along the axis; ``how fast does the image move?''}
+{$dv/dt=-m^2\,du/dt$. Find $m$ at the instant from $u$ and $f$.}
+{Assuming the image moves at the object's speed, or using $m$ instead of $m^2$.}
+{An object moves towards a concave mirror of focal length \SI{10}{cm} at \SI{3}{cm/s}. When it is
+\SI{20}{cm} from the mirror, its image is moving:}
+{at \SI{3}{cm/s} towards the mirror}{at \SI{12}{cm/s} away from the mirror}{at \SI{0.75}{cm/s} away from the
+mirror}{at \SI{3}{cm/s} away from the mirror\archans{D}{At $u=2f$ the image is at $v=2f$ and $m=-1$, so
+$dv/dt=-(1)(+3)=\SI{-3}{cm/s}$: in $-x$, away from the mirror. Option (A) has the right speed but the wrong
+direction; (B) uses $m^2=4$ (as if $|m|=2$); (C) uses $m^2=\tfrac14$.}}
+
+\archq{Part of the mirror covered}
+{Part of a mirror (or lens) is blackened; ``what happens to the image?''}
+{Every point of the object sends rays to every part of the mirror; the remaining part still forms the whole
+image, with less light.}
+{Thinking each part of the mirror forms its own part of the image.}
+{The lower half of a concave mirror's reflecting surface is covered with black paper. The image of an
+object beyond $C$:}
+{loses its lower half}{is complete but less bright}{moves to a new position}{disappears\archans{B}{Rays from every object point still reach the uncovered half and still meet at the same image
+point, so the image is whole, in the same place, with about half the light. (A) wrongly ties parts of the
+image to parts of the mirror; (C) and (D) would need the focal length to change.}}
+
+\archq{Reading the reciprocal graph}
+{A plot of $1/v$ against $1/u$ and a question about $f$.}
+{The line $1/v=1/f-1/u$ cuts each axis at $1/f$.}
+{Taking the intercept itself as $f$, or confusing $f$ with $R$.}
+{For a concave mirror, the graph of $1/v$ against $1/u$ is a straight line that cuts the $1/v$ axis at
+\SI{-0.05}{cm^{-1}}. The focal length of the mirror is:}
+{\SI{20}{cm}}{\SI{5}{cm}}{\SI{0.05}{cm}}{\SI{10}{cm}\archans{A}{The intercept is $1/f=\SI{-0.05}{cm^{-1}}$, so
+$f=\SI{-20}{cm}$, a focal length of \SI{20}{cm}. Option (C) reads the intercept as $f$; (B) multiplies by
+$100$ instead of inverting; (D) halves, confusing $f$ with $R$.}}
+
+\section{Practice Problems}\label{sec:practice-reflection}
+
+The problems follow the order of the chapter and grow harder towards the end. Use the Cartesian sign
+convention for every curved mirror.
+
+\begin{enumerate}[itemsep=3pt]
+\item A pinhole camera \SI{20}{cm} long photographs a tree \SI{9.0}{m} tall from \SI{30}{m} away. How tall is the
+image, and which way up?
+\item The Moon (diameter \SI{3.47e6}{m}) blocks the Sun (diameter \SI{1.39e9}{m}, distance \SI{1.50e11}{m}).
+How long is the cone of the Moon's umbra? The distance from the Moon to the nearest point of the Earth's surface varies
+between about \SI{3.5e8}{m} and \SI{4.0e8}{m}. What does this imply for solar eclipses?
+\item A ray travelling along $\tfrac{1}{\sqrt3}(\ihat+\jhat-\khat)$ strikes a mirror in the $xy$-plane. Find
+the reflected direction and the angle of incidence.
+\item\label{pp:refl-right-angle} Two plane mirrors are at right angles. Show that a ray in the plane perpendicular to both, which
+reflects once from each, leaves parallel to its original direction but reversed.
+\item A ray strikes a plane mirror at an angle of incidence of $30^\circ$. The mirror is turned through
+$5^\circ$ so that the angle of incidence increases. Find the new angle between the incident and reflected
+rays, and the angle through which the reflected ray has turned.
+\item A plane mirror is moved \SI{4.0}{cm} directly away from a fixed object. How far does the image move?
+\item An object moves at \SI{2.0}{m/s} in front of a fixed plane mirror, in a direction making $60^\circ$ with
+the plane of the mirror. Find the velocity of the image relative to the object.
+\item Two mirrors are inclined at $40^\circ$. How many images are seen of an object (a) on the bisector,
+(b) off it?
+\item\label{pp:refl-odd} Two mirrors meet at $120^\circ$. By following the two chains of reflections
+(Figure~\ref{fig:refl-inclined} shows how), find the number of images of an object at angular position
+(a) $30^\circ$, (b) $60^\circ$ from one mirror. Check against the rule for odd $360^\circ/\theta$.
+\item A child \SI{1.20}{m} tall, with eyes \SI{1.10}{m} above the floor, stands in front of a wall mirror. Find
+the least length of mirror and the height of its lower edge for the child to see the whole body.
+\item An object is \SI{15}{cm} in front of a concave mirror of focal length \SI{10}{cm}. Find the position and
+magnification of the image, and describe it.
+\item An object is \SI{30}{cm} in front of a convex mirror of radius of curvature \SI{40}{cm}. Find the image.
+\item A concave mirror throws an image of a candle flame, magnified five times, onto a screen \SI{2.4}{m}
+from the mirror. Find the focal length and the position of the candle.
+\item\label{pp:refl-convex-proof} Draw the ray diagram of a convex mirror forming an image of an object
+$AB$, and derive $1/v+1/u=1/f$ and $m=-v/u$ from it, using the Cartesian convention throughout.
+\item An object approaches a convex mirror of focal length \SI{20}{cm} along its axis at \SI{3.0}{cm/s}. How
+fast does the image move when the object is \SI{20}{cm} from the mirror, and in which direction?
+\item A short rod lies along the axis of a concave mirror of focal length \SI{10}{cm}, between \SI{20}{cm}
+and \SI{30}{cm} from the mirror. Find the length and position of its image.
+\item An object \SI{4.0}{cm} in front of a concave mirror forms a virtual image three times its size. Find
+the focal length.
+\item A concave mirror has $R=\SI{60}{cm}$. A ray parallel to the axis at height \SI{6.0}{cm} strikes it.
+Find exactly where it crosses the axis, and compare with the estimate $h^2/4R$ for its distance from $F$.
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item $h'=9.0\times0.20/30=\SI{0.060}{m}$, that is, \SI{6.0}{cm}, inverted.
+\item By similar triangles the umbra's length is $L=d_{\text{Moon}}\,s/(D_{\text{Sun}}-d_{\text{Moon}})=
+(3.47\times10^{6})(1.50\times10^{11})/(1.386\times10^{9})=\SI{3.75e8}{m}$. The umbra just reaches the Earth when the Moon
+is near its closest, giving a short total eclipse over a narrow strip, and falls short when the Moon is
+farther, giving an annular eclipse.
+\item The normal is $\khat$: the $z$ component reverses, giving $\tfrac{1}{\sqrt3}(\ihat+\jhat+\khat)$.
+$\cos i=|\uhat{d}\cdot\khat|=1/\sqrt3$, so $i=54.7^\circ$.
+\item Each mirror reverses the component along its normal; the two normals are perpendicular and both lie
+in the plane of the ray, so both components of the direction are reversed: $\uhat{d}'=-\uhat{d}$.
+\item The new angle of incidence is $35^\circ$, so the angle between the rays is $70^\circ$ (it was $60^\circ$);
+the reflected ray has turned through $10^\circ$.
+\item \SI{8.0}{cm} (twice the mirror's displacement), in the same direction.
+\item Normal component of the object's velocity $2.0\sin60^\circ=\SI{1.73}{m/s}$; the image's is reversed.
+Relative velocity $2\times1.73=\SI{3.5}{m/s}$, along the normal (the components along the mirror cancel).
+\item $N=9$, odd: (a) $8$, (b) $9$.
+\item With mirror~1 at $0^\circ$ and mirror~2 at $120^\circ$: (a) object at $30^\circ$: images at $-30^\circ$,
+$-90^\circ$ (from $-30^\circ$ in mirror~2) and $210^\circ$; three images. The first chain's two images,
+$-30^\circ$ and $-90^\circ$, lie either side of $-60^\circ$, the plane of mirror~2 extended behind the hinge.
+(b) Object at $60^\circ$ (the bisector): mirror~1 gives $-60^\circ$, which lies on the plane of mirror~2, so
+mirror~2 returns it unchanged (the two images of (a) have merged); mirror~2 gives $180^\circ$, on the plane of
+mirror~1, which likewise returns it unchanged. Two images. $N=3$ is odd, giving
+$N=3$ off the bisector and $N-1=2$ on it, as found.
+\item Length $\SI{0.60}{m}$; lower edge at \SI{0.55}{m}.
+\item $u=-15$, $f=-10$: $1/v=-1/10+1/15=-1/30$, $v=\SI{-30}{cm}$; $m=-2$: real, inverted, twice the size,
+\SI{30}{cm} in front.
+\item $f=\SI{+20}{cm}$: $1/v=1/20+1/30=1/12$, $v=\SI{+12}{cm}$ (behind, virtual); $m=+0.40$, erect, diminished.
+\item The image is real: $v=\SI{-2.4}{m}$, $m=-5$, so $u=v/5=\SI{-0.48}{m}$ (the candle is \SI{48}{cm} in front);
+$1/f=1/v+1/u=-0.417-2.083=-2.5$, so $f=\SI{-0.40}{m}$, a focal length of \SI{40}{cm}.
+\item Ray $BM$ parallel to the axis reflects as if from $F$ (behind); ray $BP$ reflects at equal angle; the
+backward extensions meet at $B'$ behind the mirror. Triangles at $P$: $A'B'/AB=PA'/PA$ with $PA=-u$,
+$PA'=v$, and $h'=A'B'>0$, so $m=h'/h=v/(-u)=-v/u$. Triangles at $F$ ($A'B'F$ and $MDF$, with $D$ at $P$):
+$A'B'/AB=FA'/FP=(f-v)/f$. Equating, $-v/u=(f-v)/f=1-v/f$; divide by $v$: $1/v+1/u=1/f$.
+\item $v=\SI{+10}{cm}$, $m=+0.5$; $du/dt=+3.0$, so $dv/dt=-(0.25)(3.0)=\SI{-0.75}{cm/s}$: the image moves
+towards the mirror (from behind it) at \SI{0.75}{cm/s}.
+\item $u=-20\to v=-20$; $u=-30\to v=-15$. Image from \SI{15}{cm} to \SI{20}{cm} in front, \SI{5.0}{cm} long,
+reversed end for end.
+\item $m=+3$, $u=-4.0$, so $v=-mu=\SI{+12}{cm}$; $1/f=1/12-1/4=-1/6$, $f=\SI{-6.0}{cm}$: focal length
+\SI{6.0}{cm}.
+\item $\sin\theta=0.10$, $PF=60-30/\cos\theta=\SI{29.85}{cm}$, so the ray crosses \SI{0.15}{cm} closer to the
+mirror than $F$; the estimate $36/240=\SI{0.15}{cm}$ agrees.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-reflection}
+
+Each of these goes a step beyond the examples of the chapter.
+
+\begin{challengebox}{Deviation by two mirrors}\label{chal:refl-two-mirrors}
+Two plane mirrors meet at an angle $\theta$. A ray in the plane perpendicular to both reflects once from each.
+Show that its total deviation (the angle through which its direction turns) is $360^\circ-2\theta$, whatever the
+angle of incidence. What does this give for $\theta=90^\circ$, and why is the result useful?
+\challengeans{Measure directions as angles in the plane. Reflection in a mirror lying along the direction $\psi$
+sends a direction $\phi$ to $2\psi-\phi$ (the component along the mirror is kept and the normal component
+reversed; this is the angle form of the vector law). With the first mirror along $\psi_1$ and the second along
+$\psi_2=\psi_1+\theta$, the ray's direction goes $\phi\to2\psi_1-\phi\to2\psi_2-(2\psi_1-\phi)=\phi+2\theta$.
+So two reflections turn the direction through $2\theta$ in one sense, which is the same as $360^\circ-2\theta$ in the
+other, and the angle of incidence has dropped out. For $\theta=90^\circ$ the deviation is $180^\circ$: the ray
+returns parallel to itself (Practice Problem~\ref{pp:refl-right-angle}), the two-dimensional version of the corner reflector of
+Example~\ref{ex:refl-corner}. A pair of mirrors at a fixed angle therefore turns a beam by a fixed angle even if the
+pair wobbles, which is why surveyors' optical squares and the pentaprism of a camera use fixed mirror pairs
+rather than a single mirror, whose rotation would double into the beam.}
+\end{challengebox}
+
+\begin{challengebox}{A concave mirror and a plane mirror}\label{chal:refl-two-images}
+A concave mirror of focal length \SI{20}{cm} and a plane mirror face each other, \SI{45}{cm} apart, on a common
+axis. Where between them must a small object be placed so that the image formed by the concave mirror alone and
+the image formed by the plane mirror alone coincide?
+\challengeans{Let the object be a distance $x$ (in cm) from the concave mirror, so $45-x$ from the plane mirror. The
+plane mirror's image is $45-x$ behind the plane mirror, so $45+(45-x)=90-x$ from the concave mirror, on the
+plane mirror's side. The concave mirror's image must be real and at that same place. With its pole as origin,
+$u=-x$ and $v=-(90-x)$, $f=-20$:
+\[
+-\frac{1}{90-x}-\frac1x=-\frac1{20}\quad\Longrightarrow\quad20x+20(90-x)=x(90-x)\quad\Longrightarrow\quad x^2-90x+1800=0,
+\]
+so $x=30$ or $x=60$. Only $x=\SI{30}{cm}$ lies between the mirrors. Check: $u=-30$ gives $v=-60$, and the plane
+mirror's image of an object \SI{15}{cm} in front of it is \SI{15}{cm} behind it, which is $45+15=\SI{60}{cm}$ from the
+concave mirror. The coincidence can be seen by removing parallax between the two images, which is a way of
+measuring a focal length.}
+\end{challengebox}
+
+\begin{challengebox}{An object moving off the axis}\label{chal:refl-oblique}
+A small object at height \SI{2.0}{cm} above the axis, \SI{30}{cm} in front of a concave mirror of focal length
+\SI{20}{cm}, moves with velocity components \SI{4.0}{cm/s} towards the mirror and \SI{3.0}{cm/s} upwards. Find the
+velocity of its image.
+\challengeans{With $f=-20$, $u=-30$, $h=+2.0$: $m=f/(f-u)=-20/10=-2$, $v=-mu=\SI{-60}{cm}$, $h'=mh=\SI{-4.0}{cm}$.
+Along the axis, $du/dt=+4.0$ and $dv/dt=-m^2\,du/dt=\SI{-16}{cm/s}$. Across the axis, $h'=mh$ with both $m$ and $h$
+changing: $dh'/dt=m\,dh/dt+h\,dm/dt$. From $m=f/(f-u)$, $dm/du=f/(f-u)^2=m^2/f$, so
+$dm/dt=(m^2/f)\,du/dt=(4/{-20})(4.0)=\SI{-0.80}{s^{-1}}$. Then
+\[
+\frac{dh'}{dt}=(-2)(3.0)+(2.0)(-0.80)=\SI{-7.6}{cm/s}.
+\]
+The image moves with $(-16\ihat-7.6\jhat)$~\si{cm/s}, a speed of \SI{17.7}{cm/s}, away from the mirror and downwards.
+The second term, \SI{-1.6}{cm/s}, is easy to miss: even an object moving straight along a line parallel to the
+axis has an image that moves across it, because the magnification changes. (A numerical check, moving the object
+by a small step and recomputing the image, gives the same components.)}
+\end{challengebox}
+
+\begin{challengebox}{Why a paraboloid focuses perfectly}\label{chal:refl-parabola}
+A parabola is the set of points equidistant from a point $F$ (the focus) and a line (the directrix). Using this
+property and the principle of least time, show that every ray parallel to the axis of a paraboloidal mirror
+passes through $F$ after reflection. Then show that near its vertex the parabola $x=-y^2/4f$ (vertex at the
+origin, focus at $(-f,0)$, $f>0$ here a length) coincides with a circle of radius $2f$ to order $y^2$.
+\challengeans{Let the mirror open towards the incoming light, with the directrix a line perpendicular to the axis,
+behind the mirror, at distance $f$ behind the vertex, and the focus $F$ at distance $f$ in front of it. Consider a
+plane wavefront $W$ approaching along the axis, perpendicular to it, and any ray of the incoming beam: it travels
+parallel to the axis from $W$ to a point $M$ on the mirror, then to $F$. If the ray went straight on instead of
+reflecting, it would reach the directrix after a further distance $MD$, and by the defining property $MD=MF$.
+So the path length from $W$ to $M$ to $F$ equals the distance from $W$ to the directrix, which is the same for
+every ray. All rays from the plane wavefront reach $F$ after the same time, and each path, being stationary in
+length (the reflection at $M$ obeys $r=i$, because the tangent to a parabola bisects the angle between $MF$ and
+the line from $M$ perpendicular to the directrix), is a real ray. Hence every axial ray passes through $F$: the focus
+is perfect.
+
+Near the vertex, a circle of radius $\rho$ through the origin with its centre at $(-\rho,0)$ is
+$x=-\rho+\sqrt{\rho^2-y^2}=-\rho+\rho(1-y^2/2\rho^2-\dots)=-y^2/2\rho-\dots$ (the binomial approximation,
+Section~\ref{sec:approx}). This matches $x=-y^2/4f$ when $\rho=2f$: the paraboloid and the sphere of radius
+$R=2f$ agree to order $y^2$ and differ only at order $y^4$, which is why the paraxial mirror formula is the same
+for both and why spherical aberration grows as $h^2$ in the focal shift.}
+\end{challengebox}

@@ -1,0 +1,1710 @@
+\partdivider{D}{Semiconductor Electronics}{The electrons of a crystal can only take energies inside bands, and a trace of impurity together with a junction between two kinds of doping turns that one fact into the diode, the LED, the solar cell and the logic of every computer.}{\chref{ch:semiconductors} Semiconductor Electronics}
+
+\ncertchapter{8}{Semiconductor Electronics}\chlabel{ch:semiconductors}
+
+A phone holds more than ten billion switches, each a few tens of nanometres across, and every one of
+them is made of silicon, the second most common element in the Earth's crust after oxygen. Pure
+silicon is a poor conductor: in \chref{ch:current} its resistivity, about \SI{2e3}{\ohm.m}, sat a hundred
+billion times above copper's. Add one phosphorus atom for every million silicon atoms and the
+resistivity falls more than a millionfold. Heat pure silicon by ten kelvin and its conductivity
+roughly doubles, while a copper wire heated by the same amount conducts slightly \emph{worse}. Put a
+phosphorus-doped piece against a boron-doped piece and the pair conducts freely one way and hardly
+at all the other.
+
+Parts B and C of this volume went inside the nucleus; this last part comes back out to the electrons, now
+those of a whole crystal. None of these facts can be explained by the free-electron model of
+\chref{ch:current}, in which the number of carriers is fixed by the number of atoms. They need the quantum
+ideas of Part~A: that electrons in
+an atom have discrete energy levels (\chref{ch:atoms}), and that light is absorbed and emitted in photons of
+energy $hf$ (\chref{ch:dualnature}). This chapter shows how the levels of single atoms spread into
+\emph{bands} when atoms join into a crystal, and how the gap between two bands decides whether the
+crystal is a metal, an insulator or a semiconductor. It then follows the carriers of a semiconductor,
+electrons and holes, through doping and into the p--n junction, and from the junction to the devices
+built on it: the rectifier that turns the AC mains into DC, the Zener regulator, the LED, the photodiode
+and the solar cell. It ends with the logic gates from which digital circuits are assembled.
+
+\begin{motivbox}{What this chapter does}
+It builds semiconductor electronics from three earlier ideas: energy levels (\chref{ch:atoms}), the
+photon (\chref{ch:dualnature}), and current, resistivity and circuits (\chsref{ch:current}{ch:circuits}).
+The rectifier uses the rms values of \chref{ch:ac} and the capacitor of \chref{ch:capacitance}; the
+junction's field follows from Gauss's law (\chref{ch:gauss}); the temperature dependence uses the
+Boltzmann factor of \chref{ch:kinetic}. The band picture is argued qualitatively but honestly: the full
+theory needs quantum mechanics beyond this book, and the places where a result is quoted rather than
+derived are marked as they arise.
+\end{motivbox}
+
+\scopebox{Semiconductor electronics is in the JEE Main and NEET syllabi (semiconductors, the junction
+diode and its characteristics, the rectifier, the LED, photodiode, solar cell and Zener diode, the Zener
+regulator, and the logic gates OR, AND, NOT, NAND and NOR), and the diode and Zener characteristics are
+listed among the experiments. Energy bands are not named in the syllabi, but the NCERT textbook teaches
+them as the basis of everything else, and so does this chapter. It is not in the JEE Advanced syllabus. The transistor has been removed
+from the NCERT textbook and from these syllabi; it appears here only in a remark.}
+
+\section{From Valves to Chips}\label{sec:semi-why}
+
+Electronics began with the vacuum tube, or \emph{valve}. A heated metal filament boils electrons off
+its surface (thermionic emission, met in \chref{ch:dualnature}), and a positive plate in the same
+evacuated bulb collects them. Electrons can cross only from the hot filament to the cold plate, never
+back, so the tube passes current one way only: it is a \emph{diode}, the first rectifier (John Ambrose
+Fleming, 1904). A wire grid placed between filament and plate controls the electron stream with a small
+voltage, so a weak signal on the grid becomes a strong one at the plate: the \emph{triode} (Lee de
+Forest, 1906) was the first amplifier, and it made radio, long-distance telephony and the first
+electronic computers possible.
+
+Valves had three faults that no engineering could cure. The filament had to be kept glowing hot, so a
+valve used watts of power just to be ready. Filaments burnt out, so a machine with thousands of valves
+was always partly broken. And a valve was the size of a thumb. The first general-purpose electronic
+computer, ENIAC (1945), used about \num{18000} valves, filled a large room and drew about
+\SI{150}{kW}.
+
+The cure was to move the electrons through a solid instead of a vacuum. In a suitable crystal, electrons
+can be made available without heating anything to incandescence, their number and kind can be set by
+adding impurities, and the whole device can be made almost as small as one likes. The point-contact
+transistor (John Bardeen and Walter Brattain, working in William Shockley's group, 1947) replaced the triode; the integrated circuit (Kilby and
+Noyce, 1958--1959) put many transistors, diodes and resistors on one chip of silicon. To understand why
+silicon can do this, we have to start with what happens to an atom's electrons when atoms crowd
+together into a crystal.
+
+\section{Energy Bands: Metals, Insulators and Semiconductors}\label{sec:bands}
+
+\subsection{Three classes by resistivity}
+Table~\ref{tab:cur-resistivity} of \chref{ch:current} sorted materials by resistivity, and three classes
+stood out:
+\begin{itemize}
+\item \textbf{metals}, with resistivities of about $10^{-8}$ to $10^{-6}\,\si{\ohm.m}$, rising slowly as they
+are heated;
+\item \textbf{insulators}, with resistivities of $10^{10}$ to beyond $10^{16}\,\si{\ohm.m}$;
+\item \textbf{semiconductors} in between, about $10^{-5}$ to $10^{6}\,\si{\ohm.m}$, whose resistivity
+\emph{falls} steeply on heating and can be changed enormously by tiny amounts of impurity.
+\end{itemize}
+The drift model of \chref{ch:current} wrote the resistivity as $\rho=m/(ne^2\tau)$, with $n$ the density of
+free carriers and $\tau$ the mean time between collisions. The enormous spread between the classes is a
+spread in $n$: about $10^{29}\,\si{m^{-3}}$ in copper, about $10^{16}\,\si{m^{-3}}$ in pure silicon at room
+temperature, and practically none in quartz. Classifying by resistivity says \emph{that} the classes
+differ. To say \emph{why} some materials have free electrons and others have none, we need to know which
+energies an electron in a solid can have.
+
+\subsection{From energy levels to energy bands}
+\paragraph{One atom.} An electron bound to a single atom can have only certain energies, the energy
+levels of \chref{ch:atoms}. In hydrogen they are $E_n=-\SI{13.6}{eV}/n^2$; in heavier atoms the pattern is
+more complicated, but it is still a ladder of separate levels with forbidden energies between them.
+
+\paragraph{Two atoms.} Bring two identical atoms close together. Figure~\ref{fig:semi-two-wells} shows the
+potential energy $U(x)$ of an electron along the line through the two ions: two wells, one round each
+ion. When the atoms are far apart (Figure~\ref{fig:semi-two-wells}a), the hill between the wells is high
+and wide, an electron stays in one well or the other, and each well has the same level: the pair has two
+states of exactly the same energy, one on each atom. When the atoms are close
+(Figure~\ref{fig:semi-two-wells}b), the hill between them is lower than the level, and an electron in that
+level is no longer the property of either atom: it is shared. Then the two states of equal energy are
+replaced by two shared states whose energies are slightly different, one a little below the original
+level and one a little above. This is the splitting that binds the hydrogen molecule: an electron shared
+between two protons in the lower state has less energy than one held by a single proton.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_two_wells}
+\figcaption{fig:semi-two-wells}{The potential energy of an electron near two ions (computed from two
+softened Coulomb wells). (a) Far apart, each well holds the same level, and an electron belongs to one
+atom. (b) Close together, the hill between the wells lies below the level; the electron is shared, and
+the one level of the separate atoms becomes two levels, slightly apart.}
+\end{figure}
+
+\paragraph{Many atoms.} The splitting is stated here rather than derived, because finding the shared
+states needs the Schr\"odinger equation of quantum mechanics, which is beyond this book. What we can do
+is follow its consequences. With $N$ atoms in a row, one level of the separate atoms becomes $N$ levels
+of the whole row. A simple model of a row of atoms, in which an electron can hop between neighbouring
+atoms, gives these levels explicitly, and they are plotted in Figure~\ref{fig:semi-levels-split} for
+$N=1$, $2$, $4$ and $8$. Two things are clear. The number of levels grows with $N$, one for each atom.
+But the spread of the levels does not grow: it is set by how strongly neighbouring atoms overlap, not by
+how many atoms there are. So the levels crowd closer together as $N$ rises. A grain of silicon a
+millimetre across has about $10^{20}$ atoms, so its levels are packed so closely within the spread that
+they form, for every practical purpose, a continuous range of allowed energies: an \emph{energy band}.
+Between two bands lies a range of energies with no states at all: a \emph{band gap}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_levels_split}
+\figcaption{fig:semi-levels-split}{From levels to bands, computed for a row of $N$ atoms with
+nearest-neighbour coupling. Each atomic level becomes $N$ levels, always within the same spread; for
+$N\sim10^{23}$ they merge into a band. The upper atomic level (outer electrons, whose orbits overlap
+their neighbours more) gives the wider band. Between the bands lies the gap.}
+\end{figure}
+
+Two refinements matter. First, the outer electrons of an atom, whose orbits are large, overlap their
+neighbours strongly and form wide bands; the inner electrons, held close to the nucleus, hardly overlap
+and their bands are so narrow that they stay essentially atomic levels. All of chemistry, and all of
+electronics, happens in the outer bands. Second, in a real crystal the bands that come from different
+atomic levels can widen until they overlap, or, as in silicon and diamond, rearrange into two bands
+separated by a gap. Where the gap ends up is a property of the crystal, measured rather than worked out
+in this chapter.
+
+\begin{defbox}{Energy band, band gap, valence and conduction bands}
+In a crystal the allowed energies of the electrons form \emph{energy bands}: ranges of energy densely
+filled with states, about one state per atom for each atomic level (two electrons each, one of each spin).
+Ranges of energy with no states are \emph{band gaps}. The highest band that is completely filled at
+absolute zero is the \emph{valence band}; the next band above it is the \emph{conduction band}. The width
+of the gap between the top of the valence band, $E_v$, and the bottom of the conduction band, $E_c$, is
+the \emph{band gap} $E_g=E_c-E_v$, measured in electronvolts.
+\end{defbox}
+
+\subsection{Why a full band carries no current}
+Electrons fill the available states from the lowest energy upwards. The rule that decides how many can go
+into each state is the Pauli exclusion principle: no two electrons in a system can be in the same quantum
+state. It is stated here without proof, because it is a basic principle of quantum mechanics, not a
+consequence of anything earlier in the book. With room for two electrons in each level (one of each
+spin), a band built from $N$ atoms holds $2N$ electrons for each atomic level it came from.
+
+Now suppose a band is completely full, and apply a field. To carry a current, the field must change the
+electrons' motion, and that means moving electrons into states of slightly different energy and momentum.
+In a full band every such state is already occupied, and the exclusion principle forbids a second
+electron in it. For every electron moving one way there is another moving the opposite way, and the field
+cannot change this. \emph{A completely full band carries no current}, and neither, obviously, does an
+empty one. Conduction needs a band that is partly filled: electrons with empty states just above them.
+
+\subsection{Metals, insulators and semiconductors}
+Figure~\ref{fig:semi-band-classes} shows the three possibilities.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_band_classes}
+\figcaption{fig:semi-band-classes}{The classes by their bands. (a) In a metal the highest occupied band is
+only partly filled (or two bands overlap), so empty states lie just above filled ones and a field can
+move electrons. (b) In an insulator the valence band is full, the conduction band empty, and the gap so
+wide that thermal energy almost never lifts an electron across. (c) In a semiconductor the gap is about
+\SI{1}{eV}; at room temperature a few electrons have crossed, leaving as many vacancies (holes) behind.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Metals.} In sodium each atom has one outer electron, so the outer band, which could hold two
+electrons per atom, is half full. In magnesium, with two outer electrons, the band would be full, but it
+overlaps the next band, so again there are empty states just above the filled ones. Either way, a field
+can move electrons into nearby empty states at once, and there is about one free electron per atom
+whatever the temperature. This is the fixed carrier density $n$ of the free-electron model in
+\chref{ch:current}.
+\item \textbf{Insulators.} In diamond the valence band is exactly full and the conduction band empty, with
+a gap of about \SI{5.5}{eV} between them. An electron can conduct only if something lifts it across the
+gap. Thermal energy is far too small: at room temperature $k_BT=\SI{0.026}{eV}$, and the chance that thermal
+agitation supplies \SI{5.5}{eV} to one electron, roughly the Boltzmann factor $e^{-E_g/2k_BT}$ discussed
+below, is about $10^{-46}$.
+\item \textbf{Semiconductors.} Silicon has the same crystal structure as diamond and the same full valence
+band, but its gap is only \SI{1.12}{eV}. At absolute zero it is an insulator. At room temperature a small
+but significant number of electrons gain enough thermal energy to cross into the conduction band, where
+they conduct; and each leaves an empty state behind in the valence band, which, as we shall see, conducts
+too.
+\end{itemize}
+
+\begin{keybox}{Classification by band gap}
+\begin{itemize}
+\item \textbf{Metal:} a partly filled band (or overlapping bands); about one free electron per atom at any
+temperature.
+\item \textbf{Semiconductor:} a full valence band and an empty conduction band at absolute zero, separated
+by a gap $E_g$ of less than about \SI{3}{eV}; carriers are created by heating, by light or by doping.
+\item \textbf{Insulator:} the same arrangement with $E_g$ more than about \SI{3}{eV}; practically no carriers.
+\end{itemize}
+The boundary at \SI{3}{eV} is a convention, not a law: the difference between a semiconductor and an
+insulator is one of degree.
+\end{keybox}
+
+Table~\ref{tab:semi-gaps} lists the band gaps of some materials. The last column is the longest wavelength
+of light that can lift an electron across the gap, $\lambda_g=hc/E_g$, using $hc=\SI{1240}{eV.nm}$ from
+\chref{ch:dualnature}. It will matter for LEDs, photodiodes and solar cells in
+Section~\ref{sec:special-diodes}.
+
+\begin{tablebox}{Band gaps near room temperature}
+\centering
+\begin{tabular}{@{}llll@{}}\toprule
+\textbf{Material} & \textbf{Class} & \textbf{$E_g$ (eV)} & \textbf{$\lambda_g=hc/E_g$ (nm)}\\\midrule
+indium antimonide (InSb) & semiconductor & $0.17$ & \num{7300} (infrared)\\
+germanium (Ge) & semiconductor & $0.67$ & \num{1850} (infrared)\\
+silicon (Si) & semiconductor & $1.12$ & \num{1110} (infrared)\\
+gallium arsenide (GaAs) & semiconductor & $1.42$ & $873$ (infrared)\\
+gallium arsenide phosphide (GaAsP) & semiconductor & about $1.9$ & about $650$ (red)\\
+gallium phosphide (GaP) & semiconductor & $2.26$ & $549$ (green)\\
+gallium nitride (GaN) & wide-gap semiconductor & $3.4$ & $365$ (ultraviolet)\\
+diamond (C) & insulator & $5.5$ & $225$ (ultraviolet)\\
+silicon dioxide (SiO$_2$) & insulator & about $9$ & about $140$\\\bottomrule
+\end{tabular}\label{tab:semi-gaps}
+\end{tablebox}
+
+\begin{trapbox}{An insulator is not short of electrons}
+Diamond has just as many electrons per atom as silicon, and far more than sodium has outer electrons.
+An insulator does not conduct because its valence band is \emph{full}, with no empty states close
+above for the electrons to move into, not because it lacks electrons. Equally, the band gap is not a place
+in the crystal: it is a range of energies that no electron in the crystal can have.
+\end{trapbox}
+
+\section{Intrinsic and Extrinsic Semiconductors}\label{sec:intrinsic-extrinsic}
+
+The band picture says that a semiconductor's carriers have to be made. This section asks how many there
+are in a pure crystal (an \emph{intrinsic} semiconductor), how that number changes with temperature, and
+how it can be controlled by adding impurities (an \emph{extrinsic} semiconductor). The second question
+explains the opposite temperature behaviour of metals and semiconductors; the third is the basis of every
+device in the rest of the chapter.
+
+\subsection{Electrons and holes}
+Silicon and germanium are in group 14 of the periodic table: each atom has four outer (valence)
+electrons. In the crystal each atom sits at the centre of a tetrahedron of four neighbours and shares one
+of its valence electrons with each, so every atom is surrounded by eight shared electrons, and every pair
+of neighbours is joined by a \emph{covalent bond} of two electrons. Figure~\ref{fig:semi-si-lattice} draws
+the bonds flat; the real arrangement is three-dimensional, but the counting is the same.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_si_lattice}
+\figcaption{fig:semi-si-lattice}{Silicon's covalent bonds, drawn flat. Every atom shares one electron with
+each of four neighbours, so each bond holds two electrons. Thermal energy has broken one bond: the freed
+electron wanders through the crystal, and the vacancy it leaves, the hole, behaves as a mobile positive
+charge.}
+\end{figure}
+
+In the bond picture, the valence band is the set of electrons in the bonds, and the conduction band is
+the set of electrons that have been knocked out of bonds and are free to move. The band gap is the energy
+needed to free an electron from a bond. When thermal vibration of the lattice supplies that energy, two
+things happen at once (Figure~\ref{fig:semi-si-lattice}):
+\begin{itemize}
+\item the freed electron moves through the crystal as a conduction electron, of charge $-e$;
+\item the broken bond is left one electron short. This vacancy is called a \emph{hole}. The atom it sits on
+now has a net charge $+e$.
+\end{itemize}
+
+Why should a vacancy conduct? Figure~\ref{fig:semi-hole-motion} shows the answer. An electron in a
+neighbouring bond can jump into the vacancy without having to be freed first (it moves from one bond to
+another at the same energy), and when it does, the vacancy moves to where that electron came from. In a
+field the bound electrons jump preferentially against the field, so the hole moves preferentially along it,
+exactly as a positive charge $+e$ would. The motion of the hole is really the motion of many bound
+electrons, each moving one step; but it is far simpler to follow one positive hole than all those
+electrons, and every measurement, including the sign of the Hall voltage (\chref{ch:magforce}), confirms that
+the hole behaves as a positive carrier.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_hole_motion}
+\figcaption{fig:semi-hole-motion}{How a hole moves. With the field $\vE$ to the left, bound electrons are
+pushed to the right: in each step the electron to the left of the vacancy hops into it. The vacancy, and
+with it the positive charge, moves one site to the left in each step, along $\vE$, as a positive carrier
+would.}
+\end{figure}
+
+\begin{defbox}{Hole}
+A \emph{hole} is a vacancy in an otherwise full valence band (a missing electron in a bond). It moves when
+neighbouring bound electrons fill it, and it behaves in every respect as a mobile particle of charge $+e$.
+The densities of conduction electrons and of holes are written $n_e$ and $n_h$ (number per cubic metre).
+\end{defbox}
+
+\begin{trapbox}{A hole is not a positron, nor a proton}
+A hole is not a particle that exists on its own; it is the absence of an electron in a full band, and it
+cannot leave the crystal. Its positive charge is the uncancelled charge of the nucleus whose bond is one
+electron short. Nor do the protons move: the current carried by holes is a current of bound electrons
+moving the other way, which happens to be described most simply as positive charges moving with the field.
+\end{trapbox}
+
+\subsection{Intrinsic semiconductors}
+In a pure crystal every conduction electron comes from a broken bond, and every broken bond leaves one
+hole. Hence
+\[
+n_e=n_h=n_i ,
+\]
+where $n_i$, the \emph{intrinsic carrier density}, depends only on the material and its temperature. Carriers
+are being made all the time (\emph{generation}: thermal vibration breaks a bond) and destroyed all the time
+(\emph{recombination}: a wandering electron meets a hole and drops back into the bond, giving up its energy
+$E_g$ to the lattice or as light). In equilibrium the two rates are equal, and $n_i$ is steady.
+
+At room temperature, pure silicon has $n_i\approx\SI{1.5e16}{m^{-3}}$ (the value used in the NCERT
+textbook and in this chapter; recent measurements give about $\SI{1.0e16}{m^{-3}}$), and germanium, with its
+smaller gap, $n_i\approx\SI{2.4e19}{m^{-3}}$. Silicon has $\SI{5.0e28}{atoms/m^3}$ and two bonds per atom, so only
+about one bond in $10^{13}$ is broken.
+
+\paragraph{Two kinds of carrier, one conductivity.} Both carriers contribute to the current. The drift model of
+\chref{ch:current} described each kind by its \emph{mobility}, the drift speed per unit field; here we write
+$\mu_e$ for electrons and $\mu_h$ for holes (unit \si{m^2.V^{-1}.s^{-1}}).
+
+\begin{derivbox}{Conductivity with electrons and holes}
+In a field $\vE$, holes drift along $\vE$ with speed $\mu_hE$ and electrons against it with speed $\mu_eE$,
+where $E=|\vE|$. Through a cross-section of area $S$, the holes carry a current $n_he\,(\mu_hE)\,S$ in the
+direction of $\vE$, by the reasoning that gave $I=nqAv_d$ in \chref{ch:current}. The electrons carry
+charge $-e$ the other way, which is again a current along $\vE$: $n_ee\,(\mu_eE)\,S$. The two add, so the
+current density is
+\[
+J=e\,(n_e\mu_e+n_h\mu_h)\,E,\qquad\text{that is,}\qquad \sigma=\frac1\rho=e\,(n_e\mu_e+n_h\mu_h).
+\]
+Check: with only electrons ($n_h=0$) and $\mu_e=e\tau/m$ this is $\sigma=n_ee^2\tau/m$, the free-electron result
+of \chref{ch:current}.
+\end{derivbox}
+
+\begin{exbox}{How well does pure silicon conduct?}\label{ex:semi-pure-si}
+Find the resistivity of pure silicon at room temperature, with $n_i=\SI{1.5e16}{m^{-3}}$,
+$\mu_e=\SI{0.135}{m^2.V^{-1}.s^{-1}}$ and $\mu_h=\SI{0.048}{m^2.V^{-1}.s^{-1}}$. What is the resistance of a
+bar \SI{1.0}{cm} long with a cross-section of \SI{1.0}{mm^2}?
+
+\stepn{1} \textbf{Both carriers count.} In a pure crystal $n_e=n_h=n_i$, so
+$\sigma=en_i(\mu_e+\mu_h)=1.6\times10^{-19}\times1.5\times10^{16}\times0.183=\SI{4.4e-4}{S/m}$, and
+$\rho=1/\sigma=\SI{2.3e3}{\ohm.m}$. This is the value in Table~\ref{tab:cur-resistivity} of \chref{ch:current}:
+the band picture accounts for it.
+
+\stepn{2} \textbf{The bar.} $R=\rho\ell/S=2.3\times10^{3}\times0.010/(1.0\times10^{-6})=\SI{2.3e7}{\ohm}$, about
+\SI{23}{M\ohm}. The same bar of copper would have about \SI{0.17}{m\ohm}.
+
+\stepn{3} \textbf{Why so poor?} Not because the carriers are sluggish: the electron mobility in silicon is
+about thirty times that in copper. It is the number: $n_i$ is about $10^{13}$ times smaller than copper's
+free-electron density. \ans{$\rho\approx\SI{2.3e3}{\ohm.m}$; $R\approx\SI{23}{M\ohm}$}
+\end{exbox}
+
+\subsection{Why heating helps a semiconductor and hurts a metal}
+The number of electrons with enough thermal energy to cross the gap rises steeply with temperature. The
+precise result, from the statistical mechanics of the electrons, is
+\[
+n_i\propto T^{3/2}\,e^{-E_g/2k_BT},
+\]
+stated here without proof, because the factor $T^{3/2}$ needs a count of the states in each band that is
+beyond this book. The exponential is the important part, and it has a simple meaning: it is a Boltzmann
+factor, the same as $e^{-K/k_BT}$ in the speed distribution of \chref{ch:kinetic}, which gives the chance
+that thermal agitation supplies a given energy. (The energy in the exponent is $E_g/2$ rather than $E_g$
+because each crossing makes \emph{two} carriers: the generation rate goes as $e^{-E_g/k_BT}$, the
+recombination rate as $n_en_h=n_i^2$, and equating them gives $n_i\propto e^{-E_g/2k_BT}$.)
+Figure~\ref{fig:semi-ni-T} plots the result for silicon and germanium.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_ni_T}
+\figcaption{fig:semi-ni-T}{Intrinsic carrier density against temperature, computed from
+$n_i\propto T^{3/2}e^{-E_g/2k_BT}$ (note the logarithmic scale). Germanium, with the smaller gap, has about a
+thousand times more carriers than silicon at \SI{300}{K}. Both rise by orders of magnitude over a range
+in which copper's free-electron density does not change at all.}
+\end{figure}
+
+Now compare with the metal of \chref{ch:current}, using $\sigma=e(n_e\mu_e+n_h\mu_h)$:
+\begin{itemize}
+\item in a \textbf{metal}, the number of free electrons is fixed; heating only makes the ions vibrate more, so
+the electrons collide more often, the mobility falls, and the resistivity \emph{rises} slowly (a positive
+temperature coefficient);
+\item in a \textbf{semiconductor}, the mobility also falls on heating, but the number of carriers rises
+exponentially, which wins by far: the resistivity \emph{falls} steeply (a negative temperature coefficient,
+Figure~\ref{fig:cur-rho-T} of \chref{ch:current}).
+\end{itemize}
+Devices that exploit this, called \emph{thermistors}, measure temperature in cars, fridges and medical
+thermometers.
+
+\begin{exbox}{Ten kelvin warmer}\label{ex:semi-heating}
+By what factor does $n_i$ in silicon ($E_g=\SI{1.12}{eV}$) rise when it is warmed from \SI{300}{K} to
+\SI{310}{K}? Take $k_B=\SI{8.62e-5}{eV/K}$.
+
+\stepn{1} \textbf{Take the ratio}, so that the unknown constant of proportionality cancels:
+\[
+\frac{n_i(310)}{n_i(300)}=\Bigl(\frac{310}{300}\Bigr)^{3/2}\exp\Bigl[-\frac{E_g}{2k_B}\Bigl(\frac1{310}-\frac1{300}\Bigr)\Bigr].
+\]
+
+\stepn{2} \textbf{Evaluate.} $E_g/2k_B=1.12/(2\times8.62\times10^{-5})=\SI{6.50e3}{K}$, and
+$1/310-1/300=\SI{-1.075e-4}{K^{-1}}$, so the exponent is $+0.699$ and the exponential is $2.01$. The power
+factor is $(1.033)^{3/2}=1.05$. The ratio is $1.05\times2.01=2.1$.
+
+\stepn{3} \textbf{Interpret.} The carrier density, and so the conductivity, roughly doubles for a rise of
+\SI{10}{K}, almost all of it from the exponential. For copper, the same rise increases the resistivity by
+only $3.9\times10^{-3}\times10=4\%$. This sensitivity is why silicon devices are specified for a temperature
+range, and why a power transistor needs a heat sink. \ans{about $2.1$}
+\end{exbox}
+
+\subsection{Doping: n-type and p-type}
+An intrinsic semiconductor has too few carriers to be useful and too many that depend on the temperature.
+Both problems are solved by adding a tiny, controlled amount of a suitable impurity, a process called
+\emph{doping}. The impurity atoms take the place of silicon atoms in the crystal, and what matters is how
+many valence electrons they bring (Figure~\ref{fig:semi-doping}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_doping}
+\figcaption{fig:semi-doping}{Doping. (a) A pentavalent phosphorus atom fills its four bonds and has a fifth
+electron left over, held so weakly that thermal energy frees it at room temperature: phosphorus is a donor.
+(b) A trivalent boron atom can fill only three bonds; the fourth lacks an electron, a hole that a
+neighbouring bound electron easily fills: boron is an acceptor.}
+\end{figure}
+
+\paragraph{n-type.} A \emph{pentavalent} atom (group 15: phosphorus, arsenic, antimony) has five valence
+electrons. Four go into the bonds with its neighbours; the fifth is not needed for any bond and is held to
+its ion only by a weak Coulomb attraction, screened by the surrounding silicon. The energy needed to free
+it is only about \SI{0.045}{eV} in silicon (about \SI{0.01}{eV} in germanium), less than twice $k_BT$ at room
+temperature, so nearly every such electron is free. The impurity is called a \emph{donor}; once it has
+given its electron away it is a fixed positive ion. Each donor adds a conduction electron \emph{without} adding
+a hole. The electrons then outnumber the holes, the electrons are the \emph{majority carriers} and the holes
+the \emph{minority carriers}, and the material is \emph{n-type} (n for the negative majority carrier).
+
+\paragraph{p-type.} A \emph{trivalent} atom (group 13: boron, aluminium, gallium, indium) has only three
+valence electrons. It can complete three bonds; the fourth is one electron short. An electron from a
+neighbouring bond can fill that gap with very little energy (about \SI{0.045}{eV} for boron in silicon), and
+when it does, the impurity becomes a fixed negative ion and the vacancy moves off as a mobile hole. The
+impurity is an \emph{acceptor}. Each acceptor adds a hole without adding a conduction electron, so holes are
+the majority carriers and the material is \emph{p-type}.
+
+\paragraph{The band picture.} In bands, a donor puts an extra level, the \emph{donor level} $E_d$, inside the
+gap just below the conduction band, and an acceptor puts an \emph{acceptor level} $E_a$ just above the valence
+band (Figure~\ref{fig:semi-donor-acceptor}). Because these levels are so close to the band edges, thermal
+energy empties almost every donor level into the conduction band, and fills almost every acceptor level
+from the valence band, at room temperature.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_donor_acceptor}
+\figcaption{fig:semi-donor-acceptor}{Donor and acceptor levels (their depths, about \SI{0.05}{eV}, are
+exaggerated). (a) n-type: the donor level lies just below the conduction band, and almost every donor has
+given its electron to the band, leaving a fixed positive ion. (b) p-type: the acceptor level lies just
+above the valence band; almost every acceptor has taken an electron, leaving a hole in the band.}
+\end{figure}
+
+\begin{trapbox}{Doped silicon is electrically neutral}
+An n-type crystal is not negatively charged. Every extra conduction electron came from a donor atom that was
+neutral before it gave it up, and the donor ion it leaves behind carries the balancing positive charge.
+Likewise a p-type crystal is neutral: its holes are balanced by negative acceptor ions. ``n'' and ``p'' name
+the majority \emph{mobile} carrier, not a net charge.
+\end{trapbox}
+
+\subsection{How many carriers? The law of mass action}
+Doping adds majority carriers; it also \emph{removes} minority carriers, because the extra majority carriers
+recombine with them. The quantitative statement is
+\[
+n_en_h=n_i^2 ,
+\]
+in equilibrium, whatever the doping (as long as it is not so heavy that the impurity atoms interact with each
+other). Here is the basis of the result, with its one assumption flagged.
+
+\begin{derivbox}{Why $n_en_h=n_i^2$}
+\stepn{1} \textbf{Recombination.} An electron and a hole recombine only when they meet. The rate of meetings
+per unit volume is proportional both to the density of electrons and to the density of holes:
+$\text{rate}_{\text{rec}}=r\,n_en_h$, with $r$ a constant of the material at a given temperature.
+
+\stepn{2} \textbf{Generation.} Thermal breaking of bonds goes on at a rate $g$ per unit volume that depends on
+the temperature and the gap, but (this is the assumption) not on how many free carriers are already present:
+there are so many bonds that the few broken ones make no difference.
+
+\stepn{3} \textbf{Equilibrium.} The two rates balance: $g=r\,n_en_h$, so the product $n_en_h=g/r$ is fixed by the
+material and the temperature alone. In a pure crystal the same product is $n_i\cdot n_i$. Since doping changes
+neither $g$ nor $r$, $n_en_h=n_i^2$ in a doped crystal too.
+\end{derivbox}
+
+\begin{keybox}{Carrier densities}
+\begin{itemize}
+\item Intrinsic: $n_e=n_h=n_i\propto T^{3/2}e^{-E_g/2k_BT}$.
+\item Always, in equilibrium: $n_en_h=n_i^2$ (law of mass action).
+\item n-type with donor density $N_d\gg n_i$: $n_e\approx N_d$, $n_h\approx n_i^2/N_d$.\quad
+      p-type with acceptor density $N_a\gg n_i$: $n_h\approx N_a$, $n_e\approx n_i^2/N_a$.
+\item Conductivity: $\sigma=e(n_e\mu_e+n_h\mu_h)$.
+\end{itemize}
+\end{keybox}
+
+\begin{exbox}{One part per million of arsenic}\label{ex:semi-doped}
+Silicon ($\SI{5.0e28}{atoms/m^3}$, $n_i=\SI{1.5e16}{m^{-3}}$) is doped with arsenic at one atom per million
+silicon atoms. Find the densities of electrons and holes, and compare the conductivity with that of pure
+silicon (Example~\ref{ex:semi-pure-si}), taking the electron mobility to be unchanged at
+\SI{0.135}{m^2.V^{-1}.s^{-1}}.
+
+\stepn{1} \textbf{Majority carriers.} Arsenic is pentavalent, so it is a donor, and at room temperature almost
+every donor is ionised: $n_e\approx N_d=5.0\times10^{28}\times10^{-6}=\SI{5.0e22}{m^{-3}}$, which is about three
+million times $n_i$.
+
+\stepn{2} \textbf{Minority carriers} from the law of mass action:
+$n_h=n_i^2/n_e=(1.5\times10^{16})^2/(5.0\times10^{22})=\SI{4.5e9}{m^{-3}}$. The holes have \emph{fallen} by a factor
+of three million below their intrinsic value: the flood of electrons recombines with almost all of them.
+
+\stepn{3} \textbf{Conductivity.} Only the electrons matter now:
+$\sigma\approx en_e\mu_e=1.6\times10^{-19}\times5.0\times10^{22}\times0.135=\SI{1.1e3}{S/m}$, so
+$\rho\approx\SI{9e-4}{\ohm.m}$. Compared with \SI{4.4e-4}{S/m} for pure silicon, that is about $2.5\times10^{6}$
+times better. (At high doping the mobility falls somewhat, because the ions scatter the carriers, so the real
+improvement is a little smaller.) One impurity atom in a million has changed the conductivity more than a
+millionfold, and it has made it nearly independent of temperature, since $n_e\approx N_d$ is fixed.
+\ans{$n_e=\SI{5.0e22}{m^{-3}}$, $n_h=\SI{4.5e9}{m^{-3}}$; $\sigma$ up about $2.5\times10^6$ times}
+\end{exbox}
+
+The last sentence of the example deserves a warning about its limits. At very high temperatures, $n_i$
+eventually exceeds the doping, and the crystal behaves as intrinsic again; for silicon doped as in
+Example~\ref{ex:semi-doped} this happens at several hundred degrees Celsius, which is one reason silicon devices
+fail when overheated. At very low temperatures the donors are no longer ionised and the carriers \emph{freeze
+out}.
+
+\section{The p--n Junction}\label{sec:pn-junction}
+
+A piece of n-type or p-type silicon on its own is just a resistor. The useful devices are made by putting
+the two kinds side by side in one crystal: a \emph{p--n junction}. (It is made by doping one region of a
+single crystal differently from the next, not by pressing two pieces together, which would leave a rough,
+oxidised interface.) The junction is the heart of the diode, the LED, the photodiode and the solar cell, so
+it is worth understanding in detail what happens there.
+
+\subsection{Diffusion, drift and the depletion region}
+At the instant the junction is formed (Figure~\ref{fig:semi-pn-formation}a), the p side has many holes and
+very few electrons, and the n side many electrons and very few holes. Like any particles with a
+concentration difference, such as a drop of ink spreading through water, the carriers \emph{diffuse}: holes
+wander from the p side into the n side, and electrons from the n side into the p side. No force drives
+this; random thermal motion alone carries more particles from where they are crowded to where they are
+sparse than back.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_pn_formation}
+\figcaption{fig:semi-pn-formation}{Forming a p--n junction. (a) At first, holes diffuse into the n side and
+electrons into the p side. (b) Near the junction they recombine, uncovering fixed negative acceptor ions on
+the p side and fixed positive donor ions on the n side. This depletion region, empty of mobile carriers, has
+a field $\vE$ pointing from n to p, which pushes carriers back.}
+\end{figure}
+
+The diffusing carriers do not get far. A hole that crosses into the n side is surrounded by electrons and
+soon recombines; so does an electron that crosses into the p side. The result is a thin layer on each side of
+the junction that has lost its mobile carriers, the \emph{depletion region}
+(Figure~\ref{fig:semi-pn-formation}b). In it, the fixed ions are no longer neutralised: the p side of the layer
+carries the negative charge of uncovered acceptor ions, and the n side the positive charge of uncovered donor
+ions.
+
+These two layers of charge, like the plates of a charged capacitor (\chref{ch:capacitance}), produce a field
+across the junction, pointing from the positive n side to the negative p side. This field opposes further
+diffusion: it pushes holes back towards the p side and electrons back towards the n side. It also sweeps
+across any minority carriers that wander into the depletion region (an electron made thermally on the p side,
+or a hole on the n side), a current called \emph{drift}. The diffusion current and the drift current flow in
+opposite directions.
+
+\paragraph{Equilibrium.} As more charge is uncovered, the field grows, diffusion is opposed more strongly, and
+the diffusion current falls until it exactly equals the drift current. Then there is no net current, and the
+depletion region stops growing. Its width is typically \SIrange{0.1}{1}{\micro\metre}.
+
+\begin{defbox}{Depletion region and barrier potential}
+The \emph{depletion region} is the layer on both sides of a p--n junction that is empty of mobile carriers and
+contains the fixed charge of uncovered ions: negative on the p side, positive on the n side. The potential
+difference across it in equilibrium, the n side being higher, is the \emph{barrier potential} $V_B$. It is about
+\SI{0.7}{V} for silicon and \SI{0.3}{V} for germanium, and it rises with the doping.
+\end{defbox}
+
+\subsection{Charge, field and potential across the junction}
+The field and potential follow from Gauss's law (\chref{ch:gauss}), treating the depletion region as a slab
+with uniform charge densities on each side and no field outside (the \emph{depletion approximation}).
+Figure~\ref{fig:semi-pn-profiles} shows the result for a junction with twice as many acceptors per unit volume
+on the p side as donors on the n side.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_pn_profiles}
+\figcaption{fig:semi-pn-profiles}{Across the junction, computed from Gauss's law in the depletion approximation.
+Top: the charge density, uniform negative on the p side, uniform positive on the n side, with equal total
+amounts (so the layer is narrower on the more heavily doped side). Middle: the field, zero outside, largest
+in magnitude at the junction, pointing from n to p. Bottom: the potential, rising smoothly by $V_B$ from
+the p side to the n side.}
+\end{figure}
+
+Three features can be read from the figure, each following from something earlier.
+\begin{itemize}
+\item \textbf{Equal and opposite charges.} The field is zero outside the depletion region on both sides, so a
+Gaussian box enclosing the whole region contains zero net charge. The negative charge on the p side equals the
+positive charge on the n side, and the layer reaches further into the more lightly doped side.
+\item \textbf{The field is triangular.} Gauss's law for a slab says that the field changes in proportion to the
+charge crossed (\chref{ch:gauss}). Crossing uniform negative charge, the field grows steadily in magnitude
+(pointing in the $-x$ direction, from n to p); crossing the positive charge, it falls back to zero. The field
+is strongest at the junction itself.
+\item \textbf{The potential is a smooth step.} Since $E_x=-dV/dx$ (\chref{ch:potential}), the potential
+rises wherever $E_x$ is negative, and the rise is the area under the field graph: $V_B$.
+\end{itemize}
+
+For an electron, whose potential energy is $-eV$, the step in $V$ is a hill of height $eV_B$ going from the n
+side to the p side: electrons on the n side must climb it to diffuse across. For a hole the hill points the
+other way. This picture of a \emph{potential barrier} is what makes the diode one-way.
+
+\begin{exbox}{The field inside a junction}\label{ex:semi-junction-field}
+A silicon junction has a barrier potential of \SI{0.70}{V} across a depletion region \SI{0.50}{\micro\metre}
+wide. Estimate the average field in it, and compare with the field at which air breaks down,
+about \SI{3e6}{V/m}.
+
+\stepn{1} \textbf{Average field.} $\bar E=V_B/W=0.70/(0.50\times10^{-6})=\SI{1.4e6}{V/m}$. With the triangular
+profile of Figure~\ref{fig:semi-pn-profiles}, the peak field at the junction is twice the average,
+about \SI{2.8e6}{V/m}.
+
+\stepn{2} \textbf{Compare.} A voltage of less than one volt produces a field close to the breakdown field of air,
+because it acts across less than a micrometre. Fields this strong sweep a carrier across the depletion region in
+a few picoseconds, which is why the drift of minority carriers across the junction is so efficient, and why
+light absorbed there produces a current at once (Section~\ref{sec:special-diodes}).
+\ans{about \SI{1.4e6}{V/m} on average}
+\end{exbox}
+
+\begin{trapbox}{A voltmeter cannot measure the barrier potential}
+Connecting a voltmeter across an unconnected diode reads zero, not \SI{0.7}{V}. The barrier is not a battery.
+Where the metal leads touch the p and n regions there are further contact potentials, and round the closed
+loop of leads, meter and junction they cancel the barrier exactly: if they did not, the junction would drive
+a current for ever with no source of energy, a perpetual-motion machine. The barrier shows itself only
+through what it does to currents.
+\end{trapbox}
+
+\section{The Junction Diode}\label{sec:diode}
+
+A p--n junction with metal contacts on its two ends is a \emph{junction diode}. Its circuit symbol, the
+arrowhead and bar of Figure~\ref{fig:semi-halfwave}, points in the direction in which conventional current flows
+easily: from the p side, the \emph{anode}, to the n side, the \emph{cathode}. This section explains why the
+current flows easily one way, how it depends on the voltage, and how a diode is handled in a circuit.
+
+\subsection{Forward and reverse bias}
+Applying a voltage to a diode is called \emph{biasing} it (Figure~\ref{fig:semi-bias}). Because the depletion
+region has almost no carriers, it has a far higher resistance than the doped regions on either side, so nearly
+all of an applied voltage $V$ appears across the depletion region and changes the barrier.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_bias}
+\figcaption{fig:semi-bias}{(a) Forward bias: the positive terminal is connected to the p side. The applied
+voltage opposes the built-in barrier, which falls to $V_B-V$; the depletion layer narrows, and a large
+current flows. (b) Reverse bias: the positive terminal is connected to the n side; the barrier rises to
+$V_B+V$, the layer widens, and only a tiny current flows. (Layer widths drawn to scale for a
+\SI{0.7}{V} barrier, with $V=\SI{0.5}{V}$ forward and $V=\SI{2.1}{V}$ reverse.)}
+\end{figure}
+
+\paragraph{Forward bias.} With the positive terminal of a battery on the p side (Figure~\ref{fig:semi-bias}a),
+the applied voltage acts against the built-in field. The barrier falls from $V_B$ to $V_B-V$, the depletion region
+narrows, and many more majority carriers can diffuse across: holes from p to n and electrons from n to p. The
+diffusion current, which was exactly balanced by drift at equilibrium, now far exceeds it, and the net current
+is large. It flows from p to n through the diode, that is, in the direction of the arrow in the symbol.
+
+\paragraph{Reverse bias.} With the positive terminal on the n side (Figure~\ref{fig:semi-bias}b), the applied
+voltage adds to the built-in field. The barrier rises to $V_B+V$, the depletion region widens, and diffusion of
+majority carriers is practically stopped. What remains is the drift of minority carriers, which the field sweeps
+across whatever its strength; that current is limited by how fast heat creates minority carriers, not by the
+voltage. It is tiny (nanoamperes in a small silicon diode, microamperes in germanium) and nearly independent of
+the reverse voltage: the \emph{reverse saturation current} $I_0$. Because it comes from thermally generated
+minority carriers, it rises steeply with temperature, by a factor of two or more for every ten kelvin in silicon
+(compare Example~\ref{ex:semi-heating}; in the simple model $I_0\propto n_i^2$).
+
+\subsection{The current--voltage characteristic}
+A model of the junction gives a formula for the whole characteristic. Its derivation needs a careful
+treatment of diffusion, but the shape follows from the Boltzmann factor, and that argument is worth giving.
+
+\begin{derivbox}{The diode equation, from the Boltzmann factor}
+\stepn{1} \textbf{Drift.} Minority carriers swept across the junction carry a current $I_0$ from n to p
+(reverse direction). It does not depend on the height of the barrier: every minority carrier that reaches the
+field is swept across, whatever the field.
+
+\stepn{2} \textbf{Diffusion.} Majority carriers cross only if their thermal energy lets them climb the barrier,
+of height $e(V_B-V)$ when a forward voltage $V$ is applied. The fraction of carriers with that much energy is
+proportional to the Boltzmann factor $e^{-e(V_B-V)/k_BT}$ (\chref{ch:kinetic}), so the diffusion current, from p to n,
+is $I_{\text{diff}}=C\,e^{-e(V_B-V)/k_BT}=C\,e^{-eV_B/k_BT}\,e^{eV/k_BT}$ for some constant $C$.
+
+\stepn{3} \textbf{Fix the constant.} With no applied voltage there is no net current, so
+$I_{\text{diff}}(V=0)=I_0$, which gives $C\,e^{-eV_B/k_BT}=I_0$. Hence $I_{\text{diff}}=I_0\,e^{eV/k_BT}$.
+
+\stepn{4} \textbf{Net current} (forward direction positive):
+\[
+I=I_{\text{diff}}-I_0=I_0\bigl(e^{eV/k_BT}-1\bigr).
+\]
+A negative (reverse) $V$ of more than a few $k_BT/e$ makes the exponential negligible, leaving $I=-I_0$, the
+reverse saturation current, as observed.
+\end{derivbox}
+
+Real diodes follow this form with one adjustment: the exponent is divided by an \emph{ideality factor} $\eta$,
+between $1$ and $2$, which accounts for recombination inside the depletion region that the simple argument
+ignores. The result is the \emph{Shockley diode equation}.
+
+\begin{keybox}{The diode equation (Shockley model)}
+\[
+I=I_0\bigl(e^{eV/\eta k_BT}-1\bigr),
+\]
+where $V$ is the voltage across the diode (positive for forward bias), $I$ the current (positive from anode to
+cathode), $I_0$ the reverse saturation current, $\eta$ the ideality factor ($1\le\eta\le2$), and
+$k_BT/e=\SI{25.9}{mV}$ at \SI{300}{K}. It is a model, not an exact law: it ignores the resistance of the doped
+regions and the leads (important at large forward currents), the extra leakage in a real diode's reverse current,
+and breakdown at large reverse voltages.
+\end{keybox}
+
+Figure~\ref{fig:semi-diode-iv}(a) plots the forward part, computed from the model, for silicon and germanium.
+The exponential stays invisible on a milliampere scale until the voltage is close to the barrier and then
+climbs almost vertically. The voltage at which the current becomes appreciable is called the \emph{knee} (or
+cut-in, or threshold) voltage: about \SI{0.6}{V} to \SI{0.7}{V} for silicon and \SI{0.2}{V} to \SI{0.3}{V} for
+germanium. Beyond the knee, a small change of voltage changes the current enormously: with $\eta=1$, every
+increase of $(k_BT/e)\ln10=\SI{60}{mV}$ multiplies the current by ten.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_diode_iv}
+\figcaption{fig:semi-diode-iv}{The diode characteristic. (a) Forward bias, computed from the Shockley model
+($\eta=1$; $I_0=10^{-14}$\,A for silicon, $10^{-7}$\,A for germanium): almost no current until the knee, then a
+steep rise. (b) The whole characteristic, drawn as data sheets draw it, with different scales in the two
+quadrants: milliamperes forward, microamperes reverse (schematic), where a small, nearly constant reverse current
+flows until breakdown at $-V_{\mathrm{br}}$.}
+\end{figure}
+
+The whole characteristic, in Figure~\ref{fig:semi-diode-iv}(b), has to be drawn with different scales in the
+two quadrants, because the forward currents are a million times the reverse ones. Read with care: the reverse
+current looks comparable to the forward one only because its scale is stretched.
+
+\begin{trapbox}{A diode is not a resistor, and $V/I$ is not its resistance}
+Ohm's law fails for a diode (\chref{ch:current}): the ratio $V/I$ changes by orders of magnitude along the
+characteristic, and depends on the direction. Two different ``resistances'' are useful. The \emph{static}
+resistance $V/I$ at a point is rarely needed. The \emph{dynamic} resistance $r_d=dV/dI$, the inverse slope of the
+characteristic at the operating point, gives the change in voltage for a small change in current, and is the one
+that matters in circuits.
+\end{trapbox}
+
+\begin{derivbox}{The dynamic resistance}
+Differentiate the diode equation: $dI/dV=(e/\eta k_BT)\,I_0e^{eV/\eta k_BT}=(e/\eta k_BT)(I+I_0)$. In forward bias
+$I\gg I_0$, so
+\[
+r_d=\frac{dV}{dI}\approx\frac{\eta k_BT}{eI}.
+\]
+At \SI{300}{K} with $\eta=1$, $r_d\approx\SI{26}{mV}/I$: \SI{26}{\ohm} at \SI{1}{mA}, \SI{2.6}{\ohm} at
+\SI{10}{mA}. The dynamic resistance falls as the current rises, which is why the forward voltage of a conducting
+diode stays so nearly constant.
+\end{derivbox}
+
+\subsection{Breakdown}
+At a large enough reverse voltage, the reverse current suddenly rises steeply (Figure~\ref{fig:semi-diode-iv}b).
+This is \emph{breakdown}, and the voltage at which it happens is the \emph{breakdown voltage} $V_{\mathrm{br}}$. It
+has two causes, which dominate in different diodes.
+\begin{itemize}
+\item \textbf{Avalanche breakdown} happens in lightly doped junctions, with wide depletion regions and breakdown
+voltages above about \SI{6}{V}. A minority carrier accelerated by the strong field gains enough kinetic energy
+between collisions to knock an electron out of a bond, making a new electron--hole pair; both new carriers are
+accelerated in turn and make more, and the number multiplies like an avalanche.
+\item \textbf{Zener breakdown} happens in heavily doped junctions, whose depletion regions are so thin (some tens of
+nanometres or less) that the field reaches about $10^{8}\,\si{V/m}$ at only a few volts. The field is then strong enough
+to pull electrons straight out of their bonds. (Quantum mechanically, they tunnel through the narrow gap between
+the valence band on the p side and the conduction band on the n side; tunnelling was met in field emission,
+\chref{ch:dualnature}, and in $\alpha$ decay, \chref{ch:decay}.) Zener breakdown dominates below about \SI{5}{V}.
+\end{itemize}
+Breakdown is not in itself destructive. An ordinary diode is destroyed in breakdown only because the large current
+at a large voltage dissipates too much power and overheats the junction. If the current is limited by an external
+resistor, the diode survives, and the near-vertical breakdown line becomes useful: it is the operating region of
+the Zener diode (Section~\ref{sec:special-diodes}).
+
+\subsection{Diodes in circuits}
+The exponential characteristic makes exact circuit calculations awkward, so diodes are almost always handled with
+one of two simple models, chosen to suit the accuracy needed.
+
+\begin{methodbox}{Analysing a circuit containing diodes}
+\begin{enumerate}
+\item \textbf{Choose a model.} \emph{Ideal diode}: a closed switch (zero voltage) when forward biased, an open switch
+(zero current) when reverse biased. \emph{Constant-drop model}: a fixed forward drop $V_\gamma$ (\SI{0.7}{V} for
+silicon, \SI{0.3}{V} for germanium) when conducting, open when not. Use the ideal model when the other voltages
+are many volts; use the constant drop when they are a few volts.
+\item \textbf{Guess} the state of each diode (on or off).
+\item \textbf{Solve} the circuit with Kirchhoff's rules (\chref{ch:circuits}), treating each diode according to the guess.
+\item \textbf{Check}: every diode assumed on must carry forward current (anode to cathode); every diode assumed off
+must have a voltage across it below $V_\gamma$ in the forward direction. If a check fails, change that guess and
+solve again.
+\end{enumerate}
+\end{methodbox}
+
+\begin{exbox}{A diode in series with a resistor}\label{ex:semi-diode-series}
+A \SI{5.0}{V} battery, a \SI{1.0}{k\ohm} resistor and a silicon diode are in series. (a) Find the current when
+the diode is forward biased, using the constant-drop model. (b) Check the drop with the Shockley model, taking
+$I_0=\SI{1e-14}{A}$, $\eta=1$, $k_BT/e=\SI{25.9}{mV}$. (c) What is the current with the battery reversed?
+
+\stepn{1} \textbf{Constant drop.} The diode takes \SI{0.7}{V} and the resistor the rest:
+$I=(5.0-0.7)/1000=\SI{4.3}{mA}$.
+
+\stepn{2} \textbf{Check the drop.} Inverting the diode equation, $V=(k_BT/e)\ln(1+I/I_0)$. At
+$I=\SI{4.3}{mA}$: $V=0.0259\times\ln(4.3\times10^{11})=0.0259\times26.8=\SI{0.69}{V}$. The guess of \SI{0.7}{V} was
+within \SI{0.01}{V}, so the current changes by only about $0.01/1000\,\si{A}=\SI{0.01}{mA}$: the constant-drop model
+is excellent here, because the diode voltage depends only logarithmically on the current.
+
+\stepn{3} \textbf{Reversed.} The diode is reverse biased and carries only $I_0$, about \SI{e-14}{A} by the model (in a
+real small diode, nanoamperes of leakage). Effectively no current flows, and the whole \SI{5.0}{V} appears across
+the diode, which must be rated to withstand it. \ans{(a) \SI{4.3}{mA}; (c) practically zero}
+\end{exbox}
+
+\begin{exbox}{Which diode conducts?}\label{ex:semi-two-diodes}
+Two ideal diodes are connected with their anodes to the points P and Q, which are held at \SI{+5}{V} and
+\SI{+2}{V}, and their cathodes joined at a point X, which is connected through a resistor $R=\SI{1.0}{k\ohm}$ to
+ground (\SI{0}{V}). Find the potential of X and the current in each diode.
+
+\stepn{1} \textbf{Guess both on.} Then X would have to be at \SI{5}{V} (through the first diode) and at \SI{2}{V}
+(through the second) at once: impossible. So at most one conducts.
+
+\stepn{2} \textbf{Guess the first on, the second off.} Then X is at \SI{5}{V}, and the current is
+$5/1000=\SI{5}{mA}$ through the first diode and the resistor.
+
+\stepn{3} \textbf{Check.} The second diode has its anode at \SI{2}{V} and its cathode at \SI{5}{V}: it is reverse
+biased by \SI{3}{V}, so it is indeed off. The guess is consistent. The output follows the \emph{higher} input; this is
+the diode OR gate of Section~\ref{sec:logic-gates}. \ans{X at \SI{5}{V}; \SI{5}{mA} in the first diode, none in the second}
+\end{exbox}
+
+\subsection{In the laboratory: the diode characteristic}\label{sec:semi-lab-diode}
+The characteristic is measured with the circuit of Figure~\ref{fig:semi-diode-lab}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_diode_lab}
+\figcaption{fig:semi-diode-lab}{Measuring the forward characteristic. The rheostat, connected across the battery as a
+potential divider, supplies a voltage that can be raised smoothly from zero; the milliammeter reads the current and the
+voltmeter the voltage across the diode alone. For the reverse characteristic the battery (a larger one) is reversed and
+a microammeter replaces the milliammeter.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Apparatus.} A p--n junction diode, a battery (about \SI{3}{V} for the forward and up to about
+\SI{30}{V} for the reverse characteristic, below the diode's rated breakdown), a rheostat used as a potential divider,
+a milliammeter and a microammeter, a voltmeter of suitable range, a key, and connecting wires.
+\item \textbf{Forward bias.} With the p side towards the positive terminal, raise the voltage from zero in steps of
+about \SI{0.1}{V}, and in smaller steps near the knee, recording $V$ and $I$. Stop before the current exceeds the
+diode's rating.
+\item \textbf{Reverse bias.} Reverse the battery, use the microammeter, and raise the voltage in steps of a few
+volts. Connect the voltmeter across the diode and the microammeter together: the voltmeter's own current, which is
+comparable with the diode's tiny reverse current, must not pass through the microammeter.
+\item \textbf{What is plotted.} $I$ against $V$, with separate scales for the two quadrants, as in
+Figure~\ref{fig:semi-diode-iv}(b). The knee voltage is read where the forward curve turns upwards (or by extending the
+straight upper part back to the voltage axis); the dynamic resistance $\Delta V/\Delta I$ is found from the slope at a
+chosen current.
+\item \textbf{Sources of error.} Heating of the diode by the current (it shifts the curve; take readings quickly and do
+not linger at high current); the meters' own currents and resistances; the limited resolution of the voltmeter near
+the knee, where a tiny change of $V$ changes $I$ greatly; and, in the reverse direction, surface leakage that makes the
+measured current larger than $I_0$.
+\end{itemize}
+
+\section{The Diode as a Rectifier}\label{sec:rectifier}
+
+The mains supply is alternating (\chref{ch:ac}), but electronic circuits, battery chargers and electroplating all need
+direct current. Turning AC into DC is called \emph{rectification}, and the diode, which passes current one way only,
+is the natural device for it. The ideal-diode model is used throughout this section unless the forward drop is
+mentioned, because the voltages involved are many volts.
+
+\subsection{The half-wave rectifier}
+The simplest rectifier is a single diode in series with the load $R_L$ (Figure~\ref{fig:semi-halfwave}). A transformer
+(\chref{ch:ac}) first brings the mains voltage down to a suitable alternating voltage $v_s=V_m\sin\omega t$. (Its peak is written
+$V_m$ here rather than the $V_0$ of \chref{ch:ac}, because $I_0$ in this chapter is the diode's reverse saturation current.) During the
+half cycle when $v_s$ is positive, the diode is forward biased, conducts, and the whole of $v_s$ appears across the
+load. During the other half cycle the diode is reverse biased and no current flows, so the output is zero. The load
+receives only the positive half cycles: the current through it always flows the same way, although it is far from
+steady.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_halfwave}
+\figcaption{fig:semi-halfwave}{The half-wave rectifier. The diode conducts only while the secondary voltage $v_s$ is
+positive, so the load voltage $v_o$ consists of the positive half cycles, with gaps between them. Its average (dashed),
+the DC value, is $V_m/\pi$.}
+\end{figure}
+
+\begin{derivbox}{Average and rms of rectified waves}
+\stepn{1} \textbf{Half-wave average.} Over one period $T_{\text{per}}=2\pi/\omega$ (written so to keep $T$ for temperature) the output is $V_m\sin\omega t$ for the first half and
+zero for the second, so
+\[
+V_{\mathrm{dc}}=\frac1{T_{\text{per}}}\int_0^{T_{\text{per}}/2}V_m\sin\omega t\,dt=\frac{V_m}{T_{\text{per}}}\Bigl[\frac{-\cos\omega t}{\omega}\Bigr]_0^{T_{\text{per}}/2}
+=\frac{V_m}{\omega T_{\text{per}}}\,(1-\cos\pi)=\frac{2V_m}{2\pi}=\frac{V_m}{\pi}.
+\]
+
+\stepn{2} \textbf{Half-wave rms.} The mean of $\sin^2$ over a whole cycle is $\tfrac12$ (\chref{ch:ac}); over the half cycle
+in which it is nonzero it is the same, and the other half contributes nothing, so the mean square is
+$\tfrac12\cdot\tfrac12V_m^2=V_m^2/4$, and $V_{\mathrm{rms}}=V_m/2$.
+
+\stepn{3} \textbf{Full wave.} The full-wave output $|V_m\sin\omega t|$ (next subsection) repeats the positive half cycle in
+both halves, so its average is twice the half-wave value, $2V_m/\pi$, and its mean square is the same as that of the
+unrectified sine, $V_m^2/2$, giving $V_{\mathrm{rms}}=V_m/\sqrt2$.
+
+\stepn{4} \textbf{Check.} The average is always less than the rms (an average of a varying positive quantity is below
+its root mean square), and the full-wave values exceed the half-wave ones, as they must.
+\end{derivbox}
+
+A useful figure of merit is the fraction of the power delivered to the load that is in its steady (DC) part,
+$V_{\mathrm{dc}}^2/V_{\mathrm{rms}}^2$, sometimes called the \emph{rectification efficiency}: $(V_m/\pi)^2/(V_m/2)^2=4/\pi^2=40.5\%$ for
+half wave and $8/\pi^2=81.1\%$ for full wave. The half-wave rectifier wastes half of every cycle.
+
+\subsection{The full-wave rectifier}
+To use both half cycles, the centre-tap rectifier of Figure~\ref{fig:semi-fullwave} uses a transformer whose secondary
+has a connection at its midpoint, C, and two diodes. Measured from C, the two ends A and B are always at equal and
+opposite potentials. When A is positive, $D_1$ conducts and $D_2$ is reverse biased; current flows from A through
+$D_1$ and $R_L$ back to C. Half a cycle later B is positive, $D_2$ conducts, and current flows from B through $D_2$
+and $R_L$ back to C. In both halves the current through the load flows the same way, from P to C, and the output is
+$|V_m\sin\omega t|$, where $V_m$ is the peak voltage of each half of the secondary.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_fullwave}
+\figcaption{fig:semi-fullwave}{The centre-tap full-wave rectifier. The ends A and B of the secondary are in antiphase
+about the centre tap C; $D_1$ conducts while A is positive and $D_2$ while B is positive, and both send current the same
+way through the load. The output repeats every half period, with average $2V_m/\pi$.}
+\end{figure}
+
+\paragraph{The bridge rectifier.} The centre-tap circuit needs a secondary twice as large as the output requires, and
+each diode, when off, must withstand the voltage of the whole secondary. The \emph{bridge rectifier} of
+Figure~\ref{fig:semi-bridge} uses four diodes and an ordinary secondary instead. When the top terminal is positive, current
+flows through $D_1$, through $R_L$ from right to left, and back through $D_4$; when the bottom terminal is positive, it
+flows through $D_2$, through $R_L$ in the same direction, and back through $D_3$. Two diodes conduct in each half cycle,
+so the output peak is less than $V_m$ by two diode drops. Bridge rectifiers are sold as single four-terminal packages,
+and almost every mains adaptor contains one.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_bridge}
+\figcaption{fig:semi-bridge}{The bridge rectifier. With the top terminal positive, $D_1$ and $D_4$ conduct; with the
+bottom terminal positive, $D_2$ and $D_3$ conduct. Either way the current $i$ crosses the load from right to left, so the
+right-hand corner is always the positive output.}
+\end{figure}
+
+\paragraph{Peak inverse voltage.} A diode must be chosen to survive the largest reverse voltage it meets, the
+\emph{peak inverse voltage} (PIV). In the half-wave rectifier it is $V_m$. In the centre-tap circuit the off diode has
+the full secondary, $2V_m$, across it (its anode at $-V_m$, its cathode at the output $+V_m$). In the bridge it is $V_m$.
+
+\begin{exbox}{Rectifying a 12 V supply}\label{ex:semi-rectify}
+A transformer gives \SI{12.0}{V} rms (each half of the secondary, for the centre-tap circuit). For an ideal half-wave and an
+ideal full-wave rectifier, find the peak output, the DC (average) output and the rms output, and the frequency of the
+output's fluctuation for \SI{50}{Hz} mains.
+
+\stepn{1} \textbf{Peak.} An rms value is the peak divided by $\sqrt2$ (\chref{ch:ac}), so $V_m=12.0\sqrt2=\SI{17.0}{V}$ for both.
+
+\stepn{2} \textbf{Half wave.} $V_{\mathrm{dc}}=V_m/\pi=\SI{5.40}{V}$; $V_{\mathrm{rms}}=V_m/2=\SI{8.49}{V}$. The output repeats once per mains
+cycle: \SI{50}{Hz}.
+
+\stepn{3} \textbf{Full wave.} $V_{\mathrm{dc}}=2V_m/\pi=\SI{10.8}{V}$; $V_{\mathrm{rms}}=V_m/\sqrt2=\SI{12.0}{V}$, the same as the input,
+since squaring removes the sign. The output repeats twice per mains cycle: \SI{100}{Hz}.
+
+\stepn{4} \textbf{With real diodes} the peaks are lower by \SI{0.7}{V} (one diode conducting) or \SI{1.4}{V} (two, in a bridge). For
+a \SI{12}{V} supply this is a correction of a few per cent; for a \SI{3}{V} supply it would be serious, which is why
+low-voltage rectifiers use germanium or Schottky diodes with smaller drops.
+\ans{peak \SI{17.0}{V}; half wave \SI{5.40}{V} DC, \SI{8.49}{V} rms, \SI{50}{Hz}; full wave \SI{10.8}{V} DC, \SI{12.0}{V} rms, \SI{100}{Hz}}
+\end{exbox}
+
+\begin{trapbox}{A DC meter and an AC meter read different things}
+A moving-coil (DC) meter across a rectified output reads the average, $V_m/\pi$ or $2V_m/\pi$; an rms meter reads $V_m/2$ or
+$V_m/\sqrt2$. Neither reads the peak. When a problem asks for ``the reading of a DC voltmeter'', it wants the average.
+\end{trapbox}
+
+\subsection{Smoothing: the filter capacitor and ripple}
+A rectified output flows one way, but it still drops to zero (or nearly) every half cycle, which is useless for
+electronics. The cure is a large capacitor across the load (Figure~\ref{fig:semi-filter}). While the rectified voltage is
+rising, the diodes conduct and charge the capacitor up to the peak $V_p$. As soon as the rectified voltage starts to fall,
+the capacitor is at a higher voltage than the rectifier output, so the diodes are reverse biased and switch off. The
+capacitor then discharges through the load, exponentially with time constant $R_LC$ (\chref{ch:circuits}), until the next
+rising half cycle overtakes its voltage and recharges it. The output stays close to $V_p$, with a small sawtooth
+fluctuation called the \emph{ripple}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_filter}
+\figcaption{fig:semi-filter}{A capacitor filter on a full-wave rectifier, computed for $R_LC=1.5T_{\text{per}}$, where $T_{\text{per}}$ is the mains period (a deliberately small
+capacitor, so that the ripple is visible). The capacitor charges to the peak while the diodes conduct, then discharges
+through the load until the next half cycle catches up. Dashed: the output without the capacitor.}
+\end{figure}
+
+\begin{derivbox}{The ripple voltage}
+Assume the ripple is small compared with $V_p$, which needs $R_LC$ to be much longer than the time between peaks. Then
+during discharge the load current stays close to $I=V_p/R_L$, and the discharge lasts almost the whole interval between
+peaks, $T_{\text{per}}/2=1/(2f)$ for full wave (and $T_{\text{per}}=1/f$ for half wave). The charge lost is $\Delta Q=I\cdot\frac1{2f}$, so the
+capacitor's voltage falls by
+\[
+V_r=\frac{\Delta Q}{C}=\frac{V_p}{2fR_LC}\quad\text{(full wave)},\qquad V_r=\frac{V_p}{fR_LC}\quad\text{(half wave)}.
+\]
+Check: the ripple falls as $C$ or $R_L$ rises (a larger reservoir, or a smaller drain), and as $f$ rises (less time to
+drain). The approximation overestimates the ripple slightly, because the discharge actually stops before the next peak,
+when the rising input catches up. For the curve in Figure~\ref{fig:semi-filter}, $V_r=V_p/(2fR_LC)$ gives $0.33V_p$,
+against the exact $0.23V_p$; for the small ripples of a practical supply the two agree closely.
+\end{derivbox}
+
+\begin{exbox}{Choosing a smoothing capacitor}\label{ex:semi-ripple}
+A bridge rectifier on a \SI{12.0}{V} rms, \SI{50}{Hz} secondary feeds a \SI{500}{\ohm} load through a \SI{1000}{\micro\farad}
+capacitor. Take a drop of \SI{0.7}{V} per conducting diode. Find the peak output, the ripple and the average output. What
+capacitance would make the ripple \SI{0.10}{V}?
+
+\stepn{1} \textbf{Peak.} Two diodes conduct at a time, so $V_p=12.0\sqrt2-1.4=\SI{15.6}{V}$.
+
+\stepn{2} \textbf{Ripple.} Full wave, so $V_r=V_p/(2fR_LC)=15.6/(2\times50\times500\times1000\times10^{-6})=15.6/50=\SI{0.31}{V}$.
+The condition $R_LC\gg1/(2f)$ holds: $R_LC=\SI{0.5}{s}$ against \SI{0.01}{s}.
+
+\stepn{3} \textbf{Average.} The output swings between $15.6$ and $15.3$\,V with a roughly sawtooth shape, so its average is
+about $V_p-V_r/2=\SI{15.4}{V}$.
+
+\stepn{4} \textbf{Smaller ripple.} $C=V_p/(2fR_LV_r)=15.6/(2\times50\times500\times0.10)=\SI{3.1e-3}{F}$, about
+\SI{3300}{\micro\farad} (the next standard value). Each halving of the ripple doubles the capacitor; for the steadiest
+supplies a Zener regulator (next section) is added instead. \ans{$V_p=\SI{15.6}{V}$, $V_r=\SI{0.31}{V}$, average about \SI{15.4}{V}; about \SI{3100}{\micro\farad}}
+\end{exbox}
+
+\section{Special-Purpose Diodes}\label{sec:special-diodes}
+
+The rectifier uses only the one-way property of the junction. Four other diodes use other properties: the sharp
+breakdown (the Zener diode), the emission of light on recombination (the LED), and the creation of carriers by
+absorbed light (the photodiode and the solar cell).
+
+\subsection{The Zener diode}
+A \emph{Zener diode} is a junction diode made with heavily doped p and n regions, so that it breaks down sharply at a
+definite, low reverse voltage $V_Z$, between about \SI{2}{V} and a few tens of volts depending on the doping, and is
+designed to work continuously in breakdown without damage, provided its current is limited. (Despite the name,
+diodes with $V_Z$ above about \SI{6}{V} break down mainly by the avalanche process.) Its symbol is a diode whose bar
+has bent ends (Figure~\ref{fig:semi-zener-reg}).
+
+Figure~\ref{fig:semi-zener-iv} shows its characteristic. Forward, it behaves like any diode. Reverse, it passes almost no
+current until $-V_Z$, and then the current rises almost vertically: over a wide range of current the voltage across it
+hardly changes. That is exactly the property a voltage reference needs.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_zener_iv}
+\figcaption{fig:semi-zener-iv}{The Zener characteristic ($V_Z=\SI{6.0}{V}$, same milliampere scale both ways). In
+breakdown the voltage stays very nearly at $V_Z$ while the current changes over a wide working range (shaded), from the
+minimum needed to stay in breakdown to the maximum the diode can dissipate.}
+\end{figure}
+
+\paragraph{The Zener regulator.} Mains voltage varies, and the output of a rectifier with a filter sags as the load draws
+more current. A \emph{voltage regulator} keeps the output steady despite both. The Zener regulator
+(Figure~\ref{fig:semi-zener-reg}) puts a series resistor $R_s$ between the unregulated input $V_{\mathrm{in}}$ and a Zener diode,
+reverse biased, in parallel with the load. As long as the Zener is in breakdown, the load voltage is $V_Z$. The resistor
+takes the difference, $V_{\mathrm{in}}-V_Z$, and its current $I=(V_{\mathrm{in}}-V_Z)/R_s$ is shared between the Zener and the load.
+If $V_{\mathrm{in}}$ rises, $I$ rises, and the extra current goes through the Zener; if the load draws more, the Zener
+passes less. The Zener acts as an automatic variable drain that absorbs whatever the load does not take.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_zener_reg}
+\figcaption{fig:semi-zener-reg}{The Zener regulator. The Zener is reverse biased (cathode to the positive rail) and held in
+breakdown, so the load voltage stays at $V_Z$. The series resistor $R_s$ takes up the difference $V_{\mathrm{in}}-V_Z$, and its
+current $I$ divides as $I_Z+I_L$.}
+\end{figure}
+
+\begin{derivbox}{Designing a Zener regulator}
+By the junction rule, $I=I_Z+I_L$, with $I=(V_{\mathrm{in}}-V_Z)/R_s$ and $I_L=V_Z/R_L$. Two conditions must hold for every
+input and load within the specification.
+\begin{itemize}
+\item \textbf{Stay in breakdown.} The Zener current must not fall below a minimum $I_{Z,\min}$ (a few milliamperes), even in
+the worst case, which is the lowest input with the largest load current:
+\[
+\frac{V_{\mathrm{in},\min}-V_Z}{R_s}\ge I_{L,\max}+I_{Z,\min}\quad\Longrightarrow\quad R_s\le\frac{V_{\mathrm{in},\min}-V_Z}{I_{L,\max}+I_{Z,\min}}.
+\]
+\item \textbf{Do not overheat.} The Zener's power $V_ZI_Z$ must stay below its rating in the opposite worst case, the highest
+input with the smallest load current: $I_{Z,\max}=(V_{\mathrm{in},\max}-V_Z)/R_s-I_{L,\min}$.
+\end{itemize}
+The first condition sets the largest allowed $R_s$; choosing the largest standard value below it keeps the Zener's
+worst-case power as small as possible.
+\end{derivbox}
+
+\begin{exbox}{A 6 V regulator}\label{ex:semi-zener-design}
+A \SI{6.0}{V} Zener diode with $I_{Z,\min}=\SI{5}{mA}$ is to supply a load drawing anything from \SI{0}{mA} to \SI{20}{mA}, from
+an input that varies between \SI{10}{V} and \SI{14}{V}. Choose $R_s$ and find the power rating needed for the Zener and for
+$R_s$.
+
+\stepn{1} \textbf{Largest $R_s$.} Worst case for staying in breakdown: $V_{\mathrm{in}}=\SI{10}{V}$, $I_L=\SI{20}{mA}$:
+$R_s\le(10-6.0)/(0.020+0.005)=\SI{160}{\ohm}$. Choose the standard value \SI{150}{\ohm}.
+
+\stepn{2} \textbf{Check the low end.} At \SI{10}{V}, $I=4.0/150=\SI{26.7}{mA}$, so $I_Z=26.7-20=\SI{6.7}{mA}$, above the minimum.
+
+\stepn{3} \textbf{Zener power.} Worst case: $V_{\mathrm{in}}=\SI{14}{V}$ and no load, so all of $I=8.0/150=\SI{53.3}{mA}$ goes through the
+Zener: $P_Z=6.0\times0.0533=\SI{0.32}{W}$. A \SI{0.5}{W} Zener is needed (a \SI{0.25}{W} one would fail).
+
+\stepn{4} \textbf{Resistor power.} At \SI{14}{V}, $R_s$ dissipates $(8.0)^2/150=\SI{0.43}{W}$: a \SI{0.5}{W} resistor is just enough,
+a \SI{1}{W} one is safer. The price of this simple regulator is the power wasted in $R_s$ and the Zener, which is why
+large supplies use transistor regulators. \ans{$R_s=\SI{150}{\ohm}$; Zener at least \SI{0.32}{W}, $R_s$ at least \SI{0.43}{W}}
+\end{exbox}
+
+\begin{trapbox}{A Zener regulates only in reverse, and only in breakdown}
+Connected the other way round, a Zener is simply a forward-biased diode and holds about \SI{0.7}{V}. And if $R_s$ is too large
+or the load too heavy, the Zener drops out of breakdown: the output then falls below $V_Z$ and follows the input, regulated
+by nothing. In a problem, always check that $I_Z$ comes out positive (and above the minimum) before trusting $V_{\mathrm{out}}=V_Z$.
+\end{trapbox}
+
+\begin{remarkbox}{In the laboratory: the Zener characteristic}
+The circuit is that of Figure~\ref{fig:semi-diode-lab}, with the Zener reverse biased (cathode towards the positive terminal), a
+protective series resistor of a few hundred ohms, a milliammeter, and a voltmeter across the Zener. The reverse voltage is raised
+in steps; the current stays tiny until the knee at $V_Z$ and then rises steeply while the voltmeter reading barely changes.
+Plotted as $I$ against $V$ (Figure~\ref{fig:semi-zener-iv}), the reverse breakdown voltage is read where the curve turns
+vertical. Errors come from heating (the Zener voltage drifts by a few millivolts per kelvin), from the voltmeter's resolution
+on the steep part, and from exceeding the safe current, which the series resistor exists to prevent.
+\end{remarkbox}
+
+\subsection{Light from a junction: the LED}
+When an electron in the conduction band recombines with a hole, it drops across the gap and must give up an energy of about
+$E_g$ (Figure~\ref{fig:semi-emit-absorb}a). In silicon and germanium this energy goes almost entirely into vibrations of the
+lattice, as heat. In some compound semiconductors, such as gallium arsenide and gallium nitride, it is emitted as a photon. A
+forward-biased junction made of such a material, which injects large numbers of electrons into the p side and holes into the
+n side to recombine there, glows: it is a \emph{light-emitting diode} (LED).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_emit_absorb}
+\figcaption{fig:semi-emit-absorb}{(a) In an LED an electron in the conduction band recombines with a hole and the energy, about
+$E_g$, leaves as a photon. (b) In a photodiode or solar cell the reverse happens: a photon with $hf>E_g$ makes an electron--hole
+pair, and the junction field separates the pair, the electron to the n side and the hole to the p side.}
+\end{figure}
+
+Why silicon does not glow is a question of momentum, stated here without proof: in silicon the lowest conduction-band states and
+the highest valence-band states have different crystal momenta, and a photon carries far too little momentum (\chref{ch:dualnature})
+to make up the difference, so the transition needs a lattice vibration as well, and is slow. In gallium arsenide the two band
+edges have the same momentum and light emission is fast and efficient.
+
+The colour follows from photon energy, $hf=hc/\lambda$ (\chref{ch:dualnature}). Since the photon carries off about $E_g$,
+\[
+\lambda\approx\frac{hc}{E_g}=\frac{\SI{1240}{eV.nm}}{E_g}.
+\]
+The emitted light is not a single wavelength but a band a few tens of nanometres wide, because the electrons and holes are spread
+over a range of energies of order $k_BT$ near the band edges. Infrared LEDs (in remote controls) use gallium arsenide; red,
+orange and yellow use gallium arsenide phosphide, whose gap is set by the proportion of phosphorus; blue uses indium gallium
+nitride. White LEDs are blue LEDs coated with a phosphor that turns part of the blue into yellow. The forward voltage needed is
+roughly $E_g/e$: about \SI{1.8}{V} for red and \SI{3}{V} for blue, against \SI{0.7}{V} for a silicon diode.
+
+LEDs have replaced filament lamps because they convert a far larger fraction of electrical energy into light (they need not be hot
+to glow), switch on and off in nanoseconds, and last tens of thousands of hours. Their reverse breakdown voltage is low, about
+\SI{5}{V}, and their forward current must always be limited by a series resistor.
+
+\begin{exbox}{The colour of an LED}\label{ex:semi-led}
+An LED is made of a semiconductor with $E_g=\SI{1.9}{eV}$. (a) Estimate the wavelength and colour of its light. (b) What gap
+is needed for blue light of \SI{460}{nm}? (c) The LED runs at \SI{20}{mA} with a forward voltage of \SI{2.0}{V} from a \SI{5.0}{V}
+supply; what series resistor is needed?
+
+\stepn{1} \textbf{Wavelength.} $\lambda\approx1240/1.9=\SI{650}{nm}$: red.
+
+\stepn{2} \textbf{Gap for blue.} $E_g\approx1240/460=\SI{2.7}{eV}$, which is why blue LEDs needed the wide-gap nitrides, and came last
+(the 2014 Nobel Prize in Physics was awarded for them).
+
+\stepn{3} \textbf{Resistor.} The resistor takes $5.0-2.0=\SI{3.0}{V}$ at \SI{20}{mA}: $R=3.0/0.020=\SI{150}{\ohm}$. Without it the
+exponential characteristic would let the current run away and destroy the LED.
+\ans{(a) about \SI{650}{nm}, red; (b) about \SI{2.7}{eV}; (c) \SI{150}{\ohm}}
+\end{exbox}
+
+\subsection{Light into a junction: the photodiode}
+The reverse process is just as useful. A photon of energy $hf>E_g$ absorbed in a semiconductor lifts an electron from the valence band
+to the conduction band, making an electron--hole pair (Figure~\ref{fig:semi-emit-absorb}b). If the pair is made in or near the
+depletion region of a junction, the strong field there (Example~\ref{ex:semi-junction-field}) separates it before it can recombine:
+the electron is swept to the n side and the hole to the p side. The result is a current in the reverse direction, proportional to the
+number of photons absorbed per second, and therefore to the intensity of the light.
+
+A \emph{photodiode} is a junction built to let light reach the depletion region, and operated in reverse bias. Why reverse bias? In
+the dark, a reverse-biased diode carries only the tiny current $I_0$, so the photocurrent $I_{\mathrm{ph}}$ stands out clearly against it, and is
+almost independent of the applied voltage. In forward bias the photocurrent would be swamped by the large forward current.
+Figure~\ref{fig:semi-photo-iv} shows the characteristic of an illuminated junction: the dark curve shifted downwards by $I_{\mathrm{ph}}$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_photo_iv}
+\figcaption{fig:semi-photo-iv}{An illuminated junction, computed from $I=I_0(e^{eV/k_BT}-1)-I_{\mathrm{ph}}$ for four light levels. Each step in
+brightness shifts the curve down by the same photocurrent. In the third quadrant (reverse bias) the current is almost exactly $-I_{\mathrm{ph}}$,
+whatever the voltage: the photodiode. In the fourth quadrant the junction delivers power: the solar cell.}
+\end{figure}
+
+A photodiode responds only to light with $hf>E_g$, that is, with wavelength shorter than $\lambda_g=hc/E_g$ (Table~\ref{tab:semi-gaps}).
+Photodiodes read optical discs and barcodes, receive the signals in optical fibres and the infrared from remote controls, and measure
+light in cameras and pulse oximeters. The same junction, made large and thick and cooled, is the germanium gamma-ray detector of
+\chref{ch:nucapps}: there the pairs are made not by one photon each but by the fast electron a gamma ray frees, about one pair for every
+\SI{3}{eV} it deposits, so the collected charge measures the gamma ray's energy.
+
+\begin{exbox}{Can silicon see the light in an optical fibre?}\label{ex:semi-photodiode}
+Long-distance optical fibres carry infrared light of wavelength \SI{1550}{nm}. Can a silicon photodiode ($E_g=\SI{1.12}{eV}$) detect it?
+What gap is needed?
+
+\stepn{1} \textbf{Photon energy.} $hf=1240/1550=\SI{0.80}{eV}$.
+
+\stepn{2} \textbf{Compare with the gap.} $0.80<1.12$: each photon has too little energy to free an electron from a bond, and silicon is
+transparent to this light. Equivalently, silicon's cut-off wavelength is $1240/1.12=\SI{1110}{nm}$, shorter than \SI{1550}{nm}.
+
+\stepn{3} \textbf{What works.} A material with $E_g<\SI{0.80}{eV}$: germanium (\SI{0.67}{eV}), or indium gallium arsenide, whose gap of about
+\SI{0.75}{eV} gives a cut-off near \SI{1650}{nm}; fibre receivers use the latter. Note that no amount of intensity helps silicon here,
+exactly as no intensity below the threshold frequency produces photoelectrons (\chref{ch:dualnature}).
+\ans{no ($0.80<1.12$\,eV); need $E_g<\SI{0.80}{eV}$}
+\end{exbox}
+
+\subsection{The solar cell}
+A \emph{solar cell} is a large-area photodiode with no external bias, connected straight to a load. Light makes pairs, the junction
+field separates them, and electrons pile up on the n side and holes on the p side, so the n side becomes negative and the p side
+positive: the illuminated junction is a source of emf. Connected to a load, it drives a current out of the p terminal, through the
+load, and into the n terminal. In Figure~\ref{fig:semi-photo-iv} this is the fourth quadrant, where the voltage is positive and the
+current negative: the junction delivers power instead of absorbing it.
+
+Figure~\ref{fig:semi-solar-iv} shows the fourth-quadrant curve, turned over so that the delivered current is positive, for a silicon
+cell \SI{10}{cm} square in full sunlight. Its two ends are the cell's key numbers:
+\begin{itemize}
+\item the \emph{short-circuit current} $I_{\mathrm{sc}}$, with the terminals joined ($V=0$): equal to the photocurrent $I_{\mathrm{ph}}$ and
+proportional to the light intensity;
+\item the \emph{open-circuit voltage} $V_{\mathrm{oc}}$, with no load ($I=0$): the voltage at which the forward diode current
+$I_0(e^{eV/\eta k_BT}-1)$ exactly cancels $I_{\mathrm{ph}}$, so $V_{\mathrm{oc}}=(\eta k_BT/e)\ln(1+I_{\mathrm{ph}}/I_0)$, about \SI{0.6}{V} for silicon. It
+grows only logarithmically with the intensity, and it is always less than $E_g/e$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_solar_iv}
+\figcaption{fig:semi-solar-iv}{A silicon solar cell's output, computed from $I=I_{\mathrm{ph}}-I_0(e^{eV/k_BT}-1)$ with $I_{\mathrm{sc}}=\SI{3.0}{A}$
+and $V_{\mathrm{oc}}=\SI{0.60}{V}$. The power $P=VI$ is zero at both ends and peaks at the maximum power point, where the shaded
+rectangle has area $P_{\max}=\SI{1.49}{W}$; the fill factor is the fraction of the rectangle $V_{\mathrm{oc}}I_{\mathrm{sc}}$ that it fills.}
+\end{figure}
+
+At either end the cell delivers no power ($V=0$ or $I=0$). In between, the power $P=VI$ has a maximum, the \emph{maximum power point},
+and a good controller keeps the cell there. How square the curve is, is measured by the \emph{fill factor}
+\[
+\mathrm{FF}=\frac{P_{\max}}{V_{\mathrm{oc}}I_{\mathrm{sc}}}=\frac{V_{\mathrm{mp}}I_{\mathrm{mp}}}{V_{\mathrm{oc}}I_{\mathrm{sc}}},
+\]
+where $V_{\mathrm{mp}}$ and $I_{\mathrm{mp}}$ are the voltage and current at the maximum power point (not to be confused with the
+peak voltage $V_m$ of the rectifier); good silicon cells have $\mathrm{FF}\approx0.75$ to
+$0.85$. The materials chosen for solar cells have gaps between about \SI{1.0}{eV} and \SI{1.8}{eV}: a much smaller gap would give a tiny
+$V_{\mathrm{oc}}$, and a much larger one would leave most of the Sun's spectrum, which peaks near \SI{1.5}{eV} to \SI{2.5}{eV}
+(\SIrange{500}{800}{nm}), unabsorbed.
+
+\begin{exbox}{Fill factor and efficiency}\label{ex:semi-solar}
+The cell of Figure~\ref{fig:semi-solar-iv} has $I_{\mathrm{sc}}=\SI{3.0}{A}$, $V_{\mathrm{oc}}=\SI{0.60}{V}$, and delivers its maximum power at
+$V_{\mathrm{mp}}=\SI{0.52}{V}$, $I_{\mathrm{mp}}=\SI{2.86}{A}$. It measures \SI{10}{cm} by \SI{10}{cm}, in sunlight of intensity \SI{1000}{W/m^2}. Find its fill factor
+and efficiency, and the number of such cells needed in series to charge a \SI{12}{V} battery.
+
+\stepn{1} \textbf{Maximum power and fill factor.} $P_{\max}=0.52\times2.86=\SI{1.49}{W}$;
+$\mathrm{FF}=1.49/(0.60\times3.0)=0.83$.
+
+\stepn{2} \textbf{Efficiency.} The light falling on the cell carries $1000\times(0.10)^2=\SI{10}{W}$, so the efficiency is
+$1.49/10=15\%$. Most of the rest is lost because photons below the gap are not absorbed and photons above it give their excess
+energy to the lattice as heat.
+
+\stepn{3} \textbf{Cells in series.} Charging a \SI{12}{V} lead-acid battery needs about \SI{14}{V}; at about \SI{0.5}{V} per working cell
+that is $14/0.52\approx27$ cells, and commercial \SI{12}{V} panels use 36, to allow for heating and dimmer light (both lower
+$V_{\mathrm{oc}}$). \ans{$\mathrm{FF}\approx0.83$; $15\%$; about 27 cells (36 in practice)}
+\end{exbox}
+
+\section{Digital Electronics and Logic Gates}\label{sec:logic-gates}
+
+\subsection{Analogue and digital}
+The circuits so far handle \emph{analogue} signals, which vary continuously: the rectifier's output, the photocurrent proportional to
+the light. A \emph{digital} signal has only two allowed values, a high voltage (for example about \SI{5}{V}) called $1$ and a low one
+(about \SI{0}{V}) called $0$. Anything in between is not a valid signal. That loses detail, but gains enormously in reliability: a
+signal that has picked up a little noise on the way is still unmistakably a $0$ or a $1$, and can be restored to a clean value at every
+stage, whereas analogue noise accumulates. Numbers, text, sound and pictures can all be coded as strings of $0$s and $1$s, and processed
+by circuits that combine such signals according to fixed rules.
+
+\subsection{The basic gates}
+A \emph{logic gate} is a circuit with one or more digital inputs and one digital output, which is a fixed function of the inputs. The rules
+are those of \emph{Boolean algebra}, after George Boole (1854), in which the variables $A$, $B$ (inputs) and $Y$ (output) take only the
+values $0$ and $1$. (In this chapter $A$ and $B$ are Boolean inputs; in the nuclear chapters $A$ is the mass number.) Each gate is described
+completely by its \emph{truth table}, which lists the output for every combination of inputs. Figure~\ref{fig:semi-gates} shows the five
+basic gates, and Table~\ref{tab:semi-truth} their truth tables.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_gates}
+\figcaption{fig:semi-gates}{The five basic gates, with their Boolean expressions. NAND and NOR are AND and OR followed by NOT, shown by the
+small circle (the ``bubble'') at the output.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{OR}: $Y=A+B$ (read ``$A$ or $B$''). The output is $1$ if \emph{either} input is $1$ (or both). The ``$+$'' is a logical OR,
+not addition: $1+1=1$.
+\item \textbf{AND}: $Y=A\cdot B$ (``$A$ and $B$''). The output is $1$ only if \emph{both} inputs are $1$.
+\item \textbf{NOT}: $Y=\overline{A}$ (``not $A$''). One input; the output is the opposite: $\overline0=1$, $\overline1=0$. It is also called an
+inverter.
+\item \textbf{NAND}: $Y=\overline{A\cdot B}$, AND followed by NOT. The output is $0$ only if both inputs are $1$.
+\item \textbf{NOR}: $Y=\overline{A+B}$, OR followed by NOT. The output is $1$ only if both inputs are $0$.
+\end{itemize}
+
+\begin{tablebox}{Truth tables of the basic gates}
+\centering
+\begin{tabular}{@{}cc|ccccc@{}}\toprule
+$A$ & $B$ & OR $A+B$ & AND $A\cdot B$ & NAND $\overline{A\cdot B}$ & NOR $\overline{A+B}$ & NOT $\overline{A}$\\\midrule
+0 & 0 & 0 & 0 & 1 & 1 & 1\\
+0 & 1 & 1 & 0 & 1 & 0 & 1\\
+1 & 0 & 1 & 0 & 1 & 0 & 0\\
+1 & 1 & 1 & 1 & 0 & 0 & 0\\\bottomrule
+\end{tabular}\label{tab:semi-truth}
+\end{tablebox}
+
+\paragraph{Gates from diodes.} The two-diode circuit of Example~\ref{ex:semi-two-diodes} is already an OR gate: its output follows the higher
+input, so it is high ($1$) if either input is high. Reversing both diodes and connecting the resistor to the positive supply instead of
+ground gives an AND gate: the output is pulled down to the lower input, so it is high only if both inputs are high. What diodes alone cannot
+do is invert (NOT), or restore a weakened signal to a full $1$; for that an active device, a transistor, is needed.
+
+\begin{remarkbox}{The transistor}
+A transistor is a three-terminal semiconductor device, made of two junctions back to back (the bipolar transistor, n--p--n or p--n--p) or of a
+channel whose conductance is controlled by the field from a third electrode (the field-effect transistor). A small current or voltage at the
+control terminal switches or controls a much larger current between the other two, so a transistor can amplify, invert and restore signals,
+which is what the triode once did. Every logic gate in a modern chip is built from field-effect transistors, a few per gate; a phone's
+processor contains more than ten billion. The transistor is no longer in the NCERT textbook or in the JEE Main and NEET syllabi, and is not
+developed further here.
+\end{remarkbox}
+
+\subsection{Boolean algebra and De Morgan's theorems}
+Boolean expressions can be simplified with a few rules, each of which can be checked by trying all the combinations in a truth table:
+\begin{gather*}
+A+0=A,\qquad A+1=1,\qquad A+A=A,\qquad A+\overline A=1,\\
+A\cdot1=A,\qquad A\cdot0=0,\qquad A\cdot A=A,\qquad A\cdot\overline A=0,\qquad \overline{\overline{A}}=A.
+\end{gather*}
+The two most useful rules relate AND and OR through NOT.
+
+\begin{derivbox}{De Morgan's theorems}
+\[
+\overline{A+B}=\overline A\cdot\overline B,\qquad \overline{A\cdot B}=\overline A+\overline B.
+\]
+\emph{Proof by exhaustion.} Each side of the first theorem is $1$ only when $A=0$ and $B=0$: the left because $A+B$ is $0$ only then, the right
+because $\overline A\cdot\overline B$ needs both $\overline A=1$ and $\overline B=1$. The two sides agree in all four rows, so they are equal. The second
+theorem follows in the same way: both sides are $0$ only when $A=B=1$ (compare the NAND column of Table~\ref{tab:semi-truth}). In words: \emph{to
+negate an OR, negate each input and AND them; to negate an AND, negate each input and OR them.}
+\end{derivbox}
+
+\subsection{Combinations of gates}
+Gates are combined by feeding outputs into inputs. To find what a combination does, label the output of every gate, then work through the
+truth table one row at a time, from the inputs to the output.
+
+\begin{exbox}{What does this circuit do?}\label{ex:semi-xor}
+In Figure~\ref{fig:semi-gate-combo}(a), inputs $A$ and $B$ go to an OR gate (output $C$) and a NAND gate (output $D$), and $C$ and $D$ feed an AND gate
+with output $Y$. Find the truth table and describe the circuit in words. Then sketch the output for the input waveforms of
+Figure~\ref{fig:semi-gate-combo}(b).
+
+\stepn{1} \textbf{Label and tabulate.} $C=A+B$, $D=\overline{A\cdot B}$, $Y=C\cdot D$:
+\begin{center}\small
+\begin{tabular}{@{}cc|cc|c@{}}\toprule
+$A$ & $B$ & $C=A+B$ & $D=\overline{A\cdot B}$ & $Y=C\cdot D$\\\midrule
+0&0&0&1&0\\ 0&1&1&1&1\\ 1&0&1&1&1\\ 1&1&1&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\stepn{2} \textbf{In words.} $Y=1$ when exactly one input is $1$: ``$A$ or $B$ but not both''. This is the \emph{exclusive OR} (XOR) gate,
+$Y=(A+B)\cdot\overline{A\cdot B}$. It is the heart of binary addition: $Y$ is the sum digit when two binary digits are added
+($1+1=10$ in binary has sum digit $0$), and the AND of the same inputs is the carry.
+
+\stepn{3} \textbf{Waveforms.} Apply the table interval by interval: $Y$ is high exactly in the intervals where $A$ and $B$ differ, as drawn in
+Figure~\ref{fig:semi-gate-combo}(b). \ans{XOR: $Y=1$ when $A\ne B$}
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_gate_combo}
+\figcaption{fig:semi-gate-combo}{(a) OR, NAND and AND gates combined; the output is $1$ when exactly one input is $1$ (exclusive OR).
+(b) The timing diagram: in each interval $Y$ is read from the truth table, and it is high wherever $A$ and $B$ differ.}
+\end{figure}
+
+\begin{trapbox}{Reading a timing diagram}
+A gate responds to the inputs present at the same instant, not to their history: read the inputs in each interval separately, and take care at
+the instants where an input changes. And remember that the Boolean ``$+$'' is OR: in a truth table $1+1=1$, not $2$.
+\end{trapbox}
+
+\subsection{NAND and NOR as universal gates}
+Remarkably, every logic function can be built from NAND gates alone, and also from NOR gates alone. This is why NAND and NOR are called
+\emph{universal gates}, and why a chip designer, or a factory, can make every circuit from one kind of gate. Figure~\ref{fig:semi-nand-universal}
+shows the three constructions for NAND.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_nand_universal}
+\figcaption{fig:semi-nand-universal}{NOT, AND and OR from NAND gates alone. (a) Joined inputs give $\overline{A\cdot A}=\overline A$. (b) A NAND followed
+by a NAND-inverter undoes the inversion: $A\cdot B$. (c) Inverting each input first and then applying NAND gives, by De Morgan's theorem,
+$\overline{\overline A\cdot\overline B}=A+B$.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{NOT}: join the two inputs of a NAND. With $A$ on both, $Y=\overline{A\cdot A}=\overline A$, since $A\cdot A=A$.
+\item \textbf{AND}: follow a NAND by a NAND wired as NOT: $Y=\overline{\overline{A\cdot B}}=A\cdot B$.
+\item \textbf{OR}: invert each input with a NAND-NOT, then NAND the results: $Y=\overline{\overline A\cdot\overline B}=\overline{\overline A}+\overline{\overline B}=A+B$, by
+De Morgan's second theorem.
+\end{itemize}
+Since NOT, AND and OR together can express any truth table, so can NAND alone. The same holds for NOR, by the mirror-image constructions: joined inputs
+give NOT; a NOR followed by a NOR-inverter gives OR; and inverting each input before a NOR gives $\overline{\overline A+\overline B}=A\cdot B$, which is AND.
+
+\begin{exbox}{An AND gate from NOR gates}\label{ex:semi-nor-and}
+Show that three NOR gates can make an AND gate, and check the result with a truth table.
+
+\stepn{1} \textbf{Build.} Feed $A$ to both inputs of one NOR (output $\overline A$) and $B$ to both inputs of a second (output $\overline B$). Feed these two outputs
+to a third NOR: $Y=\overline{\overline A+\overline B}$.
+
+\stepn{2} \textbf{Simplify} with De Morgan's first theorem, $\overline{X+Z}=\overline X\cdot\overline Z$, with $X=\overline A$ and $Z=\overline B$:
+$Y=\overline{\overline A}\cdot\overline{\overline B}=A\cdot B$.
+
+\stepn{3} \textbf{Check} the four rows: for $(A,B)=(0,0),(0,1),(1,0),(1,1)$ the inverters give $(\overline A,\overline B)=(1,1),(1,0),(0,1),(0,0)$, and the final
+NOR, which is $1$ only when both its inputs are $0$, gives $Y=0,0,0,1$: the AND column of Table~\ref{tab:semi-truth}.
+\ans{three NOR gates; $Y=A\cdot B$}
+\end{exbox}
+
+\section{Summary}\label{sec:summary-semi}
+
+In a crystal, the levels of single atoms spread into bands, and the exclusion principle fills them from the bottom. A
+partly filled band conducts; a full band does not. A semiconductor has a full valence band separated from an empty
+conduction band by a gap of about an electronvolt, so its carriers, conduction electrons and holes, are made by heat, by
+light or by doping, and their number can be controlled. A p--n junction builds a potential barrier that makes current flow
+one way only; from that come the rectifier, the Zener regulator, the LED, the photodiode and the solar cell. Two-valued
+signals combined by logic gates are the basis of digital electronics, and NAND or NOR gates alone can build any of them.
+
+\begin{itemize}
+\item Bands: $N$ atoms give $N$ levels per atomic level within a fixed spread; a full band carries no current. Metal: partly
+      filled band. Semiconductor: $E_g\lesssim\SI{3}{eV}$ (Si \SI{1.12}{eV}, Ge \SI{0.67}{eV}). Insulator: $E_g\gtrsim\SI{3}{eV}$.
+      Cut-off wavelength $\lambda_g=hc/E_g$, with $hc=\SI{1240}{eV.nm}$.
+\item Intrinsic: $n_e=n_h=n_i\propto T^{3/2}e^{-E_g/2k_BT}$ (quoted); resistivity falls steeply on heating, unlike a metal.
+      Conductivity $\sigma=e(n_e\mu_e+n_h\mu_h)$.
+\item Extrinsic: pentavalent donors give n-type (electrons majority), trivalent acceptors give p-type (holes majority); both
+      neutral. Law of mass action $n_en_h=n_i^2$; n-type $n_e\approx N_d$, $n_h\approx n_i^2/N_d$.
+\item p--n junction: diffusion uncovers ions, forming a depletion region (\SIrange{0.1}{1}{\micro\metre}) with a field from n to p
+      and a barrier $V_B$ (Si about \SI{0.7}{V}, Ge about \SI{0.3}{V}); in equilibrium diffusion and drift balance.
+\item Diode: forward bias lowers the barrier to $V_B-V$, reverse raises it to $V_B+V$. Shockley model
+      $I=I_0(e^{eV/\eta k_BT}-1)$; knee about \SI{0.7}{V} (Si); dynamic resistance $r_d\approx\eta k_BT/eI$ ($\SI{26}{mV}/I$ at \SI{300}{K},
+      $\eta=1$). Breakdown: avalanche (lightly doped) or Zener (heavily doped).
+\item Rectifiers: half wave $V_{\mathrm{dc}}=V_m/\pi$, $V_{\mathrm{rms}}=V_m/2$, output at $f$, PIV $V_m$; full wave $V_{\mathrm{dc}}=2V_m/\pi$,
+      $V_{\mathrm{rms}}=V_m/\sqrt2$, output at $2f$, PIV $2V_m$ (centre tap) or $V_m$ (bridge). Ripple with a capacitor
+      $V_r\approx V_p/(2fR_LC)$ (full wave), $V_p/(fR_LC)$ (half wave).
+\item Zener regulator: reverse-biased Zener in breakdown holds $V_Z$; $I=(V_{\mathrm{in}}-V_Z)/R_s=I_Z+I_L$; check
+      $I_Z\ge I_{Z,\min}$ at the worst case and $V_ZI_Z$ within rating.
+\item Optoelectronics: LED (forward bias, $\lambda\approx hc/E_g$, direct-gap materials); photodiode (reverse bias, current
+      $\propto$ intensity, only $\lambda<\lambda_g$); solar cell (no bias, fourth quadrant; short-circuit
+      current $I_{\mathrm{sc}}$, open-circuit voltage $V_{\mathrm{oc}}$, fill factor $P_{\max}/V_{\mathrm{oc}}I_{\mathrm{sc}}$).
+\item Gates: OR $A+B$, AND $A\cdot B$, NOT $\overline A$, NAND $\overline{A\cdot B}$, NOR $\overline{A+B}$; De Morgan
+      $\overline{A+B}=\overline A\cdot\overline B$, $\overline{A\cdot B}=\overline A+\overline B$; NAND and NOR are universal.
+\end{itemize}
+
+\section{Problem Types}\label{sec:types-semi}
+
+Ten types follow. Most semiconductor questions are decided by one idea each: which carriers dominate, which way a diode
+is biased, which average a meter reads, or which row of a truth table applies.
+
+\archq{Band gap and wavelength}
+{``An LED (or photodiode) works at a given wavelength; find the band gap, or the reverse.''}
+{Use $E_g\approx hc/\lambda$ with $hc=\SI{1240}{eV.nm}$; for a detector the condition is $\lambda<hc/E_g$.}
+{Leaving the energy in joules and reading the mantissa as electronvolts, or inverting the ratio.}
+{A red LED emits light of wavelength \SI{620}{nm}. The band gap of its semiconductor is about:}
+{\SI{0.5}{eV}}{\SI{2.0}{eV}}{\SI{1.0}{eV}}{\SI{3.2}{eV}\archans{B}{$E_g=1240/620=\SI{2.0}{eV}$. (A) is $\lambda/hc$, the
+ratio upside down; (C) halves the gap, borrowing the $E_g/2$ from the formula for $n_i$; (D) is $hc/\lambda=\SI{3.2e-19}{J}$
+with the power of ten and the unit both dropped.}}
+
+\archq{Minority carriers after doping}
+{``A semiconductor of known $n_i$ is doped; find the density of the minority carriers.''}
+{The majority density equals the dopant density; then $n_{\text{minority}}=n_i^2/n_{\text{majority}}$.}
+{Assuming the minority carriers stay at $n_i$, or that the two densities are equal.}
+{Silicon with $n_i=\SI{1.5e16}{m^{-3}}$ is doped with \SI{1.0e22}{m^{-3}} donor atoms. The density of holes is:}
+{\SI{1.5e16}{m^{-3}}}{\SI{1.0e22}{m^{-3}}}{\SI{6.7e5}{m^{-3}}}{\SI{2.25e10}{m^{-3}}\archans{D}{$n_e\approx\SI{1.0e22}{m^{-3}}$, so
+$n_h=(1.5\times10^{16})^2/10^{22}=\SI{2.25e10}{m^{-3}}$. (A) leaves the holes at their intrinsic value, forgetting that the extra
+electrons recombine with them; (B) gives the electron density, as if doping made equal numbers of both; (C) is $N_d/n_i$, a ratio with
+no meaning here.}}
+
+\archq{Temperature and resistance}
+{``How does the resistance of a semiconductor (or a metal) change on heating, and why?''}
+{In a semiconductor the carrier number rises exponentially and wins over the falling mobility; in a metal the number is fixed and
+the mobility falls.}
+{Applying the metal's reasoning (more collisions) to a semiconductor, or giving the right answer for the wrong reason.}
+{When the temperature of a piece of pure silicon is raised, its resistivity:}
+{falls, because many more electron--hole pairs are created}{rises, because the electrons collide more often with the vibrating
+lattice}{stays the same, because the number of atoms is unchanged}{falls, because the mobility of the carriers increases\archans{A}{The
+number of carriers grows as $e^{-E_g/2k_BT}$, much faster than the mobility falls. (B) is the reasoning for a metal, true for the mobility
+but outweighed here; (C) confuses atoms with free carriers; (D) has the right direction but the wrong cause: the mobility actually
+decreases on heating.}}
+
+\archq{A diode in a DC circuit}
+{``A circuit contains a battery, resistors and a diode; find the current.''}
+{Decide the bias first. If forward, replace the diode by a fixed drop (\SI{0.7}{V} for silicon) and use Kirchhoff's rules; if reverse,
+the current is zero.}
+{Ignoring the drop, or adding it to the battery instead of subtracting it.}
+{A \SI{9.0}{V} battery drives current through a silicon diode (forward biased, drop \SI{0.7}{V}) and a \SI{2.0}{k\ohm} resistor in series.
+The current is:}
+{\SI{4.5}{mA}}{zero}{\SI{4.15}{mA}}{\SI{4.85}{mA}\archans{C}{$I=(9.0-0.7)/2000=\SI{4.15}{mA}$. (A) ignores the diode's drop; (B) treats a
+forward-biased diode as off; (D) adds the drop to the emf, as if the diode were a second battery helping the first.}}
+
+\archq{Rectifier output}
+{``Find the DC (average) output, the rms output or the ripple frequency of a rectifier.''}
+{Peak $V_m=\sqrt2\,V_{\mathrm{rms}}$; half wave $V_m/\pi$ at $f$, full wave (centre tap or bridge) $2V_m/\pi$ at $2f$.}
+{Quoting the rms or the peak where the average is asked for, or doubling the frequency for the four diodes of a bridge.}
+{A bridge rectifier with ideal diodes and no filter is fed with \SI{10}{V} rms at \SI{50}{Hz}. A DC voltmeter across the load reads,
+and the output repeats at:}
+{\SI{9.0}{V}, \SI{100}{Hz}}{\SI{4.5}{V}, \SI{50}{Hz}}{\SI{10}{V}, \SI{100}{Hz}}{\SI{14.1}{V}, \SI{200}{Hz}\archans{A}{$V_m=14.1$\,V, and a
+bridge is full wave: $2V_m/\pi=\SI{9.0}{V}$ at twice the mains frequency. (B) is the half-wave answer; (C) is the rms value, which a DC meter
+does not read; (D) gives the peak, and doubles the frequency again for the extra diodes.}}
+
+\archq{The Zener regulator}
+{``A Zener regulator with given $V_{\mathrm{in}}$, $R_s$, $V_Z$ and $R_L$; find the Zener current (or check regulation).''}
+{Assume breakdown: the load has $V_Z$, so $I_L=V_Z/R_L$; the series current is $(V_{\mathrm{in}}-V_Z)/R_s$; subtract. Check that $I_Z>0$.}
+{Using $V_{\mathrm{in}}$ across the load, or forgetting that the load takes part of the series current.}
+{In a regulator, $V_{\mathrm{in}}=\SI{15}{V}$, $R_s=\SI{500}{\ohm}$, $V_Z=\SI{10}{V}$ and $R_L=\SI{2.0}{k\ohm}$. The current through the Zener is:}
+{\SI{10}{mA}}{\SI{2.5}{mA}}{\SI{15}{mA}}{\SI{5.0}{mA}\archans{D}{$I=(15-10)/500=\SI{10}{mA}$, $I_L=10/2000=\SI{5}{mA}$, so $I_Z=\SI{5.0}{mA}$
+(positive, so the Zener is in breakdown, as assumed). (A) is the series current, forgetting the load; (B) puts all \SI{15}{V} across the load
+($I_L=\SI{7.5}{mA}$); (C) adds the load current instead of subtracting it.}}
+
+\archq{Identify the combination}
+{``Gates are combined; name the single gate they are equivalent to.''}
+{Write the Boolean expression stage by stage and simplify with De Morgan's theorems, or tabulate the four rows.}
+{Assuming that inverting the inputs is the same as inverting the output.}
+{The inputs $A$ and $B$ each pass through a NOT gate, and the two outputs are fed to a NAND gate. The combination behaves as:}
+{an AND gate}{an OR gate}{a NOR gate}{a NAND gate\archans{B}{$Y=\overline{\overline A\cdot\overline B}=\overline{\overline A}+\overline{\overline B}=A+B$.
+(A) would follow if inverting the inputs cancelled the output inversion; (C) and (D) confuse inverting the inputs with inverting the output:
+$\overline A\cdot\overline B$ is NOR, but this circuit inverts that again.}}
+
+\archq{De Morgan's theorems}
+{``Simplify or match a Boolean expression containing a bar over a sum or product.''}
+{Break the long bar and change the sign underneath: $\overline{A+B}=\overline A\cdot\overline B$, $\overline{A\cdot B}=\overline A+\overline B$.}
+{Breaking the bar without changing OR to AND (or AND to OR).}
+{The expression $\overline{A+B}$ is equal to:}
+{$\overline A+\overline B$}{$A\cdot B$}{$\overline A\cdot\overline B$}{$\overline{A\cdot B}$\archans{C}{De Morgan's first theorem. (A) breaks the bar
+but keeps the OR (it equals NAND); (B) drops the inversion altogether; (D) is NAND, which differs from NOR when exactly one input is $1$.}}
+
+\archq{Which light does a photodiode detect?}
+{``Light of given wavelengths falls on a junction of given gap; which wavelengths produce a current?''}
+{Compute $hc/\lambda$ for each and compare with $E_g$; only photons with $hf>E_g$ make pairs, whatever the intensity.}
+{Thinking that longer wavelengths carry more energy, or that enough intensity makes up for too little photon energy.}
+{A photodiode is made of a semiconductor with $E_g=\SI{2.0}{eV}$. It is illuminated in turn with light of \SI{500}{nm} and \SI{700}{nm}. A
+photocurrent is produced by:}
+{neither wavelength}{the \SI{700}{nm} light only}{both wavelengths, if bright enough}{the \SI{500}{nm} light only\archans{D}{Photon
+energies are $1240/500=\SI{2.48}{eV}$ (above the gap) and $1240/700=\SI{1.77}{eV}$ (below). (A) follows from computing $hc/\lambda$ in joules
+(about $10^{-19}$) and comparing it with $E_g$ in electronvolts; (B) reverses the relation between wavelength and energy; (C) forgets that each photon must cross the gap on its own, as in the
+photoelectric threshold.}}
+
+\archq{Why reverse bias for a photodiode}
+{``Explain the choice of bias for a photodiode (or of no bias for a solar cell).''}
+{Compare the photocurrent with the dark current in each bias: in reverse the dark current is $I_0$, tiny; in forward it is large.}
+{Thinking that bias changes the photon energy or the absorption.}
+{A photodiode is operated in reverse bias because:}
+{the fractional change of current produced by the light is far larger}{the reverse voltage increases the energy of each photon}{light is
+absorbed only when the junction is reverse biased}{a forward current would always destroy the junction\archans{A}{In reverse bias the dark
+current is only $I_0$, so the photocurrent $I_{\mathrm{ph}}$ changes it by a large fraction, and is almost independent of the voltage. (B) is
+impossible: the bias does not touch the light; (C) is false: absorption happens in any bias (a solar cell has none); (D) is false: a
+diode conducts forward safely if the current is limited.}}
+
+\section{Practice Problems}\label{sec:practice-semi}
+
+The problems run from routine to demanding. Take $e=\SI{1.6e-19}{C}$, $k_B=\SI{8.62e-5}{eV/K}$, $hc=\SI{1240}{eV.nm}$,
+$k_BT/e=\SI{25.9}{mV}$ at \SI{300}{K}, and for silicon $n_i=\SI{1.5e16}{m^{-3}}$, $\mu_e=\SI{0.135}{m^2.V^{-1}.s^{-1}}$,
+$\mu_h=\SI{0.048}{m^2.V^{-1}.s^{-1}}$.
+
+\begin{enumerate}[itemsep=3pt]
+\item\label{pp:semi-classify} Three solids have band gaps of \SI{0}{eV} (overlapping bands), \SI{1.4}{eV} and \SI{7}{eV}. Classify each, and say which
+      becomes a better conductor when heated.
+\item\label{pp:semi-ge-cutoff} What is the longest wavelength of light that can create electron--hole pairs in germanium ($E_g=\SI{0.67}{eV}$)? In what
+      part of the spectrum is it?
+\item\label{pp:semi-ge-rho} Pure germanium at \SI{300}{K} has $n_i=\SI{2.4e19}{m^{-3}}$, $\mu_e=\SI{0.39}{m^2.V^{-1}.s^{-1}}$ and $\mu_h=\SI{0.19}{m^2.V^{-1}.s^{-1}}$.
+      Find its resistivity.
+\item\label{pp:semi-p-doped} Silicon is doped with \SI{1.0e21}{m^{-3}} boron atoms. Find the densities of holes and electrons, say which type it is,
+      and find its resistivity.
+\item\label{pp:semi-ge-heat} By what factor does $n_i$ in germanium rise between \SI{300}{K} and \SI{310}{K}? Why is the factor smaller than for silicon
+      (Example~\ref{ex:semi-heating})?
+\item\label{pp:semi-identify} A doped sample has $n_e=\SI{4.0e22}{m^{-3}}$ and $n_h=\SI{5.0e9}{m^{-3}}$. Is it n-type or p-type? What is $n_i$ for the
+      material at this temperature?
+\item\label{pp:semi-ge-circuit} A germanium diode (forward drop \SI{0.3}{V}) is connected in series with a \SI{100}{\ohm} resistor across a \SI{3.0}{V}
+      battery, forward biased. Find the current. What is it with the diode reversed?
+\item\label{pp:semi-factor} For a diode obeying the Shockley model at \SI{300}{K}, by what factor does the forward current rise when the voltage is
+      raised by \SI{0.10}{V}, if (a) $\eta=1$, (b) $\eta=2$?
+\item\label{pp:semi-rd} Find the dynamic resistance of a diode with $\eta=2$ carrying \SI{5.0}{mA} at \SI{300}{K}.
+\item\label{pp:semi-halfwave} The \SI{230}{V} rms mains is stepped down by a $10:1$ transformer and half-wave rectified with an ideal diode. Find the
+      peak and the average output voltage and the peak inverse voltage across the diode.
+\item\label{pp:semi-centretap} Each half of a centre-tapped secondary gives \SI{9.0}{V} rms. With ideal diodes, find the peak output, the DC output
+      and the peak inverse voltage of each diode.
+\item\label{pp:semi-ripple} A half-wave rectifier gives a peak of \SI{20}{V} on \SI{50}{Hz} mains, and feeds a \SI{1.0}{k\ohm} load in parallel with a
+      \SI{470}{\micro\farad} capacitor. Estimate the ripple. By what factor would a full-wave rectifier reduce it?
+\item\label{pp:semi-zener-load} A \SI{5.0}{V} Zener diode is fed from \SI{12}{V} through \SI{350}{\ohm}. Taking $I_{Z,\min}=0$, find the smallest load
+      resistance for which the output is regulated, and the Zener's power with no load.
+\item\label{pp:semi-led-gan} Estimate the wavelength emitted by an LED of (a) gallium nitride, $E_g=\SI{3.4}{eV}$; (b) indium gallium nitride with
+      $E_g=\SI{2.75}{eV}$. Which is visible?
+\item\label{pp:semi-detector} A detector must respond to light of wavelengths up to \SI{870}{nm}. What is the largest band gap it can have? Which
+      material in Table~\ref{tab:semi-gaps} fits?
+\item\label{pp:semi-boolean} Find the truth table of $Y=\overline{A\cdot B}\cdot A$, and simplify the expression.
+\item\label{pp:semi-nor-count} Show how to make NOT and OR gates from NOR gates only. How many two-input NOR gates make a NAND gate?
+\item\label{pp:semi-solar} A solar cell has $I_{\mathrm{sc}}=\SI{2.5}{A}$, $V_{\mathrm{oc}}=\SI{0.62}{V}$ and fill factor $0.78$. Find its maximum power, and
+      its efficiency if it has an area of \SI{100}{cm^2} in sunlight of \SI{1000}{W/m^2}. By how much does $V_{\mathrm{oc}}$ change if the light
+      intensity doubles ($\eta=1$, \SI{300}{K})?
+\end{enumerate}
+
+\subsection*{Answers}
+{\small
+\begin{enumerate}[itemsep=2pt]
+\item Metal; semiconductor; insulator. The semiconductor conducts better when hot (more carriers); the metal worse; the insulator stays
+      an insulator at ordinary temperatures.
+\item $\lambda_g=1240/0.67=\SI{1850}{nm}$, in the infrared.
+\item $\sigma=1.6\times10^{-19}\times2.4\times10^{19}\times(0.39+0.19)=\SI{2.2}{S/m}$, $\rho=\SI{0.45}{\ohm.m}$ (compare Table~\ref{tab:cur-resistivity}).
+\item p-type: $n_h\approx\SI{1.0e21}{m^{-3}}$, $n_e=(1.5\times10^{16})^2/10^{21}=\SI{2.3e11}{m^{-3}}$;
+      $\sigma\approx en_h\mu_h=1.6\times10^{-19}\times10^{21}\times0.048=\SI{7.7}{S/m}$, $\rho=\SI{0.13}{\ohm.m}$.
+\item $(310/300)^{3/2}\exp[(0.67/2k_B)(1/300-1/310)]=1.05\times1.52=1.6$. Germanium's smaller gap makes $n_i$ less sensitive to temperature
+      (the exponent is proportional to $E_g$).
+\item n-type (electrons are the majority). $n_i=\sqrt{n_en_h}=\sqrt{4.0\times10^{22}\times5.0\times10^{9}}=\SI{1.4e16}{m^{-3}}$.
+\item $I=(3.0-0.3)/100=\SI{27}{mA}$; reversed, practically zero (only the reverse saturation current, microamperes for germanium).
+\item (a) $e^{0.10/0.0259}=e^{3.86}\approx48$; (b) $e^{0.10/0.0518}=e^{1.93}\approx6.9$.
+\item $r_d=\eta k_BT/eI=2\times0.0259/0.0050=\SI{10}{\ohm}$.
+\item Secondary \SI{23}{V} rms, so $V_m=23\sqrt2=\SI{32.5}{V}$; $V_{\mathrm{dc}}=V_m/\pi=\SI{10.4}{V}$; PIV $=V_m=\SI{32.5}{V}$.
+\item $V_m=9.0\sqrt2=\SI{12.7}{V}$; $V_{\mathrm{dc}}=2V_m/\pi=\SI{8.1}{V}$; PIV $=2V_m=\SI{25.5}{V}$.
+\item $V_r\approx V_p/(fR_LC)=20/(50\times1000\times470\times10^{-6})=\SI{0.85}{V}$. Full wave halves it (twice as many recharges): about \SI{0.43}{V}.
+\item $I=(12-5.0)/350=\SI{20}{mA}$. Regulation needs $I_L=5.0/R_L\le\SI{20}{mA}$, so $R_L\ge\SI{250}{\ohm}$. With no load, $P_Z=5.0\times0.020=\SI{0.10}{W}$.
+\item (a) $1240/3.4=\SI{365}{nm}$, ultraviolet; (b) $1240/2.75=\SI{451}{nm}$, visible blue.
+\item $E_g\le1240/870=\SI{1.43}{eV}$; gallium arsenide (\SI{1.42}{eV}) just fits, and silicon (\SI{1.12}{eV}) also responds.
+\item Rows $(A,B)=(0,0),(0,1),(1,0),(1,1)$ give $Y=0,0,1,0$. Simplify: $\overline{A\cdot B}\cdot A=(\overline A+\overline B)\cdot A=\overline A\cdot A+\overline B\cdot A=A\cdot\overline B$.
+\item NOT: join the inputs of one NOR. OR: a NOR followed by a NOR-inverter. NAND: three NOR gates make AND (Example~\ref{ex:semi-nor-and}),
+      and a fourth inverts it: four gates.
+\item $P_{\max}=0.78\times0.62\times2.5=\SI{1.21}{W}$; input $1000\times0.010=\SI{10}{W}$, efficiency $12\%$. Doubling the light doubles $I_{\mathrm{ph}}$, so
+      $V_{\mathrm{oc}}=(k_BT/e)\ln(1+I_{\mathrm{ph}}/I_0)$ rises by $(k_BT/e)\ln2=\SI{18}{mV}$.
+\end{enumerate}
+}
+
+\section{Challenge Problems}\label{sec:challenge-semi}
+
+\begin{challengebox}{A diode as a thermometer}
+At a fixed forward current, the voltage across a silicon diode falls as it warms, and this is used to measure temperature inside chips. The
+reverse saturation current is proportional to $n_i^2$, so (using the quoted form of $n_i$) $I_0=\kappa T^3e^{-E_g/k_BT}$ with $\kappa$ a constant. (a) For
+a diode with $\eta=1$ carrying a fixed current $I\gg I_0$, show that
+\[
+\frac{dV}{dT}=\frac{V-E_g/e}{T}-\frac{3k_B}{e}.
+\]
+(b) Evaluate it for $V=\SI{0.65}{V}$, $E_g=\SI{1.12}{eV}$ and $T=\SI{300}{K}$.
+\challengeans{(a) With $I\gg I_0$, $I=I_0e^{eV/k_BT}$, so $V=(k_BT/e)\ln(I/I_0)=(k_BT/e)(\ln I-\ln I_0)$. Differentiate at fixed $I$:
+$dV/dT=(k_B/e)(\ln I-\ln I_0)-(k_BT/e)\,d(\ln I_0)/dT=V/T-(k_BT/e)\,d(\ln I_0)/dT$. Now $\ln I_0=\ln\kappa+3\ln T-E_g/k_BT$, so
+$d(\ln I_0)/dT=3/T+E_g/k_BT^2$. Hence $dV/dT=V/T-3k_B/e-E_g/(eT)=(V-E_g/e)/T-3k_B/e$. (b)
+$(0.65-1.12)/300-3\times8.62\times10^{-5}=-1.57\times10^{-3}-0.26\times10^{-3}=\SI{-1.8e-3}{V/K}$, about $-\SI{2}{mV}$ per kelvin, as
+measured. The sign makes sense: a warmer diode has many more minority carriers, so it needs less forward voltage to pass the same current.
+(The result assumes $E_g$ constant; its slow fall with temperature changes the answer only slightly.)}
+\end{challengebox}
+
+\begin{challengebox}{A window for the series resistor}
+A Zener regulator has $V_{\mathrm{in}}=\SI{20}{V}$ (fixed), a \SI{12}{V} Zener rated at \SI{0.60}{W} with $I_{Z,\min}=\SI{2}{mA}$, and a load whose current varies
+between \SI{10}{mA} and \SI{30}{mA}. Find the range of $R_s$ that keeps the Zener in breakdown without overheating it.
+\challengeans{The Zener's largest allowed current is $0.60/12=\SI{50}{mA}$. \emph{In breakdown}: the worst case is the largest load,
+$(20-12)/R_s\ge30+2=\SI{32}{mA}$, so $R_s\le8/0.032=\SI{250}{\ohm}$. \emph{Not overheated}: the worst case is the smallest load,
+$(20-12)/R_s-10\le\SI{50}{mA}$, so $(20-12)/R_s\le\SI{60}{mA}$ and $R_s\ge8/0.060=\SI{133}{\ohm}$. Any $R_s$ from about \SI{133}{\ohm} to
+\SI{250}{\ohm} works; the upper end keeps the Zener coolest, the lower end gives the most margin for staying in breakdown, and a standard
+\SI{180}{\ohm} or \SI{220}{\ohm} sits safely inside. If the input also varied, the window would narrow, and could close altogether.}
+\end{challengebox}
+
+\begin{challengebox}{The hidden cost of smoothing}
+A full-wave rectifier on \SI{50}{Hz} mains must supply \SI{100}{mA} at about \SI{12}{V} with a ripple of no more than $2\%$. (a) Find the smoothing
+capacitance. (b) The diodes conduct only while the rectified input exceeds the capacitor voltage, from the moment the input rises past
+$V_p-V_r$ until the peak. Find how long that is, as a fraction of each half period, and hence the average current through the conducting diode
+during that time.
+\challengeans{(a) $V_r=0.02\times12=\SI{0.24}{V}$, and $V_r=I/(2fC)$ (the discharge current is the load current $I$, for a time $1/2f$), so
+$C=0.10/(2\times50\times0.24)=\SI{4.2e-3}{F}$, about \SI{4700}{\micro\farad}. (b) The input is $V_p|\sin\omega t|$, and it exceeds
+$V_p-V_r=0.98V_p$ when $\sin\omega t>0.98$, that is, from $\omega t=78.5^\circ$ to $90^\circ$: $11.5^\circ$ of the $180^\circ$ half period, or
+$6.4\%$ of the time. In that short time the diode must replace all the charge the capacitor gave the load during the whole half period, so its
+average current while conducting is $100\times180/11.5=\SI{1.6}{A}$, sixteen times the load current, and the peaks are higher still. This is
+why rectifier diodes and transformers in smoothed supplies are rated well above the load current, and why a large smoothing capacitor makes the
+mains current flow in sharp pulses.}
+\end{challengebox}
+
+\begin{challengebox}{A majority vote}
+A safety system has three sensors, $A$, $B$ and $C$, and must act ($Y=1$) when at least two of them report a fault ($1$). (a) Write the truth table
+and show that $Y=A\cdot B+B\cdot C+C\cdot A$. (b) Build the circuit from NAND gates only.
+\challengeans{(a) $Y=1$ in the four rows with at least two $1$s: $(A,B,C)=(0,1,1),(1,0,1),(1,1,0),(1,1,1)$, and $0$ in the other four. The
+expression $A\cdot B+B\cdot C+C\cdot A$ is $1$ exactly when some pair of inputs are both $1$, that is, when at least two inputs are $1$: the same
+rows. (b) By De Morgan's second theorem applied twice,
+$A\cdot B+B\cdot C+C\cdot A=\overline{\overline{A\cdot B}\cdot\overline{B\cdot C}\cdot\overline{C\cdot A}}$. So three two-input NAND gates form
+$\overline{A\cdot B}$, $\overline{B\cdot C}$ and $\overline{C\cdot A}$, and a three-input NAND combines them. With two-input gates only, NAND the first
+two outputs, invert that with a NAND-NOT (giving their AND), and NAND the result with the third output: six two-input gates in all. Check one row:
+$A=B=1$, $C=0$ gives $\overline{A\cdot B}=0$, so the final NAND has a $0$ input and outputs $1$, as required.}
+\end{challengebox}
+
+\section*{Looking Back on Part D}
+\addcontentsline{toc}{section}{Looking Back on Part D}
+
+\textbf{Part D took the energy levels of Part~A into the crystal and put them to work.} When atoms crowd together, each level spreads
+into a band, and whether a solid conducts depends on whether its highest occupied band is full. A semiconductor's small gap lets heat, light
+and doping make carriers, electrons and holes, in controlled numbers; doping one region p-type and the next n-type makes a junction whose
+barrier passes current one way only. The diode equation, with its Boltzmann factor from \chref{ch:kinetic}, describes that one-way current;
+the rectifier, smoothed by a capacitor and steadied by a Zener diode, turns the AC of \chref{ch:ac} into the DC that electronics needs. The
+photon of \chref{ch:dualnature} runs through the optoelectronic devices both ways: a recombining pair emits it in an LED, and an absorbed photon
+makes a pair in a photodiode or solar cell, always with the band gap setting the wavelength. Finally, two-valued signals and the logic gates that
+combine them, all of which can be built from NAND or NOR alone, are the language of digital electronics.
+
+\section*{Looking Back on the Volume}
+\addcontentsline{toc}{section}{Looking Back on the Volume}
+
+This volume began with light behaving as particles and ended with ten billion silicon switches on one chip. Its four parts are one story:
+energy comes in packets, and those packets explain the atom, the nucleus and the solid.
+\begin{itemize}
+\item \textbf{Quanta and atoms (Part~A).} The photoelectric effect showed that light delivers energy in photons of $hf$, each of momentum
+$h/\lambda$ (\chref{ch:dualnature}), and de~Broglie's hypothesis, confirmed by electron diffraction, gave matter the matching wavelength. The
+nuclear atom of Rutherford's scattering, made stable by Bohr's quantised orbits, explained the hydrogen spectrum and the X-rays of heavier atoms
+through discrete energy levels (\chref{ch:atoms}).
+\item \textbf{The nucleus and its decay (Part~B).} A nucleus of $Z$ protons and $A-Z$ neutrons is a tiny drop of nuclear matter, of radius
+$R_0A^{1/3}$ and the same enormous density for every nucleus; it weighs less than its separated parts, and the deficit times $c^2$ is the
+binding energy, whose curve per nucleon peaks near iron (\chref{ch:nucleus}). Unstable nuclei move towards the valley of stability by $\alpha$,
+$\beta^\pm$ and electron-capture decays, often followed by $\gamma$ emission, obeying the conservation of energy and momentum from Volume~I
+together with charge, nucleon number and lepton number; momentum shares the energy sharply between two bodies in $\alpha$ decay and
+continuously among three in $\beta$ decay, which is how the neutrino was inferred (\chref{ch:decay}). Each nucleus decays with a fixed
+probability per unit time, which gives $N=N_0e^{-\lambda t}$, the half-life and mean life, activity, branching and the equilibria of decay chains
+(\chref{ch:decaylaw}).
+\item \textbf{Nuclear energy and its uses (Part~C).} The curve of binding energy explains the two great sources of nuclear energy: heavy nuclei release about
+\SI{200}{\MeV} by fission, sustained as a controlled chain reaction, and light nuclei release more per nucleon by fusion, which powers the Sun
+through the Coulomb barrier with the help of thermal motion and tunnelling (\chref{ch:reactions}). Read backwards, the decay law dates bones and
+rocks; dose, shielding and medical isotopes rest on it, and a simulation built from random numbers alone reproduces it (\chref{ch:nucapps}).
+\item \textbf{Semiconductor electronics (Part~D).} The energy levels of atoms become bands in a crystal; the band gap divides metals,
+semiconductors and insulators, and doping and the p--n junction give the diode, the rectifier, the Zener regulator, the LED, the photodiode, the
+solar cell and the logic gates (\chref{ch:semiconductors}).
+\end{itemize}
+
+\medskip
+\textbf{The volume in five sentences.} Light and matter both come in quanta: photons of energy $hf$ and momentum $h/\lambda$, and particles with
+a de~Broglie wavelength. In atoms, quantisation gives discrete energy levels, whose differences are the spectral lines and X-rays. In the
+nucleus, the binding energy per nucleon peaks near iron, so heavy nuclei release energy by splitting and light ones by fusing, and unstable
+nuclei decay at random with a fixed probability per unit time, which makes populations decay exponentially. In crystals, the levels of many
+atoms merge into bands, and a gap of about an electronvolt, with carriers whose number is controlled by doping, makes the semiconductor. The p--n junction built from it
+rectifies, regulates, emits and detects light, and switches the logic of every computer.
+
+\medskip
+\textbf{The volume and the book.} No new principle of mechanics was needed. Energy conservation (\chref{ch:energy}), extended by $E=mc^2$ to
+include rest energy, gives every $Q$-value and Einstein's photoelectric equation; momentum conservation (\chref{ch:collisions}) shares the
+energy of a decay, fixes the threshold of a reaction and explains the slowing of neutrons in a moderator; the $1/r$ potential energy of
+\chref{ch:gravitation} reappears, with repulsion, between nuclei and, with attraction, in the Bohr atom. From Volume~II came the statistical
+view: the Boltzmann factor of \chref{ch:kinetic} decides how often nuclei in the Sun meet fast enough to fuse, how many electrons cross a band
+gap, and how many carriers climb a junction's barrier, and the mean free path of a gas molecule reappears as the mean distance a gamma ray travels
+in lead. From Volume~IV came the circuits that the junction diode now rectifies and the fields that sweep its carriers. What the quantum added is
+discreteness, of energy in photons, atoms and bands, and the idea that a law of nature can be exact about populations while saying nothing about
+individuals. The exponential that began, in \chref{ch:toolkit}, as a mathematical function has become the signature of pure chance in decay and
+of thermal activation in every semiconductor.

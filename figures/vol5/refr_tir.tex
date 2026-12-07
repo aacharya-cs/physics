@@ -1,0 +1,40 @@
+% refr_tir: total internal reflection (fig:refr-tir).
+% A source S in water (n = 4/3) sends rays to the surface at i = 25 deg, i_c and 65 deg.
+% Critical angle i_c = asin(3/4) = 48.6 deg.  Ray 1: r = asin(n sin 25) = 34.3 deg, with a weak
+% reflection.  Ray 2: r = 90 deg, the refracted ray grazes the surface.  Ray 3: no refracted
+% ray; all the light is reflected at 65 deg.  S is at depth 2.0 below the surface.
+\begin{tikzpicture}
+  \def\h{2.0}
+  \pgfmathsetmacro\ic{asin(0.75)}
+  \pgfmathsetmacro\ra{asin(4/3*sin(25))}
+  \fill[glass,draw=none] (-1.2,0) rectangle (7.8,-\h-0.4);
+  \draw[cPrim!70!cInk,thin line] (-1.2,0) -- (7.8,0);
+  \coordinate (S) at (0,-\h);
+  \pgfmathsetmacro\xa{\h*tan(25)}
+  \pgfmathsetmacro\xb{\h*tan(\ic)}
+  \pgfmathsetmacro\xc{\h*tan(65)}
+  % ray 1
+  \draw[ray] (S) -- (\xa,0);
+  \draw[ray] (\xa,0) -- ++(90-\ra:1.7);
+  \draw[cAcc!55,thin line,mid arrow=0.6] (\xa,0) -- ++(-90+25:0.9);
+  % ray 2
+  \draw[ray] (S) -- (\xb,0);
+  \draw[ray=0.7] (\xb,0.04) -- ++(1.3,0.0);
+  \draw[cAcc!55,thin line,mid arrow=0.6] (\xb,0) -- ++(-90+\ic:1.0);
+  % ray 3
+  \draw[ray] (S) -- (\xc,0);
+  \draw[ray] (\xc,0) -- ++(-90+65:1.85);
+  % normals and angles
+  \foreach \x in {\xa,\xb,\xc} \draw[guide] (\x,0.8) -- (\x,-0.9);
+  \draw[angle arc] (\xb,-0.62) arc[start angle=-90,end angle=-90-\ic,radius=0.62];
+  \node at ($(\xb,0)+(-90-\ic/2:0.86)$) {$i_c$};
+  \draw[angle arc] (\xc,-0.6) arc[start angle=-90,end angle=-90-65,radius=0.6];
+  \node at ($(\xc,0)+(-90-32:0.82)$) {$i$};
+  \fill[cFor] (S) circle[radius=0.06];
+  \node[anchor=north,text=cFor] at (S) {$S$};
+  \node[anchor=west,font=\footnotesize,align=left] at ($(\xa,0)+(90-\ra:1.7)$) {$i<i_c$: refracted\\(and partly reflected)};
+  \node[anchor=south,font=\footnotesize] at ($(\xb,0)+(0.75,0.08)$) {$i=i_c$: grazes};
+  \node[anchor=west,font=\footnotesize,align=left] at ($(\xc,0)+(-90+65:1.85)$) {$i>i_c$: totally\\reflected};
+  \node[anchor=west] at (-1.15,0.3) {air};
+  \node[anchor=west,text=cPrim!70!cInk] at (-1.15,-0.3) {water};
+\end{tikzpicture}

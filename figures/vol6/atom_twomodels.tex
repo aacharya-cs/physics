@@ -1,0 +1,47 @@
+% atom_twomodels: alpha particles through a Thomson atom and a nuclear atom (Vol VI Ch 2, fig:atom-twomodels)
+% Schematic sizes: the atom is drawn 40 mm across; in (b) the nucleus is drawn far larger than
+% scale (a true-scale nucleus would be about 4 micrometres here, invisible).
+% (a) In the Thomson atom the positive charge fills the whole sphere, so no alpha particle
+%     meets a strong field: every path is bent by well under a degree (drawn straight).
+% (b) Nuclear atom: paths are hyperbolas of a repulsive inverse-square force, nucleus at the
+%     outer focus,  r = p/(e cos s - 1),  p = 2b^2/d,  e = sqrt(1+(2b/d)^2), deflection
+%     theta = 180 - 2 acos(1/e), that is tan(theta/2) = d/(2b).  Here d = 1.2 mm (exaggerated
+%     for visibility) and b = 13, 6, 2, 0.35 (above) and -4, -11 (below) mm, giving
+%     deflections of about 5, 11, 33 and 119 degrees, and 17, 6 degrees.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % ---------------- (a) Thomson
+  \begin{scope}
+    \fill[cCrim!13] (0,0) circle[radius=20];
+    \draw[thin line,cCrim] (0,0) circle[radius=20];
+    \foreach \x/\y in {-11/9,5/13,12/2,-4/-3,7/-10,-13/-8,1/4,-6/15,14/-11,-1/-14}{
+      \pic[scale=8] at (\x,\y) {neg charge};}
+    \foreach \b in {-17,-10,-6,0,6,11,17}{
+      \draw[curve,cPlum,-smallhead] (-30,\b) -- (30,\b+0.25*\b/17);}
+    \node[anchor=north] at (0,-28) {(a) Thomson atom};
+    \node[anchor=south,cCrim] at (0,20.5) {positive charge spread out};
+  \end{scope}
+  % ---------------- (b) nuclear atom
+  \begin{scope}[xshift=72mm]
+    \draw[guide] (0,0) circle[radius=20];
+    \foreach \x/\y in {-11/9,5/13,12/2,-4/-3,7/-10,-13/-8,1/4,-6/15,14/-11,-1/-14}{
+      \pic[scale=8] at (\x,\y) {neg charge};}
+    \def\dd{1.2}\def\Rmax{40}
+    \begin{scope}
+      \clip (-30,-21) rectangle (31,24);
+      \foreach \b/\sg in {13/1,6/1,2/1,0.35/1,4/-1,11/-1}{
+        \pgfmathsetmacro\ee{sqrt(1+(2*\b/\dd)^2)}
+        \pgfmathsetmacro\pp{2*\b*\b/\dd}
+        \pgfmathsetmacro\tinf{acos(1/\ee)}
+        \pgfmathsetmacro\psi{180-\tinf}
+        \pgfmathsetmacro\thm{acos((1+\pp/\Rmax)/\ee)}
+        \draw[curve,cPlum,-smallhead]
+          plot[domain=\thm:-\thm,samples=160,variable=\s]
+          ({\pp/(\ee*cos(\s)-1)*cos(\psi+\s)},{\sg*\pp/(\ee*cos(\s)-1)*sin(\psi+\s)});
+      }
+    \end{scope}
+    \pic[scale=6] at (0,0) {pos charge};
+    \node[anchor=north] at (0,-28) {(b) nuclear atom};
+    \node[anchor=west] at (2.6,0) {nucleus (enlarged)};
+  \end{scope}
+  \draw[velocity] (-30,-23.5) -- (-18,-23.5) node[anchor=west,cFor] {$\alpha$ beam};
+\end{tikzpicture}
