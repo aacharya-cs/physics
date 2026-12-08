@@ -1,5 +1,6 @@
 # Build the book on every push and pull request; deploy main to GitHub Pages.
-# Recreated 2026-11-16; figure cache and parallel chapter pre-build added 2026-12-06.
+# Recreated 2026-11-16; figure cache and parallel chapter pre-build added 2026-12-06;
+# actions moved to Node 24 versions and TeX Live pinned to 2023 on 2026-12-08.
 name: build
 
 on:
@@ -21,13 +22,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The figure cache: TikZ externalisation keys each figure on its own code, so a
       # restored cache only recompiles the figures that changed.  The key includes the
       # shared style and preamble, because a change there must redraw every figure.
       - name: Restore the figure cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: figures-cache
           key: figs-${{ hashFiles('figures/bookstyle.tex', 'preamble.tex') }}-${{ hashFiles('figures/**/*.tex') }}
@@ -40,6 +41,10 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
+          # Pinned to the TeX Live used for local builds and checks, so the published PDF
+          # has exactly the verified layout (TeX Live 2026 broke lines differently: 2 fewer
+          # pages and 3 overfull boxes).  Change together with the local installation.
+          texlive_version: 2023
           latexmk_shell_escape: true
           pre_compile: |
             mkdir -p figures-cache build
@@ -51,7 +56,7 @@ jobs:
           ! grep -q 'undefined' main.log
           if grep -q 'Overfull' main.log; then grep 'Overfull' main.log; fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -62,7 +67,7 @@ jobs:
           python3 tools/compress_pdf.py main.pdf site/Physics.pdf
           cp tools/index.html site/index.html
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Physics
           path: site/Physics.pdf
@@ -86,7 +91,7 @@ jobs:
           gh release upload latest-build site/Physics.pdf --clobber
 
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_PAGES == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -102,4 +107,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -34,7 +34,7 @@ line spread 1.0, A4 margins inner 25 / outer 22 / top 22 / bottom 25 mm. Ruled b
 (their small-caps label needs it), other boxes 6-6.5pt; the label of a left-hairline box (Derivation, Example, Remark, Problem type, Challenge) is real text inside the box, never an overlay, because an overlay's clearance is dropped when a box starts a page and the body then overprints the label; sections 14pt above. Figure labels are \small
 (9.6pt, subscripts 6.7pt), so they stay in proportion to the body; preview.tex matches. A clean build: fill the cache with parallel `tools/chapter.sh` runs (a few minutes), then latexmk.
 `python3 tools/census.py` prints the content census; `python3 tools/census.py OLD NEW` diffs two copies.
-CI: `.github/workflows/build.yml` builds every push (latexmk with shell-escape), fails on errors or
+CI: `.github/workflows/build.yml` builds every push (latexmk with shell-escape, TeX Live pinned to 2023 to match the local install, so the published PDF has the verified layout; TeX Live 2026 gave 2 fewer pages and 3 overfull boxes), fails on errors or
 undefined references, attaches `Physics.pdf` as the run's artifact, and on `main` replaces the PDF on the
 "Latest build" release (tag `latest-build`; link `releases/latest/download/Physics.pdf`). Deploying `main` to GitHub
 Pages (https://aacharya-cs.github.io/physics/Physics.pdf, opens in the browser) is on: the repository variable `DEPLOY_PAGES` is `true`. The first run passed (2026-11-16).
@@ -184,7 +184,7 @@ All boxes share one counter (`bxcount`, numbered chapter.N). Use the box whose m
 | `\archq{Title}{Tell}{Method}{Trap}{Question}{A}{B}{C}{D}` (builds an `archbox`) | left hairline | Problem type with an exam-style MCQ; put `\archans{Letter}{reason}` at the end of the (D) argument, which stores the answer and prints it below the options |
 | `challengebox{Title}` | left hairline | Challenge problem (`\challengeans` for answers) |
 | `remarkbox{Title}` | left hairline | Remark, aside, history |
-| `trapbox{Title}` | small italic lead | Caution (common error) |
+| `trapbox{title}` | small italic lead | Caution (common error); it prints "Caution: title.", so the title starts lowercase (except proper names: Newton's, Lenz's, Bohr) |
 | `motivbox{Lead}`, `\why{}`, `\inwords{}`, `\scopebox{}` | small italic lead | Motivation, why it matters, plain-words restatement, syllabus scope |
 
 `\ans{...}` right-aligns a short answer at the end of a practice problem.
