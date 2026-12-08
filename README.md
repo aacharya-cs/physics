@@ -19,7 +19,7 @@ A LaTeX physics textbook for JEE and NEET preparation, published as one PDF in v
   radioactive decay and its law, nuclear reactions and applications; semiconductor electronics
   (8 chapters, four parts), with a glossary.
 
-Volumes I-III are the Class 11 course, IV-VI Class 12. Chapter numbers restart in each volume. All 727 figures are drawn natively in TikZ/PGFPlots; every
+Volumes I-III are the Class 11 course, IV-VI Class 12. Chapter numbers restart in each volume. All 738 figures are drawn natively in TikZ/PGFPlots; every
 chapter ends with exam-style Problem Types (single-correct MCQs with the method and the trap).
 
 **Read online:** https://aacharya-cs.github.io/physics/Physics.pdf (opens in the browser)<br>

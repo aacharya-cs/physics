@@ -1,0 +1,31 @@
+% wav_tension_components: resolving the tension at one end of a string element
+% (Vol III Ch 4, fig:wav-components).
+% String y = 0.1 x^2 (cm, curvature exaggerated) from x = 0 to the end P = (3, 0.9), where the slope is
+% 0.6, so theta = atan 0.6 = 30.96 deg.  F_T (crimson) along the tangent, length 2.2 cm:
+% (2.2 cos theta, 2.2 sin theta) = (1.886, 1.132).  Components crimson dashed (style component):
+% F_T cos theta along x, F_T sin theta transverse.  Slope triangle on the tangent extended back from P
+% by run 2.5 cm, rise 1.5 cm (1.5/2.5 = 0.6 = tan theta), drawn below the convex string.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (P) at (3,0.9);
+  % string
+  \draw[cPrim,curve,domain=-0.6:3,samples=50,smooth] plot (\x,{0.1*\x*\x});
+  % tangent extended back, and the slope triangle (run 2.5, rise 1.5: ratio 0.6)
+  \draw[guide] (P) -- (0.5,-0.6);
+  \draw[cSteel,thin line] (0.5,-0.6) -- (3,-0.6) -- (P);
+  \draw[cSteel,thin line] (2.8,-0.6) -- (2.8,-0.4) -- (3,-0.4);
+  \node[cSteel,anchor=north] at (1.75,-0.6) {run};
+  \node[cSteel,anchor=west] at (3.0,-0.15) {rise};
+  \node[cSteel] at (1.25,-0.45) {$\theta$};
+  \node[anchor=east,align=right] at (0.6,1.2) {slope $=\dfrac{\text{rise}}{\text{run}}=\tan\theta=\dfrac{\partial y}{\partial x}$};
+  % tension and its components
+  \draw[guide] (4.886,0.9) -- (4.886,2.032) -- (3,2.032);
+  \draw[component,cCrim] (P) -- (4.886,0.9);
+  \draw[component,cCrim] (P) -- (3,2.032);
+  \draw[force] (P) -- (4.886,2.032) node[anchor=south west,inner sep=1pt] {$F_T$};
+  \node[cCrim,anchor=north] at (4.1,0.88) {$F_T\cos\theta$};
+  \node[cCrim,anchor=east] at (2.95,1.75) {$F_T\sin\theta$};
+  % angle
+  \draw[angle arc] ($(P)+(0.8,0)$) arc[start angle=0,end angle=30.96,radius=0.8];
+  \node at ($(P)+(15:1.08)$) {$\theta$};
+  \node[dot,cInk,minimum size=3pt] at (P) {};
+\end{tikzpicture}

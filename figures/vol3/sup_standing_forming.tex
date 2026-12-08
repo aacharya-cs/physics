@@ -1,0 +1,37 @@
+% sup_standing_forming: a standing wave forming as the reflection returns
+% (Vol III Ch 6, fig:sup-standing-forming).
+% Fixed end at x = 0, string along x < 0, lambda = 2.4 cm (k = 150 deg/cm), A = 0.25 cm.
+% Incident y_i = A sin(kx - wt) fills the string; it first reached the wall at t = 0.
+% Reflected y_r = A sin(kx + wt) exists only for -vt < x < 0 (its front moves left at v);
+% y_i + y_r = 0 at x = 0 for all t, and y_r = 0 at its own front (k(-vt) + wt = 0), so the
+% string is continuous there.  Panels at t = T/2, T, 2T: fronts at -lambda/2, -lambda, -2 lambda;
+% cos(wt) = -1, 1, 1, so the standing part shows its full height 2A |sin kx|.
+% Shaded: the region each point of the string sweeps out (envelope): +-2A|sin kx| where the
+% two waves overlap, +-A where only the incident wave has arrived.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    declare function={kk=150;}]
+  \foreach \t/\r/\lab in {0.5/0/{$t=T/2$}, 1/1/{$t=T$}, 2/2/{$t=2T$}}{
+    \begin{scope}[yshift=-\r*1.55cm]
+      \pgfmathsetmacro\xf{-2.4*\t}
+      % envelopes
+      \fill[cPrim!10] (-6,-0.25) rectangle (\xf,0.25);
+      \fill[cTeal!18,domain=\xf:0,samples=80] plot (\x,{0.5*abs(sin(kk*\x))})
+        -- plot[domain=0:\xf] (\x,{-0.5*abs(sin(kk*\x))}) -- cycle;
+      \draw[guide] (-6,0) -- (0,0);
+      % the string
+      \draw[curve,domain=-6:\xf,samples=150] plot (\x,{0.25*sin(kk*\x-360*\t)});
+      \draw[curve,domain=\xf:0,samples=100] plot (\x,{0.25*sin(kk*\x-360*\t)+0.25*sin(kk*\x+360*\t)});
+      % the reflection's front
+      \draw[thin line,cSteel,dash pattern=on 2pt off 1.5pt] (\xf,-0.62) -- (\xf,0.62);
+      \draw[velocity,cSteel] (\xf,0.62) -- ++(-0.55,0);
+      % wall
+      \fill[mirror back] (0,-0.62) rectangle (0.2,0.62);
+      \draw[outline] (0,-0.62) -- (0,0.62);
+      \node[anchor=east] at (-6.15,0) {\lab};
+    \end{scope}}
+  \node[anchor=south,font=\footnotesize,text=cSteel] at (-1.75,0.62) {front of reflected wave};
+  \fill[cPrim!10] (-6,-4.05) rectangle (-5.6,-3.85);
+  \node[anchor=west,font=\footnotesize] at (-5.55,-3.95) {incident wave only};
+  \fill[cTeal!18] (-2.3,-4.05) rectangle (-1.9,-3.85);
+  \node[anchor=west,font=\footnotesize] at (-1.85,-3.95) {standing wave};
+\end{tikzpicture}

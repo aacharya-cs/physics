@@ -1,0 +1,41 @@
+% sup_sum_product: the sum-to-product identity as the sum of two unit arrows
+% (Vol III Ch 6, fig:sup-sum-product, Derivation der:sup-sum-product)
+% Unit arrows (length 2.6 cm) at C = 70 deg and D = 20 deg.  Halfway direction
+% theta+ = (C+D)/2 = 45 deg, half-difference theta- = (C-D)/2 = 25 deg.  Each arrow makes the angle h
+% with M; resolved along M each gives cos h, across M they give +sin h and -sin h, which cancel.
+% Sum: length 2 cos 25 = 1.813 units = 4.71 cm along 45 deg, tip (3.33, 3.33) cm.
+% Its vertical component 2 sin 45 cos 25 = 1.282 = sin 70 + sin 20 = 0.940 + 0.342 (checked).
+% Arrows teal (components and legs), the sum ink, guides grey.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\u{2.6}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at ({\u*cos(70)},{\u*sin(70)});
+  \coordinate (Q) at ({\u*cos(20)},{\u*sin(20)});
+  \coordinate (S) at ({\u*(cos(70)+cos(20))},{\u*(sin(70)+sin(20))});
+  % axes
+  \draw[thin line,-smallhead] (-0.3,0) -- (4.6,0);
+  \draw[thin line,-smallhead] (0,-0.3) -- (0,4.0);
+  % bisector (direction M)
+  \draw[guide] (O) -- (45:5.4) node[anchor=south west,text=cGrey,inner sep=1pt] {direction $\theta_{+}$};
+  % parallelogram (a rhombus) completing the sum
+  \draw[parallelogram] (P) -- (S) -- (Q);
+  % the two unit arrows and their sum
+  \draw[vector,cTeal] (O) -- (P) node[pos=0.62,anchor=east,text=cTeal] {$1$};
+  \draw[vector,cTeal] (O) -- (Q) node[pos=0.8,anchor=north,text=cTeal] {$1$};
+  \draw[vector] (O) -- (S) node[pos=0.58,anchor=north west,inner sep=1.5pt,fill=white] {$2\cos\theta_{-}$};
+  % angles C and D from the horizontal
+  \draw[angle arc] (0.95,0) arc[start angle=0,end angle=20,radius=0.95];
+  \node at (10:1.18) {$D$};
+  \draw[angle arc] (0.55,0) arc[start angle=0,end angle=70,radius=0.55];
+  \node at (57:0.78) {$C$};
+  % the half-difference theta- on each side of M
+  \draw[angle arc,cSteel] (20:1.7) arc[start angle=20,end angle=45,radius=1.7];
+  \draw[angle arc,cSteel] (45:1.85) arc[start angle=45,end angle=70,radius=1.85];
+  \node[text=cSteel] at (32:2.0) {$\theta_{-}$};
+  \node[text=cSteel] at (59:2.1) {$\theta_{-}$};
+  % vertical component of the sum
+  \draw[dimtick] (S) -- (0,{\u*(sin(70)+sin(20))});
+  \node[anchor=east] at (0,{\u*(sin(70)+sin(20))}) {$\sin C+\sin D$};
+  \draw[dimtick] (S) -- ({\u*(cos(70)+cos(20))},0);
+  \node[anchor=north] at ({\u*(cos(70)+cos(20))},-0.05) {$\cos C+\cos D$};
+\end{tikzpicture}

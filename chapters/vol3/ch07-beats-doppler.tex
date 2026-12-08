@@ -18,13 +18,16 @@ shift is to listen for the beats between the shifted wave and the original.
 The chapter takes the principle of superposition of \chref{ch:standing} and applies it in time rather than in space.
 There, two waves travelling in opposite directions made a pattern fixed in space, the standing wave; here, two waves of
 nearly equal frequency at one place make a pattern that repeats in time, the beat. The sum is turned into a product
-with a trigonometric identity, and the phasors of the Foundations (Section~\ref{sec:f-phasor}) give a picture of why the
-loudness throbs. The second half needs the wave speed of \chref{ch:wavespeed}, the relation $v=f\lambda$ of
-\chref{ch:travelling}, and the relative velocity of \chref{ch:relative}. It derives the frequency heard from a
-moving source and by a moving observer, explains why the two are not the same, and extends the result to wind, to
-motion at an angle, to reflection from a moving target and to a source faster than sound, where the wavefronts pile
-into a shock cone. The Doppler effect for light, which needs relativity, is met only as a remark linked to Volume~IV
-(\chref{ch:emwaves}). The chapter closes Part~B and the volume, so it ends by looking back over both.
+with the sum-to-product identity already used for interference and standing waves in \chref{ch:standing}, and the
+phasors of the Foundations (Section~\ref{sec:f-phasor}) give a second picture of why the loudness throbs. The second half
+needs only three earlier ideas: that the speed of sound is fixed by the medium (\chref{ch:wavespeed}), that the
+frequency heard is the number of crests met per second (the relation $v=f\lambda$ of \chref{ch:travelling}), and the
+relative velocity of \chref{ch:relative}. From them it derives \emph{one} Doppler formula, in which the source sets the
+wavelength and the observer sets the rate at which crests are met; every other case (a moving source, a moving observer,
+both, a wind, motion at an angle, an echo from a moving target, an ultrasound scanner) is that formula with something
+substituted. A source faster than sound needs a different geometry, the shock cone, and gets its own derivation. Light,
+which needs relativity, is met only in a short note linked to Volume~IV (\chref{ch:emwaves}). The chapter closes Part~B
+and the volume, so it ends by looking back over both.
 \end{motivbox}
 
 Three idealisations run through the chapter, and each is flagged where it matters. The waves are of small amplitude,
@@ -47,68 +50,80 @@ a stopwatch.
 
 \subsection{Two close frequencies at one place}
 
+Begin with a picture you have probably seen without noticing. Two cars wait side by side at a traffic light, both
+indicating a turn. Their indicators blink at nearly, but not exactly, the same rate, say $60$ and $66$ times a minute. For
+a moment they flash together; then one creeps ahead, until they flash alternately; then it creeps further and they are
+together again. The faster one gains one whole blink on the other every time they come back into step, and it gains
+$66-60=6$ blinks a minute, so they are in step every ten seconds. The rhythm of ``together, alternate, together'' is set
+by the \emph{difference} of the two rates, not by either rate.
+
+Two sound waves of nearly equal frequency do exactly this at your ear (Figure~\ref{fig:dop-beats}, top). When they are
+in step, crest arrives with crest and the two displacements add: the sound is loud. Half a cycle of the drift later,
+crest arrives with trough and they cancel: the sound is faint. Then they drift back into step. The derivation below turns
+this picture into a formula and finds how often the loud moments come.
+
 Fix attention on one point, say the listener's ear, and let two sound waves of frequencies $f_1$ and $f_2$ arrive
-there. At that point each wave is a sinusoidal history in time (the second view of a travelling wave in
-Section~\ref{sec:f-wave}): the displacement of the air is $A\sin(2\pi f_1 t)$ for the first and $A\sin(2\pi f_2 t)$ for
-the second. Take equal amplitudes $A$ first, and start the clock when both are in phase.
-
-\begin{derivbox}{Beats: the sum of two close frequencies}
-\stepn{1} \textbf{Superpose.} At the point, the total displacement is
-\[
-y=A\sin(2\pi f_1t)+A\sin(2\pi f_2t).
-\]
-\stepn{2} \textbf{The identity.} The sum-to-product identity that built the standing wave in \chref{ch:standing}
-(Section~\ref{sec:standing}), which follows from adding the expansions of $\sin(a+b)$ and $\sin(a-b)$:
-\[
-\sin C+\sin D=2\sin\frac{C+D}{2}\,\cos\frac{C-D}{2}.
-\]
-The identity turns a \emph{sum} of two oscillations into a \emph{product}.
-
-\stepn{3} \textbf{Apply it.} With $C=2\pi f_1t$ and $D=2\pi f_2t$, and writing $\Delta f=f_1-f_2$ for the difference
-and $\bar f=\tfrac12(f_1+f_2)$ for the average,
-\[
-\boxed{\;y=\underbrace{2A\cos(\pi\,\Delta f\,t)}_{\text{slow envelope}}\;\sin(2\pi\bar f\,t)\;}
-\]
-\stepn{4} \textbf{Read it.} When $\Delta f$ is small compared with $\bar f$, the factor $\sin(2\pi\bar ft)$ goes through
-many cycles while $\cos(\pi\,\Delta f\,t)$ hardly changes. So the sum is an oscillation at the average frequency
-$\bar f$ whose amplitude, $|2A\cos(\pi\,\Delta f\,t)|$, swings slowly between $2A$ (the waves in phase) and zero (the
-waves in antiphase).
-\end{derivbox}
-
-Figure~\ref{fig:dop-beats} shows the result computed for $f_1=10.5$ and $f_2=9.5$ in arbitrary units. The pitch heard
-is that of $\bar f$, between the two; for two forks of \SI{256}{Hz} and \SI{260}{Hz} it is \SI{258}{Hz}, which the ear cannot
-tell from either. What the ear does notice is the amplitude, which grows to $2A$, falls to zero, and grows again.
+there. At that point each wave is a sinusoidal history in time (the second of the two views of a travelling
+wave in \chref{ch:travelling}, Section~\ref{sec:progressive}, where the snapshot and the history were compared): the displacement of the air is $A\sin(2\pi f_1 t)$ for the first and $A\sin(2\pi f_2 t)$ for
+the second. The angle $2\pi f_1t$ is the phase, measured in radians (Foundations, Section~\ref{sec:f-sinusoid}): it grows
+by $2\pi$, one full turn, in each period $1/f_1$. Take equal amplitudes $A$ first, and start the clock when both are in
+phase.
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{dop_beats}
-\figcaption{fig:dop-beats}{Two equal tones of nearly equal frequency, added at one place (computed for $f_1=10.5$,
-$f_2=9.5$). The sum oscillates at the average frequency inside the dashed envelope $\pm2A\cos(\pi\,\Delta f\,t)$.
-Notice that the loud moments, where the two tones are in phase, come once every $1/|f_1-f_2|$, and that between them
-the tones are in antiphase and almost cancel.}
+\figcaption{fig:dop-beats}{Top: two equal tones of nearly equal frequency at one place (computed for $f_1=10.5$,
+$f_2=9.5$ in arbitrary units), drifting from in step to crest on trough and back. Bottom: their sum, which oscillates at the
+average frequency inside the dashed envelope $\pm2A\cos(\pi\,\Delta f\,t)$. Notice that the loud moments, where the two
+tones are in step, come once every $1/|f_1-f_2|$, and that between them the tones almost cancel.}
 \end{figure}
 
-\subsection{The beat frequency, and why it is not half the difference}
+\begin{derivbox}{Beats: the sum of two close frequencies, and the beat frequency}\label{der:dop-beats}
+\emph{Model.} Two sinusoidal waves of equal amplitude $A$ and frequencies $f_1$, $f_2$ arrive at one point; they are small
+enough to superpose (\chref{ch:standing}), and $\Delta f=f_1-f_2$ is small compared with either frequency.
 
-The envelope $2A\cos(\pi\,\Delta f\,t)$ has the frequency $\Delta f/2$, and it is tempting to call that the beat
-frequency. It is not, and the reason is worth a derivation, because it is a favourite examination trap.
-
-\begin{derivbox}{The beat frequency is the difference of the frequencies}
-\stepn{1} \textbf{What the ear responds to.} Loudness follows the intensity, the energy the wave delivers per second
-per unit area, and the intensity of a sound wave is proportional to the square of its amplitude (\chref{ch:travelling}).
-The sign of the envelope does not matter: an envelope of $-2A$ is as loud as one of $+2A$.
-
-\stepn{2} \textbf{Square the envelope.} Using $\cos^2\theta=\tfrac12(1+\cos2\theta)$,
+\stepn{1} \textbf{Superpose.} At the point, the total displacement is the sum of the two:
 \[
-\Inten\propto\bigl(2A\cos(\pi\,\Delta f\,t)\bigr)^2=2A^2\bigl[1+\cos(2\pi\,\Delta f\,t)\bigr].
+y=A\sin(2\pi f_1t)+A\sin(2\pi f_2t).
 \]
-\stepn{3} \textbf{Read off its frequency.} The intensity oscillates as $\cos(2\pi\,\Delta f\,t)$, that is, with frequency
-$\Delta f$. The envelope's cosine has two peaks of magnitude in each of its cycles, one positive and one negative, and
+\stepn{2} \textbf{Turn the sum into a product.} Recall the sum-to-product identity, Equation~\eqref{eq:sum-to-product}
+of \chref{ch:standing}, derived there by adding two arrows:
+$\sin C+\sin D=2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$. Here $C=2\pi f_1t$ and $D=2\pi f_2t$, so
+\[
+\frac{C+D}{2}=2\pi\,\frac{f_1+f_2}{2}\,t=2\pi\bar f\,t,\qquad \frac{C-D}{2}=\pi\,(f_1-f_2)\,t=\pi\,\Delta f\,t,
+\]
+where $\bar f=\tfrac12(f_1+f_2)$ is the average frequency. Therefore
+\[
+\boxed{\;y=\underbrace{2A\cos(\pi\,\Delta f\,t)}_{\text{slow envelope}}\;\sin(2\pi\bar f\,t)\;}
+\]
+\stepn{3} \textbf{Read it.} The factor $\sin(2\pi\bar ft)$ is a tone at the average frequency. The factor in front changes
+slowly: for forks of \SI{256}{Hz} and \SI{260}{Hz}, $\bar f=\SI{258}{Hz}$ while $\Delta f=\SI{4}{Hz}$, so the tone goes through
+about $65$ cycles while $\pi\,\Delta f\,t$ advances by a half-turn. So the sum is a tone at $\bar f$ whose amplitude,
+$|2A\cos(\pi\,\Delta f\,t)|$, swings slowly between $2A$ (the waves in step) and zero (crest on trough), as in the lower
+part of Figure~\ref{fig:dop-beats}.
+
+\stepn{4} \textbf{What the ear responds to.} Loudness follows the intensity, the energy delivered per second per unit
+area, and the intensity of a sound wave is proportional to the square of its amplitude (\chref{ch:travelling},
+Section~\ref{sec:wave-energy}). So the sign of the envelope does not matter: an envelope of $-2A$ is as loud as one of $+2A$.
+
+\stepn{5} \textbf{Square the envelope.} Use $\cos^2\theta=\tfrac12(1+\cos2\theta)$, which is the second identity of
+Equation~\eqref{eq:sum-to-product} with $C=2\theta$ and $D=0$: $\cos2\theta+\cos0=2\cos\theta\cos\theta$, and $\cos0=1$.
+With $\theta=\pi\,\Delta f\,t$,
+\[
+\Inten\propto\bigl(2A\cos(\pi\,\Delta f\,t)\bigr)^2=4A^2\cdot\tfrac12\bigl[1+\cos(2\pi\,\Delta f\,t)\bigr]
+=2A^2\bigl[1+\cos(2\pi\,\Delta f\,t)\bigr].
+\]
+\stepn{6} \textbf{Read off its frequency.} The intensity oscillates as $\cos(2\pi\,\Delta f\,t)$, that is, with frequency
+$\Delta f$. The envelope's cosine has two peaks of magnitude in each of its own cycles, one positive and one negative, and
 the ear hears both (Figure~\ref{fig:dop-beatloudness}). So the number of loud moments per second is
 \[
 \boxed{\;f_b=|f_1-f_2|\;}
 \]
-and the beat period is $T_b=1/|f_1-f_2|$.
+and the beat period is $T_b=1/|f_1-f_2|$, just as the indicators came into step once per blink gained.
+
+\emph{Meaning and limits.} The sum of two close tones is one tone of the average pitch, throbbing at the difference
+frequency. The description needs $\Delta f\ll\bar f$, so that the envelope changes little during one cycle of the tone;
+unequal amplitudes are treated below, and the ear's own limits in Section~\ref{sec:beats-limits}.
 \end{derivbox}
 
 \begin{figure}[htbp]
@@ -132,17 +147,18 @@ beat period $T_b=1/f_b$.
 \begin{trapbox}{the envelope's frequency is not the beat frequency}
 The envelope $\cos(\pi\,\Delta f\,t)$ has frequency $\Delta f/2$, so a quick reading of the formula suggests beats at
 half the difference. But a beat is a moment of maximum \emph{loudness}, and loudness ignores the sign of the
-amplitude. Two loud moments occur in every cycle of the envelope, so $f_b=|f_1-f_2|$, not $\tfrac12|f_1-f_2|$.
+amplitude: $f_b=|f_1-f_2|$, not $\tfrac12|f_1-f_2|$.
 \end{trapbox}
 
-There is a second way to see the same result, which needs no identity at all. Draw each tone as a phasor
-(Section~\ref{sec:f-phasor}): an arrow of length $A$ turning at $2\pi f_1$ for the first and at $2\pi f_2$ for the second.
-The Foundations added phasors of the \emph{same} frequency, which turn together, so the angle between them stays fixed.
-These two turn at slightly different rates, so the angle between them grows steadily, at the rate $2\pi(f_1-f_2)$.
-Watch them from a frame turning with the second phasor (Figure~\ref{fig:dop-beatphasor}): the first creeps round it. When
-the two arrows point the same way, the resultant is $2A$ and the sound is loud; half a turn later they point opposite
-ways and the resultant vanishes. The first gains one full turn on the second, and the sound goes from loud to loud, in a
-time $1/|f_1-f_2|$. That is one beat.
+\emph{Another way to see it: phasors.} The same result needs no identity at all, and the picture handles a case the
+identity cannot. Draw each tone as a phasor (Foundations, Section~\ref{sec:f-phasor}): an arrow of length $A$ turning at $2\pi f_1$
+for the first and at $2\pi f_2$ for the second, whose projection is the displacement. The Foundations added phasors of the
+\emph{same} frequency, which turn together, so the angle between them stays fixed. These two turn at slightly different
+rates, so the angle between them grows steadily, at the rate $2\pi(f_1-f_2)$. Watch them from a frame turning with the
+second phasor (Figure~\ref{fig:dop-beatphasor}): the first creeps round it, like the faster indicator gaining on the
+slower. When the two arrows point the same way, the resultant is $2A$ and the sound is loud; half a turn later they point
+opposite ways and the resultant vanishes. The first gains one full turn on the second, and the sound goes from loud to
+loud, in a time $1/|f_1-f_2|$. That is one beat.
 
 \begin{figure}[htbp]
 \centering
@@ -154,16 +170,16 @@ one beat per turn gained.}
 \end{figure}
 
 The phasor picture also handles unequal amplitudes, which the identity does not. If the tones have amplitudes $A_1$ and
-$A_2$, the angle between the phasors at time $t$ is $2\pi\,\Delta f\,t$, and the cosine rule of the Foundations gives the
-resultant amplitude
+$A_2$, the angle between the phasors at time $t$ is $2\pi\,\Delta f\,t$, and the cosine rule that gave the interference of
+two waves in \chref{ch:standing}, now with a phase difference that grows steadily, gives the resultant amplitude
 \[
-R^2=A_1^2+A_2^2+2A_1A_2\cos(2\pi\,\Delta f\,t),
+A_{\text{res}}^2=A_1^2+A_2^2+2A_1A_2\cos(2\pi\,\Delta f\,t),
 \]
 valid while $\Delta f\ll\bar f$, so that the angle hardly changes during one cycle of the tone. The amplitude now swings
-between $A_1+A_2$ and $|A_1-A_2|$, still with frequency $\Delta f$ (Figure~\ref{fig:dop-beatsunequal}). The sound waxes and
-wanes but never falls silent, and the beats are clearest when the two amplitudes are nearly equal, which is why a tuner
-strikes the two strings equally hard. With $A_2=A_1/2$ the intensity swings between $(1.5A_1)^2$ and $(0.5A_1)^2$, a ratio
-of $9$, still an easily heard throb.
+between $A_1+A_2$ (cosine $+1$) and $|A_1-A_2|$ (cosine $-1$), still with frequency $\Delta f$
+(Figure~\ref{fig:dop-beatsunequal}). The sound waxes and wanes but never falls silent, and the beats are clearest when the
+two amplitudes are nearly equal, which is why a tuner strikes the two strings equally hard. With $A_2=A_1/2$ the intensity
+swings between $(1.5A_1)^2$ and $(0.5A_1)^2$, a ratio of $9$, still an easily heard throb.
 
 \begin{figure}[htbp]
 \centering
@@ -215,10 +231,12 @@ direction and watch what the beats do.
 \item From the beat frequency $f_b$ with a known source $f_0$, write both candidates: $f=f_0+f_b$ or $f=f_0-f_b$.
 \item Know which way the change moves the unknown's frequency:
   \begin{itemize}
-  \item \emph{loading} a fork's prongs with wax adds mass and \emph{lowers} its frequency;
+  \item \emph{loading} a fork's prongs with wax adds mass and \emph{lowers} its frequency (a heavier oscillator on the
+  same spring is slower, $\omega=\sqrt{k/m}$, \chref{ch:shmsystems});
   \item \emph{filing} the prongs removes mass and \emph{raises} it;
-  \item \emph{tightening} a string raises its frequency, since $f\propto\sqrt{F_T}$ (\chref{ch:wavespeed});
-  \item warming an air column raises its frequency, since the speed of sound rises (\chref{ch:wavespeed}).
+  \item \emph{tightening} a string raises its frequency, since $f\propto\sqrt{F_T}$ (\chref{ch:travelling}, Section~\ref{sec:wave-equation});
+  \item warming an air column raises its frequency, since the speed of sound rises (\chref{ch:wavespeed}) while the
+  column's length fixes the wavelength (\chref{ch:standing}).
   \end{itemize}
 \item For each candidate, ask whether that change brings it \emph{towards} $f_0$ (beats slow) or \emph{away} from $f_0$
 (beats quicken). Keep the candidate that matches what was observed.
@@ -281,7 +299,7 @@ changed to bring it into tune?
 \SI{440}{Hz} while going up: it was already above, at \SI{443}{Hz}.
 
 \emph{The tension.} For a string of fixed length and mass the frequency of each mode is proportional to the wave speed,
-$\sqrt{F_T/\mu}$ (\chref{ch:wavespeed}), so $f\propto\sqrt{F_T}$ and
+$\sqrt{F_T/\mu}$ (\chref{ch:travelling}, Section~\ref{sec:wave-equation}; the modes are in Section~\ref{sec:string-modes}), so $f\propto\sqrt{F_T}$ and
 \[
 \frac{F_T'}{F_T}=\left(\frac{440}{443}\right)^2=0.9865 .
 \]
@@ -328,11 +346,16 @@ syllabi and is included for understanding.}
 You already know this effect by ear. An ambulance races towards you with its siren high and urgent; then it passes, and
 the pitch \emph{drops}, sagging as it recedes, though the siren itself never changed. The same physics lets a radar gun
 clock a car, lets an ultrasound scanner measure blood flow in an artery, and lets astronomers find that distant galaxies
-are rushing away from us. All of it comes from one mechanism: when the source or the observer moves through the medium,
-the \emph{observed} frequency differs from the emitted one, not because the source changes, but because the crests
-arrive at a different rate. The effect is named after Christian Doppler, who proposed it in 1842; it was tested for
+are rushing away from us. The effect is named after Christian Doppler, who proposed it in 1842; it was tested for
 sound in 1845 by Buys Ballot, with trumpeters on an open railway carriage and musicians with perfect pitch beside the
 track.
+
+The key is a definition you met in Class~9: the frequency of a sound is the number of compressions (crests) that pass a
+point each second. So the frequency an observer \emph{hears} is the number of crests that reach the ear each second. If
+source and listener are at rest, that is the number the source sends out each second, since no crest is created or lost on
+the way. If either moves through the air, the two numbers need not agree. Nothing happens to the source, and the sound
+does not travel faster or slower because its source moves: its speed through the air is fixed by the air's elasticity and
+density alone (\chref{ch:wavespeed}). What changes is the \emph{rate at which crests arrive}.
 
 Throughout this section $f$ is the frequency the source emits, measured by someone travelling with the source, and $f'$
 the frequency an observer hears. The wave speed $v$ is the speed of sound \emph{relative to the air}; $v_s$ and $v_o$ are
@@ -352,151 +375,71 @@ ahead, a shorter wavelength and a higher pitch, and spread out behind, a longer 
 own frequency never changes.}
 \end{figure}
 
-\subsection{A moving source}\label{sec:dop-source}
+\subsection{One derivation for every case}\label{sec:dop-general}
 
-Begin with the source moving and the observer at rest in still air. The question is how far apart the crests are in
-front of the source, because a stationary observer receives them at the wave speed $v$, and the frequency heard is $v$
-divided by the spacing.
-
-\begin{derivbox}{A source moving through still air}
-\stepn{1} \textbf{One period of the source.} The source emits a crest, and a period $T=1/f$ later the next one. During that
-period the first crest travels a distance $vT$ through the air, in every direction from where it was emitted.
-
-\stepn{2} \textbf{The source follows.} Meanwhile the source moves a distance $v_sT$ in the direction of its motion. So when
-the second crest is emitted, the first is $vT-v_sT$ ahead of it, and $vT+v_sT$ behind it. These are the wavelengths in the
-air:
+Two separate questions decide how many crests an observer meets each second, and it pays to keep them apart.
+\begin{itemize}
+\item \emph{How far apart are the crests in the air?} The spacing is fixed at the moment the crests are laid down, so it
+is decided by the source and its motion. Once a crest is in the air, nothing the observer does can move it.
+\item \emph{How fast does the observer sweep through them?} That depends on the speed of the crests relative to the
+observer, so on the observer's motion.
+\end{itemize}
+A wave train of crests spaced $\lambda$ apart, moving past an observer at a relative speed $u_{\text{rel}}$, delivers in
+one second a length $u_{\text{rel}}$ of itself, which holds $u_{\text{rel}}/\lambda$ crests. So
 \[
-\lambda'=\frac{v-v_s}{f}\quad\text{ahead},\qquad \lambda''=\frac{v+v_s}{f}\quad\text{behind}.
+f'=\frac{\text{speed of the crests relative to the observer}}{\text{spacing of the crests}}.
 \]
-\stepn{3} \textbf{The frequency heard.} A stationary observer ahead receives these crests at speed $v$, since sound travels
-at $v$ through still air whatever its source is doing. The frequency heard is
+For an observer at rest this is the Class~9 relation $f=v/\lambda$. The derivation finds the two pieces in turn.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dop_sourcestep}
+\figcaption{fig:dop-sourcestep}{How a moving source sets the wavelength in the air. (a) At $t=0$ the source, at $E_1$,
+emits a crest. (b) One period later that crest is a circle of radius $vT$, still centred on $E_1$, because it travels
+through the air and not with the source; the source has moved $v_sT$ to $E_2$ and emits the next crest. Notice that the gap
+ahead is $vT-v_sT$ and the gap behind $vT+v_sT$, and that the observer has no say in either.}
+\end{figure}
+
+\begin{derivbox}{The Doppler formula: the source sets the wavelength, the observer the rate of meeting}\label{der:dop-general}
+\emph{Model.} Still, uniform air, in which sound travels at $v$ in every direction whatever its source is doing. A point
+source S emits crests at its own frequency $f$, one every period $T=1/f$. S and a point observer O move along the line
+joining them at steady speeds $v_s$ (S towards O) and $v_o$ (O towards S), both measured relative to the air, with $v_s<v$.
+
+\stepn{1} \textbf{The source sets the spacing} (Figure~\ref{fig:dop-sourcestep}). At $t=0$ the source is at $E_1$ and emits
+a crest. In the next period that crest travels a distance $vT$ through the air, in every direction from $E_1$. Meanwhile
+the source moves $v_sT$ towards O, to $E_2$, and emits the next crest there. On O's side the two crests are therefore
 \[
-f'=\frac{v}{\lambda'}=f\,\frac{v}{v-v_s}\quad\text{(source approaching)},\qquad
-f'=f\,\frac{v}{v+v_s}\quad\text{(source receding)}.
+\lambda'=vT-v_sT=\frac{v-v_s}{f}
 \]
-\stepn{4} \textbf{Check.} When $v_s=0$ both give $f$. When $v_s\to v$, the approaching wavelength shrinks to zero and $f'$
-grows without limit: the crests pile up at the source, which is where the shock waves of Section~\ref{sec:shock} begin.
-The units are right: $v/(v-v_s)$ is a ratio of speeds.
-\end{derivbox}
+apart, and on the far side $\lambda''=vT+v_sT=(v+v_s)/f$. Every later pair of crests is laid down in the same way, so the
+spacing is the same all along the train. The observer cannot alter it.
 
-The essential point is that a moving source changes the wave itself. The wavelength in the air ahead of it is genuinely
-shorter; anyone at rest anywhere in front, near or far, measures the shorter wavelength.
+\stepn{2} \textbf{The observer sets the rate of meeting} (Figure~\ref{fig:dop-count}). The crests move through the air
+towards O at $v$; O moves towards them at $v_o$. Two bodies approaching each other along a line at speeds $a$ and $b$ close
+the gap between them at $a+b$ (relative velocity, \chref{ch:relative}), so the crests reach O at the relative speed
+$v+v_o$, whatever their spacing.
 
-\begin{exbox}{A passing siren}\label{ex:dop-siren}
-A siren emits \SI{200}{Hz}. Take $v=\SI{340}{m/s}$ and a stationary observer. Find the frequency heard when the siren
-(a) approaches and (b) recedes at \SI{34}{m/s}, and compare the rise with the fall.
-
-\emph{(a) Approaching.} The crests ahead are crowded:
+\stepn{3} \textbf{Combine.} By the rule above, the frequency heard is the relative speed divided by the spacing:
 \[
-f'=200\times\frac{340}{340-34}=200\times\frac{340}{306}=\SI{222.2}{Hz}.
+f'=\frac{v+v_o}{\lambda'}=\frac{v+v_o}{(v-v_s)/f}=f\,\frac{v+v_o}{v-v_s}.
 \]
-\emph{(b) Receding.} The crests behind are spread:
-\[
-f'=200\times\frac{340}{340+34}=200\times\frac{340}{374}=\SI{181.8}{Hz}.
-\]
-\emph{Asymmetry.} The rise is \SI{22.2}{Hz} but the fall is only \SI{18.2}{Hz}. Approach and recession are not mirror images,
-a direct consequence of $v_s$ sitting in the denominator: $1/(1-x)$ grows faster than $1/(1+x)$ falls. As the ambulance
-passes, the listener hears the pitch fall by \SI{40.4}{Hz}, about a fifth of the siren's frequency: the ratio
-$222.2/181.8=1.22$ is a musical interval between a minor third ($1.20$) and a major third ($1.25$).
-\ans{\SI{222.2}{Hz}; \SI{181.8}{Hz}}
-\end{exbox}
+\stepn{4} \textbf{Check.} With $v_s=v_o=0$ it gives $f'=f$, as it must. The fraction is a ratio of speeds, so $f'$ has the
+units of $f$. Each motion that closes the gap ($v_o>0$ on top, $v_s>0$ underneath) raises $f'$.
 
-\subsection{A moving observer}\label{sec:dop-observer}
-
-Now hold the source at rest in still air and move the observer. The crests are evenly spaced, a wavelength
-$\lambda=v/f$ apart, because the source is not moving. The observer's motion cannot change that spacing, but it can change
-how quickly the observer meets the crests.
-
-\begin{derivbox}{An observer moving through still air}
-\stepn{1} \textbf{Count crests for one second.} A stationary observer is reached in one second by every crest that started
-within a distance $v$ of him: $v/\lambda=f$ crests.
-
-\stepn{2} \textbf{Run towards the source.} An observer moving towards the source at $v_o$ also runs into the crests
-ahead of him. In one second he meets every crest that started within $v+v_o$ (Figure~\ref{fig:dop-count}). Equivalently,
-the crests move past him at the relative speed $v+v_o$ (\chref{ch:relative}). So he meets
-\[
-f'=\frac{v+v_o}{\lambda}=f\,\frac{v+v_o}{v}\quad\text{(observer approaching)}.
-\]
-\stepn{3} \textbf{Run away.} Moving away from the source at $v_o$, he meets crests at the relative speed $v-v_o$:
-\[
-f'=f\,\frac{v-v_o}{v}\quad\text{(observer receding)}.
-\]
-\stepn{4} \textbf{Check.} With $v_o=0$ both give $f$. An observer receding at $v_o=v$ rides with one crest and hears
-nothing, $f'=0$; faster still, the crests never catch him, and the formula's negative answer has no meaning. Approaching at
-$v_o=v$ gives $f'=2f$, finite, in sharp contrast with the moving source.
+\emph{Meaning and limits.} The source's motion enters through the wavelength, the observer's through the rate of
+meeting, and that is why one sits in the denominator and the other in the numerator. The result needs speeds measured
+relative to still air, steady motion along the line joining the two, and $v_s<v$; Section~\ref{sec:dop-limits} collects
+where it fails.
 \end{derivbox}
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{dop_count}
-\figcaption{fig:dop-count}{Why a moving observer hears a higher frequency. The crests, a wavelength apart, move right at
-$v$. Notice that a stationary observer meets in one second only the crests within $v$ of him, while one moving towards the
-source at $v_o$ also meets those he runs into, the crests within $v+v_o$. The spacing $\lambda$ is unchanged; only the
+\figcaption{fig:dop-count}{How the observer's motion sets the rate of meeting. The crests, a wavelength apart, move right
+at $v$. Notice that a stationary observer meets in one second only the crests within $v$ of him, while one moving towards
+the source at $v_o$ also meets those he runs into, the crests within $v+v_o$. The spacing $\lambda$ is unchanged; only the
 rate of meeting changes.}
 \end{figure}
-
-\subsection{Why the two motions are not interchangeable}\label{sec:dop-asym}
-
-Compare the two results for the same speed $u$ of approach. A source approaching at $u$ gives $f/(1-u/v)$; an observer
-approaching at $u$ gives $f(1+u/v)$. They are not equal. With the numbers of Example~\ref{ex:dop-siren}, a siren
-approaching a stationary listener at \SI{34}{m/s} is heard at \SI{222.2}{Hz}, but a listener approaching a stationary siren
-at \SI{34}{m/s} hears $200\times374/340=\SI{220.0}{Hz}$. Figure~\ref{fig:dop-two} shows why. The moving source chases its own
-crests and changes the wavelength in the air; the moving observer leaves the wavelength alone and only sweeps through the
-crests faster. One changes the wave; the other changes only the encounter.
-
-\begin{figure}[htbp]
-\centering
-\tikzfig{dop_two}
-\figcaption{fig:dop-two}{Why source motion and observer motion are not interchangeable. Left: a moving source chases its
-own crests, compressing the wavelength ahead and stretching it behind; the wave in the medium is genuinely altered.
-Right: a moving observer leaves the crests evenly spaced (dots where they cross the axis) but meets them faster, at the
-relative speed $v+v_o$. Notice that this is why the source's speed ends up in the denominator and the observer's in the
-numerator.}
-\end{figure}
-
-How different are they? For speeds small compared with $v$, the binomial approximation of the Foundations
-(Section~\ref{sec:approx}) gives $1/(1-u/v)\approx1+u/v+(u/v)^2$, so
-\[
-f\,\frac{v}{v-u}-f\,\frac{v+u}{v}=f\,\frac{u^2}{v(v-u)}\approx f\left(\frac{u}{v}\right)^2 .
-\]
-The two shifts agree to first order in $u/v$ and differ only at second order. At the speed of a car, $u/v\approx0.1$, the
-difference is about one per cent of $f$, small but measurable; as $u$ approaches $v$ it becomes enormous, because the
-moving source's frequency grows without limit while the moving observer's tends to $2f$. In the limit $u\ll v$ only the
-relative speed matters, and the shift is $f\,u/v$ whichever moves.
-
-\begin{trapbox}{source motion and observer motion are not symmetric}
-A source approaching at a speed $u$ does \emph{not} produce the same shift as an observer approaching at the same speed.
-Source motion changes the \emph{wavelength} in the medium; observer motion changes the \emph{rate of meeting} unchanged
-crests. Algebraically $v_s$ sits in the denominator and $v_o$ in the numerator, and $v/(v-u)\neq(v+u)/v$. So the
-Doppler shift of sound cannot be worked out from the relative velocity of source and observer alone; each speed must be
-measured relative to the air.
-\end{trapbox}
-
-\why{The asymmetry is not a quirk of the algebra. It is the signature of a wave that travels in a \emph{medium}: the air
-provides a preferred frame, and ``who is moving relative to the air'' is a physically meaningful question with a
-measurable answer. Light needs no medium, so for light there is no such frame and the Doppler effect can depend only on
-the relative velocity of source and observer; the correct formula, from special relativity, is symmetric
-(Section~\ref{sec:dop-light}). Astronomers use that light Doppler shift, the redshift of receding galaxies, to measure the
-expansion of the universe, and traffic radar uses it to measure your car's speed.}
-
-\subsection{Source and observer both moving: the general formula}\label{sec:dop-general}
-
-When both move along the line joining them, the two effects act on different things, the source on the wavelength
-and the observer on the rate of meeting, so they simply combine.
-
-\begin{derivbox}{Both moving along the line}
-\stepn{1} \textbf{The source sets the wavelength.} Moving towards the observer at $v_s$, the source puts crests into the air
-a distance $\lambda'=(v-v_s)/f$ apart on the observer's side (the moving-source derivation, step~2).
-
-\stepn{2} \textbf{The observer sets the rate of meeting.} Moving towards the source at $v_o$, the observer meets these crests
-at the relative speed $v+v_o$ (the moving-observer derivation, step~2), whatever their spacing.
-
-\stepn{3} \textbf{Combine.}
-\[
-f'=\frac{v+v_o}{\lambda'}=f\,\frac{v+v_o}{v-v_s}.
-\]
-With $v_o=0$ it is the moving source; with $v_s=0$ the moving observer; with $v_o=v_s=0$ it is $f$.
-\end{derivbox}
 
 \begin{keybox}{The Doppler effect for sound (motion along the line joining source and observer)}
 \[
@@ -531,6 +474,104 @@ is wrong.
 towards the other and negative when it moves away (faint arrows). Notice that the convention is about closing the gap,
 not about left and right: a source and an observer moving in the same direction have speeds of opposite signs.}
 \end{figure}
+
+Every other case in this section is the boxed formula with something substituted, or applied twice, or with a speed
+replaced by its component. None of them needs a fresh derivation.
+
+\subsection{A moving source}\label{sec:dop-source}
+
+Put $v_o=0$: the observer stands still in still air and the source moves. Then
+\[
+f'=f\,\frac{v}{v-v_s}\quad\text{(source approaching)},\qquad
+f'=f\,\frac{v}{v+v_s}\quad\text{(source receding, $v_s\to-v_s$)}.
+\]
+The essential point is that a moving source changes the wave itself (Figure~\ref{fig:dop-movingsource}). The wavelength in
+the air ahead of it, $\lambda'=(v-v_s)/f$, is genuinely shorter; anyone at rest anywhere in front, near or far, measures
+the shorter wavelength, and anyone behind measures the longer $\lambda''=(v+v_s)/f$. As $v_s\to v$ the approaching
+wavelength shrinks to zero and $f'$ grows without limit: the crests pile up at the source, which is where the shock waves of
+Section~\ref{sec:shock} begin.
+
+\begin{exbox}{A passing siren}\label{ex:dop-siren}
+A siren emits \SI{200}{Hz}. Take $v=\SI{340}{m/s}$ and a stationary observer. Find the frequency heard when the siren
+(a) approaches and (b) recedes at \SI{34}{m/s}, and compare the rise with the fall.
+
+\emph{(a) Approaching.} The crests ahead are crowded:
+\[
+f'=200\times\frac{340}{340-34}=200\times\frac{340}{306}=\SI{222.2}{Hz}.
+\]
+\emph{(b) Receding.} The crests behind are spread:
+\[
+f'=200\times\frac{340}{340+34}=200\times\frac{340}{374}=\SI{181.8}{Hz}.
+\]
+\emph{Asymmetry.} The rise is \SI{22.2}{Hz} but the fall is only \SI{18.2}{Hz}. Approach and recession are not mirror images,
+a direct consequence of $v_s$ sitting in the denominator: $1/(1-x)$ grows faster than $1/(1+x)$ falls. As the ambulance
+passes, the listener hears the pitch fall by \SI{40.4}{Hz}, about a fifth of the siren's frequency: the ratio
+$222.2/181.8=1.22$ is a musical interval between a minor third ($1.20$) and a major third ($1.25$).
+\ans{\SI{222.2}{Hz}; \SI{181.8}{Hz}}
+\end{exbox}
+
+\subsection{A moving observer}\label{sec:dop-observer}
+
+Put $v_s=0$: the source is at rest, so its crests are evenly spaced, $\lambda=v/f$ apart, and the observer moves. Then
+\[
+f'=f\,\frac{v+v_o}{v}\quad\text{(observer approaching)},\qquad
+f'=f\,\frac{v-v_o}{v}\quad\text{(observer receding)}.
+\]
+The observer's motion cannot change the spacing; it changes only how quickly the observer meets the crests
+(Figure~\ref{fig:dop-count}). The limits are revealing. An observer receding at $v_o=v$ rides with one crest and hears
+nothing, $f'=0$; faster still, the crests never catch him, and the formula's negative answer has no meaning. Approaching at
+$v_o=v$ gives $f'=2f$, finite, in sharp contrast with a source approaching at $v$.
+
+\subsection{Why the two motions are not interchangeable}\label{sec:dop-asym}
+
+Compare the two results for the same speed $u$ of approach. A source approaching at $u$ gives $f/(1-u/v)$; an observer
+approaching at $u$ gives $f(1+u/v)$. They are not equal. With the numbers of Example~\ref{ex:dop-siren}, a siren
+approaching a stationary listener at \SI{34}{m/s} is heard at \SI{222.2}{Hz}, but a listener approaching a stationary siren
+at \SI{34}{m/s} hears $200\times374/340=\SI{220.0}{Hz}$. Figure~\ref{fig:dop-two} shows why, and it is the two steps of
+Derivation~\ref{der:dop-general} side by side. The moving source chases its own crests and changes the wavelength in the
+air; the moving observer leaves the wavelength alone and only sweeps through the crests faster. One changes the wave; the
+other changes only the encounter.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dop_two}
+\figcaption{fig:dop-two}{Why source motion and observer motion are not interchangeable. Left: a moving source chases its
+own crests, compressing the wavelength ahead and stretching it behind; the wave in the medium is genuinely altered.
+Right: a moving observer leaves the crests evenly spaced (dots where they cross the axis) but meets them faster, at the
+relative speed $v+v_o$. Notice that this is why the source's speed ends up in the denominator and the observer's in the
+numerator.}
+\end{figure}
+
+How different are they? For speeds small compared with $v$, use the binomial approximation of the Foundations
+(Section~\ref{sec:approx}): for small $x$, $(1-x)^{-1}\approx1+x+x^2$, dropping the still smaller $x^3$ and beyond. (To
+check it, multiply out: $(1-x)(1+x+x^2)=1-x^3$, so $1+x+x^2=(1-x^3)/(1-x)$, which differs from $1/(1-x)$ only by the
+tiny $x^3$ in the numerator.) With
+$x=u/v$, the source's factor is about $1+u/v+(u/v)^2$ and the observer's is exactly $1+u/v$. Their difference is
+\[
+f\,\frac{v}{v-u}-f\,\frac{v+u}{v}=f\,\frac{v^2-(v+u)(v-u)}{v(v-u)}=f\,\frac{u^2}{v(v-u)}\approx f\left(\frac{u}{v}\right)^2 .
+\]
+The two shifts agree to first order in $u/v$ and differ only at second order. At the speed of a car, $u/v\approx0.1$, the
+difference is about one per cent of $f$, small but measurable; as $u$ approaches $v$ it becomes enormous, because the
+moving source's frequency grows without limit while the moving observer's tends to $2f$. In the limit $u\ll v$ only the
+relative speed matters, and the shift is $f\,u/v$ whichever moves.
+
+\begin{trapbox}{source motion and observer motion are not symmetric}
+A source approaching at a speed $u$ does \emph{not} produce the same shift as an observer approaching at the same speed.
+Source motion changes the \emph{wavelength} in the medium; observer motion changes the \emph{rate of meeting} unchanged
+crests. Algebraically $v_s$ sits in the denominator and $v_o$ in the numerator, and $v/(v-u)\neq(v+u)/v$. So the
+Doppler shift of sound cannot be worked out from the relative velocity of source and observer alone; each speed must be
+measured relative to the air.
+\end{trapbox}
+
+\why{The asymmetry is not a quirk of the algebra. It is the signature of a wave that travels in a \emph{medium}: the air
+provides a preferred frame, and ``who is moving relative to the air'' is a physically meaningful question with a
+measurable answer. Light needs no medium, so for light there is no such frame and the Doppler effect can depend only on
+the relative velocity of source and observer (Section~\ref{sec:dop-light}).}
+
+\subsection{Source and observer both moving}\label{sec:dop-both}
+
+When both move along the line, both factors act at once, each on its own piece of Derivation~\ref{der:dop-general}, and
+the boxed formula is used as it stands. All the difficulty is in the signs.
 
 \begin{exbox}{Source and observer approaching each other}\label{ex:dop-both}
 A siren emits \SI{1000}{Hz}. It moves towards a listener at \SI{30}{m/s} while the listener moves towards it at
@@ -569,29 +610,51 @@ and elsewhere. The formula connects two different instants, separated by the tra
 
 \subsection{When the medium moves: wind}\label{sec:dop-wind}
 
-So far the air was still. A wind is a favourite twist in problems, and the key point is that wind changes the speed of
-sound relative to the ground; it does \emph{not} act like a moving observer.
+So far the air was still. A wind is a favourite twist in problems, and it needs no new physics, only care about what
+each speed is measured against. A wind \emph{is} the medium moving.
 
-\begin{derivbox}{Wind along the line from source to observer}
-\stepn{1} \textbf{Wind shifts the wave speed.} If a wind blows from the source towards the observer at speed $w$, the air
-carries every crest along, so the crests travel at $v+w$ relative to the ground (and at $v-w$ in a wind blowing the other
-way). The speeds $v_s$ and $v_o$ are still the speeds of source and observer relative to the ground.
+\begin{derivbox}{Wind: the same derivation, seen from the air}\label{der:dop-wind}
+\emph{Model.} A steady wind of speed $w$ blows along the line from S towards O ($w<0$ if it blows from O towards S). S moves
+towards O at $v_s$ and O towards S at $v_o$, both now measured relative to the \emph{ground}.
 
-\stepn{2} \textbf{Repeat the derivation in the ground frame.} The source, moving at $v_s$ towards the observer, now leaves
-crests $(v+w-v_s)/f$ apart; the observer, moving at $v_o$ towards the source, meets them at $v+w+v_o$. So
+\stepn{1} \textbf{Find the frame in which the derivation holds.} Derivation~\ref{der:dop-general} used one fact about the
+air: sound crosses it at $v$ in every direction. That is true in the frame moving with the air, and in that frame the air
+is still. So the boxed formula applies unchanged there, provided every speed is measured relative to the air
+(Figure~\ref{fig:dop-windframe}).
+
+\stepn{2} \textbf{Measure the speeds relative to the air.} To go from the ground to the air's frame, subtract the air's
+velocity (\chref{ch:relative}). The air moves towards O at $w$, so the source's speed towards O, relative to the air, is
+$v_s-w$. The observer moves towards S at $v_o$ while the air moves the other way at $w$, so relative to the air the observer
+moves towards S at $v_o+w$.
+
+\stepn{3} \textbf{Substitute} $v_s\to v_s-w$ and $v_o\to v_o+w$ in the boxed formula:
 \[
-\boxed{\;f'=f\,\frac{v+w+v_o}{v+w-v_s}\;}
+f'=f\,\frac{v+(v_o+w)}{v-(v_s-w)}=f\,\frac{v+w+v_o}{v+w-v_s}.
 \]
-with $w$ positive for a wind blowing from source to observer and negative for one blowing from observer to source.
+Read from the ground, the wind simply replaces the speed of sound $v$ by $v+w$, the speed of the crests relative to the
+ground, in both places.
 
-\stepn{3} \textbf{Wind alone does nothing.} If source and observer are both at rest, $v_o=v_s=0$ and
-\[
-f'=f\,\frac{v+w}{v+w}=f .
-\]
-Wind alone produces no Doppler shift at all. It changes the wavelength and the speed of the crests in the same proportion,
-so they still arrive at the rate they are emitted: none can be lost or gained in between. A shift appears only when the
-source or the observer moves through the air.
+\stepn{4} \textbf{Wind alone does nothing.} If source and observer are both at rest on the ground, $v_o=v_s=0$ and
+$f'=f(v+w)/(v+w)=f$. In the ground frame the wind stretches the wavelength to $(v+w)/f$ and speeds the crests to $v+w$ in the
+same proportion, so they still arrive at the rate they are emitted: no crest can be lost or stored between two fixed points.
 \end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dop_windframe}
+\figcaption{fig:dop-windframe}{Wind is the medium moving. Top: from the ground, the wind $w$ carries the sound along at
+$v+w$. Bottom: from the moving air, the air is still and sound travels at $v$, so the general formula applies, with the
+source's speed through the air $v_s-w$ and the observer's $v_o+w$. Notice that subtracting the air's velocity changes the
+two bodies' speeds in opposite senses.}
+\end{figure}
+
+\begin{keybox}{The Doppler effect with a wind along the line}
+\[
+f'=f\,\frac{v+w+v_o}{v+w-v_s},
+\]
+with $v_s$, $v_o$ measured relative to the ground and signed as in the general formula, and $w$ positive for a wind blowing
+from source to observer. A wind alone, with source and observer at rest, produces no shift.
+\end{keybox}
 
 \begin{exbox}{A source approaching in a wind}\label{ex:dop-wind}
 A source of \SI{500}{Hz} moves at \SI{30}{m/s} towards a stationary observer. Find the frequency heard (a) in still air,
@@ -604,10 +667,11 @@ $v=\SI{343}{m/s}$.
 
 (c) $w=-10$: $f'=500\times333/(333-30)=500\times333/303=\SI{549.5}{Hz}$.
 
-A tailwind slightly \emph{reduces} the shift. Relative to the air, the wind is equivalent to blowing the source and the
-observer backwards: in (b) the source moves through the air at only \SI{20}{m/s} towards the observer, who moves away from
-it through the air at \SI{10}{m/s}. The changes are small, a fraction of a per cent, because the wind enters only through
-the ratio $v_s/(v+w)$.
+A tailwind slightly \emph{reduces} the shift. Seen from the air, as in Figure~\ref{fig:dop-windframe}, in (b) the source moves
+through the air at only \SI{20}{m/s} towards the observer, while the observer, standing on the ground, moves through the air
+towards the source at \SI{10}{m/s}. The observer's \SI{10}{m/s} does not quite make up for the \SI{10}{m/s} the source has lost,
+because a source's speed counts for more (Section~\ref{sec:dop-asym}). The changes are small, a fraction of a per cent,
+because the wind enters only through the ratio $v_s/(v+w)$.
 \ans{\SI{547.9}{Hz}; \SI{546.4}{Hz}; \SI{549.5}{Hz}}
 \end{exbox}
 
@@ -622,7 +686,8 @@ chapter.
 
 A train does not drive straight at you; it passes at some distance. Figure~\ref{fig:dop-angle} shows the geometry: the
 source moves along the track at $v_s$, and the observer stands a distance $d$ from it. The line from source to observer
-makes an angle $\alpha$ with the source's velocity.
+makes an angle $\alpha$ with the source's velocity. Only the first step of Derivation~\ref{der:dop-general} needs a second
+look, because only the source's motion now has a direction of its own.
 
 \begin{figure}[htbp]
 \centering
@@ -632,27 +697,34 @@ line from S to the observer changes the distance the sound must travel, so only 
 that at C, the point of closest approach, the velocity is perpendicular to the line of sight and there is no shift.}
 \end{figure}
 
-\begin{derivbox}{The line-of-sight component}
-\stepn{1} \textbf{What matters is the change of distance.} Consider two crests emitted a period $T$ apart. In that time the
-source moves $v_sT$ along the track. If the observer is far away compared with $v_sT$, the direction to him hardly changes
-during the period, and the distance from source to observer shrinks by $v_sT\cos\alpha$, the projection of the
-displacement on the line of sight (Section~\ref{sec:vecalg}). The perpendicular part, $v_sT\sin\alpha$, changes the distance
-only at second order.
+\begin{derivbox}{The line-of-sight component}\label{der:dop-angle}
+\emph{Model.} As in Derivation~\ref{der:dop-general}, but S moves in a straight line at an angle $\alpha$ to the line from
+S to O, and O is far away: its distance $r$ is large compared with the distance $v_sT$ the source moves in one period.
 
-\stepn{2} \textbf{The spacing of crests on the line of sight.} The second crest therefore starts $v_sT\cos\alpha$ closer to
-the observer and is $(v-v_s\cos\alpha)T$ behind the first. So, exactly as for motion along the line, but with
-$v_s\cos\alpha$ in place of $v_s$,
+\stepn{1} \textbf{What sets the spacing.} The gap between two crests reaching O is $vT$ less however much closer to O the
+source has come between emitting them. So the question is how much one period's motion shortens the distance to O.
+
+\stepn{2} \textbf{Split the step.} In one period S moves $v_sT$ along the track. Split this step into a part along the line
+to O and a part across it, exactly as a slope is split into base and height in Class~10 trigonometry: the part along is
+$v_sT\cos\alpha$, the part across is $v_sT\sin\alpha$ (Foundations, Section~\ref{sec:vecalg}). The part along brings S
+closer to O by $v_sT\cos\alpha$. By Pythagoras the part across changes the distance only to
+$\sqrt{r^2+(v_sT\sin\alpha)^2}\approx r+(v_sT\sin\alpha)^2/2r$ (using $\sqrt{1+x}\approx1+x/2$ for small $x$,
+Section~\ref{sec:approx}), a change smaller than the first by a factor of order $v_sT/r$, negligible for a distant observer.
+
+\stepn{3} \textbf{The spacing and the frequency.} The second crest therefore starts $v_sT\cos\alpha$ closer to O and
+reaches it $(v-v_s\cos\alpha)T$ behind the first. Everything else in Derivation~\ref{der:dop-general} is unchanged, so
+$v_s$ is simply replaced by $v_s\cos\alpha$:
 \[
 \boxed{\;f'=f\,\frac{v}{v-v_s\cos\alpha}\;}
 \]
 where $\alpha$ is the angle between the source's velocity and the line from the source to the observer \emph{at the moment
 of emission}.
 
-\stepn{3} \textbf{Observer at an angle.} In the same way an observer moving at $v_o$ at angle $\beta$ to the line from
-himself to the source meets crests at $v+v_o\cos\beta$, so $f'=f(v+v_o\cos\beta)/v$, and with both moving
+\stepn{4} \textbf{An observer at an angle.} In the same way, an observer moving at $v_o$ at an angle $\beta$ to the line
+from himself to the source approaches the crests at $v_o\cos\beta$, and meets them at $v+v_o\cos\beta$. With both moving,
 $f'=f(v+v_o\cos\beta)/(v-v_s\cos\alpha)$.
 
-\stepn{4} \textbf{Check.} At $\alpha=0$ it is the source approaching head-on; at $\alpha=180^\circ$, receding; at
+\stepn{5} \textbf{Check.} At $\alpha=0$ it is the source approaching head-on; at $\alpha=180^\circ$, receding; at
 $\alpha=90^\circ$, $f'=f$. Only motion along the line of sight shifts the frequency.
 \end{derivbox}
 
@@ -700,26 +772,37 @@ of passing: it slides, over a time of about $d/v_s$.
 \subsection{Reflection from a moving target: the Doppler effect twice}\label{sec:dop-reflect}
 
 Sound sent at a moving object and reflected back carries information about the object's speed. Bats use it, and so,
-with radio waves and ultrasound, do radar guns and medical scanners. The reflector plays two roles in turn (Figure~\ref{fig:dop-echo}).
+with radio waves and ultrasound, do radar guns and medical scanners. The reflector plays two roles in turn, and the general
+formula is simply used twice (Figure~\ref{fig:dop-echo}).
 
-\begin{derivbox}{The echo from a moving wall}
-\stepn{1} \textbf{The wall as observer.} A stationary source emits $f$. A wall approaches the source at speed $u$. The wall
-meets the crests as a moving observer, so it receives
+\begin{derivbox}{The echo from a moving reflector}\label{der:dop-echo}
+\emph{Model.} A source at rest in still air emits $f$. A wall approaches it at speed $u<v$ and reflects the sound straight
+back to the source.
+
+\stepn{1} \textbf{The wall as observer.} The wall meets the crests as an observer approaching a stationary source. In the
+boxed formula, $v_s=0$ and $v_o=+u$:
 \[
 f_1=f\,\frac{v+u}{v}.
 \]
-\stepn{2} \textbf{The wall as source.} Every point of the wall vibrates at the frequency it receives and re-radiates sound
-of frequency $f_1$. But the wall is moving towards the original source, so it is now a moving source, and the echo heard
-back at the (stationary) original source is
+\stepn{2} \textbf{The wall as source.} Each bit of the wall is pushed by the arriving wave $f_1$ times a second, and pushes the
+air back at the same rate, so it re-radiates sound of frequency $f_1$. But it does so while moving towards the original
+source: it is now a source approaching a stationary observer, $v_s=+u$ and $v_o=0$:
 \[
-f''=f_1\,\frac{v}{v-u}=f\,\frac{v+u}{v-u}.
+f''=f_1\,\frac{v}{v-u}=f\,\frac{v+u}{v}\cdot\frac{v}{v-u}=f\,\frac{v+u}{v-u}.
 \]
-\stepn{3} \textbf{Small speeds.} For $u\ll v$, $(v+u)/(v-u)\approx1+2u/v$, so the shift is
+\stepn{3} \textbf{Small speeds.} Write $x=u/v$. Then $(v+u)/(v-u)=(1+x)/(1-x)$, and with $(1-x)^{-1}\approx1+x$
+(Section~\ref{sec:approx}),
 \[
-\Delta f=f''-f\approx\frac{2u}{v}\,f,
+\frac{1+x}{1-x}\approx(1+x)(1+x)=1+2x+x^2\approx1+2x,
+\qquad\text{so}\qquad \Delta f=f''-f\approx\frac{2u}{v}\,f,
 \]
-twice the one-way shift: the target moves through the crests on the way in and crowds them on the way out. Heard
-together, the original and the echo beat at $\Delta f$, which is how the shift is measured in practice.
+twice the one-way shift: the target sweeps through the crests on the way in and crowds them on the way out. Heard
+together, the original and the echo beat at $\Delta f$ (Derivation~\ref{der:dop-beats}), which is how the shift is measured
+in practice.
+
+\stepn{4} \textbf{If the source moves instead.} A bat flying at $u$ towards a wall at rest emits as a moving source, so the
+wall receives $fv/(v-u)$; the wall, at rest, reflects that unchanged; and the bat, now an approaching observer, hears
+$fv/(v-u)\times(v+u)/v=f(v+u)/(v-u)$, the same result.
 \end{derivbox}
 
 \begin{figure}[htbp]
@@ -729,6 +812,14 @@ together, the original and the echo beat at $\Delta f$, which is how the shift i
 outgoing crests as a moving observer, at $f_1=f(v+u)/v$, then re-emits $f_1$ as a moving source. Notice that the returning
 crests (teal) are closer together than the outgoing ones (blue).}
 \end{figure}
+
+\begin{keybox}{The echo from a reflector closing at speed $u$}
+\[
+f''=f\,\frac{v+u}{v-u},\qquad \Delta f=f''-f\approx\frac{2u}{v}\,f\quad(u\ll v),
+\]
+whether the reflector or the source-and-listener moves, with the motion along the line and the air still. For a receding
+reflector, $u\to-u$.
+\end{keybox}
 
 \begin{exbox}{The echo from an approaching wall}\label{ex:dop-echo}
 A stationary whistle sounds \SI{1000}{Hz}. A wall approaches it at \SI{10}{m/s}. What beat frequency is heard at the whistle
@@ -744,10 +835,6 @@ $2\times10\times1000/340=\SI{58.8}{Hz}$, about $3\%$ low, the error being of ord
 ultrasound blood-flow meters measure speed.
 \ans{about \SI{61}{Hz}}
 \end{exbox}
-
-The same formula holds when the bat, not the wall, moves. A bat flying at $u$ towards a wall emits as a moving source, so
-the wall receives $fv/(v-u)$; the wall reflects that unchanged, being at rest; and the bat, now a moving observer, hears
-$f''=f(v+u)/(v-u)$, the same result.
 
 \begin{exbox}{A bat approaching a wall}\label{ex:dop-bat}
 A bat flies at \SI{10}{m/s} towards a cave wall, emitting ultrasound of \SI{40.0}{kHz}. What frequency does it hear in the echo?
@@ -768,13 +855,58 @@ $f(v+u)/v$, gives only the frequency at the wall; the echo returning is $f(v+u)/
 original is $f''-f$, about twice the one-way shift.
 \end{trapbox}
 
+\subsection{Measuring blood flow with ultrasound}\label{sec:dop-ultrasound}
+
+A Doppler ultrasound scanner measures how fast blood moves in an artery without touching it. A probe on the skin sends
+ultrasound of a few megahertz into the body along a beam that makes an angle $\alpha$ with the blood vessel
+(Figure~\ref{fig:dop-ultrasound}); red blood cells reflect a little of it back to the probe. Nothing new is needed: each
+cell is a moving reflector (Derivation~\ref{der:dop-echo}) whose speed along the beam is $u\cos\alpha$
+(Derivation~\ref{der:dop-angle}). Replacing $u$ by $u\cos\alpha$ in the echo formula, with cells moving towards the probe,
+\[
+f''=f\,\frac{v+u\cos\alpha}{v-u\cos\alpha},
+\]
+where $v\approx\SI{1540}{m/s}$ is the speed of sound in soft tissue. Blood moves at well under \SI{1}{m/s}, so
+$u\cos\alpha\ll v$ and the small-speed form applies.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dop_ultrasound}
+\figcaption{fig:dop-ultrasound}{Doppler ultrasound. The probe sends a beam at angle $\alpha$ to the blood vessel; the red
+cells, moving at $u$, have a component $u\cos\alpha$ along the beam. Notice that only this component shifts the echo, so a
+beam at right angles to the vessel would measure nothing.}
+\end{figure}
+
+\begin{keybox}{Doppler ultrasound}
+\[
+\Delta f\approx\frac{2fu\cos\alpha}{v},
+\]
+for blood moving at $u$ at an angle $\alpha$ to the beam, $v$ being the speed of sound in tissue. The probe measures $\Delta f$
+as a beat between the transmitted and received signals, and the machine solves for $u$; the operator enters $\alpha$, read
+from the image.
+\end{keybox}
+
+\begin{exbox}{Blood speed in an artery}\label{ex:dop-blood}
+A \SI{5.0}{MHz} ultrasound beam meets an artery at $60^\circ$ to its axis, and the blood flows towards the probe at
+\SI{0.40}{m/s}. Find the Doppler shift. Take $v=\SI{1540}{m/s}$ in tissue.
+\[
+\Delta f=\frac{2\times5.0\times10^6\times0.40\times\cos60^\circ}{1540}=\SI{1.3}{kHz}.
+\]
+A shift of \SI{1.3}{kHz} on \SI{5}{MHz} is a fraction $2.6\times10^{-4}$. Conveniently it falls in the range of hearing, and
+scanners play it through a loudspeaker: the operator literally listens to the blood flow, a whooshing that rises with each
+heartbeat. Note the role of the angle: at $\alpha=90^\circ$ the shift would be zero, and an error of a few degrees in
+$\alpha$ near $60^\circ$ changes the computed speed by several per cent.
+\ans{\SI{1.3}{kHz}}
+\end{exbox}
+
 \subsection{Faster than sound: shock waves and the Mach cone}\label{sec:shock}
 
-The formula $f'=fv/(v-v_s)$ blows up at $v_s=v$ and is meaningless beyond. The figure of crests, computed the same way,
-shows what happens instead (Figure~\ref{fig:dop-regimes}). At half the speed of sound the crests are crowded ahead. At the
-speed of sound every crest passes through the source's present position: the crests pile into a single wall of compressed
-air in front of the source, the ``sound barrier'' that early aircraft met as violent buffeting. Faster than sound, the source
-runs ahead of its own crests, and they are confined behind it within a cone.
+The formula $f'=fv/(v-v_s)$ blows up at $v_s=v$ and is meaningless beyond: Derivation~\ref{der:dop-general} assumed that each
+crest leaves the source ahead of it, which fails once the source keeps pace with its sound. The figure of crests, computed
+the same way, shows what happens instead (Figure~\ref{fig:dop-regimes}). At half the speed of sound the crests are crowded
+ahead. At the speed of sound every crest passes through the source's present position: the crests pile into a single wall
+of compressed air in front of the source, the ``sound barrier'' that early aircraft met as violent buffeting. Faster than
+sound, the source runs ahead of its own crests, and they are confined behind it within a cone. That needs a new geometry,
+not a substitution.
 
 \begin{figure}[htbp]
 \centering
@@ -785,17 +917,21 @@ runs ahead of its own crests, and they are confined behind it within a cone.
 is no sound at all; an observer there hears nothing until the cone arrives.}
 \end{figure}
 
-\begin{derivbox}{The angle of the Mach cone}
-\stepn{1} \textbf{One crest.} Let the source move at $v_s>v$. A time $t$ ago it was at E and emitted a crest, which is now a
-sphere of radius $vt$ about E (Figure~\ref{fig:dop-shock}). The source is now at S, a distance $v_st$ from E.
+\begin{derivbox}{The angle of the Mach cone}\label{der:dop-mach}
+\emph{Model.} A point source moves in a straight line at a steady speed $v_s>v$ through still air, emitting crests
+continuously; each crest spreads at $v$ from the point where it was emitted.
 
-\stepn{2} \textbf{The tangent.} Draw the line from S that just touches this sphere, at P. The radius EP is perpendicular to
-the tangent SP, so the triangle SPE has a right angle at P and
+\stepn{1} \textbf{One crest.} A time $t$ ago the source was at E and emitted a crest, which is now a sphere of radius $vt$
+about E (Figure~\ref{fig:dop-shock}). The source is now at S, a distance $v_st$ from E, outside the sphere since $v_s>v$.
+
+\stepn{2} \textbf{The tangent.} Draw the line from S that just touches this sphere, at P. A tangent to a circle is
+perpendicular to the radius at the point of contact (Class~10 geometry), so the triangle SPE has a right angle at P and
 \[
 \sin\theta=\frac{EP}{ES}=\frac{vt}{v_st}=\frac{v}{v_s}.
 \]
 \stepn{3} \textbf{Every crest, the same angle.} The time $t$ cancels, so the tangent from S to every earlier crest makes the
-same angle $\theta$ with the path. All the crests touch one cone with its apex at the source and half-angle
+same angle $\theta$ with the path. All the crests touch one cone with its apex at the source and half-angle $\theta$, the
+angle whose sine is $v/v_s$:
 \[
 \boxed{\;\sin\theta=\frac{v}{v_s}=\frac{1}{\mathrm{Ma}}\;}
 \]
@@ -804,7 +940,7 @@ sharply: this is a \textbf{shock wave}.
 
 \stepn{4} \textbf{Check.} As $v_s\to v$, $\sin\theta\to1$ and the cone opens out into the flat wall of
 Figure~\ref{fig:dop-regimes}(c). As $v_s\to\infty$, $\theta\to0$ and the cone closes onto the path. For $v_s<v$ there is no
-real $\theta$, and no cone.
+real $\theta$ (a sine cannot exceed $1$), and no cone.
 \end{derivbox}
 
 \begin{figure}[htbp]
@@ -858,90 +994,43 @@ and a deep-water wake has a half-angle of about $19.5^\circ$ whatever the boat's
 charged particle moving through water faster than light does in water emits a cone of blue Cherenkov light, by exactly
 this geometry, with the speed of light in water in place of $v$.
 
-\subsection{The Doppler effect for light}\label{sec:dop-light}
+\subsection{A note on light}\label{sec:dop-light}
 
-Light shows a Doppler effect too, but it cannot be derived as above, because light needs no medium and there is no
-preferred frame against which to measure $v_s$ and $v_o$. Every observer measures the same speed $c$ for light
-(\chref{ch:emwaves}).
+Light shows a Doppler effect too, but Derivation~\ref{der:dop-general} cannot be copied for it, and it is worth being honest
+about why. Every step of that derivation leaned on the air: the crests crossed it at $v$, and $v_s$ and $v_o$ were measured
+against it. Light needs no medium, and every observer measures the same speed $c$ for it (\chref{ch:emwaves}). There is no
+``air'' to measure $v_s$ and $v_o$ against, so the shift can depend only on the speed $u$ at which source and observer
+approach each other.
 
-\begin{remarkbox}{The relativistic Doppler effect}
-For light, special relativity gives, for a source and observer approaching each other at relative speed $u$ along the line
-joining them,
+\begin{remarkbox}{The Doppler effect for light, stated without proof}
+For light, special relativity gives, for motion along the line joining source and observer,
 \[
 f'=f\sqrt{\frac{1+u/c}{1-u/c}},
 \]
-with $u$ negative for recession. It is stated here without proof, because the derivation needs the time dilation of special
-relativity, which is beyond this book. Notice that it depends only on the relative speed $u$, as it must when there is no
-medium; it is symmetric in source and observer, unlike the sound formula. For $u\ll c$ the binomial approximation gives
-$f'\approx f(1+u/c)$, the same first-order shift as for sound with $c$ in place of $v$, so in everyday cases the sound
-formulas can be used with $v\to c$.
-
-\emph{Redshift.} Light from a receding source is shifted to lower frequency, towards the red end of the spectrum
-(Section~\ref{sec:spectrum}); for $u\ll c$ the wavelength grows by the fraction $\Delta\lambda/\lambda\approx u/c$. The
-hydrogen line at \SI{656.3}{nm}, observed at \SI{662.9}{nm} in a distant galaxy, gives
-$u\approx c\times6.6/656.3=\SI{3.0e6}{m/s}$, receding. Almost every galaxy shows such a redshift, and the more distant the
-galaxy the larger it is: this was the first evidence that the universe is expanding.
-
-\emph{Radar.} A radar gun sends microwaves at a car and detects the reflection, a double Doppler shift exactly as in
-Section~\ref{sec:dop-reflect}: $\Delta f\approx2uf/c$ for $u\ll c$.
+with $u$ positive for approach and negative for recession. It is stated here without proof, because the derivation needs
+the time dilation of special relativity, which is beyond this book and every syllabus it serves. Two features can be checked
+without it. It depends only on $u$, and is symmetric in source and observer, as it must be with no medium. And for $u\ll c$
+the binomial approximation gives $f'\approx f(1+u/c)$ (the square root is $(1+u/c)^{1/2}(1-u/c)^{-1/2}\approx
+(1+\tfrac{u}{2c})(1+\tfrac{u}{2c})$, and the product of the two small halves is dropped), the same first-order shift as for sound with $c$ in place of $v$; the
+sound and light formulas part company only at order $(u/c)^2$, just as the moving-source and moving-observer formulas did.
+So for everyday speeds the first-order results of this section carry over: a fractional shift $u/c$, and for an echo
+$2u/c$. Light from a receding galaxy is shifted to lower frequency, towards the red (a \emph{redshift}): the hydrogen line
+emitted at \SI{656.3}{nm} and observed at \SI{662.9}{nm} gives $u\approx c\times6.6/656.3=\SI{3.0e6}{m/s}$, receding. That
+almost every galaxy is redshifted, the more distant the more so, was the first evidence that the universe is expanding.
 \end{remarkbox}
 
 \begin{exbox}{A police radar gun}\label{ex:dop-radar}
 A radar gun emits microwaves of frequency \SI{24.15}{GHz}. A car approaches at \SI{30}{m/s} (\SI{108}{km/h}). What beat frequency
 does the gun detect between the outgoing and reflected waves? Take $c=\SI{3.0e8}{m/s}$.
 
-The car receives and re-emits, so the shift is doubled:
+The car receives and re-emits, so to first order the shift is the echo shift of Section~\ref{sec:dop-reflect} with $c$ for $v$:
 \[
 \Delta f\approx\frac{2u}{c}\,f=\frac{2\times30}{3.0\times10^8}\times24.15\times10^9=\SI{4.8}{kHz}.
 \]
 The fractional shift is only $2\times10^{-7}$, far too small to measure as a change of frequency directly, but the beat
 between the two waves, \SI{4.8}{kHz}, is easy to count electronically. Beats and the Doppler effect work together. (The
-relativistic correction is of order $(u/c)^2\approx10^{-14}$, utterly negligible.)
+correction from relativity is of order $(u/c)^2\approx10^{-14}$, utterly negligible.)
 \ans{\SI{4.8}{kHz}}
-\end{exbox}
-
-\subsection{Measuring blood flow with ultrasound}\label{sec:dop-ultrasound}
-
-A Doppler ultrasound scanner measures how fast blood moves in an artery without touching it. A probe on the skin sends
-ultrasound of a few megahertz into the body along a beam that makes an angle $\alpha$ with the blood vessel
-(Figure~\ref{fig:dop-ultrasound}); red blood cells reflect a little of it back to the probe.
-
-\begin{figure}[htbp]
-\centering
-\tikzfig{dop_ultrasound}
-\figcaption{fig:dop-ultrasound}{Doppler ultrasound. The probe sends a beam at angle $\alpha$ to the blood vessel; the red
-cells, moving at $u$, have a component $u\cos\alpha$ along the beam. Notice that only this component shifts the echo, so a
-beam at right angles to the vessel would measure nothing.}
-\end{figure}
-
-\begin{derivbox}{The ultrasound blood-flow formula}
-\stepn{1} \textbf{Two applications.} A moving cell first receives the sound as a moving observer, then re-emits it as a
-moving source; the probe is at rest in the tissue. Only the component of the cell's velocity along the beam counts
-(Section~\ref{sec:dop-angle}), so with cells moving towards the probe,
-\[
-f''=f\,\frac{v+u\cos\alpha}{v-u\cos\alpha},
-\]
-where $v\approx\SI{1540}{m/s}$ is the speed of sound in soft tissue.
-
-\stepn{2} \textbf{Small speeds.} Blood moves at well under \SI{1}{m/s}, so $u\cos\alpha\ll v$ and, as for the moving wall,
-\[
-\boxed{\;\Delta f\approx\frac{2fu\cos\alpha}{v}\;}
-\]
-The probe measures $\Delta f$ as a beat between the transmitted and received signals, and the machine solves for $u$; the
-operator enters $\alpha$, read from the image.
-\end{derivbox}
-
-\begin{exbox}{Blood speed in an artery}\label{ex:dop-blood}
-A \SI{5.0}{MHz} ultrasound beam meets an artery at $60^\circ$ to its axis, and the blood flows towards the probe at
-\SI{0.40}{m/s}. Find the Doppler shift. Take $v=\SI{1540}{m/s}$ in tissue.
-\[
-\Delta f=\frac{2\times5.0\times10^6\times0.40\times\cos60^\circ}{1540}=\SI{1.3}{kHz}.
-\]
-A shift of \SI{1.3}{kHz} on \SI{5}{MHz} is a fraction $2.6\times10^{-4}$. Conveniently it falls in the range of hearing, and
-scanners play it through a loudspeaker: the operator literally listens to the blood flow, a whooshing that rises with each
-heartbeat. Note the role of the angle: at $\alpha=90^\circ$ the shift would be zero, and an error of a few degrees in
-$\alpha$ near $60^\circ$ changes the computed speed by several per cent.
-\ans{\SI{1.3}{kHz}}
 \end{exbox}
 
 \subsection{Where the Doppler formulas stop working}\label{sec:dop-limits}
@@ -967,24 +1056,29 @@ with $c$ the two agree to first order.
 Two waves of nearly equal frequency, added at one place, are heard as one tone of the average frequency whose loudness
 rises and falls at the difference frequency: beats. Beats measure small differences of frequency, but only their size; a
 change in a known direction settles the sign. When a source or an observer moves through the medium, the frequency heard
-changes: a moving source changes the wavelength in the medium, a moving observer the rate of meeting crests, so the two
-enter the Doppler formula differently. Wind alone produces no shift, only the component of velocity along the line of
-sight counts, a reflection applies the effect twice, and a source faster than sound drags a shock cone behind it.
+changes, and one derivation covers every case: the source's motion sets the spacing of the crests in the air, the
+observer's motion sets the rate at which they are met, so the two enter the Doppler formula differently. Wind is the medium
+moving and alone produces no shift; only the component of velocity along the line of sight counts; a reflection applies the
+formula twice; and a source faster than sound drags a shock cone behind it, which needs its own geometry.
 
 \begin{itemize}
-\item Beats: $y=2A\cos(\pi\,\Delta f\,t)\sin(2\pi\bar ft)$; heard at $\bar f=\tfrac12(f_1+f_2)$ with beat frequency
-$f_b=|f_1-f_2|$ (loudness $\propto$ envelope$^2$); unequal amplitudes swing between $A_1+A_2$ and $|A_1-A_2|$.
+\item Beats: $y=2A\cos(\pi\,\Delta f\,t)\sin(2\pi\bar ft)$ from the sum-to-product identity; heard at $\bar f=\tfrac12(f_1+f_2)$
+with beat frequency $f_b=|f_1-f_2|$ (loudness $\propto$ envelope$^2$); unequal amplitudes swing between $A_1+A_2$ and
+$|A_1-A_2|$.
 \item Unknown frequency: $f_0\pm f_b$; wax lowers, filing raises, tightening a string raises; see whether the change brings
 the unknown towards $f_0$; watch for a crossing. Beats are heard as such only up to about 10 to \SI{15}{Hz}.
-\item Moving source: $\lambda'=(v-v_s)/f$ ahead, $f'=fv/(v-v_s)$; behind, $fv/(v+v_s)$.
-\item Moving observer: $f'=f(v\pm v_o)/v$; the asymmetry with the source is of order $(u/v)^2$ and comes from the medium.
-\item General: $f'=f(v+v_o)/(v-v_s)$, each speed relative to the air and positive towards the other body.
-\item Wind $w$ from source to observer: $f'=f(v+w+v_o)/(v+w-v_s)$; no shift if nothing moves.
-\item At an angle: $f'=fv/(v-v_s\cos\alpha)$, $\alpha$ at emission; a passing source slides from $fv/(v-v_s)$ to
-$fv/(v+v_s)$.
-\item Moving reflector: $f''=f(v+u)/(v-u)$, $\Delta f\approx2uf/v$; ultrasound $\Delta f\approx2fu\cos\alpha/v$.
+\item General Doppler formula: $f'=(\text{relative speed of the crests})/(\text{their spacing})$, with spacing
+$\lambda'=(v-v_s)/f$ set by the source and relative speed $v+v_o$ set by the observer, so $f'=f(v+v_o)/(v-v_s)$, each speed
+relative to the air and positive towards the other body.
+\item Moving source ($v_o=0$): $fv/(v\mp v_s)$, the wavelength itself changed. Moving observer ($v_s=0$): $f(v\pm v_o)/v$,
+the wavelength unchanged. The two differ at order $(u/v)^2$, because the medium is a preferred frame.
+\item Wind $w$ from source to observer: speeds relative to the air are $v_s-w$ and $v_o+w$, so $f'=f(v+w+v_o)/(v+w-v_s)$; no
+shift if nothing moves.
+\item At an angle: $v_s\to v_s\cos\alpha$, $\alpha$ at emission; a passing source slides from $fv/(v-v_s)$ to $fv/(v+v_s)$.
+\item Moving reflector, the formula twice: $f''=f(v+u)/(v-u)$, $\Delta f\approx2uf/v$; ultrasound $\Delta f\approx2fu\cos\alpha/v$.
 \item Shock cone: $\sin\theta=v/v_s=1/\mathrm{Ma}$; the boom sweeps the ground along the whole supersonic path.
-\item Light: $f'=f\sqrt{(1+u/c)/(1-u/c)}$, symmetric; $\Delta\lambda/\lambda\approx u/c$ (redshift); radar $\Delta f\approx2uf/c$.
+\item Light (stated without proof): $f'=f\sqrt{(1+u/c)/(1-u/c)}$, symmetric, and equal to the sound result to first order;
+redshift $\Delta\lambda/\lambda\approx u/c$; radar $\Delta f\approx2uf/c$.
 \end{itemize}
 
 \section{Problem Types}\label{sec:types-doppler}
@@ -1272,11 +1366,12 @@ measured $t\ge h/v$ would mean the jet was not supersonic (or that the air is no
 transverse or longitudinal according to the direction in which the medium moves, and sound is a longitudinal wave that can be
 described by displacement or by pressure. A sinusoidal progressive wave is $y=A\sin(kx-\omega t)$, with $v=\omega/k=f\lambda$; a
 snapshot and a history look alike but have distance and time on their axes. The particle velocity $\partial y/\partial t$ is a
-different thing from the wave velocity, every travelling shape obeys the wave equation, and the wave carries energy at a rate
+different thing from the wave velocity. Newton's second law applied to a small piece of string gives the wave equation, which
+every travelling shape obeys, and with it the speed $\sqrt{F_T/\mu}$; the wave carries energy at a rate
 set by $A^2\omega^2$, spreading as the inverse square of the distance from a point source; the ear's logarithmic response
 makes the decibel the natural measure of loudness.
-\item \textbf{The speed of waves (\chref{ch:wavespeed}).} The medium alone sets the speed: $\sqrt{F_T/\mu}$ on a string, from
-Newton's second law applied to a small piece; $\sqrt{B/\rho}$ in a fluid, and $\sqrt{\gamma P/\rho}$ in a gas, where the adiabatic
+\item \textbf{The speed of waves (\chref{ch:wavespeed}).} The medium alone sets the speed, through a stiffness and an inertia:
+$\sqrt{F_T/\mu}$ on a string; $\sqrt{B/\rho}$ in a fluid, and $\sqrt{\gamma P/\rho}$ in a gas, where the adiabatic
 $\gamma$ corrects Newton's famous error; $\sqrt{Y/\rho}$ along a solid rod. The speed of sound in a gas depends on its
 temperature and molar mass, not on its pressure, and knowing it turns an echo's delay into a distance, for sonar, bats and
 seismology.

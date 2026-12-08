@@ -1,0 +1,33 @@
+% spd_squeeze: two ways to squeeze a gas (Vol III Ch 5, fig:spd-squeeze)
+% Two identical cylinders (inside 0..4.0 cm long, 1.6 cm high), piston moved in by the same distance,
+% from x = 3.6 (dashed grey, the start) to x = 3.0, so V -> V + dV with dV/V = -1/6 (exaggerated).
+% Left: pushed slowly, cylinder in contact with the room; heat (accent arrows, Vol II legend) leaks
+% out through the walls, T stays fixed, PV = const, so the pressure rise is about P|dV|/V.
+% Right: pushed quickly; no time for heat to leave; the work done heats the gas (amber fill), so the
+% pressure rises more, about gamma P |dV|/V (PV^gamma = const).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \xs/\col in {0/cPrim!15, 7.6/cAmber!45}{
+    \begin{scope}[xshift=\xs cm]
+      \fill[\col] (0,0) rectangle (3.0,1.6);
+      \draw[outline] (4.4,0) -- (0,0) -- (0,1.6) -- (4.4,1.6);
+      \draw[guide] (3.6,-0.15) -- (3.6,1.75);
+      \draw[body] (3.0,0.04) rectangle (3.2,1.56);
+      \draw[cInk,thin line] (3.2,0.8) -- (5.0,0.8);
+      \draw[applied] (5.7,0.8) -- (5.05,0.8);
+      \draw[dim] (3.0,-0.35) -- (3.6,-0.35);
+      \node[anchor=north] at (3.3,-0.4) {$|\Delta V|/\mathcal{A}$};
+    \end{scope}}
+  % left: slow, heat leaks out
+  \foreach \y in {0.45,1.15}{\draw[cAcc,construction,-bookhead] (-0.1,\y) -- (-0.8,\y);}
+  \draw[cAcc,construction,-bookhead] (0.7,1.7) -- (0.7,2.2);
+  \node[cAcc,anchor=east,font=\footnotesize] at (-0.85,0.8) {heat};
+  \node[anchor=south,align=center] at (2.4,2.35) {slow push: heat leaks out};
+  \node[cPrim,align=center,font=\footnotesize] at (1.5,0.8) {temperature\\unchanged};
+  \node[anchor=north,align=center] at (2.2,-1.0) {$PV=$ constant\\[1pt] pressure rises by $P\,|\Delta V|/V$};
+  % right: fast, gas warms
+  \begin{scope}[xshift=7.6cm]
+    \node[anchor=south,align=center] at (2.2,2.35) {quick push: no time for heat to leave};
+    \node[align=center,font=\footnotesize] at (1.5,0.8) {gas warms};
+    \node[anchor=north,align=center] at (2.2,-1.0) {$PV^\gamma=$ constant\\[1pt] pressure rises by $\gamma P\,|\Delta V|/V$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+% dop_windframe: wind is the medium moving (fig:dop-windframe)
+% Wind w blows from source S towards observer O.  Top: ground frame; S moves towards O at v_s,
+% O towards S at v_o, sound travels at v + w.  Bottom: the frame moving with the air, where the
+% air is still and sound travels at v in every direction; there S moves towards O at v_s - w and
+% O moves towards S at v_o + w (subtract the air's velocity w from every velocity).
+\begin{tikzpicture}
+% ---- ground frame
+\node[anchor=west,font=\bfseries] at (-0.6,1.25) {seen from the ground};
+\foreach \x in {3.4,5.1,6.8}{\draw[velocity,ghost] (\x,1.2) -- (\x+1.0,1.2);}
+\node[anchor=west,cFor] at (7.9,1.2) {wind $w$};
+\draw[guide] (0,0) -- (10,0);
+\pic at (0,0) {particle};
+\node[anchor=north] at (0,-0.2) {S};
+\fill[cInk] (10,0) circle[radius=2.4pt];
+\node[anchor=north] at (10,-0.2) {O};
+\draw[velocity] (0.25,0.42) -- (1.45,0.42) node[anchor=west,cFor] {$v_s$};
+\draw[velocity] (9.75,0.42) -- (8.55,0.42) node[anchor=east,cFor] {$v_o$};
+\draw[cPrim,construction,-bookhead] (3.6,0) -- (6.4,0);
+\node[anchor=north,cPrim] at (5,-0.05) {sound: $v+w$};
+% ---- air frame
+\begin{scope}[yshift=-2.3cm]
+\node[anchor=west,font=\bfseries] at (-0.6,1.05) {seen from the air (now at rest)};
+\draw[guide] (0,0) -- (10,0);
+\pic at (0,0) {particle};
+\node[anchor=north] at (0,-0.2) {S};
+\fill[cInk] (10,0) circle[radius=2.4pt];
+\node[anchor=north] at (10,-0.2) {O};
+\draw[velocity] (0.25,0.42) -- (1.05,0.42) node[anchor=west,cFor] {$v_s-w$};
+\draw[velocity] (9.75,0.42) -- (8.15,0.42) node[anchor=east,cFor] {$v_o+w$};
+\draw[cPrim,construction,-bookhead] (3.6,0) -- (6.4,0);
+\node[anchor=north,cPrim] at (5,-0.05) {sound: $v$};
+\end{scope}
+\end{tikzpicture}

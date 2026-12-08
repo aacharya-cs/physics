@@ -1,0 +1,36 @@
+% sup_path_difference: why a path difference is a phase difference (Vol III Ch 6,
+% fig:sup-path-difference).  The two paths from in-phase sources to the listener P are
+% unrolled into straight lines and drawn one above the other, ending together at P.
+% lambda = 2.0 cm, amplitude 0.35 cm.  Path 1: r1 = 2.5 lambda = 5.0 cm (x = 1..6);
+% path 2: r2 = 3 lambda = 6.0 cm (x = 0..6), so dx = r2 - r1 = lambda/2.
+% Snapshot y = A sin(wt - k s), s measured from each source, at wt = 90 deg: both sources are
+% at a crest (in phase).  At P: path 1 gives sin(90 - 900) = -1 (trough), path 2 gives
+% sin(90 - 1080) = +1 (crest): the phase difference k dx = pi, crest meets trough.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\a{0.35}
+  % path 1
+  \draw[guide] (1,0) -- (6,0);
+  \draw[curve,cPrim,domain=1:6,samples=160] plot (\x,{\a*sin(90-180*(\x-1))});
+  \node[dot] at (1,0) {};
+  \node[anchor=east] at (0.9,0) {$S_1$};
+  \node[anchor=south,text=cPrim] at (3.5,0.4) {path 1, length $r_1=2.5\lambda$};
+  % path 2
+  \begin{scope}[yshift=-1.5cm]
+    \draw[guide] (0,0) -- (6,0);
+    \draw[curve,cTeal,domain=0:6,samples=180] plot (\x,{\a*sin(90-180*\x)});
+    \node[dot] at (0,0) {};
+    \node[anchor=east] at (-0.1,0) {$S_2$};
+    \node[anchor=north,text=cTeal] at (3.5,-0.42) {path 2, length $r_2=3\lambda$};
+  \end{scope}
+  % the extra path
+  \draw[dimtick] (1,0) -- (1,-0.75);
+  \draw[dimtick] (0,-1.5) -- (0,-0.5);
+  \draw[dim] (0,-0.62) -- (1,-0.62);
+  \node[anchor=east,text=cSteel] at (-0.05,-0.62) {$\Delta x=\tfrac12\lambda$};
+  % the listener
+  \draw[guide] (6,0.75) -- (6,-2.2);
+  \node[anchor=south] at (6,0.75) {$P$};
+  \node[point mass] at (6,{-\a}) {};
+  \node[point mass] at (6,{-1.5+\a}) {};
+  \node[anchor=west,align=left,font=\footnotesize] at (6.2,-0.75) {trough from path 1\\crest from path 2\\cancel at $P$};
+\end{tikzpicture}

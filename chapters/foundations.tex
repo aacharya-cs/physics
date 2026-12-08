@@ -91,6 +91,46 @@ slope itself, so the component along the slope is the one opposite $\theta$: $mg
 ``adjacent or opposite to the angle I have marked?'' rather than reciting a formula.
 \end{trapbox}
 
+Class~10 trigonometry stops at a single angle. Oscillations and waves need one more step: the sine and cosine of
+a \emph{sum} of two angles, because adding two sinusoids, or shifting one by a phase, produces exactly such
+sums. Resolution, done twice, gives them.
+
+\begin{derivbox}{The sine and cosine of a sum of angles}\label{der:f-compound}
+\stepn{1} \textbf{One arrow, two ways of resolving it.} Draw an arrow of length $1$ at the angle $a+b$ to the
+$x$-axis (Figure~\ref{fig:tkcompound}). Resolved along the axes, its components are, by definition,
+$\cos(a+b)$ and $\sin(a+b)$. Now resolve it instead along a pair of perpendicular directions turned by $a$:
+the direction $\hat u$ at the angle $a$, and $\hat w$ at $a+90^\circ$. The arrow makes the angle $b$ with
+$\hat u$, so it is $\cos b$ along $\hat u$ plus $\sin b$ along $\hat w$.
+
+\stepn{2} \textbf{Resolve the two new directions along the axes.} A unit step along $\hat u$ has components
+$(\cos a,\ \sin a)$. A unit step along $\hat w$, a quarter turn further on, has components
+$(-\sin a,\ \cos a)$: turning by $90^\circ$ swaps the two legs of the triangle and sends the horizontal one
+backwards.
+
+\stepn{3} \textbf{Add the pieces.} The arrow is $\cos b$ steps along $\hat u$ and $\sin b$ steps along $\hat w$,
+so its $x$-component is $\cos b\cos a-\sin b\sin a$ and its $y$-component is $\cos b\sin a+\sin b\cos a$. The
+same arrow cannot have two sets of components, so
+\[
+\boxed{\;\sin(a+b)=\sin a\cos b+\cos a\sin b,\qquad \cos(a+b)=\cos a\cos b-\sin a\sin b\;}
+\]
+
+\stepn{4} \textbf{Consequences.} Replacing $b$ by $-b$ (with $\sin(-b)=-\sin b$, $\cos(-b)=\cos b$: the arrow is
+reflected in the axis) gives $\sin(a-b)$ and $\cos(a-b)$ with the middle signs reversed. Setting $b=a$ gives the
+double angles, $\sin2a=2\sin a\cos a$ and $\cos2a=\cos^{2}a-\sin^{2}a$. \emph{Check:} $a=b=45^\circ$ gives
+$\sin90^\circ=2\cdot\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}=1$. \emph{Used in:} the averages of
+Section~\ref{sec:f-average}, phase shifts of a sinusoid, and (in Volume~III) the addition of two waves, where
+\chref{ch:standing} turns a sum of two sines into a product.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{tk_compound}
+\figcaption{fig:tkcompound}{One unit arrow at the angle $a+b$, resolved two ways. Along the axes its components
+are $\cos(a+b)$ and $\sin(a+b)$; along the turned directions $\hat u$ and $\hat w$ they are $\cos b$ and $\sin b$.
+Resolving $\hat u$ and $\hat w$ in turn along the axes and equating the two answers gives the compound-angle
+formulas.}
+\end{figure}
+
 \section{Vector Algebra}\label{sec:vecalg}
 
 Adding vectors is the business of \chref{ch:vectors}. What needs flagging now is that vectors (written
@@ -1410,7 +1450,7 @@ $\int_0^T\sin\omega t\,dt=\big[-\cos\omega t/\omega\big]_0^T=0$. The same holds 
 any sinusoid with any phase.
 
 \stepn{2} \textbf{$\langle\sin^{2}\omega t\rangle=\tfrac12$.} Use $\sin^{2}\theta=\tfrac12(1-\cos2\theta)$,
-which follows from $\cos2\theta=\cos^{2}\theta-\sin^{2}\theta$ and $\sin^{2}\theta+\cos^{2}\theta=1$. The
+which follows from $\cos2\theta=\cos^{2}\theta-\sin^{2}\theta$ (Derivation~\ref{der:f-compound}) and $\sin^{2}\theta+\cos^{2}\theta=1$. The
 $\cos2\omega t$ term is a sinusoid, which averages to zero over the cycle, leaving
 \[
 \langle\sin^{2}\omega t\rangle=\langle\cos^{2}\omega t\rangle=\tfrac12 .
@@ -1420,10 +1460,10 @@ above $\tfrac12$ exactly fill its troughs below (Figure~\ref{fig:found-meansquar
 check: $\sin^{2}$ and $\cos^{2}$ are the same curve shifted by a quarter period, so they have the same
 average, and the two averages add to $\langle1\rangle=1$.
 
-\stepn{3} \textbf{$\langle\sin\omega t\cos\omega t\rangle=0$.} Since $\sin\theta\cos\theta=\tfrac12\sin2\theta$,
+\stepn{3} \textbf{$\langle\sin\omega t\cos\omega t\rangle=0$.} Since $\sin\theta\cos\theta=\tfrac12\sin2\theta$ (the double angle of Derivation~\ref{der:f-compound}),
 another sinusoid, the average is zero.
 
-\stepn{4} \textbf{Two sinusoids with a phase difference.} Expanding
+\stepn{4} \textbf{Two sinusoids with a phase difference.} Expanding by the compound-angle formula,
 $\sin(\omega t+\phi)=\sin\omega t\cos\phi+\cos\omega t\sin\phi$ and using steps~2 and~3,
 \[
 \boxed{\;\big\langle\sin\omega t\,\sin(\omega t+\phi)\big\rangle=\tfrac12\cos\phi\;}

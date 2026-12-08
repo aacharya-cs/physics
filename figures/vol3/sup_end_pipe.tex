@@ -1,0 +1,33 @@
+% sup_end_pipe: the boundary conditions at the two ends of a pipe (Vol III Ch 6, fig:sup-end-pipe)
+% Layers of air every 0.25 cm; grey ticks above each pipe are the rest positions.  lambda = 8 cm
+% (k = 45 deg/cm); displacement amplitude 0.45 cm in (a), 0.2 cm in (b) (exaggerated).
+% (a) Closed end at x = 0: s = -0.45 sin(kx), so s = 0 at the wall and the layers near it all move
+%     towards it: they crowd against the wall (compression), the pressure swing is largest there.
+% (b) Open end (mouth) at x = 4.25: s = 0.2 cos(k(x-4.25)), largest at the mouth; neighbouring layers move by
+%     almost the same amount, so their spacing is normal and the pressure stays atmospheric.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---------------- (a) closed end
+  \fill[cRock] (-0.14,-0.45) rectangle (0,0.45);
+  \draw[outline] (0,-0.45) -- (0,0.45);
+  \draw[outline] (0,0.45) -- (4.2,0.45);
+  \draw[outline] (0,-0.45) -- (4.2,-0.45);
+  \foreach \i in {0,...,16}{
+    \draw[thin line,cGrey] ({0.25*\i},0.6) -- ++(0,0.25);
+    \pgfmathsetmacro\xs{0.25*\i-0.45*sin(45*0.25*\i)}
+    \draw[thin line] (\xs,-0.38) -- ++(0,0.76);}
+  \node[anchor=south west,font=\footnotesize,text=cGrey] at (4.25,0.55) {at rest};
+  \node[anchor=north west,align=left] at (-0.2,-0.55) {layer at the wall cannot move: $s=0$\\layers crowd against it: $\Delta p$ largest};
+  \node[anchor=north] at (2.1,-1.45) {(a) closed end: displacement node};
+  % ---------------- (b) open end
+  \begin{scope}[xshift=7.4cm]
+    \draw[outline] (-0.45,0.45) -- (4.25,0.45);
+    \draw[outline] (-0.45,-0.45) -- (4.25,-0.45);
+    \foreach \i in {0,...,16}{
+      \draw[thin line,cGrey] ({0.25*\i},0.6) -- ++(0,0.25);
+      \pgfmathsetmacro\xs{0.25*\i+0.2*cos(45*(0.25*\i-4.25))}
+      \draw[thin line] (\xs,-0.38) -- ++(0,0.76);}
+    \node[anchor=west,align=left,font=\footnotesize] at (4.6,0) {open air:\\$\Delta p=0$};
+    \node[anchor=north west,align=left] at (-0.2,-0.55) {layers near the mouth move together:\\spacing normal, $\Delta p=0$, $s$ largest};
+    \node[anchor=north] at (2.0,-1.45) {(b) open end: displacement antinode};
+  \end{scope}
+\end{tikzpicture}

@@ -8,25 +8,33 @@ rests on one gentle rule: where waves meet, they add. Waves that add, reflected 
 impose conditions, lock into patterns that stand still, and the frequencies at which they can do so are the
 notes of every musical instrument.
 
+You have met two pieces of this story already. In Class~9 an echo was sound sent back by a distant wall, and
+the pitch of a note was said to be set by its frequency. Both were stated as facts. This chapter explains
+them: what exactly the end of a medium does to a wave that meets it, and why a string or an air column, left
+to itself, can sound only certain frequencies.
+
 The chapter follows that thread. Two waves on one string add point by point and pass through each other
 unchanged; two waves of the same frequency add to a wave whose size depends on how far out of step they are,
 which is interference. A wave meeting the end of a string or the end of a pipe is reflected, either inverted
 or upright according to whether the end is held or free. A wave and its own reflection add to a standing
 wave, which oscillates in place without travelling. Fitting a standing wave between two ends allows only a
-ladder of wavelengths: the harmonics of a string and of an organ pipe. The chapter ends with the resonance
-tube, the standard laboratory measurement of the speed of sound.
+ladder of wavelengths. One rule, derived once, gives the harmonics of a string, of a pipe closed at one end and
+of a pipe open at both. The chapter ends with the resonance tube, the standard laboratory measurement of the
+speed of sound.
 
 \begin{motivbox}{What this chapter does, and what it builds on}
-It uses the travelling wave $y=A\sin(kx-\omega t)$ of \chref{ch:travelling} and the Foundations
-(Section~\ref{sec:f-wave}), the wave equation of Section~\ref{sec:wave-equation}, and the energy and power
-of a wave on a string (Section~\ref{sec:wave-energy}). The speeds come from \chref{ch:wavespeed}:
-$v=\sqrt{F_T/\mu}$ on a string of tension $F_T$ and linear mass density $\mu$
-(Section~\ref{sec:string-speed}), and the speed of sound in a gas (Section~\ref{sec:sound-speed}). Adding
-two sinusoids of one frequency is done with the phasors of the Foundations (Section~\ref{sec:f-phasor}), and
-the relation between the displacement and the excess pressure of a sound wave is the one derived in
-Section~\ref{sec:sound-pressure}. The work done by a force (\chref{ch:energy}) tells us where energy
-can and cannot flow. Beats, the superposition of two waves of slightly \emph{different} frequencies, are
-left to \chref{ch:doppler}.
+From \chref{ch:travelling} it uses the travelling wave $y=A\sin(kx-\omega t)$ (Section~\ref{sec:progressive}),
+the partial derivatives $\partial y/\partial t$ and $\partial y/\partial x$ (Section~\ref{sec:particle-velocity}),
+the wave equation of a string, derived there from Newton's second law (Section~\ref{sec:wave-equation}), the
+energy and power of a wave on a string (Section~\ref{sec:wave-energy}), and the excess pressure of a sound wave
+(Section~\ref{sec:sound-pressure}). The speeds are $v=\sqrt{F_T/\mu}$ on a string of tension $F_T$ and linear
+mass density $\mu$ (Sections~\ref{sec:wave-equation} and~\ref{sec:string-speed}) and the speed of sound in a gas
+(Section~\ref{sec:sound-speed}). From the Foundations (\chref{ch:toolkit}) it uses angles in radians (arc divided
+by radius, so that $2\pi\ \text{rad}=360^\circ$), the phase of a sinusoid (Section~\ref{sec:f-sinusoid}) and
+phasors (Section~\ref{sec:f-phasor}). The one new piece of trigonometry, the rule for adding two sines, is
+derived in Section~\ref{sec:sum-to-product} from nothing more than splitting an arrow into components. The work
+done by a force (\chref{ch:energy}) tells us where energy can and cannot flow. Beats, the superposition of two
+waves of slightly \emph{different} frequencies, are left to \chref{ch:doppler}.
 \end{motivbox}
 
 Notation is that of the volume. The transverse displacement of a string is $y(x,t)$; the longitudinal
@@ -78,13 +86,21 @@ emerged with its own height and width: neither has been changed by the meeting.}
 Superposition is not an extra law of nature to be memorised. It follows from the form of the wave
 equation of Section~\ref{sec:wave-equation}, and seeing why tells us when it will fail.
 
-\begin{derivbox}{Superposition from the linearity of the wave equation}
+\begin{derivbox}{Superposition from the linearity of the wave equation}\label{der:sup-linearity}
+\emph{Assumptions.} A stretched string with small slopes everywhere, so that the tension $F_T$ is not changed
+by the waves (the model of Section~\ref{sec:wave-equation}). \emph{Goal.} To show that if two waves can each
+travel on the string alone, their sum is what happens when both are present.
+
 \stepn{1} \textbf{The equation.} A small transverse displacement $y(x,t)$ of a string obeys
 \[
-\frac{\partial^2y}{\partial t^2}=v^2\,\frac{\partial^2y}{\partial x^2},\qquad v^2=\frac{F_T}{\mu},
+\frac{\partial^2y}{\partial t^2}=v^2\,\frac{\partial^2y}{\partial x^2},\qquad v^2=\frac{F_T}{\mu}.
 \]
-which is Newton's second law for a short piece of string: its mass times its acceleration equals the net
-transverse pull of the tension, $F_T\,\partial^2y/\partial x^2$ per unit length.
+Recall what the two sides mean (Section~\ref{sec:particle-velocity}): a partial derivative is an ordinary
+derivative taken with the other variable held fixed. So $\partial^2y/\partial t^2$ is the acceleration of the
+piece of string at one place $x$, and $\partial^2y/\partial x^2$ is how fast the slope of the string changes
+along it at one instant. The equation is Newton's second law for a short piece of string
+(Figure~\ref{fig:wav-element}): its mass $\mu\,dx$ times its acceleration equals the net transverse pull of
+the tension at its two ends, $F_T\,(\partial^2y/\partial x^2)\,dx$.
 
 \stepn{2} \textbf{Two solutions.} Suppose $y_1$ and $y_2$ each satisfy it, so that
 $\partial^2y_1/\partial t^2=v^2\,\partial^2y_1/\partial x^2$ and likewise for $y_2$.
@@ -97,12 +113,16 @@ $\partial^2y_1/\partial t^2=v^2\,\partial^2y_1/\partial x^2$ and likewise for $y
 The sum is also a solution. The same holds for any number of waves, and for any constants multiplying
 them.
 
-\stepn{4} \textbf{Why the sum is what happens.} The string's motion is fixed by its shape and velocity at
-one instant (Newton's laws need only the positions and velocities). If each wave alone would have been
-there, the sum has the right shape and velocity at that instant and obeys the right equation afterwards,
-so it is the motion. Since $y_1$ and $y_2$ would each have travelled on unchanged, each part does so inside
-the sum.
+\stepn{4} \textbf{Why the sum is what happens.} Newton's second law gives the acceleration of every piece from
+the string's present shape, so the shape and the velocity of every point at one instant fix the whole future
+motion, just as a starting position and velocity fix the motion of a mass on a spring (\chref{ch:shm}). Now
+start the string with the shape $y_1+y_2$ and with each point moving at the sum of the velocities the two waves
+would give it. The function $y_1+y_2$ matches that start and, by Step~3, obeys the equation of motion ever after;
+so it \emph{is} the motion. Inside the sum, $y_1$ and $y_2$ each travel on exactly as they would alone.
 \end{derivbox}
+
+The derivation has proved the definition above: superposition is what Newton's second law predicts for a
+string whose slopes are small.
 
 The property used in Step~3 is \emph{linearity}: $y$ appears in every term to the first power only. It
 holds because the restoring force on each piece of string is proportional to the displacement pattern
@@ -113,7 +133,7 @@ holds because the restoring force on each piece of string is proportional to the
 unchanged by the wave. For a large-amplitude wave on a string the stretching raises the tension, so the
 speed depends on the amplitude, and two large pulses do distort each other as they cross. In air the effect
 is more dramatic: in a very loud sound the compressions are hotter and denser and travel slightly faster than
-the rarefactions, so a wave steepens as it goes until it becomes a shock wave, the crack of a whip or the boom
+the rarefactions, so a wave steepens as it goes until it becomes a shock wave (\chref{ch:wavespeed}), the crack of a whip or the boom
 of a supersonic aircraft. Ordinary sounds are deep in the linear regime: conversation has a pressure amplitude
 of a few ten-millionths of atmospheric pressure, and even a loud sound only a few millionths
 (Section~\ref{sec:wave-energy}). That is why the voices in a room reach you separately rather than scrambled.
@@ -165,7 +185,79 @@ not mean the pulses have destroyed each other. Each wave passes through the othe
 The most important case of superposition is two waves of the \emph{same} frequency travelling the same way:
 two loudspeakers fed by one amplifier, or a sound that reaches you along two paths. Here the outcome does not
 depend on the instant: the two waves keep a fixed phase relation, and the sum is a steady pattern of loud
-and quiet. This is \textbf{interference}, and it needs the idea of a phase difference.
+and quiet. This is \textbf{interference}, and it needs the idea of a phase difference. It also needs one piece
+of trigonometry that Class~10 does not supply, so we build that first.
+
+\subsection*{A tool: adding two sines}\label{sec:sum-to-product}
+
+Superposing two sinusoidal waves means adding two sines, $\sin C+\sin D$, where $C$ and $D$ are their phases.
+Written that way the sum tells us little: we cannot see its amplitude, or whether it travels. What we want is
+the sum rewritten as a \emph{product}, one factor that we can read as an amplitude times one that we can read
+as an oscillation. The rule that does this is usually derived from the formulas for $\sin(a+b)$ and
+$\sin(a-b)$, but there is a shorter road that needs only the resolution of an arrow into two perpendicular
+components (Foundations, \chref{ch:toolkit}): the same idea as the phasors of Section~\ref{sec:f-phasor}.
+
+\begin{derivbox}{Adding two sines}\label{der:sup-sum-product}
+\emph{Assumptions.} None: $C$ and $D$ are any two angles. \emph{Goal.} $\sin C+\sin D$ and $\cos C+\cos D$
+written as products.
+
+\stepn{1} \textbf{Two arrows.} Draw two arrows of length $1$ from one point, making the angles $C$ and $D$
+with the horizontal (Figure~\ref{fig:sup-sum-product}). Resolving each, the first has horizontal and vertical
+components $\cos C$ and $\sin C$, the second $\cos D$ and $\sin D$. Components of arrows add when the arrows
+are added, so the sum of the two arrows has
+\[
+\text{vertical component }\sin C+\sin D,\qquad\text{horizontal component }\cos C+\cos D .
+\]
+The sums we want are the components of one arrow. We need only find that arrow.
+
+\stepn{2} \textbf{The halfway direction.} Name the angle halfway between the two arrows and half the angle
+between them:
+\[
+\theta_{+}=\frac{C+D}{2},\qquad \theta_{-}=\frac{C-D}{2},\qquad\text{so that}\qquad C=\theta_{+}+\theta_{-},\quad D=\theta_{+}-\theta_{-} .
+\]
+Each arrow makes the same angle $\theta_{-}$ with the direction $\theta_{+}$, one on each side of it.
+
+\stepn{3} \textbf{Resolve along and across $\theta_{+}$.} Along the direction $\theta_{+}$ each arrow has the component $\cos \theta_{-}$.
+Across it, the first has $+\sin \theta_{-}$ and the second $-\sin \theta_{-}$, since it lies the same angle away on the other
+side. The across parts cancel and the along parts add: the sum is an arrow of length $2\cos \theta_{-}$ pointing along
+the direction $\theta_{+}$. (If $\cos \theta_{-}$ is negative the arrow points the opposite way; the signs below take care of
+that.)
+
+\stepn{4} \textbf{Its components.} An arrow of length $2\cos \theta_{-}$ at the angle $\theta_{+}$ to the horizontal has vertical
+component $2\cos \theta_{-}\,\sin \theta_{+}$ and horizontal component $2\cos \theta_{-}\,\cos \theta_{+}$. Comparing with Step~1,
+\[
+\sin C+\sin D=2\sin \theta_{+}\cos \theta_{-},\qquad \cos C+\cos D=2\cos \theta_{+}\cos \theta_{-} .
+\]
+
+\stepn{5} \textbf{Check.} With $C=D$: $\theta_{-}=0$ and $\sin C+\sin C=2\sin C$, as it must. With $C=90^\circ$ and
+$D=30^\circ$: the left side is $1+0.5=1.5$, and the right side is $2\sin60^\circ\cos30^\circ=2(0.866)(0.866)=1.5$.
+With $D=C+180^\circ$ the arrows are opposite, $\theta_{-}=-90^\circ$, $\cos \theta_{-}=0$, and the sum vanishes.
+\end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sup_sum_product}
+\figcaption{fig:sup-sum-product}{Adding two sines with arrows. Two arrows of length $1$ at the angles $C$ and $D$
+add to the diagonal of a rhombus. Notice that each makes the angle $\theta_{-}=\frac{C-D}{2}$ with the halfway direction
+$\theta_{+}=\frac{C+D}{2}$, so their sideways parts cancel and the sum lies along $\theta_{+}$ with length $2\cos \theta_{-}$; its vertical
+component is $\sin C+\sin D$ and its horizontal component $\cos C+\cos D$.}
+\end{figure}
+
+\begin{keybox}{The sum-to-product identity}
+\begin{equation}\label{eq:sum-to-product}
+\sin C+\sin D=2\sin\frac{C+D}{2}\,\cos\frac{C-D}{2},\qquad
+\cos C+\cos D=2\cos\frac{C+D}{2}\,\cos\frac{C-D}{2}.
+\end{equation}
+A sum of two sinusoids is a sinusoid at the \emph{average} phase, multiplied by a factor set by \emph{half the
+difference} of the phases. A difference follows by putting $-D$ in place of $D$ in the first identity, since $\sin(-D)=-\sin D$:
+\[
+\sin C-\sin D=2\cos\frac{C+D}{2}\,\sin\frac{C-D}{2}.
+\]
+\end{keybox}
+
+The identity is used three times in this volume, and each time the two phases differ in a different way. In
+interference (next) they differ by a constant; in a standing wave (Section~\ref{sec:standing}) the two waves
+run in opposite directions; and in beats (\chref{ch:doppler}) their frequencies differ slightly.
 
 \subsection*{The resultant of two waves of one frequency}
 
@@ -175,9 +267,12 @@ by a constant $\Delta\phi$:
 y_1=A\sin(kx-\omega t),\qquad y_2=A\sin(kx-\omega t+\Delta\phi).
 \]
 
-\begin{derivbox}{Resultant amplitude for equal amplitudes}
-\stepn{1} \textbf{Sum to product.} With $\sin C+\sin D=2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$, taking
-$C=kx-\omega t+\Delta\phi$ and $D=kx-\omega t$,
+\begin{derivbox}{Resultant amplitude for equal amplitudes}\label{der:sup-interference}
+\emph{Assumptions.} Two waves on one string, of equal amplitude, frequency and direction, with a constant phase
+difference. \emph{Goal.} The amplitude of their sum.
+
+\stepn{1} \textbf{Sum to product.} In Equation~\eqref{eq:sum-to-product} take $C=kx-\omega t+\Delta\phi$ and
+$D=kx-\omega t$. Then $\frac{C+D}{2}=kx-\omega t+\frac{\Delta\phi}{2}$ and $\frac{C-D}{2}=\frac{\Delta\phi}{2}$, so
 \[
 y=y_1+y_2=\Big[2A\cos\frac{\Delta\phi}{2}\Big]\sin\Big(kx-\omega t+\frac{\Delta\phi}{2}\Big).
 \]
@@ -212,7 +307,8 @@ following $2A|\cos(\Delta\phi/2)|$.}
 the phasor method of the Foundations (Section~\ref{sec:f-phasor}) does the work. At a fixed point $x$ each
 wave is a sinusoid in time of angular frequency $\omega$, so it is the projection of a rotating arrow; the
 two arrows turn together, keeping the angle $\Delta\phi$ between them, and the resultant is their vector
-sum (Figure~\ref{fig:sup-phasor}). The cosine rule gives
+sum (Figure~\ref{fig:sup-phasor}). The cosine rule on the triangle of arrows gives (the derivation is in the
+Foundations, Section~\ref{sec:f-phasor})
 \[
 \boxed{\;A_{\text{res}}^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\phi\;}
 \]
@@ -230,8 +326,10 @@ at $\omega$, so the resultant is a sinusoid of the same frequency.}
 \end{figure}
 
 \textbf{Intensity.} The intensity of a wave, the power it carries per unit area, is proportional to the
-square of its amplitude (Section~\ref{sec:wave-energy}), $\Inten\propto A^2$. Multiplying the amplitude rule
-by the same constant gives the intensity rule
+square of its amplitude (Section~\ref{sec:wave-energy}): $\Inten=cA^2$, with the same constant $c$ for both
+waves and for their sum, since all three have the same frequency and travel in the same medium. Multiplying the
+amplitude rule by $c$, and writing the cross term as $cA_1A_2=\sqrt{(cA_1^2)(cA_2^2)}=\sqrt{\Inten_1\Inten_2}$,
+gives the intensity rule
 \[
 \Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\,\cos\Delta\phi,\qquad
 \frac{\Inten_{\max}}{\Inten_{\min}}=\left(\frac{\sqrt{\Inten_1}+\sqrt{\Inten_2}}{\sqrt{\Inten_1}-\sqrt{\Inten_2}}\right)^{2}
@@ -262,17 +360,42 @@ the intensities simply add, $9+16=25$ in units of $(\text{mm})^2$.
 \subsection*{Where phase differences come from: path difference}
 
 Two waves from one source, or from two sources driven together, start in step. They arrive out of step
-because they have travelled different distances. Along each path the phase of a wave falls by $k$ per metre
-(the phase $kx-\omega t$ changes by $k\,\Delta x$ over a distance $\Delta x$), so every extra wavelength of
-path delays a wave by one full cycle. A path difference $\Delta x$ therefore produces a phase difference
+because they have travelled different distances. Let each source oscillate as $A\sin\omega t$. A wave that has
+travelled a distance $r$ shows, at time $t$, what the source did a time $r/v$ earlier, so at the listener it is
+$A\sin\big(\omega(t-r/v)\big)=A\sin(\omega t-kr)$, using $\omega/v=k$. The two waves reaching a listener
+$P$ along paths of lengths $r_1$ and $r_2$ therefore have phases $\omega t-kr_1$ and $\omega t-kr_2$, which differ
+by $k(r_2-r_1)$. Writing $\Delta x=r_2-r_1$ for the \textbf{path difference},
 \[
 \boxed{\;\Delta\phi=k\,\Delta x=\frac{2\pi}{\lambda}\,\Delta x\;}
 \]
-and the practical rules follow:
+In words: every extra wavelength of path delays a wave by one full cycle, $2\pi$, and half a wavelength delays
+it by half a cycle, $\pi$ (Figure~\ref{fig:sup-path-difference}). The practical rules follow from the conditions
+on $\Delta\phi$ above:
 \[
 \text{constructive: }\Delta x=m\lambda,\qquad\text{destructive: }\Delta x=\big(m+\tfrac12\big)\lambda,
 \qquad m=0,1,2,\dots
 \]
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sup_path_difference}
+\figcaption{fig:sup-path-difference}{Why a path difference is a phase difference. The two paths from in-phase
+sources to the listener $P$ are straightened out and drawn one above the other, at one instant. Both sources are
+sending out a crest. Notice that path~2 is half a wavelength longer, so it holds half a wave more: what arrives
+at $P$ along it is a crest while a trough arrives along path~1, and the two cancel.}
+\end{figure}
+
+\begin{keybox}{Interference of two waves of one frequency}
+Two waves of amplitudes $A_1$, $A_2$ and intensities $\Inten_1$, $\Inten_2$ with a constant phase difference
+$\Delta\phi$ add to a wave of the same frequency with
+\[
+A_{\text{res}}^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\phi,\qquad
+\Inten=\Inten_1+\Inten_2+2\sqrt{\Inten_1\Inten_2}\,\cos\Delta\phi
+\]
+($A_{\text{res}}=2A|\cos\frac{\Delta\phi}{2}|$ for equal amplitudes). A path difference gives
+$\Delta\phi=2\pi\Delta x/\lambda$: loud where $\Delta x=m\lambda$, quiet where $\Delta x=(m+\frac12)\lambda$.
+\end{keybox}
+
 Figure~\ref{fig:sup-two-sources} shows two loudspeakers driven in phase. Each emits circular crests a
 wavelength apart. Along the lines where crests from the two meet, the path difference is a whole number of
 wavelengths and the sound is loud; halfway between, crest meets trough and the sound is faint. Walking across
@@ -353,7 +476,8 @@ $x<0$, as in the figure). The reflected pulse is $-f(-x-vt)$, moving towards $-x
 \[
 y=f(x-vt)-f(-x-vt)
 \]
-is zero at $x=0$ for every $t$, whatever the shape $f$. For a sinusoid the inversion is a phase change of
+is zero at $x=0$ for every $t$, whatever the shape $f$: put $x=0$ and both terms become $f(-vt)$, which cancel.
+(The second term is the first reflected in the wall, $x\to-x$, and turned upside down.) For a sinusoid the inversion is a phase change of
 $\pi$: the reflected wave starts as a trough where the incident wave arrived as a crest.
 
 \begin{figure}[htbp]
@@ -365,23 +489,40 @@ Notice the end never moves; at $t_3$ the two cancel and the string is momentaril
 returns upside down.}
 \end{figure}
 
-Physically, when the pulse arrives the string pulls up on the wall; by Newton's third law the wall pulls down
-on the string, and that downward pull launches the inverted pulse.
+The images are a trick for finding the answer; the physics is Newton's third law. When the front of the pulse
+arrives, the string near the wall slopes, so it pulls up on the wall along its own direction. The wall pulls
+back on the string, down and towards the wall (Figure~\ref{fig:sup-end-string}(a)), and that downward pull
+launches the inverted pulse.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sup_end_string}
+\figcaption{fig:sup-end-string}{Where the two end conditions come from. (a) At a fixed end the wall holds the
+string at $y=0$; when a pulse arrives, the wall's pull on the string has a downward part, which starts the
+inverted reflection. (b) A light ring on a smooth rod: the rod can push only sideways, so if the string met the
+ring at an angle $\theta$ the vertical part $F_T\sin\theta$ of the tension would be unbalanced, which a massless
+ring cannot allow. (c) So the string always meets a free end horizontally, with zero slope, however high the
+ring has risen.}
+\end{figure}
 
 \subsection*{A free end}
 
 Now let the end be free to move: tie the string to a light ring that slides without friction on a vertical
-rod. The ring can go up and down, so the displacement is not fixed. But the ring is massless and the rod
-exerts no vertical force on it, so the net vertical force on the ring must be zero. The only vertical force
-is the string's tension component, $F_T\,\partial y/\partial x$ (Section~\ref{sec:wave-equation}), so the
-\emph{slope} must vanish at the end:
+rod. The ring can go up and down, so the displacement is not fixed. Apply Newton's second law to the ring
+(Figure~\ref{fig:sup-end-string}(b)). Two forces act on it: the tension $F_T$, pulling along the string, and
+the push of the rod, which is horizontal because a smooth rod cannot push along itself. If the string meets the
+ring at an angle $\theta$ to the horizontal, the only vertical force is $F_T\sin\theta$. A ring of (nearly) zero
+mass would have an enormous acceleration under any unbalanced force, so this force must be zero: the string
+meets the ring horizontally. For small slopes $\sin\theta\approx\tan\theta=\partial y/\partial x$ (the
+small-angle approximation, Foundations Section~\ref{sec:approx}), so the condition is that the \emph{slope}
+vanishes at the end:
 \[
 \frac{\partial y}{\partial x}(0,t)=0\qquad\text{for all }t.
 \]
 The image that achieves this is upright: an identical pulse arriving from beyond the end. The two always have
 equal and opposite slopes at the end, so the slope there is zero; the reflected pulse returns \emph{upright},
 with no phase change, and at the instant the pulse is at the end the end rises to twice the pulse's height
-(Figure~\ref{fig:sup-reflect-free}). The total is $y=f(x-vt)+f(-x-vt)$.
+(Figures~\ref{fig:sup-end-string}(c) and~\ref{fig:sup-reflect-free}). The total is $y=f(x-vt)+f(-x-vt)$.
 
 \begin{figure}[htbp]
 \centering
@@ -447,32 +588,56 @@ end; the transmitted pulse is always upright, and is squeezed or stretched in le
 speed.}
 \end{figure}
 
-\begin{derivbox}{Amplitudes reflected and transmitted at a junction}
+\begin{derivbox}{Amplitudes reflected and transmitted at a junction}\label{der:sup-junction}
+\emph{Assumptions.} Two strings of linear densities $\mu_1$ and $\mu_2$, under the same tension $F_T$, joined
+by a knot of negligible mass; small slopes; a sinusoidal wave arriving along string 1. \emph{Goal.} The
+amplitudes of the reflected and transmitted waves.
+
 \stepn{1} \textbf{The waves.} Put the junction at $x=0$, with string 1 at $x<0$. An incident wave
 $A_i\sin(\omega t-k_1x)$ produces a reflected wave $A_r\sin(\omega t+k_1x)$ in string 1 and a transmitted wave
-$A_t\sin(\omega t-k_2x)$ in string 2. All three have the frequency of the source; their wave numbers are
-$k_1=\omega/v_1$ and $k_2=\omega/v_2$.
+$A_t\sin(\omega t-k_2x)$ in string 2. All three have the frequency of the source, because the knot, which
+belongs to both strings, can oscillate at only one frequency; their wave numbers are $k_1=\omega/v_1$ and
+$k_2=\omega/v_2$. At $x=0$ each wave is a multiple of $\sin\omega t$, so the sign of $A_r$ or $A_t$ says directly
+whether that wave is upright or inverted compared with the incident one.
 
-\stepn{2} \textbf{The string does not break:} the displacement is the same on both sides of $x=0$, so
-$A_i+A_r=A_t$.
+\stepn{2} \textbf{The string does not break:} the displacement is the same on both sides of $x=0$. Putting $x=0$,
+$(A_i+A_r)\sin\omega t=A_t\sin\omega t$ at every instant, so
+\[
+A_i+A_r=A_t .
+\]
 
-\stepn{3} \textbf{The junction has no mass:} the transverse pulls of the two strings on it must balance, so the
-slope $\partial y/\partial x$ is the same on both sides. At $x=0$ this gives $-k_1A_i+k_1A_r=-k_2A_t$, that is
-$k_1(A_i-A_r)=k_2A_t$.
+\stepn{3} \textbf{The knot has no mass:} as for the ring of Figure~\ref{fig:sup-end-string}(b), the vertical
+forces on it must balance. String 2 pulls it with the vertical force $+F_T\,(\partial y/\partial x)$ evaluated just
+to the right, string 1 with $-F_T\,(\partial y/\partial x)$ just to the left, so the slope is the same on both
+sides. Differentiating the three waves with respect to $x$ and putting $x=0$, the slopes are
+$-k_1A_i\cos\omega t$, $+k_1A_r\cos\omega t$ and $-k_2A_t\cos\omega t$, so
+\[
+-k_1A_i+k_1A_r=-k_2A_t,\qquad\text{that is}\qquad k_1(A_i-A_r)=k_2A_t .
+\]
 
-\stepn{4} \textbf{Solve.} Eliminating $A_t$, and then using $k=\omega/v$,
+\stepn{4} \textbf{Solve.} Substitute $A_t=A_i+A_r$ from Step~2: $k_1A_i-k_1A_r=k_2A_i+k_2A_r$, so
+$(k_1-k_2)A_i=(k_1+k_2)A_r$. Then $A_t=A_i+A_r$ gives the second ratio. Finally divide top and bottom by $\omega$,
+using $k/\omega=1/v$, and multiply them by $v_1v_2$:
 \[
 \boxed{\;\frac{A_r}{A_i}=\frac{k_1-k_2}{k_1+k_2}=\frac{v_2-v_1}{v_1+v_2},\qquad
 \frac{A_t}{A_i}=\frac{2k_1}{k_1+k_2}=\frac{2v_2}{v_1+v_2}\;}
 \]
 \stepn{5} \textbf{Check the limits.} If string 2 is immovable ($\mu_2\to\infty$, $v_2\to0$),
 $A_r/A_i\to-1$ and $A_t\to0$: the fixed end. If string 2 is massless ($v_2\to\infty$), $A_r/A_i\to+1$: the
-free end. If the strings are the same, $A_r=0$ and $A_t=A_i$: nothing happens, as it must.
+free end. If the strings are the same, $A_r=0$ and $A_t=A_i$: nothing happens, as it must. Both ratios are pure
+numbers, as ratios of amplitudes must be.
 \end{derivbox}
 
-So a wave going into a slower (denser) medium is reflected inverted, and one going into a faster (lighter)
-medium is reflected upright; the transmitted wave is never inverted. Energy is conserved, which is a good
-check. The power carried is $\tfrac12\mu v\omega^2A^2=\tfrac12(F_T/v)\omega^2A^2$
+\begin{keybox}{Reflection and transmission at a junction}
+For a wave passing from a string where its speed is $v_1$ to one where it is $v_2$ (same tension),
+\[
+\frac{A_r}{A_i}=\frac{v_2-v_1}{v_1+v_2},\qquad\frac{A_t}{A_i}=\frac{2v_2}{v_1+v_2}.
+\]
+Into a slower (denser) string the reflection is inverted; into a faster (lighter) one it is upright; the
+transmitted wave is never inverted.
+\end{keybox}
+
+Energy is conserved, which is a good check. The power carried is $\tfrac12\mu v\omega^2A^2=\tfrac12(F_T/v)\omega^2A^2$
 (Section~\ref{sec:wave-energy}), so with $F_T$ and $\omega$ common the incident power must equal the reflected
 plus transmitted, $A_i^2/v_1=A_r^2/v_1+A_t^2/v_2$. Dividing by $A_i^2/v_1$, this says
 $1-(A_r/A_i)^2=(v_1/v_2)(A_t/A_i)^2$, and substituting the ratios, both sides equal $4v_1v_2/(v_1+v_2)^2$.
@@ -519,28 +684,65 @@ overlaps the wave still arriving. Two waves of the same frequency and amplitude 
 in opposite directions, and their sum is something new: a pattern that does not travel at all. Some points
 of the string never move; others between them swing up and down with twice the amplitude of either wave. This
 is a \textbf{standing wave} (or stationary wave), and every vibrating string and air column in a musical
-instrument is one.
+instrument is one. Figure~\ref{fig:sup-standing-forming} shows it forming: the pattern starts at the wall and
+spreads back along the string with the front of the reflected wave, and behind that front the string no longer
+looks like a travelling wave at all.
 
-\begin{derivbox}{The standing wave}
+\begin{figure}[htbp]
+\centering
+\tikzfig{sup_standing_forming}
+\figcaption{fig:sup-standing-forming}{A standing wave forming. A long sinusoidal wave first reaches a fixed end
+at $t=0$; the string is shown at three later instants, with the region each part of it sweeps out shaded. Notice
+that ahead of the reflected wave's front (dashed) every point swings with the same amplitude $A$, as in any
+travelling wave, while behind it, where incident and reflected waves overlap, the amplitude varies from zero to
+$2A$ and the zeros stay put.}
+\end{figure}
+
+\begin{derivbox}{The standing wave}\label{der:sup-standing}
+\emph{Assumptions.} Two sinusoidal waves of the same amplitude $A$, wave number $k$ and angular frequency
+$\omega$, travelling in opposite directions on one string (or in one column of air). \emph{Goal.} Their sum,
+in a form that shows what each point does.
+
 \stepn{1} \textbf{The two waves.} Take a wave travelling towards $+x$ and an equal one travelling towards
 $-x$:
 \[
 y_1=A\sin(kx-\omega t),\qquad y_2=A\sin(kx+\omega t).
 \]
-\stepn{2} \textbf{Add them} with $\sin C+\sin D=2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$, where
-$\frac{C+D}{2}=kx$ and $\frac{C-D}{2}=-\omega t$ (and $\cos(-\omega t)=\cos\omega t$):
+These are the reflected and incident waves of Example~\ref{ex:sup-reflect}(a), which meet a fixed end at $x=0$.
+
+\stepn{2} \textbf{Add them} with the sum-to-product identity, Equation~\eqref{eq:sum-to-product}, taking
+$C=kx-\omega t$ and $D=kx+\omega t$. Then $\frac{C+D}{2}=kx$ and $\frac{C-D}{2}=-\omega t$, and
+$\cos(-\omega t)=\cos\omega t$ (a cosine does not care about the sign of its angle), so
 \[
-\boxed{\;y=y_1+y_2=2A\sin kx\,\cos\omega t\;}
+y=y_1+y_2=2A\sin kx\,\cos\omega t .
 \]
 \stepn{3} \textbf{Read the structure.} The variables have separated: the factor $2A\sin kx$ depends only on
 position, and $\cos\omega t$ only on time. Every point of the string executes SHM at the same angular
 frequency $\omega$, with an amplitude $2A|\sin kx|$ that depends on where it is. There is no combination
 $kx-\omega t$ left, so nothing moves along the string.
 
-\stepn{4} \textbf{It is a solution of the wave equation.} $\partial^2y/\partial t^2=-\omega^2y$ and
-$\partial^2y/\partial x^2=-k^2y$, so the wave equation holds with $v=\omega/k$, as it must for a sum of two
-solutions.
+\stepn{4} \textbf{Nodes and antinodes.} The amplitude $2A|\sin kx|$ is zero where $\sin kx=0$, that is where
+$kx=0,\pi,2\pi,\dots$; with $k=2\pi/\lambda$ these points are $x=0,\lambda/2,\lambda,\dots$. It is largest, $2A$,
+where $|\sin kx|=1$, that is where $kx=\pi/2,3\pi/2,\dots$, or $x=\lambda/4,3\lambda/4,\dots$, halfway between.
+
+\stepn{5} \textbf{Check: it obeys the wave equation.} Differentiating twice, $\partial^2y/\partial t^2=-\omega^2y$
+and $\partial^2y/\partial x^2=-k^2y$, so the wave equation holds with $v^2=\omega^2/k^2$, as it must for a sum of
+two solutions (Derivation~\ref{der:sup-linearity}).
 \end{derivbox}
+
+\begin{keybox}{The standing wave}
+Two equal waves travelling in opposite directions add to
+\begin{equation}\label{eq:sup-standing}
+y=2A\sin kx\,\cos\omega t .
+\end{equation}
+\[
+\text{nodes (never move): }x=0,\ \frac{\lambda}{2},\ \lambda,\ \frac{3\lambda}{2},\dots;\qquad
+\text{antinodes (amplitude }2A\text{): }x=\frac{\lambda}{4},\ \frac{3\lambda}{4},\ \frac{5\lambda}{4},\dots
+\]
+Adjacent nodes are $\lambda/2$ apart, adjacent antinodes are $\lambda/2$ apart, and a node and its
+neighbouring antinode are $\lambda/4$ apart. Here $\lambda=2\pi/k$ is the wavelength of the two travelling
+waves.
+\end{keybox}
 
 Figure~\ref{fig:sup-standing-build} shows the addition at four instants. As the two travelling waves slide
 through each other, their sum grows, shrinks to zero (at $\omega t=\pi/2$ the two cancel everywhere) and
@@ -559,23 +761,7 @@ and that at the red points it is zero at every instant: these are the nodes.}
 wave they appear multiplied, as (function of $x$)$\times$(function of $t$): the shape stays where it is and
 only its size changes. That algebraic signature tells the two apart at a glance.}
 
-\subsection*{Nodes and antinodes}
-
-The amplitude $2A|\sin kx|$ is zero where $\sin kx=0$ and largest, $2A$, where $|\sin kx|=1$.
-
-\begin{keybox}{Nodes and antinodes of $y=2A\sin kx\cos\omega t$}
-\textbf{Nodes} (never move): $\sin kx=0$, $kx=n\pi$,
-\[
-x=0,\ \frac{\lambda}{2},\ \lambda,\ \frac{3\lambda}{2},\dots=\frac{n\lambda}{2}.
-\]
-\textbf{Antinodes} (largest amplitude $2A$): $|\sin kx|=1$, $kx=(n+\tfrac12)\pi$,
-\[
-x=\frac{\lambda}{4},\ \frac{3\lambda}{4},\ \frac{5\lambda}{4},\dots=\Big(n+\frac12\Big)\frac{\lambda}{2}.
-\]
-Adjacent nodes are $\lambda/2$ apart, adjacent antinodes are $\lambda/2$ apart, and a node and its
-neighbouring antinode are $\lambda/4$ apart. Here $\lambda=2\pi/k$ is the wavelength of the two travelling
-waves.
-\end{keybox}
+\subsection*{The pattern over a cycle}
 
 \begin{figure}[htbp]
 \centering
@@ -611,10 +797,14 @@ Energy & carried along at speed $v$ & trapped between nodes; no net flow \\
 \end{tablebox}
 
 \textbf{Other forms.} Had the two travelling waves been $A\sin(kx-\omega t)$ and $-A\sin(kx+\omega t)$ (the
-second reflected from a free end), the same identity would give $y=-2A\cos kx\sin\omega t$, with an antinode at
+second reflected from a free end at $x=0$, as in Example~\ref{ex:sup-reflect}(b)), the difference form of the
+identity in Equation~\eqref{eq:sum-to-product} would give $y=-2A\cos kx\sin\omega t$, with an antinode at
 $x=0$ and nodes at $x=\lambda/4,\,3\lambda/4,\dots$. Whether $\sin kx$ or $\cos kx$ appears decides where the
 nodes are; whether $\cos\omega t$ or $\sin\omega t$ appears only decides the starting instant. In every form the
 node spacing is $\lambda/2$, and $v=\omega/k$ is the speed of the two component waves, not of anything visible.
+So the standing wave needs no new derivation for each kind of end: Equation~\eqref{eq:sup-standing}, slid along
+$x$ so that its nodes or antinodes fall where the ends demand, covers them all. The next two sections use exactly
+that.
 
 \begin{exbox}{Reading a standing wave}\label{ex:sup-read-standing}
 A string fixed at both ends, \SI{2.0}{m} long, vibrates as $y=(\SI{0.030}{m})\sin(2.5\pi x)\cos(300\pi t)$, with
@@ -652,7 +842,8 @@ all potential, stored in the stretching of the string, which is greatest on the 
 quarter cycle later the string is straight, $y=0$ and $\partial y/\partial x=0$ everywhere, so there is no
 stretching; the energy is all kinetic, with the antinodes moving fastest. The energy sloshes between the
 neighbourhood of the nodes and the neighbourhood of the antinodes, without leaving the segment. Formally, with
-$y=2A\sin kx\cos\omega t$, $P=F_TA^2k\omega\sin2kx\,\sin2\omega t$, which averages to zero over a cycle at every
+$y=2A\sin kx\cos\omega t$, $P=F_TA^2k\omega\sin2kx\,\sin2\omega t$ (using $2\sin\theta\cos\theta=\sin2\theta$, which is
+Equation~\eqref{eq:sum-to-product} with $C=2\theta$ and $D=0$), which averages to zero over a cycle at every
 point and is zero at all times at the nodes and the antinodes.
 
 \begin{figure}[htbp]
@@ -679,7 +870,7 @@ spans \emph{two} segments, three nodes.
 \end{trapbox}
 
 % =====================================================================
-\section{Normal Modes of a String Fixed at Both Ends}\label{sec:string-modes}
+\section{Normal Modes of a String}\label{sec:string-modes}
 
 A guitar or sitar string is clamped at both ends. A wave on it is reflected at each end, inverted each time,
 and runs back and forth. For most frequencies the many reflections arrive with assorted phases and, on
@@ -690,9 +881,14 @@ which has no valves, can sound only the handful of notes that are the modes of i
 engineer must know the normal modes of a bridge or a turbine blade, because a steady push at one of those
 frequencies can build up large, damaging oscillations (resonance, \chref{ch:damped}).
 
-\begin{derivbox}{Why only certain wavelengths fit}
-\stepn{1} \textbf{Set up.} Put the string between $x=0$ and $x=\ell$, with tension $F_T$ and linear mass density
-$\mu$, so waves travel on it at $v=\sqrt{F_T/\mu}$ (Section~\ref{sec:string-speed}). A standing wave
+\begin{derivbox}{Why only certain wavelengths fit}\label{der:sup-string-modes}
+\emph{Assumptions.} A perfectly flexible string of length $\ell$, tension $F_T$ and linear mass density $\mu$,
+clamped at both ends by supports that do not move; small amplitude, no losses. Waves travel on it at
+$v=\sqrt{F_T/\mu}$ (Section~\ref{sec:wave-equation}). A \textbf{normal mode} is a motion in which every point
+oscillates at one and the same frequency, which is the standing wave of Equation~\eqref{eq:sup-standing}.
+\emph{Goal.} The frequencies at which such a motion is possible.
+
+\stepn{1} \textbf{Set up.} Put the string between $x=0$ and $x=\ell$. The standing wave
 $y=2A\sin kx\cos\omega t$ has a node at $x=0$ automatically, since $\sin0=0$: that end is satisfied.
 
 \stepn{2} \textbf{Impose the far end.} The end $x=\ell$ is also fixed, so $y=0$ there at every instant. That
@@ -710,13 +906,29 @@ A whole number of half-wavelengths, that is, a whole number of segments, must fi
 
 \stepn{4} \textbf{In frequencies.} With $f=v/\lambda$,
 \[
-\boxed{\;f_n=\frac{n\,v}{2\ell}=\frac{n}{2\ell}\sqrt{\frac{F_T}{\mu}},\qquad n=1,2,3,\dots\;}
+f_n=\frac{n\,v}{2\ell},\qquad n=1,2,3,\dots
 \]
 \end{derivbox}
+
+\begin{keybox}{Normal modes of a string fixed at both ends}
+\begin{equation}\label{eq:sup-string-modes}
+\ell=n\,\frac{\lambda_n}{2},\qquad f_n=\frac{n\,v}{2\ell}=\frac{n}{2\ell}\sqrt{\frac{F_T}{\mu}},\qquad n=1,2,3,\dots
+\end{equation}
+Every whole-number multiple of the lowest frequency occurs.
+\end{keybox}
 
 Check the formula before using it. Its units are $(\si{m/s})/\si{m}=\si{s^{-1}}$, a frequency. A longer string
 gives a lower note, a tighter one a higher note, a heavier one a lower note: every guitarist knows all three.
 And in the limit $F_T\to0$ a slack string has no restoring force and $f_n\to0$, as it should.
+
+\textbf{Another way to see it: the round trip.} Shake the string gently near one end at a steady frequency,
+and follow one crest from there to the far end and back, a distance $2\ell$. It is inverted at each end, and two
+inversions cancel. Meanwhile the hand has gone on shaking: in the time $2\ell/v$ it has completed $2\ell/\lambda$
+cycles. The returning crest arrives in step
+with the crests being produced only if that is a whole number, $2\ell=n\lambda$, which is the condition above.
+At any other frequency each round trip arrives a little out of step with the last, and after many trips the
+contributions add with all phases and cancel on average. That is why a string driven between its mode
+frequencies hardly responds (Example~\ref{ex:sup-driven}).
 
 The lowest frequency, $f_1=v/2\ell$, is the \textbf{fundamental}: one segment, the string's length half a
 wavelength. The others are whole-number multiples of it, $f_n=nf_1$ (Figure~\ref{fig:sup-string-modes}). Mode $n$
@@ -802,12 +1014,13 @@ oscillator with infinitely many natural frequencies.
 \subsection*{The sonometer}
 
 The laboratory instrument for strings is the \textbf{sonometer} (Figure~\ref{fig:sup-sonometer}). A wire runs
-from a peg over two movable bridges and a pulley to a hanging mass $M$, so the tension $F_T=Mg$ is known; the
+from a peg over two movable bridges and a pulley to a hanging block of mass $m_b$, so the tension $F_T=m_bg$ is known
+(as in Figure~\ref{fig:spd-sonometer} of \chref{ch:wavespeed}); the
 bridges fix the vibrating length $\ell$; and the wire is mounted on a hollow wooden box, whose air and wooden top
 vibrate with the wire and make its sound loud enough to hear. To find the frequency of a tuning fork, its stem is
 pressed on the box and the bridges are moved until the wire's fundamental matches the fork: the wire then
 resonates strongly, and a small paper rider placed at the middle of the wire is thrown off. Then
-$f=\dfrac{1}{2\ell}\sqrt{\dfrac{F_T}{\mu}}$. Varying $\ell$ and $M$ verifies the laws of length and tension.
+$f=\dfrac{1}{2\ell}\sqrt{\dfrac{F_T}{\mu}}$. Varying $\ell$ and $m_b$ verifies the laws of length and tension.
 
 \begin{figure}[htbp]
 \centering
@@ -873,15 +1086,65 @@ $p=2\ell(f/2)/v=2\times1.20\times60/72=2$ loops. With the tension unchanged, the
 \ans{\SI{10.4}{N}; two loops}
 \end{exbox}
 
+\subsection*{One rule for any two ends}\label{sec:fitting-rule}
+
+A string need not be clamped at both ends. Tie one end to a light ring sliding on a smooth rod, as in
+Figure~\ref{fig:sup-end-string}(b), and that end becomes free: an antinode, not a node. Air columns, coming next,
+have ends of both kinds. Rather than derive the modes again for every combination, finish the job once.
+
+\begin{derivbox}{Fitting a standing wave between two ends}\label{der:sup-fitting}
+\emph{Assumptions.} As in Derivation~\ref{der:sup-string-modes}, but each end may be fixed (a node: $y=0$) or free
+(an antinode: slope zero, Section~\ref{sec:reflection}). \emph{Goal.} The allowed wavelengths and frequencies
+for every pair of ends.
+
+\stepn{1} \textbf{Both ends fixed.} Done: $k\ell=n\pi$, so $\ell=n\lambda_n/2$.
+
+\stepn{2} \textbf{Fixed at $x=0$, free at $x=\ell$.} Keep $y=2A\sin kx\cos\omega t$, which has its node at $x=0$.
+The slope is $\partial y/\partial x=2Ak\cos kx\cos\omega t$, which must vanish at $x=\ell$ at every instant, so
+$\cos k\ell=0$:
+\[
+k\ell=\frac{\pi}{2},\ \frac{3\pi}{2},\ \frac{5\pi}{2},\dots=(2n-1)\frac{\pi}{2}
+\quad\Longrightarrow\quad \ell=(2n-1)\frac{\lambda_n}{4},\qquad n=1,2,3,\dots
+\]
+(Where $\cos k\ell=0$, $|\sin k\ell|=1$: the free end is an antinode, as it must be.)
+
+\stepn{3} \textbf{Both ends free.} Slide the pattern a quarter wavelength so that it has an antinode at $x=0$:
+$y=2A\cos kx\cos\omega t$, whose slope $-2Ak\sin kx\cos\omega t$ vanishes at $x=0$. At $x=\ell$ the slope
+vanishes only if $\sin k\ell=0$: $k\ell=n\pi$, so $\ell=n\lambda_n/2$, the same ladder as both ends fixed.
+
+\stepn{4} \textbf{In words.} Node to node and antinode to antinode are each a whole number of half-wavelengths;
+node to antinode is one quarter-wavelength plus a whole number of half-wavelengths. These are just the spacings
+of Equation~\eqref{eq:sup-standing}: the length must be built out of them. With $f=v/\lambda$ the frequencies follow.
+\end{derivbox}
+
+\begin{keybox}{The fitting rule for normal modes}
+For a medium of length $\ell$ carrying waves at speed $v$, with $n=1,2,3,\dots$:
+\begin{equation}\label{eq:sup-fitting}
+\begin{aligned}
+&\text{ends alike (node--node, antinode--antinode):}&\quad \ell&=n\,\frac{\lambda_n}{2},&\quad f_n&=\frac{n\,v}{2\ell};\\
+&\text{ends unlike (node--antinode):}&\quad \ell&=(2n-1)\frac{\lambda_n}{4},&\quad f_n&=\frac{(2n-1)\,v}{4\ell}.
+\end{aligned}
+\end{equation}
+Alike ends give all the harmonics; unlike ends only the odd ones. For the same length, the lowest frequency with
+unlike ends is half that with alike ends.
+\end{keybox}
+
+Why are the even harmonics missing when the ends are unlike? An even multiple of $v/4\ell$ would need
+$k\ell$ to be a whole multiple of $\pi$, which makes $\cos k\ell=\pm1$: the slope at the free end would be as large
+as it ever gets, the opposite of what that end requires. The round-trip picture says the same: with one fixed and
+one free end a crest is inverted only once per round trip, so it returns in step only if $2\ell$ is an odd number
+of half-wavelengths. A rope tied to a ring (Practice Problem~\ref{pp:sup-fixed-free}) and a pipe closed at one end
+(Section~\ref{sec:pipes}) are both governed by the second line; a pipe open at both ends, by the first.
+
 % =====================================================================
 \section{Standing Waves in Air Columns: Organ Pipes}\label{sec:pipes}
 
 Trap the wave in air instead of on a string and you have every wind instrument: flute, clarinet, organ pipe,
 the bottle you blow across. Sound travels along the pipe at the speed of sound $v$ (Section~\ref{sec:sound-speed}),
 is reflected at each end, and at the right frequencies forms a standing wave of the air. The logic is exactly that of
-the string, with one new feature: the two ends of a pipe need not be alike. An end can be \emph{closed} (a wall the
-air cannot move into) or \emph{open} (to the atmosphere), and whether the ends match divides pipes into two families
-with different voices.
+the string, and the fitting rule of Section~\ref{sec:fitting-rule} will do all the work once we know what kind of
+end each end of a pipe is. An end can be \emph{closed} (a wall the air cannot move into) or \emph{open} (to the
+atmosphere), and whether the two ends match divides pipes into two families with different voices.
 
 \subsection*{Displacement and pressure in a standing sound wave}
 
@@ -889,18 +1152,24 @@ A standing sound wave can be described by the displacement $s(x,t)$ of the air a
 pressure $\Delta p(x,t)$, and the two have their nodes in different places. This is the single most important fact
 about pipes, so derive it.
 
-\begin{derivbox}{Pressure nodes are displacement antinodes}
-\stepn{1} \textbf{The displacement.} Two equal sound waves travelling in opposite directions along the pipe add, as
-for the string, to
+\begin{derivbox}{Pressure nodes are displacement antinodes}\label{der:sup-pressure}
+\emph{Assumptions.} A narrow pipe, so that the air moves only along it; small amplitudes, so that the sound
+obeys the wave equation with $v$ the speed of sound (Section~\ref{sec:sound-speed}) and its excess pressure is
+$\Delta p=-B\,\partial s/\partial x$ (Section~\ref{sec:sound-pressure}). Here $B$ is the bulk modulus of the air,
+the extra pressure needed per unit fractional squeeze of its volume (\chref{ch:wavespeed}, Section~\ref{sec:spd-recall}). \emph{Goal.} Where the
+pressure swings most and least in a standing wave.
+
+\stepn{1} \textbf{The displacement.} The air obeys the same wave equation as the string, with $s$ in place of $y$, so
+two equal sound waves travelling in opposite directions add exactly as in Derivation~\ref{der:sup-standing}:
 \[
 s=2s_0\sin kx\cos\omega t ,
 \]
 where $s_0$ is the displacement amplitude of each travelling wave.
 
-\stepn{2} \textbf{The pressure.} The excess pressure is $\Delta p=-B\,\partial s/\partial x$, with $B$ the bulk
-modulus of the air (Section~\ref{sec:sound-pressure}; \chref{ch:solids}). So
+\stepn{2} \textbf{The pressure.} Differentiating with respect to $x$ at fixed $t$, $\partial s/\partial x=2ks_0\cos kx\cos\omega t$,
+so
 \[
-\Delta p=-2Bks_0\cos kx\cos\omega t .
+\Delta p=-B\,\frac{\partial s}{\partial x}=-2Bks_0\cos kx\cos\omega t .
 \]
 \stepn{3} \textbf{Compare.} The displacement varies as $\sin kx$, the pressure as $\cos kx$. Where one is zero the
 other is largest: a \textbf{displacement node is a pressure antinode}, and a \textbf{displacement antinode is a
@@ -923,12 +1192,25 @@ pressure along the pipe at that instant. Notice that the layers crowd together (
 the spacing is normal and the pressure is atmospheric.}
 \end{figure}
 
-The two boundary conditions of Section~\ref{sec:reflection} now read:
+The two boundary conditions found at the end of Section~\ref{sec:reflection} now read
+(Figure~\ref{fig:sup-end-pipe}):
 \begin{itemize}
-\item \textbf{Closed end:} the air cannot move, $s=0$: a \textbf{displacement node} and a \textbf{pressure antinode}.
-\item \textbf{Open end:} the air is in contact with the atmosphere, $\Delta p=0$: a \textbf{pressure node} and a
-\textbf{displacement antinode}.
+\item \textbf{Closed end:} the air cannot move into the wall, $s=0$: a \textbf{displacement node} and a
+\textbf{pressure antinode}, like the fixed end of a string.
+\item \textbf{Open end:} the air is in contact with the open atmosphere, whose pressure cannot be raised or lowered
+by a narrow pipe, so $\Delta p=0$: a \textbf{pressure node} and a \textbf{displacement antinode}, like the free end of
+a string.
 \end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sup_end_pipe}
+\figcaption{fig:sup-end-pipe}{The two ends of a pipe, with layers of air displaced (exaggerated) and their rest
+positions above. (a) At a closed end the layer touching the wall cannot move, but its neighbours crowd against it
+and pull away from it, so the pressure there swings most. (b) At an open end the outside air holds the pressure at
+its atmospheric value; the layers there move freely and together, so their spacing, and the pressure, stay normal
+while the displacement is largest.}
+\end{figure}
 
 \begin{trapbox}{a node of what?}
 ``Node'' alone is ambiguous in a pipe. The closed end is a displacement node \emph{and} a pressure antinode; the open
@@ -939,33 +1221,26 @@ chapter's, usually draw the displacement unless they say otherwise.
 
 \subsection*{The two families of pipes}
 
-\begin{derivbox}{The modes of closed and open pipes}
-\stepn{1} \textbf{Closed pipe} (closed at $x=0$, open at $x=\ell$). The closed end needs $s=0$, which
-$s=2s_0\sin kx\cos\omega t$ already satisfies. The open end needs $\Delta p\propto\cos k\ell=0$:
-\[
-k\ell=\frac{\pi}{2},\ \frac{3\pi}{2},\ \frac{5\pi}{2},\dots=(2n-1)\frac{\pi}{2}
-\quad\Longrightarrow\quad\ell=(2n-1)\frac{\lambda_n}{4},
-\]
-\[
-\boxed{\;f_n=\frac{(2n-1)\,v}{4\ell}\;},\qquad n=1,2,3,\dots
-\]
-An odd number of quarter-wavelengths fits: the shortest pattern joining a node to an antinode is a quarter
-wavelength, and each further mode adds half a wavelength.
+Now read the modes off the fitting rule, Equation~\eqref{eq:sup-fitting}, using the displacement.
 
-\stepn{2} \textbf{Open pipe} (open at both ends). Both ends need $\Delta p=0$, so take the form with a displacement
-antinode at $x=0$: $s=2s_0\cos kx\cos\omega t$, $\Delta p=2Bks_0\sin kx\cos\omega t$. The end $x=\ell$ needs
-$\sin k\ell=0$:
+\textbf{Closed pipe} (closed at one end, open at the other). The ends are unlike, a displacement node and a
+displacement antinode, so an odd number of quarter-wavelengths must fit:
 \[
-k\ell=n\pi\quad\Longrightarrow\quad\ell=n\,\frac{\lambda_n}{2},\qquad
-\boxed{\;f_n=\frac{n\,v}{2\ell}\;},\quad n=1,2,3,\dots
+\ell=(2n-1)\frac{\lambda_n}{4},\qquad\boxed{\;f_n=\frac{(2n-1)\,v}{4\ell}\;},\qquad n=1,2,3,\dots
 \]
-as for a string, with antinodes in place of the string's nodes at the ends.
+Only the odd harmonics $f_1,3f_1,5f_1,\dots$ occur. The pressure tells the same story the other way round: a
+pressure antinode at the closed end and a pressure node at the open end.
 
-\stepn{3} \textbf{Consequences.} The closed pipe's frequencies are $\dfrac{v}{4\ell}\times1,3,5,\dots$: only odd
-harmonics. An even multiple of $v/4\ell$ would need $\cos k\ell=\cos(m\pi)=\pm1$, a pressure antinode at the open
-end, which is impossible. The open pipe has every harmonic, and its fundamental $v/2\ell$ is twice the closed pipe's
-$v/4\ell$ for the same length.
-\end{derivbox}
+\textbf{Open pipe} (open at both ends). The ends are alike, two displacement antinodes, so a whole number of
+half-wavelengths must fit:
+\[
+\ell=n\,\frac{\lambda_n}{2},\qquad\boxed{\;f_n=\frac{n\,v}{2\ell}\;},\qquad n=1,2,3,\dots
+\]
+as for a string, with antinodes in place of the string's nodes at the ends. Every harmonic occurs, and for the same
+length the open pipe's fundamental $v/2\ell$ is twice the closed pipe's $v/4\ell$.
+
+(A pipe closed at both ends would have two displacement nodes and the same ladder as the open pipe, but it would
+radiate hardly any sound into the room, since no air can move in or out at its ends.)
 
 Figure~\ref{fig:sup-pipe-modes} draws the first three modes of each, with both the displacement and the pressure,
 and Table~\ref{tab:sup-pipes} collects the results.
@@ -1061,7 +1336,8 @@ e\approx0.6\,r ,
 a value stated without proof, because finding it means solving for the sound field in the open air around the mouth,
 a calculation well beyond this course (Lord Rayleigh estimated it in the 1870s; the value $0.61r$ for a thin-walled
 pipe was calculated exactly only in 1948). With it, a closed pipe has
-$f_1=v/4(\ell+e)$ and an open pipe, with a correction at each end, $f_1=v/2(\ell+2e)$.
+$f_1=\dfrac{v}{4(\ell+e)}$ and an open pipe, with a correction at each end, $f_1=\dfrac{v}{2(\ell+2e)}$: the fitting
+rule applied to the effective length.
 
 \begin{figure}[htbp]
 \centering
@@ -1108,18 +1384,31 @@ resonance: $\ell_2+e=3\lambda/4$, with a node between. Notice that the unknown $
 difference $\ell_2-\ell_1$ is exactly $\lambda/2$.}
 \end{figure}
 
-\begin{derivbox}{Speed of sound and end correction from two resonances}
-\stepn{1} \textbf{The two resonances} are the first two modes of a closed pipe of effective length $\ell+e$:
+\begin{derivbox}{Speed of sound and end correction from two resonances}\label{der:sup-resonance-tube}
+\emph{Assumptions.} The air column is a closed pipe whose effective length is the measured length $\ell$ plus an
+unknown end correction $e$, the same at both settings (the tube's radius does not change). The fork fixes the
+frequency $f$, and so the wavelength $\lambda=v/f$. \emph{Goal.} $v$ and $e$ from the two lengths.
+
+\stepn{1} \textbf{The two resonances.} Here the wavelength is fixed and the length is varied. By the fitting rule
+for unlike ends, Equation~\eqref{eq:sup-fitting}, resonance needs an effective length of an odd number of
+quarter-wavelengths; the first two are
 \[
 \ell_1+e=\frac{\lambda}{4},\qquad \ell_2+e=\frac{3\lambda}{4}.
 \]
 \stepn{2} \textbf{Subtract:} the end correction cancels,
 \[
-\ell_2-\ell_1=\frac{\lambda}{2}\qquad\Longrightarrow\qquad\boxed{\;v=f\lambda=2f(\ell_2-\ell_1)\;}
+\ell_2-\ell_1=\frac{\lambda}{2}\qquad\Longrightarrow\qquad v=f\lambda=2f(\ell_2-\ell_1).
 \]
-\stepn{3} \textbf{The end correction} follows from eliminating $\lambda$: $\ell_2+e=3(\ell_1+e)$, so
-$e=\dfrac{\ell_2-3\ell_1}{2}$.
+\stepn{3} \textbf{The end correction} follows from eliminating $\lambda$. The second equation is three times the
+first, so $\ell_2+e=3(\ell_1+e)$, that is $\ell_2-3\ell_1=2e$.
 \end{derivbox}
+
+\begin{keybox}{The resonance tube}
+\[
+v=2f(\ell_2-\ell_1),\qquad e=\frac{\ell_2-3\ell_1}{2}.
+\]
+Successive resonant lengths for one fork differ by $\lambda/2$, whatever the end correction.
+\end{keybox}
 
 Measuring a \emph{difference} to remove an unknown constant offset is a habit worth taking from this experiment: the
 same trick cancels zero errors on a scale or an unknown contact resistance. The method's limits are practical. The
@@ -1154,6 +1443,8 @@ $\lambda/4$ only after the end correction is added.
 \item \textbf{Superposition:} overlapping waves add algebraically, $y=y_1+y_2+\dots$, and pass through each other
 unchanged. It holds because the wave equation is linear; it fails at large amplitudes (large slopes, shock waves).
 Displacements and velocities add; energies do not (Example~\ref{ex:sup-cancel}).
+\item \textbf{Adding two sines:} $\sin C+\sin D=2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$
+(Equation~\eqref{eq:sum-to-product}), from the sum of two unit arrows.
 \item \textbf{Interference} of two waves of one frequency: $A_{\text{res}}^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\phi$; for equal
 amplitudes $A_{\text{res}}=2A|\cos(\Delta\phi/2)|$. $\Inten_{\max}/\Inten_{\min}=\big((A_1+A_2)/(A_1-A_2)\big)^2$. Path
 difference gives $\Delta\phi=2\pi\Delta x/\lambda$: loud for $\Delta x=m\lambda$, quiet for $(m+\tfrac12)\lambda$.
@@ -1166,15 +1457,19 @@ antinodes midway, node to antinode $\lambda/4$; points in one segment move in ph
 no energy crosses a node.
 \item \textbf{String fixed at both ends:} $\ell=n\lambda_n/2$, $f_n=\dfrac{n}{2\ell}\sqrt{F_T/\mu}$, all harmonics. Laws of
 length, tension and mass; sonometer; Melde's experiment ($f$ transverse, $f/2$ longitudinal).
+\item \textbf{The fitting rule:} ends alike (node--node, antinode--antinode) give $\ell=n\lambda_n/2$, all harmonics; ends
+unlike give $\ell=(2n-1)\lambda_n/4$, odd harmonics only. It covers strings, pipes and the resonance tube.
 \item \textbf{Pipes:} displacement nodes are pressure antinodes. Closed end: displacement node; open end: displacement
-antinode. Closed pipe $f_n=(2n-1)v/4\ell$, odd harmonics only; open pipe $f_n=nv/2\ell$, all harmonics. End correction
+antinode. So a closed pipe has unlike ends, $f_n=(2n-1)v/4\ell$, odd harmonics only; an open pipe has alike ends,
+$f_n=nv/2\ell$, all harmonics. End correction
 $e\approx0.6r$ per open end.
 \item \textbf{Resonance tube:} $v=2f(\ell_2-\ell_1)$, $e=(\ell_2-3\ell_1)/2$; the difference removes the end correction.
 \end{itemize}
 
 \smallskip\noindent\textbf{What to carry forward.} Superposition of two waves of the \emph{same} frequency in
 opposite directions gave standing waves; in \chref{ch:doppler} two waves of slightly \emph{different} frequencies at
-one place give beats (Section~\ref{sec:beats}), the tuner's tool for matching a string to a fork, and the Doppler
+one place give beats (Section~\ref{sec:beats}), found with the same sum-to-product identity,
+Equation~\eqref{eq:sum-to-product}; beats are the tuner's tool for matching a string to a fork. The Doppler
 effect shows how motion changes the frequency that is heard. Beyond this volume, the same ideas return in wave optics
 (interference of light) and in quantum physics, where the allowed energies of an electron confined in an atom are, like
 the notes of a string, set by fitting a standing wave to boundary conditions.
@@ -1399,7 +1694,9 @@ the end correction.
 \subsection*{Answers}
 
 \begin{enumerate}[itemsep=2pt]
-\item $\cos\theta=\sin(\theta+\pi/2)$, so the phase difference is $\pi/2$: $A=\sqrt{5.0^2+12^2}=\SI{13}{mm}$, leading $y_1$ by
+\item $\cos\theta=\sin(\theta+\pi/2)$: the cosine curve is the sine curve a quarter cycle ahead (the compound-angle
+formula of the Foundations, Derivation~\ref{der:f-compound}, with $b=\pi/2$). So the phase difference is $\pi/2$,
+and $A=\sqrt{5.0^2+12^2}=\SI{13}{mm}$, leading $y_1$ by
 $\tan^{-1}(12/5.0)=67^\circ$, and $\Inten/\Inten_1=169/25=6.8$.
 \item Amplitudes as $5:2$: $\Inten_{\max}/\Inten_{\min}=(7/3)^2=49/9=5.4$.
 \item A minimum needs $\Delta x=\lambda/2$: $\lambda=\SI{1.0}{m}$, $f=\SI{343}{Hz}$. A maximum needs $\Delta x=\lambda$:
@@ -1417,8 +1714,9 @@ energy is transmitted across it.
 \item Successive harmonics differ by $f_1$: $f_1=\SI{70}{Hz}$, and $420=6\times70$, $490=7\times70$ (sixth and seventh). $\mu=\SI{4.0e-3}{kg/m}$,
 $v=2\ell f_1=\SI{70}{m/s}$, $F_T=\mu v^2=\SI{19.6}{N}$.
 \item $f\propto\sqrt{F_T}/(\ell r)$: $f_A/f_B=\sqrt2/(\tfrac12\times2)=\sqrt2=1.41$.
-\item A fixed end is a node, a free end an antinode, so an odd number of quarter-wavelengths fits, as in a closed pipe:
-$f=(2n-1)v/4\ell$, that is \SI{5}{}, \SI{15}{} and \SI{25}{Hz}.
+\item A fixed end is a node, a free end an antinode: unlike ends, so by the fitting rule an odd number of
+quarter-wavelengths fits, as in a closed pipe: $f=(2n-1)v/4\ell$, that is \SI{5}{}, \SI{15}{} and \SI{25}{Hz}. Even
+multiples would put a point of greatest slope at the free end, where the slope must be zero.
 \item (a) $f\propto\sqrt{F_T}/\ell$: doubling $\sqrt{F_T}$ needs double the length, \SI{50}{cm}. (b) $f\propto1/\ell$:
 $256\times25/32=\SI{200}{Hz}$.
 \item $v=2\ell f/p=2\times1.5\times100/5=\SI{60}{m/s}$, $F_T=\mu v^2=\SI{3.6}{N}$. For three loops $v=\SI{100}{m/s}$, $F_T=\SI{10}{N}$.

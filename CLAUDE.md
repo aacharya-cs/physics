@@ -17,10 +17,10 @@ grep -c "undefined" main.log               # expect 0 undefined references
 grep "Overfull" main.log                   # nothing over ~3pt is acceptable
 ```
 
-Baseline (2026-12-07, six volumes): 1276 pages (Foundations and Vol I to p. 250, Vol II pp. 251-386,
-Vol III Oscillations and Waves pp. 387-566, Vol IV pp. 567-894, Vol V Optics pp. 895-1046, Vol VI Modern Physics
-pp. 1047-1276), 0 errors, 0 undefined references, no overfull boxes, 727 figures (all native, all cited in the text),
-about 510,000 words, 2467 labels; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
+Baseline (2026-12-08, six volumes, after the Vol III wave-chapter enrichment): 1296 pages (Foundations and Vol I to p. 252, Vol II pp. 253-388,
+Vol III Oscillations and Waves pp. 389-586, Vol IV pp. 587-914, Vol V Optics pp. 915-1066, Vol VI Modern Physics
+pp. 1067-1296), 0 errors, 0 undefined references, no overfull boxes, 738 figures (all native, all cited in the text),
+about 520,000 words, 2467 labels; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
 empty figures-cache through main.tex is very slow (each figure re-reads the whole book); fill the cache first
 with parallel single-chapter builds (`tools/chapter.sh`), which write the same cache files, then run latexmk. Every source label should appear in
 `main.aux` (a label at the very start of a box can be lost when the box starts at a page foot).
@@ -133,7 +133,7 @@ mode number `n`, mode frequency `f_n`; beat frequency `f_b`; Doppler observer an
 (`v_o` is orbital speed in Volume I); bulk and Young's moduli `B, Y`, adiabatic index `\gamma`, density `\rho`
 (Volume II symbols); moment of inertia `I` (Volume I). Ch 3: damping rate `\beta=b/2m` (sound level `\beta` in Ch 4), roots `s_1, s_2` of the characteristic equation
 (`s(x,t)` is sound displacement in Ch 4-6), amplitude-resonance frequency `\omega_r`, damping time constant `\tau=m/b` (torque `\tau`
-only in Ch 2), phase lag `\delta`, critical damping constant `b_c`, driving amplitude `F_0`, average power `\bar P`. Ch 2: torsion constant `\kappa`, spring length `\ell_s`, liquid column `\ell_c`, Earth radius `R_E`, pivot-to-CM distance `d`. Ch 4-6: longitudinal (sound) displacement `s(x,t)`, cross-section area `\mathcal{A}` (Ch 2, 4-6; `A` is the amplitude), reduced mass `m_{\text{red}}` (Ch 2), sound displacement amplitude `s_0`, pressure change `\Delta p` with amplitude `\Delta p_0`, power `P` (Ch 4), ambient pressure `P_0` (Ch 5). AC instantaneous `v(t), i(t)`, amplitudes `V_0, I_0`,
+only in Ch 2), phase lag `\delta`, critical damping constant `b_c`, driving amplitude `F_0`, average power `\bar P`. Ch 2: torsion constant `\kappa`, spring length `\ell_s`, liquid column `\ell_c`, Earth radius `R_E`, pivot-to-CM distance `d`. Ch 4-6: longitudinal (sound) displacement `s(x,t)`, cross-section area `\mathcal{A}` (Ch 2, 4-6; `A` is the amplitude), reduced mass `m_{\text{red}}` (Ch 2), sound displacement amplitude `s_0`, pressure change `\Delta p` with amplitude `\Delta p_0`, power `P` (Ch 4), ambient pressure `P_0` (Ch 4-5). Part B (enriched 2026-12-08) also: gas or slab volume `V` and any pressure change `\Delta P` (Ch 4-5; `\Delta p` is the wave's excess pressure), average energy per length `\bar u`, hanging block mass `m_b`, radius of curvature `R_c` (Ch 5; `R` is the gas constant), half-sum and half-difference angles `\theta_\pm` (Ch 6 sum-to-product, `eq:sum-to-product`), resultant amplitude `A_{\text{res}}`, wind speed `w`, speed of approach or of a reflector `u`, Doppler-shifted wavelength `\lambda'`, heard and echo frequencies `f'`, `f''` (Ch 7). The string speed is derived once, in Ch 4 (`key:string-speed`); Ch 5 owns the speed of sound, Ch 6 the sum-to-product identity and the fitting rule for modes, Ch 7 one general Doppler derivation. AC instantaneous `v(t), i(t)`, amplitudes `V_0, I_0`,
 `V_{\text{rms}}, I_{\text{rms}}`, reactances `X_L, X_C`, impedance `Z`, phase `\phi`, resonance `\omega_0`, quality
 factor `\Qf`; wave intensity `\Inten`, wave number `k`, displacement current `I_d`; temperature `T`, Celsius
 `t_C`. Declared double uses (never two meanings in one chapter): `\rho` volume charge density (Ch 2-5),

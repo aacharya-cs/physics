@@ -3,7 +3,9 @@
 How fast does a wave go? The question is not idle. It is why you see lightning before you hear the thunder
 and can count the gap to judge the storm's distance; it is what a guitarist changes when tightening a
 string to tune it; it is what lets seismologists locate an earthquake from the delay between two kinds of
-wave, and what sets the pitch of every wind instrument. The speed is not fixed by the source that made the
+wave, and what sets the pitch of every wind instrument. Your Class~9 science course gave the speed of sound
+in air, water and steel as a table of facts, and said that sound travels fastest in solids and slowest in
+gases, without saying why. This chapter supplies the why. The speed is not fixed by the source that made the
 wave (shouting louder does not make sound arrive sooner) but by the \emph{medium} it travels through, and it
 always takes the same revealing form: a restoring, elastic property divided by an inertial property, under a
 square root,
@@ -15,15 +17,25 @@ displaced piece back (elasticity) and because that piece overshoots (inertia). A
 disturbance on faster; a heavier one responds more sluggishly.
 
 \begin{motivbox}{What this chapter does, and what it builds on}
-It derives the speed of a transverse wave on a stretched string, $\sqrt{F_T/\mu}$, three independent ways:
-from dimensions, from Newton's second law in a frame moving with a pulse (the centripetal force of \chref{ch:circdyn}), and from the wave equation of \chref{ch:travelling}. It then derives the speed of a
-longitudinal wave, $\sqrt{B/\rho}$ in a fluid and $\sqrt{Y/\rho}$ in a thin rod, using the elastic moduli of
-\chref{ch:solids} and the pressure of \chref{ch:fluids}. For a gas it retells the most instructive error
-in the history of acoustics, Newton's, and Laplace's correction, which needs the adiabatic process of
-\chref{ch:thermo}; the result explains why the speed of sound depends on temperature but not on pressure.
-It ends with what wave speeds are used for: echoes, sonar, echolocation and seismology. \chref{ch:standing}
-then uses these speeds to find the notes of strings and pipes.
+It begins with the string, whose speed $\sqrt{F_T/\mu}$ was derived in \chref{ch:travelling} from Newton's
+second law on a short piece of string (Result~\ref{key:string-speed}). That result is recalled here, not
+derived again: this chapter checks its form by dimensions, reads off what physics sets it, and uses it to tune
+and load a string. The main new work is sound. Starting from the pressure of \chref{ch:fluids} and the bulk
+modulus of \chref{ch:solids}, both recalled from the beginning, it applies Newton's second law to a slab of
+fluid and obtains the wave equation for sound and the speed $\sqrt{B/\rho}$; one changed line gives
+$\sqrt{Y/\rho}$ for a thin rod. For a gas it retells the most instructive error in the history of acoustics,
+Newton's, and Laplace's correction, which needs the adiabatic process of \chref{ch:thermo}, again recalled
+from the start; the result explains why sound is faster on a hot day but not at a higher pressure. It ends
+with what wave speeds are used for: echoes, sonar, echolocation and seismology. \chref{ch:standing} then
+uses these speeds to find the notes of strings and pipes.
 \end{motivbox}
+
+\scopebox{The JEE (Main) and NEET (UG) syllabi list the speed of a travelling wave, and JEE (Advanced) names
+the speed of sound in gases. The NCERT Class~11 textbook, on which all three draw, treats the speed on a
+stretched string and the speed of sound, with Newton's formula, Laplace's correction and the effects of
+pressure and temperature. The bulk-solid speeds and seismology go beyond it and are here for understanding;
+echoes and sonar revisit Class~9. Examining bodies revise their lists, so check the current information
+bulletin.}
 
 Two idealisations run through the chapter, as in \chref{ch:travelling}: small amplitudes (a string's slope
 much less than one, a gas compressed by a tiny fraction of its volume) and uniform, lossless media. Each
@@ -34,89 +46,79 @@ formula below states where it stops working.
 A string carries a transverse wave because the tension pulls any kinked piece back towards the straight
 line (elasticity) and because the string has mass (inertia). So the speed can depend only on the tension
 $F_T$, in newtons, and on the \textbf{linear mass density} $\mu$, the mass per unit length in \si{kg/m}. (For
-a uniform string of mass $m$ and length $\ell$, $\mu=m/\ell$; for a wire of density $\rho$ and radius $r$,
-$\mu=\rho\pi r^2$.)
+a uniform string of mass $m$ and length $\ell$, $\mu=m/\ell$; for a wire of radius $r$ made of a material of
+density $\rho$, a metre of wire is a cylinder of volume $\pi r^2\times\SI{1}{m}$, so $\mu=\rho\pi r^2$.)
 
-\begin{keybox}{Speed of a transverse wave on a string}
+\chref{ch:travelling} has already done the dynamics. In Section~\ref{sec:wave-equation} it applied Newton's
+second law to a short piece of string, found that every small disturbance obeys the wave equation, and read
+off the speed with which every such disturbance travels (Result~\ref{key:string-speed}):
 \[
-\boxed{\;v=\sqrt{\frac{F_T}{\mu}}\;}
+v=\sqrt{\frac{F_T}{\mu}} ,
 \]
-$F_T$ is the tension (\si{N}) and $\mu$ the linear mass density (\si{kg/m}). The speed does not depend on the
-amplitude, the frequency or the shape of the wave.
-\end{keybox}
+the same for every shape, amplitude and frequency. This section does not repeat that derivation. It does three other things: it checks the formula by the reasoning a
+physicist uses \emph{before} doing any dynamics, it reads off what physics sets the speed, and it puts the
+formula to work.
 
-This formula is not a definition to memorise. It can be reached by three independent roads, and seeing all
-three arrive at the same place is more convincing than any one of them. The first fixes the formula's
-\emph{shape} from units alone; the second builds it from Newton's second law on a moving pulse; the third
-reads it off the wave equation already derived.
-
-\begin{derivbox}{The string speed, three independent ways}
-\textbf{Road 1: from dimensions alone (fixes the form).} What can the speed depend on? Only how hard the
-string is pulled, $F_T$, and how heavy it is per unit length, $\mu$; nothing else is in the problem. So write
-$v=C\,F_T^{\,a}\mu^b$ for a pure number $C$ and unknown powers $a$, $b$, and demand that the dimensions match
-(the method of \chref{ch:measurement}). With $[v]=\mathsf{L\,T^{-1}}$,
-$[F_T]=\mathsf{M\,L\,T^{-2}}$ and $[\mu]=\mathsf{M\,L^{-1}}$, the powers of each base dimension must balance:
+\begin{derivbox}{What dimensions alone can tell}
+What can the speed depend on? Only how hard the string is pulled, $F_T$, and how heavy it is per unit length,
+$\mu$; nothing else is in the problem. So write $v=C\,F_T^{\,a}\mu^b$ for a pure number $C$ and unknown powers
+$a$, $b$, and demand that the dimensions on the two sides match (the method of \chref{ch:measurement}; $[v]$
+means ``the dimensions of $v$'', and $\mathsf{M}$, $\mathsf{L}$, $\mathsf{T}$ stand for mass, length and
+time). With $[v]=\mathsf{L\,T^{-1}}$, $[F_T]=\mathsf{M\,L\,T^{-2}}$ (a force is mass times acceleration) and
+$[\mu]=\mathsf{M\,L^{-1}}$, the powers of each base dimension must balance:
 \[
 \mathsf{M}:\ a+b=0,\qquad \mathsf{L}:\ a-b=1,\qquad \mathsf{T}:\ -2a=-1 .
 \]
 The last gives $a=\tfrac12$, the first then $b=-\tfrac12$, and the second checks. Without any dynamics,
 \[
-v\propto\sqrt{\frac{F_T}{\mu}} .
+v=C\sqrt{\frac{F_T}{\mu}} .
 \]
-Dimensional analysis cannot find the pure number $C$; Road~2 shows that $C=1$.
-
-\smallskip
-\textbf{Road 2: Newton's second law in the frame of the pulse (fixes the constant).} Ride alongside a pulse
-in a frame moving with it at speed $v$. In that frame the pulse stands still and the string streams
-\emph{backwards} through it at speed $v$, like water through a fixed, bent hosepipe
-(Figure~\ref{fig:spd-pulse}). The frame moves at constant velocity, so it is inertial and Newton's laws
-hold in it. Look at the short piece of string, of length $\Delta\ell$, at the top of the pulse. Near the top
-the string's shape is an arc of a circle of some radius $R$ (any smooth curve is, over a short enough
-stretch, \chref{ch:circkin}, Section~\ref{sec:curvature}); let the piece subtend an angle $2\theta$ at the centre of curvature,
-so $\Delta\ell=2R\theta$. The tension pulls on the piece at each end, along the string. The two pulls are
-symmetric; their horizontal parts cancel, and their parts towards the centre add up to
-\[
-F_{\text{in}}=2F_T\sin\theta\approx2F_T\theta=F_T\,\frac{\Delta\ell}{R},
-\]
-using $\sin\theta\approx\theta$ for a short piece (Foundations, Section~\ref{sec:approx}). But the piece, of
-mass $\mu\,\Delta\ell$, is moving at speed $v$ along a circle of radius $R$, and that \emph{requires} a
-centripetal force $(\mu\,\Delta\ell)v^2/R$ (\chref{ch:circdyn}). The tension is the only force available to
-supply it (gravity is negligible beside it), so
-\[
-F_T\,\frac{\Delta\ell}{R}=\frac{(\mu\,\Delta\ell)\,v^2}{R}
-\qquad\Longrightarrow\qquad
-\boxed{\;v=\sqrt{\frac{F_T}{\mu}}\;}
-\]
-Both $\Delta\ell$ and $R$ cancel: the speed depends on the \emph{string}, never on the size or sharpness of
-the pulse. And the constant has come out exactly $1$, as promised.
-
-\smallskip
-\textbf{Road 3: from the wave equation (already done).} In Section~\ref{sec:wave-equation} Newton's law was
-applied to a string element in the ground frame, giving
-$\partial^2y/\partial t^2=(F_T/\mu)\,\partial^2y/\partial x^2$. Comparing with the standard form
-$\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$, whose solutions travel at $v$, reads off
-$v^2=F_T/\mu$ directly.
+Dimensional analysis cannot find the pure number $C$. Newton's second law, applied in
+Section~\ref{sec:wave-equation}, showed that $C=1$ (Result~\ref{key:string-speed}).
 \end{derivbox}
+
+The check is worth more than it looks. It shows that \emph{no} correct theory could make the speed grow in
+proportion to the tension, or depend on the tension alone: the square root and the ratio are forced by the
+units. It also shows what dimensional analysis cannot do. The pure number $C$ is invisible to it, and so is
+any quantity, such as a dimensionless amplitude-to-wavelength ratio, that has no units at all; ruling those out
+takes the dynamics.
+
+\begin{remarkbox}{Another way to see it: ride with the pulse}\label{rem:spd-pulse-frame}
+The wave equation of Section~\ref{sec:wave-equation} says that each piece of string accelerates sideways by
+$F_T/\mu$ times the curvature of the string there, and a shape sliding at speed $v$ demands $v^2$ times that
+curvature, so the shape travels only if $v^2=F_T/\mu$. Here is a second picture of the same physics, with no
+calculus, that shows especially clearly why the size and shape of the pulse do not matter. Ride alongside a pulse in a frame moving with it at speed $v$. The frame moves at constant
+velocity, so it is inertial and Newton's laws hold in it. In that frame the pulse stands still and the string
+streams \emph{backwards} through it at speed $v$, like water through a fixed, bent hosepipe
+(Figure~\ref{fig:spd-pulse}). Near its top the pulse is an arc of a circle of some radius $R_c$ (any smooth curve
+is, over a short enough stretch: \chref{ch:circkin}, Section~\ref{sec:curvature}). A short piece of length
+$\Delta\ell$ there subtends an angle $2\theta$ at the centre, so $\Delta\ell=2R_c\theta$, and the two tension
+pulls at its ends add up to $2F_T\sin\theta\approx F_T\,\Delta\ell/R_c$ towards the centre (using
+$\sin\theta\approx\theta$ for a small angle in radians, Foundations, Section~\ref{sec:approx}). But the piece, of
+mass $\mu\,\Delta\ell$, is going round an arc of radius $R_c$ at speed $v$, and that needs a centripetal force
+$\mu\,\Delta\ell\,v^2/R_c$ (\chref{ch:circdyn}). The tension must supply it, so $F_T\,\Delta\ell/R_c=\mu\,\Delta\ell\,v^2/R_c$:
+both $\Delta\ell$ and $R_c$ cancel, and $v^2=F_T/\mu$ for every pulse, gentle or sharp. Challenge~\ref{chal:spd-loop}
+makes this frame real: a spinning loop of string on which a kink stands still.
+\end{remarkbox}
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{spd_pulse_frame}
-\figcaption{fig:spd-pulse}{Road~2, in the frame that moves with the pulse. The string streams through the
+\figcaption{fig:spd-pulse}{A pulse seen from the frame that moves with it. The string streams through the
 stationary hump at speed $v$ (forest arrows). The short piece $\Delta\ell$ at the top rides an arc of radius
-$R$. The two tension pulls $F_T$, symmetric about the vertical, leave a net component $F_T\Delta\ell/R$
+$R_c$. The two tension pulls $F_T$, symmetric about the vertical, leave a net component $F_T\Delta\ell/R_c$
 towards the centre of curvature (crimson), exactly the centripetal force needed to turn the streaming string
-round the arc.}
+round the arc, whatever the value of $R_c$.}
 \end{figure}
 
-Roads~2 and~3 both assumed a small slope: in Road~2, the tension along the string was taken to be $F_T$
-everywhere, and the piece at the top to move at $v$, which is true only if the pulse is gentle. The
-assumptions behind the formula are worth stating once. The string is \emph{perfectly flexible} (a stiff wire
-or a piano string resists bending as well, which adds a little to the restoring force at short wavelengths);
-it is \emph{uniform}, so $\mu$ and $F_T$ are the same everywhere (a hanging rope is not:
-Problem~type~\ref{arch:spd-rope}); and the amplitude is \emph{small}, so the wave does not change the tension.
+\textbf{Where the formula stops working.} Its limits are those listed with Result~\ref{key:string-speed}:
+small slopes, a tension much larger than the string's weight, and a perfectly flexible, uniform string. When
+the tension or the density varies along the string, as in a rope hanging under its own weight, the formula still
+holds piece by piece, with the local $F_T$ and $\mu$, for a pulse short compared with the distance over which
+they change; the pulse then changes speed as it goes, and the travel time is found by adding up the times
+for the pieces (Problem~type~\ref{arch:spd-rope} and Challenge~\ref{chal:spd-loaded-rope}).
 
-\inwords{Tighter string, faster wave; heavier string, slower wave. Both sit under a square root, so the
-tension must be \emph{quadrupled} to \emph{double} the speed. This is exactly how a guitarist tunes: turning
+\inwords{Tighter string, faster wave; heavier string, slower wave. This is exactly how a guitarist tunes: turning
 the peg raises $F_T$, which raises $v$, which raises every note the string can play (\chref{ch:standing}).
 And it is why the bass strings of a guitar are thick and wound with wire: a large $\mu$ gives a low speed,
 and so a low note, without an impossibly long or slack string.}
@@ -149,8 +151,7 @@ A steel wire of diameter \SI{0.80}{mm} passes over a pulley, and a \SI{5.0}{kg} 
 \emph{Tension.} The block, of mass $m_b$, hangs at rest, so the tension equals its weight: $F_T=m_bg=5.0\times9.8=\SI{49}{N}$.
 (An ideal pulley only turns the direction of the tension.)
 
-\emph{Linear density.} A metre of wire is a cylinder of volume $\pi r^2\times\SI{1}{m}$, so
-$\mu=\rho\pi r^2=7850\times\pi(0.40\times10^{-3})^2=\SI{3.95e-3}{kg/m}$.
+\emph{Linear density.} The radius is \SI{0.40}{mm}, so $\mu=\rho\pi r^2=7850\times\pi(0.40\times10^{-3})^2=\SI{3.95e-3}{kg/m}$.
 
 \emph{Speed.} $v=\sqrt{49/3.95\times10^{-3}}=\SI{111}{m/s}$.
 
@@ -169,114 +170,216 @@ transverse wave on the horizontal part travels at $\sqrt{m_bg/\mu}$.}
 
 \section{Longitudinal Waves: the Speed of Sound}\label{sec:sound-speed}
 
-For a longitudinal wave in a bulk medium the template fills in directly. The inertial property is the
-density $\rho$, the mass per unit \emph{volume}; the elastic property is the medium's stiffness against
-compression, its \textbf{bulk modulus} $B$. Since $B$ is about to do all the work, it deserves a proper
-reintroduction.
+Class~9 described sound as a longitudinal wave. A vibrating source pushes the layer of air next to it; that
+layer pushes the next; and a pattern of \emph{compressions} (layers crowded together, at a little more than
+atmospheric pressure) and \emph{rarefactions} (layers spread apart, at a little less) travels outwards
+(Figure~\ref{fig:wav-sound} of \chref{ch:travelling}). That chapter has already sharpened the description: the
+air does not travel with the wave, each layer only oscillating about its home by about \SI{e-8}{m} in ordinary
+speech, and the wave is as much a pressure wave as a displacement wave (Section~\ref{sec:sound-pressure}). What it
+did not do is explain the speed, which was quoted. To explain it, the template
+fills in like this: the inertial property is the \emph{density} $\rho$, the mass per unit volume in
+\si{kg/m^3}; the elastic property is how stiffly the medium resists being squeezed. Turning that into a formula
+takes three ideas, each met in Volume~II and recalled here before it is used: \emph{pressure}, which is how
+one layer pushes on the next; the \emph{bulk modulus}, which says how much extra pressure a given squeeze
+produces; and \emph{Newton's second law}, applied to a slab of the medium exactly as \chref{ch:travelling}
+applied it to a piece of string.
+
+\subsection{Pressure and the bulk modulus}\label{sec:spd-recall}
+
+\textbf{Pressure.} You have met pressure as thrust (a push at right angles to a surface) per unit area. \chref{ch:fluids}
+(Section~\ref{sec:fluid-pressure}) sharpened that: the pressure $P$ at a point in a fluid is the normal force per
+unit area on a small surface placed there, $P=F_\perp/\mathcal{A}$, measured in pascals ($\SI{1}{Pa}=\SI{1}{N/m^2}$).
+Three facts from that chapter are all this one needs.
+\begin{itemize}
+\item A fluid pushes on any surface at right angles to it, and into it. At a point in a fluid at rest the
+      pressure is the same whichever way the surface faces, so the push on a flat face of area $\mathcal{A}$ is
+      simply $P\mathcal{A}$, along the face's normal.
+\item The air around us is at atmospheric pressure, $P_0=\SI{1.013e5}{Pa}$: each square metre of every surface
+      carries a push of about \SI{e5}{N}, the weight of ten tonnes. We do not notice it because it pushes
+      equally on all sides.
+\item That last remark is the key to what follows. A \emph{uniform} pressure pushes a slab of fluid equally
+      from both sides and gives it no net force. Only a \emph{difference} of pressure between its two faces can
+      accelerate it, just as a tilted but straight string pulls equally at both ends of a piece and gives it no
+      net sideways force (Section~\ref{sec:wave-equation}).
+\end{itemize}
+A sound wave changes the pressure by a small \textbf{excess pressure} $\Delta p$, positive in a compression and
+negative in a rarefaction, so the pressure at a point in the wave is $P_0+\Delta p$. (Lower-case $\Delta p$ is
+the change caused by the wave, as in \chref{ch:travelling}; capital $\Delta P$ below is any change of pressure.)
+
+\textbf{The bulk modulus.} How big an excess pressure does a given squeeze produce? That is a property of the
+material, and it is the stiffness that will set the speed of sound.
 
 \begin{defbox}{What the bulk modulus $B$ means}
-Squeeze a blob of any material from all sides and it resists. The \textbf{bulk modulus} measures how stiffly
-it resists: it is the extra pressure needed to produce a given \emph{fractional} decrease in volume. If a
-pressure increase $\Delta P$ changes a volume $V$ by $\Delta V$ (negative, a decrease), then
+Squeeze a blob of any material from all sides and it resists. The \textbf{bulk modulus}, already used in
+Section~\ref{sec:sound-pressure}, measures how stiffly it resists: it is the extra pressure needed per unit \emph{fractional} decrease in volume
+(Figure~\ref{fig:spd-bulk}). If raising the pressure by $\Delta P$ changes a volume $V$ by $\Delta V$ (negative,
+a decrease), then
 \[
-B=-\frac{\Delta P}{\Delta V/V}=-V\,\frac{dP}{dV}\qquad(\si{Pa}).
+B=-\frac{\Delta P}{\Delta V/V}\qquad(\si{Pa}),
 \]
-The fraction $\Delta V/V$ is dimensionless, so $B$ has the units of pressure.
+for a squeeze small enough that $\Delta P$ is proportional to $\Delta V$ (\chref{ch:solids},
+Section~\ref{sec:solids-moduli}). The fraction $\Delta V/V$ is a pure number, so $B$ has the units of pressure.
 \begin{itemize}
-\item \textbf{The minus sign keeps $B$ positive.} More pressure always reduces the volume, so $dP/dV$ is
-      negative; the minus sign makes a stiffer material simply have a larger positive $B$.
+\item \textbf{Fractional, so it belongs to the material.} The same extra pressure shrinks twice as much water by
+      twice as many cubic metres, but by the same \emph{fraction} of its volume; dividing by $V$ makes $B$ the
+      same for a drop and for an ocean.
 \item \textbf{Large $B$ means hard to compress.} Water ($B\approx\SI{2.2}{GPa}$) is about \num{15000} times
-      stiffer than air ($B\approx\SI{1.4e5}{Pa}$ for the fast compressions of sound, as shown below), a
-      first hint of why sound travels so much faster in water.
+      stiffer than air ($B\approx\SI{1.4e5}{Pa}$ for the fast compressions of sound, as
+      Section~\ref{sec:spd-gas} shows), a first hint of why sound travels faster in water.
 \end{itemize}
-$B$ is the compression cousin of the stiffnesses of \chref{ch:solids}: Young's modulus $Y$ governs stretching
-a rod along its length, the bulk modulus $B$ governs squeezing a volume from every side. A fluid has
-\emph{only} a bulk modulus (it has no shape to stretch or shear), which is why it carries longitudinal waves
-but no transverse ones (Table~\ref{tab:wav-media}).
+$B$ is the compression cousin of Young's modulus $Y$ of \chref{ch:solids}: $Y$ governs stretching a rod along its
+length, $B$ governs squeezing a volume from every side. A fluid has \emph{only} a bulk modulus (it has no shape
+to stretch or shear), which is why it carries longitudinal waves but no transverse ones
+(Table~\ref{tab:wav-media}).
 \end{defbox}
 
-\subsection{The speed in a fluid}
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_bulk}
+\figcaption{fig:spd-bulk}{What the bulk modulus measures. Left: a cube of material with the pressure $P_0$
+pushing normally on every face. Right: raise the pressure by $\Delta P$ and the cube shrinks (its old outline
+dashed) by $\Delta V$. The stiffer the material, the larger the $\Delta P$ needed for a given fractional
+shrinkage $\Delta V/V$, and that ratio is $B$.}
+\end{figure}
 
-Dimensional analysis again gives the form: $[B]/[\rho]=\mathsf{M\,L^{-1}T^{-2}}/\mathsf{M\,L^{-3}}
-=\mathsf{L^2T^{-2}}$, the square of a speed, so $v\propto\sqrt{B/\rho}$, and no other combination of $B$ and
-$\rho$ will do. To find the constant, apply Newton's second law to a slab of fluid, exactly as
-Section~\ref{sec:wave-equation} did for a piece of string.
+\begin{exbox}{How squeezable are water and air?}\label{ex:spd-squeeze}
+(a) At a depth of \SI{1.0}{km} in the sea the pressure is greater than at the surface by about
+$\rho gh=1000\times9.8\times1000=\SI{9.8e6}{Pa}$. By what fraction is water compressed there ($B=\SI{2.2}{GPa}$)?
+(b) A loud sound (about \SI{91}{dB}, Section~\ref{sec:wave-energy}) has an excess pressure of amplitude
+\SI{1.0}{Pa}. By what fraction does it squeeze the air ($B=\SI{1.4e5}{Pa}$)?
 
-\begin{derivbox}{The wave equation for sound, and $v=\sqrt{B/\rho}$}
-\stepn{1} \textbf{The slab.} Sound travels along a tube of cross-section $\mathcal{A}$ (or through open
-fluid; the tube only fixes the geometry). A slab of fluid between $x$ and $x+dx$ has mass
-$\rho\mathcal{A}\,dx$. In the wave, the layer at $x$ is displaced along the tube by $s(x,t)$
-(Figure~\ref{fig:spd-slab}).
+\emph{Rearrange the definition.} $\Delta V/V=-\Delta P/B$: the fractional squeeze is the extra pressure divided by
+the stiffness.
 
-\stepn{2} \textbf{The excess pressure.} \chref{ch:travelling} (Section~\ref{sec:sound-pressure}) showed that the
-slab's fractional change of volume is $\partial s/\partial x$, so by the definition of $B$ the excess
-pressure in it (the $\Delta P$ of the definition, written $\Delta p$ for a sound wave as in \chref{ch:travelling}) is
-$\Delta p=-B\,\partial s/\partial x$.
+(a) $\Delta V/V=-9.8\times10^6/2.2\times10^9=-4.5\times10^{-3}$: under a kilometre of sea, water loses less than
+half a percent of its volume. This is why water is usually called incompressible.
 
-\stepn{3} \textbf{The net force.} The fluid on the left pushes the slab towards $+x$ with
-$(P_0+\Delta p)\mathcal{A}$ at $x$; the fluid on the right pushes it towards $-x$ with $(P_0+\Delta p)\mathcal{A}$
-evaluated at $x+dx$. The undisturbed (ambient) pressure $P_0$ cancels, leaving
+(b) $\Delta V/V=-1.0/1.4\times10^5=-7\times10^{-6}$: even a loud sound changes the volume of each layer of air by
+seven parts in a million. ``Small amplitude'' is an excellent approximation for every ordinary sound, which is
+what the derivation below will assume.
+\ans{(a) $0.45\%$; (b) $7\times10^{-6}$}
+\end{exbox}
+
+\subsection{The wave equation for sound}\label{sec:spd-sound-eq}
+
+Now everything is in place to do for sound what Section~\ref{sec:wave-equation} did for the string. Describe the
+wave as \chref{ch:travelling} did (Section~\ref{sec:sound-pressure}): the layer of fluid whose home is at
+position $x$ is pushed along the line of travel to $x+s$, where the displacement $s(x,t)$ is positive towards
+$+x$. Two partial derivatives of $s$ will appear (\chref{ch:travelling}, Section~\ref{sec:particle-velocity}: a
+partial derivative is an ordinary derivative taken with the other variable held fixed). $\partial^2s/\partial t^2$,
+with $x$ fixed, is the acceleration of one layer. $\partial s/\partial x$, with $t$ fixed, says how the
+displacement changes from layer to layer, and Section~\ref{sec:sound-pressure} showed that it is the fractional
+change of volume of a thin slab: if the layer at $x+\Delta x$ moves further than the layer at $x$, the slab between
+them is stretched; if less, it is squeezed. With the definition of $B$, that gave
 \[
-F_x=-\mathcal{A}\,\frac{\partial(\Delta p)}{\partial x}\,dx=B\mathcal{A}\,\frac{\partial^2s}{\partial x^2}\,dx .
+\Delta p=-B\,\frac{\partial s}{\partial x}\qquad\text{(Section~\ref{sec:sound-pressure})},
 \]
-As for the string, a net force needs a \emph{change} of compression across the slab.
+the excess pressure at each place in the wave. The derivation below uses this relation without deriving it
+again.
 
-\stepn{4} \textbf{Force $=$ mass $\times$ acceleration.}
-$\rho\mathcal{A}\,dx\,\dfrac{\partial^2s}{\partial t^2}=B\mathcal{A}\,\dfrac{\partial^2s}{\partial x^2}\,dx$,
-so
+\begin{derivbox}{The wave equation for sound, and $v=\sqrt{B/\rho}$}\label{der:spd-sound}
+\emph{Model.} A fluid of undisturbed pressure $P_0$, density $\rho$ and bulk modulus $B$ fills a long straight
+tube of cross-section $\mathcal{A}$ with rigid, smooth walls (the tube only fixes the geometry; a plane wave in
+open fluid behaves the same). The wave moves every layer along the tube only. The amplitude is small, so
+$|\partial s/\partial x|\ll1$ (Example~\ref{ex:spd-squeeze}: about $10^{-5}$ for a loud sound). Gravity, viscosity
+and heat flow are neglected. \emph{Goal.} An equation for $s(x,t)$.
+
+\stepn{1} \textbf{Pick a slab.} Take the fluid whose home lies between $x$ and $x+\Delta x$
+(Figure~\ref{fig:spd-slab}(a)). At rest it has volume $\mathcal{A}\,\Delta x$ and mass $\rho\mathcal{A}\,\Delta x$.
+The wave moves and squeezes the slab but never adds or removes fluid, so its mass stays $\rho\mathcal{A}\,\Delta x$.
+Before the wave arrives, the pushes $P_0\mathcal{A}$ on its two faces are equal and opposite.
+
+\stepn{2} \textbf{Let the wave arrive.} The left face moves by $s(x,t)$ and the right face by $s(x+\Delta x,t)$
+(Figure~\ref{fig:spd-slab}(b)). If they move by different amounts the slab is squeezed or stretched, and the
+pressure in it is no longer $P_0$: at each face it is $P_0+\Delta p$, with $\Delta p=-B\,\partial s/\partial x$
+evaluated at that face. For a thin slab every part moves together, so its acceleration is
+$\partial^2s/\partial t^2$.
+
+\stepn{3} \textbf{Add up the forces.} The fluid on the left pushes the slab towards $+x$ with
+$\big[P_0+\Delta p(x)\big]\mathcal{A}$; the fluid on the right pushes it towards $-x$ with
+$\big[P_0+\Delta p(x+\Delta x)\big]\mathcal{A}$ (Figure~\ref{fig:spd-slab}(c)). Taking $+x$ as positive, the net force
+is
 \[
-\frac{\partial^2s}{\partial t^2}=\frac{B}{\rho}\,\frac{\partial^2s}{\partial x^2},
+F_x=\big[P_0+\Delta p(x)\big]\mathcal{A}-\big[P_0+\Delta p(x+\Delta x)\big]\mathcal{A}
+=-\mathcal{A}\,\big[\Delta p(x+\Delta x)-\Delta p(x)\big].
 \]
-the wave equation of \chref{ch:travelling} with $s$ in place of $y$. Its solutions travel at
+The atmospheric pressure $P_0$ has cancelled: only the \emph{difference} of excess pressure across the slab
+pushes it. (Strictly the faces have moved to $x+s$ and $x+\Delta x+s$, but for a small amplitude the pressures
+there differ from those at $x$ and $x+\Delta x$ by a negligible amount.)
+
+\stepn{4} \textbf{Shrink the slab.} Multiply and divide by $\Delta x$:
+$F_x=-\mathcal{A}\,\Delta x\,\dfrac{\Delta p(x+\Delta x)-\Delta p(x)}{\Delta x}$. As $\Delta x\to0$ the fraction becomes
+the slope $\partial(\Delta p)/\partial x$ (the definition of a derivative, with $t$ held fixed). Then substitute
+$\Delta p=-B\,\partial s/\partial x$; $B$ is a constant, so it comes outside the derivative:
 \[
-\boxed{\;v=\sqrt{\frac{B}{\rho}}\;}
+F_x=-\mathcal{A}\,\Delta x\,\frac{\partial(\Delta p)}{\partial x}
+=-\mathcal{A}\,\Delta x\,\frac{\partial}{\partial x}\Big(-B\,\frac{\partial s}{\partial x}\Big)
+=B\mathcal{A}\,\Delta x\,\frac{\partial^2s}{\partial x^2}.
 \]
+As for the string, a net force needs a \emph{change} across the element: here a change of compression from one
+face to the other.
+
+\stepn{5} \textbf{Newton's second law} (mass $\times$ acceleration $=$ net force):
+\[
+\big(\rho\mathcal{A}\,\Delta x\big)\,\frac{\partial^2s}{\partial t^2}=B\mathcal{A}\,\Delta x\,\frac{\partial^2s}{\partial x^2}.
+\]
+
+\stepn{6} \textbf{Cancel $\mathcal{A}\,\Delta x$ and divide by $\rho$.}
+\[
+\boxed{\;\frac{\partial^2s}{\partial t^2}=\frac{B}{\rho}\,\frac{\partial^2s}{\partial x^2}\;}
+\]
+This is the wave equation of \chref{ch:travelling} (Section~\ref{sec:wave-equation}),
+$\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$, with $s$ in place of $y$ and $B/\rho$ in place of
+$v^2$. That chapter showed that every solution is a shape $f(x-vt)$ moving towards $+x$ plus a shape
+$g(x+vt)$ moving towards $-x$, both at speed $v$. So sound travels at $v=\sqrt{B/\rho}$.
 \end{derivbox}
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{spd_slab}
-\figcaption{fig:spd-slab}{A slab of fluid in a sound wave. Its faces, at rest at $x$ and $x+dx$ (dashed), are
-displaced by different amounts $s(x)$ and $s(x+dx)$, so the slab is squeezed or stretched. The pressure on
-its two faces then differs, and that difference accelerates it.}
+\figcaption{fig:spd-slab}{Newton's second law on a slab of fluid, in three steps. (a) At rest, the slab between
+$x$ and $x+\Delta x$ is pushed equally from both sides. (b) When the wave arrives its faces move by different
+amounts (rest positions dashed); here the slab is squeezed, so its pressure rises by $\Delta p=-B\,\partial
+s/\partial x$. (c) The pushes on its two faces now differ. Here the squeeze, and so the pressure, is larger at
+$x$ than at $x+\Delta x$, and the net force (below) is towards $+x$: fluid is pushed from high pressure towards
+low.}
 \end{figure}
 
-The same result follows from momentum, without any calculus, which makes a good check.
-
-\begin{derivbox}{A compression pulse driven by a piston}
-A piston at the end of a long tube of fluid is suddenly pushed in at a small steady speed $u$
-(Figure~\ref{fig:spd-piston}). A compression front runs ahead of it at the wave speed $v$: fluid ahead of the
-front is still at rest; fluid behind it moves with the piston at $u$.
-
-\stepn{1} \textbf{Compression.} After a time $t$ the front has gone $vt$ and the piston $ut$, so fluid that
-filled a length $vt$ now fills $vt-ut$: $\Delta V/V=-u/v$, and the excess pressure behind the front is
-$\Delta p=-B\,\Delta V/V=Bu/v$.
-
-\stepn{2} \textbf{Momentum.} The fluid set moving in time $t$ has mass $\rho\mathcal{A}vt$ and has gained speed
-$u$. The force that did it is the excess pressure times the area, acting for time $t$. Impulse equals change
-of momentum (\chref{ch:collisions}):
+\begin{keybox}{Speed of a longitudinal wave in a fluid}\label{key:spd-fluid}
 \[
-(\Delta p\,\mathcal{A})\,t=(\rho\mathcal{A}vt)\,u\qquad\Longrightarrow\qquad\frac{Bu}{v}=\rho vu
-\qquad\Longrightarrow\qquad v^2=\frac{B}{\rho}.
+\boxed{\;v=\sqrt{\frac{B}{\rho}}\;}
 \]
-\end{derivbox}
+$B$ is the bulk modulus (\si{Pa}) and $\rho$ the density (\si{kg/m^3}). Like the string speed, it does not
+depend on the amplitude, the frequency or the shape of the wave. For a gas, \emph{which} bulk modulus to use
+depends on how the gas is squeezed (Section~\ref{sec:spd-gas}).
+\end{keybox}
 
-\begin{figure}[htbp]
-\centering
-\tikzfig{spd_piston}
-\figcaption{fig:spd-piston}{A piston pushed in at speed $u$ launches a compression front that runs ahead at the
-much larger wave speed $v$. Behind the front the fluid is compressed and moves with the piston; ahead of it
-the fluid has not yet heard of the piston at all.}
-\end{figure}
+\textbf{What the result means.} It is the opening template made exact: stiffness (the bulk modulus) over
+inertia (the density), under a square root. The units check: $[B]/[\rho]=\mathsf{M\,L^{-1}T^{-2}}/\mathsf{M\,L^{-3}}
+=\mathsf{L^2T^{-2}}$, the square of a speed. So does a limiting case. If a fluid could not be compressed at all,
+$B\to\infty$ and $v\to\infty$: a push at one end of the tube would move the far end at the same instant. That
+is the ``perfectly rigid'' body of mechanics, and the formula shows why it is only an idealisation: every real
+material has a finite $B$, so a push always takes a time (length)$/v$ to travel through it. Water is
+\num{15000} times stiffer than air but also about $800$ times denser, so sound is faster in water, but only by
+$\sqrt{15000/800}\approx4$, not by a factor of \num{15000}. And neither the amplitude nor the frequency appears in
+the formula, which is the reason behind the caution of \chref{ch:travelling} that a louder or a higher sound does not
+travel faster (only very violent sounds, such as an explosion, break the rule; see the end of the section).
 
-Notice from the piston argument that the fluid behind the front moves at $u$, far slower than the front: the
-particle velocity and the wave velocity are different things in a longitudinal wave too.
+\textbf{Where it stops working.} The derivation assumed a small amplitude (the relation $\Delta p=-B\,\partial
+s/\partial x$ and the shift of the faces in step~3 both need it), no viscosity or heat flow (which slowly drain
+the wave's energy, so real sound fades even apart from spreading out), and a fluid that is smooth on the scale
+of the wavelength. Each failure is taken up at the end of the section.
 
 \subsection{Solids: rods and bulk}
 
-In a thin rod (thin compared with the wavelength) the sides are free. When a compression passes, the rod
-bulges sideways a little (Poisson's effect, \chref{ch:solids}), so the only stiffness that resists is the
-lengthwise one, Young's modulus $Y$. The slab argument goes through with $Y$ in place of $B$:
+A solid can be squeezed, stretched and sheared, so which stiffness sets its speed depends on its shape. In a
+thin rod (thin compared with the wavelength) the sides are free. When a compression passes, the rod bulges
+sideways a little (Poisson's effect, \chref{ch:solids}), so the only stiffness that resists is the lengthwise
+one, Young's modulus $Y$: the stress (force per unit area) on a cross-section is $Y$ times the strain
+(Section~\ref{sec:solids-moduli}). The strain of a thin slab of rod is again its fractional change of length,
+$\partial s/\partial x$, so in step~2 of the derivation the compressive stress on each face is $-Y\,\partial
+s/\partial x$ in place of $\Delta p=-B\,\partial s/\partial x$. Nothing else changes, and steps~3 to~6 give the
+wave equation with $Y/\rho$ in place of $B/\rho$:
 \[
 \boxed{\;v=\sqrt{\frac{Y}{\rho}}\;}\qquad\text{(longitudinal waves in a thin rod).}
 \]
@@ -301,44 +404,97 @@ the surrounding material prevents the bulge, the region is stiffer, and the wave
 ($Y=\SI{200}{GPa}$, $\rho=\SI{7850}{kg/m^3}$). How much earlier does the sound arrive at the far end through
 the rail than through the air (\SI{343}{m/s})?
 
-(a) $v=\sqrt{2.2\times10^9/1000}=\SI{1.48e3}{m/s}$; $\lambda=v/f=1483/(5.0\times10^4)=\SI{3.0}{cm}$.
+(a) $v=\sqrt{2.2\times10^9/1000}=\SI{1.48e3}{m/s}$; the source fixes the frequency, so
+$\lambda=v/f=1483/(5.0\times10^4)=\SI{3.0}{cm}$.
 
 (b) Treating the rail as a thin rod, $v=\sqrt{2.0\times10^{11}/7850}=\SI{5.0e3}{m/s}$. Times: $1000/5048=\SI{0.20}{s}$
 through the rail, $1000/343=\SI{2.9}{s}$ through the air. The rail's sound arrives \SI{2.7}{s} earlier, which is
-why a person with an ear to the rail hears a train long before it is audible through the air. (A rail is not
-thin compared with every wavelength; for wavelengths comparable with its thickness the simple rod formula no
-longer holds, but the estimate stands.)
+why a person with an ear to the rail hears a train long before it is audible through the air. Steel is
+more than \num{6000} times denser than air, yet carries sound fifteen times as fast: its stiffness is larger still, by a
+factor of about a million. (A rail is not thin compared with every wavelength; for wavelengths comparable with
+its thickness the simple rod formula no longer holds, but the estimate stands.)
 \ans{(a) \SI{1.48e3}{m/s}, \SI{3.0}{cm}; (b) \SI{2.7}{s}}
 \end{exbox}
 
-\subsection{Sound in a gas: Newton's error and Laplace's correction}
+\subsection{Sound in a gas: Newton's error and Laplace's correction}\label{sec:spd-gas}
 
-For a gas, everything turns on \emph{how} the gas is compressed as the sound passes, because the bulk modulus
-of a gas depends on whether its temperature changes when it is squeezed. That one question produced the most
-instructive error in the history of acoustics. In this subsection and those that follow, $P$ is the
-undisturbed pressure of the gas (the $P_0$ of the slab derivation; the subscript is dropped because the gas laws
-below use $P$ for the pressure of a state), $\rho$ its density, $M$ its molar mass, $R$ the gas constant, and $T$ its
-absolute temperature in kelvin, as in \chref{ch:thermal}; no period appears.
+For a gas, $v=\sqrt{B/\rho}$ leaves one question open, and it turns out to be the whole question: what is the
+bulk modulus of a gas? Unlike water or steel, a gas has no fixed stiffness. How hard it pushes back when
+squeezed depends on whether its temperature changes during the squeeze, and that one point produced the most
+instructive error in the history of acoustics. In this subsection and those that follow, $P$ is the undisturbed
+pressure of the gas (the $P_0$ of the slab derivation; the subscript is dropped because the gas laws use $P$ for
+the pressure of a state), $V$ the volume of a sample of it, $n$ the number of moles, $\rho$ its density, $M$ its
+molar mass (in \si{kg/mol} in formulas), $R=\SI{8.314}{J.mol^{-1}.K^{-1}}$ the gas constant, and $T$ its absolute
+temperature in kelvin, as in \chref{ch:thermal}; no period appears.
 
-\begin{derivbox}{Newton's formula and Laplace's correction}
-\stepn{1} \textbf{Newton (1687)} assumed the compressions and rarefactions happen \emph{isothermally}, slowly
-enough for heat to flow and keep the temperature uniform. For an isothermal ideal gas, $PV=\text{constant}$, so
-$P=\text{constant}/V$ and $dP/dV=-P/V$. Then
+\textbf{Two ways to squeeze a gas.} Volume~II gives the two laws needed; here they are with the picture behind
+each (Figure~\ref{fig:spd-squeeze}).
+\begin{itemize}
+\item \textbf{Slowly: isothermal.} An ideal gas obeys $PV=nRT$ (\chref{ch:thermal}, Section~\ref{sec:gaslaw}).
+      Push a piston in slowly, in a cylinder that is in good contact with the room, and any heat produced has
+      time to leak away: the temperature stays fixed. Then $nRT$ is constant and
+      \[ PV=\text{constant}\qquad\text{(isothermal: Boyle's law).} \]
+\item \textbf{Quickly: adiabatic.} Push the piston in quickly, or in an insulated cylinder, and no heat has
+      time to leave. The work done on the gas then stays in it and warms it, as the barrel of a bicycle pump
+      warms when you pump hard. A process with no heat flow is called \textbf{adiabatic}. A warmer gas
+      pushes harder, so the pressure rises more than Boyle's law says. \chref{ch:thermo} derived from the first
+      law of thermodynamics (Section~\ref{sec:adiabatic}) that for an ideal gas
+      \[ PV^\gamma=\text{constant}\qquad\text{(adiabatic)}, \]
+      where $\gamma=C_p/C_v$ is the ratio of the gas's molar heat capacities at constant pressure and at constant
+      volume. It is always greater than $1$: $\tfrac53$ for a monatomic gas such as helium, $\tfrac75=1.40$ for a
+      diatomic gas such as nitrogen, oxygen or air.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_squeeze}
+\figcaption{fig:spd-squeeze}{Two ways to squeeze the same gas by the same amount (the piston moves in from the
+dashed line). Left: pushed slowly, heat leaks out through the walls (accent), the temperature stays the same and
+the pressure rises by $P\,|\Delta V|/V$. Right: pushed quickly, no heat escapes, the gas warms, and the pressure
+rises $\gamma$ times as much. The same squeeze meets a stiffer gas in the second case.}
+\end{figure}
+
+The bulk modulus is the pressure rise per unit fractional squeeze, so the two laws give two different bulk
+moduli. The derivation below finds both without calculus, using only the fact that the squeeze is small.
+
+\begin{derivbox}{Newton's isothermal bulk modulus and Laplace's adiabatic one}\label{der:spd-newton-laplace}
+\emph{Model.} An ideal gas at pressure $P$ and volume $V$ is squeezed by a small amount: $V$ becomes $V+\Delta V$
+and $P$ becomes $P+\Delta P$, with $|\Delta V|\ll V$. \emph{Goal.} $B=-\Delta P/(\Delta V/V)$ for each kind of squeeze.
+
+\stepn{1} \textbf{Newton (1687): isothermal.} Newton assumed that the compressions and rarefactions of sound happen
+isothermally. Then $PV$ is the same before and after: $(P+\Delta P)(V+\Delta V)=PV$. Multiplying out,
 \[
-B_{\text{iso}}=-V\left(-\frac{P}{V}\right)=P\qquad\Longrightarrow\qquad v=\sqrt{\frac{P}{\rho}} .
+PV+P\,\Delta V+V\,\Delta P+\Delta P\,\Delta V=PV .
 \]
+The last term is the product of two small changes, so it is negligible beside the others (for a $1\%$ squeeze it
+is about $1\%$ of the size of each of them). Dropping it and cancelling $PV$ leaves $V\,\Delta P=-P\,\Delta V$, so
+\[
+B_{\text{iso}}=-\frac{\Delta P}{\Delta V/V}=P\qquad\Longrightarrow\qquad v_{\text{Newton}}=\sqrt{\frac{P}{\rho}} .
+\]
+The bulk modulus of a gas squeezed at constant temperature is simply its pressure.
 
 \stepn{2} \textbf{The problem.} For air at \SI{0}{\celsius} and atmospheric pressure, $P=\SI{1.013e5}{Pa}$ and
 $\rho=\SI{1.29}{kg/m^3}$, giving $v=\sqrt{1.013\times10^5/1.29}=\SI{280}{m/s}$. The measured value is
-\SI{331}{m/s}. Newton's answer is too small by $15.5\%$, far outside the experimental error even of his day.
+\SI{331}{m/s}. Newton's answer is too small by about $15\%$, far outside the experimental error even of his day.
 Newton blamed impurities and the size of air particles; the real cause took more than a century to find.
 
-\stepn{3} \textbf{Laplace (1816).} The compressions in a sound wave happen too quickly, over regions too
-large, for heat to flow between them, so the process is \textbf{adiabatic}, not isothermal (\chref{ch:thermo},
-Section~\ref{sec:adiabatic}). For an adiabatic ideal gas, $PV^\gamma=\text{constant}$, where
-$\gamma=C_p/C_v$. Differentiating, $V^\gamma\,dP+\gamma PV^{\gamma-1}\,dV=0$, so $dP/dV=-\gamma P/V$ and
+\stepn{3} \textbf{Laplace (1816): adiabatic.} Laplace saw that the compressions in a sound wave are too quick
+for heat to flow out of them (why, is explained after this box), so each is adiabatic. Then $PV^\gamma$ is the
+same before and after: $(P+\Delta P)(V+\Delta V)^\gamma=PV^\gamma$. Take out the factor $V^\gamma$,
 \[
-B_{\text{ad}}=-V\left(-\gamma\frac{P}{V}\right)=\gamma P\qquad\Longrightarrow\qquad
+(V+\Delta V)^\gamma=V^\gamma\Big(1+\frac{\Delta V}{V}\Big)^{\!\gamma}\approx V^\gamma\Big(1+\gamma\,\frac{\Delta V}{V}\Big),
+\]
+using the binomial approximation $(1+\varepsilon)^\gamma\approx1+\gamma\varepsilon$ for a small number $\varepsilon$
+(Foundations, Section~\ref{sec:approx}; for $\varepsilon=0.01$ and $\gamma=1.4$ it gives $1.0140$ against the exact
+$1.01403$). Cancel $V^\gamma$ from both sides:
+\[
+(P+\Delta P)\Big(1+\gamma\,\frac{\Delta V}{V}\Big)=P
+\qquad\Longrightarrow\qquad
+\Delta P+\gamma P\,\frac{\Delta V}{V}+\gamma\,\Delta P\,\frac{\Delta V}{V}=0 .
+\]
+Again the last term is a product of two small changes and is dropped, so $\Delta P=-\gamma P\,\Delta V/V$ and
+\[
+B_{\text{ad}}=-\frac{\Delta P}{\Delta V/V}=\gamma P\qquad\Longrightarrow\qquad
 \boxed{\;v=\sqrt{\frac{\gamma P}{\rho}}\;}
 \]
 
@@ -347,10 +503,12 @@ $v=\sqrt{1.40\times1.013\times10^5/1.29}=\SI{332}{m/s}$, in agreement with exper
 answers is $\sqrt\gamma=1.18$, so Newton's value is $1-1/\sqrt{1.40}=15.5\%$ low.
 \end{derivbox}
 
-Figure~\ref{fig:spd-isoadia} shows the difference on a $P$--$V$ diagram: through any state the adiabat is
-steeper than the isotherm by the factor $\gamma$, and the bulk modulus is $-V$ times that slope. When air is
-squeezed without time for heat to escape, it warms, and the warmer air pushes back harder than it would at
-constant temperature: adiabatic air is stiffer.
+The result means that adiabatic air is stiffer than isothermal air by the factor $\gamma$: when it is squeezed
+without time for heat to escape it warms, and the warmer air pushes back harder than it would at constant
+temperature. Figure~\ref{fig:spd-isoadia} shows the same thing on a $P$--$V$ diagram: through any state the adiabat
+is steeper than the isotherm by the factor $\gamma$, so the same small squeeze raises the pressure $\gamma$ times as
+much. The derivation assumed an ideal gas and a small squeeze; both hold superbly for ordinary sound in air
+(Example~\ref{ex:spd-squeeze}).
 
 \begin{figure}[htbp]
 \centering
@@ -382,8 +540,9 @@ adiabatically.}
 \subsection{What the speed of sound depends on}
 
 Write $\rho$ in terms of the temperature using the ideal-gas equation (\chref{ch:thermal},
-Section~\ref{sec:gaslaw}). For $n$ moles of gas of molar mass $M$ in a volume $V$, $PV=nRT$ and the density
-is $\rho=nM/V$, so $P/\rho=RT/M$. Then:
+Section~\ref{sec:gaslaw}). For $n$ moles of gas of molar mass $M$ in a volume $V$, the mass is $nM$, so the density
+is $\rho=nM/V$; and $PV=nRT$ gives $P=nRT/V$. Dividing, $P/\rho=RT/M$: the volume and the number of moles cancel.
+Then:
 
 \begin{keybox}{Speed of sound in an ideal gas}
 \[
@@ -394,9 +553,10 @@ is $\rho=nM/V$, so $P/\rho=RT/M$. Then:
 \begin{itemize}
 \item \textbf{Pressure has no effect} at constant temperature: raising $P$ raises $\rho$ in exact proportion,
       and $P/\rho=RT/M$ is unchanged (Figure~\ref{fig:spd-pressure}).
-\item \textbf{Temperature does:} $v\propto\sqrt T$ with $T$ in kelvin (Figure~\ref{fig:spd-temperature}). Near room temperature
-      $dv/dT=v/2T\approx\SI{0.6}{m/s}$ per kelvin (\SI{0.61}{m/s} per kelvin at \SI{0}{\celsius},
-      \SI{0.59}{m/s} at \SI{20}{\celsius}); air at \SI{20}{\celsius} carries sound at \SI{343}{m/s}.
+\item \textbf{Temperature does:} $v\propto\sqrt T$ with $T$ in kelvin (Figure~\ref{fig:spd-temperature}). A small rise $\Delta T$ multiplies $v$ by
+      $\sqrt{1+\Delta T/T}\approx1+\Delta T/2T$ (the binomial approximation again), so $v$ rises by about
+      $(v/2T)\,\Delta T$: near room temperature about \SI{0.6}{m/s} per kelvin (\SI{0.61}{m/s} per kelvin at
+      \SI{0}{\celsius}, \SI{0.59}{m/s} at \SI{20}{\celsius}); air at \SI{20}{\celsius} carries sound at \SI{343}{m/s}.
 \item \textbf{Lighter gases are faster:} at the same temperature and $\gamma$, hydrogen ($M=\SI{2}{g/mol}$)
       carries sound four times as fast as oxygen ($M=\SI{32}{g/mol}$).
 \item \textbf{Humid air is slightly faster:} water vapour ($M=\SI{18}{g/mol}$) is lighter than nitrogen and
@@ -595,14 +755,19 @@ temperature and pressure, so the speed of sound in water, for example, rises wit
 \begin{itemize}[itemsep=2pt]
 \item \textbf{Pattern:} every wave speed is $\sqrt{\text{elastic property}/\text{inertial property}}$, fixed by
       the medium, not the source.
-\item \textbf{String:} $v=\sqrt{F_T/\mu}$, derived from dimensions (form), from the centripetal force on the top
-      of a pulse in its own frame (constant $=1$), and from the wave equation. $\mu=m/\ell=\rho\pi r^2$. Exam papers
-      write the tension $T$.
-\item \textbf{Bulk modulus:} $B=-\Delta P/(\Delta V/V)$; fluids have only $B$.
-\item \textbf{Fluid:} $v=\sqrt{B/\rho}$, from Newton's law on a slab ($\Delta p=-B\,\partial s/\partial x$) or from
-      the momentum given by a piston. \textbf{Thin rod:} $v=\sqrt{Y/\rho}$. Bulk solid: modulus $B+\tfrac43G$
+\item \textbf{String:} $v=\sqrt{F_T/\mu}$, derived in \chref{ch:travelling} from the wave equation; dimensions
+      alone force the form $C\sqrt{F_T/\mu}$, and the dynamics gives $C=1$. In the frame of a pulse, the tension
+      supplies the centripetal force on the string streaming round it, for every shape. $\mu=m/\ell=\rho\pi r^2$.
+      Exam papers write the tension $T$.
+\item \textbf{Pressure and bulk modulus:} a uniform pressure gives a slab no net force; only a pressure
+      \emph{difference} across it does. The bulk modulus is $B=-\Delta P/(\Delta V/V)$, and fluids have only $B$.
+      Ordinary sound squeezes air by about $10^{-5}$ of its volume.
+\item \textbf{Fluid:} Newton's second law on a slab, with $\Delta p=-B\,\partial s/\partial x$, gives the wave
+      equation $\partial^2s/\partial t^2=(B/\rho)\,\partial^2s/\partial x^2$, so $v=\sqrt{B/\rho}$, independent of
+      loudness and pitch. \textbf{Thin rod:} $Y$ replaces $B$, $v=\sqrt{Y/\rho}$. Bulk solid: modulus $B+\tfrac43G$
       (stated); transverse waves in solids at $\sqrt{G/\rho}$.
-\item \textbf{Gas:} Newton's isothermal $\sqrt{P/\rho}=\SI{280}{m/s}$ is $15.5\%$ low; Laplace's adiabatic
+\item \textbf{Gas:} isothermal $PV=$ constant gives $B=P$; adiabatic $PV^\gamma=$ constant gives $B=\gamma P$ (small
+      squeeze, binomial approximation). Newton's $\sqrt{P/\rho}=\SI{280}{m/s}$ is $15.5\%$ low; Laplace's
       $\sqrt{\gamma P/\rho}=\SI{332}{m/s}$ at \SI{0}{\celsius} is right. Adiabatic because heat cannot diffuse
       half a wavelength in half a cycle.
 \item \textbf{Dependence:} $v=\sqrt{\gamma RT/M}\propto\sqrt T$ (kelvin), $\propto1/\sqrt M$, independent of
@@ -626,7 +791,7 @@ option.
 {``The tension in a string is changed,'' or ``find the tension from a given wave on a string of known
 mass per unit length.''}
 {$v=\sqrt{F_T/\mu}$ with $\mu$ the mass per unit length; backwards, $F_T=\mu v^2$, with $v=\omega/k$ read off a
-given wave.}
+given wave (\chref{ch:travelling}, Section~\ref{sec:progressive}).}
 {Speed goes as $\sqrt{F_T}$, not $F_T$; and $\mu$ in grams per metre must be converted to \si{kg/m}.}
 {A string of linear mass density \SI{5}{g/m} carries a transverse wave $y=0.03\sin(450t-9x)$ in SI units. The
 tension in the string is:}
@@ -635,6 +800,20 @@ tension in the string is:}
 {\SI{25}{N}}
 {\SI{1.25e4}{N}\archans{B}{$v=\omega/k=450/9=\SI{50}{m/s}$ and $F_T=\mu v^2=(5\times10^{-3})(50)^2=\SI{12.5}{N}$.
 Option (D) leaves $\mu$ in grams per metre; (A) takes $F_T=\tfrac12\mu v^2$; (C) uses $F_T=2\mu v^2$.}}
+
+\archq{Stiffness and density of a liquid or solid}
+{``Find the bulk (or Young's) modulus from a measured speed of sound,'' or ``compare the speeds in two
+media.''}
+{$v=\sqrt{B/\rho}$ for a fluid, $\sqrt{Y/\rho}$ for a thin rod; backwards, $B=\rho v^2$. In ratios, $v\propto\sqrt{B}$ at
+fixed $\rho$ and $v\propto1/\sqrt\rho$ at fixed $B$.}
+{Dropping the square on $v$, or inverting the ratio and dividing the speed by the density.}
+{Sound travels at \SI{1200}{m/s} in a liquid of density \SI{800}{kg/m^3}. The bulk modulus of the liquid is:}
+{\SI{9.6e5}{Pa}}
+{\SI{1.15e9}{Pa}}
+{\SI{5.8e8}{Pa}}
+{\SI{1.8e3}{Pa}\archans{B}{$B=\rho v^2=800\times(1200)^2=\SI{1.15e9}{Pa}$. Option (A) uses $\rho v$, forgetting the
+square; (C) uses $\tfrac12\rho v^2$, as if $B$ were a kinetic-energy density; (D) computes $v^2/\rho$, inverting the
+formula.}}
 
 \archq{Temperature and the speed of sound}
 {``The speed of sound at one temperature is given; find it at another, or find the temperature at which it
@@ -706,7 +885,8 @@ apart. Option (A) forgets to halve; (B) gives only the farther cliff; (C) only t
 {\label{arch:spd-rope}``A uniform rope hangs from a ceiling; a pulse starts at the bottom; find its speed at a height or the time to
 reach the top.''}
 {The tension at height $y$ above the free end supports the rope below: $F_T=\mu gy$, so $v=\sqrt{F_T/\mu}=\sqrt{gy}$.
-Then $dt=dy/\sqrt{gy}$ and $t=\int_0^\ell dy/\sqrt{gy}=2\sqrt{\ell/g}$.}
+Then $dt=dy/\sqrt{gy}$, and adding up the times (an integral, Foundations, Section~\ref{sec:integration})
+gives $t=\int_0^\ell dy/\sqrt{gy}=2\sqrt{\ell/g}$.}
 {Using one speed for the whole rope, or the tension $mg$ of the whole rope everywhere.}
 {A uniform rope of length $\ell$ hangs from a ceiling. The time for a transverse pulse to travel from the bottom
 to the top is:}
@@ -746,7 +926,7 @@ $g=\SI{9.8}{m/s^2}$ and $R=\SI{8.314}{J.mol^{-1}.K^{-1}}$.
 \item\label{pp:spd-double} At what temperature is the speed of sound in air twice its value at
       \SI{0}{\celsius}?
 \item\label{pp:spd-he} Find the speed of sound in argon at \SI{20}{\celsius} ($\gamma=\frac53$,
-      $M=\SI{4.0}{g/mol}$) and in carbon dioxide ($\gamma=1.29$, $M=\SI{44}{g/mol}$).
+      $M=\SI{40}{g/mol}$) and in carbon dioxide ($\gamma=1.29$, $M=\SI{44}{g/mol}$).
 \item\label{pp:spd-echo} (a) A person claps \SI{85}{m} from a cliff. When is the echo heard? (b) What is the
       least distance from a wall for a distinct echo, if the ear separates sounds \SI{0.1}{s} apart? Take
       \SI{343}{m/s}.
@@ -814,23 +994,55 @@ travel from the block to the ceiling. (c) Check the limits $m_b\to0$ and $m_b\gg
 $F_T=(m_b+my/\ell)g$. With $\mu=m/\ell$, $v=\sqrt{F_T/\mu}=\sqrt{g(y+m_b\ell/m)}$. (b) Write $y_0=m_b\ell/m$. Then
 $t=\int_0^\ell\dfrac{dy}{\sqrt{g(y+y_0)}}=\dfrac{2}{\sqrt g}\left(\sqrt{\ell+y_0}-\sqrt{y_0}\right)$. (c) $m_b\to0$:
 $y_0\to0$ and $t\to2\sqrt{\ell/g}$, the result of Problem type~\ref{arch:spd-rope}. $m_b\gg m$: $y_0\gg\ell$, and
-$\sqrt{\ell+y_0}-\sqrt{y_0}\approx\ell/(2\sqrt{y_0})$ (binomial approximation), so $t\approx\ell/\sqrt{gy_0}
+$\sqrt{\ell+y_0}-\sqrt{y_0}\approx\ell/(2\sqrt{y_0})$ (binomial approximation, Foundations, Section~\ref{sec:approx}), so $t\approx\ell/\sqrt{gy_0}
 =\ell/\sqrt{m_bg/\mu}$: the tension is then essentially $m_bg$ everywhere and the speed uniform, as for the wire of
 Example~\ref{ex:spd-sonometer}.}
 \end{challengebox}
 
 \begin{challengebox}{A pulse on a spinning loop}\label{chal:spd-loop}
-A loop of flexible string of linear mass density $\mu$ and radius $R$ spins about its centre with angular speed
+A loop of flexible string of linear mass density $\mu$ and radius $a$ spins about its centre with angular speed
 $\omega$ in free space (or on a smooth table). (a) Find the tension. (b) Find the speed of transverse waves
 relative to the string. (c) A small kink is made on the loop. Describe what an observer at rest sees.
-\challengeans{(a) A short arc subtending $\Delta\phi$ has mass $\mu R\,\Delta\phi$ and needs a centripetal force
-$\mu R\,\Delta\phi\,\omega^2R$. The tensions at its two ends, each at angle $\Delta\phi/2$ to the tangent at its
-middle, give an inward force $2F_T\sin(\Delta\phi/2)\approx F_T\Delta\phi$. So $F_T=\mu\omega^2R^2$. (b)
-$v=\sqrt{F_T/\mu}=\omega R$, exactly the speed of the string itself. (c) A kink splits into two pulses running
-round the string in opposite directions at $\omega R$ relative to it. In the ground frame one moves at
-$\omega R+\omega R=2\omega R$; the other, running against the spin, stands still. The observer sees one kink
-fixed in space while the string streams through it, the situation of Road~2 in Section~\ref{sec:string-speed}
-made real.}
+\challengeans{(a) A short arc subtending a small angle $2\theta$ at the centre has length $2a\theta$, mass
+$2\mu a\theta$, and moves in a circle of radius $a$ at speed $\omega a$, so it needs a centripetal force
+$2\mu a\theta\,\omega^2a$ (\chref{ch:circdyn}). The tensions at its two ends, each at angle $\theta$ to the tangent at its
+middle, give an inward force $2F_T\sin\theta\approx2F_T\theta$. So $F_T=\mu\omega^2a^2$. (b)
+$v=\sqrt{F_T/\mu}=\omega a$, exactly the speed of the string itself. (c) A kink splits into two pulses running
+round the string in opposite directions at $\omega a$ relative to it. In the ground frame one moves at
+$\omega a+\omega a=2\omega a$; the other, running against the spin, stands still. The observer sees one kink
+fixed in space while the string streams through it: the frame of Remark~\ref{rem:spd-pulse-frame}
+(Figure~\ref{fig:spd-pulse}) made real.}
+\end{challengebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_piston}
+\figcaption{fig:spd-piston}{Challenge~\ref{chal:spd-piston}. A piston pushed in at speed $u$ launches a compression
+front that runs ahead at the much larger wave speed $v$. Behind the front the fluid is compressed and moves with
+the piston; ahead of it the fluid has not yet felt the piston at all.}
+\end{figure}
+
+\begin{challengebox}{The speed of sound from a piston, without calculus}\label{chal:spd-piston}
+A piston at the end of a long tube of fluid (cross-section $\mathcal{A}$, density $\rho$, bulk modulus $B$) is
+suddenly pushed in at a small steady speed $u$ (Figure~\ref{fig:spd-piston}). A compression front runs ahead of
+it at some speed $v$: fluid ahead of the front is still at rest; fluid behind it moves with the piston at $u$.
+(a) Use the definition of $B$ to find the excess pressure behind the front. (b) Apply impulse $=$ change of
+momentum (\chref{ch:collisions}) to the fluid set moving in a time $t$, and show that $v=\sqrt{B/\rho}$, the speed
+of Section~\ref{sec:spd-sound-eq}. (c) Show that the fluid behind the front moves at $u=v\,\Delta p/B$, and find
+$u$ for a loud sound of excess pressure \SI{10}{Pa} in air at \SI{20}{\celsius} ($B=\gamma P=\SI{1.42e5}{Pa}$,
+$v=\SI{343}{m/s}$). What does this say about the medium travelling with the wave?
+\challengeans{(a) After a time $t$ the front has gone $vt$ and the piston $ut$, so fluid that filled a length $vt$
+now fills $vt-ut$: $\Delta V/V=-ut/vt=-u/v$, and the excess pressure behind the front is $\Delta p=-B\,\Delta V/V=Bu/v$.
+(b) The fluid set moving in time $t$ is the length $vt$ that the front has crossed, of mass $\rho\mathcal{A}vt$; it
+has gained speed $u$. It is pushed forwards by $(P_0+\Delta p)\mathcal{A}$ from the piston side and backwards by
+$P_0\mathcal{A}$ from the still fluid ahead, so the net force is $\Delta p\,\mathcal{A}$, acting for the time $t$. So $(\Delta p\,\mathcal{A})\,t=(\rho\mathcal{A}vt)\,u$, that is, $Bu/v=\rho vu$, and $v^2=B/\rho$.
+(c) From (a), $u=v\,\Delta p/B=343\times10/1.42\times10^5=\SI{0.024}{m/s}$, about \SI{2}{cm/s}, while the
+compression runs on at \SI{343}{m/s}. The particle velocity and the wave velocity are different things in a
+longitudinal wave too (\chref{ch:travelling}, Section~\ref{sec:particle-velocity}): the air behind a sound front
+creeps forward at centimetres per second and then, when the rarefaction follows, creeps back. It does not travel
+with the wave. This impulse argument reaches the same speed as the wave equation by a different road, and it is
+the starting point for the theory of the blast waves of explosions, where $u$ is no longer small and the front
+outruns ordinary sound.}
 \end{challengebox}
 
 \begin{challengebox}{Sound in a mixture of gases}\label{chal:spd-mixture}

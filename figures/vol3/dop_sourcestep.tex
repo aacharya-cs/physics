@@ -1,0 +1,44 @@
+% dop_sourcestep: the source lays down the wavelength (fig:dop-sourcestep)
+% Step 2 of the general Doppler derivation.  Source S moves right at v_s = 0.4 v towards a
+% distant observer O.  (a) t = 0: S at E1 emits crest 1.  (b) t = T: crest 1 has spread through
+% the air into a circle of radius vT, still centred on E1 (it travels through the air, not with
+% the source); S has moved v_s T to E2 and emits crest 2.  So the gap ahead is
+% lambda' = vT - v_s T and behind lambda'' = vT + v_s T.  Units: vT = 2.0 cm, v_s T = 0.8 cm.
+\begin{tikzpicture}
+\def\R{2.0}\def\s{0.8}
+% ---- (a) t = 0
+\begin{scope}[yshift=3.6cm]
+  \node[anchor=west,font=\bfseries] at (-4.6,0.55) {(a) $t=0$};
+  \draw[guide] (-3.0,0) -- (7.2,0);
+  \draw[cPrim,construction] (0,0) circle[radius=0.16];
+  \pic at (0,0) {particle};
+  \draw[velocity] (0.25,0.32) -- (1.05,0.32) node[anchor=west,cFor] {$v_s$};
+  \node[anchor=north] at (0,-0.22) {S at $E_1$ emits crest 1};
+  \fill[cInk] (6.6,0) circle[radius=2.4pt];
+  \node[anchor=north] at (6.6,-0.15) {observer O};
+\end{scope}
+% ---- (b) t = T
+\node[anchor=west,font=\bfseries] at (-4.6,2.45) {(b) $t=T$: S, now at $E_2$, emits crest 2};
+\draw[guide] (-3.0,0) -- (7.2,0);
+\draw[cPrim,construction] (0,0) circle[radius=\R];
+\node[cPrim,anchor=south west] at (45:\R) {crest 1, radius $vT$};
+\fill[cSteel] (0,0) circle[radius=1.4pt];
+\draw[cPrim,construction] (\s,0) circle[radius=0.16];
+\pic at (\s,0) {particle};
+\node[anchor=north,cSteel] at (-0.08,-0.06) {$E_1$};
+\node[anchor=north,cSteel] at (\s+0.05,-0.18) {$E_2$};
+% dimensions above the axis: v_s T then lambda'
+\draw[dim] (0,0.32) -- (\s,0.32);
+\node[anchor=south east,cSteel] at (-0.45,0.95) {$v_sT$};
+\draw[leader,cSteel] (-0.5,1.0) -- (0.4,0.36);
+\draw[dim] (\s,0.32) -- (\R,0.32);
+\node[anchor=west,cSteel] at (\R+0.25,0.85) {$\lambda'=vT-v_sT$ (ahead)};
+\draw[leader,cSteel] (\R+0.27,0.82) -- ({(\s+\R)/2},0.36);
+% dimensions below: vT, and lambda''
+\draw[dim] (0,-0.72) -- (\R,-0.72) node[pos=0.62,anchor=north,cSteel] {$vT$};
+\draw[dim] (-\R,-1.2) -- (\s,-1.2);
+\node[anchor=east,cSteel] at (-\R-0.15,-1.2) {behind: $\lambda''=vT+v_sT$};
+\fill[cInk] (6.6,0) circle[radius=2.4pt];
+\node[anchor=north] at (6.6,-0.15) {observer O};
+\node[anchor=north,align=center,note] at (5.2,-0.85) {O can only receive the crests\\already laid down, $\lambda'$ apart};
+\end{tikzpicture}

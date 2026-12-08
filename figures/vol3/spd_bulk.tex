@@ -1,0 +1,37 @@
+% spd_bulk: what the bulk modulus measures (Vol III Ch 5, fig:spd-bulk)
+% Left: a cube of material (drawn as a square of side 2.0 cm), pressure P0 on every face (crimson
+% pushes, length 0.6 cm, normal and inwards).  Right: the pressure is raised to P0 + dP; the pushes are
+% longer (0.95 cm) and the cube has shrunk (side 1.7 cm, original outline dashed grey), so its volume
+% has changed by dV < 0.  The strain dV/V is the same for any size of cube: B = -dP/(dV/V).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---- left: pressure P0 ----
+  \fill[cPrim!15] (0,0) rectangle (2.0,2.0);
+  \draw[cPrim,thin line] (0,0) rectangle (2.0,2.0);
+  \foreach \p in {0.5,1.5}{
+    \draw[force] (\p,2.65) -- (\p,2.05);
+    \draw[force] (\p,-0.65) -- (\p,-0.05);
+    \draw[force] (-0.65,\p) -- (-0.05,\p);
+    \draw[force] (2.65,\p) -- (2.05,\p);
+  }
+  \node[cPrim,align=center,font=\footnotesize] at (1.0,1.0) {volume\\$V$};
+  \node[anchor=north,align=center] at (1.0,-0.85) {pressure $P_0$\\on every face};
+  % ---- arrow between ----
+  \draw[cSteel,-bookhead,construction] (3.45,1.0) -- (4.65,1.0);
+  \node[anchor=south,font=\footnotesize,align=center] at (4.05,1.1) {squeeze\\harder};
+  % ---- right: pressure P0 + dP ----
+  \begin{scope}[xshift=6.1cm]
+    \draw[guide] (0,0) rectangle (2.0,2.0);
+    \fill[cPrim!30] (0.15,0.15) rectangle (1.85,1.85);
+    \draw[cPrim,thin line] (0.15,0.15) rectangle (1.85,1.85);
+    \foreach \p in {0.55,1.45}{
+      \draw[force] (\p,2.85) -- (\p,1.9);
+      \draw[force] (\p,-0.85) -- (\p,0.1);
+      \draw[force] (-0.85,\p) -- (0.1,\p);
+      \draw[force] (2.85,\p) -- (1.9,\p);
+    }
+    \node[cPrim,align=center,font=\footnotesize] at (1.0,1.0) {volume\\$V+\Delta V$};
+    \node[anchor=north,align=center] at (1.0,-0.95) {pressure $P_0+\Delta P$\\($\Delta V$ negative)};
+  \end{scope}
+  % ---- definition ----
+  \node[anchor=west,align=left] at (9.6,1.0) {bulk modulus\\[2pt]$B=-\dfrac{\Delta P}{\Delta V/V}$};
+\end{tikzpicture}

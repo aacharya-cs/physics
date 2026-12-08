@@ -1,0 +1,49 @@
+% sup_end_string: the boundary conditions at the two kinds of string end
+% (Vol III Ch 6, fig:sup-end-string).
+% (a) Fixed end at x = 0: string y = f(x-c) - f(-x-c), f(u) = 0.55 exp(-(u/0.45)^2), c = -0.75,
+%     so y(0) = 0.  Slope at the wall = 2 f'(0.75) = -0.507 (26.9 deg below the horizontal
+%     towards the wall).  The string pulls the wall up and to the left along the tangent; the
+%     wall pulls the end down and to the right (crimson, at -26.9 deg): Newton's third law.
+% (b) Free end: a massless ring on a smooth vertical rod.  If the string met it at theta = 25 deg,
+%     the forces on the ring would be the tension F_T along the string and the rod's push,
+%     which is horizontal (smooth rod).  The vertical part F_T sin(theta) would be unbalanced,
+%     impossible for a massless ring.  Lengths: F_T 1.20 cm, push 1.20 cos 25 = 1.09 cm,
+%     vertical component 1.20 sin 25 = 0.51 cm.
+% (c) So the string always meets the ring horizontally: y = f(x) + f(-x) (pulse centred on the
+%     end), slope zero, the ring at twice the pulse height 1.10.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    declare function={fs(\u)=0.55*exp(-(\u/0.45)*(\u/0.45));}]
+  % ---------------- (a) fixed end
+  \fill[mirror back] (0,-0.9) rectangle (0.22,1.1);
+  \draw[outline] (0,-0.9) -- (0,1.1);
+  \draw[guide] (-3.0,0) -- (0,0);
+  \draw[curve,domain=-3.0:0,samples=160] plot (\x,{fs(\x+0.75)-fs(-\x+0.75)});
+  \draw[force] (0,0) -- (-26.9:0.95) node[anchor=north west,inner sep=1pt,text=cCrim] {pull of wall};
+  \node[anchor=north] at (-1.5,-0.25) {end held at $y=0$};
+  \node[anchor=north] at (-1.3,-1.05) {(a) fixed end};
+  % ---------------- (b) free end: a kink is impossible
+  \begin{scope}[xshift=5.3cm]
+    \draw[outline] (0,-0.9) -- (0,1.1);
+    \coordinate (R) at (0,0.45);
+    \draw[curve] (R) -- ++(205:2.6);
+    \draw[force] (R) -- ++(205:1.2) node[anchor=north,inner sep=2pt,text=cCrim] {$F_T$};
+    \draw[force] (R) -- ++(0:1.09) node[anchor=west,text=cCrim] {push of rod};
+    \draw[component,cCrim] (R) -- ++(0,-0.51);
+    \node[anchor=west,text=cCrim,align=left,font=\footnotesize] at (0.12,-0.25) {$F_T\sin\theta$\\unbalanced};
+    \draw[angle arc] ($(R)+(180:0.75)$) arc[start angle=180,end angle=205,radius=0.75];
+    \node at ($(R)+(192:0.98)$) {$\theta$};
+    \draw[guide] (R) -- ++(-1.1,0);
+    \draw[outline,fill=white] (R) circle[radius=0.08];
+    \node[anchor=north] at (-1.1,-1.05) {(b) free end: no kink};
+  \end{scope}
+  % ---------------- (c) free end: zero slope
+  \begin{scope}[xshift=9.9cm]
+    \draw[outline] (0,-0.9) -- (0,1.5);
+    \draw[guide] (-2.6,0) -- (0,0);
+    \draw[curve,domain=-2.6:0,samples=160] plot (\x,{fs(\x)+fs(-\x)});
+    \draw[outline,fill=white] (0,1.1) circle[radius=0.08];
+    \draw[guide] (-0.9,1.1) -- (0.6,1.1);
+    \node[anchor=west,font=\footnotesize,align=left] at (0.15,0.55) {slope\\zero};
+    \node[anchor=north] at (-1.1,-1.05) {(c) free end: flat};
+  \end{scope}
+\end{tikzpicture}

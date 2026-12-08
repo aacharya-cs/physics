@@ -1,0 +1,38 @@
+% wav_slab: the slab of air in the pressure-wave derivation (Vol III Ch 4, fig:wav-slab)
+% A tube of air seen from the side (walls ink, 1.0 cm apart).  Top: undisturbed slab between
+% x = 4.0 and x + dx = 6.0 cm on the page.  Bottom: the wave displaces the left face by s(x) = 1.0 cm
+% (to 5.0) and the right face by s(x + dx) = 0.6 cm (to 6.6): new thickness 1.6 cm < 2.0 cm, so the
+% slab is compressed (Delta V < 0, ds/dx < 0, Delta p > 0).  Displacements in steel; ghost faces grey.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---- top: undisturbed
+  \fill[cPrim!15] (4.0,2.4) rectangle (6.0,3.4);
+  \draw[cInk,thin line] (1.0,2.4) -- (10.0,2.4);
+  \draw[cInk,thin line] (1.0,3.4) -- (10.0,3.4);
+  \draw[cPrim,thin line] (4.0,2.4) -- (4.0,3.4);
+  \draw[cPrim,thin line] (6.0,2.4) -- (6.0,3.4);
+  \node[anchor=east,font=\footnotesize,align=right] at (0.9,2.9) {undisturbed};
+  \node[cPrim] at (5.0,2.9) {$V$};
+  \draw[dim] (4.0,3.65) -- (6.0,3.65) node[midway,anchor=south,inner sep=2pt] {$\Delta x$};
+  \node[anchor=south] at (4.0,3.75) {$x$};
+  \node[anchor=south west,inner sep=1pt] at (6.0,3.75) {$x+\Delta x$};
+  % ---- guides carrying the old face positions down
+  \draw[guide] (4.0,2.4) -- (4.0,-0.15);
+  \draw[guide] (6.0,2.4) -- (6.0,-0.15);
+  % ---- bottom: wave passing
+  \fill[cPrim!30] (5.0,0) rectangle (6.6,1.0);
+  \draw[cInk,thin line] (1.0,0) -- (10.0,0);
+  \draw[cInk,thin line] (1.0,1.0) -- (10.0,1.0);
+  \draw[cPrim,thin line] (5.0,0) -- (5.0,1.0);
+  \draw[cPrim,thin line] (6.6,0) -- (6.6,1.0);
+  \node[anchor=east,font=\footnotesize,align=right] at (0.9,0.5) {wave passing};
+  \node[cPrim] at (5.8,0.5) {$V+\Delta V$};
+  % displacements of the faces
+  \draw[cSteel,thin line,-bookhead] (4.0,1.45) -- (5.0,1.45);
+  \node[cSteel,anchor=east,inner sep=2pt] at (3.95,1.45) {$s(x)$};
+  \draw[cSteel,thin line,-bookhead] (6.0,1.45) -- (6.6,1.45);
+  \node[cSteel,anchor=west,inner sep=2pt] at (6.65,1.45) {$s(x+\Delta x)$};
+  % new thickness
+  \draw[dim] (5.0,-0.4) -- (6.6,-0.4);
+  \node[anchor=north,inner sep=2pt] at (5.8,-0.45) {$\Delta x+s(x+\Delta x)-s(x)$};
+  \node[anchor=west,font=\footnotesize,align=left] at (7.1,0.5) {thinner: compressed};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% tk_compound: the compound-angle formulas by resolving one unit arrow two ways (Foundations, fig:tkcompound)
+% A unit arrow (drawn 5.2 cm) at angle a+b, with a = 25 deg, b = 35 deg.
+% Along the axes: components cos(a+b), sin(a+b).
+% Along the turned directions u-hat (angle a) and w-hat (angle a+90): components cos b, sin b.
+% The leg cos b runs along u-hat from O; the leg sin b runs parallel to w-hat up to the tip.
+% Check: tip = cos b*(cos a, sin a) + sin b*(-sin a, cos a) = (cos 60, sin 60).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{5.2}
+  \def\a{25}
+  \def\b{35}
+  \pgfmathsetmacro\cb{\R*cos(\b)}
+  \coordinate (O) at (0,0);
+  \coordinate (T) at ({\R*cos(\a+\b)},{\R*sin(\a+\b)});
+  \coordinate (F) at ({\cb*cos(\a)},{\cb*sin(\a)});
+  % axes
+  \draw[thin line,cInk,-smallhead] (-0.3,0) -- (6.0,0) node[anchor=west] {$x$};
+  \draw[thin line,cInk,-smallhead] (0,-0.3) -- (0,5.2) node[anchor=south] {$y$};
+  % turned directions
+  \draw[guide] (O) -- (\a:6.1) node[anchor=west,text=cGrey] {$\hat u$};
+  \draw[guide] (O) -- (\a+90:2.3) node[anchor=south east,text=cGrey,inner sep=1pt] {$\hat w$};
+  % projections of the tip on the axes
+  \draw[guide] (T) -- ({\R*cos(\a+\b)},0);
+  \draw[guide] (T) -- (0,{\R*sin(\a+\b)});
+  \node[anchor=north] at ({\R*cos(\a+\b)},-0.05) {$\cos(a+b)$};
+  \node[anchor=east] at (0,{\R*sin(\a+\b)}) {$\sin(a+b)$};
+  % components along u-hat and w-hat
+  \draw[vector,cTeal] (O) -- (F) node[pos=0.55,anchor=north west,inner sep=1.5pt,text=cTeal] {$\cos b$};
+  \draw[vector,cTeal] (F) -- (T) node[pos=0.5,anchor=west,inner sep=2pt,text=cTeal] {$\sin b$};
+  \draw[right angle] ($(F)+({-0.22*cos(\a)},{-0.22*sin(\a)})$) -- ++({-0.22*sin(\a)},{0.22*cos(\a)}) -- ++({0.22*cos(\a)},{0.22*sin(\a)});
+  % the unit arrow
+  \draw[vector,cPrim] (O) -- (T) node[pos=0.6,anchor=south east,text=cPrim] {$1$};
+  % angles
+  \draw[angle arc] (1.1,0) arc[start angle=0,end angle=\a,radius=1.1];
+  \node at (\a/2:1.4) {$a$};
+  \draw[angle arc] (\a:1.9) arc[start angle=\a,end angle=\a+\b,radius=1.9];
+  \node at (\a+\b/2:2.2) {$b$};
+\end{tikzpicture}
