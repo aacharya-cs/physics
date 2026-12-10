@@ -1,0 +1,15 @@
+% mf_lab_halfdeflection: the half-deflection method for the resistance of a
+% galvanometer (Vol IV Ch 8, fig:mf-lab-halfdeflection).
+% Cell (emf E, small internal resistance r), key K1, high resistance box R and the
+% galvanometer G (resistance R_G) in series.  The shunt box S with key K2 is across G.
+% K2 open: deflection phi with current E/(R + R_G).  K2 closed: S adjusted until the
+% deflection is phi/2, with R unchanged.  Then R_G = R S/(R - S) (approximately S if R >> R_G).
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert,l=$\emf$] (0,2.4) -- (0.4,2.4) to[nos,l=K$_1$] (1.8,2.4)
+     to[R,l=$R$] (4.0,2.4) -- (4.6,2.4) to[rmeter,t=G] (6.6,2.4) -- (7.2,2.4) -- (7.2,0) -- (0,0);
+  \draw[circuit] (4.6,2.4) -- (4.6,3.6) to[R,l=$S$] (6.0,3.6) to[nos,l=K$_2$] (7.2,3.6) -- (7.2,2.4);
+  \node[dot] at (4.6,2.4) {}; \node[dot] at (7.2,2.4) {};
+  \node[anchor=north] at (5.6,2.0) {$R_G$};
+  \node[anchor=north,font=\footnotesize,align=center] at (2.9,2.0) {high resistance\\box};
+  \node[anchor=north,font=\footnotesize] at (5.3,3.3) {shunt box};
+\end{tikzpicture}

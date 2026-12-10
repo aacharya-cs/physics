@@ -771,6 +771,137 @@ torsion balances hang from the finest fibres.
 \ans{\SI{4.5}{s}}
 \end{exbox}
 
+\subsection{In the laboratory: \texorpdfstring{$g$}{g} with a simple pendulum}\label{sec:lab-pendulum}
+
+The pendulum was the first instrument that measured the strength of gravity accurately, and it is still the simplest
+way to do it in a school laboratory: a thread, a bob and a stopwatch give $g$ to about one per cent.
+
+\emph{Aim and principle.} To find $g$ from the period of a simple pendulum. The key result of
+Section~\ref{sec:pendulum}, $T=2\pi\sqrt{\ell/g}$, squared and rearranged, reads
+\[
+\ell=\frac{g}{4\pi^2}\,T^2 .
+\]
+So a graph of $\ell$ against $T^2$ is a straight line whose slope is $g/4\pi^2$. There are two reasons to plot it
+instead of working out $g$ from a single length and period. The first is that a line through several points averages
+their random errors and shows up a bad reading at once. The second matters more. The length that can actually be
+measured, call it $\ell_m$, is not quite the length that sets the period: the thread may bend a few millimetres
+inside the cork rather than at its face, the hook adds a little, and the bob's radius is itself measured. Suppose all
+these make the true length $\ell=\ell_m+\delta$, with $\delta$ the same unknown constant for every reading. Then
+\[
+\ell_m=\frac{g}{4\pi^2}\,T^2-\delta :
+\]
+the line has the \emph{same slope}, and only its intercept on the $\ell$-axis moves, to $-\delta$. The slope is a ratio
+of \emph{differences} of length, and a constant error cancels from every difference. A single-point value
+$g=4\pi^2\ell_m/T^2$ keeps the whole error, a fraction $\delta/\ell_m$ of the result.
+
+\emph{Apparatus} (Figure~\ref{fig:sys-lab-pendulum}). A rigid clamp stand with a split cork; a light, inextensible
+thread about \SI{1.2}{m} long; a small heavy bob (a metal sphere with a hook); a stopwatch reading to \SI{0.01}{s}; a
+metre scale (least count \SI{0.1}{cm}); vernier callipers (least count \SI{0.01}{cm}, Section~\ref{sec:lab-vernier});
+and a vertical reference mark, such as a line on a card, placed just behind or below the bob's rest position.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_lab_pendulum}
+\figcaption{fig:sys-lab-pendulum}{The pendulum experiment. The thread is gripped by a split cork, whose lower face
+fixes the point of suspension; $\ell$ is measured from there to the centre of the bob, which is the length to the
+top of the bob plus the radius $r$ found with vernier callipers. The swing is drawn much wider than it should be:
+in the experiment $\theta_0$ is kept below about $5^\circ$. Timing starts and stops as the bob passes the reference
+mark, where it moves fastest.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Measure the diameter of the bob with the vernier callipers in three or four directions, correct for the zero
+error, and halve the mean to get $r$. (Several directions, because no bob is perfectly round.)
+\item Clamp the thread between the two halves of the cork. The thread must bend at the sharp lower edge of the cork,
+so that the point of suspension is fixed, and the stand must be rigid: a stand that sways with the bob makes a longer,
+slower pendulum.
+\item Measure, with the metre scale, the length from the lower face of the cork to the top of the bob, with the eye
+level with each end to avoid parallax, and add $r$. The result is $\ell$, the length to the bob's centre, because the
+simple pendulum's length is the distance to the centre of mass. (Treating the bob as a sphere instead of a point, a
+physical pendulum of Section~\ref{sec:pendulum}, adds $2r^2/5\ell$ to the equivalent length: \SI{0.009}{cm} for a
+\SI{1}{cm} bob on a \SI{50}{cm} thread, negligible.)
+\item Pull the bob aside by a small amount, about \SI{5}{cm} for a \SI{1}{m} thread (about $3^\circ$), and release it
+without a push. By Figure~\ref{fig:sys-largeamp} this lengthens the period by less than \SI{0.02}{\percent}, while a
+$10^\circ$ swing would lengthen it by \SI{0.2}{\percent}. Check that the bob swings in a plane through the rest position;
+an elliptical (conical) swing has a shorter period.
+\item Let two or three swings pass. Start the watch as the bob passes the reference mark, counting ``zero'', and stop it
+at the twentieth passage in the same direction. Time at the mark, not at a turning point: the bob is fastest there, so
+the instant it passes is sharpest, while at the turning points it lingers (Figure~\ref{fig:shm-timing}). Time twenty
+oscillations, not one: your reaction time, about \SIrange{0.1}{0.2}{s} at the start and again at the stop, is the same
+however many oscillations are timed, so its fractional effect falls in proportion to their number.
+\item Repeat the timing, and take the mean. Repeat the whole for five or six lengths from about \SI{50}{cm} to
+\SI{100}{cm}; a wide range of lengths fixes the slope better.
+\end{enumerate}
+
+\emph{Observations and what is plotted.} Table~\ref{tab:sys-lab-readings} gives one set of readings, with $\ell$ to the
+centre of a bob of diameter \SI{2.12}{cm}. Figure~\ref{fig:sys-lab-graph} plots $\ell$ against $T^2$. The points lie on
+a straight line; its slope is $g/4\pi^2$, and its intercept on the $\ell$-axis is $-\delta$, the length that was missed.
+
+\begin{tablebox}{Sample readings for the pendulum}
+\centering
+\begin{tabular}{@{}rrrr@{}}\toprule
+$\ell$ (\si{cm}) & time for $20$ oscillations (\si{s}) & $T$ (\si{s}) & $T^2$ (\si{s^2})\\\midrule
+$50.0$ & $28.6$ & $1.430$ & $2.045$\\
+$60.0$ & $31.1$ & $1.555$ & $2.418$\\
+$70.0$ & $33.8$ & $1.690$ & $2.856$\\
+$80.0$ & $36.0$ & $1.800$ & $3.240$\\
+$90.0$ & $38.3$ & $1.915$ & $3.667$\\
+$100.0$ & $40.2$ & $2.010$ & $4.040$\\\bottomrule
+\end{tabular}\label{tab:sys-lab-readings}
+\end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_lab_graph}
+\figcaption{fig:sys-lab-graph}{$\ell$ against $T^2$ for the readings of Table~\ref{tab:sys-lab-readings}, with the
+best straight line. Its slope, \SI{49.6}{cm} over \SI{2.00}{s^2}, is $g/4\pi^2$. Extended back, the line meets the
+$\ell$-axis just below the origin, at $-\SI{0.5}{cm}$: every measured length was about \SI{5}{mm} short, and the slope
+is not affected.}
+\end{figure}
+
+\begin{exbox}{Reducing the pendulum readings}\label{ex:sys-lab-pendulum}
+Find $g$ from the readings of Table~\ref{tab:sys-lab-readings}, the length that was missed, and the uncertainty of
+$g$, taking each length to $\pm\SI{0.1}{cm}$ and each time for twenty oscillations to $\pm\SI{0.2}{s}$ (reaction time
+at start and stop).
+
+\stepn{1} \textbf{Slope.} The best straight line (Figure~\ref{fig:sys-lab-graph}) passes through
+$(\SI{2.00}{s^2},\,\SI{49.10}{cm})$ and $(\SI{4.00}{s^2},\,\SI{98.70}{cm})$. Its slope is
+$49.60/2.00=\SI{24.80}{cm/s^2}=\SI{0.2480}{m/s^2}$, so
+\[
+g=4\pi^2\times0.2480=\SI{9.79}{m/s^2}.
+\]
+Points far apart on the line are used, not two neighbouring readings, so that the small scatter of each point is a
+small fraction of the differences.
+
+\stepn{2} \textbf{Intercept.} The line is $\ell=24.80\,T^2-0.50$ (in centimetres), so $\delta=\SI{0.50}{cm}$: the thread
+swings from a point about \SI{5}{mm} inside the cork. Had $g$ been worked out from the \SI{50.0}{cm} reading alone, it
+would have been $4\pi^2(0.500)/2.045=\SI{9.65}{m/s^2}$, about \SI{1.4}{\percent} low; \SI{1}{\percent} of that is the
+missed \SI{0.5}{cm} in \SI{50}{cm}.
+
+\stepn{3} \textbf{Uncertainty.} By the rules of \chref{ch:measurement} (Section~\ref{sec:propagation}), take the slope
+between the two end readings, $g/4\pi^2=(\ell_2-\ell_1)/(T_2^2-T_1^2)$. The length difference, $100.0-50.0=\SI{50.0}{cm}$,
+is uncertain by $0.1+0.1=\SI{0.2}{cm}$, which is \SI{0.4}{\percent}. Each period is uncertain by $0.2/20=\SI{0.01}{s}$, so
+each $T^2$ by $2T\,\Delta T$: $2(2.010)(0.01)=\SI{0.040}{s^2}$ and $2(1.430)(0.01)=\SI{0.029}{s^2}$. The difference
+$4.040-2.045=\SI{1.995}{s^2}$ is uncertain by \SI{0.069}{s^2}, which is \SI{3.5}{\percent}. The fractional
+uncertainties of a quotient add: $0.4+3.5\approx\SI{3.9}{\percent}$ of \SI{9.79}{m/s^2}, so
+\[
+g=\SI{9.8 \pm 0.4}{m/s^2}.
+\]
+This worst-case bound is pessimistic: the six points lie within about \SI{0.5}{cm} of the line, half the \SI{1}{cm}
+that an error of \SI{0.01}{s} in a period of \SI{2}{s} would produce. The timing dominates, and timing fifty oscillations instead of twenty
+would cut it two and a half times.
+\ans{$g=\SI{9.8 \pm 0.4}{m/s^2}$; $\delta=\SI{0.5}{cm}$}
+\end{exbox}
+
+\emph{Sources of error.} The main one is the timing: the reaction time at the start and the stop. It is reduced by
+timing many oscillations, by starting and stopping as the bob passes the reference mark at its fastest, and by
+repeating. Next is the length: the true point of suspension is uncertain by a few millimetres, and the graph of $\ell$
+against $T^2$ removes that error from the slope. A swing that is too wide lengthens the period (keep it below about
+$5^\circ$); a conical swing shortens it; a thread that stretches or a stand that flexes makes the pendulum effectively
+longer. Air drag slowly reduces the amplitude (\chref{ch:damped}) but changes the period only in the second order, far
+below the timing error.
+
 \section{Combinations of Springs}\label{sec:springs}
 
 A car has four springs, a mattress hundreds, and a spring is often cut or joined to another. Two springs acting
@@ -1136,6 +1267,21 @@ $I$ about the pivot.}
 \archans{C}{$I=\tfrac13m\ell^2$, $d=\ell/2$, so $I/(md)=2\ell/3$. Option (A) puts all the mass at the far end;
 (B) puts it at the CM; (D) uses $I_{\text{cm}}=\tfrac1{12}m\ell^2$ instead of the moment about the end.}}
 
+\archq{The \texorpdfstring{$\ell$--$T^2$}{l-T squared} graph of the pendulum experiment}
+{``A student makes a constant mistake in every length (forgets the bob's radius, or measures from the wrong point);
+what happens to the graph and to $g$?''}
+{$\ell_m=(g/4\pi^2)T^2-\delta$: a constant error $\delta$ in every length moves the intercept and leaves the slope, and
+so $g$, unchanged (Section~\ref{sec:lab-pendulum}).}
+{Thinking that the slope, and so $g$, comes out wrong, or that the line must still pass through the origin.}
+{In the simple-pendulum experiment a student measures each length only to the top of the bob, forgetting its radius $r$,
+and plots this length against $T^2$. The graph is a straight line that:}
+{passes through the origin, with slope $g/4\pi^2$}{passes through the origin, with a slope smaller than $g/4\pi^2$}
+{has slope $g/4\pi^2$ and meets the length axis at $-r$}{has slope $4\pi^2/g$ and meets the length axis at
+$+r$\archans{C}{The true length is $\ell_m+r$, so $\ell_m=(g/4\pi^2)T^2-r$: the slope is unchanged and the intercept on
+the length axis is $-r$, and $g$ from the slope is correct. Option (A) ignores the error altogether; (B) supposes that a
+constant error tilts the line, when only a fractional (scale) error would; (D) inverts the slope, which belongs to a
+graph of $T^2$ against $\ell$, and gets the sign of the intercept wrong.}}
+
 \archq{A tunnel through the Earth}
 {``A body is dropped into a tunnel through the Earth (along a diameter or a chord); find the time to emerge or the
 speed at the centre.''}
@@ -1198,6 +1344,10 @@ correct frequency.
 period of small oscillations.
 \item\label{pp:sys-torsion-ring} A disc on a torsion wire oscillates with period \SI{2.0}{s}. A thin ring of the same
 mass and radius is laid on the disc, centred on the wire. Find the new period.
+\item\label{pp:sys-lab-two-lengths} In the pendulum experiment a student measures each length only to the top of the bob,
+forgetting its radius. With a length of \SI{49.0}{cm}, $50$ oscillations take \SI{71.0}{s}; with \SI{99.0}{cm}, they take
+\SI{100.4}{s}. Find $g$ from the two readings without knowing the radius, and estimate the radius. What would each
+reading have given on its own?
 \item\label{pp:sys-series-parallel} Springs of \SI{200}{N/m} and \SI{300}{N/m} are attached to a block. Find
 $k_{\text{eq}}$ in series and in parallel, and say which arrangement oscillates faster.
 \item\label{pp:sys-walls} A \SI{1.0}{kg} block on a frictionless table is attached to a wall on its left by a spring
@@ -1237,6 +1387,11 @@ $T=2\pi\sqrt{0.40/9.8}=\SI{1.27}{s}$.
 \item $d=\SI{0.30}{m}$ from the centre; $I=m\ell^2/12+md^2=m(0.12+0.09)=0.21m$ (in \si{kg.m^2} per kg);
 $T=2\pi\sqrt{0.21/(9.8\times0.30)}=\SI{1.68}{s}$.
 \item The ring adds $MR^2$, twice the disc's $\tfrac12MR^2$, so $I$ triples and $T=2.0\sqrt3=\SI{3.46}{s}$.
+\item $T_1=\SI{1.420}{s}$, $T_2=\SI{2.008}{s}$, so $T_1^2=\SI{2.016}{s^2}$ and $T_2^2=\SI{4.032}{s^2}$. The slope
+$g/4\pi^2=50.0/(4.032-2.016)=\SI{24.8}{cm/s^2}$ gives $g=\SI{9.79}{m/s^2}$; the missing radius cancels from the difference of
+lengths (Section~\ref{sec:lab-pendulum}). The intercept $49.0-24.8\times2.016=\SI{-1.0}{cm}$, so the radius is about
+\SI{1.0}{cm}. On their own the readings give $4\pi^2\ell/T^2=\SI{9.59}{m/s^2}$ and \SI{9.69}{m/s^2}, both low, by the
+fraction $r/\ell$.
 \item Series: $k_{\text{eq}}=200\times300/500=\SI{120}{N/m}$. Parallel: \SI{500}{N/m}. Parallel is stiffer, so it
 oscillates faster (by $\sqrt{500/120}=2.04$).
 \item The springs act in parallel: $k_{\text{eq}}=\SI{400}{N/m}$, $T=2\pi\sqrt{1.0/400}=\SI{0.31}{s}$.

@@ -17,10 +17,10 @@ grep -c "undefined" main.log               # expect 0 undefined references
 grep "Overfull" main.log                   # nothing over ~3pt is acceptable
 ```
 
-Baseline (2026-12-08, six volumes, after the Vol III wave-chapter enrichment): 1296 pages (Foundations and Vol I to p. 252, Vol II pp. 253-388,
-Vol III Oscillations and Waves pp. 389-586, Vol IV pp. 587-914, Vol V Optics pp. 915-1066, Vol VI Modern Physics
-pp. 1067-1296), 0 errors, 0 undefined references, no overfull boxes, 738 figures (all native, all cited in the text),
-about 520,000 words, 2467 labels; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
+Baseline (2026-12-10, six volumes, after adding the missing syllabus experiments): 1330 pages (Foundations and Vol I to p. 260, Vol II pp. 261-406,
+Vol III Oscillations and Waves pp. 407-610, Vol IV pp. 611-946, Vol V Optics pp. 947-1098, Vol VI Modern Physics
+pp. 1099-1330), 0 errors, 0 undefined references, no overfull boxes, 760 figures (all native, all cited in the text),
+about 545,000 words, 2467 labels; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
 empty figures-cache through main.tex is very slow (each figure re-reads the whole book); fill the cache first
 with parallel single-chapter builds (`tools/chapter.sh`), which write the same cache files, then run latexmk. Every source label should appear in
 `main.aux` (a label at the very start of a box can be lost when the box starts at a page foot).
@@ -38,6 +38,7 @@ CI: `.github/workflows/build.yml` builds every push (latexmk with shell-escape, 
 undefined references, attaches `Physics.pdf` as the run's artifact, and on `main` replaces the PDF on the
 "Latest build" release (tag `latest-build`; link `releases/latest/download/Physics.pdf`). Deploying `main` to GitHub
 Pages (https://aacharya-cs.github.io/physics/Physics.pdf, opens in the browser) is on: the repository variable `DEPLOY_PAGES` is `true`. The first run passed (2026-11-16).
+Every Experimental Skills item of JEE Main, NEET and JEE Advanced has an "In the laboratory" subsection (`sec:lab-*`) in the chapter that teaches its theory (vernier and screw gauge in Vol I Ch 1, cited from later labs); uncertainties print as (82 \pm 2) via `\sisetup{uncertainty-mode=separate}`.
 `python3 tools/stylecheck.py [path]` checks the house style (em dashes, spelling, hard-coded numbers,
 duplicate labels); it should report 0 issues. Mark a deliberate exception with `% stylecheck: ok`.
 
@@ -119,7 +120,7 @@ length element `d\vl`; current `I`, current density `\vJ`, drift speed `v_d`, ca
 (permeability is always written `\mu_0\mu_r`, never bare `\mu`); magnetic moment `\vmu` (magnitude `\mu`);
 magnetisation `\vM`, intensity `\vH`, susceptibility `\chi`; Earth's field `B_H, B_V`, declination `D`, dip
 `\delta`; turns `N`; self and mutual inductance `L, M`, coupling coefficient `\kappa`, torsion constant `k` (Ch 8), helix pitch `h`, surface current density `J_s`; Curie constant `\mathcal{C}`, moment of inertia `I_{\text{rot}}`, mass density `\rho_m`, pole strength `q_m`
-(scopebox only); refractive index `n` (Ch 13 only), radiation pressure `P_{\text{rad}}`, Poynting vector `\vc{S}`; in Ch 7 `n` cells in series and `m` rows in parallel
+(scopebox only); galvanometer resistance `R_G`, full-scale current `I_G`, figure of merit `\mathcal{F}` (Ch 8 lab; manuals write `k`), bridge and post-office-box arms `R_1, R_2, R_3`, unknown `X`, wire under test `\ell_{\mathrm w}`, `d` (Ch 7 labs), refractive index `n` (Ch 13 only), radiation pressure `P_{\text{rad}}`, Poynting vector `\vc{S}`; in Ch 7 `n` cells in series and `m` rows in parallel
 (carrier density is not used there), potential gradient `k` (Ch 7); stretch factor `k` (Ch 6); also tension `T` (Ch 1), resistivity `\rho` in Ch 11, spring constant `k`
 (Volume I meaning) where a real spring appears (Ch 5, 12), Planck's `h` (Ch 13). The opening's notation tables are the full
 list; keep them in step with the chapters.

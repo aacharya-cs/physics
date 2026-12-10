@@ -1,0 +1,48 @@
+% semi_lab_identify: testing an unknown component with a multimeter (Vol VI Ch 8, fig:semi-lab-identify)
+% (a) Pictorial: a digital multimeter on its diode-test setting, red lead (drawn cCrim, the
+%     colour of the real lead, not a force) from the V-Ohm socket to one end of the component,
+%     black lead (ink) from COM to the other.  Shown: a silicon diode, anode to red, reading
+%     0.62 V (forward drop at the test current of about 1 mA).
+% (b) What is inside, on the resistance and diode-test settings: an internal source (about
+%     3 V open circuit in diode test) drives a small current I out of the red terminal,
+%     through the component X and back into COM; the display shows the voltage across X
+%     (diode test) or that voltage divided by the known test current (resistance).
+%     So the red lead is the positive one on a digital meter.
+\begin{tikzpicture}
+  % ---------------- (a) pictorial
+  \draw[outline,fill=cMoon,rounded corners=3pt] (0,0) rectangle (2.4,3.8);
+  \draw[outline,fill=white] (0.3,2.85) rectangle (2.1,3.5);
+  \node[font=\small] at (1.2,3.175) {0.62};
+  \draw[outline,fill=white] (1.2,1.85) circle[radius=0.38];
+  \draw[cInk,construction] (1.2,1.85) -- (1.2,2.17);
+  \node[font=\footnotesize,anchor=south,inner sep=1pt] at (1.2,2.27) {diode test};
+  \node[font=\footnotesize,anchor=north,inner sep=1pt] at (1.2,1.43) {$\Omega$ range};
+  \draw[outline,fill=cInk] (0.6,0.45) circle[radius=0.12];
+  \draw[outline,fill=cCrim!60] (1.8,0.45) circle[radius=0.12];
+  \node[font=\footnotesize,anchor=south,inner sep=2pt] at (0.6,0.57) {COM};
+  \node[font=\footnotesize,anchor=south,inner sep=2pt] at (1.8,0.57) {V$\Omega$};
+  % leads and the component
+  \draw[circuit] (3.5,1.6) to[D] (5.3,1.6);
+  \draw[cCrim,construction] (1.8,0.45) .. controls (2.4,-0.6) and (3.0,0.4) .. (3.5,1.6);
+  \draw[cInk,construction] (0.6,0.45) .. controls (1.0,-1.0) and (5.6,-0.8) .. (5.3,1.6);
+  \node[font=\footnotesize,cCrim,anchor=south] at (3.35,1.75) {red};
+  \node[font=\footnotesize,anchor=south] at (5.45,1.75) {black};
+  \node[font=\footnotesize,anchor=south,align=center] at (4.4,2.15) {anode to red:\\conducts};
+  \node[anchor=north] at (2.7,-0.95) {(a)};
+  % ---------------- (b) inside the meter
+  \begin{scope}[xshift=7.2cm,yshift=0.1cm]
+    \draw[thin line,cSteel,dash pattern=on 3pt off 2pt] (-0.5,-0.3) rectangle (3.1,3.6);
+    \node[font=\footnotesize,text=cSteel,anchor=south west,inner sep=1pt] at (-0.5,3.6) {inside the meter};
+    \draw[circuit] (0,0) to[battery1,invert] (0,3.0) to[R] (2.0,3.0) -- (3.1,3.0);
+    \draw[circuit] (2.0,3.0) to[rmeter,t=V] (2.0,0) -- (0,0);
+    \draw[circuit] (2.0,0) -- (3.1,0);
+    \node[dot] at (2.0,3.0) {}; \node[dot] at (2.0,0) {};
+    \draw[circuit] (3.1,3.0) node[ocirc] {} -- (4.3,3.0) to[generic,l=$X$] (4.3,0) -- (3.1,0) node[ocirc] {};
+    \node[font=\footnotesize,anchor=south,cCrim] at (3.35,3.05) {red};
+    \node[font=\footnotesize,anchor=north] at (3.45,-0.05) {COM};
+    \draw[current arrow] (4.3,2.95) -- (4.3,2.5);
+    \node[cPrim,anchor=west] at (4.45,2.6) {$I$};
+    \node[font=\footnotesize,anchor=west,align=left] at (0.3,1.5) {internal\\source};
+    \node[anchor=north] at (1.9,-0.95) {(b)};
+  \end{scope}
+\end{tikzpicture}

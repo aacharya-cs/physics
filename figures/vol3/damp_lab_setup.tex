@@ -1,0 +1,44 @@
+% damp_lab_setup: reading the amplitude of a swinging pendulum (Vol III Ch 3, fig:damp-lab-setup)
+% Thread l = 4.2 cm drawn (1.00 m in the experiment), turned through 12 deg to its turning
+% point (exaggerated).  A horizontal scale, its zero below the rest position, sits just under
+% the bob's path; the amplitude A is the horizontal distance of a turning point from the
+% rest position, which for small angles equals the arc length l*theta0 to within 1 part in
+% 1000 at 5 deg (sin 5 deg / 5 deg in rad = 0.9987).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\l{4.2}\def\rb{0.25}\def\th{12}
+  \coordinate (P) at (0,0);
+  \pgfmathsetmacro{\bx}{\l*sin(\th)}\pgfmathsetmacro{\by}{-\l*cos(\th)}
+  % rigid support
+  \path[ground,draw=none] (-1.2,0) rectangle (1.2,0.16);
+  \draw[outline] (-1.2,0) -- (1.2,0);
+  \draw[guide] (P) -- (0,-4.75);
+  \draw[orbitpath] ({-\l*sin(\th)},{-\l*cos(\th)}) arc[start angle={-90-\th},end angle={-90+\th},radius=\l];
+  % ghost bob at rest
+  \begin{scope}[ghost]
+    \draw[cInk,thin line] (P) -- (0,{-\l+\rb});
+    \shade[ball color=cBlock] (0,-\l) circle[radius=\rb];
+  \end{scope}
+  % bob at its turning point
+  \draw[cInk,thin line] (P) -- ({(\l-\rb)*sin(\th)},{-(\l-\rb)*cos(\th)});
+  \shade[ball color=cBlock] (\bx,\by) circle[radius=\rb];
+  \draw[cSteel,thin line] (\bx,\by) circle[radius=\rb];
+  \draw[angle arc] (0,-1.3) arc[start angle=-90,end angle={-90+\th},radius=1.3];
+  \node[anchor=north west,inner sep=1pt] at ({1.32*sin(\th)},{-1.32*cos(\th)}) {$\theta_0$};
+  % horizontal scale under the path
+  \def\sy{-4.75}
+  \fill[cAmber!30] (-2.2,\sy) rectangle (2.2,{\sy-0.32});
+  \draw[outline] (-2.2,\sy) rectangle (2.2,{\sy-0.32});
+  \foreach \i in {-20,...,20} {
+    \pgfmathsetmacro{\tl}{ifthenelse(mod(abs(\i),5)==0,0.16,0.08)}
+    \draw[hair line,cInk] ({0.1*\i},\sy) -- ({0.1*\i},{\sy-\tl});
+  }
+  \node[anchor=north,font=\footnotesize,inner sep=1pt] at (0,{\sy-0.32}) {0};
+  % amplitude A
+  \draw[dimtick] (\bx,{\by-\rb}) -- (\bx,{\sy+0.02});
+  \draw[dim] (0,{\sy+0.22}) -- node[anchor=south,text=cSteel,inner sep=2pt,pos=0.4] {$A$} (\bx,{\sy+0.22});
+  % labels
+  \draw[leader] (-1.4,{\sy-0.16}) -- (-2.5,{\sy-0.55}) node[anchor=east,font=\footnotesize] {horizontal scale};
+  \draw[leader] ({\bx+0.2},{\by+0.15}) -- (1.6,-3.2) node[anchor=south west,font=\footnotesize,align=left,inner sep=1pt]
+    {bob at a turning point:\\read its centre on the scale,\\eye directly above it};
+  \node[anchor=east,font=\footnotesize] at (-0.1,-2.4) {$\ell=\SI{1.00}{m}$};
+\end{tikzpicture}

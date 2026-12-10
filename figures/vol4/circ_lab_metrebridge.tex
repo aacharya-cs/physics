@@ -1,0 +1,55 @@
+% circ_lab_metrebridge: the metre bridge as it sits on the bench, set up to find the
+% resistivity of a wire (Vol IV Ch 7, fig:circ-lab-metrebridge).
+% Plan view (schematic).  Thick copper strips (cAmber fill) with two gaps: the
+% resistance box R (one plug drawn removed) in the left gap, the wire under test S,
+% loosely coiled, in the right gap.  The uniform manganin/constantan bridge wire AC,
+% 100 cm, runs over a metre scale; the galvanometer joins the middle terminal B to
+% the jockey J.  Cell and key across A and C.  Drawn with the jockey near the
+% balance found in the text (about 51 cm with R = 4 ohm, S = 3.82 ohm).
+% Scale: 1 drawing cm per 10 cm of wire.
+\begin{tikzpicture}
+  % board
+  \fill[cSlope] (-0.8,-0.75) rectangle (10.8,3.55);
+  \draw[hair line,cSteel] (-0.8,-0.75) rectangle (10.8,3.55);
+  % copper strips
+  \tikzset{strip/.style={fill=cAmber!55,draw=cInk,hair line}}
+  \draw[strip] (-0.45,-0.12) rectangle (-0.15,2.35);
+  \draw[strip] (-0.45,2.05) rectangle (2.0,2.35);
+  \draw[strip] (3.8,2.05) rectangle (6.2,2.35);
+  \draw[strip] (8.0,2.05) rectangle (10.45,2.35);
+  \draw[strip] (10.15,-0.12) rectangle (10.45,2.35);
+  % terminals
+  \foreach \x/\y in {-0.3/0.0, 1.8/2.2, 4.0/2.2, 5.0/2.2, 6.0/2.2, 8.2/2.2, 10.3/0.0}
+     \draw[fill=cMoon,draw=cInk,hair line] (\x,\y) circle[radius=0.07];
+  % bridge wire and scale
+  \draw[curve,cSteel] (-0.3,0) -- (10.3,0);
+  \fill[cMoon] (0,-0.62) rectangle (10,-0.14);
+  \foreach \k in {0,...,100} {
+     \pgfmathsetmacro{\h}{ifthenelse(mod(\k,10)==0,0.22,ifthenelse(mod(\k,5)==0,0.15,0.08))}
+     \draw[hair line,cInk] (0.1*\k,-0.14) -- (0.1*\k,-0.14-\h);}
+  \foreach \k/\t in {0/0,5/50,10/100} \node[anchor=north,font=\footnotesize,inner sep=1pt] at (\k,-0.36) {\t};
+  \node[anchor=east] at (-0.45,0.0) {A}; \node[anchor=west] at (10.45,0.0) {C};
+  \node[anchor=south,inner sep=2pt] at (5.0,2.35) {B};
+  % resistance box in the left gap
+  \draw[hair line,cInk] (1.8,2.2) -- (1.8,2.75); \draw[hair line,cInk] (4.0,2.2) -- (4.0,2.75);
+  \draw[fill=cMoon,draw=cInk,thin line] (1.55,2.75) rectangle (4.25,3.35);
+  \foreach \i in {0,...,5} {
+     \pgfmathsetmacro{\xx}{1.85+0.42*\i}
+     \ifnum\i=2 \draw[cInk,hair line] (\xx,3.05) circle[radius=0.08];
+     \else \fill[cInk] (\xx,3.05) circle[radius=0.08]; \fi}
+  \node[anchor=east,font=\footnotesize,align=right] at (1.45,3.05) {resistance\\box $R$};
+  % wire under test in the right gap, loosely coiled
+  \draw[thin line,cSteel] (6.0,2.2) .. controls (6.2,3.3) and (6.7,3.3) .. (6.8,2.75)
+       .. controls (6.9,2.3) and (7.3,2.3) .. (7.4,2.75)
+       .. controls (7.5,3.3) and (8.0,3.3) .. (8.2,2.2);
+  \node[anchor=south,font=\footnotesize,align=center,text=cSteel] at (7.1,3.12) {wire under test $S$};
+  % galvanometer and jockey (balance near 51 cm)
+  \draw[circuit] (5.0,2.2) to[rmeter,t=G] (5.0,0.95) -- (5.1,0.3);
+  \fill[cInk] (5.1,0.04) -- (4.98,0.26) -- (5.22,0.26) -- cycle;
+  \node[anchor=east,font=\footnotesize] at (4.95,0.42) {jockey J};
+  \node[anchor=west,font=\footnotesize] at (0.2,1.0) {copper strip};
+  \draw[leader] (0.2,1.0) -- (-0.15,1.0);
+  \node[anchor=south west,font=\footnotesize,inner sep=1pt] at (6.3,0.05) {bridge wire over a metre scale};
+  % cell and key
+  \draw[circuit] (-0.3,0) -- (-0.3,-1.6) to[battery1] (3.2,-1.6) to[nos,l_=K] (6.2,-1.6) -- (10.3,-1.6) -- (10.3,0);
+\end{tikzpicture}

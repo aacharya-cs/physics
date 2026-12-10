@@ -1025,6 +1025,137 @@ the current; the force $\vF$ on them pushes them to the front face, which become
 face positive. A voltmeter across the width reads $V_H=IB/(nqt)$, whose sign reveals the sign of the carriers.}
 \end{figure}
 
+\subsection{In the laboratory: resistance and figure of merit of a galvanometer}\label{sec:lab-galvanometer}
+
+The method for converting a galvanometer (above) needs two numbers, its resistance $R_G$ and its full-scale current
+$I_G$, and the dial of a laboratory galvanometer gives neither. This experiment measures both with a cell and two
+resistance boxes. It is in the practical syllabus of JEE Main and NEET.
+
+\emph{Aim and principle.} The aim is to find $R_G$ by the \emph{half-deflection method}, and then the galvanometer's
+figure of merit.
+
+\begin{defbox}{Figure of merit}
+The \emph{figure of merit} of a galvanometer is the current that deflects it by one division of its scale:
+\[
+\mathcal{F}=\frac{I}{\phi},
+\]
+with the deflection $\phi$ counted in scale divisions (unit: \si{A} per division). It is the reciprocal of the
+current sensitivity of the keybox above, with divisions in place of radians, so a \emph{small} figure of merit
+means a \emph{sensitive} galvanometer. A scale of $N$ divisions on each side of zero reads full scale at
+$I_G=N\mathcal{F}$. (Laboratory manuals write the figure of merit as $k$; in this chapter $k$ is the torsion
+constant.)
+\end{defbox}
+
+The circuit is that of Figure~\ref{fig:mf-lab-halfdeflection}. A cell of emf $\emf$ drives a current through a
+high resistance $R$ and the galvanometer in series. Closing a second key connects a shunt $S$ across the
+galvanometer, which takes part of the current away from the coil. The idea is to find the shunt that takes exactly
+half.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_lab_halfdeflection}
+\figcaption{fig:mf-lab-halfdeflection}{The half-deflection method. With K$_2$ open, the high resistance $R$ is set for a
+large deflection $\phi$. With K$_2$ closed and $R$ unchanged, the shunt $S$ is adjusted until the deflection is
+$\phi/2$. Then $R_G=RS/(R-S)$, which is close to $S$ because $R$ is much larger than $R_G$.}
+\end{figure}
+
+\begin{derivbox}{The half-deflection formula}
+Take the cell's internal resistance $r$ as included in $R$ (it is a fraction of an ohm against several thousand).
+With K$_2$ open, the coil carries the whole current,
+\[
+I_1=\frac{\emf}{R+R_G},\qquad \phi=\frac{I_1}{\mathcal{F}}.
+\]
+With K$_2$ closed, the coil and the shunt in parallel have resistance $R_GS/(R_G+S)$, so the cell delivers
+$I=\emf\big/\bigl(R+R_GS/(R_G+S)\bigr)$. The coil and shunt share the same potential difference, so the coil's
+share is the fraction $S/(R_G+S)$:
+\[
+I_2=\frac{S}{R_G+S}\cdot\frac{\emf(R_G+S)}{R(R_G+S)+R_GS}=\frac{\emf S}{R(R_G+S)+R_GS}.
+\]
+The deflection is halved when $I_2=\tfrac12I_1$:
+\[
+2S(R+R_G)=R(R_G+S)+R_GS\quad\Longrightarrow\quad RS=R_G(R-S)\quad\Longrightarrow\quad
+R_G=\frac{RS}{R-S}.
+\]
+Neither $\emf$ nor $\mathcal{F}$ appears: the method needs only the two box readings.
+\end{derivbox}
+
+\emph{When is $R_G\approx S$?} Writing the result as $R_G=S/(1-S/R)\approx S(1+S/R)$ shows that taking $R_G=S$ makes an
+error of about $S/R$, a fraction. The physical reason: connecting the shunt lowers the circuit's resistance and so
+raises the total current a little; for the coil's share to fall to half of $I_1$, the shunt must carry a little more
+than half, so $S$ comes out a little smaller than $R_G$. If $R$ is so large that the total current hardly changes
+($R\gg R_G$), the shunt takes half the current exactly when $S=R_G$. With $R\approx\SI{3}{k\ohm}$ and $S\approx\SI{80}{\ohm}$
+the approximation is $3\%$ low, more than the other errors of the experiment, so the exact formula is used; the
+approximation is safe only when $R$ is a few hundred times $S$.
+
+\emph{Figure of merit.} Once $R_G$ is known, the reading with K$_2$ open gives
+\[
+\mathcal{F}=\frac{I_1}{\phi}=\frac{\emf}{(R+R_G)\,\phi}.
+\]
+
+\emph{Apparatus.} A moving-coil galvanometer with a centre-zero scale (30 divisions each side), a lead accumulator
+(emf about \SI{2}{V}, steady, with an internal resistance of a fraction of an ohm), a high resistance box
+(up to \SI{10}{k\ohm}), a low resistance box (up to \SI{200}{\ohm}) for the shunt, two keys, a digital voltmeter for the
+emf, and connecting wires.
+
+\emph{Procedure} (Figure~\ref{fig:mf-lab-halfdeflection}).
+\begin{enumerate}[nosep]
+\item Before closing any key, take out plugs for about \SI{10}{k\ohm} in $R$. The full-scale current of a
+      laboratory galvanometer is about a milliampere, and a \SI{2}{V} cell joined to it through a small resistance
+      would drive far more and could bend the pointer or burn the suspension.
+\item With K$_2$ open, close K$_1$ and reduce $R$ until the deflection is large, about two-thirds of full scale, and
+      an even number of divisions. A large deflection makes a misreading of half a division a small fraction of
+      it; an even number makes $\phi/2$ a whole division. Note $R$ and $\phi$.
+\item Close K$_2$ and, without touching $R$, adjust $S$ until the deflection is exactly $\phi/2$. Note $S$.
+\item Repeat for four more values of $R$, each giving a different even deflection.
+\item Measure the emf of the accumulator with the digital voltmeter. Read every deflection with the eye directly
+      in front of the pointer (or with the pointer covering its image in the mirror strip), to avoid parallax.
+\end{enumerate}
+
+\emph{Observations.} With $\emf=\SI{2.00}{V}$:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$R$ (\si{\ohm}) & $\phi$ (div) & $\phi/2$ (div) & $S$ (\si{\ohm}) & $R_G=RS/(R-S)$ (\si{\ohm}) & $\mathcal{F}$ (\SI{e-5}{A/div})\\\midrule
+2400 & 28 & 14 & 81 & 83.8 & 2.88\\
+2600 & 26 & 13 & 78 & 80.4 & 2.87\\
+2800 & 24 & 12 & 80 & 82.4 & 2.89\\
+3000 & 22 & 11 & 82 & 84.3 & 2.95\\
+3300 & 20 & 10 & 78 & 79.9 & 2.96\\\bottomrule
+\end{tabular}
+\end{center}
+The last column uses $R_G=\SI{82}{\ohm}$, the mean of the column before it. The syllabus asks for no graph: each row
+is a complete measurement, and the agreement between rows is the check.
+
+\begin{exbox}{Reducing the galvanometer readings}\label{ex:mf-lab-galvo}
+From the table, find $R_G$, the figure of merit and the full-scale current (30 divisions), with their uncertainties.
+
+\stepn{1} \textbf{Resistance.} The five values of $R_G$ have mean \SI{82.2}{\ohm}. Their departures from the mean are
+$+1.6$, $-1.8$, $+0.2$, $+2.1$ and $-2.3$\,\si{\ohm}, whose magnitudes average to \SI{1.6}{\ohm}, the mean absolute error
+of \chref{ch:measurement}. So
+$R_G=\SI{82 \pm 2}{\ohm}$. Taking $R_G=S$ instead would give the mean of $S$, \SI{79.8}{\ohm}, which is $3\%$ low, as
+predicted.
+
+\stepn{2} \textbf{Figure of merit.} The five values have mean \SI{2.91e-5}{A/div} and mean absolute error
+\SI{0.04e-5}{A/div}, which is $1.2\%$. The emf, $\emf=\SI{2.00 \pm 0.01}{V}$, adds $0.5\%$, since $\mathcal{F}$ is
+proportional to it; the uncertainty in $R_G$ adds only $2/2900$, under $0.1\%$, because $R_G$ is a small part of
+$R+R_G$. Relative errors add for a product or quotient (Section~\ref{sec:propagation}), so $\Delta\mathcal{F}/\mathcal{F}\approx1.7\%$ and
+$\mathcal{F}=\SI{2.91 \pm 0.05e-5}{A/div}$.
+
+\stepn{3} \textbf{Full scale.} $I_G=30\mathcal{F}=\SI{0.87}{mA}$, with the same $1.7\%$: \SI{0.87 \pm 0.02}{mA}. To make this
+galvanometer a \SI{3}{V} voltmeter would need $R_{\text{ser}}=3/\num{0.87e-3}-82=\SI{3.4}{k\ohm}$ in series.
+\ans{$R_G=\SI{82 \pm 2}{\ohm}$; $\mathcal{F}=\SI{2.91 \pm 0.05e-5}{A/div}$; $I_G=\SI{0.87}{mA}$}
+\end{exbox}
+
+\emph{Sources of error.} The main one is judging the half deflection. Near $S=R_G$, a change of \SI{1}{\ohm} in $S$
+moves the pointer by less than a tenth of a division (for $\phi=24$), so $S$ is uncertain by a few ohms; this is why
+the values of $R_G$ scatter by about $2\%$ and why several values of $R$ are used and averaged. A large $\phi$ reduces
+the error. Second, the emf must stay steady between the two readings of a row; a drift between them spoils $R_G$, which
+assumes the same $\emf$ in both, and any error in $\emf$ goes straight into $\mathcal{F}$ (hence an accumulator, not a dry
+cell). Neglecting the internal resistance $r$ against $R$ is harmless here: even a dry cell's \SI{1}{\ohm} is $0.03\%$
+of \SI{3}{k\ohm}. Finally, parallax in reading the pointer, and the tolerance of the resistance boxes (usually
+$0.1$ to $0.5\%$).
+
 \section{Summary}\label{sec:summary-magforce}
 
 A moving charge in a magnetic field feels a force perpendicular to its velocity; every result in this
@@ -1048,13 +1179,15 @@ chapter follows from that one fact and from Newton's laws.
       $\B$; work $2\mu B$ to reverse it. A loop is a magnetic dipole.
 \item Galvanometer: radial field gives $\phi=(NAB/k)I$. Ammeter: shunt $S=I_GR_G/(I-I_G)$. Voltmeter: series
       $R_{\text{ser}}=V/I_G-R_G$.
+\item Half-deflection method: $R_G=RS/(R-S)$, close to $S$ only when $R\gg S$; figure of merit $\mathcal{F}=I/\phi=\emf/[(R+R_G)\phi]$,
+      full-scale current $I_G=N\mathcal{F}$.
 \end{itemize}
 \chref{ch:magsources} now asks where $\B$ comes from, and finds that currents produce it.
 
 
 \section{Problem Types}\label{sec:types-magforce}
 
-The ten types below cover what examinations ask about the magnetic force. In each, first fix the
+The eleven types below cover what examinations ask about the magnetic force. In each, first fix the
 directions (draw $\vv$, $\B$ and the force with the right-hand rule, and flip for negative charges), then use
 the one relation that the question is built on.
 
@@ -1161,6 +1294,16 @@ voltmeter of range \SI{10}{V}, one should connect:}
 =\SI{9900}{\ohm}$, in series. Option (A) forgets to subtract $R_G$; (C) adds it; (B) is a shunt, which would make an
 ammeter.}}
 
+\archq{Half-deflection method}
+{``A galvanometer's deflection is halved by a shunt $S$ with a series resistance $R$; find $R_G$.''}
+{$R_G=RS/(R-S)$, exact for an unchanged $R$; it reduces to $R_G\approx S$ only when $R$ is hundreds of times $S$.}
+{Writing $R_G=S$ when $R$ is not large, or using the parallel combination $RS/(R+S)$.}
+{In the half-deflection method the series resistance is \SI{600}{\ohm}, and a shunt of \SI{60}{\ohm} halves the deflection.
+The galvanometer's resistance is:}
+{\SI{60}{\ohm}}{\SI{67}{\ohm}}{\SI{55}{\ohm}}{\SI{120}{\ohm}\archans{B}{$R_G=RS/(R-S)=600\times60/540=\SI{66.7}{\ohm}$. (A) is the
+approximation $R_G\approx S$, $10\%$ low here because $R$ is only ten times $S$; (C) is $RS/(R+S)$, the parallel combination;
+(D) is $2S$, as if the shunt had to carry twice the coil's current.}}
+
 \section{Practice Problems}\label{sec:practice-magforce}
 
 The problems follow the order of the chapter and grow harder towards the end. Use $e=\SI{1.6e-19}{C}$,
@@ -1207,6 +1350,9 @@ $m_e=\SI{9.1e-31}{kg}$, $m_p=\SI{1.67e-27}{kg}$, $\SI{1}{u}=\SI{1.66e-27}{kg}$ a
 \item\label{pp:mf-sens} A galvanometer coil has 50 turns of area \SI{4.0}{cm^2} in a radial field of
       \SI{0.25}{\tesla}; its suspension has $k=\SI{1.0e-7}{N.m/rad}$. Find the current sensitivity in degrees per
       microampere.
+\item\label{pp:mf-halfdefl} In the half-deflection method a \SI{2.0}{V} accumulator and $R=\SI{5.0}{k\ohm}$ give a deflection
+      of 16 divisions; a shunt of \SI{98}{\ohm} halves it. Find $R_G$, the error of the approximation $R_G\approx S$, the
+      figure of merit, and the full-scale current of the 30-division scale.
 \end{enumerate}
 
 \subsection*{Answers}
@@ -1241,6 +1387,8 @@ $m_e=\SI{9.1e-31}{kg}$, $m_p=\SI{1.67e-27}{kg}$, $\SI{1}{u}=\SI{1.66e-27}{kg}$ a
       =\SI{9950}{\ohm}$.
 \item $NAB/k=(50)(\num{4.0e-4})(0.25)/(\num{1.0e-7})=\SI{5.0e4}{rad/A}=\SI{0.050}{rad/\micro A}$, about
       $2.9^\circ$ per microampere.
+\item $R_G=5000\times98/4902=\SI{100}{\ohm}$; taking $R_G=S=\SI{98}{\ohm}$ is $2\%$ low ($S/R=2\%$).
+      $\mathcal{F}=\emf/[(R+R_G)\phi]=2.0/(5100\times16)=\SI{2.5e-5}{A/div}$; $I_G=30\mathcal{F}=\SI{0.74}{mA}$.
 \end{enumerate}
 }
 

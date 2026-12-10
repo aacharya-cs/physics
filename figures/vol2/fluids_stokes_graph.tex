@@ -1,0 +1,25 @@
+% fluids_stokes_graph: terminal velocity against r^2 (Vol II Ch 2, fig:fluids-stokes-graph).
+% Readings of Table tab:fluids-stokes: steel balls (7800 kg/m^3) in glycerine (1260 kg/m^3),
+% jar radius R = 3.50 cm, marks AC = 20.0 cm apart.  Open circles: measured speeds AC/t.
+% Filled: corrected for the wall, v_t = v (1 + 2.4 r/R).  Least-squares line through the
+% origin for the corrected points: slope 0.980 (cm/s)/mm^2 = 9.80e3 /(m s), so
+% eta = 2 (rho_s - rho) g / (9 slope) = 1.45 Pa s.  The uncorrected points would give 1.59 Pa s.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=8.4cm, height=5.8cm,
+    xmin=0, xmax=2.6, ymin=0, ymax=2.65,
+    xlabel={$r^2$ (\si{mm^2})}, ylabel={speed (\si{cm/s})},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-14pt},
+    xtick={0,0.5,...,2.5}, xticklabels={0,0.5,1.0,1.5,2.0,2.5},
+    ytick={0,0.5,...,2.5}, yticklabels={0,0.5,1.0,1.5,2.0,2.5}]
+  \addplot[cPrim,domain=0:2.45,samples=2] {0.980*x};
+  % measured speeds (open) and wall-corrected terminal speeds (filled)
+  \addplot[only marks,mark=o,mark size=1.8pt,cSteel,thin line] coordinates {
+    (0.25,0.238) (0.5625,0.524) (1.0,0.922) (1.5625,1.408) (2.25,2.000)};
+  \addplot[only marks,mark=*,mark size=1.6pt,cInk] coordinates {
+    (0.25,0.246) (0.5625,0.550) (1.0,0.985) (1.5625,1.529) (2.25,2.206)};
+  \node[cPrim,anchor=south east] at (axis cs:1.55,1.75) {slope \SI{0.980}{(cm/s)/mm^2}};
+  \node[cInk,anchor=west,align=left,font=\footnotesize] at (axis cs:1.62,1.15) {filled: corrected $v_t$\\open: measured, $\text{AC}/t$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% sys_lab_graph: l against T^2 for the pendulum experiment (Vol III Ch 2, fig:sys-lab-graph)
+% Sample readings (Example ex:sys-lab-pendulum): l = 50.0 ... 100.0 cm (to the bob's centre),
+% times for 20 oscillations 28.6, 31.1, 33.8, 36.0, 38.3, 40.2 s, so T^2 = 2.0449, 2.4180,
+% 2.8561, 3.2400, 3.6672, 4.0401 s^2.  Least-squares line (python3): l = 24.80 T^2 - 0.50 cm,
+% so g = 4 pi^2 (0.2480 m/s^2) = 9.79 m/s^2; the intercept -0.50 cm is the offset in l.
+% Slope triangle between T^2 = 2.00 s^2 (l = 49.10 cm) and 4.00 s^2 (l = 98.70 cm).
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=9.0cm, height=6.4cm, xmin=0, xmax=4.6, ymin=0, ymax=118,
+      xtick={0,1,2,3,4}, ytick={0,20,40,60,80,100},
+      xlabel={$T^2$ (\si{s^2})}, ylabel={$\ell$ (\si{cm})},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-12pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cPrim,domain=0.02:4.4,samples=2] {24.80*x-0.50};
+    \draw[guide] (axis cs:2.0,49.10) -- (axis cs:4.0,49.10) -- (axis cs:4.0,98.70);
+    \node[anchor=north,text=cSteel,font=\footnotesize,inner sep=2pt] at (axis cs:3.0,49.10) {$\Delta(T^2)=\SI{2.00}{s^2}$};
+    \node[anchor=west,text=cSteel,font=\footnotesize] at (axis cs:4.02,74) {$\Delta\ell=\SI{49.6}{cm}$};
+    \addplot[only marks,mark=*,mark size=1.5pt,cInk] coordinates
+      {(2.0449,50.0) (2.4180,60.0) (2.8561,70.0) (3.2400,80.0) (3.6672,90.0) (4.0401,100.0)};
+    \node[anchor=west,align=left,font=\footnotesize] at (axis cs:0.25,92) {slope $=g/4\pi^2$\\$=\SI{24.8}{cm/s^2}$};
+    \draw[leader] (axis cs:0.06,-0.5) -- (axis cs:1.55,10);
+    \node[anchor=south west,align=left,font=\footnotesize,inner sep=1pt] at (axis cs:1.6,6)
+      {line meets the $\ell$-axis at\\$-\SI{0.5}{cm}$: the offset in $\ell$};
+  \end{axis}
+\end{tikzpicture}

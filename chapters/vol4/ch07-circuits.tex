@@ -489,6 +489,195 @@ resistance is proportional to length. The jockey is pressed briefly at trial poi
 is passed only while readings are being taken: the current heats the wire and changes its resistance.
 \end{trapbox}
 
+\subsection{In the laboratory: resistivity of a wire with a metre bridge}\label{sec:lab-metre-bridge}
+
+Resistivity is a property of a material, not of a particular wire (\chref{ch:current}), so it can be found from any
+sample whose shape is known. This experiment, in the practical syllabus as ``the resistivity of the material of a given
+wire using a metre bridge'', finds it from the resistance, length and diameter of a wire.
+
+\emph{Aim and principle.} The resistance $S$ of the wire is measured with the metre bridge, by the keybox above. A wire
+of length $\ell_{\mathrm w}$ and diameter $d$ has cross-section $A=\pi d^2/4$, so $R=\rho\ell/A$ of
+Section~\ref{sec:ohm}, applied to it, gives
+\[
+\rho=\frac{\pi d^2S}{4\ell_{\mathrm w}}.
+\]
+(The wire's length is written $\ell_{\mathrm w}$ here, to keep $\ell$ for the balancing length.) A null method is used
+because the wire's resistance is only a few ohms, where the meters' own resistances matter most
+(Section~\ref{sec:meters}), and because at balance the galvanometer's calibration does not enter.
+
+\emph{Apparatus.} A metre bridge (Figure~\ref{fig:circ-lab-metrebridge}; its circuit is Figure~\ref{fig:circ-metrebridge}),
+a resistance box of a few ohms per plug, about a metre of the wire under test (manganin here), a galvanometer, a
+jockey, a cell and a key, a screw gauge, a metre scale, sandpaper and connecting wires.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_lab_metrebridge}
+\figcaption{fig:circ-lab-metrebridge}{The metre bridge on the bench (plan view, schematic). The resistance box sits in the
+left gap (a plug removed puts its coil in the circuit), the wire under test, loosely coiled, in the right gap. The
+galvanometer joins the middle terminal B to the jockey J, which is tapped on the bridge wire until the galvanometer
+reads zero. Drawn with the jockey near the balance point of the sample readings, about \SI{51}{cm}.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Scrape the insulating coat off the ends of the wire with sandpaper and clamp them tightly in the terminals of
+      the right gap; put the resistance box in the left gap. Varnish, oxide or a loose screw would add an unknown
+      contact resistance in series with $S$.
+\item Measure $\ell_{\mathrm w}$, the length between the terminals, with the metre scale, the wire straight but not
+      stretched: stretching makes it longer and thinner and changes its resistance (Example~\ref{ex:cur-stretch}).
+\item Join the cell and key across A and C, and the galvanometer between B and the jockey. Take out a plug for a
+      value of $R$ close to the expected $S$.
+\item Close the key and touch the jockey near each end of the wire in turn. The deflections must be in opposite
+      directions; if not, a connection is wrong or loose, and no balance point exists.
+\item Tap the jockey along the wire (never slide it) to find the balance point, and note $\ell$ from the A end. Adjust
+      $R$ so that $\ell$ lies between about \SI{40}{cm} and \SI{60}{cm}, where a reading error matters least (remark
+      above).
+\item Interchange $R$ and the wire and find the new balance point $\ell'$, still measured from A. Now the wire is on the
+      A side, so $S/R=\ell'/(100-\ell')$. Averaging the two values of $S$ largely cancels the end corrections.
+\item Repeat for two more values of $R$. Open the key between readings, so that the current does not warm the wires.
+\item Measure $d$ with the screw gauge (\chref{ch:measurement}, Section~\ref{sec:lab-screw-gauge}), after finding its
+      zero error, at several places along the wire and in two perpendicular directions at each. Since $d$ enters
+      squared, it needs the most care.
+\end{enumerate}
+
+\emph{Observations.} The wire's length is $\ell_{\mathrm w}=\SI{100.0}{cm}$. The bridge readings, and $S$ from each:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$R$ (\si{\ohm}) & $\ell$ (cm) & $\ell'$ (cm) & $S=R\dfrac{100-\ell}{\ell}$ (\si{\ohm}) & $S=R\dfrac{\ell'}{100-\ell'}$ (\si{\ohm})
+ & mean $S$ (\si{\ohm})\\\midrule
+3 & 43.9 & 55.9 & 3.834 & 3.803 & 3.818\\
+4 & 51.1 & 48.7 & 3.828 & 3.797 & 3.813\\
+5 & 56.6 & 43.2 & 3.834 & 3.803 & 3.818\\\bottomrule
+\end{tabular}
+\end{center}
+The screw gauge (least count \SI{0.001}{cm}, zero error $+\SI{0.001}{cm}$) reads $0.041$, $0.042$, $0.041$, $0.040$, $0.041$
+and \SI{0.041}{cm}; corrected by subtracting the zero error, their mean is $d=\SI{0.0400}{cm}$. The two columns of $S$
+differ by about $0.8\%$, always the same way: that is the end correction, which the interchange exposes and the mean
+removes. The syllabus asks for no graph; the constancy of $S$ as $R$ changes is the check.
+
+\begin{exbox}{The resistivity of manganin}\label{ex:circ-lab-resistivity}
+Reduce the readings above to $\rho$ and estimate its uncertainty.
+
+\stepn{1} \textbf{Resistance.} The mean of the last column is $S=\SI{3.816}{\ohm}$. Its uncertainty comes from locating the
+balance point to \SI{0.1}{cm}: by the remark above, $\Delta S/S=100\,\Delta\ell/[\ell(100-\ell)]=10/(51.1\times48.9)=0.4\%$
+(the scatter of the three rows is smaller).
+
+\stepn{2} \textbf{Resistivity.} $A=\pi(\SI{4.00e-4}{m})^2/4=\SI{1.257e-7}{m^2}$, so
+$\rho=SA/\ell_{\mathrm w}=3.816\times\num{1.257e-7}/1.000=\SI{4.80e-7}{\ohm.m}$.
+
+\stepn{3} \textbf{Uncertainty.} By the rules of \chref{ch:measurement} (Section~\ref{sec:propagation}), the relative errors
+add, and that of $d$ is doubled because $d$ is squared. The diameter is known to one least count,
+$\Delta d/d=0.001/0.0400=2.5\%$ (larger than the readings' scatter), which contributes $5.0\%$; the length adds
+$0.1/100.0=0.1\%$, and $S$ adds $0.4\%$. In all $\Delta\rho/\rho=5.5\%$, and
+$\rho=\SI{4.8 \pm 0.3e-7}{\ohm.m}$, in agreement with the value for manganin in Table~\ref{tab:cur-resistivity}. Nearly
+all the uncertainty is in the diameter: a bridge reading ten times better would change almost nothing.
+\ans{$\rho=\SI{4.8 \pm 0.3e-7}{\ohm.m}$}
+\end{exbox}
+
+\emph{Sources of error.} The diameter is the main one, for the reason the example shows: a wire less than half a
+millimetre thick is only $40$ least counts of a screw gauge, and the error is doubled. Many readings at different places
+and in perpendicular directions average out the wire's lack of roundness and uniformity. Next come the end corrections
+and the non-uniformity of the bridge wire, reduced by interchanging $R$ and $S$ and by keeping the balance near the
+middle; then contact resistances at the terminals, reduced by clean, tight joints; and heating of both wires by the
+current, reduced by closing the key only while the jockey is tapped. Manganin's tiny temperature coefficient
+(Table~\ref{tab:cur-resistivity}) makes this last error small for the wire under test.
+
+\subsection{In the laboratory: the post office box}\label{sec:lab-post-office-box}
+
+The \emph{post office box} is a Wheatstone bridge packed into a wooden box of resistance coils, made in the
+nineteenth century for locating faults in telegraph lines (hence its name). It measures an unknown resistance without a
+bridge wire or a jockey. It is in the practical syllabus of JEE Advanced.
+
+\emph{Aim and principle.} The aim is to find an unknown resistance $X$. The box (Figure~\ref{fig:circ-lab-pob}) holds three
+arms of the bridge of Figure~\ref{fig:circ-wheatstone}: two \emph{ratio arms}, $R_1$ from A to B and $R_2$ from B to C, each
+made of coils of \SI{10}{\ohm}, \SI{100}{\ohm} and \SI{1000}{\ohm}; and a third arm $R_3$ from A to D, adjustable from
+\SI{1}{\ohm} to over \SI{11000}{\ohm} in whole ohms. The unknown $X$ is connected from D to C, so it takes the place of $R_4$, and the
+balance condition of Section~\ref{sec:wheatstone} gives
+\[
+\frac{R_1}{R_2}=\frac{R_3}{X}\qquad\Longrightarrow\qquad X=\frac{R_2}{R_1}\,R_3 .
+\]
+The ratio arms are the point of the design. $R_3$ moves only in whole ohms; with $R_2/R_1=1/10$ each ohm of $R_3$ is worth
+\SI{0.1}{\ohm} of $X$, and with $R_2/R_1=1/100$ it is worth \SI{0.01}{\ohm}. So $X$ is found one more figure at a time.
+(Laboratory manuals and examination papers call the ratio arms $P$ and $Q$ and the third arm $R$, and write $X=(Q/P)R$. In
+this chapter $P$ is a power, so the arms keep their names from Figure~\ref{fig:circ-wheatstone}.)
+
+\emph{Apparatus.} The post office box, the unknown coil $X$, a cell (a \SI{2}{V} accumulator), a sensitive
+galvanometer, a high resistance to protect it, and connecting wires. In the box, each coil is joined across a gap
+between two brass blocks; a tapered brass plug pushed into the gap short-circuits the coil, and removing the plug puts
+the coil into the arm. The gap marked $\infty$ has no coil: removing its plug breaks the arm. Two \emph{tap keys} on the
+front are joined, under the lid, to A (key K$_1$) and to B (key K$_2$).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_lab_pob}
+\figcaption{fig:circ-lab-pob}{The post office box (plan view, schematic). A filled circle is a plug in place, an open one a
+plug removed; as drawn, $R_1=R_2=\SI{10}{\ohm}$ and $R_3=1+2=\SI{3}{\ohm}$. The cell is joined between K$_1$ and C, the galvanometer
+between K$_2$ and D, and the unknown $X$ between C and D. With the keys joined inside to A and B (dashed), this is the
+Wheatstone bridge of Figure~\ref{fig:circ-wheatstone}, with $R_1$, $R_2$, $R_3$, $X$ as its four arms.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Clean the plugs and press each in with a slight twist. A loose plug leaves a contact resistance across its gap,
+      which adds to the arm.
+\item Connect the cell between K$_1$ and C, the galvanometer (with the protective resistance in series) between K$_2$ and D,
+      and $X$ between C and D, as in Figure~\ref{fig:circ-lab-pob}.
+\item Take out the \SI{10}{\ohm} plugs in $R_1$ and $R_2$, so that $R_2/R_1=1$.
+\item \emph{Find the range by the direction of deflection.} With every plug of $R_3$ in ($R_3=0$), press K$_1$, then K$_2$, and
+      note which way the galvanometer deflects. Then take out the $\infty$ plug ($R_3$ infinite): the deflection must be the
+      other way. (With $R_3=0$, D is joined straight to A; with $R_3$ infinite, D is joined through $X$ to C; between these
+      extremes the potential of D passes that of B, and the galvanometer current changes sign.) If it is not reversed,
+      a connection is wrong. Replace the $\infty$ plug.
+\item Change $R_3$ until two values one ohm apart give opposite deflections. Here \SI{3}{\ohm} gives a deflection on the
+      ``$R_3=0$'' side and \SI{4}{\ohm} on the ``$R_3=\infty$'' side, so $X$ lies between \SI{3}{\ohm} and \SI{4}{\ohm}.
+\item Make $R_1=\SI{100}{\ohm}$, $R_2=\SI{10}{\ohm}$. Now $R_3=10X$, between \SI{30}{\ohm} and \SI{40}{\ohm}; search there.
+      Then make $R_1=\SI{1000}{\ohm}$, $R_2=\SI{10}{\ohm}$, so $R_3=100X$, and search between ten times the last two values. Remove
+      the protective resistance once the deflections become small.
+\item \emph{Tap the keys in order: K$_1$ first, then K$_2$; release K$_2$ first, then K$_1$.} When the cell is switched on or
+      off, the currents in the arms take a moment to settle, because a coil opposes a change of its own current
+      (self-induction, \chref{ch:induction}). The box's coils are wound to make this small, but the unknown may not be.
+      With the galvanometer connected only after the currents are steady, it shows the steady imbalance alone, and not a
+      kick that could be mistaken for one, and could jolt the coil, even at balance. Tap briefly, so that nothing warms.
+\end{enumerate}
+
+\emph{Observations.} For the coil whose resistance was found with the metre bridge above:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccll@{}}\toprule
+$R_1$ (\si{\ohm}) & $R_2$ (\si{\ohm}) & $R_3$ (\si{\ohm}) & deflection & so $X=(R_2/R_1)R_3$ lies\\\midrule
+10 & 10 & 0 & left & \\
+10 & 10 & $\infty$ & right & \\
+10 & 10 & 3, 4 & left, right & between 3 and \SI{4}{\ohm}\\
+100 & 10 & 38, 39 & left, right & between 3.8 and \SI{3.9}{\ohm}\\
+1000 & 10 & 381, 382 & left, right & between 3.81 and \SI{3.82}{\ohm}\\\bottomrule
+\end{tabular}
+\end{center}
+A deflection to the left (the side of $R_3=0$) means $R_3$ is still too small. No graph is needed: the result is the
+bracket in the last row.
+
+\begin{exbox}{An unknown from the post office box}\label{ex:circ-lab-pob}
+From the readings, state $X$ with its uncertainty. The coils of the box are accurate to $0.1\%$.
+
+\stepn{1} \textbf{The bracket.} With $R_2/R_1=1/100$, $X$ lies between \SI{3.81}{\ohm} and \SI{3.82}{\ohm}, so
+$X=\SI{3.815}{\ohm}$ to within \SI{0.005}{\ohm}, $0.13\%$.
+
+\stepn{2} \textbf{The coils.} $X=(R_2/R_1)R_3$ is a product and quotient, so the relative errors of $R_1$, $R_2$ and $R_3$ add: $0.3\%$.
+
+\stepn{3} \textbf{Result.} In all $0.43\%$, that is \SI{0.016}{\ohm}, so $X=\SI{3.82 \pm 0.02}{\ohm}$. The metre bridge gave
+\SI{3.816}{\ohm} with $0.4\%$ uncertainty for the same coil: the two methods agree. \ans{$X=\SI{3.82 \pm 0.02}{\ohm}$}
+\end{exbox}
+
+\emph{Sources of error.} The main one is the galvanometer's sensitivity at the high ratios. Unequal arms make a bridge less
+sensitive: with a \SI{2}{V} accumulator and this coil, a change of \SI{1}{\ohm} in $R_3$ changes the galvanometer current by
+about \SI{1.6}{mA} when $R_1=R_2=\SI{10}{\ohm}$, by about \SI{46}{\micro A} when $R_1=\SI{100}{\ohm}$, but by only about
+\SI{0.5}{\micro A} when $R_1=\SI{1000}{\ohm}$. A school galvanometer that needs some \SI{30}{\micro A} per division shows no
+change at all in the last step, and then $X$ is known only to lie between \SI{3.8}{\ohm} and \SI{3.9}{\ohm}; the third figure
+needs a more sensitive galvanometer. The other errors are the tolerance of the coils, contact resistance at dirty or
+loose plugs, and heating of $X$ by the current, kept small by tapping the keys briefly.
+
 \section{The Potentiometer}\label{sec:potentiometer}
 
 A voltmeter connected across a cell draws a little current, so it reads the terminal voltage $\emf-Ir$, not the emf
@@ -640,6 +829,99 @@ An ammeter connected in parallel with a component (as a voltmeter would be) offe
 whole current of the circuit flows through it, which can destroy it. A voltmeter connected in series instead blocks the
 current almost entirely, and reads nearly the full emf of the source.
 \end{trapbox}
+
+\subsection{In the laboratory: resistance of a wire from Ohm's law}\label{sec:lab-ohm}
+
+The analysis above says where the meters must go. This experiment, in the practical syllabus of JEE Main and NEET, puts it
+to use: it measures the resistance of a wire with an ammeter and a voltmeter, and checks Ohm's law on the way.
+
+\emph{Aim and principle.} By Ohm's law (\chref{ch:current}, Section~\ref{sec:ohm}), at a fixed temperature the potential
+difference across a metal wire is proportional to the current through it, $V=IR$. So a graph of $V$ against $I$ is a
+straight line through the origin, and
+\[
+R=\text{slope of the $V$ against $I$ graph}.
+\]
+A graph is better than a single reading for three reasons: the best line through several points averages their random
+errors; a straight line \emph{shows} that $R$ does not depend on $I$, which is the content of Ohm's law; and a line that
+misses the origin exposes a zero error of a meter without spoiling the slope.
+
+\emph{Apparatus} (Figure~\ref{fig:circ-lab-ohm}). The wire (here about \SI{1.3}{m} of manganin of diameter \SI{0.40}{mm},
+resistance about \SI{5}{\ohm}, wound on an insulating frame), a battery of about \SI{4}{V}, a rheostat of about
+\SI{50}{\ohm} used as a variable series resistance, an ammeter of range \SI{1}{A} (least count \SI{0.02}{A}), a voltmeter of
+range \SI{3}{V} (least count \SI{0.05}{V}), a key and connecting wires.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_lab_ohm}
+\figcaption{fig:circ-lab-ohm}{Measuring the resistance of a wire. The rheostat Rh sets the current, the ammeter in series reads
+it, and the voltmeter reads the potential difference across the wire alone: arrangement (a) of
+Figure~\ref{fig:circ-meters}, right for a resistance of a few ohms. Each meter's $+$ terminal faces the $+$ terminal of the
+battery.}
+\end{figure}
+
+\emph{Where the voltmeter goes.} A moving-coil voltmeter of this range has $R_V\approx\SI{3}{k\ohm}$, and the ammeter
+$R_A\approx\SI{0.2}{\ohm}$. With the voltmeter across the wire alone (arrangement (a) of Figure~\ref{fig:circ-meters}) the
+measured value is $RR_V/(R+R_V)$, only $0.16\%$ below a true \SI{4.9}{\ohm}. With the voltmeter across the ammeter as well
+(arrangement (b)) it would be $R+R_A$, $4\%$ too high. Arrangement (a) is right whenever $R$ is well below
+$\sqrt{R_AR_V}$, here about \SI{25}{\ohm}.
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item With no current, check that both pointers read zero; if one does not, set it with its adjusting screw or note the
+      zero error.
+\item Connect the circuit of Figure~\ref{fig:circ-lab-ohm}, with each meter's $+$ terminal on the side of the battery's $+$
+      terminal (otherwise the pointer is driven backwards against its stop).
+\item Set the rheostat to its largest resistance before closing the key, so that the first current is the smallest. This
+      protects the meters if a connection is wrong.
+\item Close the key and read $I$ and $V$, with the eye directly above each pointer (or with the pointer covering its image
+      in the mirror strip) to avoid parallax. Open the key.
+\item Lower the rheostat's resistance in steps and repeat, for six currents spread over the ammeter's range.
+\item Keep the current on only while reading. The current heats the wire, and a metal's resistance rises with temperature
+      (Section~\ref{sec:resistivity-temp}). Manganin is chosen because its temperature coefficient is about two
+      thousand times smaller than copper's (Table~\ref{tab:cur-resistivity}).
+\end{enumerate}
+
+\emph{Observations and graph.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$I$ (A) & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60\\
+$V$ (V) & 0.50 & 0.95 & 1.45 & 1.95 & 2.45 & 2.95\\
+$V/I$ (\si{\ohm}) & 5.00 & 4.75 & 4.83 & 4.88 & 4.90 & 4.92\\\bottomrule
+\end{tabular}
+\end{center}
+The points lie on a straight line (Figure~\ref{fig:circ-lab-ohm-graph}). Its intercept on the $V$ axis, \SI{-0.02}{V}, is less
+than one voltmeter division, so the line passes through the origin within the reading error, as Ohm's law requires.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_lab_ohm_graph}
+\figcaption{fig:circ-lab-ohm-graph}{$V$ against $I$ for the manganin wire, from the readings in the table. The points lie on a
+straight line through the origin (Ohm's law), and its slope, read from the large triangle, is the resistance,
+\SI{4.93}{\ohm}.}
+\end{figure}
+
+\begin{exbox}{Resistance from the graph}\label{ex:circ-lab-ohm}
+Find $R$ and its uncertainty from the readings.
+
+\stepn{1} \textbf{Slope.} The best straight line (Figure~\ref{fig:circ-lab-ohm-graph}) rises by \SI{1.97}{V} as $I$ goes from
+\SI{0.15}{A} to \SI{0.55}{A}, so $R=1.97/0.40=\SI{4.93}{\ohm}$. A large triangle is used, because the error in reading its
+sides is then a small fraction of them.
+
+\stepn{2} \textbf{Uncertainty.} A single reading is uncertain by one least count. At the largest reading,
+$\Delta V/V=0.05/2.95=1.7\%$ and $\Delta I/I=0.02/0.60=3.3\%$; for the quotient $V/I$ these add
+(\chref{ch:measurement}, Section~\ref{sec:propagation}) to $5\%$, about \SI{0.25}{\ohm}. This is a pessimistic bound: the six
+values of $V/I$ have mean \SI{4.88}{\ohm} and mean absolute error only \SI{0.06}{\ohm}, and the line averages them. Quoting
+the safe bound, $R=\SI{4.9 \pm 0.2}{\ohm}$. \ans{$R=\SI{4.9 \pm 0.2}{\ohm}$}
+\end{exbox}
+
+\emph{Sources of error.} The main one is the least counts of the meters, which are a large fraction of the small readings:
+at \SI{0.10}{A} the ammeter is uncertain by $20\%$, at \SI{0.60}{A} by $3\%$. The graph gives the large readings their proper
+weight, and meters whose full scale is only a little above the largest reading make every reading as large a fraction of
+the scale as possible. Next is heating, which bends the line upwards at large currents; short bursts of current and a
+wire of low temperature coefficient keep it negligible here. The loading error of the voltmeter is $0.16\%$ with the meters
+placed as shown; zero errors shift the line but not its slope.
 
 \section{RC Circuits}\label{sec:rc}
 
@@ -876,6 +1158,9 @@ the current change with time, exponentially, with time constant $RC$.
 \item Potentiometer: $\emf=k\ell$ at balance (no current drawn); $\emf_1/\emf_2=\ell_1/\ell_2$; $r=R(\ell_1/\ell_2-1)$.
 \item Meters: ammeter in series (ideal $R_A=0$), voltmeter in parallel (ideal $R_V=\infty$); loading errors; (a) $RR_V/(R+R_V)$,
       (b) $R+R_A$.
+\item Laboratory: $R$ from the slope of $V$ against $I$, voltmeter across the wire alone for small $R$; resistivity
+      $\rho=\pi d^2S/(4\ell_{\mathrm w})$, the diameter's error doubled; post office box $X=(R_2/R_1)R_3$, range found by the direction of
+      deflection, battery key before galvanometer key.
 \item RC: $\tau=RC$; charging $q=C\emf(1-e^{-t/\tau})$, $i=(\emf/R)e^{-t/\tau}$; discharging $q=Q_0e^{-t/\tau}$; half the cell's work
       is dissipated whatever $R$; in the steady state no current flows through a capacitor.
 \item Maximum power to the load at $R=r$: $P_{\max}=\emf^2/(4r)$, efficiency $50\%$.
@@ -883,7 +1168,7 @@ the current change with time, exponentially, with time constant $RC$.
 
 \section{Problem Types}\label{sec:types-circuits}
 
-Ten types follow. Before writing any equation, redraw the circuit with every junction labelled, decide what is shared (current or
+Thirteen types follow. Before writing any equation, redraw the circuit with every junction labelled, decide what is shared (current or
 voltage), and look for a symmetry.
 
 \archq{Equivalent resistance by symmetry}
@@ -940,6 +1225,25 @@ $nr/m=R$ with $nm=18$ gives $n=6$, $m=3$: $I=9.0/(1.0+1.0)=\SI{4.5}{A}$. (A) and
 measuring $\ell$ from the wrong end; (C) uses $100/\ell$ in place of $(100-\ell)/\ell$; (D) uses $(100-\ell)/100$, comparing a part
 of the wire with the whole.}}
 
+\archq{Error in a resistivity}
+{``A resistivity is found from a wire's resistance, length and diameter; find its percentage error.''}
+{$\rho=\pi d^2S/(4\ell_{\mathrm w})$: add the relative errors, doubling that of $d$ because it is squared.}
+{Forgetting to double the diameter's error, which is usually the largest term.}
+{In a metre-bridge measurement of resistivity, the wire's resistance is known to $0.5\%$, its length to $0.1\%$ and its
+diameter to $1.0\%$. The percentage error in the resistivity is:}
+{$1.6\%$}{$2.0\%$}{$2.6\%$}{$4.6\%$\archans{C}{$2\times1.0+0.1+0.5=2.6\%$. (A) does not double the diameter's error; (B) counts the
+diameter alone, doubled; (D) multiplies the diameter's error by four, as if $\rho$ depended on $d^4$.}}
+
+\archq{Post office box}
+{``Ratio arms $R_1$ and $R_2$ (often called $P$ and $Q$), and the values of the third arm $R_3$ that bracket the balance; find $X$.''}
+{$X=(R_2/R_1)R_3$, where $R_1$ is the ratio arm joined to A, the end at which the arm $R_3$ starts (Figure~\ref{fig:circ-lab-pob}).}
+{Inverting the ratio, which turns a few ohms into thousands.}
+{In a post office box the ratio arms are $R_1=\SI{1000}{\ohm}$ (from A to B) and $R_2=\SI{10}{\ohm}$ (from B to C). The galvanometer
+deflects one way for $R_3=\SI{562}{\ohm}$ and the other way for $R_3=\SI{563}{\ohm}$. The unknown resistance lies between:}
+{\SI{56.2}{\ohm} and \SI{56.3}{\ohm}}{\SI{56.2}{k\ohm} and \SI{56.3}{k\ohm}}{\SI{0.562}{\ohm} and \SI{0.563}{\ohm}}{\SI{5.62}{\ohm} and
+\SI{5.63}{\ohm}\archans{D}{$X=(R_2/R_1)R_3=R_3/100$. (A) uses $R_2/R_1=1/10$, the ratio of the previous step; (B) inverts the ratio, taking
+$X=(R_1/R_2)R_3$; (C) divides by a thousand, using $R_1$ alone.}}
+
 \archq{Internal resistance with a potentiometer}
 {``Balance lengths with and without a shunt resistance across the cell.''}
 {$r=R(\ell_1/\ell_2-1)$, with $\ell_1$ the open-circuit balance (the longer one).}
@@ -957,6 +1261,18 @@ them reads:}
 {\SI{6.0}{V}}{\SI{3.0}{V}}{\SI{4.8}{V}}{\SI{7.2}{V}\archans{C}{The meter and resistor in parallel make \SI{6.67}{\kilo\ohm}, so the reading
 is $12\times6.67/16.67=\SI{4.8}{V}$. (A) ignores the meter's resistance; (B) halves the ideal reading as if the meter took half; (D) is the
 voltage across the \emph{other} resistor.}}
+
+\archq{Slope of an Ohm's-law graph}
+{``Graphs of current and voltage for a wire at two temperatures (or for two wires); which is which?''}
+{On a graph of $V$ against $I$ the slope is $R$; on a graph of $I$ against $V$ it is $1/R$. A metal's resistance rises with
+temperature.}
+{Reading the slope of an $I$ against $V$ graph as the resistance.}
+{The current $I$ (vertical axis) through a metal wire is plotted against the potential difference $V$ (horizontal axis) at two
+temperatures $T_1$ and $T_2$. Both graphs are straight lines through the origin, and the line for $T_1$ is the steeper. Then:}
+{$T_1>T_2$}{$T_1<T_2$}{$T_1=T_2$; the slopes differ because of meter errors}{the temperatures cannot be compared without the wire's
+dimensions\archans{B}{The slope of $I$ against $V$ is $1/R$, so the steeper line belongs to the smaller resistance, and a metal's
+resistance is smaller at the lower temperature: $T_1<T_2$. (A) reads the slope as $R$; (C) blames the meters for a real effect;
+(D) forgets that it is the same wire at both temperatures, so its dimensions are the same (apart from a negligible expansion).}}
 
 \archq{Time to reach a fraction}
 {``How long until the charge (or voltage) reaches, or falls to, a given fraction?''}
@@ -1015,6 +1331,13 @@ The problems run from routine to JEE Advanced. Cells have negligible internal re
       Does the answer depend on the cell?
 \item\label{pp:circ-mb} A metre bridge has an unknown $X$ in the left gap and \SI{20}{\ohm} in the right; it balances at \SI{38.0}{cm}.
       Find $X$, and the balance point when $X$ and the \SI{20}{\ohm} resistor are interchanged.
+\item\label{pp:circ-lab-resistivity} A nichrome wire \SI{60.0}{cm} long and of diameter \SI{0.300}{mm} is in the right gap of a metre
+      bridge, with \SI{10.0}{\ohm} in the left gap; the balance point is \SI{51.7}{cm} from the left end. Find the wire's resistance and
+      the resistivity of nichrome. If the diameter was measured with a screw gauge of least count \SI{0.001}{cm}, what percentage
+      error does the diameter alone contribute to the resistivity?
+\item\label{pp:circ-lab-pob} In a post office box with ratio arms $R_1=\SI{100}{\ohm}$ and $R_2=\SI{10}{\ohm}$, the galvanometer deflects
+      one way for $R_3=\SI{52}{\ohm}$ and the other way for $R_3=\SI{53}{\ohm}$. (a) Between which values does $X$ lie? (b) Which ratio would you take
+      next, and between which values of $R_3$ would you search? (c) Why is the battery key pressed before the galvanometer key?
 \item\label{pp:circ-pot-r} A cell balances at \SI{72.0}{cm} on a potentiometer wire, and at \SI{60.0}{cm} when a \SI{5.0}{\ohm} resistor
       is connected across it. Find its internal resistance.
 \item\label{pp:circ-pot-range} A potentiometer wire \SI{10}{m} long has resistance \SI{20}{\ohm} and is driven by a \SI{4.0}{V} cell
@@ -1022,6 +1345,10 @@ The problems run from routine to JEE Advanced. Cells have negligible internal re
       measured?
 \item\label{pp:circ-two-ways} An ammeter of resistance \SI{0.50}{\ohm} and a voltmeter of resistance \SI{5.0}{\kilo\ohm} are used to measure
       a \SI{20}{\ohm} resistor. Find the measured value in each arrangement of Figure~\ref{fig:circ-meters}, and say which is better.
+\item\label{pp:circ-lab-ohm} In an Ohm's-law experiment the graph of $V$ against $I$ for a wire is a straight line through the origin
+      of slope \SI{10.0}{\ohm}. The voltmeter, of resistance \SI{1.00}{k\ohm}, was connected across the wire alone. Find the wire's
+      true resistance. What slope would the graph have had with the voltmeter across both the wire and an ammeter of
+      resistance \SI{0.50}{\ohm}?
 \item\label{pp:circ-rc-charge} A \SI{10}{\micro\farad} capacitor is charged through \SI{100}{\kilo\ohm} from a \SI{9.0}{V} battery. Find
       the charge and the current \SI{2.0}{s} after the switch is closed.
 \item\label{pp:circ-rc-discharge} The voltage of a discharging \SI{2.0}{\micro\farad} capacitor falls from \SI{100}{V} to \SI{25}{V} in
@@ -1061,11 +1388,17 @@ The problems run from routine to JEE Advanced. Cells have negligible internal re
 \item Emf $8\times1.5=\SI{12}{V}$ (nine forward, one backward); internal resistance $10\times0.20=\SI{2.0}{\ohm}$; $I=12/6.0=\SI{2.0}{A}$.
 \item $R_4=R_3R_2/R_1=\SI{30}{\ohm}$; no, the balance condition contains only the four arms.
 \item $X=20\times38.0/62.0=\SI{12.3}{\ohm}$; interchanged, the balance is at $100-38.0=\SI{62.0}{cm}$.
+\item $S=10.0\times48.3/51.7=\SI{9.34}{\ohm}$; $\rho=\pi d^2S/(4\ell_{\mathrm w})=\pi(\num{3.00e-4})^2\times9.34/(4\times0.600)
+      =\SI{1.10e-6}{\ohm.m}$. $\Delta d/d=0.001/0.0300=3.3\%$, doubled to $6.7\%$.
+\item (a) $X=(R_2/R_1)R_3=R_3/10$: between \SI{5.2}{\ohm} and \SI{5.3}{\ohm}. (b) $R_1=\SI{1000}{\ohm}$, $R_2=\SI{10}{\ohm}$, so $R_3=100X$: search
+      between \SI{520}{\ohm} and \SI{530}{\ohm}. (c) So that the currents in the arms have settled (a coil opposes a change of its
+      current) before the galvanometer is connected; otherwise it kicks even at balance.
 \item $r=5.0(72.0/60.0-1)=\SI{1.0}{\ohm}$.
 \item \SI{0.10}{mV/cm} $=\SI{0.010}{V/m}$, so the wire drops \SI{0.10}{V}, needing $I=0.10/20=\SI{5.0}{mA}$; total resistance
       $4.0/0.0050=\SI{800}{\ohm}$, rheostat \SI{780}{\ohm}. The largest measurable emf is \SI{0.10}{V}.
 \item (a) $20\times5000/5020=\SI{19.92}{\ohm}$ ($0.4\%$ low); (b) $20.5$\,\si{\ohm} ($2.5\%$ high). Arrangement (a) is better:
       $\sqrt{R_AR_V}=\SI{50}{\ohm}$ exceeds \SI{20}{\ohm}.
+\item $1/R=1/10.0-1/1000$, so $R=\SI{10.1}{\ohm}$; with the voltmeter across both, the slope would be $R+R_A=\SI{10.6}{\ohm}$.
 \item $\tau=\SI{1.0}{s}$; $q=90\times(1-e^{-2})=\SI{78}{\micro\coulomb}$; $i=(9.0/10^5)e^{-2}=\SI{12}{\micro A}$.
 \item $e^{-4.0/\tau}=0.25$, so $\tau=4.0/\ln4=\SI{2.9}{s}$; $R=\tau/C=\SI{1.4}{\mega\ohm}$.
 \item $I=\SI{1.0}{A}$; $v_C=\SI{6.0}{V}$; $q=\SI{12}{\micro\coulomb}$; $U=\tfrac12CV^2=\SI{36}{\micro J}$.

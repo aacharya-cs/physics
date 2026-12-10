@@ -1,0 +1,55 @@
+% meas_screw_readings: the scales of a screw gauge of pitch 1 mm with 100 circular
+% divisions (least count 0.01 mm), magnified (Ch 1, fig:meas-screw-readings).
+% Sleeve drawn at 0.55 cm per mm.  The circular scale is engraved round the thimble; seen
+% from the front, mark j sits at height R sin(2 pi (j - c)/100) above the reference line,
+% where c is the reading at the line, so the marks crowd together towards the top and
+% bottom of the thimble.  With a right-handed screw, frame on the left, the front of the
+% thimble moves down as the gauge opens, so the marks that arrive at the line as the
+% reading grows come from above: the numbers increase upwards.
+%  (a) the wire: thimble edge at 1.26 mm, c = 26, reading 1 mm + 0.26 mm = 1.26 mm.
+%  (b) faces in contact, positive zero error: c = 4, the zero mark below the line, the
+%      linear-scale zero just visible: +0.04 mm.
+%  (c) faces in contact, negative zero error: c = 97, the zero mark above the line, the
+%      linear-scale zero just hidden: -(100 - 97)(0.01 mm) = -0.03 mm.
+% In (b) and (c) the edge's true offset from the zero line (0.04 mm and 0.03 mm, about
+% 0.2 mm on the page) is drawn at 0.25 mm so that it can be seen.
+\begin{tikzpicture}
+  % #1 x-shift (cm), #2 thimble edge as drawn (mm), #3 circular reading c at the line,
+  % #4 caption
+  \def\spanel#1#2#3#4{%
+  \begin{scope}[xshift=#1cm]
+    \pgfmathsetmacro{\xe}{0.55*#2}
+    % sleeve and reference line
+    \filldraw[fill=cMoon,draw=cInk,thin line] (-0.9,-0.62) rectangle (\xe+0.3,0.62);
+    \draw[thin line] (-0.9,0) -- (\xe,0);
+    \foreach \i in {0,...,3}{
+      \pgfmathsetmacro{\len}{ifthenelse(mod(\i,5)==0,0.38,0.27)}
+      \draw[hair line] (0.55*\i,0) -- ++(0,\len);}
+    \node[font=\footnotesize,inner sep=0.5pt,anchor=south east] at (0.02,0.32) {0};
+    % thimble, its bevelled edge and the circular scale
+    \filldraw[fill=cRock!45,draw=cInk,thin line] (\xe,-1.35) rectangle (\xe+2.4,1.35);
+    \draw[thin line] (\xe+0.65,-1.35) -- (\xe+0.65,1.35);
+    \foreach \d in {-13,...,13}{
+      \pgfmathtruncatemacro{\j}{mod(#3+\d+100,100)}
+      \pgfmathsetmacro{\yy}{1.2*sin(3.6*\d)}
+      \pgfmathsetmacro{\len}{ifthenelse(mod(\j,5)==0,0.24,0.14)}
+      \draw[hair line] (\xe,\yy) -- ++(\len,0);
+      \ifnum\j=0
+        \node[font=\footnotesize,inner sep=0.5pt,anchor=west] at (\xe+0.26,\yy) {0};
+      \else\pgfmathparse{mod(\j,5)==0 ? 1 : 0}
+        \ifnum\pgfmathresult=1
+          \node[font=\footnotesize,inner sep=0.5pt,anchor=west] at (\xe+0.26,\yy) {\j};
+        \fi
+      \fi}
+    \draw[cPrim,line width=0.9pt] (\xe-0.1,0) -- (\xe+0.14,0);
+    \node[font=\small,align=center,anchor=north] at (0.75,-1.5) {#4};
+  \end{scope}}
+  \spanel{0}{1.26}{26}{(a) The wire:\\$\SI{1}{mm}+26\times\SI{0.01}{mm}=\SI{1.26}{mm}$}
+  \spanel{5.0}{0.25}{4}{(b) Faces in contact,\\positive zero error:\\$+4\times\SI{0.01}{mm}=+\SI{0.04}{mm}$}
+  \spanel{10.0}{-0.25}{97}{(c) Faces in contact,\\negative zero error:\\$-(100-97)\times\SI{0.01}{mm}$\\$=-\SI{0.03}{mm}$}
+  % names, beside panel (a)
+  \draw[leader] (0.15,0.3) -- (-0.4,1.0);
+  \node[font=\footnotesize,anchor=south east,inner sep=1pt] at (-0.3,1.0) {linear scale};
+  \draw[leader] (-0.5,0) -- (-0.75,-0.95);
+  \node[font=\footnotesize,anchor=north east,inner sep=1pt] at (-0.55,-0.95) {reference line};
+\end{tikzpicture}

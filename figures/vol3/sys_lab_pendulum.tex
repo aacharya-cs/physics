@@ -1,0 +1,60 @@
+% sys_lab_pendulum: apparatus for g with a simple pendulum (Vol III Ch 2, fig:sys-lab-pendulum)
+% A clamp stand holds a split cork that grips the thread; the lower face of the cork is
+% taken as the point of suspension P.  Drawn: l = 4.6 cm from P to the bob's centre,
+% bob radius 0.30 cm (not to scale with l).  Ghost bobs at +-15 deg mark the extremes of
+% the swing (exaggerated: the experiment keeps the amplitude below about 5 deg).
+% The reference mark sits directly below the bob's rest position, where the bob moves
+% fastest, so the instant it passes is sharpest.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\l{4.6}\def\rb{0.30}\def\th{15}
+  \coordinate (P) at (0,-0.35);
+  \coordinate (B) at (0,{-0.35-\l});
+  % clamp stand: base, rod, arm, boss
+  \fill[cRock] (-3.0,-5.95) rectangle (-1.0,-5.75);
+  \draw[outline] (-3.0,-5.95) rectangle (-1.0,-5.75);
+  \fill[cMoon] (-2.12,-5.75) rectangle (-1.92,0.6);
+  \draw[outline] (-2.12,-5.75) rectangle (-1.92,0.6);
+  \fill[cMoon] (-1.92,0.18) rectangle (-0.2,0.32);
+  \draw[outline] (-1.92,0.18) rectangle (-0.2,0.32);
+  \fill[cRock] (-2.25,0.05) rectangle (-1.79,0.45);
+  \draw[outline] (-2.25,0.05) rectangle (-1.79,0.45);
+  % split cork (two halves) gripping the thread
+  \draw[outline,fill=cAmber!45] (-0.2,-0.35) rectangle (-0.01,0.45);
+  \draw[outline,fill=cAmber!45] (0.01,-0.35) rectangle (0.2,0.45);
+  % path and vertical
+  \draw[orbitpath] ({\l*sin(-\th)},{-0.35-\l*cos(-\th)}) arc[start angle={-90-\th},end angle={-90+\th},radius=\l];
+  \draw[guide] (P) -- (0,{-0.35-\l-0.75});
+  % ghost bobs at the extremes
+  \begin{scope}[ghost]
+    \foreach \s in {-1,1} {
+      \draw[cInk,thin line] (P) -- ({\s*(\l-\rb)*sin(\th)},{-0.35-(\l-\rb)*cos(\th)});
+      \shade[ball color=cBlock] ({\s*\l*sin(\th)},{-0.35-\l*cos(\th)}) circle[radius=\rb];
+    }
+  \end{scope}
+  % thread and bob at rest
+  \draw[cInk,thin line] (P) -- ($(B)+(0,\rb)$);
+  \shade[ball color=cBlock] (B) circle[radius=\rb];
+  \draw[cSteel,thin line] (B) circle[radius=\rb];
+  \fill[cInk] (B) circle[radius=0.03];
+  % angle
+  \draw[angle arc] (0,-1.75) arc[start angle=-90,end angle={-90+\th},radius=1.4];
+  \node[anchor=west,inner sep=2pt] at ({1.45*sin(\th)},{-0.35-1.45*cos(\th)}) {$\theta_0$};
+  % reference mark below the rest position
+  \draw[cInk,construction] (0,-5.55) -- (0,-5.85);
+  \draw[leader] (0.05,-5.7) -- (0.7,-5.7) node[anchor=west,font=\footnotesize] {reference mark};
+  % dimension l from P to the centre of the bob
+  \draw[dimtick] (0.25,-0.35) -- (1.45,-0.35);
+  \draw[dimtick] (0.05,{-0.35-\l}) -- (1.45,{-0.35-\l});
+  \draw[dim] (1.3,-0.35) -- node[anchor=west,inner sep=3pt,text=cSteel] {$\ell$} (1.3,{-0.35-\l});
+  % radius r of the bob
+  \draw[dimtick] (-0.05,{-0.35-\l+\rb}) -- (-0.6,{-0.35-\l+\rb});
+  \draw[dimtick] (-0.05,{-0.35-\l}) -- (-0.6,{-0.35-\l});
+  \draw[dim] (-0.5,{-0.35-\l+\rb}) -- (-0.5,{-0.35-\l});
+  \node[anchor=south,text=cSteel,inner sep=1pt] at (-0.5,{-0.35-\l+\rb}) {$r$};
+  % labels
+  \draw[leader] (0.2,0.3) -- (0.8,0.6) node[anchor=west,font=\footnotesize] {split cork};
+  \node[anchor=west,font=\footnotesize] at (0.8,0.22) {(lower face: point of suspension)};
+  \node[anchor=east,font=\footnotesize] at (-2.3,-3.0) {clamp stand};
+  \draw[leader] (0.0,-1.3) -- (-0.9,-1.3) node[anchor=east,font=\footnotesize] {thread};
+  \draw[leader] ({\rb*0.7},{-0.35-\l-\rb*0.7}) -- (0.75,-5.35) node[anchor=west,font=\footnotesize] {bob};
+\end{tikzpicture}

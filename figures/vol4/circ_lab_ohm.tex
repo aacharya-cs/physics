@@ -1,0 +1,17 @@
+% circ_lab_ohm: circuit for finding the resistance of a wire with Ohm's law
+% (Vol IV Ch 7, fig:circ-lab-ohm).
+% Battery (+ terminal at the top), key K, rheostat Rh used as a variable series
+% resistance, ammeter A in series with the wire, voltmeter V across the wire alone
+% (arrangement (a) of fig:circ-meters, right for a wire of a few ohms, since
+% R << R_V).  The + terminal of each meter faces the + terminal of the battery.
+% Battery: battery1 drawn from - (bottom) to + (top) with invert, as in circ_meters.
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[battery1,invert,l=$\emf$] (0,2.6) -- (0.4,2.6) to[nos,l=K] (1.8,2.6)
+     to[vR,l=Rh] (3.6,2.6) to[rmeter,t=A] (5.4,2.6) -- (6.2,2.6) to[R,l_=wire $R$] (6.2,0) -- (0,0);
+  \draw[circuit] (6.2,2.6) -- (7.8,2.6) to[rmeter,t=V] (7.8,0) -- (6.2,0);
+  \node[dot] at (6.2,2.6) {}; \node[dot] at (6.2,0) {};
+  \node[anchor=east] at (-0.35,1.7) {$+$}; \node[anchor=east] at (-0.35,0.9) {$-$};
+  \node[font=\footnotesize] at (4.05,3.05) {$+$}; \node[font=\footnotesize] at (8.2,2.25) {$+$};
+  \draw[current arrow] (6.2,2.5) -- (6.2,1.85);
+  \node[cPrim,anchor=west] at (6.3,2.2) {$I$};
+\end{tikzpicture}

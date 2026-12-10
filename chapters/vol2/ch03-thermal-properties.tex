@@ -676,6 +676,141 @@ through the walls is the other correction; good calorimeters minimise it with in
 experiment, and the rest is estimated with Newton's law of cooling (\S\ref{sec:cooling}).
 \end{remarkbox}
 
+\subsection{In the laboratory: specific heat capacity by the method of mixtures}\label{sec:lab-mixtures}
+
+The specific heats used in this section's examples were measured, and the principle of calorimetry is how. This
+experiment, part of the practical syllabus, finds the specific heat of a solid and then, with that solid, of a
+liquid.
+
+\emph{Aim and principle.} A solid of mass $m_s$ is heated to a known temperature $T_s$ and dropped into a
+calorimeter holding a mass $m_w$ of water at $T_w$; the mixture settles at $T_f$. Heat lost by the solid equals heat
+gained by the water and by the calorimeter, whose water equivalent $m_{\text{eq}}=m_cs_c/s_w$ was defined just
+above. So
+\[
+m_ss\,(T_s-T_f)=(m_w+m_{\text{eq}})\,s_w\,(T_f-T_w),\qquad
+s=\frac{(m_w+m_{\text{eq}})\,s_w\,(T_f-T_w)}{m_s\,(T_s-T_f)}.
+\]
+For a liquid, the water is replaced by a mass $m_l$ of the liquid at $T_l$, and the same solid, its $s$ now known, is
+dropped in; if the mixture settles at $T_f'$,
+\[
+m_ss\,(T_s-T_f')=(m_ls_l+m_cs_c)(T_f'-T_l),\qquad
+s_l=\frac{m_ss\,(T_s-T_f')-m_cs_c\,(T_f'-T_l)}{m_l\,(T_f'-T_l)}.
+\]
+Both rest on the calorimetry principle, which assumes that no heat enters or leaves. Most of the procedure exists
+to make that assumption nearly true.
+
+\emph{Apparatus.} A copper calorimeter with a copper stirrer, standing on insulating supports inside an insulating
+jacket with a lid; a steam heater fed from a boiler; two thermometers reading to \SI{0.1}{\celsius}; a balance
+reading to \SI{0.01}{g}; the solid (an aluminium cylinder of about \SI{80}{g}) on a thread; the liquid (here
+kerosene); and water (Figure~\ref{fig:thermal-mixtures}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{thermal_mixtures}
+\figcaption{fig:thermal-mixtures}{The method of mixtures (schematic). Steam flowing through the jacket of the heater
+holds the solid at the steam temperature, read on thermometer 1. The calorimeter stands on insulating supports
+inside an insulating jacket with a lid, which slow the exchange of heat with the room; the solid is moved across in
+a few seconds, and thermometer 2 reads the temperature of the stirred mixture.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Weigh the solid, $m_s$, and the clean, dry calorimeter with its stirrer, $m_c$.
+\item Hang the solid in the steam heater and pass steam until thermometer 1 has stayed steady for several minutes.
+      Heat reaches the inside of the solid only by conduction, so its middle lags behind its surface; the wait
+      makes sure the whole solid is at $T_s$.
+\item Fill the calorimeter about two thirds full with water a few degrees below room temperature, and weigh it
+      again; the difference is $m_w$. There must be enough water to cover the solid, but not so much that it
+      splashes. (Why below room temperature is explained under the cooling correction below.)
+\item Put the calorimeter in its jacket, stir, and read thermometer 2 just before the transfer: $T_w$. Read
+      thermometer 1: $T_s$.
+\item Move the solid into the calorimeter as quickly as possible and lower it in gently, without splashing; replace
+      the lid. The solid cools in the air on the way, and splashed water carries heat (and mass) away.
+\item Stir steadily and watch thermometer 2; record the highest temperature reached, $T_f$. Stirring keeps the water
+      at one temperature, so that the thermometer reads the temperature of the whole mixture rather than of the
+      water next to the hot solid.
+\item For the liquid, dry the calorimeter, fill it with the liquid instead of water, weigh it to find $m_l$, reheat
+      the same solid, and repeat steps 4 to 6.
+\end{enumerate}
+
+\emph{The cooling correction, in words.} However good the jacket, the calorimeter exchanges some heat with the room
+during the minute or two the temperature takes to settle, and by Newton's law of cooling (\S\ref{sec:cooling}) the
+rate of exchange is proportional to its temperature excess over the room. Two remedies are used. The first is to
+start the water below room temperature by roughly as much as it will finish above it: the heat it gains from the
+room while it is cold then roughly makes up for the heat it loses once it is warm. (Roughly, because the temperature
+rises quickly at first, so the calorimeter spends less time below room temperature than above; the starting deficit
+is therefore made a little larger than the final excess would suggest.) The second, more careful, is to keep
+reading thermometer 2 every half minute for several minutes after the maximum. The rate at which the mixture then
+cools, at a known excess, measures the cooling constant; with it the heat lost while the temperature was rising can
+be estimated and added back, which amounts to raising $T_f$ by a few tenths of a degree.
+
+\emph{Observations.} Table~\ref{tab:thermal-mixtures} gives one set of readings, taken in a room at
+\SI{27.5}{\celsius}; in the first run the water started \SI{5.7}{K} below room temperature and finished
+\SI{4.7}{K} above it, as the first remedy suggests. The
+steam temperature is a little below \SI{100}{\celsius} because the boiling point falls with the air pressure
+(\S\ref{sec:latent}). Nothing is plotted, unless the cooling correction is made by graph.
+
+\begin{tablebox}{The method of mixtures: one set of readings (copper calorimeter, $s_c=\SI{385}{J.kg^{-1}.K^{-1}}$)}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Solid in water & Same solid in kerosene\\
+\midrule
+Calorimeter and stirrer, $m_c$ & \SI{102.40}{g} & \SI{102.40}{g}\\
+Calorimeter with water or liquid & \SI{202.60}{g} & \SI{252.40}{g}\\
+Water or liquid, $m_w$ or $m_l$ & \SI{100.20}{g} & \SI{150.00}{g}\\
+Solid (aluminium), $m_s$ & \SI{80.00}{g} & \SI{80.00}{g}\\
+Starting temperature, $T_w$ or $T_l$ & \SI{21.8}{\celsius} & \SI{21.6}{\celsius}\\
+Solid in the heater, $T_s$ & \SI{99.5}{\celsius} & \SI{99.5}{\celsius}\\
+Highest temperature, $T_f$ or $T_f'$ & \SI{32.2}{\celsius} & \SI{34.6}{\celsius}\\
+\bottomrule
+\end{tabular}\label{tab:thermal-mixtures}
+\end{tablebox}
+
+\begin{exbox}{Specific heats of aluminium and of kerosene}\label{ex:thermal-mixtures}
+Reduce the readings of Table~\ref{tab:thermal-mixtures}, with uncertainties. Each temperature is uncertain by
+\SI{0.1}{\celsius}; the masses are known so well that their errors can be neglected. Take
+$s_w=\SI{4186}{J.kg^{-1}.K^{-1}}$.
+
+\stepn{1} \textbf{Water equivalent.} $m_{\text{eq}}=m_cs_c/s_w=102.40\times385/4186=\SI{9.42}{g}$, so the water and
+calorimeter together behave like \SI{109.62}{g} of water.
+
+\stepn{2} \textbf{The solid.} Heat gained: $(0.10962)(4186)(32.2-21.8)=\SI{4772}{J}$. So
+\[
+s=\frac{4772}{(0.08000)(99.5-32.2)}=\frac{4772}{5.384}=\SI{886}{J.kg^{-1}.K^{-1}}.
+\]
+\stepn{3} \textbf{Its uncertainty}, by the rules of \chref{ch:measurement} (Section~\ref{sec:propagation}). The
+rise $T_f-T_w=\SI{10.4}{K}$ is a difference of two readings, uncertain by \SI{0.2}{K}, which is $1.9\%$;
+$T_s-T_f=\SI{67.3}{K}$ is uncertain by $0.2/67.3=0.3\%$. Total $2.2\%$, so
+$s=(8.9\pm0.2)\times10^{2}$\,\si{J.kg^{-1}.K^{-1}}, in agreement with the \SI{900}{J.kg^{-1}.K^{-1}} of aluminium.
+
+\stepn{4} \textbf{The liquid.} Heat lost by the solid: $(0.08000)(886)(99.5-34.6)=\SI{4600}{J}$. Of this, the
+calorimeter took $(0.10240)(385)(34.6-21.6)=\SI{513}{J}$, leaving \SI{4088}{J} for the kerosene:
+\[
+s_l=\frac{4088}{(0.15000)(34.6-21.6)}=\frac{4088}{1.950}=\SI{2096}{J.kg^{-1}.K^{-1}}.
+\]
+\stepn{5} \textbf{Its uncertainty.} The heat lost by the solid carries the $2.2\%$ of $s$ and $0.3\%$ from
+$T_s-T_f'$, so it is uncertain by about \SI{115}{J}; the calorimeter's share by about \SI{8}{J}. Their difference is
+therefore uncertain by \SI{123}{J}, or $3.0\%$, and the rise of \SI{13.0}{K} adds $1.5\%$. Total about $4.5\%$:
+$s_l=(2.10\pm0.10)\times10^{3}$\,\si{J.kg^{-1}.K^{-1}}, close to the accepted value for kerosene, about
+\SI{2.1e3}{J.kg^{-1}.K^{-1}}.
+
+\smallskip
+The liquid's value is less precise than the solid's because it inherits the solid's error and then loses more in
+subtracting the calorimeter's share. In both runs the largest single term is the temperature rise, a difference of
+two readings only ten or so kelvin apart. \ans{$s=\SI{886}{J.kg^{-1}.K^{-1}}$; $s_l=\SI{2.10e3}{J.kg^{-1}.K^{-1}}$}
+\end{exbox}
+
+\emph{Sources of error.} Heat exchanged with the room is the main one, and every precaution above is aimed at it: the
+jacket, lid and insulating supports slow conduction and convection, a polished calorimeter radiates little, the
+transfer takes seconds, and the cooling correction deals with the rest. Uncorrected losses make $T_f$ too low, so the
+solid's specific heat comes out too small; in the liquid run the heat that escaped is credited to the liquid, so
+$s_l$ comes out too large. Next comes the small temperature rise, which magnifies the error of each
+thermometer reading; a rise of about \SI{10}{K} is a compromise, since a larger one would mean larger losses. Smaller
+errors come from the solid cooling on its way across, from water splashed out or carried in on the thread, and from
+the water equivalent itself, which assumes that the calorimeter and stirrer are always at the temperature of the
+water.
+
 % ================================================================
 \section{Change of State and Latent Heat}\label{sec:latent}
 
@@ -1148,6 +1283,10 @@ warming, by expanding and by changing phase, and heat travels by conduction, con
       length. A bimetallic strip bends with the higher-expansion metal outside.
 \item \textbf{Specific heat and calorimetry.} $Q=ms\,\Delta T$ ($C=Ms$ per mole); in an isolated mixture
       heat lost $=$ heat gained, and the final temperature is the $ms$-weighted mean.
+\item \textbf{Method of mixtures.} A hot solid dropped into a calorimeter gives
+      $s=(m_w+m_{\text{eq}})s_w(T_f-T_w)/\bigl(m_s(T_s-T_f)\bigr)$, with the calorimeter counted as its water
+      equivalent; heat lost to the room is the main error, reduced by insulation, speed and a cooling
+      correction.
 \item \textbf{Latent heat.} $Q=mL$ at constant temperature; the flats of a heating curve have length
       $mL$ and the ramps slope $1/(ms)$. Always check whether a phase change completes. Boiling point
       rises with pressure.
@@ -1163,7 +1302,7 @@ warming, by expanding and by changing phase, and heat travels by conduction, con
 % ================================================================
 \section{Problem Types}\label{sec:types-thermal}
 
-Nineteen types cover the questions examiners set on this chapter. Most share two lessons: work with
+Twenty types cover the questions examiners set on this chapter. Most share two lessons: work with
 fractions and ratios rather than amounts, and before solving, check which physical regime you are in
 (kelvin or Celsius, free or clamped, phase change complete or not, small excess or large).
 
@@ -1301,6 +1440,24 @@ calorimeter of negligible heat capacity. The final temperature is closest to:}
 {\SI{23.5}{\celsius}\archans{D}{$T_f=\dfrac{0.1(385)(100)+0.2(4186)(20)}{0.1(385)+0.2(4186)}
 =\dfrac{20594}{875.7}\approx\SI{23.5}{\celsius}$. Option (A) is the plain average; (B) weights by mass
 only; (C) weights by specific heat only, ignoring the masses.}}
+
+\archq{Errors in the method of mixtures}
+{``Which way does a careless step or an ignored heat loss push the result?'' about the experiment of
+\S\ref{sec:lab-mixtures}.}
+{Write the formula, $s=(m_w+m_{\text{eq}})s_w(T_f-T_w)/\bigl(m_s(T_s-T_f)\bigr)$, and ask how the slip changes each
+reading, or which heat it leaves out of the balance.}
+{Assuming that ``heat lost $=$ heat gained'' still holds when some heat has gone to the room, or reasoning
+about the true temperatures instead of the readings put into the formula.}
+{In the method of mixtures, the hot solid cools noticeably in the air while it is being moved from the
+heater to the calorimeter, and the student ignores this. The specific heat she calculates for the solid is:}
+{too large, because the solid was hotter than the reading $T_s$}
+{too small, because the solid delivers less heat than $m_ss(T_s-T_f)$}
+{unaffected, since heat lost by the solid still equals heat gained by the water}
+{too large, because the water then warms less\archans{B}{The solid enters below the recorded $T_s$, so the
+heat it gives the water is less than $m_ss(T_s-T_f)$ with the recorded $T_s$. The formula divides the
+(correct) heat gained by that too-large $m_s(T_s-T_f)$, so $s$ comes out too small. Option (A) has the
+solid hotter than recorded, when it is cooler; option (C) forgets the heat given to the air; option (D)
+gets the effect of a smaller rise backwards, since a smaller $T_f-T_w$ makes $s$ smaller.}}
 
 \archq{Heat from impact, friction or falling}
 {``A bullet strikes a target, a block slides to rest, or ice falls and melts; find the temperature rise
@@ -1536,6 +1693,11 @@ $\sigma_{\!s}=\SI{5.67e-8}{W.m^{-2}.K^{-4}}$ unless told otherwise.
 \item Two slabs of equal thickness $\ell$ and area $A$ but conductivities $K_1$ and $K_2$ are pressed
       together in series. Show that the combination conducts like a single slab, of thickness $2\ell$, with
       conductivity $K_{\text{eff}} = \dfrac{2K_1K_2}{K_1+K_2}$.
+\item In the method of mixtures (\S\ref{sec:lab-mixtures}), a copper calorimeter of mass \SI{120}{g}
+      ($s_c=\SI{385}{J.kg^{-1}.K^{-1}}$) holds \SI{150}{g} of water at \SI{20.0}{\celsius}. A \SI{100}{g} piece of
+      metal at \SI{100.0}{\celsius} is dropped in, and the mixture settles at \SI{25.0}{\celsius}. Find the water
+      equivalent of the calorimeter and the specific heat of the metal. By what percentage would the answer be
+      wrong if the calorimeter were neglected?
 \end{enumerate}
 
 \subsection*{Answers}
@@ -1586,6 +1748,11 @@ $\sigma_{\!s}=\SI{5.67e-8}{W.m^{-2}.K^{-4}}$ unless told otherwise.
       thickness $2\ell$ has $R_{\text{th}}=\dfrac{2\ell}{K_{\text{eff}}A}$, so
       $\dfrac{2}{K_{\text{eff}}} = \dfrac{1}{K_1}+\dfrac{1}{K_2}$, that is,
       $K_{\text{eff}} = \dfrac{2K_1K_2}{K_1+K_2}$, the harmonic mean.
+\item $m_{\text{eq}}=120\times385/4186\approx\SI{11.0}{g}$. Heat lost by the metal equals heat gained by the
+      water and the calorimeter,
+      \[0.100\,s\,(100.0-25.0)=(0.150+0.0110)(4186)(25.0-20.0),\]
+      so $s\approx\SI{449}{J.kg^{-1}.K^{-1}}$, close to the value for iron. If the calorimeter is
+      neglected, $s=0.150(4186)(5.0)/7.5=\SI{419}{J.kg^{-1}.K^{-1}}$, which is about $7\%$ too small.
 \end{enumerate}
 }
 

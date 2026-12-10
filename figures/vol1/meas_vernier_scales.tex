@@ -1,0 +1,51 @@
+% meas_vernier_scales: the main and vernier scales of vernier callipers, magnified
+% (Ch 1, fig:meas-vernier-scales).  1 MSD = 1 mm; 10 VSD = 9 MSD, so 1 VSD = 0.9 mm and
+% the least count is 1 MSD - 1 VSD = 0.1 mm = 0.01 cm.  The vernier's j-th mark sits at
+% v0 + 0.9 j (mm), where v0 is the position of the vernier zero on the main scale; it
+% coincides with a main-scale mark when v0 + 0.9 k is a whole number of millimetres,
+% which gives v0 = (that mark) - 0.9 k, that is, v0 = MSR + k(0.1 mm).
+%  (a) jaws closed, no zero error: v0 = 0, mark 10 meets main mark 9 mm.
+%  (b) a reading: v0 = 24.3 mm; k = 3 meets the main mark 27 mm.  Reading 2.43 cm.
+%  (c) positive zero error: v0 = +0.4 mm; k = 4 meets 4 mm.  Zero error +0.04 cm.
+%  (d) negative zero error: v0 = -0.3 mm; k = 7 meets 6 mm.  Zero error
+%      -(10 - 7)(0.01 cm) = -0.03 cm.
+% Drawn at 0.42 cm per millimetre (4.2 times life size).
+\begin{tikzpicture}
+  % #1 x-shift (cm), #2 y-shift (cm), #3 first main mark (mm), #4 last main mark (mm),
+  % #5 vernier zero v0 (mm), #6 coinciding vernier mark k, #7 caption text
+  \def\vpanel#1#2#3#4#5#6#7{%
+  \begin{scope}[xshift=#1cm-#3*0.42cm,yshift=#2cm,x=0.42cm,y=1cm]
+    \pgfmathsetmacro{\pa}{#3-0.6}\pgfmathsetmacro{\pb}{#4+0.6}
+    \filldraw[fill=cMoon!70,draw=cSteel,thin line] (\pa,0) rectangle (\pb,1.05);
+    \foreach \i in {#3,...,#4}{
+      \ifnum\i<0\relax\else
+      \pgfmathsetmacro{\len}{ifthenelse(mod(abs(\i),10)==0,0.55,ifthenelse(mod(abs(\i),5)==0,0.42,0.3))}
+      \draw[hair line,cInk] (\i,0) -- (\i,\len);
+      \pgfmathparse{mod(abs(\i),10)==0 ? 1 : 0}
+      \ifnum\pgfmathresult=1
+        \pgfmathtruncatemacro{\cmn}{\i/10}
+        \node[font=\footnotesize,inner sep=1pt,anchor=south] at (\i,0.55) {\cmn};
+      \fi\fi}
+    \pgfmathsetmacro{\va}{#5-0.9}\pgfmathsetmacro{\vb}{#5+9.9}
+    \filldraw[fill=cBlock!45,draw=cSteel,thin line] (\va,-0.78) rectangle (\vb,0);
+    \foreach \j in {0,...,10}{
+      \pgfmathsetmacro{\xv}{#5+0.9*\j}
+      \pgfmathsetmacro{\len}{ifthenelse(mod(\j,5)==0,0.42,0.3)}
+      \draw[hair line,cInk] (\xv,0) -- (\xv,-\len);}
+    \foreach \j in {0,5,10}{
+      \pgfmathsetmacro{\xv}{#5+0.9*\j}
+      \node[font=\footnotesize,inner sep=1pt,anchor=north] at (\xv,-0.42) {\j};}
+    % the coinciding pair, in primary
+    \pgfmathsetmacro{\xk}{#5+0.9*#6}
+    \draw[thin line,cPrim,line width=0.9pt] (\xk,-0.3) -- (\xk,0.3);
+    \node[font=\footnotesize,text=cPrim,anchor=south,inner sep=1pt] at (\xk,1.05) {$\downarrow$};
+    \node[font=\small,align=center,anchor=north] at ({0.5*(#3+#4)},-0.95) {#7};
+  \end{scope}}
+  \vpanel{0}{0}{-2}{12}{0}{10}{(a) Jaws closed, no zero error:\\10 VSD $=$ 9 MSD}
+  \vpanel{7.7}{0}{20}{34}{24.3}{3}{(b) A reading: $\SI{2.4}{cm}+3\times\SI{0.01}{cm}=\SI{2.43}{cm}$}
+  \vpanel{0}{-3.45}{-2}{12}{0.4}{4}{(c) Jaws closed, positive zero error:\\$+4\times\SI{0.01}{cm}=+\SI{0.04}{cm}$}
+  \vpanel{7.7}{-3.45}{-3}{11}{-0.3}{7}{(d) Jaws closed, negative zero error:\\$-(10-7)\times\SI{0.01}{cm}=-\SI{0.03}{cm}$}
+  % side labels for panel (a)
+  \node[font=\footnotesize,anchor=east,align=right] at (-0.35,0.5) {main\\scale};
+  \node[font=\footnotesize,anchor=east,align=right] at (0.3,-0.4) {vernier\\scale};
+\end{tikzpicture}

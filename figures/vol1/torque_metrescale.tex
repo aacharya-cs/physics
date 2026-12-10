@@ -1,0 +1,46 @@
+% torque_metrescale: finding a mass with a metre scale and the principle of moments
+% (Ch 14, fig:metrescale).  The scale (0 to 100 cm, drawn at 0.13 cm per cm) rests on a
+% knife edge at its own balance point G = 49.8 cm, so its weight and the knife-edge force
+% have no moment about G.  The unknown mass m hangs from a loop at 24.8 cm (d1 = 25.0 cm)
+% and the known M = 50.0 g from a loop at 85.9 cm (d2 = 36.1 cm), the fourth row of the
+% table in the text: m = M d2/d1 = 72.2 g.
+\begin{tikzpicture}[x=0.13cm,y=1cm]
+  \def\G{49.8}\def\xa{24.8}\def\xb{85.9}
+  % stand and knife edge
+  \filldraw[fill=cRock,draw=cInk,thin line] (\G,0) -- (\G-2.6,-0.55) -- (\G+2.6,-0.55) -- cycle;
+  \filldraw[fill=cRock!45,draw=cInk,thin line] (\G-1.2,-0.55) rectangle (\G+1.2,-2.0);
+  \fill[ground strip] (\G-14,-2.0) rectangle (\G+14,-2.18);
+  \draw[outline] (\G-14,-2.0) -- (\G+14,-2.0);
+  % the metre scale
+  \filldraw[fill=cAmber!30,draw=cInk,thin line] (0,0) rectangle (100,0.28);
+  \foreach \i in {0,...,100}{
+    \pgfmathsetmacro{\len}{ifthenelse(mod(\i,10)==0,0.16,ifthenelse(mod(\i,5)==0,0.11,0.06))}
+    \draw[hair line] (\i,0.28) -- ++(0,-\len);}
+  \foreach \i in {0,20,...,100}{\node[font=\footnotesize,inner sep=1pt,anchor=south] at (\i,0.28) {\i};}
+  \pic at (\G,0.1) {cm};
+  % unknown mass on a loop
+  \draw[thin line] (\xa,0.28) -- (\xa,-0.75);
+  \draw[thin line] (\xa-0.8,0.3) .. controls (\xa,0.42) .. (\xa+0.8,0.3);
+  \filldraw[body] (\xa-3.2,-0.75) rectangle (\xa+3.2,-1.35);
+  \node at (\xa,-1.05) {$m$};
+  \draw[force] (\xa,-1.35) -- (\xa,-2.05) node[anchor=north,cCrim,inner sep=1pt] {$mg$};
+  % known mass: hanger with slotted weights
+  \draw[thin line] (\xb,0.28) -- (\xb,-0.6);
+  \draw[thin line] (\xb-0.8,0.3) .. controls (\xb,0.42) .. (\xb+0.8,0.3);
+  \foreach \k in {0,1,2}{
+    \filldraw[fill=cMoon,draw=cInk,thin line] (\xb-3.5,-0.6-0.18*\k) rectangle (\xb+3.5,-0.78-0.18*\k);}
+  \node[anchor=west] at (\xb+4,-0.87) {$M=\SI{50.0}{g}$};
+  \draw[force] (\xb,-1.14) -- (\xb,-1.84) node[anchor=north,cCrim,inner sep=1pt] {$Mg$};
+  % distances from G
+  \def\yd{0.95}
+  \draw[dimtick] (\xa,0.42) -- (\xa,\yd+0.12);
+  \draw[dimtick] (\G,0.3) -- (\G,\yd+0.12);
+  \draw[dimtick] (\xb,0.42) -- (\xb,\yd+0.12);
+  \draw[dim] (\xa,\yd) -- node[above,cSteel] {$d_1$} (\G,\yd);
+  \draw[dim] (\G,\yd) -- node[above,cSteel] {$d_2$} (\xb,\yd);
+  % labels
+  \draw[leader] (\G+1.4,-0.3) -- (\G+3.6,-1.15);
+  \node[anchor=west,align=left] at (\G+3,-1.5) {knife edge at $G$,\\the scale's balance point};
+  \draw[leader] (\xa+1,0.36) -- (\xa+7,0.62);
+  \node[anchor=west,inner sep=1pt] at (\xa+7,0.62) {loop};
+\end{tikzpicture}

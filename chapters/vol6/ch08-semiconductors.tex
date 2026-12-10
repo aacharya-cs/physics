@@ -36,7 +36,8 @@ derived are marked as they arise.
 \scopebox{Semiconductor electronics is in the JEE Main and NEET syllabi (semiconductors, the junction
 diode and its characteristics, the rectifier, the LED, photodiode, solar cell and Zener diode, the Zener
 regulator, and the logic gates OR, AND, NOT, NAND and NOR), and the diode and Zener characteristics are
-listed among the experiments. Energy bands are not named in the syllabi, but the NCERT textbook teaches
+listed among the experiments, as is identifying a diode, an LED, a resistor and a capacitor from a mixed collection
+(Section~\ref{sec:lab-identify}). Energy bands are not named in the syllabi, but the NCERT textbook teaches
 them as the basis of everything else, and so does this chapter. It is not in the JEE Advanced syllabus. The transistor has been removed
 from the NCERT textbook and from these syllabi; it appears here only in a remark.}
 
@@ -1093,7 +1094,7 @@ vertical. Errors come from heating (the Zener voltage drifts by a few millivolts
 on the steep part, and from exceeding the safe current, which the series resistor exists to prevent.
 \end{remarkbox}
 
-\subsection{Light from a junction: the LED}
+\subsection{Light from a junction: the LED}\label{sec:led}
 When an electron in the conduction band recombines with a hole, it drops across the gap and must give up an energy of about
 $E_g$ (Figure~\ref{fig:semi-emit-absorb}a). In silicon and germanium this energy goes almost entirely into vibrations of the
 lattice, as heat. In some compound semiconductors, such as gallium arsenide and gallium nitride, it is emitted as a photon. A
@@ -1235,6 +1236,118 @@ energy to the lattice as heat.
 that is $14/0.52\approx27$ cells, and commercial \SI{12}{V} panels use 36, to allow for heating and dimmer light (both lower
 $V_{\mathrm{oc}}$). \ans{$\mathrm{FF}\approx0.83$; $15\%$; about 27 cells (36 in practice)}
 \end{exbox}
+
+\subsection{In the laboratory: identifying a diode, an LED, a resistor and a capacitor}\label{sec:lab-identify}
+
+A diode, an LED, a small resistor and a small capacitor are all little objects with two wire leads, and once their
+markings have rubbed off they can be hard to tell apart by eye. They are easy to tell apart by what they do when a small
+voltage is put across them and then reversed, and a multimeter does exactly that. This experiment uses nearly every idea
+of the last three sections.
+
+\emph{Aim and principle.} To identify each component of a mixed collection with a multimeter. The four respond to a small
+applied voltage in four different ways:
+\begin{itemize}[nosep]
+\item a \emph{resistor} obeys Ohm's law (\chref{ch:current}, Section~\ref{sec:ohm}): the current is proportional to the
+voltage whichever way it is applied, so the reading is the same in both directions;
+\item a \emph{diode} conducts in one direction only (Section~\ref{sec:diode}): forward, with a drop of about \SI{0.6}{V}
+(silicon) or \SI{0.3}{V} (germanium) at a milliampere; reversed, practically not at all;
+\item an \emph{LED} is also a diode and conducts one way only, but its forward drop is roughly $E_g/e$, about
+\SIrange{1.8}{3}{V} (Section~\ref{sec:led}), and it glows while it conducts;
+\item a \emph{capacitor} passes no steady current, because its plates are separated by an insulator; but while it charges,
+a current flows that dies away exponentially (\chref{ch:circuits}, Section~\ref{sec:rc}). So its reading starts low and
+climbs to ``infinite'' as it charges; with the leads reversed it charges the other way, and the same happens again.
+\end{itemize}
+On its resistance and diode-test settings the multimeter is itself a small source (Figure~\ref{fig:semi-lab-identify}b).
+An internal cell drives a small current out of the red terminal, through the component and back into the black (COM)
+terminal; on a digital meter, therefore, the red lead is the positive one. On the diode-test setting the meter supplies
+about \SI{1}{mA} from up to about \SI{3}{V} and displays the voltage across the component; on a resistance range it
+displays that voltage divided by its known test current. ``OL'' (over the limit) means that too little current flows to
+measure: an open circuit, as far as the meter can tell.
+
+\emph{Apparatus.} A digital multimeter with resistance and diode-test settings, the components, and crocodile-clip leads
+(Figure~\ref{fig:semi-lab-identify}a).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_lab_identify}
+\figcaption{fig:semi-lab-identify}{Testing a component with a multimeter. (a) On the diode-test setting, with the red
+lead on the anode of a silicon diode, the meter reads its forward drop, \SI{0.62}{V}; reversed, it reads OL. (The red lead
+is drawn red because the real lead is; it is not a force.) (b) What the meter does on its resistance and diode-test
+settings: an internal source drives a small current $I$ out of the red terminal, through the unknown component $X$ and back
+into COM, and the meter shows the voltage across $X$, or that voltage divided by the test current.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Look first: an LED usually has a coloured or clear body with a flat on its rim and a longer lead on the anode side;
+a capacitor's body is often marked in microfarads. Use these as hints only, and let the meter decide.
+\item Discharge any capacitor by touching its two leads together. A charged capacitor drives its own current through the
+meter, which gives a false reading and can damage it.
+\item Set a resistance range (\SI{20}{k\ohm}, say). Touch the red lead to one end of the component and the black to the
+other; read the display. Reverse the leads and read again. Hold each lead by its insulation, never both metal tips with
+your fingers, because your body, some \SI{100}{k\ohm} or more between the hands, would then be in parallel with the component.
+\item Repeat both ways on the diode-test setting, watching the component for light. This setting is needed for the LED: on
+a resistance range many meters apply less than \SI{1}{V}, too little to make an LED conduct, and it then reads OL both
+ways, like a broken lead. The diode test's \SI{3}{V} is enough to light it faintly, yet below the LED's reverse breakdown of
+about \SI{5}{V} (Section~\ref{sec:led}), and its current is limited.
+\item Wherever a reading drifts, watch it for a few seconds and note whether it climbs to OL.
+\item Sort the components by Table~\ref{tab:semi-lab-identify}: the same reading both ways (resistor); one way only, no light
+(diode); one way only, with light (LED); a reading that climbs to OL in both directions (capacitor).
+\end{enumerate}
+
+\emph{Observations.} Table~\ref{tab:semi-lab-identify} gives the readings for four unmarked components, P to S. Nothing is
+plotted here: the test is of kind, not of amount.
+
+\begin{tablebox}{Multimeter readings for four unmarked components}
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}\toprule
+ & \multicolumn{2}{l}{\textbf{resistance range}} & \multicolumn{2}{l}{\textbf{diode-test setting}}\\
+ & one way & reversed & one way & reversed\\\midrule
+P & \SI{4.68}{k\ohm} & \SI{4.68}{k\ohm} & OL & OL\\
+Q & \SI{5.6}{k\ohm} & OL & \SI{0.62}{V} & OL\\
+R & OL & OL & \SI{1.79}{V}, glows red & OL\\
+S & rises from $0$ to OL & rises from $0$ to OL & rises to OL in \SI{0.5}{s} & rises to OL\\\bottomrule
+\end{tabular}\label{tab:semi-lab-identify}
+\end{tablebox}
+
+\begin{exbox}{Which is which?}\label{ex:semi-lab-identify}
+Use Table~\ref{tab:semi-lab-identify} to identify P, Q, R and S, and say which lead of Q and of R is the anode, if the ``one
+way'' readings had the red lead on the lead marked with paint. Then (a) check that P agrees with its colour code, yellow,
+violet, red, gold (\SI{4.7}{k\ohm}, tolerance \SI{5}{\percent}), when the meter's accuracy is $\pm(\SI{0.8}{\percent}+2\text{ digits})$;
+(b) estimate the band gap and the colour of R; (c) estimate the capacitance of S.
+
+\stepn{1} \textbf{Identify.} P reads the same both ways: a resistor. (On the diode test it reads OL both ways only because
+the diode-test range ends at about \SI{2}{V}, which \SI{1}{mA} through \SI{4.68}{k\ohm} would exceed.) Q conducts one way
+only, with a drop of \SI{0.62}{V} and no light: a silicon diode. R conducts one way only, drops \SI{1.79}{V} and glows: an
+LED. S passes current only while its reading climbs, in both directions: a capacitor. A diode or LED conducts when its
+anode is positive, and the red lead is the positive one, so the painted lead is the anode of Q and of R.
+
+\stepn{2} \textbf{The resistor's tolerance.} The meter's uncertainty is $0.008\times4.68+0.02=\SI{0.06}{k\ohm}$ (two digits of
+the last place, \SI{0.01}{k\ohm} each), so $P=\SI{4.68 \pm 0.06}{k\ohm}$, from \SIrange{4.62}{4.74}{k\ohm}. The colour code
+allows \SIrange{4.47}{4.94}{k\ohm}. The whole range of the measurement lies inside the allowed range, so the resistor is
+within tolerance; the measurement is good to \SI{1.2}{\percent}, four times finer than the tolerance it tests.
+
+\stepn{3} \textbf{The LED.} Its forward drop is roughly $E_g/e$ (Section~\ref{sec:led}), so $E_g\approx\SI{1.8}{eV}$ and
+$\lambda\approx1240/1.79=\SI{690}{nm}$. The rule $eV\approx E_g$ is rough, good to perhaps \SI{0.1}{V}, so
+$\lambda$ lies between $1240/1.89=\SI{660}{nm}$ and $1240/1.69=\SI{730}{nm}$: red, as seen.
+
+\stepn{4} \textbf{The capacitor.} On the diode test the meter pushes about \SI{1}{mA} into S, and the display reaches OL,
+\SI{2.0}{V}, after about \SI{0.5}{s}. If the current stayed at \SI{1}{mA}, the charge delivered would be
+$q=It=\SI{5e-4}{C}$, and $C=q/V=\num{5e-4}/2.0=\SI{2.5e-4}{F}$, about \SI{250}{\micro\farad}. The current falls a little as the
+voltage rises, so this is an estimate of size only; a capacitance range, if the meter has one, measures it properly.
+\ans{P resistor (within tolerance), Q silicon diode, R red LED ($E_g\approx\SI{1.8}{eV}$), S capacitor (about
+\SI{250}{\micro\farad})}
+\end{exbox}
+
+\emph{Sources of error.} The commonest mistake is the polarity. On a digital meter the red lead is positive, as here; but
+on an analogue (needle) multimeter's resistance range the internal cell's positive terminal is connected to the black COM
+socket, so that the needle deflects the right way, and a diode then conducts with its anode on the \emph{black} lead. Test a
+diode of known polarity first. Next, an LED tested only on a resistance range looks open in both directions, for want of
+voltage; use the diode test. A small capacitor, below about \SI{1}{\micro\farad}, charges in a few milliseconds and reads OL at
+once, like an open circuit, while a leaky electrolytic capacitor settles at a large but finite resistance instead of OL;
+a capacitance range settles both. Fingers on both tips put the body's resistance in parallel with a large resistor, and an
+uncharged-looking capacitor may still hold charge: discharge it first.
 
 \section{Digital Electronics and Logic Gates}\label{sec:logic-gates}
 
@@ -1416,6 +1529,9 @@ signals combined by logic gates are the basis of digital electronics, and NAND o
 \item Optoelectronics: LED (forward bias, $\lambda\approx hc/E_g$, direct-gap materials); photodiode (reverse bias, current
       $\propto$ intensity, only $\lambda<\lambda_g$); solar cell (no bias, fourth quadrant; short-circuit
       current $I_{\mathrm{sc}}$, open-circuit voltage $V_{\mathrm{oc}}$, fill factor $P_{\max}/V_{\mathrm{oc}}I_{\mathrm{sc}}$).
+\item Identifying components with a multimeter (red lead positive on a digital meter): a resistor reads the same both ways; a
+      diode conducts one way only; an LED conducts one way and glows (use the diode test); a capacitor's reading climbs to OL
+      in both directions.
 \item Gates: OR $A+B$, AND $A\cdot B$, NOT $\overline A$, NAND $\overline{A\cdot B}$, NOR $\overline{A+B}$; De Morgan
       $\overline{A+B}=\overline A\cdot\overline B$, $\overline{A\cdot B}=\overline A+\overline B$; NAND and NOR are universal.
 \end{itemize}
@@ -1524,6 +1640,19 @@ current is only $I_0$, so the photocurrent $I_{\mathrm{ph}}$ changes it by a lar
 impossible: the bias does not touch the light; (C) is false: absorption happens in any bias (a solar cell has none); (D) is false: a
 diode conducts forward safely if the current is limited.}}
 
+\archq{Identifying a component with a multimeter}
+{``A component is tested with a multimeter in both directions; from the behaviour of the reading, say what it is.''}
+{Resistor: the same reading both ways. Diode: low one way, OL the other. LED: the same, and it glows. Capacitor: a reading
+that starts low and climbs to OL, in \emph{both} directions, because a current flows only while it charges
+(Section~\ref{sec:lab-identify}).}
+{Taking the brief initial current of a capacitor for conduction, and calling it a diode or a resistor; or calling an LED
+that reads OL both ways on a resistance range broken, when the range simply supplies too little voltage.}
+{An unmarked component is tested on the resistance range of a multimeter. The reading starts low and rises steadily to OL
+(infinite resistance); with the leads reversed, exactly the same happens. The component is:}
+{a junction diode}{a resistor}{a capacitor}{an LED\archans{C}{A current flows only while the capacitor charges, so the
+reading climbs to OL; reversed, it charges the other way and the same happens. Option (A) would read low one way and OL
+the other, steadily; (B) would give the same steady reading both ways; (D) behaves like (A) and also glows.}}
+
 \section{Practice Problems}\label{sec:practice-semi}
 
 The problems run from routine to demanding. Take $e=\SI{1.6e-19}{C}$, $k_B=\SI{8.62e-5}{eV/K}$, $hc=\SI{1240}{eV.nm}$,
@@ -1565,6 +1694,9 @@ $\mu_h=\SI{0.048}{m^2.V^{-1}.s^{-1}}$.
 \item\label{pp:semi-solar} A solar cell has $I_{\mathrm{sc}}=\SI{2.5}{A}$, $V_{\mathrm{oc}}=\SI{0.62}{V}$ and fill factor $0.78$. Find its maximum power, and
       its efficiency if it has an area of \SI{100}{cm^2} in sunlight of \SI{1000}{W/m^2}. By how much does $V_{\mathrm{oc}}$ change if the light
       intensity doubles ($\eta=1$, \SI{300}{K})?
+\item\label{pp:semi-lab-meter} With a digital multimeter, component X reads \SI{1.00}{k\ohm} with the leads either way round.
+      Component Y, on the diode-test setting, reads \SI{0.31}{V} with the red lead on its lead A and OL with the leads reversed,
+      and does not glow. Identify X and Y, say which lead of Y is the anode, and suggest what Y is made of.
 \end{enumerate}
 
 \subsection*{Answers}
@@ -1593,6 +1725,9 @@ $\mu_h=\SI{0.048}{m^2.V^{-1}.s^{-1}}$.
       and a fourth inverts it: four gates.
 \item $P_{\max}=0.78\times0.62\times2.5=\SI{1.21}{W}$; input $1000\times0.010=\SI{10}{W}$, efficiency $12\%$. Doubling the light doubles $I_{\mathrm{ph}}$, so
       $V_{\mathrm{oc}}=(k_BT/e)\ln(1+I_{\mathrm{ph}}/I_0)$ rises by $(k_BT/e)\ln2=\SI{18}{mV}$.
+\item X is a resistor (the same reading both ways, as Ohm's law requires). Y conducts one way only and gives no light: a
+      junction diode. The red lead is positive on a digital meter, so A is the anode. A forward drop of about \SI{0.3}{V} at
+      the test current, against about \SI{0.6}{V} for silicon, points to germanium.
 \end{enumerate}
 }
 

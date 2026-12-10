@@ -536,6 +536,135 @@ taller. On Mars, where $g$ is about $0.38$ of its value on Earth, Olympus Mons r
 as the same estimate predicts. \ans{about \SI{10}{km}}
 \end{exbox}
 
+\subsection{In the laboratory: Young's modulus of a wire by Searle's method}\label{sec:lab-searle}
+
+Every calculation in this chapter needs a value of $Y$, and Table~\ref{tab:solids-moduli} simply quotes one.
+This experiment, part of the practical syllabus, measures it.
+
+\emph{Aim and principle.} The aim is to find Young's modulus of the material of a wire by hanging known loads on
+it and measuring how much it stretches. By Section~\ref{sec:solids-moduli}, a wire of length $\ell$ and diameter
+$d$, so of cross-sectional area $A=\pi d^2/4$, stretches under a load of mass $M$ by
+\[
+\Delta\ell=\frac{Mg\ell}{AY},\qquad\text{so}\qquad
+Y=\frac{4g\ell}{\pi d^2}\cdot\frac{M}{\Delta\ell}.
+\]
+The extension is proportional to the load, and $M/\Delta\ell$ is the reciprocal of the slope of a graph of
+$\Delta\ell$ against $M$. The difficulty is the size of $\Delta\ell$. A steel wire \SI{2.5}{m} long and
+\SI{0.8}{mm} thick stretches by about \SI{0.12}{mm} for each \SI{0.5}{kg} added, a strain of a few parts in
+$10^5$. Anything else that changes the length by a similar amount would spoil the measurement, and two such
+things are always present. A change of room temperature of \SI{1}{K} changes the length of the wire by about
+\SI{0.03}{mm} (thermal expansion, \chref{ch:thermal}); and the beam or bracket that holds the wire sags a
+little when the load is increased, lowering the whole wire.
+
+\emph{Apparatus.} Searle's method beats both with a second wire (Figure~\ref{fig:solids-searle}). Two wires of the
+same material, length and thickness hang side by side from the same rigid support. The \emph{reference wire}
+carries a fixed load that keeps it taut; the \emph{experimental wire} carries a hanger to which slotted masses
+are added. At their lower ends the wires hold two frames, linked loosely so that they stay parallel but can
+slide up and down past each other. A spirit level is hinged on the reference frame, and its other end rests on
+the tip of a micrometer screw carried by the experimental frame. When the experimental wire stretches, its frame
+drops relative to the reference frame and the bubble moves off centre; turning the screw until the bubble is
+central again raises that end by exactly the extension, which is read on the micrometer (pitch \SI{0.5}{mm},
+$50$ divisions, least count \SI{0.01}{mm}). A temperature change or a sag of the support moves both frames by the
+same amount, so the level does not tilt: the apparatus measures only the \emph{difference} between the two
+wires, which is the stretch caused by the added load. Also needed: a metre scale, a screw gauge, and slotted
+masses of \SI{0.5}{kg}.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{solids_searle}
+\figcaption{fig:solids-searle}{Searle's apparatus (schematic; the real wires are about \SI{2.5}{m} long). The
+level is hinged on the reference frame and rests on the micrometer screw of the experimental frame. Loading the
+experimental wire tilts the level; the screw is turned until the bubble is central again, and the change in its
+reading is the extension. Warming, cooling or a sagging support moves both frames together and leaves the level
+untouched.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Hang the hanger on the experimental wire and leave it for a few minutes. A wire with kinks in it would
+      ``stretch'' at first merely by straightening, which has nothing to do with $Y$.
+\item Measure the length $\ell$ of the experimental wire, from the support to the point where it is clamped to
+      the frame, with a metre scale.
+\item Measure the diameter $d$ with the screw gauge of \chref{ch:measurement} (Section~\ref{sec:lab-screw-gauge}),
+      after finding its zero error: at five or six places along the wire, and at each place in two
+      perpendicular directions. Since $d$ enters $Y$ squared, it deserves the most care, and a wire is never
+      perfectly round or perfectly uniform.
+\item Turn the micrometer until the bubble is exactly central and note the reading. Always make the final
+      approach to the setting by turning the screw the same way, to avoid backlash (the slack in the thread
+      that makes the reading depend on the direction of turning).
+\item Add \SI{0.5}{kg}, wait about a minute (a loaded wire goes on stretching very slightly for a while),
+      re-centre the bubble and note the reading. Repeat up to \SI{3.0}{kg}. The largest load must keep the stress
+      well inside the elastic limit (Section~\ref{sec:solids-curve}); here it is about \SI{6e7}{Pa}, a small
+      fraction of the yield strength of steel.
+\item Remove the masses one at a time, taking a reading at each step. The unloading readings should agree with
+      the loading ones. If they stay noticeably larger and do not return to the starting reading, the wire has
+      taken a permanent set: it was loaded beyond its elastic limit, and the readings are worthless for $Y$.
+\end{enumerate}
+
+\emph{Observations and what is plotted.} Table~\ref{tab:solids-searle} gives a set of readings for a steel wire
+of length $\ell=\SI{250.0}{cm}$. Five diameter readings, $0.080$, $0.081$, $0.079$, $0.080$ and $0.080$\,cm
+(already corrected for zero error), give a mean of $d=\SI{0.0800}{cm}$. For each load the loading and unloading
+readings are averaged, which evens out the slight lag of the wire, and the extension is the mean reading minus
+the mean reading with no added mass. Plotted against the load (Figure~\ref{fig:solids-searle-graph}), the
+extensions lie on a straight line through the origin, which is Hooke's law; its slope is $\Delta\ell/M$.
+
+\begin{tablebox}{Searle's method: micrometer readings for a steel wire ($\ell=\SI{250.0}{cm}$, $d=\SI{0.0800}{cm}$)}
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Added load $M$ (kg) & $0$ & $0.5$ & $1.0$ & $1.5$ & $2.0$ & $2.5$ & $3.0$\\
+\midrule
+Loading (mm) & $5.00$ & $5.12$ & $5.24$ & $5.37$ & $5.49$ & $5.61$ & $5.73$\\
+Unloading (mm) & $5.01$ & $5.13$ & $5.25$ & $5.38$ & $5.49$ & $5.62$ & $5.73$\\
+Extension $\Delta\ell$ (mm) & $0$ & $0.120$ & $0.240$ & $0.370$ & $0.485$ & $0.610$ & $0.725$\\
+\bottomrule
+\end{tabular}\label{tab:solids-searle}
+\end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{solids_searle_graph}
+\figcaption{fig:solids-searle-graph}{Extension against added load for the readings of Table~\ref{tab:solids-searle}.
+The points lie on a straight line through the origin, as Hooke's law requires; its slope, $\Delta\ell/M=\SI{0.486}{mm}$
+per \SI{2.0}{kg}, or \SI{0.243}{mm/kg}, gives $Y$. A curve bending upwards at the right would mean the elastic limit
+had been passed.}
+\end{figure}
+
+\begin{exbox}{Young's modulus of steel from Searle's readings}\label{ex:solids-searle}
+Use the readings of Table~\ref{tab:solids-searle} to find $Y$ and its uncertainty. The metre scale reads to
+\SI{0.1}{cm}, the screw gauge to \SI{0.001}{cm} and the micrometer to \SI{0.01}{mm}; take $g=\SI{9.8}{m/s^2}$.
+
+\stepn{1} \textbf{The slope.} The best line in Figure~\ref{fig:solids-searle-graph} rises \SI{0.486}{mm} over
+\SI{2.0}{kg}, so $\Delta\ell/M=\SI{0.243}{mm/kg}=\SI{2.43e-4}{m/kg}$. (A least-squares fit of the seven points
+gives the same slope to three figures.)
+
+\stepn{2} \textbf{The area.} $A=\pi d^2/4=\pi(\SI{8.00e-4}{m})^2/4=\SI{5.027e-7}{m^2}$.
+
+\stepn{3} \textbf{Young's modulus.}
+\[
+Y=\frac{g\ell}{A\,(\Delta\ell/M)}=\frac{(9.8)(2.500)}{(\num{5.027e-7})(\num{2.43e-4})}=\SI{2.01e11}{Pa}.
+\]
+
+\stepn{4} \textbf{The uncertainty}, by the rules of \chref{ch:measurement} (Section~\ref{sec:propagation}): the
+relative errors add, and $d$ counts twice because it is squared. Length: $0.1/250.0=0.04\%$. Diameter:
+$2\times0.001/0.080=2.5\%$. Slope: the largest extension, \SI{0.725}{mm}, is uncertain by about one least count,
+\SI{0.01}{mm}, which is $1.4\%$. Total: $0.04+2.5+1.4\approx3.9\%$, or \SI{0.08e11}{Pa}.
+
+\smallskip
+So $Y=(2.01\pm0.08)\times10^{11}$\,\si{Pa}, in agreement with the \SI{200}{GPa} of Table~\ref{tab:solids-moduli}. The
+diameter, measured with the finest instrument on the bench, still contributes almost two thirds of the
+uncertainty, because it is the smallest quantity measured and it is squared. \ans{$Y=(2.01\pm0.08)\times10^{11}$\,\si{Pa}}
+\end{exbox}
+
+\emph{Sources of error.} The diameter is the main one, for the reason just seen; measuring it at many places and in
+two directions, and correcting the zero error of the screw gauge, is the remedy, and a long wire helps by making
+the extension, the other small quantity, larger. Kinks in the wire, which straighten under the first loads, are
+removed by leaving the hanger on before starting. The wire goes on creeping slightly after each load is added, so
+each reading is taken after the same short wait, and loading and unloading readings are averaged. Backlash in the
+micrometer is avoided by always approaching the setting from the same side. Changes of temperature and the
+yielding of the support, which could otherwise be as large as the extensions themselves, are cancelled by the
+reference wire; that is the whole point of Searle's design.
+
 \why{Elasticity is where physics meets civil and mechanical engineering. The thickness of a crane rope is
 set so that its working stress is a safe fraction of its yield strength; the ropes, pillars and beams of
 every structure are sized by $\Delta\ell=F\ell/AY$, the stress limit, and the depression formulas of this
@@ -565,11 +694,13 @@ stresses well inside that limit, using shape as much as material to do so.
 \item Elastic energy $U=\tfrac12F\,\Delta\ell$; energy density $u=\tfrac12\sigma\epsilon=\sigma^{2}/2Y$.
 \item A cantilever sags by $F\ell^{3}/3YI_g$ with $I_g=\int y^{2}dA$; depth and distance from the neutral
       axis buy stiffness, which is why girders are I-shaped and bones hollow.
+\item Searle's method measures $Y$ from the slope of extension against load; a reference wire cancels
+      temperature changes and the sag of the support, and the squared diameter dominates the error.
 \end{itemize}
 
 \section{Problem Types}\label{sec:types-solids}
 
-Six types cover the elasticity questions examiners set. Almost all of them rest on $\Delta\ell=F\ell/AY$
+Seven types cover the elasticity questions examiners set. Almost all of them rest on $\Delta\ell=F\ell/AY$
 and on remembering that a material fails at a given \emph{stress}.
 
 \archq{Elongation when the dimensions change}
@@ -649,6 +780,22 @@ enters twice because there are two sideways directions.}
 V/V=(1-2\times0.25)(0.20\%)=0.10\%$. Option (B) ignores the sideways contraction; option (C) assumes
 volume is conserved; option (D) adds the lateral strain instead of subtracting it.}}
 
+\archq{Error in Young's modulus from Searle's experiment}
+{``Find the maximum percentage error in $Y$'' from the least counts of the instruments used in
+Searle's experiment (Section~\ref{sec:lab-searle}).}
+{Write $Y=4Mg\ell/(\pi d^2\Delta\ell)$ and add the relative errors of the measured quantities, each
+multiplied by its power: $\Delta Y/Y=\Delta\ell_{\text{wire}}/\ell+2\,\Delta d/d+\Delta(\Delta\ell)/\Delta\ell$.}
+{Forgetting that the diameter is squared, so that its relative error counts twice; or squaring the
+extension too, which enters only to the first power.}
+{In Searle's experiment the length of the wire is \SI{200.0}{cm} (metre scale, least count
+\SI{0.1}{cm}), its diameter \SI{0.040}{cm} (screw gauge, least count \SI{0.001}{cm}) and the extension
+\SI{0.080}{cm} (micrometer, least count \SI{0.001}{cm}). Neglecting any error in the load, the maximum
+percentage error in $Y$ is about:}
+{$3.8\%$}{$2.5\%$}{$7.6\%$}{$6.3\%$\archans{D}{The relative errors are $0.1/200.0=0.05\%$ for the
+length, $0.001/0.040=2.5\%$ for the diameter and $0.001/0.080=1.25\%$ for the extension. The diameter is
+squared, so $\Delta Y/Y=0.05+2(2.5)+1.25\approx6.3\%$. Option (A) counts the diameter once; option (B)
+keeps only the diameter's error; option (C) doubles the extension's error as well.}}
+
 \section{Practice Problems}\label{sec:practice-solids}
 
 The problems below are of standard examination difficulty. Take $g=\SI{9.8}{m/s^2}$ and use
@@ -670,6 +817,10 @@ Table~\ref{tab:solids-moduli} where a modulus is not given.
 \item A steel wire hangs vertically from a support. Its breaking stress is \SI{4.0e8}{Pa} and its density
       \SI{7800}{kg/m^3}. How long can it be before it breaks under its own weight? Does the answer depend
       on its thickness?
+\item In Searle's experiment (Section~\ref{sec:lab-searle}) a wire \SI{2.00}{m} long and \SI{0.050}{cm} in
+      diameter gives a graph of extension against added load with a slope of \SI{0.83}{mm/kg}. Find Young's
+      modulus and suggest the material. If the diameter is known only to \SI{\pm0.001}{cm}, what percentage
+      error in $Y$ does this alone cause?
 \end{enumerate}
 
 \subsection*{Answers}
@@ -690,6 +841,10 @@ Table~\ref{tab:solids-moduli} where a modulus is not given.
       \approx\SI{5.2}{km}$. The area cancels, so the thickness does not matter: a thicker wire is heavier in
       exact proportion to its greater strength. (This is the mountain estimate of
       Example~\ref{ex:solids-mountain} for a wire.)
+\item $A=\pi(\SI{0.25e-3}{m})^2=\SI{1.96e-7}{m^2}$, and
+      $Y=\dfrac{g\ell}{A\,(\Delta\ell/M)}=\dfrac{(9.8)(2.00)}{(\num{1.96e-7})(\num{0.83e-3})}\approx\SI{1.2e11}{Pa}$,
+      the value for copper in Table~\ref{tab:solids-moduli}. The diameter is squared, so its error contributes
+      $2\times0.001/0.050=4\%$.
 \end{enumerate}
 }
 

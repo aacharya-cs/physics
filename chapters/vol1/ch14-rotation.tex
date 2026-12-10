@@ -143,7 +143,7 @@ other has arm $d$, so $\tau=Fd$; moving $O$ elsewhere adds as much torque from o
 from the other, so a couple has the same torque $Fd$ about \emph{every} point. Zero net force is
 therefore not enough for a rigid body to stay at rest.
 
-\begin{keybox}{Equilibrium of a rigid body and the principle of moments}
+\begin{keybox}{Equilibrium of a rigid body and the principle of moments}\label{key:moments}
 A rigid body at rest stays at rest only if \emph{both}
 \[
 \textstyle\sum\vF_{\text{ext}}=\vc{0}\quad\text{(no translation)}\qquad\text{and}\qquad
@@ -164,6 +164,113 @@ For a body that is \emph{accelerating}, the net force is not zero, and torques a
 differ. Moments may then be taken only about a fixed axis or about the centre of mass (see the scope of
 $\tau=I\alpha$ below), which is why \chref{ch:circdyn} took moments about $G$ for the cornering cyclist.
 \end{trapbox}
+
+\subsection{In the laboratory: the mass of a body with a metre scale}\label{sec:lab-metre-scale}
+
+The seesaw rule of the box above, mass times distance on one side equals mass times distance on the other, is
+also a way to weigh. With a metre scale, a knife edge and one known mass, the principle of moments measures an
+unknown mass to about $1\%$, with no balance at all.
+
+\paragraph{Aim and principle.} To find the mass $m$ of a small body using the principle of moments
+(Result~\ref{key:moments}). The metre scale rests on a knife edge at its own balance point $G$; the body hangs
+from a loop of thread a distance $d_1$ from $G$ on one side, and a known mass $M$ hangs a distance $d_2$ from $G$ on
+the other, its loop slid along until the scale rests horizontal. Four forces act on the balanced scale: the two
+thread tensions, equal to $mg$ and $Mg$ because each hanging body is itself at rest; the scale's own weight, which
+acts at its centre of mass; and the upward push of the knife edge. A body supported at a single point balances only
+when its centre of mass is directly above that point (\chref{ch:com}), otherwise its own weight would have a moment
+about it, so $G$ \emph{is} the centre of mass of the scale. The scale's weight and the knife edge's push therefore both act at
+$G$ and have no moment about it, which is the reason for balancing the scale there first. Taking moments about $G$,
+\[
+mg\,d_1=Mg\,d_2\qquad\Longrightarrow\qquad m=M\,\frac{d_2}{d_1}.
+\]
+The factor $g$ cancels, so the method compares masses, not weights: it would give the same answer on the Moon.
+Repeated for several $d_1$, it predicts that $d_2$ is proportional to $d_1$, with slope $m/M$.
+
+\paragraph{Apparatus.} A metre scale (least count \SI{0.1}{cm}); a sharp knife edge (a metal wedge) on a stand; two
+loops of thin thread; a known mass, here a hanger with slotted masses totalling $M=\SI{50.0}{g}$; and the body
+(Figure~\ref{fig:metrescale}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{torque_metrescale}
+\figcaption{fig:metrescale}{Weighing with a metre scale. The scale rests on a knife edge at its own balance point
+$G$, so its weight and the knife edge's push both act at $G$ and have no moment about it. The unknown $m$ hangs at
+$d_1$ on one side and the known $M$ at $d_2$ on the other; at balance $m\,d_1=M\,d_2$. The positions drawn are those
+of the fourth row of Table~\ref{tab:metrescale}.}
+\end{figure}
+
+\paragraph{Procedure.}
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{Find $G$.} Slide the scale alone along the knife edge until it rests horizontal, and read the mark
+over the edge. A perfectly uniform scale would balance at \SI{50.0}{cm}, but wood varies in density and the ends
+wear, so $G$ must be found, not assumed (here $G=\SI{49.8}{cm}$). Leave the scale at this position throughout.
+\item \textbf{Hang the body} from a loop at a chosen distance $d_1$ from $G$, say \SI{10}{cm}, and the known mass
+from a loop on the other side. Slide the second loop until the scale again rests horizontal. Thin thread is used
+because it is light, so its own mass can be ignored, and because a fine loop touches the scale along a line whose
+position can be read to \SI{0.1}{cm}.
+\item \textbf{Test the balance.} Tap the scale gently: when balanced, it rocks about the horizontal and settles
+back. A sharp edge matters here, because a blunt one lets the scale rest level over a range of positions of
+the loop, and the reading is then uncertain by the width of that range.
+\item \textbf{Read both loops} with the eye directly above each, where the thread crosses the graduated edge, to
+avoid parallax across the thickness of the scale.
+\item \textbf{Repeat} for $d_1=15$, $20$, $25$ and \SI{30}{cm}, keeping the knife edge at $G$, and plot $d_2$
+against $d_1$.
+\end{enumerate}
+
+\paragraph{Observations and the graph.} Table~\ref{tab:metrescale} gives one student's readings. Each distance
+is the difference of two scale readings, $d_1=G-x_1$ and $d_2=x_2-G$. The five values of $m$ agree to within
+$1\%$, and the graph of $d_2$ against $d_1$ (Figure~\ref{fig:metrescale-graph}) is a straight line through the
+origin, as the principle of moments requires. Its slope is $m/M$.
+
+\begin{tablebox}{Weighing with a metre scale ($G=\SI{49.8}{cm}$, $M=\SI{50.0}{g}$)}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccccc@{}}\toprule
+Loop of $m$, $x_1$ (cm) & Loop of $M$, $x_2$ (cm) & $d_1$ (cm) & $d_2$ (cm) & $m=M\,d_2/d_1$ (g)\\\midrule
+$39.8$ & $64.3$ & $10.0$ & $14.5$ & $72.5$\\
+$34.8$ & $71.3$ & $15.0$ & $21.5$ & $71.7$\\
+$29.8$ & $78.6$ & $20.0$ & $28.8$ & $72.0$\\
+$24.8$ & $85.9$ & $25.0$ & $36.1$ & $72.2$\\
+$19.8$ & $92.9$ & $30.0$ & $43.1$ & $71.8$\\\bottomrule
+\end{tabular}\label{tab:metrescale}
+\end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{torque_metrescale_graph}
+\figcaption{fig:metrescale-graph}{The readings of Table~\ref{tab:metrescale}: $d_2$ against $d_1$. The points lie on
+a straight line through the origin, as $m\,d_1=M\,d_2$ requires, and its slope, $28.8/20.0=1.44$, is $m/M$. A
+point off the line would expose a bad reading at once, which a single balance could not.}
+\end{figure}
+
+\begin{exbox}{The mass from the readings}\label{ex:metrescale}
+Find $m$ from Table~\ref{tab:metrescale}, with its uncertainty.
+
+\stepn{1} \textbf{From the graph.} The best line through the origin has slope $1.44$ (the triangle of
+Figure~\ref{fig:metrescale-graph}: $28.8/20.0$), so $m=1.44\times\SI{50.0}{g}=\SI{72.0}{g}$. The mean of the five
+values in the table, \SI{72.0}{g}, agrees.
+
+\stepn{2} \textbf{Uncertainty of one row.} Each scale reading is good to \SI{0.1}{cm}, and each distance is a
+difference of two readings, so it is good to \SI{0.2}{cm} (absolute errors add: \chref{ch:measurement}, Section~\ref{sec:propagation}).
+For the last row, where the arms are longest,
+\[
+\frac{\Delta m}{m}=\frac{\Delta d_1}{d_1}+\frac{\Delta d_2}{d_2}=\frac{0.2}{30.0}+\frac{0.2}{43.1}=0.67\%+0.46\%=1.1\%,
+\]
+while the first row, with $d_1=\SI{10.0}{cm}$, is uncertain by $3.4\%$. The known mass is far better known than the
+distances, so its uncertainty is neglected.
+
+\stepn{3} \textbf{The result.} The five values scatter by a mean absolute error of only \SI{0.25}{g}, inside the
+worst-case bound. Quoting the bound of the best row, $1.1\%$ of \SI{72.0}{g}:
+\ans{$m=\SI{72.0 \pm 0.8}{g}$}
+\end{exbox}
+
+\paragraph{Sources of error.} The main one is the scale's own weight. Its moment about the knife edge vanishes only
+while the edge stays exactly at $G$; if the scale slips by $s$, its weight $W$ adds a moment $Ws$ to one side. For a
+\SI{120}{g} scale displaced by \SI{0.5}{cm} that is \SI{60}{g.cm}, about $3\%$ of the \SI{1800}{g.cm} moment of the known
+mass in the fourth row. The method minimises it by finding $G$ first and never moving the scale on the edge (or, if
+the edge cannot be at $G$, by including $W$ at its own arm in the moment equation). Next comes the reading of the
+loop positions, $\pm\SI{0.2}{cm}$ on each distance, made relatively small by using long arms; then a blunt knife edge,
+which lets the scale rest level over a range of positions; and finally the mass of the threads, which is negligible
+for thin thread.
 
 \section{Moment of Inertia}
 
@@ -903,8 +1010,8 @@ $\tfrac{1}{12}$; rod about one end $\tfrac{1}{3}$; disc about a diameter $\tfrac
 mass.
 
 \section{Problem Types}\label{sec:types14}
-Six problem types recur in rotational mechanics. The first is the general case; the others are its most
-common forms.
+Seven problem types recur in rotational mechanics. The first is the general case; the next five are its most
+common forms, and the last is the laboratory's use of the principle of moments.
 
 \archq{Rotational-motion problems}
 {A rotating rigid body; find $I$, angular acceleration, or a final angular speed.}
@@ -985,6 +1092,22 @@ Also, $d$ is measured from the axis through the \emph{centre of mass}, not from 
 {$\tfrac{2}{5}MR^2$}{$\tfrac{7}{5}MR^2$}{$\tfrac{3}{2}MR^2$}{$\tfrac{2}{3}MR^2$\archans{B}{Parallel axis with
 $I_{\text{cm}}=\tfrac{2}{5}MR^2$ and $d=R$: $I=\tfrac{2}{5}MR^2+MR^2=\tfrac{7}{5}MR^2$.}}
 
+\archq{Weighing with a metre scale}
+{``A metre scale balances on a knife edge with masses hung from it; find an unknown mass, or the mass of the
+scale.''}
+{Take moments about the knife edge, measuring every arm from the knife edge. If the knife edge is not at the
+scale's centre of mass, the scale's own weight acts at its centre of mass (the \SI{50}{cm} mark for a uniform
+scale) and has a moment too (Section~\ref{sec:lab-metre-scale}).}
+{Forgetting the scale's weight when the knife edge is not at its centre, or measuring arms from the zero end or
+from the middle of the scale instead of from the knife edge.}
+{A uniform metre scale of mass \SI{100}{g} balances horizontally on a knife edge at the \SI{40.0}{cm} mark when a
+body hangs from the \SI{10.0}{cm} mark. The mass of the body is:}
+{\SI{100}{g}}{\SI{167}{g}}{\SI{25.0}{g}}{\SI{33.3}{g}\archans{D}{The scale's weight acts at \SI{50.0}{cm}, an arm
+of \SI{10.0}{cm} from the knife edge; the body's arm is $40.0-10.0=\SI{30.0}{cm}$. So $m(30.0)=100(10.0)$ and
+$m=\SI{33.3}{g}$. Option (A) measures the body's arm from the zero end (\SI{10.0}{cm}); (B) takes the scale's arm
+as \SI{50}{cm}, from the zero end to its centre; (C) measures the body's arm to the centre of the scale
+(\SI{40.0}{cm}).}}
+
 \section{Practice Problems}\label{sec:practice14}
 
 The problems below are of standard examination difficulty and are meant to be worked without looking back at the chapter. Answers, with brief working, follow the list.
@@ -1002,6 +1125,10 @@ The problems below are of standard examination difficulty and are meant to be wo
       the new rate of spin and the factor by which the kinetic energy changes.
 \item A uniform disc of mass \SI{2}{kg} and radius \SI{0.5}{m} spins about its central axis at
       \SI{10}{rad/s}. Find its angular momentum.
+\item A metre scale whose centre of mass is at the \SI{50.0}{cm} mark balances horizontally on a knife
+      edge at the \SI{40.0}{cm} mark when a \SI{50.0}{g} mass hangs from the \SI{15.0}{cm} mark. Find the mass of
+      the scale. (This is the metre-scale method of Section~\ref{sec:lab-metre-scale} turned round, with the scale
+      itself as the unknown.)
 \end{enumerate}
 
 \subsection*{Answers}
@@ -1017,5 +1144,8 @@ then parallel axis with $d=R$: $\tfrac{1}{2}MR^{2}+MR^{2}=\tfrac{3}{2}MR^{2}$.
 \item $I\omega$ fixed gives \SI{4}{rev/s}; and $K=L^{2}/2I$ with $L$ fixed, so $K$ rises by a
 factor of $4$, the skater supplying that energy by muscular work.
 \item $I=\tfrac{1}{2}MR^{2}=\SI{0.25}{kg.m^2}$, so $L=I\omega=\SI{2.5}{kg.m^2/s}$.
+\item Moments about the knife edge: the \SI{50.0}{g} mass has an arm of $40.0-15.0=\SI{25.0}{cm}$ and the scale's
+weight an arm of $50.0-40.0=\SI{10.0}{cm}$, so $50.0\times25.0=M_s\times10.0$ and the scale's mass is
+$M_s=\SI{125}{g}$.
 \end{enumerate}
 }

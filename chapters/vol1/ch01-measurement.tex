@@ -290,7 +290,7 @@ uncertainty to each measurement and work out how it carries through a calculatio
 is wrong to some degree, and a number without an uncertainty is not a
 measurement; it is a rumour.
 
-\subsection{The two kinds of error}
+\subsection{The two kinds of error}\label{sec:error-kinds}
 
 Errors come in two kinds that demand \emph{opposite} cures, and telling them apart decides whether
 repeating a measurement will help.
@@ -396,6 +396,347 @@ mass, not because it was measured badly, but because it is cubed. Buying a bette
 a calliper twice as precise cuts the total from $6.4\%$ to $3.4\%$. \ans{$\SI{3.8 \pm 0.2}{g/cm^3}$}
 \end{exbox}
 
+\subsection{In the laboratory: vernier callipers}\label{sec:lab-vernier}
+
+The sphere example has just shown that the diameter, not the mass, limits the density, and that a metre rule,
+reading only to its least count of \SI{1}{mm}, is the weak link. Ruling the rule more finely does not help: lines
+\SI{0.1}{mm} apart cannot be engraved cleanly or told apart by eye. Vernier callipers reach \SI{0.1}{mm} another
+way, by setting two slightly different scales side by side. With them the $2\%$ uncertainty in the sphere's
+diameter falls to $0.2\%$, and the density's $6.4\%$ to about $1\%$. This subsection and the next teach the two
+instruments of the laboratory course that read below a millimetre; later experiments in the book use them
+without further explanation.
+
+\paragraph{Aim and principle.} To measure the external diameter, internal diameter and depth of a vessel (a
+beaker or a calorimeter) to \SI{0.01}{cm}, and from them its volume. The instrument rests on one idea, derived
+below: a short sliding scale whose divisions are each a little shorter than those of the fixed scale turns a
+fraction of a division into a count.
+
+\begin{derivbox}{The least count of a vernier}
+\stepn{1} \textbf{The construction.} The main scale is ruled in divisions of length $s$: one \emph{main-scale
+division} (MSD), usually $s=\SI{1}{mm}$. The vernier is a short scale on the sliding jaw, ruled so that $n$ of its
+divisions span exactly $n-1$ main-scale divisions. One \emph{vernier-scale division} (VSD) is therefore
+\[
+1\,\text{VSD}=\frac{n-1}{n}\,s,
+\]
+a little shorter than one MSD.
+
+\stepn{2} \textbf{The least count.} The amount by which one VSD falls short of one MSD,
+\[
+\text{LC}=1\,\text{MSD}-1\,\text{VSD}=s-\frac{n-1}{n}\,s=\frac{s}{n},
+\]
+is the least count. For $s=\SI{1}{mm}$ and $n=10$ (Figure~\ref{fig:meas-vernier-scales}(a)) it is
+\SI{0.1}{mm}, that is, \SI{0.01}{cm}.
+
+\stepn{3} \textbf{Why the coinciding mark is the fraction.} Let the vernier zero lie a distance $x$ (less than one
+MSD) beyond the last main-scale mark before it; that mark is the \emph{main-scale reading} (MSR). Vernier mark $k$
+is $k$ VSD further on, at $x+k\,\text{VSD}$ beyond the MSR, while the $k$-th main mark after the MSR is at $k$
+MSD. They coincide when
+\[
+x+k\,\text{VSD}=k\,\text{MSD}\qquad\Longrightarrow\qquad x=k\,(\text{MSD}-\text{VSD})=k\times\text{LC}.
+\]
+Each step along the vernier closes the gap between the two scales by one least count, so the number of the mark
+at which the gap has closed counts the fraction in least counts.
+
+\stepn{4} \textbf{Why this beats a finer ruling.} No two lines on either scale are closer than \SI{0.9}{mm}, yet
+the reading is good to \SI{0.1}{mm}. The eye is not asked to judge a tiny distance, only whether two lines
+\emph{continue each other}, a judgement it makes far more precisely.
+\end{derivbox}
+
+\begin{keybox}{Reading vernier callipers}
+\[
+\text{reading}=\text{MSR}+k\times\text{LC},\qquad\text{LC}=1\,\text{MSD}-1\,\text{VSD}=\frac{1\,\text{MSD}}{n},
+\]
+where the MSR is the main-scale mark just before the vernier zero, $k$ is the vernier mark that lines up with a
+main-scale mark, and $n$ vernier divisions span $n-1$ main-scale divisions. The least count is always one MSD
+divided by the number of vernier divisions: 10 divisions in \SI{9}{mm} read to \SI{0.1}{mm}, 20 in \SI{19}{mm}
+to \SI{0.05}{mm}, 50 in \SI{49}{mm} to \SI{0.02}{mm}. Find the MSD first: on some instruments it is
+\SI{0.5}{mm}.
+\end{keybox}
+
+In Figure~\ref{fig:meas-vernier-scales}(b) the vernier zero has passed the \SI{2.4}{cm} mark, so the MSR is
+\SI{2.4}{cm}; mark 3 of the vernier lines up with a main-scale mark, so the reading is
+$\SI{2.4}{cm}+3\times\SI{0.01}{cm}=\SI{2.43}{cm}$. Notice that the main-scale mark it lines up with (\SI{2.7}{cm})
+plays no part in the arithmetic: only the number of the vernier mark matters.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_vernier_scales}
+\figcaption{fig:meas-vernier-scales}{The two scales of vernier callipers, magnified about four times; the arrow
+and the heavy line mark the pair of lines that coincide. (a) With the jaws closed and no zero error, the zeros
+meet, and the ten vernier divisions end at the \SI{9}{mm} mark, so each is \SI{0.9}{mm}. (b) A reading: the
+vernier zero is just past \SI{2.4}{cm} and mark 3 coincides. (c) and (d) Zero errors, with the jaws closed: the
+vernier zero sits to the right of the main zero in (c) and to its left in (d). In (d) the vernier zero is behind the
+main zero, so the reading is $-\SI{1}{mm}+7\times\SI{0.1}{mm}=-\SI{0.3}{mm}$.}
+\end{figure}
+
+\paragraph{Apparatus.} Vernier callipers (Figure~\ref{fig:meas-vernier-callipers}): a steel beam carrying the main
+scale, and a slider carrying the vernier, which can be locked by a clamp screw. Three pairs of measuring surfaces
+move together and all read the same scale. The \emph{outside jaws} close on an object to give an external
+diameter or a length; the \emph{inside jaws} open against the walls of a hole or a vessel to give an internal
+diameter; the \emph{depth rod}, fixed to the slider, slides out of the end of the beam as the jaws open, and
+measures the depth of a hole or vessel. Also needed: the vessel.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_vernier_callipers}
+\figcaption{fig:meas-vernier-callipers}{Vernier callipers, at life size, measuring a cylinder between the outside
+jaws. When the jaws open by \SI{2.43}{cm}, the inside jaws' outer edges are also \SI{2.43}{cm} apart and the
+depth rod sticks out of the end of the beam by \SI{2.43}{cm}, so one scale serves all three. The scales in the
+window are those of Figure~\ref{fig:meas-vernier-scales}(b).}
+\end{figure}
+
+Before any measurement the instrument itself must be checked. Its jaws may be worn or bent, so that they do not
+read zero when closed.
+
+\begin{defbox}{Zero error and zero correction}
+Close the jaws gently. If the vernier zero does not then sit exactly on the main-scale zero, every reading is
+off by the same amount, the \textbf{zero error} $e$. It is a systematic error
+(Section~\ref{sec:error-kinds}), so repeating readings will never remove it; it must be measured and corrected.
+\begin{itemize}[nosep]
+\item \textbf{Positive zero error:} the vernier zero lies to the \emph{right} of the main zero. If mark $k$
+coincides, $e=+k\times\text{LC}$ (Figure~\ref{fig:meas-vernier-scales}(c): $k=4$, $e=+\SI{0.04}{cm}$).
+\item \textbf{Negative zero error:} the vernier zero lies to the \emph{left} of the main zero. The last main
+mark before it is now at $-1$ MSD, so $e=-1\,\text{MSD}+k\times\text{LC}=-(n-k)\times\text{LC}$
+(Figure~\ref{fig:meas-vernier-scales}(d): $k=7$, $e=-(10-7)\times\SI{0.01}{cm}=-\SI{0.03}{cm}$).
+\end{itemize}
+The \textbf{corrected reading} is the observed reading minus the zero error, sign included:
+\[
+\text{corrected reading}=\text{observed reading}-e .
+\]
+The quantity $-e$ that is added is called the \textbf{zero correction}.
+\end{defbox}
+
+\begin{trapbox}{a negative zero error is added}
+With a negative zero error the jaws read less than zero when closed, so every reading is too \emph{small} and the
+correction \emph{adds}: with $e=-\SI{0.03}{cm}$, an observed \SI{4.83}{cm} becomes $4.83-(-0.03)=\SI{4.86}{cm}$.
+The two classic slips are subtracting \SI{0.03}{cm} anyway, and taking $e=-k\times\text{LC}=-\SI{0.07}{cm}$
+from the coinciding mark instead of $-(n-k)\times\text{LC}$.
+\end{trapbox}
+
+\paragraph{Procedure.}
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{Find the least count.} Count the vernier divisions $n$ and see how many main-scale divisions they
+span; $\text{LC}=1\,\text{MSD}/n$.
+\item \textbf{Find the zero error.} Close the jaws gently, with no light showing between them, and read $e$ with
+its sign. Repeat three times and take the mean.
+\item \textbf{External diameter.} Place the vessel between the outside jaws and slide the jaw up until it just
+touches, without squeezing: a firm push tilts the slider on the beam and deforms a thin-walled vessel, and both
+make the reading too small. Tighten the clamp screw, so that the slider cannot move while it is read.
+\item \textbf{Read without parallax.} The vernier sits on a bevel slightly above the main scale, so a line of
+sight at an angle shifts one set of lines against the other. Look straight down on the coinciding pair. Record
+the MSR and $k$.
+\item \textbf{Repeat in several directions} (for example two perpendicular diameters, near the top and near the
+bottom). No vessel is perfectly round, and averaging diameters taken in different directions treats that
+variation as a random error.
+\item \textbf{Internal diameter.} Put the inside jaws into the mouth and open them until they touch the walls.
+Rock them slightly and keep the \emph{largest} reading: the jaws then lie along a diameter, since any other
+chord is shorter.
+\item \textbf{Depth.} Rest the end of the beam squarely on the rim and push the depth rod down until it touches
+the bottom. Keep the beam vertical: a tilted rod measures a slant length, longer than the depth.
+\item Subtract the zero error from every reading, take the means, and calculate the internal volume
+$V=\tfrac14\pi D_i^2h$, where $D_i$ is the internal diameter and $h$ the depth.
+\end{enumerate}
+
+\paragraph{Observations.} Table~\ref{tab:meas-vernier} gives one student's readings on a copper calorimeter with
+callipers of least count \SI{0.01}{cm}. With the jaws closed, the vernier zero lay to the left of the main zero
+and mark 7 coincided, so $e=-\SI{0.03}{cm}$, as in Figure~\ref{fig:meas-vernier-scales}(d).
+
+\begin{tablebox}{Vernier callipers on a calorimeter (LC $=\SI{0.01}{cm}$, $e=-\SI{0.03}{cm}$)}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{\qquad}c@{}}\toprule
+Quantity & MSR (cm) & $k$ & Observed (cm) & Mean observed (cm)\\\midrule
+External diameter $D_e$ & $5.0$ & $3$ & $5.03$ & \\
+                        & $5.0$ & $4$ & $5.04$ & $5.03$\\
+                        & $5.0$ & $2$ & $5.02$ & \\\midrule
+Internal diameter $D_i$ & $4.8$ & $3$ & $4.83$ & \\
+                        & $4.8$ & $2$ & $4.82$ & $4.83$\\
+                        & $4.8$ & $4$ & $4.84$ & \\\midrule
+Depth $h$               & $6.3$ & $9$ & $6.39$ & \\
+                        & $6.4$ & $0$ & $6.40$ & $6.39$\\
+                        & $6.3$ & $8$ & $6.38$ & \\\bottomrule
+\end{tabular}\label{tab:meas-vernier}
+\end{tablebox}
+
+\begin{exbox}{The volume of a calorimeter}\label{ex:meas-vernier}
+Reduce the readings of Table~\ref{tab:meas-vernier} to the internal volume of the calorimeter, with its
+uncertainty.
+
+\stepn{1} \textbf{Correct for the zero error.} Subtracting $e=-\SI{0.03}{cm}$ adds \SI{0.03}{cm} to each mean:
+$D_e=\SI{5.06}{cm}$, $D_i=\SI{4.86}{cm}$, $h=\SI{6.42}{cm}$. As a check, the wall is
+$\tfrac12(5.06-4.86)=\SI{0.10}{cm}$ thick, a sensible millimetre of copper.
+
+\stepn{2} \textbf{Uncertainty of each length.} The readings scatter by a mean absolute error of
+\SI{0.007}{cm}, less than the least count, so the instrument sets the limit: each reading is good to
+$\pm\SI{0.01}{cm}$. A corrected value is the difference of two readings (the observed one and the zero
+reading), and for a difference the absolute uncertainties add (Section~\ref{sec:propagation}): each corrected
+length is uncertain by $\pm\SI{0.02}{cm}$.
+
+\stepn{3} \textbf{Volume.}
+$V=\tfrac14\pi D_i^2h=\tfrac14\pi(4.86)^2(6.42)=\SI{119.1}{cm^3}$.
+
+\stepn{4} \textbf{Its uncertainty.} $D_i$ enters squared, so
+\[
+\frac{\Delta V}{V}=2\,\frac{\Delta D_i}{D_i}+\frac{\Delta h}{h}=2\times\frac{0.02}{4.86}+\frac{0.02}{6.42}
+=0.82\%+0.31\%=1.1\%,
+\]
+which is \SI{1.35}{cm^3}, or \SI{1}{cm^3} to the one significant figure an uncertainty deserves. The internal diameter contributes nearly three times as much as the depth, because it
+is squared. \ans{$V=\SI{119 \pm 1}{cm^3}$}
+\end{exbox}
+
+\paragraph{Sources of error.} The main limit is the least count itself: $\pm\SI{0.01}{cm}$ is $0.2\%$ of a
+\SI{5}{cm} diameter but nearly $10\%$ of a \SI{1}{mm} wire, which is why wires are measured with the screw gauge
+of the next subsection. The zero error is a systematic error of the same size, removed by measuring and
+subtracting it. Parallax is removed by looking square on at the coinciding lines; squeezing, by a light touch
+and the clamp screw; an out-of-round vessel, by averaging several diameters; and a tilted depth rod, by keeping
+the beam vertical on the rim.
+
+\subsection{In the laboratory: the screw gauge}\label{sec:lab-screw-gauge}
+
+A wire about a millimetre across is the case the callipers cannot handle. In the experiments that need one, the
+diameter enters squared (through the cross-sectional area, in Young's modulus in \chref{ch:solids} and in
+resistivity in \chref{ch:current}), so a $10\%$ error in the diameter would become a $20\%$ error in the result.
+The screw gauge, or micrometer, reads to \SI{0.01}{mm}, ten times finer than the callipers, by a different
+trick: it turns a small advance into a large rotation.
+
+\paragraph{Aim and principle.} To measure the diameter of a wire and the thickness of a sheet to
+\SI{0.001}{cm}. A screw advances along its axis by a fixed distance, the \emph{pitch} $p$, for every complete
+turn, and because its thread is a uniform helix it advances by the same fraction of $p$ for each fraction of a
+turn. If the rim of the thimble that turns the screw is divided into $N$ equal divisions, turning it by one
+division advances the spindle by $p/N$. With $p=\SI{1}{mm}$ and $N=100$ that is \SI{0.01}{mm}. The divisions
+themselves are not small: round a thimble about \SI{16}{mm} across they are about \SI{0.5}{mm} apart, easy to
+read by eye. The screw magnifies the motion by the ratio of the thimble's circumference to the pitch, about 50.
+
+\begin{keybox}{Pitch, least count and the reading of a screw gauge}
+\[
+\text{pitch }p=\frac{\text{distance moved along the linear scale}}{\text{number of complete turns}},\qquad
+\text{LC}=\frac{p}{N},
+\]
+\[
+\text{reading}=\text{linear-scale reading}+\text{CSR}\times\text{LC},
+\]
+where $N$ is the number of divisions on the circular scale, the linear-scale reading is the last mark on the
+sleeve left uncovered by the thimble's edge, and the circular-scale reading (CSR) is the division of the
+circular scale on the reference line. Common gauges have $p=\SI{1}{mm}$, $N=100$ or $p=\SI{0.5}{mm}$, $N=50$;
+both give $\text{LC}=\SI{0.01}{mm}=\SI{0.001}{cm}$. With $p=\SI{0.5}{mm}$ the sleeve is also marked in half
+millimetres, and one turn moves the thimble edge past one half-millimetre mark.
+\end{keybox}
+
+\paragraph{Apparatus.} A screw gauge (Figure~\ref{fig:meas-screw-gauge}): a U-shaped frame carrying a fixed
+\emph{anvil} at one end and, at the other, a \emph{sleeve} with the linear scale and its reference line, inside
+which the screw turns. The screw ends in the \emph{spindle}, whose face closes on the anvil, and is turned by the
+\emph{thimble}, whose bevelled edge carries the circular scale. A \emph{ratchet} at the end turns the thimble
+through a slipping clutch, and a lock fixes the spindle. Also needed: the wire, straightened, and the sheet.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_screw_gauge}
+\figcaption{fig:meas-screw-gauge}{A screw gauge holding a wire between the anvil and the spindle (schematic). One
+turn of the thimble moves the spindle, and the thimble's edge, one pitch along the linear scale on the sleeve;
+the circular scale on the thimble's edge, read against the reference line, divides that turn into 100 parts.
+Always turn the thimble by the ratchet in the final approach.}
+\end{figure}
+
+\paragraph{Reading the scales.} In Figure~\ref{fig:meas-screw-readings}(a) the thimble's edge has uncovered the
+\SI{1}{mm} mark but not the next, so the linear-scale reading is \SI{1}{mm}; division 26 of the circular scale is
+on the reference line, so the reading is $\SI{1}{mm}+26\times\SI{0.01}{mm}=\SI{1.26}{mm}$. The circular scale
+must be read against the line, not estimated from the thimble's position along the sleeve.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_screw_readings}
+\figcaption{fig:meas-screw-readings}{The scales of a screw gauge of pitch \SI{1}{mm} with 100 circular divisions,
+magnified; the heavy line is the reference line where it meets the circular scale. The circular divisions crowd
+together above and below the line because they run round the thimble. (a) A reading. (b) and (c) Zero errors,
+with the anvil and spindle in contact: in (b) the circular zero is below the reference line and the
+linear-scale zero is just visible; in (c) the circular zero is above the line and the linear-scale zero is just
+hidden. (In (b) and (c) the gap between the thimble's edge and the zero line is drawn a little larger than it is.)}
+\end{figure}
+
+\paragraph{Zero error.} With the anvil and spindle in contact, the circular zero should be on the reference line
+and the thimble's edge on the zero of the linear scale. The rule is that of the callipers: read the gauge as if
+it were measuring, and the reading is the zero error $e$; then corrected reading $=$ observed reading $-\,e$.
+\begin{itemize}[nosep]
+\item \textbf{Positive zero error:} the edge has not quite reached the zero line, which is still just visible,
+and the circular zero is short of the reference line (below it in Figure~\ref{fig:meas-screw-readings}(b)). If
+division $c$ is on the line, $e=+c\times\text{LC}$; in (b), $e=+4\times\SI{0.01}{mm}=+\SI{0.04}{mm}$.
+\item \textbf{Negative zero error:} the edge has passed the zero line and hides it, and the circular zero is past
+the reference line (above it in (c)). The reading is just below zero: $e=-(N-c)\times\text{LC}$; in (c),
+$e=-(100-97)\times\SI{0.01}{mm}=-\SI{0.03}{mm}$.
+\end{itemize}
+
+\paragraph{Backlash.} A screw must turn freely in its nut, so its thread is cut very slightly loose. When the
+direction of turning is reversed, the screw turns through a small angle, taking the circular scale with it, before
+the other face of its thread meets the nut and the spindle starts to move back. During that \emph{backlash} the
+scale changes and the spindle does not, so a reading taken just after reversing is wrong by up to the slack, and
+the error grows as the thread wears. The cure costs nothing: always make the final approach turning the same way,
+closing the spindle on to the object. If you overshoot, back off well past the point and approach again.
+
+\paragraph{Procedure.}
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{Find the pitch and least count.} Note the linear-scale reading, give the thimble five complete
+turns, and read again; $p$ is the distance moved divided by 5, and $\text{LC}=p/N$.
+\item \textbf{Find the zero error.} Wipe the faces of the anvil and spindle (a speck of dust is several least
+counts thick) and close them by the ratchet until it clicks. Read $e$ with its sign. Repeat three times.
+\item \textbf{Place the wire} between the anvil and the spindle and close the spindle by the ratchet, turning
+only forwards, until it clicks. The ratchet slips at a fixed small force, so every reading, the zero reading
+included, is taken at the same pressure; turning the thimble hard instead can flatten a soft copper wire or
+spring the frame open by several least counts.
+\item \textbf{Read} the linear scale and the circular scale with the eye level with the reference line, to avoid
+parallax.
+\item \textbf{Repeat at three places along the wire, and at each place in two perpendicular directions.} A drawn
+wire may be slightly oval or slightly tapered; the perpendicular pair averages the oval, and the three places
+reveal a taper.
+\item \textbf{For a sheet,} measure the thickness at several places across it, keeping it flat between the
+faces, since a rolled sheet is rarely uniform.
+\item Subtract the zero error from the mean.
+\end{enumerate}
+
+\paragraph{Observations.} Table~\ref{tab:meas-screw} records a wire measured with a gauge of pitch \SI{1}{mm} and
+100 circular divisions ($\text{LC}=\SI{0.001}{cm}$). With the faces in contact, division 4 was on the reference
+line and the zero of the linear scale was visible, so $e=+\SI{0.004}{cm}$, as in
+Figure~\ref{fig:meas-screw-readings}(b).
+
+\begin{tablebox}{Screw gauge on a wire (LC $=\SI{0.001}{cm}$, $e=+\SI{0.004}{cm}$)}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}\toprule
+Place and direction & Linear scale (cm) & CSR & Observed (cm)\\\midrule
+Place 1, first direction  & $0.1$ & $26$ & $0.126$\\
+Place 1, at right angles  & $0.1$ & $27$ & $0.127$\\
+Place 2, first direction  & $0.1$ & $25$ & $0.125$\\
+Place 2, at right angles  & $0.1$ & $26$ & $0.126$\\
+Place 3, first direction  & $0.1$ & $27$ & $0.127$\\
+Place 3, at right angles  & $0.1$ & $25$ & $0.125$\\\bottomrule
+\end{tabular}\label{tab:meas-screw}
+\end{tablebox}
+
+\Needspace*{8\baselineskip}
+\begin{exbox}{The diameter and cross-section of a wire}\label{ex:meas-screw}
+Find the diameter of the wire of Table~\ref{tab:meas-screw} and its cross-sectional area, each with its
+uncertainty, and compare with what vernier callipers could have done.
+
+\stepn{1} \textbf{Mean and zero correction.} The six observed readings average to \SI{0.1260}{cm}. Subtracting
+$e=+\SI{0.004}{cm}$ gives $d=\SI{0.1220}{cm}$.
+
+\stepn{2} \textbf{Uncertainty.} The readings scatter by a mean absolute error of \SI{0.0007}{cm}, below the least
+count, so again the instrument sets the limit. The corrected value is the difference of two readings, each good to
+\SI{0.001}{cm}, so $\Delta d=\SI{0.002}{cm}$ and $d=\SI{0.122 \pm 0.002}{cm}$, a relative uncertainty of $1.6\%$.
+
+\stepn{3} \textbf{Cross-section.} $A=\tfrac14\pi d^2=\tfrac14\pi(0.1220)^2=\SI{0.01169}{cm^2}$, that is,
+\SI{1.17}{mm^2}. The diameter is squared, so $\Delta A/A=2\times1.6\%=3.3\%$ and $A=\SI{1.17 \pm 0.04}{mm^2}$.
+
+\stepn{4} \textbf{With callipers instead.} An uncertainty of \SI{0.02}{cm} in $d$ would be $16\%$ of
+\SI{0.122}{cm}, and $33\%$ of the area: useless for an experiment. The screw gauge's tenfold finer least count is
+what makes wire measurements possible at all.
+\ans{$d=\SI{0.122 \pm 0.002}{cm}$; $A=\SI{1.17 \pm 0.04}{mm^2}$}
+\end{exbox}
+
+\paragraph{Sources of error.} The main one is again the least count, now set against a small length: even at
+\SI{0.001}{cm}, a \SI{1}{mm} wire carries a $1$ to $2\%$ uncertainty, doubled in its area. The zero error, of the same
+order, is measured and subtracted; dust on the faces, which adds to every reading, is wiped off before both the zero
+reading and the measurement. Backlash is avoided by always approaching in one direction; uneven pressure, by the
+ratchet; parallax, by reading level with the reference line; and a wire that is not round or not uniform, by
+averaging perpendicular diameters at several places.
+
 \section{Summary}\label{sec:summary1}
 A dimension records how a quantity is built from mass, length and time, and the principle of
 homogeneity says that every term added, subtracted or equated in a physical law must share the same
@@ -412,12 +753,15 @@ distinguish quantities that share dimensions (work and torque).
       readings (small random error). They are independent, and ``precisely wrong'' is the dangerous case.
 \item For a sum or difference, \emph{absolute} uncertainties add. For a product or quotient,
       \emph{relative} uncertainties add. A power multiplies the relative uncertainty by $|n|$, so the highest power dominates.
+\item Vernier callipers read to $\text{LC}=1\,\text{MSD}-1\,\text{VSD}=1\,\text{MSD}/n$ (\SI{0.01}{cm}); a screw gauge
+      to $\text{LC}=p/N$ (\SI{0.001}{cm}). The corrected reading is the observed reading minus the zero error, sign included;
+      a screw gauge's final approach is always made in one direction, by the ratchet, to avoid backlash.
 \item Estimate first. An order-of-magnitude answer obtained in ten seconds catches the gross blunders
       (a misplaced power of ten, a wrong unit) made in the following ten minutes.
 \end{itemize}
 
 \section{Problem Types}\label{sec:types1}
-Measurement questions are among the most predictable in the syllabus, and the six problem types below
+Measurement questions are among the most predictable in the syllabus, and the eight problem types below
 cover most of them. Each gives the \emph{tell} that identifies the type from the wording of a
 question, the \emph{method} that solves it, and the \emph{trap} that the type is designed to spring.
 
@@ -498,3 +842,37 @@ so it can disprove but never fully prove.}
 {$v^2=u^2+2as$}{$s=ut+\tfrac12at^2$}{$v=u+at^2$}{$s=\tfrac12(u+v)t$\archans{C}{In (C), $at^2$ has
 dimensions $\mathsf{LT^{-2}}\cdot\mathsf{T^2}=\mathsf L$, a length, which cannot be added to a
 velocity. The correct form is $v=u+at$.}}
+
+\archq{Vernier callipers with a zero error}
+{``With the jaws closed, the vernier zero lies to the left (or right) of the main-scale zero and the $k$-th
+division coincides; find the true length of an object.''}
+{Find the least count, $1\,\text{MSD}/n$. A positive zero error is $+k\times\text{LC}$; a negative one is
+$-(n-k)\times\text{LC}$. Then corrected reading $=$ observed reading $-$ zero error (Section~\ref{sec:lab-vernier}).}
+{Taking a negative zero error as $-k\times\text{LC}$, and subtracting its magnitude instead of the signed value.
+A negative zero error means the instrument reads too little, so the correction is added.}
+{In vernier callipers, 10 vernier divisions equal 9 main-scale divisions of \SI{1}{mm}. With the jaws closed, the
+vernier zero lies to the left of the main-scale zero and the 6th vernier division coincides with a main-scale
+mark. Measuring a rod, the main-scale reading is \SI{3.1}{cm} and the 4th vernier division coincides. The length
+of the rod is:}
+{\SI{3.18}{cm}}{\SI{3.10}{cm}}{\SI{3.20}{cm}}{\SI{3.08}{cm}\archans{A}{The least count is \SI{0.01}{cm}; the
+observed reading is $3.1+4\times0.01=\SI{3.14}{cm}$; the zero error is $-(10-6)\times0.01=-\SI{0.04}{cm}$; the
+length is $3.14-(-0.04)=\SI{3.18}{cm}$. Option (B) subtracts \SI{0.04}{cm}, ignoring the sign; (C) adds
+$6\times\SI{0.01}{cm}$, using $k$ instead of $n-k$; (D) subtracts $6\times\SI{0.01}{cm}$, making both mistakes.}}
+
+\archq{Screw gauge: least count and zero error}
+{``The pitch is $p$ and the circular scale has $N$ divisions; with the faces in contact the reading is
+\ldots; find the diameter of a wire.''}
+{$\text{LC}=p/N$. With the faces in contact, read the gauge as if it were measuring: if the zero of the linear
+scale is hidden and division $c$ is on the line, the reading is just below zero, $e=-(N-c)\times\text{LC}$; if
+the zero is visible, $e=+c\times\text{LC}$. Corrected reading $=$ observed $-\,e$
+(Section~\ref{sec:lab-screw-gauge}).}
+{Treating the division at the reference line as the zero error itself ($+c\times\text{LC}$) when the linear
+zero is hidden, which turns a small negative error into a large positive one.}
+{A screw gauge has a pitch of \SI{0.5}{mm} and 50 divisions on its circular scale. With the anvil and spindle in
+contact, the zero of the linear scale is just hidden and the 46th circular division is on the reference line.
+Measuring a wire, the linear scale reads \SI{2.5}{mm} and the 20th circular division is on the line. The
+diameter of the wire is:}
+{\SI{2.70}{mm}}{\SI{2.66}{mm}}{\SI{2.24}{mm}}{\SI{2.74}{mm}\archans{D}{$\text{LC}=0.5/50=\SI{0.01}{mm}$. The
+observed reading is $2.5+20\times0.01=\SI{2.70}{mm}$. The zero error is $-(50-46)\times0.01=-\SI{0.04}{mm}$, so
+the diameter is $2.70-(-0.04)=\SI{2.74}{mm}$. Option (A) ignores the zero error; (B) subtracts \SI{0.04}{mm},
+ignoring its sign; (C) subtracts $46\times\SI{0.01}{mm}$, treating a negative zero error as a positive one.}}

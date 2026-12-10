@@ -1,0 +1,21 @@
+% torque_metrescale_graph: d2 against d1 for the metre-scale experiment (Ch 14,
+% fig:metrescale-graph).  Readings (cm) from the table in the text:
+%   d1 = 10.0, 15.0, 20.0, 25.0, 30.0;  d2 = 14.5, 21.5, 28.8, 36.1, 43.1.
+% Principle of moments about G: m g d1 = M g d2, so d2 = (m/M) d1, a line through the
+% origin.  Least-squares slope through the origin: sum(d1 d2)/sum(d1^2) = 1.4396,
+% so m = 50.0 g x 1.4396 = 72.0 g.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=7.6cm, height=6.0cm, xmin=0, xmax=35, ymin=0, ymax=50,
+      xtick={10,20,30}, ytick={0,10,20,30,40},
+      xlabel={$d_1$ (cm)}, ylabel={$d_2$ (cm)},
+      xlabel style={at={(axis description cs:1,0)},anchor=west},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cPrim,domain=0:32,samples=2] {1.4396*x};
+    \addplot[only marks,mark=*,mark size=1.4pt,cInk] coordinates
+      {(10,14.5) (15,21.5) (20,28.8) (25,36.1) (30,43.1)};
+    \draw[guide] (axis cs:10,14.4) -- (axis cs:30,14.4) -- (axis cs:30,43.19);
+    \node[anchor=north,font=\footnotesize] at (axis cs:20,14.4) {$\Delta d_1=\SI{20.0}{cm}$};
+    \node[anchor=west,font=\footnotesize] at (axis cs:30,28.8) {$\Delta d_2=\SI{28.8}{cm}$};
+    \node[anchor=east,font=\footnotesize,align=right] at (axis cs:19,40) {slope $=m/M=1.44$};
+  \end{axis}
+\end{tikzpicture}

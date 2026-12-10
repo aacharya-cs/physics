@@ -1,0 +1,27 @@
+% solids_searle_graph: extension against load in Searle's experiment (Vol II Ch 1,
+% fig:solids-searle-graph).  Points: the mean of the loading and unloading micrometer
+% readings of Table tab:solids-searle, minus the reading with no added load.
+% Least-squares line through the origin region: slope 0.243 mm/kg (fit with intercept gives
+% 0.2429 mm/kg and an intercept below 0.001 mm).  Y = g l/(A slope) with l = 2.500 m,
+% d = 0.0800 cm, A = 5.027e-7 m^2: Y = 2.01e11 Pa.
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=8.4cm, height=5.6cm,
+    xmin=0, xmax=3.4, ymin=0, ymax=0.86,
+    xlabel={added load $M$ (kg)}, ylabel={extension $\Delta\ell$ (mm)},
+    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=1pt},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-14pt},
+    xtick={0,0.5,...,3.0}, xticklabels={0,0.5,1.0,1.5,2.0,2.5,3.0},
+    ytick={0,0.2,0.4,0.6,0.8}, yticklabels={0,0.2,0.4,0.6,0.8}]
+  % best straight line
+  \addplot[cPrim,domain=0:3.2,samples=2] {0.243*x};
+  % slope triangle
+  \draw[cSteel,thin line] (axis cs:0.5,0.1215) -- (axis cs:2.5,0.1215) -- (axis cs:2.5,0.6075);
+  \node[cSteel,anchor=north] at (axis cs:1.5,0.1215) {$\Delta M=\SI{2.0}{kg}$};
+  \node[cSteel,anchor=west] at (axis cs:2.52,0.36) {$\SI{0.486}{mm}$};
+  % the readings
+  \addplot[only marks,mark=*,mark size=1.6pt,cInk] coordinates {
+    (0,0) (0.5,0.120) (1.0,0.240) (1.5,0.370) (2.0,0.485) (2.5,0.610) (3.0,0.725)};
+  \node[cPrim,anchor=south east] at (axis cs:2.2,0.62) {slope $\SI{0.243}{mm/kg}$};
+\end{axis}
+\end{tikzpicture}

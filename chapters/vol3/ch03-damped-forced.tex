@@ -633,6 +633,138 @@ a compromise between comfort (soft) and control (firmly damped).
 \ans{(a) \SI{1.59}{Hz}, \SI{5000}{kg/s}; (b) $\Qf=1.7$, \SI{9.54}{rad/s}, $37\%$; (c) about six cycles of bobbing}
 \end{exbox}
 
+\subsection{In the laboratory: dissipation of energy in a simple pendulum}\label{sec:lab-dissipation}
+
+A pendulum left to itself is the most familiar damped oscillator of all, and watching its swings shrink is the simplest
+way to see the energy decay of Section~\ref{sec:damp-energy} with your own eyes. This is the experiment the
+scope note at the start of the chapter mentions.
+
+\emph{Aim and principle.} To study how a simple pendulum loses its energy, by plotting the square of its amplitude
+against time. For small swings the pendulum is a spring--mass oscillator with $k$ replaced by $mg/\ell$
+(Section~\ref{sec:pendulum}), so its energy is $E=\tfrac12(mg/\ell)A^2$, where $A$ is the amplitude measured along the
+arc (equal to the horizontal displacement of a turning point to within \SI{0.2}{\percent} for swings below $6^\circ$). The
+energy is proportional to $A^2$, and a graph of $A^2$ against $t$ is a graph of the energy. If the drag on the bob is
+the linear drag $-bv$, the pendulum obeys Equation~\eqref{eq:damp-eom} with $k=mg/\ell$, and Equation~\eqref{eq:damp-tau}
+gives, for light damping,
+\[
+A^2=A_0^2\,e^{-t/\tau},\qquad \tau=\frac mb,\qquad\text{so}\qquad \ln A^2=\ln A_0^2-\frac t\tau .
+\]
+So $A^2$ against $t$ is the exponential decay curve, falling to $1/e$ of its starting value at $t=\tau$, and $\ln A^2$
+against $t$ is a straight line of slope $-1/\tau$. The second graph is the better one: a straight line is easy to judge
+by eye, and whether the points lie on one is itself a test of the linear-drag model.
+
+\emph{Apparatus} (Figure~\ref{fig:damp-lab-setup}). A rigid support; a bob on a thread about \SI{1}{m} long; a metre
+scale (least count \SI{0.1}{cm}) fixed horizontally just below the bob's path, with a mark on it directly below the rest
+position; a stopwatch. A light, large bob (a hollow ball) loses its energy in a few minutes; a heavy metal bob takes far
+longer, because $\tau=m/b$ grows with the mass for the same drag.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{damp_lab_setup}
+\figcaption{fig:damp-lab-setup}{Reading the amplitude of a swinging pendulum. A horizontal scale with its zero directly
+below the rest position lies just under the bob's path; at a turning point the bob is momentarily at rest, and the
+reading below its centre is the amplitude $A$. The angle is exaggerated; in the experiment $\theta_0$ starts at about
+$6^\circ$ and falls from there.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item With the bob hanging at rest, set the scale so that its zero is exactly below the bob's centre. Every amplitude
+is measured from here; a zero that is off by a millimetre adds a constant error to every reading, and the logarithm
+magnifies it when the amplitude becomes small.
+\item Pull the bob aside about \SI{10}{cm} (about $6^\circ$ on a \SI{1}{m} thread) and release it without a push,
+starting the stopwatch at the same moment. The swing must stay small, so that the motion is simple harmonic and
+$E\propto A^2$ holds.
+\item Every \SI{60}{s} (about thirty oscillations), read the scale below the centre of the bob at a turning point, with
+the eye vertically above it to avoid parallax. Reading both turning points, left and right, and averaging cancels a
+small error in the position of the zero.
+\item Continue until the amplitude has fallen to about \SI{2}{cm}; below that the reading error, about \SI{0.1}{cm}, becomes
+too large a fraction of $A$.
+\item Shield the pendulum from draughts and do not touch the support while it swings: either would feed energy in or
+take it out in a way the model does not describe.
+\end{enumerate}
+
+\emph{Observations and what is plotted.} Table~\ref{tab:damp-lab-readings} gives a set of readings for a bob of mass
+\SI{50}{g} on a thread of length \SI{1.00}{m} ($T=2\pi\sqrt{\ell/g}=\SI{2.01}{s}$). Figure~\ref{fig:damp-lab-graphs}(a)
+plots $A^2$ against $t$: the energy falls fast at first and ever more slowly, and the fraction lost in each minute stays
+the same. Figure~\ref{fig:damp-lab-graphs}(b) plots $\ln A^2$ against $t$: the points lie on a straight line, whose slope
+is $-1/\tau$.
+
+\begin{tablebox}{Sample readings for the swinging pendulum}
+\centering
+\begin{tabular}{@{}rrrr@{}}\toprule
+$t$ (\si{s}) & $A$ (\si{cm}) & $A^2$ (\si{cm^2}) & $\ln(A^2/\si{cm^2})$\\\midrule
+$0$ & $10.0$ & $100.0$ & $4.605$\\
+$60$ & $8.1$ & $65.6$ & $4.184$\\
+$120$ & $6.5$ & $42.3$ & $3.744$\\
+$180$ & $5.3$ & $28.1$ & $3.335$\\
+$240$ & $4.4$ & $19.4$ & $2.963$\\
+$300$ & $3.6$ & $13.0$ & $2.562$\\
+$360$ & $2.9$ & $8.4$ & $2.129$\\
+$420$ & $2.4$ & $5.8$ & $1.751$\\\bottomrule
+\end{tabular}\label{tab:damp-lab-readings}
+\end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{damp_lab_graphs}
+\figcaption{fig:damp-lab-graphs}{The readings of Table~\ref{tab:damp-lab-readings}. (a) $A^2$, which is proportional to
+the energy, against time, with the best-fitting exponential; it falls to $1/e$ of its starting value at $t=\tau$.
+(b) $\ln A^2$ against time: a straight line, which is what an exponential decay looks like on this graph. Its slope,
+$-2.034$ over \SI{300}{s}, is $-1/\tau$.}
+\end{figure}
+
+\begin{exbox}{Reducing the dissipation readings}\label{ex:damp-lab}
+From the readings of Table~\ref{tab:damp-lab-readings}, find the time constant $\tau$ with its uncertainty, the time for
+the energy to halve, the damping constant $b$ and the quality factor $\Qf$. Each amplitude is uncertain by
+\SI{0.1}{cm} and each time by \SI{1}{s}.
+
+\stepn{1} \textbf{Slope.} The best straight line in Figure~\ref{fig:damp-lab-graphs}(b) passes through $(0,\,4.583)$ and
+$(\SI{420}{s},\,1.735)$, so its slope is $-2.848/420=\SI{-0.00678}{s^{-1}}$, and
+\[
+\tau=\frac1{0.00678\,\si{s^{-1}}}=\SI{148}{s}.
+\]
+The curve of Figure~\ref{fig:damp-lab-graphs}(a) agrees: it starts at \SI{97.8}{cm^2} and is down to $97.8/e=\SI{36.0}{cm^2}$
+at \SI{148}{s}.
+
+\stepn{2} \textbf{Uncertainty.} Take the slope between the first and last readings, $(\ln A_0^2-\ln A^2)/t$. An error
+$\Delta A$ in $A$ changes $\ln A^2=2\ln A$ by $2\,\Delta A/A$ (the power rule of \chref{ch:measurement},
+Section~\ref{sec:propagation}): by $2(0.1)/10.0=0.020$ at the start and by $2(0.1)/2.4=0.083$ at the end. Their
+difference, $4.605-1.751=2.854$, is therefore uncertain by $0.103$, which is \SI{3.6}{\percent}; the time, $\SI{420}{s}$ to
+\SI{1}{s}, adds \SI{0.2}{\percent}. So $\tau$ is uncertain by about \SI{3.9}{\percent}:
+\[
+\tau=\SI{148 \pm 6}{s}.
+\]
+The small amplitudes at the end limit the precision, because the same \SI{0.1}{cm} is a larger fraction of them.
+
+\stepn{3} \textbf{What follows.} The energy halves in $\tau\ln2=\SI{102}{s}$ and the amplitude in twice that,
+\SI{205}{s}, about $100$ oscillations. With $m=\SI{0.050}{kg}$, $b=m/\tau=\SI{3.4e-4}{kg/s}$. With
+$\omega_0=2\pi/T=\SI{3.13}{rad/s}$, $\Qf=\omega_0\tau=460$, so the pendulum loses $2\pi/\Qf=\SI{1.4}{\percent}$ of its
+energy in each oscillation (Derivation~\ref{der:damp-Q}).
+\ans{$\tau=\SI{148 \pm 6}{s}$; \SI{102}{s}; $b=\SI{3.4e-4}{kg/s}$; $\Qf\approx460$}
+\end{exbox}
+
+\emph{Is the decay really exponential?} The principle assumed linear drag, and for a pendulum in air that is not the
+whole truth. A bob a few centimetres across, moving at up to \SI{0.3}{m/s}, has a Reynolds number of several hundred,
+far above the range of Stokes' law (Problem~\ref{pp:damp-reynolds}), and the drag on it grows more nearly as $v^2$.
+Quadratic drag takes a larger \emph{fraction} of the energy in each cycle when the swing is large and a smaller one when
+it is small (Figure~\ref{fig:damp-decaylaws}). The graph of $\ln A^2$ against $t$ is then not straight: it is steeper at
+the start and flattens as the amplitude falls, and the $\tau$ read from it is an effective value for the range of
+amplitudes used, which should be quoted with it. The test is to fit the two halves of the data separately. Here the
+first four readings give $\tau=\SI{141}{s}$ and the last four \SI{147}{s}: a hint of flattening, but a difference of
+\SI{4}{\percent}, within the uncertainty of the readings, so over this range of amplitude (\SI{10}{cm} down to
+\SI{2.4}{cm}) the exponential describes the data as well as they can test it. Started at \SI{30}{cm}, the curvature would
+be plain to see. So the experiment shows two things at once: that the energy goes as the square of the amplitude, and,
+from the shape of the graph, what kind of friction is taking it.
+
+\emph{Sources of error.} The main one is reading the turning point of a moving bob, which is at rest only for an instant:
+judging the position by eye, with parallax if the eye is not vertically above, gives the \SI{0.1}{cm} assumed above. It
+is reduced by reading over several swings near each scheduled time, by averaging the left and right turning points, and
+by a pointer fixed below the bob. An offset in the zero of the scale distorts the small amplitudes most; averaging left
+and right removes it. Too large a starting amplitude brings in the quadratic drag and the amplitude dependence of the
+period; draughts and a support that is not rigid feed energy in or take it out. The timing error is negligible beside
+these, because the readings are minutes apart.
+
 \section{Forced Oscillations}\label{sec:forced}
 
 A damped oscillator left to itself always dies away. To keep it going, something outside must keep feeding energy in: a
@@ -1270,6 +1402,20 @@ $2\sqrt{m/k}$, also dimensionally wrong.}}
 number of cycles; (B) takes it as twice that, from the amplitude time $2m/b$ without the $\pi$; (C) uses the energy relation, $\Qf/2\pi$ cycles,
 for a statement about the amplitude.}}
 
+\archq{The graph of \texorpdfstring{$\ln A^2$}{ln A squared} against time}
+{``In the pendulum-dissipation experiment the slope of $\ln A^2$ (or of $\ln A$) against $t$ is given; find the time
+constant, or the time for the amplitude or the energy to halve.''}
+{$A^2\propto E\propto e^{-t/\tau}$, so the slope of $\ln A^2$ is $-1/\tau$ (Section~\ref{sec:lab-dissipation}); the
+slope of $\ln A$ would be $-1/2\tau$. The energy halves in $\tau\ln2$, the amplitude in $2\tau\ln2$.}
+{Reading the slope of $\ln A^2$ as $-1/2\tau$ (the rule for $\ln A$), or giving the energy's halving time for the
+amplitude's.}
+{The graph of $\ln A^2$ against time for a swinging pendulum is a straight line of slope $-\SI{0.0080}{s^{-1}}$. The
+time constant $\tau=m/b$ and the time for the amplitude to halve are:}
+{\SI{250}{s} and \SI{173}{s}}{\SI{125}{s} and \SI{173}{s}}{\SI{125}{s} and \SI{87}{s}}{\SI{63}{s} and
+\SI{87}{s}\archans{B}{The slope of $\ln A^2$ is $-1/\tau$, so $\tau=1/0.0080=\SI{125}{s}$, and the amplitude halves in
+$2\tau\ln2=\SI{173}{s}$. Option (A) treats the slope as $-1/2\tau$, the slope of $\ln A$; (C) gives the time for the
+energy to halve, $\tau\ln2$, as the amplitude's; (D) takes the slope as $-2/\tau$, which halves $\tau$, and then $2\tau\ln2$ comes out at \SI{87}{s}.}}
+
 \archq{Amplitude at resonance}
 {``A damped oscillator is driven at its natural frequency; find the steady amplitude, or compare it with the static deflection.''}
 {At $\omega_d=\omega_0$ the spring and inertia terms cancel: $A=F_0/b\omega_0$, which is $\Qf$ times the static deflection $F_0/k$.}
@@ -1337,6 +1483,10 @@ to decay instead?
 \item\label{pp:damp-car-overshoot} A quarter of a car, \SI{300}{kg}, has an undamped natural frequency of \SI{1.2}{Hz}. Find the spring constant
 and the critical damping constant. After a bump the body overshoots equilibrium by $20$ percent of its initial displacement, half a period
 later. Find the damping constant.
+\item\label{pp:damp-lab-pendulum} In the dissipation experiment a pendulum's amplitude is \SI{12.0}{cm} at the start and
+\SI{6.0}{cm} after \SI{200}{s}. Assuming exponential decay, find the time constant $\tau$, the fraction of its energy the
+pendulum loses in each minute, and the amplitude expected at \SI{300}{s}. The amplitude actually measured at \SI{300}{s} is
+\SI{4.6}{cm}. What does that suggest about the drag?
 \item\label{pp:damp-forced-amp} A \SI{0.20}{kg} block on a spring of constant \SI{20}{N/m}, with $b=\SI{0.40}{kg/s}$, is driven by a force of amplitude
 \SI{0.50}{N}. Find $\Qf$, the steady amplitude at resonance, the static deflection, and the amplitude when $\omega_d=\SI{5.0}{rad/s}$.
 \item\label{pp:damp-45} For the oscillator of Problem~\ref{pp:damp-forced-amp}, at what driving angular frequencies does the displacement lag the
@@ -1379,6 +1529,12 @@ when the swings are very small (where the internal friction of the support may t
 \item $\omega_0=2\pi(1.2)=\SI{7.54}{rad/s}$, $k=m\omega_0^2=\SI{1.7e4}{N/m}$, $b_c=2m\omega_0=\SI{4.5e3}{kg/s}$. Overshoot: $e^{-\beta\pi/\omega'}=0.20$,
 so $\beta/\omega'=\ln5/\pi=0.512$; with $\omega'=\sqrt{\omega_0^2-\beta^2}$ this gives $\beta/\omega_0=0.512/\sqrt{1+0.512^2}=0.456$,
 and since $b/b_c=\beta/\omega_0$, $b=0.456\,b_c=\SI{2.1e3}{kg/s}$.
+\item $A^2$ falls to a quarter in \SI{200}{s}, so $e^{-200/\tau}=\tfrac14$ and $\tau=200/\ln4=\SI{144}{s}$. In a minute the
+energy keeps $e^{-60/144}=0.66$ of itself, losing $34$ percent. At \SI{300}{s} the amplitude should be
+$12.0\,e^{-300/2\tau}=12.0\times2^{-1.5}=\SI{4.2}{cm}$. The measured \SI{4.6}{cm} is larger: the decay has slowed as the
+amplitude fell, so the fraction lost per cycle is smaller for small swings than for large ones. That is the signature of a
+drag that grows faster than the speed, nearly as $v^2$ (Section~\ref{sec:lab-dissipation}), and the single $\tau$ is only an
+average over the amplitudes used.
 \item $\omega_0=\SI{10}{rad/s}$, $\Qf=m\omega_0/b=5.0$; $A_{\text{res}}=F_0/b\omega_0=\SI{0.125}{m}$; $F_0/k=\SI{0.025}{m}$ (one fifth); at \SI{5.0}{rad/s},
 $A=2.5/\sqrt{75^2+10^2}=\SI{0.033}{m}$.
 \item $\tan\delta=\pm1$ means $100-\omega_d^2=\pm2\omega_d$: $\omega_d=-1+\sqrt{101}=\SI{9.05}{rad/s}$ ($45^\circ$) and $1+\sqrt{101}=\SI{11.05}{rad/s}$ ($135^\circ$).

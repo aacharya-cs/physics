@@ -1,0 +1,37 @@
+% damp_lab_graphs: the two graphs of the pendulum-dissipation experiment (Vol III Ch 3, fig:damp-lab-graphs)
+% Sample readings (Table tab:damp-lab-readings): t = 0, 60, ..., 420 s; A = 10.0, 8.1, 6.5,
+% 5.3, 4.4, 3.6, 2.9, 2.4 cm.  A^2 = 100, 65.61, 42.25, 28.09, 19.36, 12.96, 8.41, 5.76 cm^2;
+% ln(A^2/cm^2) = 4.605, 4.184, 3.744, 3.335, 2.963, 2.562, 2.129, 1.751.
+% Least-squares line (python3): ln(A^2) = 4.583 - 0.006779 t, so tau = 1/0.006779 = 147.5 s.
+% (a) the fitted curve A^2 = 97.79 exp(-t/147.5); it falls to 1/e of its starting value at t = tau.
+% (b) the straight line; slope -1/tau.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=6.6cm, height=5.4cm, xmin=0, xmax=470, ymin=0, ymax=112,
+      xtick={0,100,200,300,400}, ytick={0,20,40,60,80,100},
+      xlabel={$t$ (\si{s})}, ylabel={$A^2$ (\si{cm^2})},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-12pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cPrim,domain=0:440,samples=80] {97.79*exp(-x/147.5)};
+    \draw[guide] (axis cs:0,35.98) -- (axis cs:147.5,35.98) -- (axis cs:147.5,0);
+    \node[anchor=south west,font=\footnotesize,inner sep=1pt] at (axis cs:172,42) {$A^2$ down to $1/e$ at $t=\tau$};
+    \addplot[only marks,mark=*,mark size=1.5pt,cInk] coordinates
+      {(0,100.0) (60,65.61) (120,42.25) (180,28.09) (240,19.36) (300,12.96) (360,8.41) (420,5.76)};
+    \node[anchor=north,align=center] at (axis cs:235,-24) {(a) $A^2$ against $t$};
+  \end{axis}
+  \begin{scope}[xshift=7.9cm]
+  \begin{axis}[bookplot, width=6.6cm, height=5.4cm, xmin=0, xmax=470, ymin=0, ymax=5.2,
+      xtick={0,100,200,300,400}, ytick={0,1,2,3,4,5},
+      xlabel={$t$ (\si{s})}, ylabel={$\ln(A^2/\si{cm^2})$},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east,yshift=-12pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \addplot[cPrim,domain=0:440,samples=2] {4.583-0.006779*x};
+    \draw[guide] (axis cs:60,4.176) -- (axis cs:360,4.176) -- (axis cs:360,2.142);
+    \node[anchor=south,text=cSteel,font=\footnotesize,inner sep=2pt] at (axis cs:210,4.176) {\SI{300}{s}};
+    \node[anchor=west,text=cSteel,font=\footnotesize] at (axis cs:362,3.16) {$-2.034$};
+    \addplot[only marks,mark=*,mark size=1.5pt,cInk] coordinates
+      {(0,4.605) (60,4.184) (120,3.744) (180,3.335) (240,2.963) (300,2.562) (360,2.129) (420,1.751)};
+    \node[anchor=west,align=left,font=\footnotesize] at (axis cs:20,1.0) {slope $=-1/\tau=-\SI{0.00678}{s^{-1}}$};
+    \node[anchor=north,align=center] at (axis cs:235,-1.12) {(b) $\ln A^2$ against $t$};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

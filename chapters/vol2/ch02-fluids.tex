@@ -780,6 +780,127 @@ grows roughly as $v^2$, not $v$, and the Stokes formula overestimates their term
 the last challenge problem of this chapter). Always check $Re$ before using Stokes' law.
 \end{trapbox}
 
+\subsection{In the laboratory: viscosity from the terminal velocity of a falling sphere}\label{sec:lab-viscosity}
+
+The values of $\eta$ quoted in this section have to come from somewhere. For a very viscous liquid the simplest
+measurement turns the terminal-velocity result round: drop small balls into the liquid and time them.
+
+\emph{Aim and principle.} The aim is to find the coefficient of viscosity of a viscous liquid, here glycerine,
+from the terminal velocities of small steel balls falling through it. Solving the terminal-velocity result of
+this section for $\eta$,
+\[
+\eta=\frac{2r^2(\rho_s-\rho)g}{9v_t}.
+\]
+Since $v_t\propto r^2$, a graph of $v_t$ against $r^2$ for balls of several sizes is a straight line through the
+origin of slope $2(\rho_s-\rho)g/(9\eta)$, so that $\eta=2(\rho_s-\rho)g/(9\times\text{slope})$. Using several
+balls and a graph, rather than one ball, averages out the errors of single timings and shows at once whether
+the $r^2$ law holds. The result rests on Stokes' law, so the Reynolds number must stay well below $1$: a very
+viscous liquid and balls a millimetre or two across.
+
+\emph{Apparatus.} A tall glass jar of inner radius $R=\SI{3.50}{cm}$ filled with glycerine
+($\rho=\SI{1260}{kg/m^3}$), with three rubber bands round it as marks A, B and C (Figure~\ref{fig:fluids-stokes-lab});
+steel ball bearings ($\rho_s=\SI{7800}{kg/m^3}$) of diameters from 1 to \SI{3}{mm}; a screw gauge; a stopwatch
+reading to \SI{0.1}{s}; a metre scale; a thermometer; and a short glass tube to guide each ball in on the axis.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{fluids_stokes_lab}
+\figcaption{fig:fluids-stokes-lab}{Timing a falling ball (schematic). The top mark A is well below the surface,
+so the ball's speed has stopped changing before A; equal times over AB and BC confirm it. The ball is dropped on
+the axis, as far from the walls as possible. Right: at terminal velocity the drag and the buoyancy together
+balance the weight (drawn to scale for steel in glycerine).}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Measure the diameter of each ball with the screw gauge (Section~\ref{sec:lab-screw-gauge}) in two or three
+      directions, after finding the zero error. Then wet each ball with glycerine, so that it carries no air
+      bubble down with it; a bubble would add buoyancy and drag.
+\item Place mark A at least \SI{10}{cm} below the surface, C about \SI{20}{cm} below A, and B midway, and
+      measure AC with the metre scale. A ball enters the liquid at whatever speed it had in the air, generally
+      far from $v_t$, and the surface is disturbed for a moment; the gap above A gives the speed time to settle.
+      (In glycerine Step~4 of the derivation above gives $\tau$ of about a millisecond, so the settling is
+      quick; in a thinner liquid, or with larger balls, it is not.)
+\item Drop each ball through the guide tube on the axis of the jar. Near a wall the liquid that the ball must
+      push aside has less room to flow round it, and the ball falls more slowly; this is the \emph{wall
+      effect}.
+\item Start the stopwatch as the ball passes A, note the time at B, and stop it at C. Keep the eye level with
+      each mark as the ball reaches it: viewed from above or below, the ball and the mark appear at different
+      heights (parallax). If the times for AB and BC agree, the ball was at its terminal speed.
+\item Record the temperature of the glycerine before and after. Its viscosity falls by about $8\%$ for each
+      kelvin of warming near room temperature (the trap above explains why a liquid behaves so), so a result
+      means nothing without its temperature.
+\item Repeat with each size of ball, twice each, and recover the balls with a magnet afterwards.
+\end{enumerate}
+
+\emph{Observations and what is plotted.} Table~\ref{tab:fluids-stokes} gives a set of readings at
+\SI{20}{\celsius}, with AC $=\SI{20.0}{cm}$; for the \SI{2.00}{mm} ball the times over AB and BC were
+\SI{10.9}{s} and \SI{10.8}{s}, so its speed was steady. The measured speed is AC$/t$. The walls slow every ball a
+little, the larger ones more. Experiment and a fuller theory of the flow (stated here without proof, because it
+needs the detailed flow round the sphere) give the measured speed as $v_t/(1+2.4\,r/R)$ when $r\ll R$, so
+each measured speed is multiplied by $1+2.4\,r/R$ to give $v_t$ in an unbounded liquid. The corrected
+speeds, plotted against $r^2$ in Figure~\ref{fig:fluids-stokes-graph}, lie on a straight line through the origin.
+
+\begin{tablebox}{Falling balls in glycerine at \SI{20}{\celsius} (AC $=\SI{20.0}{cm}$, $R=\SI{3.50}{cm}$)}
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Ball diameter (mm) & $1.00$ & $1.50$ & $2.00$ & $2.50$ & $3.00$\\
+$r^2$ (\si{mm^2}) & $0.250$ & $0.563$ & $1.000$ & $1.563$ & $2.250$\\
+Time AC, $t$ (s) & $84.0$ & $38.2$ & $21.7$ & $14.2$ & $10.0$\\
+Measured speed AC$/t$ (\si{cm/s}) & $0.238$ & $0.524$ & $0.922$ & $1.408$ & $2.000$\\
+Wall factor $1+2.4\,r/R$ & $1.034$ & $1.051$ & $1.069$ & $1.086$ & $1.103$\\
+Terminal speed $v_t$ (\si{cm/s}) & $0.246$ & $0.550$ & $0.985$ & $1.529$ & $2.206$\\
+\bottomrule
+\end{tabular}\label{tab:fluids-stokes}
+\end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{fluids_stokes_graph}
+\figcaption{fig:fluids-stokes-graph}{Speed against $r^2$ for the readings of Table~\ref{tab:fluids-stokes}. The
+wall-corrected terminal speeds (filled) lie on a straight line through the origin, as $v_t\propto r^2$ requires;
+its slope gives $\eta$. The measured speeds (open) fall further below the line the larger the ball, because the
+wall effect grows with $r/R$.}
+\end{figure}
+
+\begin{exbox}{The viscosity of glycerine from the graph}\label{ex:fluids-stokes}
+Find $\eta$ from Figure~\ref{fig:fluids-stokes-graph}, and estimate its uncertainty. The screw gauge reads to
+\SI{0.01}{mm}, the metre scale to \SI{0.1}{cm}, and starting and stopping the watch by hand is uncertain by about
+\SI{0.2}{s} in all.
+
+\stepn{1} \textbf{The slope.} The best line through the origin has slope \SI{0.980}{(cm/s)/mm^2}. In SI units,
+$1\,(\si{cm/s})/\si{mm^2}=\SI{e-2}{m/s}\big/\SI{e-6}{m^2}=\SI{e4}{m^{-1}.s^{-1}}$, so the slope is
+\SI{9.80e3}{m^{-1}.s^{-1}}.
+
+\stepn{2} \textbf{The viscosity.}
+\[
+\eta=\frac{2(\rho_s-\rho)g}{9\times\text{slope}}=\frac{2(7800-1260)(9.8)}{9(\num{9.80e3})}=\SI{1.45}{Pa.s}.
+\]
+
+\stepn{3} \textbf{The uncertainty}, from a typical point, the \SI{2.00}{mm} ball, by the rules of
+\chref{ch:measurement} (Section~\ref{sec:propagation}): $\eta\propto r^2t/\text{AC}$, so the relative errors add,
+the radius's twice. Distance: $0.1/20.0=0.5\%$; time: $0.2/21.7=0.9\%$; radius: $0.01/2.00=0.5\%$, doubled to
+$1.0\%$. Total $2.4\%$, or \SI{0.04}{Pa.s}.
+
+\stepn{4} \textbf{Check Stokes' law.} For the largest ball $Re=\rho v_t(2r)/\eta=(1260)(0.0221)(0.0030)/1.45\approx0.06$,
+well below $1$.
+
+\smallskip
+So $\eta=(1.45\pm0.04)$\,\si{Pa.s} at \SI{20}{\celsius}, consistent with the \SI{1.41}{Pa.s} that careful tables give
+for pure glycerine at that temperature (the \SI{1.5}{Pa.s} quoted earlier is a round value). The uncorrected speeds would have given \SI{1.59}{Pa.s}, $9\%$ too high: the wall effect
+is larger than all the random errors together. \ans{$\eta=(1.45\pm0.04)$\,\si{Pa.s}}
+\end{exbox}
+
+\emph{Sources of error.} The wall effect is the main one; it is reduced by a wide jar, small balls and dropping
+on the axis, and the rest is removed by the correction factor. The temperature comes next, because the viscosity
+of glycerine changes by about $8\%$ per kelvin: a reading of the thermometer before and after the run, and a run
+short enough that the room does not change, are essential. Glycerine also absorbs water from the air, which lowers
+its viscosity, so the jar is kept covered. Timing by hand and parallax at the marks are random errors, reduced by
+repeating and by keeping the eye level with each mark; long fall times help, which is why small balls in a very
+viscous liquid are used. Finally, a ball that has not reached terminal speed, or that carries a bubble, falls at
+the wrong speed; the AB and BC times are the check.
+
 \section{Surface Tension}\label{sec:surface-tension}
 
 The second property the ideal fluid leaves out lives at its surface. A steel needle laid gently on water
@@ -1044,6 +1165,101 @@ water under tension can suddenly form a vapour bubble (cavitation) that breaks t
 growing with height, is thought to be one reason no tree grows much beyond about \SI{120}{m}.
 \end{remarkbox}
 
+\subsection{In the laboratory: surface tension of water by capillary rise, and the effect of detergents}\label{sec:lab-capillary}
+
+The capillary-rise formula can be run backwards: measure the rise and the tube's radius, and it gives the surface
+tension. The same apparatus shows what a detergent does.
+
+\emph{Aim and principle.} The aim is to find the surface tension of water from its rise in a clean glass
+capillary, and to see how a detergent changes it. For water on clean glass $\theta\approx0$, so $\cos\theta\approx1$
+and the capillary-rise result of this section gives
+\[
+S=\frac{\rho grh}{2}.
+\]
+Both $r$ and $h$ are small (a fraction of a millimetre and a few centimetres), so both are measured with a
+travelling microscope, the instrument of \chref{ch:refraction} (Section~\ref{sec:lab-microscope}), which reads
+positions to \SI{0.001}{cm}.
+
+\emph{Apparatus.} A clean capillary tube of bore about \SI{0.8}{mm}; a beaker of water; a stand with clamps; a
+pointer (a pin bent at right angles, its tip pointing down); a travelling microscope; a thermometer; a liquid
+detergent (Figure~\ref{fig:fluids-capillary-lab}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{fluids_capillary_lab}
+\figcaption{fig:fluids-capillary-lab}{Measuring a capillary rise (schematic; the bore is drawn about ten times too
+wide). The microscope is focused on the bottom of the meniscus (reading $h_1$); then the beaker is removed and the
+microscope is lowered to the tip of the pointer, which was set to touch the open water surface (reading $h_2$,
+faint). The rise is $h=h_1-h_2$.}
+\end{figure}
+
+\emph{Procedure.}
+\begin{enumerate}[nosep]
+\item Clean the tube in dilute caustic soda solution, then rinse it many times in clean water, and do not touch
+      the part that will be wet. A film of grease raises the angle of contact and cuts the rise sharply (see the
+      remark on where the capillary formula stops working), which would make $S$ come out too small.
+\item Clamp the tube vertically with its lower end in the water. Push it a little further down and raise it
+      again, so that the meniscus comes to rest in a part of the bore that is already wet; water creeping up a
+      dry bore can stick before reaching its full height.
+\item Clamp the pointer beside the tube and lower it until its tip just touches the water surface: the tip and
+      its reflection in the surface then meet. The open surface is hard to sight directly, because it curves up
+      against the beaker's wall and is seen through the glass; the pointer marks its level and stays there when
+      the beaker is taken away.
+\item Focus the microscope on the bottom of the meniscus in the tube, set the horizontal cross-wire tangent to
+      it, and read the vertical scale: $h_1$. Make the final movement always in the same direction, to avoid
+      backlash.
+\item Remove the beaker without disturbing the pointer, lower the microscope, set the cross-wire on the pointer's
+      tip, and read: $h_2$. The rise is $h=h_1-h_2$.
+\item Mark the level of the meniscus on the tube. Then stir a few drops of detergent gently into the water
+      (without making froth), and repeat steps 2 to 5 with the same tube.
+\item Clean the tube, cut it at the mark, and clamp it with the cut end facing the microscope. Read the
+      positions of the two opposite edges of the bore with the vertical cross-wire, then of the top and bottom
+      edges with the horizontal one. The two differences are two diameters; their mean is $2r$. The radius
+      that matters is the one at the meniscus, because a bore is rarely perfectly uniform or round.
+\end{enumerate}
+
+\emph{Observations.} At \SI{20}{\celsius}, the meniscus reading (the mean of three settings, $9.627$, $9.631$ and
+$9.629$\,cm) is $h_1=\SI{9.629}{cm}$ and the pointer's tip is at $h_2=\SI{5.957}{cm}$, so $h=\SI{3.672}{cm}$. The
+edges of the bore read $2.364$ and $2.444$\,cm (a diameter of \SI{0.080}{cm}) and, at right angles, $3.127$ and
+$3.208$\,cm (\SI{0.081}{cm}); the mean diameter is \SI{0.0805}{cm}, so $r=\SI{0.04025}{cm}$. With detergent, the
+meniscus reading falls to \SI{7.479}{cm}, against the same pointer reading, so the rise is only \SI{1.522}{cm}.
+Nothing needs plotting here; a check worth making is to repeat with a tube of a different bore and confirm that
+$rh$ stays the same.
+
+\begin{exbox}{Surface tension of water, with and without detergent}\label{ex:fluids-capillary-lab}
+Find $S$ for water and for the detergent solution from the readings above, with the uncertainty for water. Take
+$\rho=\SI{1000}{kg/m^3}$ for both and $g=\SI{9.8}{m/s^2}$.
+
+\stepn{1} \textbf{Water.}
+$S=\dfrac{\rho grh}{2}=\dfrac{(1000)(9.8)(\num{4.025e-4})(\num{3.672e-2})}{2}=\SI{0.0724}{N/m}$.
+
+\stepn{2} \textbf{Uncertainty}, by the rules of \chref{ch:measurement} (Section~\ref{sec:propagation}). Each length
+is the difference of two readings, each to \SI{0.001}{cm}, so each is uncertain by \SI{0.002}{cm}. For $h$ that is
+$0.002/3.672=0.05\%$; for the diameter it is $0.002/0.0805=2.5\%$. The relative errors add: $2.5\%$, or
+\SI{0.002}{N/m}. So $S=(0.072\pm0.002)$\,\si{N/m}, in agreement with the accepted \SI{0.073}{N/m} at
+\SI{20}{\celsius}.
+
+\stepn{3} \textbf{With detergent.} The same tube, so $S$ is simply scaled by the rise:
+$S'=\SI{0.0724}{N/m}\times1.522/3.672=\SI{0.030}{N/m}$, less than half the value for pure water.
+
+\smallskip
+Almost all the uncertainty comes from the bore, the smallest length measured. The meniscus correction of
+the derivation ($h\to h+r/3$) would raise $S$ by $0.4\%$, well inside it. \ans{\SI{0.072}{N/m}; \SI{0.030}{N/m}}
+\end{exbox}
+
+\emph{What the detergent does.} A detergent molecule has one end that is attracted to water and one that is not;
+the molecules crowd into the surface and weaken the inward pull on the surface layer, so $S$ falls. A detergent
+also helps water wet greasy surfaces, lowering $\theta$; but on clean glass $\theta$ is already close to zero and
+$\cos\theta$ cannot exceed $1$, so the fall in $S$ wins and the water rises less. That same fall in $S$, together
+with the better wetting, is why soapy water spreads into the fibres of a cloth and lifts grease away.
+
+\emph{Sources of error.} The radius is the main one, as Example~\ref{ex:fluids-capillary-lab} shows; it is reduced
+by measuring two diameters at the meniscus itself and by using a microscope with a fine scale. A dirty tube is the
+worst systematic error, because grease raises $\theta$ and makes every result too small; careful cleaning and a
+wetted bore deal with it. The rise also depends on temperature (surface tension falls as water warms), so the
+temperature is recorded. Parallax and backlash in the microscope are avoided by setting the cross-wire with a
+steady approach from one side, and the tube must be vertical so that the scale reads the vertical rise.
+
 \section{Summary}\label{sec:fluids-summary}
 A fluid at rest can only push, and only perpendicular to a surface, so its forces are described by one
 scalar, the pressure; a fluid in motion obeys conservation of mass (continuity) and of energy (Bernoulli);
@@ -1069,10 +1285,13 @@ viscosity and surface tension are the two corrections that real liquids demand.
       is a sphere; excess pressure is $2S/R$ in a drop and $4S/R$ in a soap bubble.
 \item Angle of contact: measured through the liquid to the surface's tangent; below $90^\circ$ the liquid
       wets and rises in a capillary, above $90^\circ$ it is depressed: $h=2S\cos\theta/(\rho gr)$.
+\item In the laboratory: $\eta$ from the slope of $v_t$ against $r^2$ for falling balls, corrected for the wall
+      effect; $S=\rho grh/2$ from a capillary rise, with $r$ and $h$ read on a travelling microscope. A
+      detergent lowers $S$, so water rises less.
 \end{itemize}
 
 \section{Problem Types}\label{sec:fluids-types}
-Ten types cover the fluid questions examiners set. Most traps are of two kinds: forgetting that areas go as
+Twelve types cover the fluid questions examiners set. Most traps are of two kinds: forgetting that areas go as
 the \emph{square} of a radius, and using a formula (Stokes, the capillary rise, the excess pressure) outside
 the situation it was derived for.
 
@@ -1221,6 +1440,41 @@ so the length of liquid in the tube grows.}
 $h\propto r$; (C) takes $h\propto1/r^2$, as if the rise went with the area; (D) assumes the rise does not
 depend on the radius.}}
 
+\archq{The falling-sphere experiment}
+{``What happens to the measured viscosity if \ldots'' a step of the experiment of
+Section~\ref{sec:lab-viscosity} is done carelessly: marks too near the surface, a jar too narrow, a ball
+off the axis.}
+{$\eta=2r^2(\rho_s-\rho)g/(9v)$, so any slip that makes the measured speed $v$ smaller than the true
+terminal speed makes $\eta$ too large, and the reverse.}
+{Thinking the error ``averages out'', or getting the direction wrong: $\eta$ goes as $1/v$, not as $v$.}
+{A student places the top mark so close to the surface that the ball, released from rest just below the
+surface, is still speeding up while it passes between the marks. The viscosity she calculates is:}
+{correct, since the ball's final speed is unaffected}
+{too small, because the ball has not yet felt the full drag}
+{too small, because the average speed between the marks exceeds $v_t$}
+{too large, because the average speed between the marks is below $v_t$\archans{D}{A ball released from
+rest approaches $v_t$ from below, so while it is still speeding up its average speed between the marks is
+less than $v_t$. Since $\eta\propto1/v$, the result is too large. The wall effect errs the same way. Option
+(C) has the speed on the wrong side of $v_t$; options (A) and (B) ignore that it is the measured speed,
+not the drag, that enters the formula.}}
+
+\archq{Capillary rise with a detergent}
+{``A detergent (or soap, or a rise in temperature) is added to the water in a capillary experiment; what
+happens to the rise?''}
+{$h=2S\cos\theta/(\rho gr)$. Ask what changes: a detergent lowers $S$ sharply; on clean glass
+$\theta$ is already about $0$, so $\cos\theta$ cannot grow.}
+{Arguing that a detergent ``improves wetting'' and so raises the water. Better wetting can only help
+where $\theta$ was large to begin with.}
+{Water rises \SI{3.7}{cm} in a clean glass capillary. A few drops of detergent are stirred into the water,
+lowering its surface tension from \SI{0.072}{N/m} to \SI{0.030}{N/m}. The water now rises:}
+{higher, because the detergent makes water wet glass better}
+{to the same height, since the tube is unchanged}
+{to about \SI{1.5}{cm}, in proportion to the surface tension}
+{not at all, because the detergent makes the angle of contact $90^\circ$\archans{C}{With $\theta\approx0$
+before and after, $h\propto S$: $3.7\times0.030/0.072\approx\SI{1.5}{cm}$. Option (A) forgets that
+$\cos\theta$ was already close to $1$; option (B) ignores the change in $S$; option (D) has the
+detergent making wetting worse, when it makes it better.}}
+
 \section{Practice Problems}\label{sec:fluids-practice}
 
 The problems below are of standard examination difficulty. Take $g=\SI{9.8}{m/s^2}$,
@@ -1249,6 +1503,12 @@ working, follow the list.
 \item A clean glass capillary of inner radius \SI{0.25}{mm} stands in water ($S=\SI{0.072}{N/m}$,
       $\theta=0$). How high does the water rise? What happens if only \SI{4.0}{cm} of the tube projects
       above the water?
+\item In the capillary experiment of Section~\ref{sec:lab-capillary}, water rises \SI{3.0}{cm} in a clean tube;
+      after detergent is added it rises only \SI{1.3}{cm}. Find the radius of the tube and the surface tension
+      of the detergent solution ($S=\SI{0.072}{N/m}$ for water, $\theta=0$ in both cases).
+\item In the falling-sphere experiment of Section~\ref{sec:lab-viscosity}, steel balls
+      ($\rho_s=\SI{7800}{kg/m^3}$) fall through castor oil ($\rho=\SI{960}{kg/m^3}$). The graph of $v_t$ against
+      $r^2$ is a straight line through the origin of slope \SI{1.6e4}{m^{-1}.s^{-1}}. Find the viscosity of the oil.
 \end{enumerate}
 
 \subsection*{Answers}
@@ -1275,6 +1535,9 @@ $4\pi(1000r^2-R^2)=4\pi(10^{-5}-10^{-6})\approx\SI{1.13e-4}{m^2}$. Energy $=S\De
 the water rises to the top and stops; the meniscus flattens (its radius of curvature grows to about
 $5.9/4.0\approx1.5$ times the tube's radius) so that its smaller excess pressure supports the
 \SI{4.0}{cm} column. It does not overflow.
+\item $r=\dfrac{2S}{\rho gh}=\dfrac{2(0.072)}{(1000)(9.8)(0.030)}\approx\SI{4.9e-4}{m}$, about \SI{0.5}{mm}. In the same
+tube $h\propto S$, so $S'=0.072\times1.3/3.0\approx\SI{0.031}{N/m}$.
+\item $\eta=\dfrac{2(\rho_s-\rho)g}{9\times\text{slope}}=\dfrac{2(7800-960)(9.8)}{9(\num{1.6e4})}\approx\SI{0.93}{Pa.s}$.
 \end{enumerate}
 }
 
