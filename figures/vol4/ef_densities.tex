@@ -1,0 +1,37 @@
+% ef_densities: the three charge densities (Vol IV Ch 2, fig:ef-densities).  In each body one
+% small element (accent) is picked out; it is small enough to count as a point charge dq,
+% whose size is the density times the element's length, area or volume.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a) line: a thin rod
+  \node[anchor=north west] at (-0.2,1.5) {(a)};
+  \fill[cCrim!20] (0,0) rectangle (3.0,0.14); \draw[thin line,cCrim!70!cInk] (0,0) rectangle (3.0,0.14);
+  \fill[cAcc!55] (1.6,0) rectangle (1.85,0.14); \draw[thin line,cAcc] (1.6,0) rectangle (1.85,0.14);
+  \node[anchor=north,text=cSteel] at (1.725,-0.02) {$d\ell$};
+  \node[anchor=south] at (1.725,0.2) {$dq=\lambda\,d\ell$};
+  \node[anchor=north] at (1.5,-0.95) {line, $\lambda$ in \si{C/m}};
+  % (b) surface: a thin sheet in perspective
+  \begin{scope}[xshift=4.0cm]
+  \node[anchor=north west] at (-0.2,1.5) {(b)};
+  \fill[cCrim!20] (0,-0.3) -- (2.4,-0.3) -- (3.0,0.9) -- (0.6,0.9) -- cycle;
+  \draw[thin line,cCrim!70!cInk] (0,-0.3) -- (2.4,-0.3) -- (3.0,0.9) -- (0.6,0.9) -- cycle;
+  \fill[cAcc!55,draw=cAcc,thin line] (1.3,0.15) -- (1.65,0.15) -- (1.75,0.35) -- (1.4,0.35) -- cycle;
+  \node[anchor=north,text=cSteel] at (1.48,0.13) {$dA$};
+  \node[anchor=south] at (1.6,0.95) {$dq=\sigma\,dA$};
+  \node[anchor=north] at (1.5,-0.95) {surface, $\sigma$ in \si{C/m^2}};
+  \end{scope}
+  % (c) volume: a block
+  \begin{scope}[xshift=8.0cm]
+  \node[anchor=north west] at (-0.2,1.5) {(c)};
+  \fill[cCrim!20] (0,-0.3) rectangle (2.0,0.8);
+  \fill[cCrim!12] (0,0.8) -- (0.6,1.1) -- (2.6,1.1) -- (2.0,0.8) -- cycle;
+  \fill[cCrim!30] (2.0,-0.3) -- (2.6,0.0) -- (2.6,1.1) -- (2.0,0.8) -- cycle;
+  \draw[thin line,cCrim!70!cInk] (0,-0.3) rectangle (2.0,0.8) (0,0.8) -- (0.6,1.1) -- (2.6,1.1) -- (2.0,0.8)
+     (2.0,-0.3) -- (2.6,0.0) -- (2.6,1.1);
+  \fill[cAcc!55,draw=cAcc,thin line] (0.9,0.15) rectangle (1.2,0.45);
+  \fill[cAcc!35,draw=cAcc,thin line] (0.9,0.45) -- (1.0,0.52) -- (1.3,0.52) -- (1.2,0.45) -- cycle;
+  \fill[cAcc!70,draw=cAcc,thin line] (1.2,0.15) -- (1.3,0.22) -- (1.3,0.52) -- (1.2,0.45) -- cycle;
+  \node[anchor=north,text=cSteel] at (1.05,0.13) {$d\Vol$};
+  \node[anchor=south] at (1.3,1.15) {$dq=\rho\,d\Vol$};
+  \node[anchor=north] at (1.3,-0.95) {volume, $\rho$ in \si{C/m^3}};
+  \end{scope}
+\end{tikzpicture}

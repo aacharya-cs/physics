@@ -1,4 +1,4 @@
-\partdivider{A}{The Language and Kinematics}{Before any force or law, we need the vocabulary of motion, and the mathematics of direction. Everything mechanics says is written in these terms.}{\chref{ch:measurement} Measurement\\[1.2mm]
+\partdivider{A}{The Language and Kinematics}{Before any force or law comes the vocabulary of motion, and the mathematics of direction. Everything mechanics says is written in these terms.}{\chref{ch:measurement} Measurement\\[1.2mm]
 \chref{ch:straightline} Straight-Line Motion\\[1.2mm]
 \chref{ch:vectors} Vectors\\[1.2mm]
 \chref{ch:projectiles} Projectiles\\[1.2mm]
@@ -18,7 +18,8 @@ terms of mass, length and time, so that a formula can be checked before it is tr
 derived before it is understood. The second is estimation, the ability to know roughly what an answer
 should be before calculating it, which is the cheapest error check there is. The third is honest
 uncertainty: knowing how errors in the inputs combine into an error in the result, and therefore which
-measurement is worth improving.
+measurement is worth improving. The chapter ends in the laboratory, with the two instruments, vernier callipers and the
+screw gauge, that make lengths below a millimetre measurable.
 
 None of this is glamorous. It is placed first in the physics because every
 later calculation leans on it, and because the examinations reward it reliably: dimensional analysis
@@ -34,7 +35,7 @@ suffice for all of mechanics: mass (kilogram, kg), length (metre, m), and time (
 
 \begin{defbox}{Dimensions}
 The \textbf{dimension} of a quantity records how it is built from mass $\mathsf{M}$, length
-$\mathsf{L}$, and time $\mathsf{T}$. We write $[Q]$ for the dimension of $Q$. For example,
+$\mathsf{L}$, and time $\mathsf{T}$. The dimension of $Q$ is written $[Q]$. For example,
 $[\text{velocity}]=\mathsf{L}\mathsf{T}^{-1}$, $[\text{force}]=\mathsf{M}\mathsf{L}\mathsf{T}^{-2}$,
 $[\text{energy}]=\mathsf{M}\mathsf{L}^2\mathsf{T}^{-2}$.
 \end{defbox}
@@ -72,7 +73,7 @@ a=\tfrac12$. So $T=k\sqrt{\ell/g}$, the mass drops out, and the length enters as
 famous facts, obtained without touching a differential equation. \ans{$T\propto\sqrt{\ell/g}$}
 
 \smallskip
-Notice three things. We got a testable prediction for free, $T\propto\sqrt\ell$. The mass drops out
+Notice three things. The analysis gives a testable prediction for free, $T\propto\sqrt\ell$. The mass drops out
 because nothing else on the list contains $\mathsf{M}$ for it to pair with; but the conclusion is only as
 good as the list, since the amplitude $\theta_0$ (an angle, so dimensionless) could enter as any function
 $f(\theta_0)$ unseen, which is why experiment is still needed. And $k$ is out of reach: its true value,
@@ -104,8 +105,9 @@ quantities apart.
 =\boxed{\mathsf{M^{-1}\,L^{3}\,T^{-2}}}.
 \]
 
-\stepn{5} \textbf{Coefficient of viscosity.} Newton's law of viscous flow is $F=\eta A\dfrac{dv}{dy}$, and
-the velocity gradient has dimensions $\mathsf{LT^{-1}/L}=\mathsf{T^{-1}}$, so
+\stepn{5} \textbf{Coefficient of viscosity.} Newton's law of viscous flow is $F=\eta A\dfrac{dv}{dy}$: the force
+$F$ needed to slide a layer of fluid of area $A$ over the next, when the flow speed $v$ changes with the distance $y$
+across the flow at the rate $dv/dy$. The velocity gradient has dimensions $\mathsf{LT^{-1}/L}=\mathsf{T^{-1}}$, so
 \[
 [\eta]=\frac{\mathsf{M\,L\,T^{-2}}}{\mathsf{L^{2}}\cdot\mathsf{T^{-1}}}
 =\boxed{\mathsf{M\,L^{-1}\,T^{-1}}}\quad(\si{Pa.s}).
@@ -125,7 +127,8 @@ coincidence: in quantum physics angular momentum comes in units of $h/2\pi$.
 
 \stepn{8} \textbf{Universal gas constant.} Temperature and amount of substance are base quantities in
 their own right, and SI writes their dimensions as $\Theta$ and $\mathsf{N}$. From the ideal-gas law
-$PV=nRT$ (pressure $P$, volume $V$, amount $n$ in moles, absolute temperature $T$), and noting
+$PV=nRT$ (pressure $P$, volume $V$, amount $n$ in moles, absolute temperature $T$; here $T$ is a temperature,
+not the period of the pendulum example), and noting
 $PV$ is an energy,
 \[
 [R]=\frac{\mathsf{M\,L^{2}\,T^{-2}}}{\mathsf{N}\,\Theta}
@@ -136,11 +139,11 @@ $PV$ is an energy,
 the number of molecules in a mole. Dropping the
 mole leaves $[k_B]=\boxed{\mathsf{M\,L^{2}\,T^{-2}}\,\Theta^{-1}}$.
 
-\stepn{10} \textbf{Stefan's constant.} Stefan--Boltzmann law $\dfrac{P}{A}=\sigma T^{4}$ (power $P$ radiated per area $A$ by a
-black body at absolute temperature $T$), with power
+\stepn{10} \textbf{Stefan's constant.} Stefan--Boltzmann law $\dfrac{P}{A}=\sigma_{\!s} T^{4}$ (power $P$, now
+not a pressure, radiated per area $A$ by a black body at absolute temperature $T$), with power, energy per unit time,
 $[P]=\mathsf{M L^{2}T^{-3}}$:
 \[
-[\sigma]=\frac{\mathsf{M\,L^{2}\,T^{-3}}}{\mathsf{L^{2}}\cdot\Theta^{4}}
+[\sigma_{\!s}]=\frac{\mathsf{M\,L^{2}\,T^{-3}}}{\mathsf{L^{2}}\cdot\Theta^{4}}
 =\boxed{\mathsf{M\,T^{-3}}\,\Theta^{-4}}.
 \]
 \end{derivbox}
@@ -160,7 +163,7 @@ Moment of inertia $I$  & $\sum mr^{2}$         & $\mathsf{M\,L^{2}}$            
 Planck constant $h$    & $E/f$               & $\mathsf{M\,L^{2}\,T^{-1}}$                      & \si{J.s}\\
 Gas constant $R$       & $PV/nT$               & $\mathsf{M\,L^{2}\,T^{-2}}\,\Theta^{-1}\mathsf{N}^{-1}$ & \si{J/(mol.K)}\\
 Boltzmann $k_B$        & $R/N_A$               & $\mathsf{M\,L^{2}\,T^{-2}}\,\Theta^{-1}$          & \si{J/K}\\
-Stefan $\sigma$        & $P/(AT^{4})$          & $\mathsf{M\,T^{-3}}\,\Theta^{-4}$                 & \si{W/(m^2.K^4)}\\
+Stefan $\sigma_{\!s}$  & $P/(AT^{4})$          & $\mathsf{M\,T^{-3}}\,\Theta^{-4}$                 & \si{W/(m^2.K^4)}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -172,7 +175,7 @@ The rule underlying everything above deserves its name:
 \emph{Every term that is added, subtracted or equated in a physical equation must have the same
 dimensions.}
 \end{center}
-It is really a statement that our choice of units is arbitrary: an equation must stay true when we
+It is really a statement that the choice of units is arbitrary: an equation must stay true on a
 switch from metres to feet, and only a dimensionally homogeneous equation survives that switch. Its four
 uses are checking an equation, deriving the \emph{form} of a law, converting between unit systems, and
 deducing an unknown constant's dimensions.
@@ -220,7 +223,7 @@ from published photographs of the growing fireball while the official figure was
 
 \section{Estimation and Significant Figures}
 
-Dimensions tell us whether an answer has the right \emph{form}; they say nothing about whether its
+Dimensions show whether an answer has the right \emph{form}; they say nothing about whether its
 \emph{size} is sensible, or how many of its digits deserve belief. Those are the two questions of this
 section.
 
@@ -285,8 +288,8 @@ never limit anything.
 
 \section{Uncertainty and Its Propagation}
 
-Significant figures only hint at how well a number is known. To say it properly we attach an explicit
-uncertainty to each measurement and work out how it carries through a calculation. Every measurement
+Significant figures only hint at how well a number is known. To say it properly, each measurement is given an explicit
+uncertainty, and the calculation tracks how that uncertainty carries through. Every measurement
 is wrong to some degree, and a number without an uncertainty is not a
 measurement; it is a rumour.
 
@@ -312,9 +315,18 @@ reading does. But if a ruler's zero is worn so every reading runs
 \begin{defbox}{Accuracy and precision: two different words}
 \textbf{Accurate} means close to the true value (small \emph{systematic} error).
 \textbf{Precise} means that repeated readings are tightly clustered (small \emph{random} error).
-They are independent. A result can be \emph{precisely wrong}, the most dangerous state in experimental
-science, because tight agreement \emph{feels} like success.
+They are independent (Figure~\ref{fig:meas-targets}). A result can be \emph{precisely wrong}, the most
+dangerous state in experimental science, because tight agreement \emph{feels} like success.
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_targets}
+\figcaption{fig:meas-targets}{Accuracy and precision as shots at a target whose bullseye is the true value. The
+spread of a cluster is the random error, and the offset of its centre from the bullseye is the systematic error.
+Panel (b) is the dangerous one: the tight cluster looks like a good measurement, and more shots would only tighten
+it, never move it.}
+\end{figure}
 
 \why{In 2011 the OPERA experiment reported neutrinos apparently travelling faster than light, with
 excellent statistics: the random errors were tiny. A loose fibre-optic connector
@@ -340,11 +352,20 @@ its \textbf{least count}, the smallest division it can read (\SI{1}{mm} on a met
 reading is quoted to $\pm$ one least count.
 \end{defbox}
 
-Five timings of a pendulum give $1.52$, $1.48$, $1.55$, $1.50$ and \SI{1.45}{s}. The mean is
-\SI{1.50}{s}; the absolute errors are $+0.02$, $-0.02$, $+0.05$, $0$ and $-0.05$, whose magnitudes average
+Five timings of a pendulum give $1.52$, $1.48$, $1.55$, $1.50$ and \SI{1.45}{s}
+(Figure~\ref{fig:meas-timings}). The mean is \SI{1.50}{s}; the absolute errors are $+0.02$, $-0.02$, $+0.05$, $0$ and $-0.05$, whose magnitudes average
 to \SI{0.028}{s}. So $T=\SI{1.50 \pm 0.03}{s}$, a relative error of $0.03/1.50=2\%$. Averaging the
 magnitudes matters: the signed errors always sum to zero about the mean, which would claim a perfect
 measurement.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_timings}
+\figcaption{fig:meas-timings}{Five timings of one pendulum, each drawn with its absolute error, its signed distance
+from the mean. The deviations to the right and to the left cancel exactly, which is why their magnitudes are
+averaged. The shaded band, the mean plus or minus the mean absolute error of \SI{0.028}{s}, holds most of the
+readings but not all: it is a typical size, not a guaranteed bound.}
+\end{figure}
 
 \subsection{Propagating uncertainty}\label{sec:propagation}
 
@@ -378,8 +399,17 @@ $dQ/Q=dx/x-dy/y$; since $\Delta y$ may have either sign, the worst case again ad
 \inwords{The syllabus rules \emph{add} the errors, which assumes the worst case: that every error
 conspires in the same direction. Truly independent errors combine in \emph{quadrature}
 ($\Delta Q/Q=\sqrt{(\Delta x/x)^2+(\Delta y/y)^2}$), giving a smaller, more realistic figure: two 3\%
-errors give 4.2\%, not 6\%. This is the same quadrature that made the estimation trick work. Use the
+errors give 4.2\%, not 6\% (Figure~\ref{fig:meas-quadrature}). This is the same quadrature that made the estimation trick work. Use the
 adding version for exams, but know it is a deliberately pessimistic bound.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{meas_quadrature}
+\figcaption{fig:meas-quadrature}{Two errors of $3\%$ combined two ways. (a) The syllabus rule lays them end to end,
+as if both always erred in the same direction. (b) Independent errors are as likely to oppose as to agree, and
+they combine like perpendicular sides of a right triangle. The hypotenuse is always shorter than the two sides
+added, so the adding rule is a safe upper bound.}
+\end{figure}
 
 \begin{trapbox}{powers amplify uncertainty}
 Because a power multiplies the relative error by $|n|$, a quantity that is cubed (like a volume from a
@@ -756,6 +786,9 @@ distinguish quantities that share dimensions (work and torque).
 \item Vernier callipers read to $\text{LC}=1\,\text{MSD}-1\,\text{VSD}=1\,\text{MSD}/n$ (\SI{0.01}{cm}); a screw gauge
       to $\text{LC}=p/N$ (\SI{0.001}{cm}). The corrected reading is the observed reading minus the zero error, sign included;
       a screw gauge's final approach is always made in one direction, by the ratchet, to avoid backlash.
+\item Significant figures carry a claim about the apparatus: a product keeps the fewest significant figures
+      of its inputs, a sum the fewest decimal places. Repeated readings are reported as mean $\pm$ mean absolute
+      error, and a single reading as $\pm$ one least count.
 \item Estimate first. An order-of-magnitude answer obtained in ten seconds catches the gross blunders
       (a misplaced power of ten, a wrong unit) made in the following ten minutes.
 \end{itemize}
@@ -775,7 +808,7 @@ catch. Write each conversion factor out explicitly.}
 {The number of times a human heart beats in a 70-year life is of the order of:}
 {$10^{7}$}{$10^{9}$}{$10^{11}$}{$10^{13}$\archans{B}{About $70$ beats per minute, $5\times10^{5}$
 minutes per year and $70$ years give $70\times(5\times10^{5})\times70\approx2.5\times10^{9}$, of order
-$10^{9}$. Option (A) is what results from counting per hour rather than per minute.}}
+$10^{9}$. Option (A) is what results from counting per hour rather than per minute. Options (C) and (D) would need almost \num{3000} beats a minute, or a hundred times more, which no heart manages.}}
 
 \archq{Find the dimensional formula of an unfamiliar constant}
 {``Find the dimensions of $a$ (or $b$) in a given equation,'' for example van der Waals' $\left(P+\frac{a}{V^2}\right)(V-b)=RT$.}
@@ -787,7 +820,7 @@ added to $P$ must \emph{be} a pressure.}
 {In the equation $x=a+bt^2$ ($x$ a distance, $t$ a time), the dimensions of $a/b$ are:}
 {$\mathsf{T}$}{$\mathsf{L T^{-2}}$}{dimensionless}{$\mathsf{T^2}$\archans{D}{$a$ is added to $x$, so
 $[a]=\mathsf L$. And $bt^2$ must also be a length, so $[b]=\mathsf{LT^{-2}}$. Hence
-$[a/b]=\mathsf{L}/\mathsf{LT^{-2}}=\mathsf{T^2}$.}}
+$[a/b]=\mathsf{L}/\mathsf{LT^{-2}}=\mathsf{T^2}$. Option (A), $\mathsf T$, is the square root of the answer; (B) is the dimension of $b$ alone; (C) would need $a$ and $b$ to have the same dimensions, but $a$ matches $bt^2$, not $b$.}}
 
 \archq{Percentage error in a computed quantity}
 {``The percentage errors in $A,B,C$ are given, find the error in $Z=\dfrac{A^pB^q}{C^r}$.''}
@@ -800,7 +833,7 @@ $+$ sign.}
 $Z=\dfrac{A^2B^3}{C^4}$ is:}
 {$4\%$}{$6\%$}{$20\%$}{$24\%$\archans{C}{$2(1)+3(2)+4(3)=2+6+12=20\%$. Option (A) subtracts the
 denominator's term ($2+6-12=-4$) and drops the sign; option (B) ignores the powers. Note $C$ dominates despite its
-error being only $3\%$, because of the fourth power.}}
+error being only $3\%$, because of the fourth power. Option (D), $4(1+2+3)$, gives every quantity the fourth power.}}
 
 \archq{Error propagated into a derived constant}
 {``$g$ is found from a pendulum, or $Y$ from an extension, given the errors in the measured quantities,
@@ -815,7 +848,7 @@ computed $g$ is:}
 {$8\%$}{$5\%$}{$11\%$}{$3.5\%$\archans{A}{$g=4\pi^2\ell/T^2$, so
 $\dfrac{\Delta g}{g}=\dfrac{\Delta \ell}{\ell}+2\dfrac{\Delta T}{T}=2\%+2(3\%)=8\%$. The period matters
 twice as much as the length, which is why it is timed over many oscillations. Option (D),
-$2\%+\tfrac12(3\%)$, halves the period's weight instead of doubling it.}}
+$2\%+\tfrac12(3\%)$, halves the period's weight instead of doubling it. Option (B) simply adds $2\%$ and $3\%$, forgetting the square on $T$; (C), $2\%+3(3\%)$, triples its weight.}}
 
 \archq{Significant figures in a calculation}
 {``Give the result of a multiplication/addition to the correct number of significant figures.''}
@@ -826,7 +859,7 @@ decimal places}. Leading zeros never count; trailing zeros after a decimal point
 $17.9$, not by significant figures.}
 {The product $2.5\times1.24$, to the correct number of significant figures, is:}
 {$3$}{$3.1$}{$3.10$}{$3.100$\archans{B}{The arithmetic gives $3.100$, but $2.5$ carries only two
-significant figures, so the answer must too: $3.1$.}}
+significant figures, so the answer must too: $3.1$. Option (A) rounds to one significant figure, one too few; (C) and (D) keep the three or four figures of $1.24$ and of the raw product, more than $2.5$ supports.}}
 
 \archq{Checking or deriving a formula by dimensions}
 {``Check whether an equation is dimensionally correct,'' or ``deduce how a quantity depends on the
@@ -840,7 +873,7 @@ so it can disprove but never fully prove.}
 {Which of these is dimensionally \emph{incorrect}? ($v$ speed, $s$ distance, $t$ time, $a$ acceleration)}
 {$v^2=u^2+2as$}{$s=ut+\tfrac12at^2$}{$v=u+at^2$}{$s=\tfrac12(u+v)t$\archans{C}{In (C), $at^2$ has
 dimensions $\mathsf{LT^{-2}}\cdot\mathsf{T^2}=\mathsf L$, a length, which cannot be added to a
-velocity. The correct form is $v=u+at$.}}
+velocity. The correct form is $v=u+at$. Options (A), (B) and (D) are all consistent: every term of (A) is $\mathsf{L^2T^{-2}}$, and every term of (B) and (D) is a length.}}
 
 \archq{Vernier callipers with a zero error}
 {``With the jaws closed, the vernier zero lies to the left (or right) of the main-scale zero and the $k$-th

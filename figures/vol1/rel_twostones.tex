@@ -1,0 +1,23 @@
+% rel_twostones: two stones thrown together from one point (Ch 5, fig:twostones)
+% r_i(t) = v_i t - (1/2) g t^2 j, with v1 = (2.2, 3.4), v2 = (4.4, 0.9) cm/s on the page, g = 4.4 cm/s^2.
+% Both parabolas; snapshots at t = 0.4, 0.8, 1.2 joined by grey segments.
+% r1 - r2 = (v1 - v2) t = (-2.2, 2.5) t: every segment is parallel to v1 - v2, and its
+% length grows in proportion to t, so seen from one stone the other moves in a straight line.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\g{4.4}
+  \draw[orbitpath,domain=0:1.35,samples=40] plot ({2.2*\x},{3.4*\x-0.5*\g*\x*\x});
+  \draw[orbitpath,domain=0:1.35,samples=40] plot ({4.4*\x},{0.9*\x-0.5*\g*\x*\x});
+  \foreach \t in {0.4,0.8,1.2}{
+    \coordinate (P) at ({2.2*\t},{3.4*\t-0.5*\g*\t*\t});
+    \coordinate (Q) at ({4.4*\t},{0.9*\t-0.5*\g*\t*\t});
+    \draw[construction,cSteel] (P) -- (Q);
+    \pic at (P) {particle};
+    \pic at (Q) {particle};
+  }
+  \pic at (0,0) {particle};
+  \draw[velocity] (0,0) -- (0.44,0.68) node[anchor=east,inner sep=2pt] {$\vv_1$};
+  \draw[velocity] (0,0) -- (0.88,0.18) node[anchor=north,inner sep=3pt] {$\vv_2$};
+  \node[anchor=south west,font=\footnotesize,align=left] at (2.8,0.95) {stone 1};
+  \node[anchor=west,font=\footnotesize] at (5.45,-2.09) {stone 2};
+  \node[cSteel,anchor=west,font=\footnotesize,align=left] at (3.9,-0.2) {joining lines stay\\[-2pt] parallel, and grow\\[-2pt] steadily with $t$};
+\end{tikzpicture}

@@ -9,7 +9,7 @@ the gas is \emph{made of}. This chapter opens the box.
 
 The idea is simple to state and was bitterly resisted for most of the nineteenth century: a gas is an
 enormous crowd of tiny molecules flying about at random, colliding with each other and with the walls,
-and obeying the ordinary mechanics of \chsref{ch:newton}{ch:collisions}. From that picture alone we shall
+and obeying the ordinary mechanics of \chsref{ch:newton}{ch:collisions}. From that picture alone the chapter will
 derive the pressure of a gas, discover what temperature \emph{is}, explain the gas laws that
 \chref{ch:thermo} took as given, predict the heat capacities of gases from the shapes of their molecules,
 and estimate how far a molecule travels before it hits another. Each derivation uses only tools already
@@ -72,7 +72,7 @@ begin to liquefy. A theory that predicts the conditions of its own breakdown is 
 
 How empty is a gas? Air at \SI{0}{\celsius} and atmospheric pressure holds about
 $n_V=\SI{2.7e25}{}$ molecules per cubic metre (the \textbf{number density} $n_V=N/V$, in \si{m^{-3}};
-we derive this value shortly). Each molecule therefore has a little cube of volume $1/n_V$ to itself, of
+this value is derived shortly). Each molecule therefore has a little cube of volume $1/n_V$ to itself, of
 side $n_V^{-1/3}\approx\SI{3.3}{nm}$. A nitrogen or oxygen molecule is about $d\approx\SI{0.37}{nm}$
 across, so the molecules are spaced about nine diameters apart, and they fill only
 $n_V\cdot\tfrac{\pi}{6}d^3\approx7\times10^{-4}$ of the space. Assumption (ii) is good to a fraction of a
@@ -103,8 +103,8 @@ $n_V=P/k_BT=\SI{2.69e25}{m^{-3}}$.
 
 \why{Avogadro's number $N_A$ is the exchange rate between the two worlds this chapter connects. The
 laboratory measures $P$, $V$, $T$ and $R$, all \emph{bulk} quantities. Kinetic theory speaks of single
-molecules: their mass $m=M/N_A$, their energy, their count $N=nN_A$. Every time we cross from one
-description to the other we multiply or divide by $N_A$, and the relation $k_B=R/N_A$ is that crossing
+molecules: their mass $m=M/N_A$, their energy, their count $N=nN_A$. Every crossing from one
+description to the other multiplies or divides by $N_A$, and the relation $k_B=R/N_A$ is that crossing
 written once and for all: the per-molecule constant is the per-mole constant shared out among Avogadro's
 number of molecules. Why the same $N_A$ works for every gas, and how it was measured, is taken up in
 Section~\ref{sec:kttemperature}, once temperature has its kinetic meaning.}
@@ -180,7 +180,7 @@ drummers), with the molecular mass (heavier drumsticks), and with the mean-squar
 hits both harder \emph{and} more often, which is why speed enters squared.}
 
 Two rewritings of the result are worth having. Since the mean translational kinetic energy of a molecule
-is $\overline K=\tfrac12m\overline{v^2}$ (we write $K$ for kinetic energy, as in Volume~I),
+is $\overline K=\tfrac12m\overline{v^2}$ ($K$ stands for kinetic energy, as in Volume~I),
 \[
 P=\tfrac23\,n_V\,\overline K ,
 \]
@@ -297,8 +297,8 @@ doubters that atoms are real. Perrin received the 1926 Nobel Prize for this work
 
 Since 2019 (as \chref{ch:thermal} noted for the kelvin) neither constant is measured any more: the SI \emph{defines}
 $N_A=\SI{6.02214076e23}{mol^{-1}}$ and $k_B=\SI{1.380649e-23}{J/K}$ exactly, and the mole and the kelvin
-are built on them. Like the speed of light, they have been promoted from quantities we measure to
-constants we fix. The value $k_B=\SI{1.38e-23}{J/K}$ used in this chapter is the exact value rounded.
+are built on them. Like the speed of light, they have been promoted from measured quantities to
+constants fixed by definition. The value $k_B=\SI{1.38e-23}{J/K}$ used in this chapter is the exact value rounded.
 \end{remarkbox}
 
 \subsection{The root-mean-square speed}
@@ -361,7 +361,7 @@ Not every molecule moves at $v_{\text{rms}}$. At any instant the molecules in a 
 of speeds, some nearly at rest, a few very fast, and collisions constantly reshuffle which molecule has
 which speed. Yet the \emph{fraction} of molecules in each range of speed stays fixed, set by the
 temperature. Maxwell found that fraction in 1860, and Boltzmann later showed why it takes the form it
-does. To use it we need the language of distributions from \chref{ch:toolkit},
+does. Using it requires the language of distributions from \chref{ch:toolkit},
 Section~\ref{sec:averages}: a distribution function $\phi(v)$ is defined so that $\phi(v)\,dv$ is the
 fraction of molecules with speeds between $v$ and $v+dv$, the fractions add up to one,
 $\int_0^\infty\phi(v)\,dv=1$, and the average of any quantity $q(v)$ is $\overline{q}=\int_0^\infty q(v)\,\phi(v)\,dv$. (The Foundations wrote a general distribution as $f(v)$ and an average as $\langle q\rangle$; in this chapter $f$ counts degrees of freedom, so the speed distribution is $\phi(v)$, and an average is marked by a bar.)
@@ -410,8 +410,9 @@ is proportional to $e^{-E/k_BT}$. For the $x$-motion, $E=\tfrac12mv_x^2$, so
 g(v_x) = \sqrt{\frac{m}{2\pi k_BT}}\;\exp\!\left(-\frac{m v_x^2}{2k_BT}\right),
 \]
 a bell-shaped (Gaussian) curve centred on $v_x=0$. The prefactor makes $\int_{-\infty}^{\infty}
-g\,dv_x=1$, using the Gaussian integral $\int_{-\infty}^{\infty}e^{-\alpha u^2}du=\sqrt{\pi/\alpha}$
-with $\alpha=m/2k_BT$. (Maxwell's own route assumed instead that the three components are independent and
+g\,dv_x=1$, using the Gaussian integral $\int_{-\infty}^{\infty}e^{-au^2}du=\sqrt{\pi/a}$ of
+\chref{ch:toolkit} (Section~\ref{sec:averages}) with
+$a=m/2k_BT$. (Maxwell's own route assumed instead that the three components are independent and
 that the distribution depends only on the speed; only an exponential of $v_x^2$ satisfies both.)
 
 \stepn{2} \textbf{Three components.} The components are independent, so the fraction with velocity in a
@@ -438,7 +439,7 @@ the standard Gaussian moments of \chref{ch:toolkit}, Section~\ref{sec:averages}:
 \]
 
 \begin{derivbox}{The three speeds from $\phi(v)$}
-Write $a=m/2k_BT$, so that $\phi(v)=4\pi(a/\pi)^{3/2}v^2e^{-av^2}$. (The first integral above confirms
+With $a=m/2k_BT$ as in Maxwell's argument, $\phi(v)=4\pi(a/\pi)^{3/2}v^2e^{-av^2}$. (The first integral above confirms
 that $\int_0^\infty\phi\,dv=4\pi(a/\pi)^{3/2}\cdot\frac{\sqrt\pi}{4}a^{-3/2}=1$.)
 
 \stepn{1} \textbf{Most probable speed} $v_p$: where is the peak? Set $d\phi/dv=0$. Only $v^2e^{-av^2}$
@@ -516,14 +517,23 @@ the end of the chapter works out the numbers).
 So far every molecule has been treated as a structureless point that can only fly in straight lines.
 For a monatomic gas such as helium that is the whole story, giving an average energy
 $\overline K = \tfrac32 k_BT$ per molecule and $U=\tfrac32nRT$ per sample. But a nitrogen molecule is a dumbbell: it can also \emph{tumble}, and tumbling stores
-energy too. To predict the heat capacities of real gases we must count \emph{all} the ways a molecule can
-hold energy, not just its three directions of motion, and find how energy is shared among them.
+energy too. Predicting the heat capacities of real gases means counting \emph{all} the ways a molecule can
+hold energy, not just its three directions of motion, and finding how energy is shared among them.
 
 \subsection{Degrees of freedom}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{kinetic_dof}
+\figcaption{fig:kinetic-dof}{Ways for a molecule to hold energy. A single atom can only move along three
+directions. A rigid dumbbell can also tumble about the two axes perpendicular to its bond, but not usefully
+about the bond itself (frozen out, for the quantum reason in the caution below). If the bond also vibrates,
+the stretch adds a kinetic and a potential term. Each squared term counts as one degree of freedom.}
+\end{figure}
+
 \begin{defbox}{Degrees of freedom $f$}
 For equipartition, the number of \textbf{degrees of freedom} $f$ of a molecule is the number of
-independent \emph{squared} terms in its energy. Each direction of translation contributes a
+independent \emph{squared} terms in its energy (Figure~\ref{fig:kinetic-dof}). Each direction of translation contributes a
 $\tfrac12mv_x^2$-type term; each axis of rotation contributes a $\tfrac12I\omega^2$-type term, where $I$
 is the moment of inertia about that axis and $\omega$ the angular speed about it (\chref{ch:rotation}).
 \begin{itemize}
@@ -553,7 +563,7 @@ depends on the temperature.
 
 \subsection{The law of equipartition of energy}
 
-We found that the translational energy of a molecule is $\tfrac32 k_BT$. By isotropy it is split equally,
+The translational energy of a molecule was found to be $\tfrac32 k_BT$. By isotropy it is split equally,
 $\tfrac12 k_BT$ along each of $x$, $y$ and $z$. The law of equipartition says this even-handedness is
 universal: \emph{every} squared term gets the same $\tfrac12 k_BT$ on average. Here is why one
 translational direction gets exactly that amount, by an argument that applies unchanged to rotation and
@@ -572,11 +582,11 @@ occurs:
 \]
 
 \stepn{3} \textbf{Evaluate the Gaussian integral.} With
-$\int_{-\infty}^{\infty} u^2\,e^{-\alpha u^2}\,du = \tfrac12\sqrt{\pi}\,\alpha^{-3/2}$ and
-$\alpha = m/2k_BT$,
+$\int_{-\infty}^{\infty} u^2\,e^{-a u^2}\,du = \tfrac12\sqrt{\pi}\,a^{-3/2}$ and
+$a = m/2k_BT$,
 \[
-\overline{\tfrac12 m v_x^2}=\tfrac12 m\sqrt{\frac{\alpha}{\pi}}\cdot\tfrac12\sqrt\pi\,\alpha^{-3/2}
-=\frac{m}{4\alpha}=
+\overline{\tfrac12 m v_x^2}=\tfrac12 m\sqrt{\frac{a}{\pi}}\cdot\tfrac12\sqrt\pi\,a^{-3/2}
+=\frac{m}{4a}=
 \boxed{\;\tfrac12 k_BT\;}
 \]
 The mass has cancelled: heavy and light molecules carry the \emph{same} average energy per direction,
@@ -644,7 +654,7 @@ Linear CO$_2$ (rigid) & 5 & $\tfrac52R = 20.8$ & $\tfrac72R=29.1$ & $1.40$ & CO$
 \end{tabular}
 
 \smallskip\raggedright
-The monatomic and simple diatomic gases agree to within about \SI{2}{\percent}. Carbon dioxide does not:
+The monatomic and simple diatomic gases agree to within about \num{2}\%. Carbon dioxide does not:
 its bending vibrations need only a small quantum step and are already partly excited at room temperature,
 so it stores more energy per kelvin than the rigid model allows.
 \end{tablebox}
@@ -653,9 +663,19 @@ so it stores more energy per kelvin than the rigid model allows.
 translational energy that a thermometer responds to. So complex molecules need more heat per kelvin, and
 their $\gamma$ lies closer to 1.}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{kinetic_hydrogen_cv}
+\figcaption{fig:kinetic-hydrogen-cv}{The molar heat capacity of hydrogen gas against temperature (schematic, on a
+logarithmic temperature axis). Equipartition predicts flat plateaus (dashed) for a fixed number of degrees of
+freedom; the measured curve climbs from one plateau to the next as rotation and then vibration switch on. The
+steps between plateaus are what classical physics cannot explain.}
+\end{figure}
+
 \begin{remarkbox}{Hydrogen's heat capacity changes with temperature}
 The measured $C_v$ of hydrogen gas is only about $\tfrac32R$ at a few tens of kelvin, rises to $\tfrac52R$ near
-room temperature, and climbs towards $\tfrac72R$ at a few thousand kelvin. Rotation switches on as $k_BT$
+room temperature, and climbs towards $\tfrac72R$ at a few thousand kelvin
+(Figure~\ref{fig:kinetic-hydrogen-cv}). Rotation switches on as $k_BT$
 reaches the rotational step, vibration only at far higher temperature. Classical equipartition, which
 gives one fixed $f$, cannot explain the steps at all; Maxwell called this the greatest difficulty facing
 the molecular theory. Quantum mechanics explained it in the twentieth century.
@@ -747,7 +767,7 @@ distance actually travelled is still $\bar vt$:
 \boxed{\;\lambda = \frac{1}{\sqrt{2}\,\pi d^2 n_V}\;}
 \]
 This book always uses this form, with the $\sqrt2$. Some books quote $1/\pi d^2n_V$, which is the estimate
-with targets at rest; it is about \SI{40}{\percent} too large.
+with targets at rest; it is about \num{40}\% too large.
 \end{derivbox}
 
 \inwords{$\lambda$ falls as the gas gets denser ($\propto 1/n_V$) and as the molecules get bigger
@@ -814,8 +834,18 @@ viscosity comes from molecules held by their neighbours' attraction. For air at 
 $\tfrac12\rho\bar v\lambda=\tfrac12(1.29)(447)(\num{6.1e-8})\approx\SI{1.8e-5}{Pa.s}$, close to the measured \SI{1.7e-5}{Pa.s}; run backwards, this is how the molecular diameter in Example~\ref{ex:ktmfp} was found.
 \end{remarkbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{kinetic_randomwalk}
+\figcaption{fig:kinetic-randomwalk}{The path of one molecule over eighty collisions, with free paths of random
+direction and random length averaging $\lambda$. The path itself is about $80\lambda$ long, yet the molecule
+ends only a few free paths from where it started (dashed arrow): successive steps mostly undo one another, and
+the net distance grows only as $\lambda\sqrt N$.}
+\end{figure}
+
 \begin{remarkbox}{Why smells cross a room by draughts, not by diffusion}
-A molecule that takes random steps of length $\lambda$ in random directions does not get far. After $N$
+A molecule that takes random steps of length $\lambda$ in random directions does not get far
+(Figure~\ref{fig:kinetic-randomwalk}). After $N$
 steps its typical distance from the start grows only as $\lambda\sqrt N$, not $N\lambda$ (stated without
 proof; it is the random-walk result). In a time $t$ it takes $N=z t$ steps, so it wanders a distance of
 about $\lambda\sqrt{zt}=\sqrt{\lambda\bar v\,t}$. For air,
@@ -1181,7 +1211,7 @@ A vessel contains a mixture of hydrogen and oxygen. Gas leaks slowly through a t
 does hydrogen escape faster than oxygen, and what happens to the composition of the gas left behind? Then
 apply the same idea to uranium hexafluoride, $^{235}$UF$_6$ ($M=\SI{349}{g/mol}$) and $^{238}$UF$_6$
 ($M=\SI{352}{g/mol}$): what is the enrichment factor of one effusion stage, and roughly how many ideal
-stages raise the $^{235}$U fraction from its natural \SI{0.72}{\percent} to the \SI{4}{\percent} used in
+stages raise the $^{235}$U fraction from its natural \num{0.72}\% to the \num{4}\% used in
 power reactors?
 \challengeans{The effusion rate is $\tfrac14 n_V\bar vA\propto 1/\sqrt M$ per molecule present (Graham's
 law), so
@@ -1269,13 +1299,25 @@ two ideas, energy conservation and the Boltzmann factor, will keep reappearing i
 many particles share energy.
 
 \medskip
-\textbf{Ahead to Volume~VI.} This volume treated atoms as hard, indivisible balls whose energies are a
+\textbf{Ahead to Volume~III.} The next volume takes up what this one kept still: motion that repeats.
+The atom held in a lopsided well, the stretched wire and the floating body all oscillate when disturbed
+(\chref{ch:shm}), and a disturbance passed from one part of a medium to the next is a wave. The speed of
+sound in a solid, a liquid or a gas (\chref{ch:wavespeed}) is set by the moduli of \chref{ch:solids} and, in a
+gas, by the adiabatic $\gamma$ of \chref{ch:thermo}; Example~\ref{ex:ktrms} has already shown why it must
+be comparable to the speeds of the molecules that carry it.
+
+\medskip
+\textbf{Further ahead.} Volume~IV borrows the random thermal motion of kinetic theory for the free electrons of a metal
+(\chref{ch:current}). This volume treated atoms as hard, indivisible balls whose energies are a
 few hundredths of an electron-volt: $k_BT\approx\SI{0.026}{eV}$ at room temperature. Volume~VI goes inside
 the atom to its nucleus (\chref{ch:nucleus}), where the energies are millions of electron-volts, tens of
 millions of times larger, and the rules change: nuclei can decay, spontaneously and at random, and can be
-split or fused. Two ideas from this volume travel with us. The first is statistics: just as the pressure
+split or fused. Two ideas from this volume carry forward. The first is statistics: just as the pressure
 of a gas is steady although each molecule is unpredictable, the decay of a large sample of nuclei follows a
 precise law although no single decay can be foreseen. The second is the fast tail of the Maxwell
 distribution: in the core of the Sun, at about \SI{1.5e7}{K}, the typical thermal energy $k_BT$ is only
 about \SI{1.3}{keV}, far too little to push two protons together against their electric repulsion, yet
 the few nuclei in the extreme tail, helped by quantum tunnelling, fuse often enough to power the star.
+The Boltzmann factor also counts the electrons that heat frees across the band gap of a semiconductor
+(\chref{ch:semiconductors}), and the black-body radiation of \chref{ch:thermal} is where the quantum story of
+\chref{ch:dualnature} begins.

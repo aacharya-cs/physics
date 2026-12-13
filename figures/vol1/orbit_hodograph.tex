@@ -1,0 +1,35 @@
+% orbit_hodograph: the velocity of a Kepler orbit traces a circle (Ch 17, fig:hodograph;
+% remark "What the proof shows on the way").  From the chapter's derivation, with velocities
+% in units of GMm/L:   v = theta_hat + e y_hat = (-sin th, cos th + e),
+% and the orbit r = p/(1 + e cos th).  Drawn for e = 0.5, p = 1.2 cm (r_p = 0.8, r_a = 2.4 cm),
+% velocity scale 0.7 cm per unit on the left, enlarged to 1.5 cm per unit on the right.  Motion anticlockwise.
+% Right: the same six velocity vectors drawn from one point O'; their tips lie on a circle of
+% radius 1 (0.7 cm) centred e (0.35 cm) above O'.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\e{0.5}\def\p{1.2}\def\k{0.7}
+  % ---------------- left: the orbit ----------------
+  \draw[orbitpath] plot[domain=0:360,samples=90,smooth] ({\p*cos(\x)/(1+\e*cos(\x))},{\p*sin(\x)/(1+\e*cos(\x))});
+  \fill[cSun] (0,0) circle[radius=0.14]; \draw[cInk,hair line] (0,0) circle[radius=0.14];
+  \node[anchor=north,inner sep=4pt] at (0,-0.08) {Sun};
+  \foreach \t/\n in {0/1,60/2,120/3,180/4,240/5,300/6}{
+    \pgfmathsetmacro\r{\p/(1+\e*cos(\t))}
+    \coordinate (P) at ({\r*cos(\t)},{\r*sin(\t)});
+    \draw[velocity] (P) -- ++({-\k*sin(\t)},{\k*(cos(\t)+\e)});
+    \node[dot,cInk] at (P) {};
+  }
+  \node[anchor=north,align=center] at (-0.8,-1.75) {(a) velocity at six points\\ of the orbit};
+  % ---------------- right: hodograph ----------------
+  \begin{scope}[xshift=4.9cm,yshift=-0.4cm]
+    \def\K{1.5}
+    \draw[orbitpath] (0,\K*\e) circle[radius=\K];
+    \node[dot,cInk] at (0,0) {}; \node[anchor=north west,inner sep=2pt] at (0.02,-0.02) {$O'$};
+    \node[dot,cSteel] at (0,\K*\e) {};
+    \foreach \t in {0,60,120,180,240,300}{
+      \draw[velocity] (0,0) -- ({-\K*sin(\t)},{\K*(cos(\t)+\e)});
+    }
+    \draw[cSteel,thin line,-smallhead] (0,0) -- (0,\K*\e);
+    \node[cSteel,anchor=west,inner sep=1pt] at (0.04,0.36) {$\vc{C}$};
+    \node[cSteel,anchor=west,align=left] at (1.25,2.05) {radius\\ $GMm/L$};
+    \node[anchor=north,align=center] at (0,-1.35) {(b) the same vectors from one point\\ (enlarged): tips on a circle};
+  \end{scope}
+\end{tikzpicture}

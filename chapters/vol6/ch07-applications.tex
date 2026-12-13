@@ -308,7 +308,17 @@ overactive or cancerous thyroid tissue from within while sparing most of the bod
 from outside: gamma rays from cobalt-60, or X-rays made as in the X-ray tube of \chref{ch:atoms}
 (Section~\ref{sec:xrays}) but by electrons of several MeV, so that the cutoff wavelength $hc/eV$ is far
 shorter, are directed at a tumour from many
-directions, so that only the tumour, where the beams cross, receives the full dose.
+directions, so that only the tumour, where the beams cross, receives the full dose
+(Figure~\ref{fig:nucapp-crossfire}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{nucapp_crossfire}
+\figcaption{fig:nucapp-crossfire}{External-beam therapy (schematic). The source moves round the patient and
+fires from several directions, each beam aimed at the tumour. Notice that any patch of healthy tissue lies in
+one beam, or at most two, while the tumour lies in all of them, so it receives several times the dose of the
+tissue around it.}
+\end{figure}
 
 An isotope inside a patient leaves by two routes at once. It decays, and the body also excretes it. If
 excretion removes a fixed fraction of what is present per unit time (approximately true for many
@@ -385,8 +395,8 @@ $\num{5e6}/34\approx\num{150000}$ ion pairs behind it. Why, then, should equal e
 $\alpha$ particle deposits its few MeV in a track only
 tens of micrometres long, so it ionises densely and breaks both strands of a DNA molecule in several nearby
 places at once; such clustered damage is hard for the cell to repair. A gamma ray's electrons spread the
-same energy thinly over centimetres, producing isolated breaks that are mostly repaired. The weighting
-factor turns this difference into a number. Table~\ref{tab:nucapp-doses} puts the sievert on a human scale,
+same energy thinly over centimetres, producing isolated breaks that are mostly repaired
+(Figure~\ref{fig:nucapp-tracks}). The weighting factor turns this difference into a number. Table~\ref{tab:nucapp-doses} puts the sievert on a human scale,
 and Figure~\ref{fig:nucapp-dosescale} sets the same doses on a logarithmic line: from a chest X-ray to a fatal
 dose is a factor of about two hundred thousand.
 
@@ -405,6 +415,16 @@ acute whole-body dose fatal to about half of those exposed & 4--\SI{5}{\sievert}
 
 \begin{figure}[htbp]
 \centering
+\tikzfig{nucapp_tracks}
+\figcaption{fig:nucapp-tracks}{Why equal energies do unequal harm (schematic, not to scale). Top: an $\alpha$
+particle ionises densely along a short track and breaks both strands of a DNA molecule close together. Bottom: the
+electron freed by a gamma ray ionises sparsely over a long track and breaks at most one strand at a time. Notice
+that the same deposited energy, and so the same absorbed dose, does far more damage in the first case: that is
+what $w_R=20$ for $\alpha$ particles records.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
 \tikzfig{nucapp_dosescale}
 \figcaption{fig:nucapp-dosescale}{The doses of Table~\ref{tab:nucapp-doses} on a logarithmic scale, each tick
 a factor of ten. Medical and natural doses sit at the left, in millisieverts; the deterministic effects
@@ -415,7 +435,7 @@ Radiation harm is of two kinds. \emph{Deterministic} effects (radiation burns, c
 sickness) appear only above a threshold of roughly 0.5--\SI{1}{\sievert} received quickly, and grow more
 severe with dose, because enough cells are killed to impair an organ. \emph{Stochastic} effects, chiefly
 cancer arising from a cell that was damaged but survived, have no known threshold; what grows with dose is
-the \emph{probability} of harm, not its severity. For radiation protection the risk is taken as about $5\%$
+the \emph{probability} of harm, not its severity (Figure~\ref{fig:nucapp-doseresponse}). For radiation protection the risk is taken as about $5\%$
 per sievert, so \SI{1}{\milli\sievert} adds roughly $0.05\times10^{-3}=1$ chance in $20\,000$.
 
 That figure deserves candour. It comes from groups exposed to large doses (chiefly the survivors of
@@ -423,6 +443,16 @@ Hiroshima and Nagasaki) and is extended to small doses by assuming that risk is 
 dose, with no threshold. Below about \SI{100}{\milli\sievert} the extra cancers, if any, are too few to
 detect against the natural cancer rate, so the straight-line assumption cannot be tested there. It is a
 deliberately cautious rule for setting limits, not a measured law.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{nucapp_doseresponse}
+\figcaption{fig:nucapp-doseresponse}{The two kinds of harm (schematic). Left: stochastic risk grows in proportion
+to dose, at about $5\%$ per sievert; the points stand for high-dose groups, where the excess can be measured.
+Notice that below about \SI{100}{\milli\sievert} (shaded) the straight line is dashed: there it is an assumption,
+not a measurement. Right: deterministic harm is absent below a threshold of about 0.5--\SI{1}{\sievert} and then
+grows in severity.}
+\end{figure}
 
 Everyone receives a natural dose. About half the world-average background comes from breathing radon-222,
 a gas produced in the uranium-238 chain (\chref{ch:decay}) that seeps out of rock and soil, together
@@ -457,11 +487,11 @@ handles: how long one stays near it, how far away one stands, and what one puts 
 \textbf{Time:} at a steady dose rate, dose is proportional to exposure time.
 \textbf{Distance:} from a small source, the dose rate falls as $1/r^2$ with distance $r$, so doubling the
 distance quarters the dose.
-\textbf{Shielding:} a gamma-ray beam's intensity $I$ falls exponentially with absorber thickness $x$,
+\textbf{Shielding:} a gamma-ray beam's intensity $\Inten$ falls exponentially with absorber thickness $x$,
 \[
-I=I_0e^{-\mu x}=I_0\,2^{-x/x_{1/2}},\qquad x_{1/2}=\frac{\ln2}{\mu},
+\Inten=\Inten_0e^{-\mu x}=\Inten_0\,2^{-x/x_{1/2}},\qquad x_{1/2}=\frac{\ln2}{\mu},
 \]
-where $I_0$ is the intensity with no absorber, $\mu$ (in \si{cm^{-1}}) is the \textbf{linear
+where $\Inten_0$ is the intensity with no absorber, $\mu$ (in \si{cm^{-1}}) is the \textbf{linear
 attenuation coefficient} and $x_{1/2}$ is the \textbf{half-value layer}, the thickness that halves the beam.
 \end{keybox}
 
@@ -475,10 +505,11 @@ A photon travels in a straight line until it interacts (by ejecting an electron 
 photoelectric effect of \chref{ch:dualnature} with a far more energetic photon; by scattering off an electron;
 or by creating an electron--positron pair, \chref{ch:decay}), and is then removed from the beam. In a thin layer of thickness
 $dx$, each photon has the same small probability $\mu\,dx$ of interacting, whatever distance it has
-already travelled. This is the memoryless rule of radioactive decay with distance in place of time. Of
-$I$ photons entering the layer, $\mu I\,dx$ are removed:
+already travelled. This is the memoryless rule of radioactive decay with distance in place of time. The
+intensity is proportional to the number of photons crossing per second, so the layer removes the same
+fraction $\mu\,dx$ of it:
 \[
-\frac{dI}{dx}=-\mu I\quad\Longrightarrow\quad I=I_0e^{-\mu x}.
+\frac{d\Inten}{dx}=-\mu\Inten\quad\Longrightarrow\quad \Inten=\Inten_0e^{-\mu x}.
 \]
 The thickness that halves the beam satisfies $e^{-\mu x_{1/2}}=\tfrac12$, so $x_{1/2}=\ln2/\mu$, the exact
 analogue of $\Thalf=\ln2/\lambda$. The mean distance a photon travels before interacting, its mean free
@@ -692,7 +723,7 @@ shrink as $1/\sqrt N$.
       $1/T_\text{eff}=1/T_\text{phys}+1/T_\text{bio}$.
 \item Dose: $D=E/m$ in grays; $H=w_RD$ in sieverts ($w_R=1$ for $\gamma$, $\beta$; $20$ for $\alpha$).
       Deterministic effects have a threshold; stochastic risk is taken as about $5\%$ per sievert.
-\item Protection: dose $\propto$ time, $\propto1/r^2$, and $I=I_0e^{-\mu x}=I_02^{-x/x_{1/2}}$ with
+\item Protection: dose $\propto$ time, $\propto1/r^2$, and $\Inten=\Inten_0e^{-\mu x}=\Inten_02^{-x/x_{1/2}}$ with
       $x_{1/2}=\ln2/\mu$ (narrow beam). Charged particles have a definite range; photons do not.
 \item Simulation: decay with probability $p=\lambda\Delta t$ per step reproduces $e^{-\lambda t}$; lifetimes are
       geometric with mean $1/p$; decays per step are binomial with spread $\sqrt{Np(1-p)}$; a count $n$ has
@@ -710,7 +741,7 @@ Nuclear radius, density & $R=R_0A^{1/3}$, $R_0\approx\SI{1.2}{\fm}$; $\rho\appro
 Mass--energy & $1\,\si{\amu}\times c^2=\SI{931.494}{\MeV}$ ($931.5$ for rounded masses)\\
 Binding energy & $\Eb=[ZM(\iso{1}{H})+(A-Z)m_n-M]c^2$ (atomic masses)\\
 Energy from rearrangement & $Q=\sum E_{\mathrm{b},\text{products}}-\sum E_{\mathrm{b},\text{reactants}}$\\
-Reaction X$(a,b)$Y & $Q=[(m_a+m_X)-(m_b+m_Y)]c^2$; threshold $K_\text{th}=|Q|(1+m_a/m_X)$\\
+Reaction X$(a,b)$Y & $Q=[(m_a+m_{\mathrm X})-(m_b+m_{\mathrm Y})]c^2$; threshold $K_\text{th}=|Q|(1+m_a/m_{\mathrm X})$\\
 $\alpha$ decay & $Q=[M_X-M_Y-M_\text{He}]c^2$; $K_\alpha=Q(A-4)/A$\\
 $\beta^-$ decay, electron capture & $Q=[M_X-M_Y]c^2$\\
 $\beta^+$ decay & $Q=[M_X-M_Y-2m_e]c^2$ (needs $\Delta M\,c^2>\SI{1.022}{\MeV}$)\\
@@ -723,11 +754,11 @@ Daughter in a chain & $N_Y=\dfrac{\lambda_XN_{X,0}}{\lambda_Y-\lambda_X}\left(e^
 Secular equilibrium & $\lambda_XN_X=\lambda_YN_Y$\\
 Constant production & $\Act=\Prod(1-e^{-\lambda t})$, saturating at $\Prod$\\
 Dating & $t=\Thalf\log_2(1+N_Y/N_X)$, or $t=\Thalf\log_2(\Act_0/\Act)$\\
-Moderation (head-on) & $\phi=K'/K=\big((A-1)/(A+1)\big)^2$\\
+Moderation (head-on) & $\phi=K_1/K_0=\big((A-1)/(A+1)\big)^2$\\
 Chain reaction & $k^n$ neutrons per starting neutron after $n$ generations\\
-Coulomb barrier & $U_B=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r}$, with $\dfrac{e^2}{4\pi\varepsilon_0}=\SI{1.44}{\MeV.\fm}$\\
+Coulomb barrier & $U_B=\dfrac{Z_1Z_2e^2}{4\pi\varepsilon_0(R_1+R_2)}$, with $\dfrac{e^2}{4\pi\varepsilon_0}=\SI{1.44}{\MeV.\fm}$\\
 Dose & $D=E/m$ (\si{\gray}); $H=w_RD$ (\si{\sievert})\\
-Shielding, distance & $I=I_0e^{-\mu x}=I_02^{-x/x_{1/2}}$; dose rate $\propto1/r^2$\\\bottomrule
+Shielding, distance & $\Inten=\Inten_0e^{-\mu x}=\Inten_02^{-x/x_{1/2}}$; dose rate $\propto1/r^2$\\\bottomrule
 \end{tabular}\label{tab:nucapp-formulas}
 \end{tablebox}
 
@@ -929,7 +960,7 @@ true, and dividing by $\ln2=0.693<1$ makes $\tau$ larger than $\Thalf$, so R is 
 
 \archq{Assertion--reason: can lead stop every gamma ray?}
 {An assertion about complete stopping with a reason about exponential attenuation.}
-{An exponential $I_0e^{-\mu x}$ never reaches zero: every half-value layer halves what is left. Charged particles,
+{An exponential $\Inten_0e^{-\mu x}$ never reaches zero: every half-value layer halves what is left. Charged particles,
 which have a definite range, are different (Section~\ref{sec:nucapp-shielding}).}
 {Carrying over the idea of a range from $\alpha$ and $\beta$ particles to photons.}
 {A: Gamma radiation from a source can be completely stopped by a sufficiently thick lead sheet.\quad R:

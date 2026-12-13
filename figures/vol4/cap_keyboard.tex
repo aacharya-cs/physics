@@ -1,0 +1,37 @@
+% cap_keyboard: a capacitive keyboard key (Vol IV Ch 5, fig:cap-keyboard, ex:cap-keyboard).
+% Two plates of area 49 mm^2 (7 mm square); the upper one rides on the key, held up by a spring.
+% Unpressed gap 0.60 mm -> C = 0.72 pF; pressed gap 0.15 mm -> C = 2.9 pF (four times larger).
+% Drawn schematically (gaps exaggerated, 0.60 mm -> 0.8 cm, 0.15 mm -> 0.2 cm); field arrows
+% between the plates (accent).  The sensing circuit only has to notice the change in C.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{key/.pic={
+    \fill[cMoon,draw=cInk,thin line,rounded corners=2pt] (-0.9,0) rectangle (0.9,0.45);
+    \draw[thin line,cInk] (-0.15,0) -- (-0.15,-0.25) (0.15,0) -- (0.15,-0.25);}}
+  % (a) unpressed
+  \node[anchor=north west] at (-1.6,2.6) {(a)};
+  \fill[cSlope] (-1.5,-0.35) rectangle (1.5,0);
+  \draw[thin line] (-1.5,0) -- (1.5,0);
+  \fill[cCrim!25,draw=cCrim!70!cInk,thin line] (-0.8,0) rectangle (0.8,0.08);
+  \fill[cPrim!20,draw=cPrim!70!cInk,thin line] (-0.8,0.88) rectangle (0.8,0.96);
+  \foreach \x in {-0.5,0,0.5} \draw[efield] (\x,0.84) -- (\x,0.14);
+  \draw[thin line,cSteel,decorate,decoration={coil,aspect=0.5,segment length=2.5pt,amplitude=3pt}] (-1.15,0) -- (-1.15,1.21);
+  \draw[thin line,cSteel,decorate,decoration={coil,aspect=0.5,segment length=2.5pt,amplitude=3pt}] (1.15,0) -- (1.15,1.21);
+  \pic at (0,1.21) {key};
+  \draw[dim] (1.0,0.08) -- (1.0,0.88); \node[anchor=west,text=cSteel,font=\footnotesize] at (1.35,0.48) {\SI{0.60}{mm}};
+  \node[anchor=north,align=center] at (0,-0.45) {key up: $C=\SI{0.72}{pF}$};
+  % (b) pressed
+  \begin{scope}[xshift=5.0cm]
+  \node[anchor=north west] at (-1.6,2.6) {(b)};
+  \fill[cSlope] (-1.5,-0.35) rectangle (1.5,0);
+  \draw[thin line] (-1.5,0) -- (1.5,0);
+  \fill[cCrim!25,draw=cCrim!70!cInk,thin line] (-0.8,0) rectangle (0.8,0.08);
+  \fill[cPrim!20,draw=cPrim!70!cInk,thin line] (-0.8,0.28) rectangle (0.8,0.36);
+  \foreach \x in {-0.6,-0.3,0,0.3,0.6} \draw[efield,shorten >=-1pt] (\x,0.26) -- (\x,0.1);
+  \draw[thin line,cSteel,decorate,decoration={coil,aspect=0.5,segment length=1.5pt,amplitude=3pt}] (-1.15,0) -- (-1.15,0.61);
+  \draw[thin line,cSteel,decorate,decoration={coil,aspect=0.5,segment length=1.5pt,amplitude=3pt}] (1.15,0) -- (1.15,0.61);
+  \pic at (0,0.61) {key};
+  \draw[applied] (0,2.2) -- (0,1.2) node[pos=0,anchor=south,text=cAcc,font=\footnotesize] {finger};
+  \node[anchor=west,text=cSteel,font=\footnotesize] at (1.35,0.18) {\SI{0.15}{mm}};
+  \node[anchor=north,align=center] at (0,-0.45) {key down: $C=\SI{2.9}{pF}$};
+  \end{scope}
+\end{tikzpicture}

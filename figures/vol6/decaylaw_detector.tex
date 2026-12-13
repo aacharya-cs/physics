@@ -1,0 +1,43 @@
+% decaylaw_detector: why a detector counts fewer decays than happen (Vol VI Ch 5, fig:decaylaw-detector)
+% A small source emits equally in all directions.  A detector window of area a at distance r
+% subtends a solid angle Omega ~ a/r^2, so only the fraction Omega/4pi of the radiation reaches
+% it (the shaded cone).  Of what enters, only the fraction epsilon interacts and is counted: one
+% photon is drawn passing straight through (dashed).  Cosmic rays and natural radioactivity add
+% background counts with no source present.  Schematic: the cone is drawn much wider than a
+% real counting geometry so that it can be seen.
+\begin{tikzpicture}
+  % the cone of radiation that reaches the window
+  \fill[cAcc!12] (0,0) -- (4.6,0.75) -- (4.6,-0.75) -- cycle;
+  \draw[guide] (0,0) -- (4.6,0.75);
+  \draw[guide] (0,0) -- (4.6,-0.75);
+  % radiation in all directions (gamma rays, wavy)
+  \foreach \a in {30,60,...,330}
+    \draw[-bookhead,thin line,photon] (\a:0.22) -- (\a:1.25);
+  \draw[-bookhead,thin line,photon] (0.25,0.02) -- (4.55,0.42);
+  \draw[-bookhead,thin line,photon] (0.25,-0.02) -- (4.55,-0.36);
+  % source
+  \fill[cAmber] (0,0) circle[radius=0.14];
+  \node[anchor=north] at (0,-1.35) {source, activity $\Act$};
+  % detector
+  \draw[fill=cTeal!22,draw=cTeal,thin line] (4.6,-0.75) rectangle (7.0,0.75);
+  \draw[cTeal,curve] (4.6,-0.75) -- (4.6,0.75);
+  \node[cTeal,align=center] at (5.8,0.05) {detector};
+  % one photon crosses the detector without interacting
+  \draw[thin line,cAcc,dash pattern=on 3pt off 2pt,-bookhead] (4.6,-0.36) -- (7.6,-0.6);
+  \node[anchor=west,align=left,font=\footnotesize] at (7.65,-0.62) {passes through:\\not counted};
+  % window and distance
+  \node[anchor=north west] at (4.6,-0.8) {window, area $a$};
+  \draw[dim] (0,-0.95) -- (4.6,-0.95);
+  \node[knockout,text=cSteel] at (2.3,-0.95) {$r$};
+  \node[anchor=south] at (2.3,0.45) {solid angle $\Omega\approx a/r^2$};
+  % counter
+  \draw[thin line] (7.0,0.45) -- (7.9,0.45);
+  \draw[fill=cMoon,draw=cInk,thin line] (7.9,0.15) rectangle (9.3,0.85);
+  \node at (8.6,0.5) {counter};
+  % background from above
+  \draw[vector,thin line,cSteel] (6.4,2.4) -- (5.9,0.8);
+  \draw[vector,thin line,cSteel] (7.0,2.4) -- (6.5,0.8);
+  \node[cSteel,anchor=west,align=left] at (7.1,2.05) {background:\\cosmic rays, rocks};
+  % summary of the two fractions
+  \node[anchor=west,align=left] at (-1.0,2.05) {fraction $\Omega/4\pi$ reaches the window;\\of that, a fraction $\varepsilon$ is counted};
+\end{tikzpicture}

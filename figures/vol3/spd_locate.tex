@@ -1,0 +1,31 @@
+% spd_locate: locating an earthquake from three seismic stations (Vol III Ch 5, fig:spd-locate)
+% Epicentre at (0,0).  Stations S1 (-3.4,1.3), S2 (2.9,1.8), S3 (1.0,-2.1).  Each station turns its
+% S-P lag into a distance d = Delta t / (1/v_S - 1/v_P), so the earthquake lies on a circle of
+% radius d about it.  Radii are the exact distances: sqrt(3.4^2+1.3^2) = 3.640,
+% sqrt(2.9^2+1.8^2) = 3.413, sqrt(1.0^2+2.1^2) = 2.326.  The three circles meet in one point.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[cSlope] (-7.3,-2.7) rectangle (6.5,2.9);
+  \begin{scope}
+    \clip (-7.3,-2.7) rectangle (6.5,2.9);
+    \draw[cPrim,construction] (-3.4,1.3) circle (3.640);
+    \draw[cTeal,construction] (2.9,1.8) circle (3.413);
+    \draw[cPlum,construction] (1.0,-2.1) circle (2.326);
+  \end{scope}
+  % radii to the epicentre
+  \draw[cPrim,thin line,dash pattern=on 3pt off 2pt] (-3.4,1.3) -- (0,0);
+  \draw[cTeal,thin line,dash pattern=on 3pt off 2pt] (2.9,1.8) -- (0,0);
+  \draw[cPlum,thin line,dash pattern=on 3pt off 2pt] (1.0,-2.1) -- (0,0);
+  % stations
+  \foreach \p/\n/\a in {(-3.4,1.3)/1/north, (2.9,1.8)/2/north, (1.0,-2.1)/3/west}{
+    \fill[cInk] \p ++(-0.14,-0.1) -- ++(0.28,0) -- ++(-0.14,0.25) -- cycle;
+  }
+  \node[anchor=south,text=cPrim] at (-3.4,1.5) {station 1};
+  \node[anchor=south,text=cTeal] at (2.9,2.0) {station 2};
+  \node[anchor=west,text=cPlum] at (1.2,-2.1) {station 3};
+  \node[anchor=south west,text=cPrim,font=\footnotesize] at (-2.0,0.65) {$d_1$};
+  \node[anchor=south east,text=cTeal,font=\footnotesize] at (1.5,0.95) {$d_2$};
+  \node[anchor=west,text=cPlum,font=\footnotesize] at (0.55,-1.0) {$d_3$};
+  % epicentre
+  \node[star,star points=5,star point ratio=2.2,fill=cCrim,inner sep=1.6pt] at (0,0) {};
+  \node[anchor=north east,text=cCrim,fill=cSlope,inner sep=1pt] at (-0.15,-0.1) {epicentre};
+\end{tikzpicture}

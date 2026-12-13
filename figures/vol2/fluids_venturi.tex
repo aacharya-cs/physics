@@ -1,0 +1,40 @@
+% fluids_venturi: continuity and Bernoulli together in a Venturi meter (Vol II Ch 2, fig:fluids-venturi)
+% Horizontal pipe whose half-width f(x) narrows smoothly from 0.9 to 0.45 (diameter halved, as in
+% Example ex:fluids-venturi) and widens again slowly.  Streamlines are drawn at fixed fractions
+% of f(x), so they crowd together in the throat: the same volume per second through a quarter of
+% the area, so v2 = 4 v1 (velocity arrows forest, lengths 0.35 and 1.4 in that ratio).
+% Two open tubes (manometers) show the pressures: the throat's column stands lower by
+% dh = (P1 - P2)/(rho g), since by Bernoulli at one height P1 - P2 = rho (v2^2 - v1^2)/2.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    water/.style={fill=cPrim!12,draw=none},
+    declare function={f(\x)=(\x<-1.6)*0.9+(\x>=-1.6)*(\x<-0.4)*(0.675+0.225*cos(180*(\x+1.6)/1.2))
+       +(\x>=-0.4)*(\x<0.4)*0.45+(\x>=0.4)*(\x<2.4)*(0.675-0.225*cos(180*(\x-0.4)/2.0))+(\x>=2.4)*0.9;}]
+  \def\xa{-3.6}\def\xb{3.4}
+  % water in the pipe
+  \fill[water] plot[domain=\xa:\xb,samples=120] (\x,{f(\x)}) -- plot[domain=\xb:\xa,samples=120] (\x,{-f(\x)}) -- cycle;
+  % manometer tubes: wide section at x=-2.6, throat at x=0
+  \def\wt{0.13}
+  \fill[water] (-2.6-\wt,0.85) rectangle (-2.6+\wt,2.6);
+  \fill[water] (-\wt,0.4) rectangle (\wt,1.55);
+  \draw[cPrim,thin line] (-2.6-\wt,2.6) -- (-2.6+\wt,2.6) (-\wt,1.55) -- (\wt,1.55);
+  \draw[outline] (-2.6-\wt,0.9) -- (-2.6-\wt,3.0) (-2.6+\wt,0.9) -- (-2.6+\wt,3.0);
+  \draw[outline] (-\wt,0.45) -- (-\wt,3.0) (\wt,0.45) -- (\wt,3.0);
+  % pipe walls (with gaps for the tubes)
+  \draw[outline] plot[domain=\xa:{-2.6-\wt},samples=10] (\x,{f(\x)});
+  \draw[outline] plot[domain={-2.6+\wt}:{-\wt},samples=60] (\x,{f(\x)});
+  \draw[outline] plot[domain=\wt:\xb,samples=80] (\x,{f(\x)});
+  \draw[outline] plot[domain=\xa:\xb,samples=120] (\x,{-f(\x)});
+  % streamlines
+  \foreach \k in {-0.66,-0.33,0,0.33,0.66}{
+    \draw[thin line,cPrim!70] plot[domain=\xa:\xb,samples=120] (\x,{\k*f(\x)});}
+  % speeds
+  \draw[velocity] (-2.78,-0.16) -- ++(0.35,0);
+  \draw[velocity] (-0.7,-0.16) -- ++(1.4,0);
+  % labels
+  \node[anchor=north,align=center] at (-2.6,-1.0) {wide section\\ $A_1$, \textcolor{cFor}{$v_1$}, $P_1$};
+  \node[anchor=north,align=center] at (0.3,-1.0) {throat\\ $A_1/4$, \textcolor{cFor}{$v_2=4v_1$}, $P_2$};
+  % height difference
+  \draw[dimtick] (-2.6+\wt,2.6) -- (0.75,2.6);
+  \draw[dimtick] (\wt,1.55) -- (0.75,1.55);
+  \draw[dim] (0.6,1.55) -- node[anchor=west,cSteel] {$\Delta h=\dfrac{P_1-P_2}{\rho g}$} (0.6,2.6);
+\end{tikzpicture}

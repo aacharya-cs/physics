@@ -1,0 +1,42 @@
+% damp_footsteps: why walking at 2 steps per second pushes a bridge sideways at 1 Hz (fig:damp-footsteps)
+% Plan view (top): a walker heading right puts feet alternately left (y > 0) and right (y < 0) of the
+% line of walking, one step every 0.5 s. While a foot is down the body's centre of mass lies inside it,
+% so the foot pushes the deck slightly outwards, towards its own side (crimson arrows): left, right, left...
+% Graphs (bottom, same time scale, 4.4 cm per second): the vertical push on the deck repeats with every
+% step, period 0.5 s (2 Hz), drawn as 1 + 0.35 cos(4 pi t); the sideways push repeats only every two
+% steps, period 1 s (1 Hz), drawn as cos(2 pi t), positive towards the left side.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\sx{4.4}
+% deck in plan
+\fill[cSlope] (-0.3,-1.0) rectangle (10.1,1.0);
+\draw[outline] (-0.3,1.0) -- (10.1,1.0);
+\draw[outline] (-0.3,-1.0) -- (10.1,-1.0);
+\draw[guide] (-0.3,0) -- (10.1,0);
+\node[anchor=south west,font=\footnotesize] at (-0.3,1.0) {bridge deck, seen from above};
+\draw[velocity] (5.7,0.42) -- (6.8,0.42) node[anchor=west,cFor,font=\footnotesize] {walking};
+\foreach \n in {0,...,4}{
+  \pgfmathsetmacro\t{0.5*\n}
+  \pgfmathsetmacro\xx{\sx*\t}
+  \pgfmathsetmacro\yy{(mod(\n,2)==0) ? 0.42 : -0.42}
+  \pgfmathsetmacro\dy{(mod(\n,2)==0) ? 0.5 : -0.5}
+  \fill[cBlock,draw=cSteel,thin line] (\xx,\yy) ellipse (0.32 and 0.14);
+  \draw[force] (\xx,\yy+\dy*0.3) -- ++(0,\dy*0.75);
+  \node[font=\footnotesize,anchor=center] at (\xx+0.62,\yy) {\pgfmathprintnumber[fixed,precision=1]{\t}\,s};
+}
+\node[cCrim,anchor=west,font=\footnotesize,align=left] at (10.2,0) {push of each\\ foot on the deck:\\ outwards};
+% graphs on the same time scale
+\begin{scope}[shift={(0,-2.3)}]
+  \draw[thin line,cInk] (-0.3,0) -- (10.1,0);
+  \draw[cSteel,curve,domain=0:9.9,samples=160,smooth] plot (\x,{0.55*cos(deg(4*pi*\x/\sx))});
+  \node[cSteel,anchor=west,font=\footnotesize,align=left] at (10.2,0) {vertical push:\\ every step, \SI{2}{Hz}};
+\end{scope}
+\begin{scope}[shift={(0,-4.1)}]
+  \draw[thin line,cInk] (-0.3,0) -- (10.1,0);
+  \draw[cCrim,curve,domain=0:9.9,samples=160,smooth] plot (\x,{0.55*cos(deg(2*pi*\x/\sx))});
+  \node[cCrim,anchor=west,font=\footnotesize,align=left] at (10.2,0) {sideways push:\\ every two steps, \SI{1}{Hz}};
+  \draw[dim] (0,-0.85) -- node[knockout,text=cSteel,font=\footnotesize] {\SI{1}{s}} (\sx,-0.85);
+  \draw[dimtick] (0,-0.6) -- (0,-0.95);
+  \draw[dimtick] (\sx,-0.6) -- (\sx,-0.95);
+\end{scope}
+\foreach \n in {0,...,4}{\draw[guide] (\sx*0.5*\n,-1.05) -- (\sx*0.5*\n,-4.75);}
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+% circ_potential_loop: the loop rule as a walk round a potential landscape
+% (Vol IV Ch 7, fig:circ-potential-loop).
+% Cell: emf E = 12 V, internal resistance r = 1 ohm; external R1 = 3 ohm, R2 = 2 ohm.
+% I = E/(r + R1 + R2) = 12/6 = 2 A.  Potentials, taking the - terminal A as zero:
+%   across the emf +12 V; through r -Ir = -2 V, so V_B = 10 V (terminal voltage);
+%   wire B to R1: no change; through R1 -IR1 = -6 V, so V_C = 4 V;
+%   through R2 -IR2 = -4 V, so V_D = 0; wire D to A: no change.
+% Sum of changes 12 - 2 - 6 - 4 = 0: the potential is single-valued.
+% Inside a uniform resistor the potential falls linearly with distance (steady current,
+% uniform field), so the resistors are drawn as straight ramps; wires are flat.
+% Potential plum (book legend); battery drawn from - to + with invert.
+\begin{tikzpicture}
+  % ---- circuit
+  \draw[circuit] (0,0) to[battery1,invert,l=$\emf$] (0,1.3) to[R,l=$r$] (0,2.6)
+     -- (0.3,2.6) to[R,l=$R_1$] (2.7,2.6) -- (3.0,2.6) to[R,l=$R_2$] (3.0,0) -- (0,0);
+  \draw[guide] (-0.55,0.15) rectangle (0.62,2.45);
+  \node[cSteel,anchor=east] at (-0.6,1.3) {cell};
+  \foreach \p/\q/\a in {(0,0)/A/north east,(0,2.6)/B/south east,(3.0,2.6)/C/south west,(3.0,0)/D/north west}
+    {\node[dot] at \p {}; \node[anchor=\a,inner sep=2pt] at \p {\q};}
+  \draw[current arrow] (2.0,0) -- (1.0,0);
+  \node[cPrim,anchor=north,inner sep=4pt] at (1.5,0) {$I$};
+  % ---- potential round the loop
+  \begin{scope}[shift={(4.6,0)},x=1.15cm,y=0.24cm]
+    \draw[->,thin line] (0,0) -- (6.6,0);
+    \node[anchor=north] at (3.1,-2.4) {position round the loop};
+    \draw[->,thin line] (0,0) -- (0,13.6) node[anchor=east] {$V$ (V)};
+    \foreach \y/\t in {10/10,12/12} {\draw[thin line] (0,\y) -- (-0.08,\y) node[anchor=east] {\t};}
+    \node[anchor=east] at (-0.08,0) {0};
+    \foreach \x in {0.9,3.4,5.2} \draw[guide] (\x,0) -- (\x,13);
+    \draw[cPlum,curve,line join=round] (0,0) -- (0.2,0) -- (0.2,12) -- (0.9,10) -- (1.4,10) -- (3.4,4) -- (3.6,4)
+       -- (5.2,0) -- (6.2,0);
+    \foreach \x/\q in {0/A,0.9/B,3.4/C,5.2/D,6.2/A} \node[anchor=north,inner sep=3pt] at (\x,0) {\q};
+    \node[cPlum,anchor=west] at (0.25,6.5) {$+\emf$};
+    \node[cPlum,anchor=south west,inner sep=1pt] at (0.62,11.4) {$-Ir$};
+    \node[cPlum,anchor=south west] at (2.4,7.2) {$-IR_1$};
+    \node[cPlum,anchor=south west] at (4.4,2.2) {$-IR_2$};
+    \node[cSteel,anchor=south] at (5.7,0.3) {wire};
+  \end{scope}
+\end{tikzpicture}

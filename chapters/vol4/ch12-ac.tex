@@ -239,8 +239,16 @@ $X_C=1/\omega C=1/(314\times10^{-5})=\SI{318}{\ohm}$, so $I_{\text{rms}}=\SI{0.7
 At \SI{5.0}{kHz} (a hundred times higher) $X_L=\SI{3.1}{k\ohm}$ and the inductor's current drops to \SI{73}{mA}, while
 $X_C=\SI{3.2}{\ohm}$ and the capacitor's current would rise a hundredfold. This is the basis of filters: a capacitor in
 series passes high frequencies and blocks low ones, and an inductor (a ``choke'') does the opposite, which is how a
-loudspeaker's crossover sends treble to the small speaker and bass to the large one.
+loudspeaker's crossover sends treble to the small speaker and bass to the large one (Figure~\ref{fig:ac-crossover}).
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_crossover}
+\figcaption{fig:ac-crossover}{A loudspeaker crossover: frequency dependence put to work. One amplifier feeds two branches.
+The capacitor's reactance is small only at high frequency, so treble reaches the small speaker (tweeter); the inductor's
+is small only at low frequency, so bass reaches the large one (woofer).}
+\end{figure}
 
 \begin{trapbox}{reactance is not resistance}
 Both are measured in ohms and both limit current, but a reactance dissipates no energy: an ideal inductor or capacitor
@@ -346,7 +354,8 @@ it. Only the phasors add. The current, being common, is the natural reference.
 
 The impedance $Z=\sqrt{R^2+(\omega L-1/\omega C)^2}$ depends on frequency through the reactances, and the two reactances pull in
 opposite directions (Figure~\ref{fig:ac-reactance}). At one frequency they cancel exactly. There the circuit behaves as a pure
-resistance and the current is as large as it can be. This is \emph{resonance}, and it is how a circuit can be made to respond
+resistance and the current is as large as it can be. This is \emph{resonance}, the electrical form of the resonance of a driven
+oscillator (\chref{ch:damped}), and it is how a circuit can be made to respond
 strongly to one frequency and weakly to all others.
 
 \begin{keybox}{Series resonance}
@@ -411,8 +420,9 @@ It is a pure number. A high $\Qf$ means a tall, narrow resonance.
 
 $\Qf$ has a second meaning that explains its name. At resonance the current is $V_0/R$, so the voltage amplitude across the inductor
 is $I_0X_L=V_0\,\omega_0L/R=\Qf V_0$, and the same across the capacitor. The resonant circuit \emph{magnifies} the source voltage by
-$\Qf$ across each reactive element (the two are antiphase and cancel round the loop). A third meaning, beyond the scope of the
-examinations, is that $\Qf$ is $2\pi$ times the energy stored divided by the energy lost per cycle.
+$\Qf$ across each reactive element (the two are antiphase and cancel round the loop). A third meaning, derived for the mechanical
+oscillator in \chref{ch:damped} (Section~\ref{sec:damp-Q}) and carried over by the substitutions $m\to L$, $b\to R$, $k\to1/C$, is that
+$\Qf$ is $2\pi$ times the energy stored divided by the energy lost per cycle; it is the same $\Qf$ in both.
 
 \begin{exbox}{A sharp resonance at mains frequency}\label{ex:ac-resonance}
 A \SI{10}{\ohm} resistor, a \SI{0.50}{H} inductor and a \SI{20}{\micro\farad} capacitor are in series with a variable-frequency source of
@@ -528,10 +538,20 @@ A motor on the \SI{230}{V}, \SI{50}{Hz} mains draws \SI{10}{A} at a power factor
 inductive). Find the power it takes, and the capacitor that, connected in parallel, would bring the power factor to $1$.
 
 $\bar P=230\times10\times0.60=\SI{1.38}{kW}$. The current splits into $10\times0.60=\SI{6.0}{A}$ in phase and $10\times0.80=\SI{8.0}{A}$ wattless,
-lagging. A capacitor in parallel draws a current leading the voltage by $90^\circ$; if it draws exactly \SI{8.0}{A} it cancels the wattless part.
+lagging. A capacitor in parallel draws a current leading the voltage by $90^\circ$; if it draws exactly \SI{8.0}{A} it cancels the wattless part
+(Figure~\ref{fig:ac-pf-correction}).
 Its reactance must be $230/8.0=\SI{28.8}{\ohm}$, so $C=1/(\omega X_C)=\SI{111}{\micro\farad}$. The supply now carries only \SI{6.0}{A} for the same
 \SI{1.38}{kW}: the heating in the supply cables, proportional to the square of the current, falls to $0.36$ of its former value.
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_pf_correction}
+\figcaption{fig:ac-pf-correction}{Correcting the power factor of Example~\ref{ex:ac-pf-correction}. The motor's current
+(\SI{10}{A}) lags the voltage by $\phi=53^\circ$. The capacitor's current (\SI{8.0}{A}, paler) leads the voltage by a quarter
+turn and exactly cancels the motor's wattless part, so the supply now carries only the \SI{6.0}{A} in phase with the voltage.
+The motor itself draws the same current as before.}
+\end{figure}
 
 \begin{remarkbox}{Why industry pays for a poor power factor}
 The supply company must generate and carry the whole current, wattless part included, and it loses $I^2R$ in its cables and transformers on all
@@ -602,7 +622,17 @@ The equation $L\,d^2q/dt^2=-q/C$ has exactly the form of a mass on a spring, $m\
 and the analogy runs through every quantity (Table~\ref{tab:ac-analogy}). Inductance resists changes of current as mass resists changes of
 velocity; $1/C$ measures how hard it is to push charge onto a capacitor, as $k$ measures how hard it is to stretch a spring. The energy in the
 capacitor is the spring's potential energy and the energy in the coil is the kinetic energy (\chref{ch:energy}): this is why the bars in
-Figure~\ref{fig:ac-lc-cycle} use the book's colours for potential and kinetic energy.
+Figure~\ref{fig:ac-lc-cycle} use the book's colours for potential and kinetic energy. Figure~\ref{fig:ac-spring-twin} runs the block on a
+spring through the same four instants.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ac_spring_twin}
+\figcaption{fig:ac-spring-twin}{The mechanical twin of Figure~\ref{fig:ac-lc-cycle}, instant by instant. A full capacitor is a fully
+stretched (or compressed) spring, with all the energy potential; the greatest current is the greatest speed, as the block passes its
+equilibrium position, with all the energy kinetic. The block's velocity plays the part of the current (up to the sign set by the
+direction chosen for $i$).}
+\end{figure}
 
 \begin{tablebox}{An LC circuit and a mass on a spring}
 \centering
@@ -656,7 +686,7 @@ $q=-Q_0$. And the current is greatest when the charge is zero, not when it is gr
 \section{The Transformer}\label{sec:transformer}
 
 The reason the world's grid runs on AC is the transformer, a device with no moving parts that changes an alternating voltage from one value
-to another while losing only one or two percent of the power. It is the mutual inductance of \chref{ch:induction}
+to another while losing only one or two per cent of the power. It is the mutual inductance of \chref{ch:induction}
 (Section~\ref{sec:mutual-inductance}) put to work.
 
 A transformer is two coils wound on one closed core of laminated soft iron (Figure~\ref{fig:ac-transformer}). The \emph{primary} coil, of $N_p$
@@ -697,15 +727,15 @@ load's demand, and power flows.
 
 \begin{exbox}{A mains adaptor}\label{ex:ac-adaptor}
 A transformer steps \SI{230}{V} down to \SI{12}{V} to run a \SI{24}{W} lamp. Its primary has $2300$ turns. Find the turns on the secondary, the
-secondary current, and the primary current if the transformer is ideal and if its efficiency is $90$ percent.
+secondary current, and the primary current if the transformer is ideal and if its efficiency is $90\%$.
 
-$N_s=N_pV_s/V_p=2300\times12/230=120$ turns. $I_s=24/12=\SI{2.0}{A}$. Ideal: $I_p=24/230=\SI{0.10}{A}$, which is $I_s\times N_s/N_p$. At $90$ percent
+$N_s=N_pV_s/V_p=2300\times12/230=120$ turns. $I_s=24/12=\SI{2.0}{A}$. Ideal: $I_p=24/230=\SI{0.10}{A}$, which is $I_s\times N_s/N_p$. At $90\%$
 efficiency the input power is $24/0.90=\SI{26.7}{W}$ and $I_p=\SI{0.12}{A}$; the missing \SI{2.7}{W} warms the transformer.
 \end{exbox}
 
 \subsection*{Losses in a real transformer}
 
-Large transformers reach efficiencies of $99$ percent, but never $100$. The losses are four, and each has its remedy.
+Large transformers reach efficiencies of $99\%$, but never $100$. The losses are four, and each has its remedy.
 \begin{itemize}[itemsep=1pt]
 \item \textbf{Copper loss:} $I^2R$ heating in the resistance of the windings. Reduced by thick copper wire, especially for the
 high-current (low-voltage) winding.
@@ -742,8 +772,8 @@ the generator's own voltage.
 \stepn{2} \textbf{Currents.} Power in equals power out, so the current falls in the ratio the voltage rises:
 $I_p=10^7/(2.5\times10^4)=\SI{400}{A}$ in the primary and $I_s=400/16=\SI{25}{A}$ in the secondary and the line.
 
-\stepn{3} \textbf{Losses.} At \SI{400}{kV}: $P_{\text{loss}}=25^2\times10=\SI{6.3}{kW}$, about $0.06$ percent of the power sent. At
-\SI{25}{kV} the line would carry \SI{400}{A} and lose $400^2\times10=\SI{1.6}{MW}$, $16$ percent. Sixteen times the voltage,
+\stepn{3} \textbf{Losses.} At \SI{400}{kV}: $P_{\text{loss}}=25^2\times10=\SI{6.3}{kW}$, about $0.06\%$ of the power sent. At
+\SI{25}{kV} the line would carry \SI{400}{A} and lose $400^2\times10=\SI{1.6}{MW}$, $16\%$. Sixteen times the voltage,
 $16^2=256$ times less loss; the thick primary winding carries the large current only over a few metres.
 \ans{$16$; \SI{400}{A} and \SI{25}{A}; \SI{6.3}{kW} against \SI{1.6}{MW}}
 \end{exbox}
@@ -846,7 +876,7 @@ instead of the energy; (C) quarters it; (D) is the instant when all the energy i
 {``Turns ratio, input or output voltage, current, or efficiency of a transformer.''}
 {$V_s/V_p=N_s/N_p$; ideal $V_pI_p=V_sI_s$; with efficiency $\eta$, $V_sI_s=\eta V_pI_p$.}
 {Taking the current ratio equal to the turns ratio instead of its inverse.}
-{A step-down transformer with turns ratio $N_p:N_s=20:1$ supplies \SI{11.5}{V} to a load drawing \SI{4.0}{A}. If it is $92$ percent efficient, the primary
+{A step-down transformer with turns ratio $N_p:N_s=20:1$ supplies \SI{11.5}{V} to a load drawing \SI{4.0}{A}. If it is $92\%$ efficient, the primary
 current is:}
 {\SI{0.20}{A}}{\SI{80}{A}}{\SI{0.22}{A}}{\SI{0.18}{A}\archans{C}{$V_p=20\times11.5=\SI{230}{V}$; output power \SI{46}{W}, input $46/0.92=\SI{50}{W}$, so
 $I_p=50/230=\SI{0.22}{A}$. Option (A) is the ideal value; (B) multiplies the current by the turns ratio; (D) multiplies by the efficiency instead of

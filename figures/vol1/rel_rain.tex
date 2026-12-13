@@ -1,0 +1,36 @@
+% rel_rain: rain falling vertically, seen by a walker (Ch 5, fig:rain)
+% v_rain = 4 (down), v_walker = 3 (to the right): apparent rain v_rain - v_walker = (-3, -4),
+% speed 5, at theta = atan(3/4) = 36.9 deg from the vertical, arriving from in front.
+% The umbrella shaft is along the apparent rain, its top tilted forward (towards +x).
+% Triangle scale 0.4 cm per m/s.  Streaks show the rain as the walker sees it.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetmacro\th{atan(3/4)}
+  % ground
+  \fill[cSlope] (-1.6,-0.15) rectangle (2.0,0);
+  \draw[outline] (-1.6,0) -- (2.0,0);
+  % walker (stick figure) at x = 0
+  \draw[outline] (0,1.0) -- (0,1.85);            % body
+  \draw[outline] (0,1.0) -- (-0.3,0);           % back leg
+  \draw[outline] (0,1.0) -- (0.3,0);            % front leg
+  \draw[outline] (0,1.68) -- (0.32,1.42);       % arm to the shaft
+  \draw[outline,fill=white] (0,2.07) circle[radius=0.2];
+  % umbrella: shaft along the apparent rain direction, tilted forward by theta
+  \begin{scope}[shift={(0.32,1.42)},rotate=-\th]
+    \draw[outline] (0,0) -- (0,1.45);
+    \draw[outline,fill=cPrim!22] (-0.85,1.45) arc[start angle=180,end angle=0,radius=0.85] -- cycle;
+  \end{scope}
+  \draw[velocity] (0.4,0.55) -- ++(0.9,0) node[anchor=west,inner sep=2pt] {$\vv_{\text{walker}}$};
+  % apparent rain streaks, from in front and above
+  \foreach \x/\y in {1.0/3.4,1.6/3.0,2.1/2.4,1.8/1.4,2.4/1.9,0.4/3.6}
+    \draw[cTeal!70,thin line] (\x,\y) -- ++({-0.3*0.6},{-0.4*0.6});
+  % ---------------- velocity triangle
+  \begin{scope}[shift={(4.8,3.3)}]
+    \def\k{0.4}
+    \draw[vector,cTeal] (0,0) -- (0,{-4*\k}) node[midway,anchor=west,inner sep=3pt] {$\vv_{\text{rain}}$};
+    \draw[vector,cAcc] (0,{-4*\k}) -- ({-3*\k},{-4*\k}) node[midway,anchor=north,inner sep=3pt] {$-\vv_{\text{walker}}$};
+    \draw[velocity] (0,0) -- ({-3*\k},{-4*\k});
+    \node[anchor=east,align=right,inner sep=3pt] at ({-1.5*\k},{-1.6*\k}) {apparent\\[-2pt] rain};
+    \draw[angle arc] (0,-0.55) arc[start angle=-90,end angle={-90-\th},radius=0.55];
+    \node at ({-90-\th/2}:0.8) {$\theta$};
+  \end{scope}
+\end{tikzpicture}

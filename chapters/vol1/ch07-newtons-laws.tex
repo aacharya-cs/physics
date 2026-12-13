@@ -88,9 +88,9 @@ or loses mass, such as a rocket, the law must be applied to a fixed mass that in
 The second law is \emph{instantaneous} (the acceleration at an instant is set by the force at that same
 instant), and it holds component by component: $F_x=ma_x$, so a force along one axis changes only that
 component of velocity. It contains the first law's prediction ($\vF=0\Rightarrow\va=0$), but it holds
-only in an inertial frame, and it is the first law that tells us which frames those are. The laws fail at
+only in an inertial frame, and it is the first law that identifies which frames those are. The laws fail at
 speeds approaching that of light (relativity) and on the scale of atoms (quantum mechanics), but for
-everything in this book they are accurate far beyond any measurement we shall make.
+everything in this book they are accurate far beyond any measurement made here.
 
 The first force to which the second law is applied is the one every body near the Earth feels.
 
@@ -164,21 +164,33 @@ pair, however equal they look.
 
 Third-law pairs drive nearly all propulsion. A walker's foot pushes back on the ground through
 friction, and the ground pushes the walker forwards; a rocket pushes its exhaust gas downwards and the
-gas pushes the rocket upwards. In each case the force that moves a body is the one acting \emph{on} it,
+gas pushes the rocket upwards (Figure~\ref{fig:propulsion}). In each case the force that moves a body is the one acting \emph{on} it,
 and its partner acts on the ground or the gas.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{newton_propulsion}
+\figcaption{fig:propulsion}{Propulsion by third-law pairs. The foot pushes the ground backwards and the rocket pushes its exhaust downwards (dashed: forces on the \emph{other} body); the partners, equal in size, push the walker forwards and the rocket upwards (solid). Only the solid arrow, the force acting on the body itself, enters its free-body diagram and accelerates it.}
+\end{figure}
 
 Two further misreadings are worth naming. The law makes no exception for size: when a truck hits a
 small car, each exerts a force of the same magnitude on the other, and the car fares worse only because
 that force gives its smaller mass a larger acceleration. And the puzzle ``if the cart pulls back on the
 horse as hard as the horse pulls the cart, how can either move?'' dissolves once each body is considered
-separately, with only the forces acting on it. The cart accelerates because the horse's pull on it exceeds
+separately, with only the forces acting on it (Figure~\ref{fig:horsecart}). The cart accelerates because the horse's pull on it exceeds
 the resistance at its wheels; the horse accelerates because the ground's forward friction on its hooves
 exceeds the cart's backward pull on it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{newton_horsecart}
+\figcaption{fig:horsecart}{The horse-and-cart puzzle, one body at a time (horizontal forces only). The pair $T$ and $T'$ are equal, but $T$ acts on the cart and $T'$ on the horse, so they never meet in one equation. Each body accelerates because \emph{its own} forces are unbalanced: the cart because $T$ exceeds the resistance $R$, the horse because the ground's push $f$ exceeds $T'$.}
+\end{figure}
 
 \section{Momentum Conservation}
 
 Combining the second and third laws gives the first of the conservation principles. It concerns a
-\textbf{system}, any collection of bodies we choose to consider together. Forces that bodies of the
+\textbf{system}, any collection of bodies chosen to be considered together. Forces that bodies of the
 system exert on one another are \emph{internal}; forces from anything outside are \emph{external}. The
 principle needs no new assumption, only the observation that internal forces come in cancelling pairs.
 
@@ -206,7 +218,14 @@ if the external force vanishes along one direction only, that component of $\vc{
 The recoil of a gun is the cleanest case. For the gun and bullet together the horizontal external
 force is negligible during the firing, and the initial momentum is zero. With subscripts $b$ for the
 bullet and $g$ for the gun, $m_b\vv_b+m_g\vv_g=\vc0$: the
-gun recoils opposite to the bullet, with speed $v_g=(m_b/m_g)v_b$, far smaller because the gun is far heavier.
+gun recoils opposite to the bullet, with speed $v_g=(m_b/m_g)v_b$, far smaller because the gun is far heavier
+(Figure~\ref{fig:recoil}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{newton_recoil}
+\figcaption{fig:recoil}{Recoil. The total momentum is zero before the shot, so it is zero after: the bullet's and the gun's momenta (teal) are equal and opposite. Their velocities (green) are not: they are in the inverse ratio of the masses, so the light bullet is fast and the heavy gun slow (the real ratio, several hundred to one, is compressed here).}
+\end{figure}
 
 \section{Equilibrium and Common Forces}
 
@@ -476,7 +495,7 @@ the signs: for a normal rebound $J=m(v+u)$, not $m(v-u)$.}
 the impulse on the wall is:}
 {zero}{\SI{5}{N.s}}{\SI{10}{N.s}}{\SI{20}{N.s}\archans{C}{Taking towards the wall as positive,
 $\Delta p=(-10)(0.5)-(+10)(0.5)=\SI{-10}{kg.m/s}$, magnitude \SI{10}{N.s}, and by the third law the wall receives an equal and
-opposite impulse. Option (A) is the trap of thinking equal speeds mean no change.}}
+opposite impulse. Option (A) is the trap of thinking equal speeds mean no change. Option (B), $mv$, counts only the stopping, not the rebound; (D) counts the change of velocity twice.}}
 
 \archq{Two blocks pushed together, the contact force}
 {``Two blocks in contact on a smooth floor are pushed by a force $F$; find the acceleration and the
@@ -491,7 +510,7 @@ accelerating the block that is pushed.}
 \SI{2}{kg} block. The contact force between them is:}
 {\SI{4}{N}}{\SI{6}{N}}{\SI{10}{N}}{\SI{2}{N}\archans{B}{$a=\dfrac{10}{5}=\SI{2}{m/s^2}$; then for the
 \SI{3}{kg} block alone, $N=3(2)=\SI{6}{N}$. Option (A) is the force needed for the \SI{2}{kg} block, and
-(C) is the trap above.}}
+(C) is the trap above. Option (D) is the acceleration, \SI{2}{m/s^2}, read as a force.}}
 
 \archq{Recoil of a gun / explosion}
 {``A gun fires a bullet; find the recoil speed,'' or ``a body at rest explodes into fragments.''}

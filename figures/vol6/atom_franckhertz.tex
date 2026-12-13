@@ -1,0 +1,25 @@
+% atom_franckhertz: the Franck-Hertz curve for mercury vapour (Vol VI Ch 2, fig:atom-franckhertz)
+% Schematic model, drawn to show the features the text names, not fitted to data.
+% Collector current I against accelerating voltage V.  The rise grows with V,
+% I ~ (0.3 + 0.07 V) g(u), where u = V mod 4.9 is the energy (eV) an electron has left after its
+% last inelastic collision, and g(u) = 0.2 + 0.8 (u/4.9)^1.4 rises until u reaches 4.9 eV,
+% when the electrons can excite a mercury atom (4.9 eV), lose that energy and fail to reach
+% the collector against its small retarding potential, so the current drops.
+% Drops at 4.9, 9.8, 14.7 V (real curves are shifted by a contact potential; spacing 4.9 V).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.5cm, height=5.6cm,
+    xmin=0, xmax=17, ymin=0, ymax=1.6,
+    axis lines=left, ytick=\empty,
+    xtick={0,4.9,9.8,14.7}, xticklabels={0,4.9,9.8,14.7},
+    xlabel={accelerating voltage $V$ (\si{V})}, ylabel={collector current $I$},
+    ylabel style={rotate=-90,at={(axis description cs:0,1.02)},anchor=south west}]
+  \foreach \v in {4.9,9.8,14.7}{
+    \edef\temp{\noexpand\draw[guide] (axis cs:\v,0) -- (axis cs:\v,1.5);}\temp}
+  \addplot[cPrim,domain=0:16.8,samples=900]
+    {(0.3+0.07*x)*(0.2+0.8*((x-4.9*floor(x/4.9))/4.9)^1.4)};
+  \draw[dim] (axis cs:4.9,1.4) -- (axis cs:9.8,1.4) node[midway,above,cSteel] {$4.9$\,V};
+  \draw[dim] (axis cs:9.8,1.4) -- (axis cs:14.7,1.4) node[midway,above,cSteel] {$4.9$\,V};
+  \node[font=\footnotesize,anchor=west,align=left] at (axis cs:0.3,1.12)
+    {electrons with less than\\4.9\,eV bounce off\\elastically};
+\end{axis}
+\end{tikzpicture}

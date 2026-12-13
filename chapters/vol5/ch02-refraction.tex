@@ -16,7 +16,7 @@ them for a glass slab and for the apparent depth of things under water; finds th
 cannot leave a dense medium at all (total internal reflection) and follows that idea into optical fibres,
 prisms, diamonds, mirages and the view of a fish. It then curves the boundary: one spherical surface, then
 two, which make a lens. The lens maker's formula, the thin-lens formula, magnification, ray diagrams for
-every object position, power, lenses in contact, lenses in liquids, silvered lenses, cut lenses and the
+every object position, lenses in liquids, cut lenses, power, lenses in contact, silvered lenses and the
 aberrations that limit them all follow, and two laboratory experiments close the chapter. The rays, the
 Cartesian sign convention and the mirror formula come from \chref{ch:reflection}; that light is an
 electromagnetic wave, slower in matter, from \chref{ch:emwaves} (Section~\ref{sec:em-wave}); the relation
@@ -557,8 +557,17 @@ turning the beam through $90^\circ$; (b) twice, returning it displaced and rever
 A diamond sparkles for the same reason. Its index, $2.42$, gives it a critical angle of only $24.4^\circ$, so
 light that enters through the top of a well-cut stone meets the sloping back faces beyond the critical angle,
 is totally reflected two or three times, and returns out of the top, towards the viewer. A glass copy
-($i_c\approx42^\circ$) lets much of that light leak out of the back. Diamond also spreads colours more than
+($i_c\approx42^\circ$) lets much of that light leak out of the back (Figure~\ref{fig:refr-diamond}). Diamond also spreads colours more than
 glass, which adds the flashes of colour called fire (\chref{ch:instruments}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_diamond}
+\figcaption{fig:refr-diamond}{The same brilliant cut in diamond and in glass, with one ray traced exactly. The
+pavilion facets slope at about $41^\circ$, so light entering the top meets them at $41^\circ$. (a) That exceeds
+diamond's critical angle of $24.4^\circ$: two total reflections send the light back out of the top. (b) It falls just
+short of glass's $41.8^\circ$, so the light refracts out of the back, almost along the facet.}
+\end{figure}
 
 \subsection*{Mirages}
 \addcontentsline{toc}{subsection}{Mirages}
@@ -742,14 +751,26 @@ inside, so $R$ is negative. Always draw the direction of the light first.
 A lens is a piece of transparent material bounded by two refracting surfaces, at least one of them curved. A
 lens thicker in the middle than at the edge (biconvex, plano-convex, or a converging meniscus) makes a
 parallel beam converge, in air; a lens thinner in the middle (biconcave, plano-concave, diverging meniscus)
-makes it diverge. A lens is \emph{thin} when its thickness is small compared with its radii of curvature and with
+makes it diverge (Figure~\ref{fig:refr-lens-shapes}). A lens is \emph{thin} when its thickness is small compared with its radii of curvature and with
 the object and image distances; then both surfaces may be treated as being at one point on the axis, the
-\emph{optical centre} $O$, and every distance is measured from it. A thin lens in air has two
+\emph{optical centre}, and every distance is measured from it. A thin lens in air has two
 \emph{principal foci}: $F_2$, where light arriving parallel to the axis converges (or from which it appears to
-diverge), and $F_1$, the point whose light leaves the lens parallel to the axis. The distance $OF_2$ is the
-\emph{focal length} $f$, positive for a converging lens and negative for a diverging one.
+diverge), and $F_1$, the point whose light leaves the lens parallel to the axis. The distance from the optical
+centre to $F_2$ is the \emph{focal length} $f$, positive for a converging lens and negative for a diverging one.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_lens_shapes}
+\figcaption{fig:refr-lens-shapes}{The six common lens shapes, in section. What decides the behaviour in air is not
+the names of the faces but the thickness: every lens thicker at the centre than at the edge (top row) converges a
+parallel beam, and every lens thinner at the centre (bottom row) spreads it. A meniscus has both faces curving the
+same way.}
+\end{figure}
 
 \subsection{The lens maker's formula}\label{sec:lens-maker}
+
+The single-surface formula already contains the whole lens: the first face forms an image, and that image is the
+object for the second face (Figure~\ref{fig:refr-lensmaker}).
 
 \begin{figure}[htbp]
 \centering
@@ -864,7 +885,7 @@ beyond $2F_1$ & between $F_2$ and $2F_2$ & real, inverted, diminished & camera, 
 $2F_1$ & $2F_2$ & real, inverted, same size & copying at unit scale\\
 between $F_1$ and $2F_1$ & beyond $2F_2$ & real, inverted, magnified & projector, microscope objective\\
 $F_1$ & infinity & (parallel rays) & searchlight, collimator\\
-between $F_1$ and $O$ & object's side & virtual, erect, magnified & magnifying glass\\\bottomrule
+between $F_1$ and lens & object's side & virtual, erect, magnified & magnifying glass\\\bottomrule
 \end{tabular}\label{tab:refr-lens-images}
 \end{tablebox}
 
@@ -900,7 +921,7 @@ the left''). The sign of the answer then shows which side the image is on.
 
 The thin-lens formula has a limit built into it at both ends. For real objects and real images, the distance
 between object and image, $v-u=v+|u|$, is never less than $4f$, reached when $u=-2f$ and $v=2f$
-(the displacement method of Section~\ref{sec:lens-power} proves this and rests on it). And the formula is exact only for paraxial rays of one colour
+(the displacement method of Section~\ref{sec:displacement-method} proves this and rests on it). And the formula is exact only for paraxial rays of one colour
 through a lens of negligible thickness; Section~\ref{sec:aberrations} shows what goes wrong otherwise.
 
 \subsection{A lens in a liquid}\label{sec:lens-medium}
@@ -931,7 +952,17 @@ The bracket $1/R_1-1/R_2=1/12$\,\si{cm^{-1}} is fixed. (a) $n/n_m-1=1.5/1.333-1=
 $1/f_m=0.125/12$ and $f_m=+\SI{96}{cm}$: still converging, but four times weaker. (b) $n/n_m-1=1.5/1.63-1
 =-0.080$, so $f_m=-\SI{150}{cm}$: the converging lens has become a weak diverging one, because the light now
 goes from a denser medium into a rarer one at each face, and every bend is reversed.
+Figure~\ref{fig:refr-lens-liquid} draws the three cases to scale.
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refr_lens_liquid}
+\figcaption{fig:refr-lens-liquid}{One glass lens ($n=1.5$) in three surroundings, drawn to scale. The more nearly the
+surrounding index matches the glass, the less the lens bends light: in water its focal length is four times that in
+air. In carbon disulphide, optically denser than the glass, every bend is reversed and the parallel beam spreads as
+if from a virtual focus \SI{150}{cm} in front of the lens.}
+\end{figure}
 
 The same reasoning explains two familiar things. An air bubble in water is shaped like a biconvex lens but has
 $n<n_m$, so it is a diverging lens. And under water without goggles the world is blurred: most of the eye's
@@ -978,7 +1009,7 @@ With $f$ in metres, $P$ is in \emph{dioptres} (D): $\SI{1}{D}=\SI{1}{m^{-1}}$. A
 power, a diverging lens negative power.
 \end{defbox}
 
-A spectacle prescription of $-2.5$\,D is a diverging lens of focal length $-\SI{40}{cm}$; a $+4$\,D reading glass
+A spectacle prescription of $-\SI{2.5}{D}$ is a diverging lens of focal length $-\SI{40}{cm}$; a $+\SI{4}{D}$ reading glass
 converges with $f=\SI{25}{cm}$. By the lens maker's formula, $P=(n-1)(1/R_1-1/R_2)$: the power is the sum of the
 powers $(n-1)/R_1$ and $(1-n)/R_2$ of the two surfaces, which is the first hint that powers add.
 
@@ -1004,10 +1035,10 @@ individual magnifications.
 \end{keybox}
 
 \begin{exbox}{Combining a converging and a diverging lens}\label{ex:refr-contact}
-A converging lens of power $+5.0$\,D is placed in contact with a diverging lens of focal length \SI{50}{cm}.
+A converging lens of power $+\SI{5.0}{D}$ is placed in contact with a diverging lens of focal length \SI{50}{cm}.
 Find the power and focal length of the combination. Where is the image of an object \SI{1.0}{m} away?
 
-$P_2=1/(-0.50)=-2.0$\,D, so $P=5.0-2.0=+3.0$\,D and $F=1/3.0=\SI{0.333}{m}=\SI{33.3}{cm}$, converging. For
+$P_2=1/(-0.50)=-\SI{2.0}{D}$, so $P=5.0-2.0=+\SI{3.0}{D}$ and $F=1/3.0=\SI{0.333}{m}=\SI{33.3}{cm}$, converging. For
 $u=-\SI{1.0}{m}$, $1/v=3.0+1/(-1.0)=2.0$\,\si{m^{-1}}, so $v=\SI{0.50}{m}$: a real image \SI{50}{cm} beyond the pair,
 with $m=0.50/(-1.0)=-0.5$. Working the two lenses in turn gives the same answer: the first alone would image at
 $1/v_1=5.0-1.0=4.0$, $v_1=\SI{0.25}{m}$; the second then takes this as a virtual object at $+\SI{0.25}{m}$,
@@ -1116,15 +1147,15 @@ A plano-convex lens of glass ($n=1.5$) has a curved face of radius \SI{20}{cm}. 
 the plane face, (b) the curved face is silvered, the light entering through the other face. In case (a), where is
 the image of an object \SI{30}{cm} in front of it?
 
-The lens has $f_L=R/(n-1)=\SI{40}{cm}$, $P_L=2.5$\,D.
+The lens has $f_L=R/(n-1)=\SI{40}{cm}$, $P_L=\SI{2.5}{D}$.
 
-(a) A plane mirror has $P_M=0$, so $P=2\times2.5=5.0$\,D, and the system is a concave mirror of focal length
+(a) A plane mirror has $P_M=0$, so $P=2\times2.5=\SI{5.0}{D}$, and the system is a concave mirror of focal length
 $1/P=\SI{20}{cm}$ (Figure~\ref{fig:refr-silvered}). In general $f=R/(2(n-1))$. With $u=-\SI{30}{cm}$ and
 $f_{\text{eq}}=-\SI{20}{cm}$ in the mirror formula: $1/v=-1/20+1/30=-1/60$, so $v=-\SI{60}{cm}$: a real image
 \SI{60}{cm} in front of the silvered lens, inverted, twice the size.
 
 (b) The light enters through the plane face and meets the curved face from inside, where it is concave, radius
-\SI{20}{cm}: $f_M=-\SI{10}{cm}$, $P_M=+10$\,D. Then $P=2\times2.5+10=15$\,D, a concave mirror of focal length
+\SI{20}{cm}: $f_M=-\SI{10}{cm}$, $P_M=+\SI{10}{D}$. Then $P=2\times2.5+10=\SI{15}{D}$, a concave mirror of focal length
 $\SI{6.7}{cm}$. In general $f=R/(2n)$.
 \end{exbox}
 
@@ -1395,7 +1426,7 @@ would need a liquid denser than the glass.}}
 {A converging lens of focal length \SI{10}{cm} is in contact with a diverging lens of focal length \SI{15}{cm}. The
 combination is:}
 {converging, $F=\SI{30}{cm}$}{diverging, $F=-\SI{5}{cm}$}{converging, $F=\SI{6}{cm}$}{converging,
-$F=\SI{25}{cm}$\archans{A}{$1/F=1/10-1/15=1/30$, so $F=+\SI{30}{cm}$ (power $+3.3$\,D). Option (B) adds the focal
+$F=\SI{25}{cm}$\archans{A}{$1/F=1/10-1/15=1/30$, so $F=+\SI{30}{cm}$ (power $+\SI{3.3}{D}$). Option (B) adds the focal
 lengths, $10+(-15)$; (C) adds the powers but ignores the minus sign; (D) adds the magnitudes of the focal lengths.}}
 
 \archq{A cut lens}
@@ -1469,7 +1500,7 @@ Where is the object?
 \item\label{pp:refr-moving} An object moves along the axis towards a converging lens of focal length \SI{20}{cm} at
 \SI{2.0}{cm/s}. By differentiating the thin-lens formula, find the velocity of the image at the moment the object is
 \SI{30}{cm} from the lens.
-\item\label{pp:refr-specs} Lenses of power $+4.0$\,D and $-2.5$\,D are in contact. Find the power and focal length of the
+\item\label{pp:refr-specs} Lenses of power $+\SI{4.0}{D}$ and $-\SI{2.5}{D}$ are in contact. Find the power and focal length of the
 combination, and say whether it converges or diverges.
 \item\label{pp:refr-displace} An object and a screen are \SI{80}{cm} apart. Where can a converging lens of focal length
 \SI{15}{cm} be placed to give a sharp image, and what is the ratio of the two image sizes?
@@ -1497,13 +1528,13 @@ lamp; beyond its edge the surface reflects totally.
 \item NA $=\sqrt{1.52^2-1.48^2}=0.346$; $\theta_a=20.3^\circ$.
 \item (a) $1.5/v=0.5/5.0-1/20=0.050$, $v=+\SI{30}{cm}$, a real image in the rod. (b) $1.5/v=(1.5-4/3)/5.0+(4/3)/(-20)=0.0333-0.0667$,
 $v=-\SI{45}{cm}$: a virtual image \SI{45}{cm} from the end, on the object's side. In water the surface is much weaker.
-\item $f=R/(n-1)=\SI{30}{cm}$; $P=1/0.30=+3.3$\,D.
+\item $f=R/(n-1)=\SI{30}{cm}$; $P=1/0.30=+\SI{3.3}{D}$.
 \item $1/v=1/15-1/10=-1/30$, $v=-\SI{30}{cm}$; $m=+3$: virtual, erect, \SI{6.0}{cm} tall, on the object's side.
 \item $1/u=1/v-1/f=-1/10+1/25=-0.06$, $u=-\SI{16.7}{cm}$.
 \item $-v^{-2}\,dv/dt+u^{-2}\,du/dt=0$, so $dv/dt=(v/u)^2\,du/dt=m^2\,du/dt$. At $u=\SI{-30}{cm}$, $v=+\SI{60}{cm}$ and $m=-2$;
-$du/dt=+2.0$\,cm/s (the object approaches, so $u$ grows less negative). Then $dv/dt=+\SI{8.0}{cm/s}$: the image moves
+$du/dt=+\SI{2.0}{cm/s}$ (the object approaches, so $u$ grows less negative). Then $dv/dt=+\SI{8.0}{cm/s}$: the image moves
 away from the lens, four times as fast as the object.
-\item $P=+1.5$\,D, $F=\SI{66.7}{cm}$, converging.
+\item $P=+\SI{1.5}{D}$, $F=\SI{66.7}{cm}$, converging.
 \item $|u|^2-80|u|+1200=0$: $|u|=\SI{20}{cm}$ or \SI{60}{cm} from the object; the magnifications are $3$ and $1/3$ in size, so
 the images are in the ratio $9:1$.
 \item $(1.5/n_m-1)/(1.5-1)=f_{\text{air}}/f_m=20/(-60)$, so $1.5/n_m=5/6$ and $n_m=1.8$.

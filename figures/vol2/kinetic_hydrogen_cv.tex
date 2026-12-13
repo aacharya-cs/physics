@@ -1,0 +1,22 @@
+% kinetic_hydrogen_cv: the heat capacity of hydrogen gas against temperature (Vol II Ch 5,
+% fig:kinetic-hydrogen-cv).  SCHEMATIC: smooth steps on a logarithmic temperature axis,
+%   Cv/R = 3/2 + 1/(1+exp(-7(log10 T - 2.0))) + 1/(1+exp(-7(log10 T - 3.5))),
+% placing the rotational step near 100 K and the vibrational step near 3000 K, as measured
+% for H2 (the gas dissociates before the top plateau is fully reached).  Equipartition
+% predicts the plateaus 3/2, 5/2 and 7/2 (dashed); classical physics cannot explain the steps.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=8.6cm, height=4.4cm, scale only axis,
+      xmode=log, xmin=10, xmax=10000, ymin=1, ymax=4.1, axis lines=left,
+      xtick={10,100,1000,10000}, xticklabels={10,100,1000,10\,000},
+      ytick={1.5,2.5,3.5}, yticklabels={$\tfrac32$,$\tfrac52$,$\tfrac72$},
+      xlabel={temperature $T$ (K, logarithmic scale)}, ylabel={$C_v/R$},
+      xlabel style={at={(axis description cs:0.5,0)},anchor=north,yshift=-14pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \foreach \y in {1.5,2.5,3.5}{\edef\tmp{\noexpand\draw[guide] (axis cs:10,\y) -- (axis cs:10000,\y);}\tmp}
+    \addplot[cPrim,curve,domain=10:10000,samples=200]
+      {1.5+1/(1+exp(-7*(log10(x)-2.0)))+1/(1+exp(-7*(log10(x)-3.5)))};
+    \node[anchor=north west,font=\footnotesize] at (axis cs:11,1.45) {translation only};
+    \node[anchor=north,font=\footnotesize] at (axis cs:700,2.45) {$+$ rotation};
+    \node[anchor=south east,font=\footnotesize] at (axis cs:9500,3.5) {$+$ vibration};
+  \end{axis}
+\end{tikzpicture}

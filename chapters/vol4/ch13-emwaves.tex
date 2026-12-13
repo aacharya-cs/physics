@@ -12,12 +12,12 @@ of light. Light, Maxwell concluded, is an electromagnetic wave.
 
 \begin{motivbox}{What this chapter does}
 It finds the flaw in Amp\`ere's law and repairs it with the displacement current; collects the four laws of
-the volume, read in words, as Maxwell's equations; shows from those laws that a wave front of $\vE$ and $\B$
+the volume, read in words, as Maxwell's equations; shows from those laws that a wavefront of $\vE$ and $\B$
 can travel, and at what speed; explains how such waves are made, by accelerating charges, from radio
 antennas to atoms; works out the energy and momentum they carry; and surveys the whole electromagnetic
-spectrum, from radio to gamma rays. The mathematics of waves comes from the Foundations
-(\chref{ch:toolkit}, Sections~\ref{sec:f-wave} and~\ref{sec:f-average}: the travelling wave $y=A\sin(kx-\omega t)$, averages over a
-cycle); the field energies from \chref{ch:capacitance} and \chref{ch:induction}; and the oscillating
+spectrum, from radio to gamma rays. The language of waves comes from \chref{ch:travelling} and the Foundations
+(Sections~\ref{sec:f-wave} and~\ref{sec:f-average}: the travelling wave $y=A\sin(kx-\omega t)$, wavelength and
+wave number, averages over a cycle); the field energies from \chref{ch:capacitance} and \chref{ch:induction}; and the oscillating
 circuits from \chref{ch:ac}.
 \end{motivbox}
 
@@ -209,7 +209,7 @@ they still hold, provided every charge and current, bound or free, is included; 
 matter through the dielectric constant $\varepsilon_r$ (\chref{ch:capacitance}) and the permeability
 $\mu_0\mu_r$ (\chref{ch:magmatter}). They fail where the field's energy comes in lumps that can be
 counted: in the emission and absorption of light by atoms, the photoelectric effect and the radiation of
-a hot body. There the field is quantised into photons, a subject of modern physics beyond this volume.
+a hot body. There the field is quantised into photons, the subject of \chref{ch:dualnature}.
 \end{remarkbox}
 
 \section{Electromagnetic Waves}\label{sec:em-wave}
@@ -235,7 +235,7 @@ electric field (Faraday's law), and so on. The interlocking loops spread outward
 
 Take the simplest disturbance: a flat \emph{wavefront}, a plane moving along $+x$ at some speed $v$ to be
 found. Behind it the electric field is uniform, $\vE=E\,\jhat$, and so is the magnetic field,
-$\B=B\,\khat$; ahead of it both are zero (Figure~\ref{fig:emw-front}). We ask what the Maxwell equations
+$\B=B\,\khat$; ahead of it both are zero (Figure~\ref{fig:emw-front}). The question is what the Maxwell equations
 demand of $E$, $B$ and $v$.
 
 \begin{figure}[htbp]
@@ -285,7 +285,7 @@ and in a wave the field magnitudes are related by $E=cB$, at every point and eve
 
 The two constants were measured with static charges and steady currents: $\varepsilon_0$ from the force
 between charged plates, $\mu_0$ from the force between currents. Yet they combine into a speed. Maxwell compared it with
-the measured speed of light (Fizeau, 1849: about \SI{3.1e8}{m/s}) and wrote that ``we can scarcely avoid
+the measured speed of light (Fizeau, 1849: about \SI{3.1e8}{m/s}) and wrote that ``we can scarcely avoid % stylecheck: ok (quotation)
 the inference that light consists in the transverse undulations of the same medium which is the cause of
 electric and magnetic phenomena''. Check the units. The product $\mu_0\varepsilon_0$ has units
 $(\si{T.m/A})(\si{C^2/(N.m^2)})$, and since $\si{T}=\si{N/(A.m)}$ and $\si{C}=\si{A.s}$, this reduces
@@ -336,7 +336,7 @@ Because $E=cB$, the magnetic field of a wave is small in SI units: a wave with $
 $B_0=\SI{1.0e-7}{T}$. This does not make the magnetic part less important; Section~\ref{sec:em-energy}
 shows that it carries exactly half the energy. The direction in which $\vE$ oscillates is called the
 wave's \emph{polarisation}; ordinary light is a jumble of polarisations, and a polarising filter passes only
-one.
+one (\chref{ch:diffraction}).
 
 \begin{exbox}{Writing down a wave}\label{ex:emw-write}
 A \SI{100}{MHz} radio wave travels along $+x$ with its electric field along $\jhat$ and amplitude
@@ -452,7 +452,7 @@ vertical broadcast antenna sends most of its power out horizontally and none str
 \end{figure}
 
 The kink argument says how a dipole antenna shares out its power by direction: the transverse field is
-proportional to $\sin\theta$, where $\theta$ is measured from the antenna, and (Section~\ref{sec:em-energy})
+proportional to $\sin\theta$, where $\theta$ is measured from the antenna's axis, and (Section~\ref{sec:em-energy})
 the intensity goes as the square of the field. The result, stated rather than derived in detail, is the
 $\sin^2\theta$ pattern of Figure~\ref{fig:emw-pattern}.
 
@@ -625,7 +625,7 @@ momentum.)
 
 The pressure follows from the momentum. Per unit area and per unit time the wave brings energy $\Inten$ and
 so momentum $\Inten/c$. If the surface absorbs it, that momentum is transferred, and force per unit area is
-rate of momentum transfer per unit area (Newton's second law, Volume~I). If the surface reflects it, the
+rate of momentum transfer per unit area (Newton's second law, \chref{ch:newton}). If the surface reflects it, the
 outgoing wave carries momentum $\Inten/c$ the other way, so the surface receives twice as much, exactly as a
 ball bouncing elastically off a wall delivers twice the impulse of one that sticks (\chref{ch:collisions};
 Figure~\ref{fig:emw-pressure}).
@@ -644,8 +644,8 @@ incidence, and the force on a \SI{2.0}{m^2} mirror.
 
 Absorbed: $P_{\text{rad}}=1360/3.0\times10^{8}=\SI{4.5e-6}{Pa}$. Reflected: \SI{9.1e-6}{Pa}. Force on the
 mirror: $9.1\times10^{-6}\times2.0=\SI{1.8e-5}{N}$, the weight of about two milligrams. Compared with
-atmospheric pressure, \SI{1.0e5}{Pa}, sunlight's push is ten thousand million times smaller, which is why we
-never feel it.
+atmospheric pressure, \SI{1.0e5}{Pa}, sunlight's push is ten thousand million times smaller, which is why it is
+never felt.
 \end{exbox}
 
 \begin{remarkbox}{Solar sails and comet tails}
@@ -655,10 +655,18 @@ Earth's distance from the Sun feels $2\times1360\times10^{4}/3.0\times10^{8}=\SI
 \SI{100}{kg} craft an acceleration of about $\SI{9e-4}{m/s^2}$, or some \SI{80}{m/s} of extra speed per day.
 Japan's IKAROS probe demonstrated such a sail on its way to Venus in 2010. Nature got there first: the dust
 tail of a comet points away from the Sun because sunlight pushes the fine dust outwards more strongly than the
-Sun's gravity pulls it in (Challenge~\ref{chal:emw-comet}). Radiation pressure also holds up the
+Sun's gravity pulls it in (Figure~\ref{fig:emw-comet}; Challenge~\ref{chal:emw-comet}). Radiation pressure also holds up the
 outer layers of the most massive stars, and in the laboratory, beams of laser light trap and move single cells
 and atoms (``optical tweezers'').
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_comet}
+\figcaption{fig:emw-comet}{A comet's dust tail, schematic and not to scale. On a fine grain the push of sunlight beats the
+Sun's pull (inset), so the dust drifts outwards: the tail points away from the Sun wherever the comet is, longest near the
+Sun, and curves back because the grains keep their sideways orbital motion. Outward bound, the comet travels tail first.}
+\end{figure}
 
 \section{The Electromagnetic Spectrum}\label{sec:spectrum}
 
@@ -669,7 +677,7 @@ ultraviolet, X-rays and gamma rays) are one phenomenon, differing only in wavele
 than the size of a nucleus (Figure~\ref{fig:emw-spectrum}). What changes from band to band is how the waves are
 made and detected and how they interact with matter, because that depends on how the wavelength compares
 with the size of the objects involved, and on the energy of a single quantum of the wave, $hf$, where
-$h=\SI{6.63e-34}{J.s}$ is Planck's constant (quoted here; it belongs to modern physics).
+$h=\SI{6.63e-34}{J.s}$ is Planck's constant (quoted here; \chref{ch:dualnature} introduces it).
 
 \begin{figure}[htbp]
 \centering
@@ -704,7 +712,7 @@ waves come from atoms, molecules and nuclei, whose natural frequencies of vibrat
 energy of each quantum, $hf$, rises with frequency: about \SI{e-5}{eV} for a microwave quantum, a few
 electron-volts for visible light (enough to drive the chemistry of vision and photosynthesis), and thousands
 to millions of electron-volts for X-rays and gamma rays, enough to ionise atoms and damage living cells. That
-is why ultraviolet causes sunburn and X-rays need shielding, while radio waves pass through us harmlessly.
+is why ultraviolet causes sunburn and X-rays need shielding, while radio waves pass through the body harmlessly.
 
 \begin{exbox}{Placing waves on the spectrum}\label{ex:emw-bands}
 (a) A microwave oven works at \SI{2.45}{GHz}. Find its wavelength. (b) Find the frequency and the quantum
@@ -734,13 +742,21 @@ A radio wave \emph{carries} the sound as a variation of its amplitude or frequen
 \end{trapbox}
 
 \begin{remarkbox}{Windows in the atmosphere}
-The air is transparent to only two broad bands: visible light (with the near infrared) and radio waves from
-about a centimetre to tens of metres. Ozone high in the atmosphere absorbs most solar ultraviolet; water vapour
+The air is transparent to only two broad bands (Figure~\ref{fig:emw-windows}): visible light (with the near
+infrared) and radio waves from about a centimetre to tens of metres. Ozone high in the atmosphere absorbs most solar ultraviolet; water vapour
 and carbon dioxide absorb much of the infrared; and X-rays and gamma rays from space are stopped altogether.
 That is why X-ray and gamma-ray telescopes fly on satellites, and why the infrared radiated by the warm ground,
 partly trapped by water vapour and carbon dioxide, keeps the Earth some \SI{33}{K} warmer than it would
 otherwise be: the greenhouse effect.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{emw_windows}
+\figcaption{fig:emw-windows}{Windows in the atmosphere (schematic): how much of the radiation arriving from space is stopped
+before it reaches the ground, against wavelength on a logarithmic scale. Only two broad bands get through: the visible with the
+near infrared, and radio from about a centimetre to tens of metres. Longer radio waves are turned back by the ionosphere.}
+\end{figure}
 
 \section{Summary}\label{sec:summary-emwaves}
 
@@ -1070,7 +1086,12 @@ circuits (\chref{ch:ac}), and in this chapter found that together they make ligh
 \medskip
 \textbf{Links to the other volumes.} The volume has leaned on Volume~I throughout: Newton's laws for charges in fields,
 work and energy for the potential, circular motion for charges in magnetic fields, torque and rotation for dipoles and
-motors, and the gravitational field of \chref{ch:gravitation} as the model for the electric one. It has also laid
+motors, and the gravitational field of \chref{ch:gravitation} as the model for the electric one. Its last chapter hands
+light to Volume~V, which follows it in two regimes: where everything it meets is far larger than its wavelength, as rays
+that mirrors and lenses redirect (\chref{ch:reflection}, \chref{ch:refraction}); where a slit or a film is comparable with
+its wavelength, as a wave that interferes and diffracts (\chref{ch:interference}, \chref{ch:diffraction}). The slower
+speed of light in matter and the direction of its transverse field, both met here, become the refractive index and the
+polarisation of that volume. Further ahead, the volume has laid
 foundations for Volume~VI, whose study of nuclei relies on, among other results, the Coulomb energy $q_1q_2/(4\pi\varepsilon_0r)$ that
 makes the Coulomb barrier, the magnetic force $q\vv\times\B$ that bends $\alpha$ and $\beta$ particles in a field, and the momentum $U/c$
 carried by light; all three are built here from the ground up (\chref{ch:potential}, \chref{ch:magforce},

@@ -1,0 +1,49 @@
+% intf_phase_string: the phase change on reflection, string and light (fig:intf-phase-string).
+% Two strings under one tension, the heavy one with twice the impedance (Z = T/v, so the wave
+% is half as fast there and a pulse half as wide).  Amplitude coefficients:
+%   light -> heavy: r = (Z1 - Z2)/(Z1 + Z2) = -1/3, t = 2 Z1/(Z1 + Z2) = 2/3;
+%   heavy -> light: r = +1/3, t = 4/3.
+% Junction at x = 3.0.  Before: incident pulse (amplitude 0.45) 1.0 before the junction.
+% After the same time: reflected pulse 1.0 back from the junction; transmitted pulse 0.5 beyond
+% it in the heavy string (half speed), 2.0 beyond it in the light string (double speed).
+% Pulse: y = A exp(-((x - x0)/w)^2), w = 0.32 on the light string, 0.16 on the heavy one.
+\begin{tikzpicture}[declare function={g(\x,\c,\w)=exp(-((\x-\c)/\w)^2);}]
+  \newcommand{\pulse}[4]{% centre, width, amplitude, colour
+    \draw[curve,#4] plot[domain={#1-2.6*#2}:{#1+2.6*#2},samples=41,smooth] (\x,{#3*g(\x,#1,#2)});}
+  % ---- left column: into the heavier string
+  \begin{scope}
+    \node[anchor=south west] at (0,1.05) {(a) light string $\to$ heavy string};
+    % before
+    \draw[thin line,cInk] (0,0.35) -- (3.0,0.35);
+    \draw[curve,cInk] (3.0,0.35) -- (5.9,0.35);
+    \begin{scope}[yshift=0.35cm]\pulse{2.0}{0.32}{0.45}{cAcc}\end{scope}
+    \draw[velocity] (1.75,0.95) -- (2.3,0.95);
+    \node[anchor=east,font=\footnotesize] at (-0.05,0.35) {before};
+    % after
+    \draw[thin line,cInk] (0,-0.75) -- (3.0,-0.75);
+    \draw[curve,cInk] (3.0,-0.75) -- (5.9,-0.75);
+    \begin{scope}[yshift=-0.75cm]\pulse{2.0}{0.32}{-0.15}{cAcc}\pulse{3.5}{0.16}{0.30}{cAcc}\end{scope}
+    \draw[velocity] (2.25,-1.15) -- (1.7,-1.15);
+    \draw[velocity] (3.35,-0.25) -- (3.75,-0.25);
+    \node[anchor=east,font=\footnotesize] at (-0.05,-0.75) {after};
+    \draw[guide] (3.0,0.65) -- (3.0,-1.3);
+    \node[anchor=north,align=center,font=\footnotesize] at (2.95,-1.4) {reflected pulse inverted, a phase change $\pi$:\\
+      like light reflected by a denser\\medium (air $\to$ glass)};
+  \end{scope}
+  % ---- right column: into the lighter string
+  \begin{scope}[xshift=7.0cm]
+    \node[anchor=south west] at (0,1.05) {(b) heavy string $\to$ light string};
+    \draw[curve,cInk] (0,0.35) -- (3.0,0.35);
+    \draw[thin line,cInk] (3.0,0.35) -- (5.9,0.35);
+    \begin{scope}[yshift=0.35cm]\pulse{2.0}{0.16}{0.45}{cAcc}\end{scope}
+    \draw[velocity] (1.8,0.95) -- (2.2,0.95);
+    \draw[curve,cInk] (0,-0.75) -- (3.0,-0.75);
+    \draw[thin line,cInk] (3.0,-0.75) -- (5.9,-0.75);
+    \begin{scope}[yshift=-0.75cm]\pulse{2.0}{0.16}{0.15}{cAcc}\pulse{5.0}{0.32}{0.60}{cAcc}\end{scope}
+    \draw[velocity] (2.2,-0.45) -- (1.8,-0.45);
+    \draw[velocity] (4.65,0.0) -- (5.35,0.0);
+    \draw[guide] (3.0,0.65) -- (3.0,-1.3);
+    \node[anchor=north,align=center,font=\footnotesize] at (2.95,-1.4) {reflected pulse upright, no phase change:\\
+      like light reflected by a rarer\\medium (glass $\to$ air)};
+  \end{scope}
+\end{tikzpicture}

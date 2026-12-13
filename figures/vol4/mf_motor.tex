@@ -1,0 +1,55 @@
+% mf_motor: how the commutator of a DC motor keeps the torque in one sense
+% (Vol IV Ch 8, fig:mf-motor).  End view along the axle; x right, y up, z out of the page.
+% Field B along +x (N pole left, S pole right).  The coil is seen edge-on as a line through
+% the axle; side 1 (amber half-ring) and side 2 (grey half-ring) are its two long sides.
+% The split ring is cut along the line perpendicular to the coil, so each half lies on the
+% side of the coil it feeds; the brushes touch it at left (+) and right (-).
+% (a) Side 2 on the left: current enters it from the + brush and runs into the page there,
+%     back along the far end, and out of the page in side 1 on the right.
+%     Force I dl x B: left side (dl = -z) gives (-z) x x = -y (down); right side (dl = +z) gives +y (up):
+%     an anticlockwise turn.
+% (b) Half a turn later side 1 is on the left, and its half-ring now touches the + brush, so the
+%     left-hand side again carries current into the page: the force is again down on the left and up on
+%     the right, and the turning sense is unchanged.  The swap happens as the coil passes the position
+%     where its plane is perpendicular to B (coil vertical here, torque zero), when the gaps pass the brushes.
+\begin{tikzpicture}
+\newcommand{\motorpanel}[3]{% #1 shift, #2 angle of side 1 from +x, #3 caption
+\begin{scope}[shift={#1}]
+  \pgfmathsetmacro\cs{cos(#2)}\pgfmathsetmacro\sn{sin(#2)}
+  % poles and field
+  \draw[north pole] (-2.55,-1.55) rectangle (-1.95,1.55); \node at (-2.25,0) {N};
+  \draw[south pole] (1.95,-1.55) rectangle (2.55,1.55); \node at (2.25,0) {S};
+  \foreach \yy in {-1.25,-0.65,0.65,1.25} \draw[B line=0.55,thin line] (-1.95,\yy) -- (1.95,\yy);
+  % coil, edge-on
+  \draw[cInk,construction] ({-1.15*\cs},{-1.15*\sn}) -- ({1.15*\cs},{1.15*\sn});
+  % split ring (commutator), drawn in front of the coil
+  \fill[cAmber!45,draw=cInk,thin line] ({#2-85}:0.36) arc[start angle={#2-85},end angle={#2+85},radius=0.36]
+     -- ({#2+85}:0.2) arc[start angle={#2+85},end angle={#2-85},radius=0.2] -- cycle;
+  \fill[cMoon,draw=cInk,thin line] ({#2+95}:0.36) arc[start angle={#2+95},end angle={#2+265},radius=0.36]
+     -- ({#2+265}:0.2) arc[start angle={#2+265},end angle={#2+95},radius=0.2] -- cycle;
+  % brushes and leads
+  \draw[fill=cRock,draw=cInk,thin line] (-0.62,-0.09) rectangle (-0.36,0.09);
+  \draw[fill=cRock,draw=cInk,thin line] (0.36,-0.09) rectangle (0.62,0.09);
+  \draw[cInk,thin line] (-0.62,0) -- (-1.0,0); \draw[cInk,thin line,fill=white] (-1.06,0) circle[radius=0.06];
+  \draw[cInk,thin line] (0.62,0) -- (1.0,0); \draw[cInk,thin line,fill=white] (1.06,0) circle[radius=0.06];
+  \node[anchor=south,inner sep=2pt] at (-1.06,0.05) {$+$};
+  \node[anchor=south,inner sep=2pt] at (1.06,0.05) {$-$};
+  % side labels and currents
+  \coordinate (S1) at ({1.15*\cs},{1.15*\sn}); \coordinate (S2) at ({-1.15*\cs},{-1.15*\sn});
+  \node[anchor=west,inner sep=6pt,cSteel] at (S1) {\footnotesize 1};
+  \node[anchor=east,inner sep=6pt,cSteel] at (S2) {\footnotesize 2};
+  % the left-hand side carries current into the page, the right-hand side out of it
+  \pgfmathsetmacro\lx{-abs(1.15*\cs)}\pgfmathsetmacro\ly{(\cs<0 ? 1 : -1)*1.15*\sn}
+  \draw[cPrim,thin line,fill=white] (\lx,\ly) circle[radius=0.12];
+  \draw[cPrim,thin line] ({\lx-0.085},{\ly-0.085}) -- ({\lx+0.085},{\ly+0.085}) ({\lx-0.085},{\ly+0.085}) -- ({\lx+0.085},{\ly-0.085});
+  \draw[cPrim,thin line,fill=white] ({-\lx},{-\ly}) circle[radius=0.12];
+  \fill[cPrim] ({-\lx},{-\ly}) circle[radius=0.035];
+  \draw[force] (\lx,{\ly-0.14}) -- ++(0,-0.6);
+  \draw[force] ({-\lx},{-\ly+0.14}) -- ++(0,0.6);
+  % sense of rotation
+  \draw[rotation,cInk] (-40:1.55) arc[start angle=-40,end angle=40,radius=1.55];
+  \node[anchor=north] at (0,-1.7) {#3};
+\end{scope}}
+\motorpanel{(0,0)}{60}{(a) side 2 on the left}
+\motorpanel{(5.6,0)}{240}{(b) half a turn later}
+\end{tikzpicture}

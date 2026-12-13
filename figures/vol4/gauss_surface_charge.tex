@@ -1,0 +1,22 @@
+% gauss_surface_charge: why excess charge on a conductor sits on its surface (Vol IV Ch 3,
+% fig:gauss-surface-charge).  An elliptical conductor (semi-axes 2.0 cm and 1.15 cm) carrying positive
+% excess charge, drawn as + marks on the boundary only.  A Gaussian surface (dashed, semi-axes 1.8 and
+% 0.95 cm) lies wholly inside the metal, where E = 0: zero flux, so zero enclosed charge, however close
+% to the surface it is taken.  Just outside, E is perpendicular to the surface: arrows along the outward
+% normal of the ellipse x = a cos t, y = b sin t, which is along (b cos t, a sin t).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\ea{2.0}\def\eb{1.15}
+  \draw[conductor] (0,0) ellipse[x radius=\ea,y radius=\eb];
+  \draw[gaussian] (0,0) ellipse[x radius=1.62,y radius=0.8];
+  \foreach \t in {0,20,...,340} {
+    \node[text=cCrim,inner sep=0pt,font=\footnotesize] at ({\ea*cos(\t)},{\eb*sin(\t)}) {$+$};}
+  \foreach \t in {0,45,90,135,180,225,270,315} {
+    \pgfmathsetmacro{\nx}{\eb*cos(\t)}\pgfmathsetmacro{\ny}{\ea*sin(\t)}
+    \pgfmathsetmacro{\nn}{sqrt(\nx*\nx+\ny*\ny)}
+    \draw[efield] ({\ea*cos(\t)+0.12*\nx/\nn},{\eb*sin(\t)+0.12*\ny/\nn}) -- ++({0.55*\nx/\nn},{0.55*\ny/\nn});}
+  \node[align=center,font=\footnotesize] at (0,0.2) {metal: $\vE=0$};
+  \node[align=center,font=\footnotesize,text=cSteel] at (0,-0.3) {$q_{\text{enc}}=0$};
+  \node[anchor=west,align=left,font=\footnotesize] at (2.75,0.55) {excess charge\\on the surface};
+  \draw[leader] (2.7,0.5) -- ({(\ea-0.05)*cos(20)},{(\eb-0.05)*sin(20)});
+  \node[anchor=west,align=left,font=\footnotesize,text=cAcc] at (2.75,-0.75) {$\vE$ just outside:\\perpendicular, $\sigma/\varepsilon_0$};
+\end{tikzpicture}

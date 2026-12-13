@@ -1,0 +1,35 @@
+% cap_rolled: how a paper capacitor is made (Vol IV Ch 5, fig:cap-rolled, ex:cap-paper).
+% (a) The layers: aluminium foil, paper, foil, paper, laid flat (a strip 2.0 cm wide and 3.1 m
+%     long in the example; drawn short).  The two foils are the plates, the paper the dielectric.
+%     A second paper layer is needed so that, once rolled, the foils never touch.
+% (b) The stack rolled into a cylinder, with a lead from each foil: a large plate area in a
+%     small volume.  The end view shows the spiral of alternating foil (steel) and paper (amber).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a) flat layers, drawn in oblique view, offset so each shows
+  \node[anchor=north west] at (-0.3,2.2) {(a)};
+  \foreach \i/\st/\lab in {0/cSteel/foil,1/cAmber/paper,2/cSteel/foil,3/cAmber/paper} {
+    \pgfmathsetmacro{\y}{0.32*\i}
+    \ifnum\i=1 \fill[dielectric] (0.2+0.25*\i,\y) -- (4.2+0.25*\i,\y) -- (4.6+0.25*\i,\y+0.35) -- (0.6+0.25*\i,\y+0.35) -- cycle; \fi
+    \ifnum\i=3 \fill[dielectric] (0.2+0.25*\i,\y) -- (4.2+0.25*\i,\y) -- (4.6+0.25*\i,\y+0.35) -- (0.6+0.25*\i,\y+0.35) -- cycle; \fi
+    \ifnum\i=0 \fill[conductor] (0.2+0.25*\i,\y) -- (4.2+0.25*\i,\y) -- (4.6+0.25*\i,\y+0.35) -- (0.6+0.25*\i,\y+0.35) -- cycle; \fi
+    \ifnum\i=2 \fill[conductor] (0.2+0.25*\i,\y) -- (4.2+0.25*\i,\y) -- (4.6+0.25*\i,\y+0.35) -- (0.6+0.25*\i,\y+0.35) -- cycle; \fi
+    \draw[thin line,cInk] (0.2+0.25*\i,\y) -- (4.2+0.25*\i,\y) -- (4.6+0.25*\i,\y+0.35) -- (0.6+0.25*\i,\y+0.35) -- cycle;
+    \node[anchor=west,font=\footnotesize] at (4.75+0.25*\i,\y+0.17) {\lab};}
+  \node[anchor=north,font=\footnotesize,align=center] at (2.6,-0.15) {two foil plates, paper between and outside};
+  % (b) rolled
+  \begin{scope}[xshift=8.8cm,yshift=0.55cm]
+  \node[anchor=north west] at (-1.4,1.65) {(b)};
+  % cylinder body
+  \fill[cMoon] (-0.0,-0.8) rectangle (1.8,0.8);
+  \draw[thin line,cInk] (0,0.8) -- (1.8,0.8) (0,-0.8) -- (1.8,-0.8);
+  \draw[thin line,cInk,fill=cMoon] (1.8,0) ellipse[x radius=0.3,y radius=0.8];
+  % end face with spiral
+  \fill[cAmber!28] (0,0) ellipse[x radius=0.3,y radius=0.8];
+  \draw[cSteel,construction,domain=0:1800,samples=200,variable=\t]
+     plot ({0.3*(0.08+0.92*\t/1800)*cos(\t)},{0.8*(0.08+0.92*\t/1800)*sin(\t)});
+  \draw[thin line,cInk] (0,0) ellipse[x radius=0.3,y radius=0.8];
+  % leads
+  \draw[outline] (-0.3,0) -- (-1.2,0); \draw[outline] (2.1,0) -- (3.0,0);
+  \node[anchor=north,font=\footnotesize,align=center] at (0.9,-0.95) {rolled up:\\large area, small volume};
+  \end{scope}
+\end{tikzpicture}

@@ -12,7 +12,7 @@ lodestone, is made by moving charge.
 \begin{motivbox}{What this chapter does}
 It first shows that a bar magnet behaves exactly like a small current loop, the magnetic dipole of
 \chref{ch:magsources}, so that its field, the torque on it and its energy all follow from results
-already derived, by an analogy with the electric dipole of \chref{ch:efield} that we shall use with
+already derived, by an analogy with the electric dipole of \chref{ch:efield} that is used with
 care. It then states the law that makes the analogy break down where it should (there are no isolated
 magnetic poles), applies the dipole to the Earth, and finally asks what happens inside matter: why
 iron is strongly magnetic, aluminium weakly, and copper slightly repelled; why a magnet loses its
@@ -122,7 +122,7 @@ chapter uses the moment $\mu$, and uses poles only where a problem demands them.
 
 \subsection{The field on the axis and on the equator}\label{sec:mm-axis-equator}
 
-We want the field of a magnet at a distance $r$ large compared with its size, in two places: on its
+The aim is the field of a magnet at a distance $r$ large compared with its size, in two places: on its
 axis (the line through the poles) and on its equatorial line (the perpendicular bisector of the axis).
 The axial value has just been found from the loop. The equatorial value was also derived in
 \chref{ch:magsources} (Section~\ref{sec:loop-field}), by adding the Biot--Savart fields of the four
@@ -132,7 +132,7 @@ $(\mu_0/4\pi)\,\mu/r^3$, half the axial value and \emph{opposite} to $\vmu$. A s
 shape is a mosaic of small squares (the shared edges cancel, as in
 Figure~\ref{fig:mm-equivalence}(c)), so the result holds for any small loop, and hence for a magnet.
 Both results match the electric dipole of \chref{ch:efield} (Section~\ref{sec:dipole-field}), whose
-field is $(1/4\pi\varepsilon_0)\,2p/r^3$ on the axis and $(1/4\pi\varepsilon_0)\,p/r^3$ on the
+field is $(1/(4\pi\varepsilon_0))\,2p/r^3$ on the axis and $(1/(4\pi\varepsilon_0))\,p/r^3$ on the
 equator, pointing opposite to $\vp$, once $1/\varepsilon_0$ is replaced by $\mu_0$ and $p$ by $\mu$.
 What this chapter adds is the field at any other point, which the Earth's dip will need.
 
@@ -517,9 +517,9 @@ The dipole model predicts how the dip varies with position. At \emph{magnetic la
 key box of Section~\ref{sec:mm-axis-equator}; only magnitudes matter here), the radial component of the dipole field is vertical and the
 transverse component is horizontal, so
 \[
-\tan\delta=\frac{B_V}{B_H}=\frac{2\mu\cos\theta}{\mu\sin\theta}=2\tan\lambda_m .
+\tan\delta=\frac{B_V}{B_H}=\frac{2\mu\cos\theta}{\mu\sin\theta}=2\cot\theta=2\tan\lambda_m ,
 \]
-The dip is zero on the magnetic equator, $90^\circ$ at the magnetic poles, and $63^\circ$ at
+since $\cot(90^\circ\mp\lambda_m)=\pm\tan\lambda_m$. The dip is zero on the magnetic equator, $90^\circ$ at the magnetic poles, and $63^\circ$ at
 $45^\circ$ magnetic latitude. Local rocks and the field's non-dipole parts make real values differ by a
 few degrees, so the formula is a model to reason with, not a map.
 
@@ -666,9 +666,9 @@ plane.
 So far the magnets have been given. Now put a material into a field and ask how it responds. The
 experiment is simple: wind a long solenoid, measure the field inside, then slide in a rod of some
 material and measure again. With an iron rod the field rises a thousandfold; with aluminium it rises by
-a few parts in $10^5$; with copper or bismuth it \emph{falls} by a few parts in $10^5$. To describe
-these changes we need a way to say how strongly a material is magnetised, and a way to separate the
-part of the field that we control (from the current in the windings) from the part the material adds.
+a few parts in $10^5$; with copper or bismuth it \emph{falls} by a few parts in $10^5$. Describing
+these changes requires a way to say how strongly a material is magnetised, and a way to separate the
+part of the field that is controlled directly (from the current in the windings) from the part the material adds.
 
 \begin{defbox}{Magnetisation}
 The \emph{magnetisation} $\vM$ of a material is its net magnetic moment per unit volume:
@@ -691,7 +691,7 @@ windings. A long magnetised rod inside it adds a second current per unit length 
 \begin{equation}
 B=\mu_0(nI+M).\label{eq:mm-b-nim}
 \end{equation}
-The first term is set by the free current that we drive through the wire; the second is the material's
+The first term is set by the free current driven through the wire; the second is the material's
 response. It is useful to give the first its own name.
 
 \begin{defbox}{Magnetic intensity}
@@ -699,7 +699,7 @@ The \emph{magnetic intensity} (or \emph{magnetising field}) $\vH$ is defined by
 \[
 \vH=\frac{\B}{\mu_0}-\vM,\qquad\text{so}\qquad \B=\mu_0(\vH+\vM).
 \]
-Its unit, like that of $\vM$, is the \si{A/m}. In the long solenoid, equation~\eqref{eq:mm-b-nim} gives
+Its unit, like that of $\vM$, is the \si{A/m}. In the long solenoid, Equation~\eqref{eq:mm-b-nim} gives
 $H=nI$: the intensity is fixed by the free current alone, whatever the core is made of.
 \end{defbox}
 
@@ -710,7 +710,7 @@ counts only the free current threading the loop:
 \[
 \oint\vH\cdot d\vl=I_{\text{free}},\qquad H(2\pi r)=NI,\qquad H=\frac{NI}{2\pi r}.
 \]
-This form of Amp\`ere's law is the reason $\vH$ is useful: we know the free currents, and $\vH$ follows
+This form of Amp\`ere's law is the reason $\vH$ is useful: the free currents are known, and $\vH$ follows
 from them alone in symmetric arrangements like the ring and the long solenoid. (In general, for
 example in a short magnet, $\vH$ also depends on the shape of the sample; this book uses $\vH$ only in
 the symmetric cases, where the statement above is exact.)
@@ -750,7 +750,7 @@ to $10^{5}$, and not constant). Table~\ref{tab:mm-chi} lists typical values.
 Diamagnetic & $\chi$ & Paramagnetic & $\chi$\\\midrule
 bismuth & $-1.7\times10^{-5}$ & aluminium & $2.2\times10^{-5}$\\
 copper & $-9.7\times10^{-6}$ & sodium & $8.5\times10^{-6}$\\
-water & $-9.0\times10^{-6}$ & oxygen gas (1 atm) & $1.9\times10^{-6}$\\
+water & $-9.0\times10^{-6}$ & oxygen gas (\SI{1}{atm}) & $1.9\times10^{-6}$\\
 diamond & $-2.2\times10^{-5}$ & platinum & $2.7\times10^{-4}$\\
 superconductor & $-1$ & & \\\midrule
 \multicolumn{4}{@{}l@{}}{Ferromagnetic: soft iron, $\mu_r$ up to about $5000$; special alloys (permalloy), up to $10^5$; $\mu_r$ depends on $H$.}\\\bottomrule
@@ -919,8 +919,17 @@ per atom (\chref{ch:kinetic}; $k_B=\SI{1.38e-23}{J/K}$ is Boltzmann's constant a
 temperature), keeps knocking them out of line. The outcome depends on the ratio of the two energies.
 At room temperature in a field of \SI{1}{T}, $\mu_BB/(k_BT)=9.27\times10^{-24}/(1.38\times10^{-23}
 \times300)\approx0.002$: alignment wins by a tiny margin, so only a small net fraction, roughly
-proportional to $\mu B/k_BT$, of the moments point along the field. The magnetisation is then
+proportional to $\mu B/k_BT$, of the moments point along the field (Figure~\ref{fig:mm-para-align}). The magnetisation is then
 proportional to $B$ and inversely proportional to $T$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_para_align}
+\figcaption{fig:mm-para-align}{The atomic moments of a paramagnet (schematic). (a) With no field they point at random and the
+net moment is zero. (b) When $\mu B_0$ is small beside $k_BT$ the field wins only a slight net alignment, proportional to
+$B_0/T$ (much exaggerated here: at room temperature in \SI{1}{T} the bias is about $0.2\%$). (c) At low temperature or in a
+very strong field nearly all are aligned, $M$ approaches $n_\mu\mu$, and Curie's law no longer holds.}
+\end{figure}
 
 \begin{keybox}{Curie's law}
 For a paramagnet, when $\mu B\ll k_BT$,
@@ -1053,7 +1062,7 @@ $H=NI/(2\pi r)$ increases from zero, measuring $B$ along the way. The result is 
 magnetisation curve} of Figure~\ref{fig:mm-hysteresis}: $B$ rises steeply as domain walls move, then
 levels off at \emph{saturation} as the last domains rotate into line. Now reduce $H$. The curve does not
 retrace itself. Domain walls catch on impurities and grain boundaries, and the domains stay largely
-aligned, so at $H=0$ the core keeps a field $B_r$, the \emph{retentivity} (or remanence). To destroy it
+aligned, so at $H=0$ the core keeps a field $B_R$, the \emph{retentivity} (or remanence). To destroy it
 the current must be reversed, and $B$ reaches zero only at $H=-H_c$, where $H_c$ is the
 \emph{coercivity}. Driving on to negative saturation and back again traces a closed loop, the
 \emph{hysteresis loop} (Greek \emph{hysteresis}, a lagging behind).
@@ -1063,7 +1072,7 @@ the current must be reversed, and $B$ reaches zero only at $H=-H_c$, where $H_c$
 \tikzfig{mm_hysteresis}
 \figcaption{fig:mm-hysteresis}{A hysteresis loop (from a stated model, $B\propto\tanh[(H\pm H_c)/H_0]$
 plus a small $\mu_0H$ term). From the unmagnetised state the core follows the dashed initial curve to
-saturation. Reducing $H$ to zero leaves the retentivity $B_r$; a reverse intensity $H_c$, the
+saturation. Reducing $H$ to zero leaves the retentivity $B_R$; a reverse intensity $H_c$, the
 coercivity, is needed to bring $B$ to zero. The arrows show the direction of travel, and the shaded
 area is the energy turned into heat per unit volume in each cycle.}
 \end{figure}
@@ -1126,7 +1135,7 @@ and, with a loop that is also square, for magnetic data storage.
 \figcaption{fig:mm-soft-hard}{Hysteresis loops of a soft and a hard ferromagnet, schematic and not to
 scale (real coercivities differ by a factor of $10^3$ to $10^5$). The soft material's narrow loop wastes
 little energy per cycle and suits transformer cores and electromagnets; the hard material's wide loop,
-with large $B_r$ and $H_c$, suits permanent magnets.}
+with large $B_R$ and $H_c$, suits permanent magnets.}
 \end{figure}
 
 \begin{trapbox}{retentivity alone does not make a good permanent magnet}
@@ -1137,13 +1146,21 @@ what makes a good transformer core.
 \end{trapbox}
 
 \begin{remarkbox}{Hysteresis as memory}
-A ferromagnet's two remanent states, $+B_r$ and $-B_r$, are a bit of memory. Magnetic tape, floppy
+A ferromagnet's two remanent states, $+B_R$ and $-B_R$, are a bit of memory. Magnetic tape, floppy
 discs and the hard drives that still store most of the world's data write each bit by magnetising a
 tiny region of a hard magnetic film one way or the other; the same retentivity that pins a fridge magnet
 keeps the data. Rocks do the same on a geological scale: lava cooling through its Curie temperature
 records the direction of the Earth's field at that moment, and the striped record of reversals in the
-ocean floor was the decisive evidence for sea-floor spreading.
+ocean floor (Figure~\ref{fig:mm-seafloor}) was the decisive evidence for sea-floor spreading.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mm_seafloor}
+\figcaption{fig:mm-seafloor}{Magnetic stripes on the ocean floor (schematic plan view). New crust forms at the ridge and moves
+away on both sides; as its lava cools through the Curie temperature it keeps the direction of the Earth's field at that time,
+normal or reversed. The stripes are mirror images about the ridge, because both sides carry away the same record.}
+\end{figure}
 
 \section{Summary}\label{sec:summary-magmatter}
 
@@ -1173,7 +1190,7 @@ linear: $\vM=\chi\vH$, $\B=\mu_0\mu_r\vH$, $\mu_r=1+\chi$.
 \item Force on a small sample: $F=(\chi\Vol/\mu_0)B\,dB/dz$, towards strong field if $\chi>0$.
 \item Dia: $\chi\sim-10^{-5}$, $T$-independent; para: $\chi=\mathcal{C}/T$ (Curie); ferro: domains, $T_C$, above it
 $\chi=\mathcal{C}/(T-T_C)$.
-\item Hysteresis: retentivity $B_r$, coercivity $H_c$; energy lost per cycle per unit volume = loop area
+\item Hysteresis: retentivity $B_R$, coercivity $H_c$; energy lost per cycle per unit volume = loop area
 $\oint H\,dB$. Soft (narrow loop): cores of electromagnets and transformers. Hard (wide loop, high $H_c$):
 permanent magnets.
 \end{itemize}
@@ -1283,7 +1300,7 @@ electromagnets and transformer cores need high permeability and a narrow loop (l
 {The material best suited to a permanent magnet has:}
 {high retentivity and low coercivity}{low retentivity, low coercivity and a narrow loop}
 {high permeability and a small loop area}{high retentivity and high coercivity\archans{D}{A permanent magnet
-must keep a large $B_r$ and resist demagnetisation, which needs a large $H_c$. Option (A) describes soft iron,
+must keep a large $B_R$ and resist demagnetisation, which needs a large $H_c$. Option (A) describes soft iron,
 whose remanence is destroyed by a small reverse field; (B) and (C) describe soft materials, ideal for
 transformer cores and electromagnets.}}
 
@@ -1367,7 +1384,7 @@ $M=(\mu_r-1)H=\SI{1.43e6}{A/m}$.
 \item $\chi\propto1/T$: $4.2\times10^{-4}$ at \SI{200}{K}, $1.09\times10^{-3}$ at \SI{77}{K}. When $\mu B$
 approaches $k_BT$ the magnetisation saturates at $n_\mu\mu$ and stops growing as $1/T$.
 \item $\mu=M\Vol=1.0\times10^{6}\times5.0\times10^{-6}=\SI{5.0}{A.m^2}$; $B=10^{-7}\times2\times5.0/0.008
-=\SI{1.25e-4}{T}$ (the bar is \SI{5}{cm} long and $r=\SI{20}{cm}$, so the dipole formula is good to a few percent).
+=\SI{1.25e-4}{T}$ (the bar is \SI{5}{cm} long and $r=\SI{20}{cm}$, so the dipole formula is good to a few per cent).
 \item $P=120\times5.0\times10^{-4}\times60=\SI{3.6}{W}$.
 \item $T_{\text{per}}^2\propto1/B_{\text{net}}$: $(B_H+B_c)/B_H=(4.0/3.0)^2$, so $B_c=\tfrac79B_H=0.78B_H$.
 Reversed: $B_H-B_c=\tfrac29B_H$, so $T_{\text{per}}=4.0\times\sqrt{9/2}=\SI{8.5}{s}$.

@@ -55,11 +55,11 @@ end, into the battery, which carries them round to the other end and feeds them 
 battery keeps doing this, the charges never pile up enough to cancel the field, and a \emph{steady}
 state is reached instead of an equilibrium: charge flows at a constant rate, and the field inside the
 wire stays constant in time. (What shapes the field so that it follows a bent wire is a thin layer of
-charge on the wire's surface, which arranges itself within nanoseconds of switching on. We shall not need
-its details.)
+charge on the wire's surface, which arranges itself within nanoseconds of switching on. Its details are not
+needed here.)
 
 \subsection{Current defined}
-To describe such a flow we need a measure of how much charge passes. The natural one is a rate.
+Describing such a flow requires a measure of how much charge passes. The natural one is a rate.
 
 \begin{defbox}{Electric current}
 The \emph{electric current} $I$ through a surface (usually a cross-section of a wire) is the net charge
@@ -117,7 +117,7 @@ quantity that is a vector is the current density, defined next.
 
 \subsection{Current density}
 The current $I$ describes a whole wire. Inside the wire, and in conductors that are not wires at all (a
-sheet of metal, the electrolyte of a cell, the Earth under a power line), we need to say how the flow is
+sheet of metal, the electrolyte of a cell, the Earth under a power line), the description must say how the flow is
 spread out and which way it goes at each point. That is the job of the current density.
 
 \begin{defbox}{Current density}
@@ -155,23 +155,32 @@ perpendicular to $\vJ$, so it carries $dI=J\,dA=(J_0r/R)\,2\pi r\,dr$.
 \[
 I=\int_0^R\frac{2\pi J_0}{R}\,r^2\,dr=\frac{2\pi J_0}{R}\cdot\frac{R^3}{3}=\frac{2}{3}\pi R^2J_0 .
 \]
-\stepn{3} \textbf{Check.} A uniform density $J_0$ would give $\pi R^2J_0$. Ours is smaller, which is right,
+\stepn{3} \textbf{Check.} A uniform density $J_0$ would give $\pi R^2J_0$. This value is smaller, which is right,
 because $J$ reaches $J_0$ only at the rim. The answer is $\tfrac23$ rather than $\tfrac12$ of the uniform
 value because the outer rings, where $J$ is large, have the most area. \ans{$I=\tfrac23\pi R^2J_0$}
 \end{exbox}
 
 \section{The Drift of Electrons}\label{sec:drift}
 
-The definitions say nothing yet about \emph{why} a given field produces a given current. For that we need
+The definitions say nothing yet about \emph{why} a given field produces a given current. That requires
 a picture of what the electrons in a metal are doing. The picture below, due to Paul Drude (1900), is
 classical and simple, and it is enough to derive Ohm's law.
 
 \subsection{Free electrons, collisions and the relaxation time}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_lattice}
+\figcaption{fig:cur-lattice}{The free-electron picture of a metal. Each atom has given up an outer electron and
+stays behind as a positive ion on the lattice; the freed electrons roam among the ions at high speed in random
+directions, so with no field their velocities average to zero and there is no current.}
+\end{figure}
+
 In a metal such as copper each atom gives up one or more outer electrons, which then belong to the
 crystal as a whole: these are the \emph{free} or \emph{conduction electrons}, $n$ of them per unit volume
 (the carrier density, unit \si{m^{-3}}; $n=\SI{8.5e28}{m^{-3}}$ for copper, one per atom). The positive
-ions they leave behind sit on a regular lattice. The free electrons move about at high speed in random
-directions, like the molecules of a gas (\chref{ch:kinetic}), and every so often a collision with the
+ions they leave behind sit on a regular lattice (Figure~\ref{fig:cur-lattice}). The free electrons move about at
+high speed in random directions, like the molecules of a gas (\chref{ch:kinetic}), and every so often a collision with the
 vibrating ions (or with an impurity) sends an electron off in a new, random direction.
 
 Without a field, these random motions go nowhere on average: there are as many electrons crossing any
@@ -280,8 +289,16 @@ is closed? Because the electrons do not have to travel from the switch to the la
 full of free electrons, and closing the switch sets up the field along the whole circuit almost at once
 (the change spreads along the wire at a large fraction of the speed of light). Every electron everywhere, including those already in
 the filament, starts drifting at the same moment, as water already in a full hose comes out the instant
-the tap is opened. What travels fast is the field, not the charge.
+the tap is opened. What travels fast is the field, not the charge (Figure~\ref{fig:cur-speeds}).
 \end{trapbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_speeds}
+\figcaption{fig:cur-speeds}{Three speeds in a copper wire carrying a current, on a logarithmic scale. The drift
+that carries the current is ten billion times slower than the electrons' random motion, and a trillion times
+slower than the signal, the field, which sets every electron in the circuit drifting almost at once.}
+\end{figure}
 
 \scopebox{The random speed of the electrons is not needed in any formula above, which is fortunate, because the
 classical estimate of it, $\sqrt{3k_BT/m_e}\approx\SI{1.2e5}{m/s}$ at room temperature (from
@@ -319,7 +336,7 @@ resistivity and $\sigma$ conductivity, not the charge densities of Part~A.)
 \end{defbox}
 
 \subsection{From the law at a point to a whole wire}
-In the laboratory we measure not $J$ and $E$ but a current $I$ and a potential difference $V$. To get from
+In the laboratory the measured quantities are not $J$ and $E$ but a current $I$ and a potential difference $V$. To get from
 one to the other, take the simplest conductor.
 
 \begin{derivbox}{Resistance of a uniform wire: $R=\rho\ell/A$}
@@ -390,7 +407,7 @@ is longer \emph{and} thinner. At fixed volume, $R=\rho\ell^2/(A\ell)\propto\ell^
 
 \stepn{3} \textbf{A small stretch.} With $k=1+\epsilon$, $R'/R=(1+\epsilon)^2\approx1+2\epsilon$ by the
 binomial approximation (\chref{ch:toolkit}, Section~\ref{sec:approx}), so the resistance rises by the fraction $2\epsilon$: a
-\SI{0.1}{\percent} stretch gives a \SI{0.2}{\percent} rise in $R$. \ans{$k^2R$; $\Delta R/R\approx2\epsilon$}
+\num{0.1}\% stretch gives a \num{0.2}\% rise in $R$. \ans{$k^2R$; $\Delta R/R\approx2\epsilon$}
 \end{exbox}
 
 \begin{figure}[htbp]
@@ -402,7 +419,7 @@ cross-section, and each change doubles the resistance: $R\to4R$. At fixed volume
 
 \begin{remarkbox}{Strain gauges and the resistor colour code}
 The result $\Delta R/R\approx2\epsilon$ is put to work in the \emph{strain gauge}, a zigzag of thin metal foil
-glued to a beam or a bridge girder; as the structure flexes, the foil stretches or shortens and its resistance
+glued to a beam or a bridge girder (Figure~\ref{fig:cur-strain-gauge}); as the structure flexes, the foil stretches or shortens and its resistance
 changes in proportion, which a bridge circuit (\chref{ch:circuits}) measures. Electronic scales and
 crash-test sensors work this way. (Real foils change by slightly more than $2\epsilon$, because stretching
 also alters $\rho$ a little.)
@@ -410,8 +427,17 @@ also alters $\rho$ a little.)
 Small carbon resistors are too small to print a value on, so it is coded in coloured bands. The first two
 bands are digits and the third is a power of ten, with black, brown, red, orange, yellow, green, blue, violet,
 grey, white standing for $0$ to $9$; a fourth band gives the tolerance (gold $\pm5\%$, silver $\pm10\%$). So
-yellow, violet, red, gold is $47\times10^2\,\si{\ohm}=\SI{4.7}{\kilo\ohm}\pm5\%$.
+yellow, violet, red, gold is $47\times10^2\,\si{\ohm}=\SI{4.7}{k\ohm}\pm5\%$.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cur_strain_gauge}
+\figcaption{fig:cur-strain-gauge}{A foil strain gauge. (a) A long zigzag of thin foil packed onto a small backing,
+its long runs along the direction of strain. (b) Glued to a loaded beam, it is stretched with the beam's top
+surface by a small fraction $\epsilon$, and its resistance rises by about $2\epsilon$, which a bridge circuit can
+detect even for $\epsilon$ of a few millionths.}
+\end{figure}
 
 \subsection{Where Ohm's law stops working}
 It is tempting to call $V=IR$ Ohm's law and to think it holds everywhere. It does not. For any device,
@@ -495,8 +521,8 @@ capacitor left on the shelf (a Challenge Problem at the end of this chapter esti
 \end{itemize}
 
 \subsection{How resistivity changes with temperature}
-A resistor in a heater, a lamp, or a motor winding gets hot, so we need to know how $\rho$ changes. The
-drift model, $\rho=m_e/(ne^2\tau)$, tells us where to look: at $n$ and at $\tau$.
+A resistor in a heater, a lamp, or a motor winding gets hot, so it matters how $\rho$ changes. The
+drift model, $\rho=m_e/(ne^2\tau)$, shows where to look: at $n$ and at $\tau$.
 
 \begin{itemize}
 \item \textbf{In a metal} $n$ is fixed (one or two electrons per atom, whatever the temperature), but the ions
@@ -576,7 +602,7 @@ which each electron collides on its own, cannot explain it.
 \section{Electromotive Force and Internal Resistance}\label{sec:emf}
 
 \subsection{Why a battery is needed}
-We have taken for granted that ``the battery maintains a potential difference''. It is worth asking why
+So far it has been taken for granted that ``the battery maintains a potential difference''. It is worth asking why
 something other than an electric field is needed at all. Follow a charge once round a closed circuit. The
 electrostatic field is conservative (\chref{ch:potential}): the work it does on a charge carried round any
 closed loop is zero, $\oint\vE\cdot d\vl=0$, because the charge comes back to the potential it started at. But
@@ -616,7 +642,7 @@ bigger cell holds more charge, not a higher emf.
 
 \subsection{Internal resistance and terminal voltage}
 A real cell is not a perfect escalator. The current inside it has to pass through the electrolyte and the
-electrodes, which have resistance of their own: the \emph{internal resistance} $r$. We model a real cell as an
+electrodes, which have resistance of their own: the \emph{internal resistance} $r$. A real cell is modelled as an
 ideal emf $\emf$ in series with $r$ (Figure~\ref{fig:cur-cell-circuit}).
 
 \begin{figure}[htbp]
@@ -711,12 +737,12 @@ voltmeter (which draws almost no current) cannot light a lamp.
 
 The model of a cell as a fixed $\emf$ and a fixed $r$ is itself an approximation: $r$ depends on the temperature
 and the state of charge, and at large currents the chemistry cannot keep up, so the line of
-Figure~\ref{fig:cur-terminal-VI} curves. For the circuits of \chref{ch:circuits} it is all we need.
+Figure~\ref{fig:cur-terminal-VI} curves. For the circuits of \chref{ch:circuits} it is all that is needed.
 
 \section{Electrical Energy and Power}\label{sec:power}
 
-A current delivers energy: it lights lamps, turns motors and heats kettles. To design or choose any of these we
-need the rate at which energy is delivered, and the place where it goes.
+A current delivers energy: it lights lamps, turns motors and heats kettles. Designing or choosing any of these requires
+the rate at which energy is delivered, and the place where it goes.
 
 \begin{derivbox}{Power delivered to a circuit element: $P=VI$}
 Let a steady current $I$ pass through any device (a resistor, a motor, a cell being charged) between whose
@@ -772,12 +798,12 @@ A heater is rated \SI{1000}{W} at \SI{230}{V}. (a) Find its resistance and the c
 evening the supply sags to \SI{200}{V}. Find the power, assuming the resistance stays the same. (c) How much energy
 does it use in \SI{3.0}{h} at its rated power, in kilowatt-hours and in joules?
 
-\stepn{1} \textbf{Resistance from the rating.} The rating tells us $P$ and $V$, so use $P=V^2/R$:
+\stepn{1} \textbf{Resistance from the rating.} The rating gives $P$ and $V$, so use $P=V^2/R$:
 $R=230^2/1000=\SI{52.9}{\ohm}$; $I=P/V=1000/230=\SI{4.35}{A}$.
 
 \stepn{2} \textbf{Lower voltage.} What is fixed is the resistance, not the power, so again use $P=V^2/R$:
-$P=200^2/52.9=\SI{756}{W}$. A \SI{13}{\percent} fall in voltage costs \SI{24}{\percent} of the power, because $P\propto V^2$. (In
-fact the element runs a little cooler, so its $R$ falls slightly and the power is a few percent above this.)
+$P=200^2/52.9=\SI{756}{W}$. A \num{13}\% fall in voltage costs \num{24}\% of the power, because $P\propto V^2$. (In
+fact the element runs a little cooler, so its $R$ falls slightly and the power is a few per cent above this.)
 
 \stepn{3} \textbf{Energy.} $W=Pt=\SI{1.0}{kW}\times\SI{3.0}{h}=\SI{3.0}{kW.h}$, the ``three units'' of an electricity
 bill. Since $\SI{1}{kW.h}=1000\times3600=\SI{3.6e6}{J}$, this is \SI{1.08e7}{J}.
@@ -823,7 +849,7 @@ lines when the power is sent at \SI{11}{kV} and at \SI{220}{kV}.
 $I=\SI{45.5}{A}$.
 
 \stepn{2} \textbf{Line loss.} $P_{\text{loss}}=I^2R_{\text{line}}$: at \SI{11}{kV}, $909^2\times5.0=\SI{4.1}{MW}$, two
-fifths of what is being sent, which is ruinous; at \SI{220}{kV}, $45.5^2\times5.0=\SI{10}{kW}$, a tenth of a percent.
+fifths of what is being sent, which is ruinous; at \SI{220}{kV}, $45.5^2\times5.0=\SI{10}{kW}$, a tenth of a per cent.
 
 \stepn{3} \textbf{The ratio.} Twenty times the voltage, one-twentieth the current, $1/400$ of the loss. (A careful
 calculation would raise the current at \SI{11}{kV} further, since the station must also supply the loss; the
@@ -1044,7 +1070,7 @@ $dr$ and area $4\pi r^2$, so $dR=\rho\,dr/(4\pi r^2)$, and these are in series (
 $R=\dfrac{\rho}{4\pi}\displaystyle\int_a^b\frac{dr}{r^2}=\dfrac{\rho}{4\pi}\Bigl(\dfrac1a-\dfrac1b\Bigr)=\dfrac{\rho(b-a)}{4\pi ab}$.
 (b) $RC=\dfrac{\rho(b-a)}{4\pi ab}\cdot\dfrac{4\pi\varepsilon_0\varepsilon_rab}{b-a}=\varepsilon_0\varepsilon_r\rho$. The geometry
 cancels: the same field pattern governs both the charge stored and the current leaked. For the numbers,
-$RC=8.85\times10^{-12}\times5\times10^{12}=\SI{44}{s}$. In \chref{ch:circuits} we shall see that $RC$ is the time in which a
+$RC=8.85\times10^{-12}\times5\times10^{12}=\SI{44}{s}$. \chref{ch:circuits} will show that $RC$ is the time in which a
 capacitor discharges through a resistance: this capacitor leaks its charge away in under a minute, whatever its size. (The
 result $RC=\varepsilon_0\varepsilon_r\rho$ holds for any shape of electrodes, as a parallel-plate check confirms:
 $R=\rho d/A$, $C=\varepsilon_0\varepsilon_rA/d$.)}

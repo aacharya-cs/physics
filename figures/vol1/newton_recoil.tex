@@ -1,0 +1,33 @@
+% newton_recoil: recoil of a gun from momentum conservation (Ch 7, fig:recoil)
+% Before: gun and bullet at rest, total momentum zero.  After: m_b v_b + m_g v_g = 0.
+% Momenta (teal) equal and opposite, 1.5 cm each.  Velocities (forest) in the ratio
+% of the masses: the bullet's 2.6 cm, the gun's 0.45 cm (drawn, not to the real ratio
+% of several hundred, which could not be printed).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % the gun: a simple barrel and stock
+  \def\gun{%
+    \draw[body] (0,0) -- (2.2,0) -- (2.2,0.22) -- (0.9,0.22) -- (0.55,0.5) -- (0,0.5) -- cycle;
+    \draw[cSteel,thin line] (0.95,0) -- (0.95,-0.22) -- (1.15,-0.22) -- (1.15,0);}
+  % ------------------------------------------------ before
+  \begin{scope}
+    \gun
+    \fill[cAcc!60,draw=cInk,thin line] (2.0,0.06) rectangle (2.18,0.16);
+    \node[anchor=south,font=\footnotesize,cSteel] at (1.1,0.6) {before: all at rest};
+    \node[anchor=north,cTeal] at (1.1,-0.35) {$\vc{P}=\vc0$};
+  \end{scope}
+  % ------------------------------------------------ after
+  \begin{scope}[xshift=5.4cm]
+    \begin{scope}[xshift=-0.35cm]
+      \gun
+      \draw[velocity] (-0.1,0.25) -- ++(-0.45,0) node[anchor=east] {$\vv_g$};
+      \draw[momentum] (0,-0.4) -- ++(-1.5,0) node[anchor=east] {$m_g\vv_g$};
+      \node[anchor=south,font=\footnotesize,cSteel] at (1.1,0.6) {gun: large mass, slow};
+    \end{scope}
+    \fill[cAcc!60,draw=cInk,thin line] (3.6,0.06) rectangle (3.78,0.16);
+    \draw[velocity] (3.9,0.11) -- ++(2.6,0) node[anchor=west] {$\vv_b$};
+    \draw[momentum] (3.7,-0.4) -- ++(1.5,0) node[anchor=west] {$m_b\vv_b$};
+    \node[anchor=south,font=\footnotesize,cSteel] at (4.9,0.3) {bullet: small mass, fast};
+    \node[anchor=north,cTeal] at (2.5,-0.75) {$m_b\vv_b+m_g\vv_g=\vc0$};
+  \end{scope}
+  \draw[guide] (2.55,-1.1) -- (2.55,1.0);
+\end{tikzpicture}

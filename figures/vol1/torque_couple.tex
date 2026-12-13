@@ -1,0 +1,35 @@
+% torque_couple: a couple has the same torque about every point (Ch 14, fig:couple).
+% Left: a steering wheel turned with both hands, two equal and opposite tangential forces F
+% a diameter d apart.  Right: a bar with F up at A and F down at B, lines of action d apart.
+% About a point O a distance x beyond A (on the bar's line):  F at A has arm x (anticlockwise),
+% F at B has arm x + d (clockwise), so the net torque is F(x + d) - F x = F d clockwise,
+% whatever x is.  Net force zero, so the CM does not accelerate.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---------------- steering wheel ----------------
+  \def\R{1.15}
+  \draw[body,even odd rule] (0,0) circle[radius=\R+0.07] (0,0) circle[radius=\R-0.07];
+  \draw[cSteel,thin line] (-\R+0.07,0) -- (\R-0.07,0) (0,0) -- (0,-\R+0.07);
+  \fill[cMoon] (0,0) circle[radius=0.22]; \draw[cSteel,thin line] (0,0) circle[radius=0.22];
+  \draw[force] (-\R,0) -- ++(0,1.0) node[anchor=south,inner sep=1pt] {$F$};
+  \draw[force] (\R,0) -- ++(0,-1.0) node[anchor=north,inner sep=1pt] {$F$};
+  \draw[rotation] (110:\R+0.35) arc[start angle=110,end angle=70,radius=\R+0.35];
+  \node[anchor=north,align=center] at (0,-\R-1.0) {two hands on a wheel:\\ a couple};
+  % ---------------- bar and arbitrary point ----------------
+  \begin{scope}[xshift=4.2cm]
+    \draw[body] (0,-0.1) rectangle (3.4,0.1);
+    \coordinate (A) at (0.5,0); \coordinate (B) at (2.9,0);
+    \draw[force] (A) -- ++(0,1.1) node[anchor=south,inner sep=1pt] {$F$};
+    \draw[force] (B) -- ++(0,-1.1) node[anchor=north,inner sep=1pt] {$F$};
+    \node[anchor=north west,inner sep=2pt] at (A) {$A$};
+    \node[anchor=south west,inner sep=1pt] at (B) {$B$};
+    \coordinate (O) at (-1.4,0);
+    \draw[guide] (O) -- (0,0);
+    \node[dot,cInk] at (O) {}; \node[anchor=south,inner sep=3pt] at (O) {$O$};
+    \draw[dim] (-1.4,-1.75) -- (0.5,-1.75) node[midway,anchor=north,cSteel] {$x$};
+    \draw[dim] (0.5,-1.75) -- (2.9,-1.75) node[midway,anchor=north,cSteel] {$d$};
+    \draw[dimtick] (-1.4,-0.15) -- (-1.4,-1.85);
+    \draw[dimtick] (0.5,-0.15) -- (0.5,-1.85);
+    \draw[dimtick] (2.9,-1.5) -- (2.9,-1.85);
+    \node[anchor=north,align=center] at (0.75,-2.2) {about any $O$:\ $F(x+d)-Fx=Fd$};
+  \end{scope}
+\end{tikzpicture}

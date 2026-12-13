@@ -1,0 +1,36 @@
+% refl_periscope: a periscope (Vol V Ch 1, fig:refl-periscope)
+% Two parallel plane mirrors at 45 deg in a tube.  Light from the distant object travels
+% horizontally (-x), meets the upper mirror at 45 deg incidence and is turned through 90 deg
+% downwards; the lower mirror, parallel to the first, turns it through 90 deg again, so it
+% leaves horizontally (-x) into the eye, displaced down by the tube's length.  Normals grey.
+% Two rays of a narrow pencil, 0.3 cm apart, show that the image is upright: each mirror
+% reverses one direction, and two reversals restore it.
+\begin{tikzpicture}
+  % tube
+  \fill[cSlope] (0,0) rectangle (1.2,4.2);
+  \fill[cSlope] (1.2,3.0) rectangle (2.2,4.2);
+  \fill[cSlope] (-1.0,0) rectangle (0,1.2);
+  \draw[outline] (2.2,4.2) -- (0,4.2) -- (0,1.2) -- (-1.0,1.2);
+  \draw[outline] (2.2,3.0) -- (1.2,3.0) -- (1.2,0) -- (-1.0,0);
+  % mirrors (45 deg): upper from (0,3.0) to (1.2,4.2), lower from (0,0) to (1.2,1.2)
+  \fill[mirror back] (0,3.0) -- (1.2,4.2) -- (1.08,4.2) -- (0,3.12) -- cycle;
+  \draw[mirror] (0,3.0) -- (1.2,4.2);
+  \fill[mirror back] (0,0) -- (1.2,1.2) -- (1.2,1.08) -- (0.12,0) -- cycle;
+  \draw[mirror] (0,0) -- (1.2,1.2);
+  % rays: horizontal in at heights 3.45 and 3.75, down, then out at 0.45 and 0.75
+  \foreach \y/\x in {3.45/0.45, 3.75/0.75}{
+    \draw[ray=0.6] (3.4,\y) -- (\x,\y);
+    \draw[ray] (\x,\y) -- (\x,\x);
+    \draw[ray=0.7] (\x,\x) -- (-1.6,\x);
+  }
+  % normals (grey)
+  \draw[guide] (0.6,3.6) -- ++(0.55,-0.55);
+  \draw[guide] (0.6,0.6) -- ++(-0.5,0.5);
+  % object and eye
+  \draw[object] (3.9,3.3) -- (3.9,3.95);
+  \node[anchor=west,font=\footnotesize] at (4.0,3.6) {object};
+  \draw[thin line] (-1.85,0.6) ellipse[x radius=0.22,y radius=0.14];
+  \fill[cInk] (-1.75,0.6) circle[radius=0.06];
+  \node[anchor=north,font=\footnotesize] at (-1.85,0.4) {eye};
+  \node[anchor=west,font=\footnotesize,align=left] at (1.45,1.6) {mirrors at $45^\circ$:\\each turns the light\\through $90^\circ$};
+\end{tikzpicture}

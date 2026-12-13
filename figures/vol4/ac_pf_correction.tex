@@ -1,0 +1,19 @@
+% ac_pf_correction: power-factor correction with a parallel capacitor (Vol IV Ch 12, fig:ac-pf-correction)
+% Numbers of Example ex:ac-pf-correction.  Supply voltage V_rms = 230 V along the reference axis.
+% Motor current 10 A lagging by phi = acos(0.60) = 53.13 deg: in-phase part 6.0 A, wattless
+% part 8.0 A (a quarter turn behind V).  Capacitor current 8.0 A, a quarter turn AHEAD of V,
+% drawn from the tip of the motor phasor.  Sum: 6.0 A along V, power factor 1.
+% Scale: 0.25 cm per ampere (motor phasor 2.5 cm, tip at (1.5,-2.0)).
+\begin{tikzpicture}
+  \draw[->,thin line] (-0.4,0) -- (4.6,0);
+  \draw[vector,cPlum] (0,0) -- (4.0,0) node[anchor=south east,inner sep=2pt] {$V_{\text{rms}}=\SI{230}{V}$};
+  \draw[vector,cPrim] (0,0) -- (1.5,-2.0);
+  \node[cPrim,anchor=east,align=right] at (0.65,-1.15) {motor\\\SI{10}{A}};
+  \draw[vector,cPrim!55] (1.5,-2.0) -- (1.5,-0.04);
+  \node[cPrim!70!cInk,anchor=west,align=left] at (1.58,-1.15) {capacitor \SI{8.0}{A},\\a quarter turn\\ahead of $V$};
+  \draw[vector,cPrim] (0,0) -- (1.5,0);
+  \draw[angle arc] (0.8,0) arc[start angle=0,end angle=-53.13,radius=0.8];
+  \node at (-26.6:1.05) {$\phi$};
+  \node[cPrim,anchor=south,align=center,font=\footnotesize] at (0.75,0.32) {supply current \SI{6.0}{A}\\after correction};
+  \draw[leader,cPrim] (0.75,0.33) -- (0.75,0.06);
+\end{tikzpicture}

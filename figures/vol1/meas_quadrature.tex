@@ -1,0 +1,19 @@
+% meas_quadrature: worst-case versus quadrature combination of two 3% errors (Ch 1, fig:meas-quadrature)
+% Scale 1% = 0.75 cm.  (a) end to end: 3% + 3% = 6% (4.5 cm).
+% (b) at right angles: sqrt(3^2+3^2) = 4.24% (3.18 cm).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\u{0.75}
+  % (a) worst case
+  \draw[vector,cAcc] (0,0) -- (3*\u,0) node[midway,anchor=south] {$3\%$};
+  \draw[vector,cTeal] (3*\u,0) -- (6*\u,0) node[midway,anchor=south] {$3\%$};
+  \draw[dim] (0,-0.35) -- (6*\u,-0.35) node[midway,anchor=north,cSteel] {$6\%$};
+  \node[anchor=north,align=center] at (3*\u,-1.05) {(a) worst case: the errors\\ conspire, and add};
+  % (b) quadrature
+  \begin{scope}[shift={(6.9,-0.35)}]
+    \draw[vector,cAcc] (0,0) -- (3*\u,0) node[midway,anchor=north] {$3\%$};
+    \draw[vector,cTeal] (3*\u,0) -- (3*\u,3*\u) node[midway,anchor=west] {$3\%$};
+    \draw[right angle] (3*\u-0.2,0) |- (3*\u,0.2);
+    \draw[vector,cPrim] (0,0) -- (3*\u,3*\u) node[midway,anchor=south east,inner sep=1pt] {$\sqrt{3^2+3^2}=4.2\%$};
+    \node[anchor=north,align=center] at (1.6,-0.7) {(b) independent: the errors\\ combine in quadrature};
+  \end{scope}
+\end{tikzpicture}

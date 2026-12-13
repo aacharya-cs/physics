@@ -72,7 +72,8 @@ at points along its own line.}
 \subsection{Coulomb and Biot--Savart compared}
 
 Set beside Coulomb's law for a charge element, $d\vE=\dfrac{1}{4\pi\varepsilon_0}\dfrac{dq}{r^2}\uhat r$
-(\chref{ch:charge}), the Biot--Savart law shows a close family resemblance and two sharp differences.
+(\chref{ch:charge}), the Biot--Savart law shows a close family resemblance and two sharp differences
+(Figure~\ref{fig:ms-compare}).
 \begin{itemize}
 \item \emph{Alike.} Both fall off as $1/r^2$, both obey superposition, and both have a constant written
       with a $4\pi$ ($1/(4\pi\varepsilon_0)$ and $\mu_0/(4\pi)$), so that the $4\pi$ disappears from the laws for
@@ -86,6 +87,15 @@ The numbers are also instructive: $\mu_0/(4\pi)=10^{-7}$ in SI units, while $1/(
 Their ratio is $1/(\mu_0\varepsilon_0)=\SI{9.0e16}{m^2/s^2}=c^2$, the square of the speed of light. That
 the speed of light can be found from a capacitor and a coil was one of the great clues of the nineteenth
 century; \chref{ch:emwaves} explains it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_compare}
+\figcaption{fig:ms-compare}{The field of a source element at points the same distance away. (a) A charge element gives
+$d\vE$ pointing straight away from it, the same size in every direction. (b) A current element gives $d\B$ perpendicular to
+the page here, into it on one side of the element's line and out of it on the other, largest broadside (symbol size) and zero
+on the line itself: the field circles the element instead of pointing away from it.}
+\end{figure}
 
 \begin{remarkbox}{A single moving charge}
 For a charge $q$ moving slowly with velocity $\vv$, the product $I\,d\vl$ is replaced by $q\vv$ (a current
@@ -439,7 +449,7 @@ is flat around the midpoint.}
 
 \textbf{Where the model stops working.} The axial formula is exact on the axis only. Off the axis the field of
 a loop needs elliptic integrals (it was computed that way for Figure~\ref{fig:ms-sollines}), and examinations do
-not ask for it. The dipole forms are the first terms of an expansion in $R/r$ and are good to a few percent
+not ask for it. The dipole forms are the first terms of an expansion in $R/r$ and are good to a few per cent
 only beyond a few loop radii.
 
 \section{Amp\`ere's Circuital Law}\label{sec:ampere}
@@ -754,7 +764,7 @@ the mean radius and at the inner and outer edges of the core.
 
 \emph{Reasoning.} $B=\mu_0NI/(2\pi r)=(2\times10^{-7})(500)(1.0)/r$. At $r=\SI{10}{cm}$: \SI{1.0e-3}{\tesla}. At \SI{8.0}{cm}:
 \SI{1.25e-3}{\tesla}; at \SI{12}{cm}: \SI{0.83e-3}{\tesla}. The field is not uniform across a fat core: it varies by
-fifty percent from inner to outer edge here. Outside the core it is zero.
+fifty per cent from inner to outer edge here. Outside the core it is zero.
 \end{exbox}
 
 \section{The Force Between Parallel Currents}\label{sec:parallel-wires}
@@ -796,8 +806,18 @@ attractive for currents in the same direction and repulsive for opposite current
 For charges, like repels like; for currents, like attracts like. The two rules are easily swapped under pressure.
 It helps to remember a picture rather than a slogan: the field lines between two like currents point in opposite
 directions and partly cancel, leaving a weaker field between the wires than outside them, and wires are pushed from
-strong field towards weak, so they move together.
+strong field towards weak, so they move together. Figure~\ref{fig:ms-twowires}(a) shows that weaker field between two like
+currents.
 \end{trapbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ms_twowires}
+\figcaption{fig:ms-twowires}{The field along the line through two long parallel wires carrying \SI{10}{A} and \SI{30}{A},
+\SI{10}{cm} apart (computed from $\mu_0I/(2\pi r)$ for each). (a) Like currents: between the wires the two fields are opposite
+and partly cancel, vanishing \SI{2.5}{cm} from the smaller current; outside they add. (b) Opposite currents: the fields add
+between the wires and cancel outside, \SI{5}{cm} beyond the smaller current.}
+\end{figure}
 
 \begin{remarkbox}{The ampere, before and after 2019}\label{rem:ms-ampere-def}
 From 1948 to 2019 the parallel-wire force \emph{defined} the ampere: one ampere was the steady current that, in two
@@ -987,7 +1007,7 @@ $\mu_0/(4\pi)=10^{-7}$ in SI units) and $g=\SI{9.8}{m/s^2}$.
       in their plane.
 \item\label{pp:ms-seg} A straight wire \SI{30}{cm} long carries \SI{4.0}{A}. Find the field \SI{20}{cm} from its midpoint, on the
       perpendicular bisector, and compare it with the infinite-wire value.
-\item\label{pp:ms-circsq} A length $L$ of wire carrying current $I$ is bent first into a circle and then into an equilateral triangle. Find the
+\item\label{pp:ms-circsq} A length $\ell$ of wire carrying current $I$ is bent first into a circle and then into an equilateral triangle. Find the
       ratio of the fields at their centres.
 \item\label{pp:ms-axis} A flat coil of 50 turns and radius \SI{5.0}{cm} carries \SI{2.0}{A}. Find the field at its centre and on
       its axis \SI{12}{cm} from the centre.
@@ -1025,8 +1045,8 @@ $\mu_0/(4\pi)=10^{-7}$ in SI units) and $g=\SI{9.8}{m/s^2}$.
       \SI{1.0e-5}{\tesla}, into the page.
 \item $\sin\theta=0.15/\sqrt{0.15^2+0.20^2}=0.60$, so $B=10^{-7}(4.0)(1.20)/0.20=\SI{2.4e-6}{\tesla}$; the infinite wire would
       give \SI{4.0e-6}{\tesla}, so the finite wire gives $60\%$ of it.
-\item Circle: $R=L/(2\pi)$, $B=\pi\mu_0I/L$. Triangle: side $a=L/3$, each side at $d=a/(2\sqrt3)$ with ends at $60^\circ$, so
-      $B=3\mu_0I(2\sin60^\circ)/(4\pi d)=9\mu_0I/(2\pi a)=27\mu_0I/(2\pi L)$. Ratio circle\,:\,triangle $=2\pi^2/27=0.73$.
+\item Circle: $R=\ell/(2\pi)$, $B=\pi\mu_0I/\ell$. Triangle: side $a=\ell/3$, each side at $d=a/(2\sqrt3)$ with ends at $60^\circ$, so
+      $B=3\mu_0I(2\sin60^\circ)/(4\pi d)=9\mu_0I/(2\pi a)=27\mu_0I/(2\pi\ell)$. Ratio circle\,:\,triangle $=2\pi^2/27=0.73$.
 \item Centre: $\mu_0NI/(2R)=\SI{1.26e-3}{\tesla}$. At $z=\SI{12}{cm}$, $R^2+z^2=\SI{0.0169}{m^2}$ and
       $B=\mu_0NIR^2/[2(R^2+z^2)^{3/2}]=(4\pi\times10^{-7})(100)(0.0025)/[2(0.0169)^{3/2}]$, which is \SI{7.2e-5}{\tesla}.
 \item The leads are radial and contribute nothing; the arc gives $\mu_0I\phi/(4\pi R)=10^{-7}(3.0)(2\pi/3)/0.060

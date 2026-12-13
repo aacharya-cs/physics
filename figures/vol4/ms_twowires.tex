@@ -1,0 +1,33 @@
+% ms_twowires: the field along the line through two long parallel wires
+% (Vol IV Ch 9, fig:ms-twowires).  Wires perpendicular to the page at x = 0 (10 A) and x = 10 cm (30 A).
+% A wire at x0 carrying current out of the page gives, on the x axis, B_y = mu0 I/(2 pi (x - x0))
+% (up the page to the right of the wire, down to the left).  Plotted: B_y in units of mu0/(2 pi)
+% x (1 A/cm), that is, I/(x - x0) with x in cm.
+% (a) Both currents out of the page: B_y = 10/x + 30/(x - 10).  Between the wires the two fields are
+%     opposite and partly cancel: zero at 10(x - 10) + 30x = 0, x = 2.5 cm.  Outside they add.
+% (b) 30 A into the page: B_y = 10/x - 30/(x - 10).  Between the wires they add; zero outside, on the
+%     side of the smaller current: 10(x - 10) = 30x, x = -5 cm.
+% Plotted range |B_y| < 12 (clipped near the wires, where B grows without limit).  B teal (book legend).
+\begin{tikzpicture}[x=0.18cm,y=0.12cm]
+\newcommand{\wirepanel}[4]{% #1 shift, #2 sign of the 30 A current, #3 zero point, #4 caption
+\begin{scope}[shift={#1}]
+  \draw[->,thin line] (-12,0) -- (22.5,0) node[anchor=west,inner sep=2pt] {$x$};
+  \begin{scope}
+    \clip (-12,-12) rectangle (22,12);
+    \draw[cTeal,curve] plot[domain=-12:-0.25,samples=80] (\x,{10/\x+#2*30/(\x-10)});
+    \draw[cTeal,curve] plot[domain=0.25:9.75,samples=160] (\x,{10/\x+#2*30/(\x-10)});
+    \draw[cTeal,curve] plot[domain=10.25:22,samples=80] (\x,{10/\x+#2*30/(\x-10)});
+  \end{scope}
+  \node[dot,cInk] at (#3,0) {};
+  \node[anchor=north,inner sep=6pt] at (0,0) {\footnotesize\SI{10}{A}};
+  \node[anchor=north,inner sep=6pt] at (10,0) {\footnotesize\SI{30}{A}};
+  \node[anchor=north,align=center] at (5,-13.5) {#4};
+\end{scope}}
+\wirepanel{(0,0)}{1}{2.5}{(a) currents in the same direction}
+\coordinate (w0) at (0,0); \pic[x=1cm,y=1cm] at (w0) {out of page}; \coordinate (w10) at (10,0); \pic[x=1cm,y=1cm] at (w10) {out of page};
+\node[anchor=south west,inner sep=3pt] at (2.5,0) {$B=0$};
+\node[cTeal,anchor=west] at (12,-9) {$B_y$ (up the page)};
+\wirepanel{(40,0)}{-1}{-5}{(b) opposite currents}
+\coordinate (w40) at (40,0); \pic[x=1cm,y=1cm] at (w40) {out of page}; \coordinate (w50) at (50,0); \pic[x=1cm,y=1cm] at (w50) {into page};
+\node[anchor=south,inner sep=4pt] at (35,0) {$B=0$};
+\end{tikzpicture}

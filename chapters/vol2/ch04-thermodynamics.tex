@@ -17,9 +17,9 @@ depends only on two temperatures. From it comes \textbf{entropy}, the quantity t
 the past.
 
 The method throughout is the one used for the gas laws: describe a system by a few measurable state
-variables (pressure, volume, temperature), and follow how they change. We use the ideal gas as the
+variables (pressure, volume, temperature), and follow how they change. The ideal gas serves as the
 working example because its equation of state $PV=nRT$ (\chref{ch:thermal}, Section~\ref{sec:gaslaw}) makes every integral
-doable; where a result holds only for the ideal gas, we say so. \chref{ch:kinetic} then opens the box
+doable; where a result holds only for the ideal gas, the text says so. \chref{ch:kinetic} then opens the box
 and explains the same results from molecules in motion.
 
 \begin{motivbox}{Why thermodynamics matters}
@@ -31,7 +31,7 @@ needs, how a refrigerator moves heat ``uphill'' at a cost, and why no machine ca
 the energy put in. Every power station, engine and air conditioner is a first-law balance sheet.
 \item \textbf{The second law sets a ceiling no cleverness can beat.} Carnot's result, that even a perfect
 engine must reject a fixed fraction of its heat, set only by the two temperatures, is why car engines
-manage 25 to 40 per cent and the best power stations about 60 per cent; it is also why heat flows from
+manage 25 to $40\%$ and the best power stations about $60\%$; it is also why heat flows from
 hot to cold and never back on its own, and why a perpetual-motion machine is impossible.
 \item \textbf{Entropy gives time a direction.} The same law says that the entropy of an isolated system
 never decreases, which is why heat spreads out, why gases mix but never spontaneously un-mix, and why
@@ -42,8 +42,8 @@ the future looks different from the past.
 % ================================================================
 \section{Systems, Equilibrium and the Zeroth Law}\label{sec:thermo-zeroth}
 
-Before stating any law we need words for what the law is about. Thermodynamics always divides the world
-in two: the part we study and everything else. The laws then speak about what crosses the boundary
+Before any law is stated, words are needed for what the law is about. Thermodynamics always divides the world
+in two: the part under study and everything else. The laws then speak about what crosses the boundary
 between them.
 
 \begin{defbox}{System, surroundings, equilibrium}
@@ -103,7 +103,7 @@ avoids it.
 
 \subsection{Work done by an expanding gas}
 
-Of the two transfer modes, work is the one we can compute from mechanics alone. Doing so now gives the
+Of the two transfer modes, work is the one that can be computed from mechanics alone. Doing so now gives the
 tool used in every process of this chapter, and it shows directly why work depends on the path.
 
 \begin{derivbox}{Work done by a gas on a moving piston}\label{der:thermo-pdv}
@@ -136,7 +136,7 @@ $dW=P\,dV$ holds for any container whose walls move.}
 
 \begin{trapbox}{whose pressure goes into $\int P\,dV$}
 The derivation used the pressure of the gas, and that is legitimate only if the gas has a single, uniform
-pressure throughout, that is, if the piston moves slowly (we shall call such a change quasi-static in
+pressure throughout, that is, if the piston moves slowly (such a change is called quasi-static in
 Section~\ref{sec:quasistatic}). In a sudden expansion the gas near the piston is thinner than the gas far
 from it, and there is no single $P$ to use. What is always true is that the work done by the gas equals
 the work done \emph{against} the external pressure on the piston, $W=\int P_{\text{ext}}\,dV$. A gas
@@ -175,7 +175,7 @@ two paths must also differ, by exactly \SI{100}{J}.
 
 \subsection{The sign convention}
 
-Heat and work can each flow either way, so we must fix signs once and keep them. This book follows the
+Heat and work can each flow either way, so signs must be fixed once and kept. This book follows the
 convention of the NCERT textbooks and of most physics courses.
 
 \begin{keybox}{Sign convention used throughout this book}\label{key:thermo-signs}
@@ -192,7 +192,7 @@ identical, only the letter's meaning differs. Check the convention before borrow
 % ================================================================
 \section{The First Law and the Specific Heats of a Gas}\label{sec:firstlaw}
 
-We now have the three energies, internal energy $U$, heat $Q$ and work $W$, and a sign for each. The
+The three energies are now in place, internal energy $U$, heat $Q$ and work $W$, and a sign for each. The
 first law states how they balance. Energy is never created or destroyed, only moved between the store
 ($U$) and the two doors through which it enters or leaves (heat and work). Everything in the rest of the
 chapter is this one equation applied to different situations.
@@ -211,7 +211,7 @@ state variable $U$, while $\delta Q$ and $P\,dV$ are small \emph{amounts} transf
 symbol is a reminder that there is no ``$Q$ of the state'' whose change $\delta Q$ is.
 \end{keybox}
 
-We write $Q$ and $W$, not $\Delta Q$ and $\Delta W$, for the same reason: a $\Delta$ means ``final value
+The book writes $Q$ and $W$, not $\Delta Q$ and $\Delta W$, for the same reason: a $\Delta$ means ``final value
 minus initial value'' of something the system has, and the system has no value of heat or work.
 
 \inwords{Feed a gas some heat. It can bank the energy (raise $U$, which for a gas means getting hotter) or
@@ -242,12 +242,21 @@ $W=P\,\Delta V=(\num{1.013e5})(1671-1)\times10^{-6}=\SI{169}{J}$.
 
 \stepn{3} \textbf{Internal energy.} $\Delta U=Q-W=2256-169=\SI{2087}{J}$.
 
-\stepn{4} \textbf{Read the result.} About 93 per cent of the latent heat goes into pulling the molecules
+\stepn{4} \textbf{Read the result.} About $93\%$ of the latent heat goes into pulling the molecules
 apart against their mutual attraction (a rise in intermolecular potential energy at constant temperature);
-only 7 per cent pays for pushing the atmosphere out of the way. Water vapour is not an ideal gas here: its
+only $7\%$ pays for pushing the atmosphere out of the way. Water vapour is not an ideal gas here: its
 $U$ changed at constant $T$, which the next caution says an ideal gas cannot do.
 \ans{$W\approx\SI{169}{J}$, $\Delta U\approx\SI{2087}{J}$}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{thermo_freeexp}
+\figcaption{fig:thermo-freeexp}{Free expansion. A gas fills one half of an insulated rigid box; the partition is
+removed and the gas rushes into the vacuum. No heat crosses the insulated walls, and the gas pushes on nothing
+as it expands, so both $Q$ and $W$ are zero and the first law leaves $\Delta U=0$. The process passes through no
+equilibrium states, so it cannot be drawn as a curve on a $P$--$V$ diagram, and it never runs backwards.}
+\end{figure}
 
 \begin{trapbox}{for an ideal gas, $U$ depends on $T$ alone}
 In an ideal gas the molecules exert no forces on one another except in collisions, so there is no
@@ -257,7 +266,8 @@ Joule found that a real gas expanding freely into a vacuum changes its temperatu
 ideal gas is the limit in which the change is exactly zero. Two consequences are used constantly:
 \begin{itemize}
 \item an isothermal process ($T$ constant) has $\Delta U=0$, whatever happens to $P$ and $V$;
-\item a free expansion into a vacuum ($Q=0$, $W=0$) has $\Delta U=0$, so $T$ is unchanged.
+\item a free expansion into a vacuum ($Q=0$, $W=0$; Figure~\ref{fig:thermo-freeexp}) has $\Delta U=0$, so
+      $T$ is unchanged.
 \end{itemize}
 For real gases, liquids and solids, $U$ depends on volume too, as the boiling water above shows.
 \end{trapbox}
@@ -297,8 +307,8 @@ Take $n$ moles of ideal gas through the same small temperature rise $dT$, twice.
 $\delta Q=dU$. By the definition of $C_v$,
 \[ dU=nC_v\,dT . \]
 Because $U$ of an ideal gas depends only on $T$, \emph{this expression for $dU$ holds in every process},
-not only at constant volume: any two states at the same pair of temperatures have the same $\Delta U$. We
-use this at once.
+not only at constant volume: any two states at the same pair of temperatures have the same $\Delta U$. This
+is used at once.
 
 \stepn{2} \textbf{At constant pressure.} Now the gas expands, and the first law reads
 \[ nC_p\,dT=dU+P\,dV=nC_v\,dT+P\,dV . \]
@@ -326,7 +336,7 @@ Dividing Mayer's relation by $C_v$ gives $\gamma-1=R/C_v$, so
 These let every later formula trade $C_v$ for $\gamma$. \chref{ch:kinetic} predicts, from molecular
 structure alone, $C_v=\tfrac32R$ and $\gamma=\tfrac53$ for a monatomic gas, and $C_v=\tfrac52R$,
 $\gamma=\tfrac75$ for a diatomic gas near room temperature; air, which is mostly diatomic, has
-$\gamma=1.40$. Until then we take these values as given.
+$\gamma=1.40$. Until then these values are taken as given.
 \end{keybox}
 
 % ================================================================
@@ -366,9 +376,9 @@ process.
 ``Slowly'' means slowly compared with the time the gas takes to even out its pressure, which for a
 litre of gas is about the time sound takes to cross it, well under a millisecond. So the compression
 stroke of a car engine, a few milliseconds long, is close to quasi-static as far as pressure goes, even
-though it is far too fast for much heat to leak out; we shall use both facts.
+though it is far too fast for much heat to leak out; both facts are used below.
 
-A \emph{process} is then a path on the $P$--$V$ diagram. For each one we ask the same three questions:
+A \emph{process} is then a path on the $P$--$V$ diagram. For each one the same three questions are asked:
 what is $W$, what is $\Delta U$, and what does the first law then say about $Q$?
 
 \subsection{One relation for all four: the polytropic process}\label{sec:polytropic}
@@ -440,7 +450,7 @@ positive: pressure and volume rise together, as in a process with $P\propto V$ (
 
 \subsection{The general work integral}
 
-We now compute the work once, for any index, and collect the special cases afterwards.
+The work is now computed once, for any index, and the special cases are collected afterwards.
 
 \begin{derivbox}{Work in a polytropic process (\texorpdfstring{$x\neq1$}{x not 1})}\label{der:polywork}
 \stepn{1} Along the path $PV^x=P_1V_1^{\,x}$, so $P=P_1V_1^{\,x}V^{-x}$. Insert into
@@ -768,7 +778,7 @@ $W$ with $\Delta U$.
 A car engine wastes most of its fuel's energy as heat out of the exhaust and radiator; a coal or nuclear
 power station throws away roughly two-thirds of the energy released in its fuel as warm water and
 steam. The rectangular cycle above absorbed \SI{650}{J} and rejected \SI{550}{J}. Is this rejection a
-failure of engineering, or is it compulsory? The first law cannot tell us: it would be equally satisfied
+failure of engineering, or is it compulsory? The first law cannot say: it would be equally satisfied
 by an engine that turned all \SI{650}{J} into work. This section shows that the rejection is compulsory,
 finds the smallest possible amount, and in doing so meets a second law of nature as fundamental as the
 first.
@@ -782,8 +792,8 @@ accord, and never the other way; a moving block brought to rest by friction warm
 floor never cools itself to set a block moving. Processes have a \emph{direction}, and a second,
 independent law is needed to say which.
 
-The law was first stated, not for molecules or entropy, but for engines, and it is clearest there. So we
-first describe engines and refrigerators, then state the law in two forms and show they say the same
+The law was first stated, not for molecules or entropy, but for engines, and it is clearest there. So this
+section first describes engines and refrigerators, then states the law in two forms and shows they say the same
 thing.
 
 \subsection{Heat engines and their efficiency}\label{sec:heatengine}
@@ -824,7 +834,7 @@ The first law alone allows any $\eta$ up to $1$, which would need $Q_c=0$.
 \end{keybox}
 
 For the rectangular cycle of Example~\ref{ex:thermo-rectcycle}, $Q_h=\SI{650}{J}$ (the heat absorbed, on
-legs $A\to B$ and $B\to C$) and $W=\SI{100}{J}$, so $\eta=100/650\approx15$ per cent. Note that $Q_h$ is the
+legs $A\to B$ and $B\to C$) and $W=\SI{100}{J}$, so $\eta=100/650\approx15\%$. Note that $Q_h$ is the
 heat \emph{absorbed}, summed over the legs where heat enters, and not the net heat.
 
 \subsection{Refrigerators and heat pumps}\label{sec:refrigerator}
@@ -915,7 +925,7 @@ law. Use whichever form fits the problem.
 
 \subsection{Reversible processes}\label{sec:reversible}
 
-To find the best possible engine we need the idea of a process that wastes nothing.
+Finding the best possible engine needs the idea of a process that wastes nothing.
 
 \begin{defbox}{Reversible process}
 A process is \textbf{reversible} if it can be run backwards so that \emph{both} the system \emph{and} its
@@ -1037,12 +1047,12 @@ so $V_C=\SI{4.30}{L}$; likewise $V_D=2.152\,V_A=\SI{2.15}{L}$. Check: $V_C/V_D=2
 \stepn{4} \textbf{Adiabatic legs.} $W_{BC}=R(200)/(2/3)=\SI{2494}{J}$ and $W_{DA}=\SI{-2494}{J}$, cancelling.
 
 \stepn{5} \textbf{Net work and efficiency.} $W=Q_h-Q_c=\SI{1153}{J}$; $\;\eta=1153/2881=0.400=1-300/500$.
-\ans{$\eta=40$ per cent, $W=\SI{1153}{J}$ per cycle}
+\ans{$\eta=40\%$, $W=\SI{1153}{J}$ per cycle}
 \end{exbox}
 
 \begin{trapbox}{Carnot efficiency needs kelvins, and is a ceiling}
 Between \SI{100}{\celsius} and \SI{0}{\celsius} the Carnot efficiency is \emph{not}
-$1-0/100=100$ per cent. Convert first: $\eta=1-273/373=26.8$ per cent. And this is a \emph{ceiling}: a
+$1-0/100=100\%$. Convert first: $\eta=1-273/373=26.8\%$. And this is a \emph{ceiling}: a
 real engine between these temperatures, with its friction and its heat flows across finite temperature
 gaps, does strictly worse. Nor can the ceiling be reached by lowering $T_c$ to zero: the coldest
 available reservoir is usually the atmosphere or a river, near \SI{300}{K}.
@@ -1087,8 +1097,8 @@ Because $Q_c/Q_h=T_c/T_h$ holds for every reversible engine, whatever it is made
 that it could \emph{define} temperature: the ratio of two temperatures is the ratio of the heats a
 reversible engine exchanges with reservoirs at those temperatures. Fixing the triple point of water at
 \SI{273.16}{K} then fixes the scale. This \emph{thermodynamic temperature} depends on no property of any
-particular substance, and our derivation shows that it coincides with the ideal-gas temperature of
-\chref{ch:thermal}, since we used ideal-gas temperatures and got the same ratio.
+particular substance, and the derivation shows that it coincides with the ideal-gas temperature of
+\chref{ch:thermal}, since ideal-gas temperatures were used and gave the same ratio.
 \end{remarkbox}
 
 \subsubsection{The Carnot refrigerator}
@@ -1135,8 +1145,8 @@ single quantitative statement. The derivations here use only the Carnot results 
 
 The two statements of the second law are about what cannot be built. A law of that form is hard to apply
 to a process that is not an engine, such as a gas rushing into a vacuum or two blocks coming to the same
-temperature. We would like a state variable that measures how far a process is from reversible, as $U$
-measures energy. The Carnot cycle hands it to us.
+temperature. What is wanted is a state variable that measures how far a process is from reversible, as $U$
+measures energy. The Carnot cycle supplies it.
 
 \subsection{From the Carnot cycle to a new state variable}
 
@@ -1148,7 +1158,7 @@ the gas takes in $+Q_h$ at $T_h$ and $-Q_c$ at $T_c$. Then
 around a reversible cycle, the heats taken in, each divided by the temperature at which it is taken in,
 add to zero. Clausius showed that the same is true of \emph{any} reversible cycle, by approximating it
 with many thin Carnot cycles side by side (their shared adiabatic legs are traversed in opposite
-directions and cancel). We state that generalisation without the detailed proof, which needs more care
+directions and cancel). That generalisation is stated here without the detailed proof, which needs more care
 with limits than this book gives:
 \[
 \oint\frac{\delta Q_{\text{rev}}}{T}=0\quad\text{around every reversible cycle.}
@@ -1199,7 +1209,7 @@ For an irreversible engine, Carnot's theorem gives $\eta<1-T_c/T_h$, so $Q_c/Q_h
 \]
 Around a cycle containing irreversible steps, the sum of $Q/T$ (heats with signs, temperatures of the
 reservoirs) is \emph{negative}. Clausius generalised this, as before, to the \textbf{Clausius inequality}
-$\oint\delta Q/T\le0$, with equality only for reversible cycles. We state its consequence for an isolated
+$\oint\delta Q/T\le0$, with equality only for reversible cycles. Its consequence is stated for an isolated
 system, which exchanges no heat at all, without the general proof.
 
 \begin{keybox}{Second law: the entropy statement}\label{key:entropy-law}
@@ -1243,14 +1253,26 @@ is zero for the free expansion, while $\Delta S=nR\ln2$). Always compute $\Delta
 reversible path between the actual end states.
 \end{trapbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{thermo_microstates}
+\figcaption{fig:thermo-microstates}{Counting arrangements of molecules between the two halves of a box. Left:
+four molecules can sit all on the left in only one way, but split two and two in six. Right: with a hundred
+molecules the share of arrangements is sharply peaked at half and half; ``all on the left'' is one arrangement
+in $2^{100}\approx10^{30}$. With $10^{23}$ molecules the peak is far sharper still, which is why a gas fills its
+box and never gathers itself back into one half.}
+\end{figure}
+
 \begin{remarkbox}{Entropy and disorder}
 Entropy is often described as ``disorder''. The picture is suggestive but loose. The precise statement,
 due to Boltzmann, is $S=k_B\ln\Omega$, where $k_B$ is Boltzmann's constant (\chref{ch:kinetic}) and
 $\Omega$ is the number of microscopic arrangements of the molecules consistent with the macroscopic state.
-We quote it without proof, since deriving it needs statistical mechanics. When a gas doubles its
+It is quoted without proof, since deriving it needs statistical mechanics. When a gas doubles its
 volume, each molecule has twice as many places to be, so $\Omega$ grows by a factor $2^{N}$ for $N$
-molecules and $S$ by $k_BN\ln2=nR\ln2$, exactly the result of Example~\ref{ex:thermo-entropy}. The second law
-then reads: isolated systems move towards macroscopic states that can be realised in overwhelmingly more
+molecules and $S$ by $k_BN\ln2=nR\ln2$, exactly the result of Example~\ref{ex:thermo-entropy}.
+Figure~\ref{fig:thermo-microstates} shows why the spread-out state wins: even for four molecules the even split
+can be made in more ways than any other, and for a hundred almost every arrangement is close to it. The second
+law then reads: isolated systems move towards macroscopic states that can be realised in overwhelmingly more
 ways. A spontaneous decrease is not strictly impossible, only so improbable for $10^{23}$ molecules that
 it is never seen; this is why the second law is a statistical law, and why it gives time its direction.
 \end{remarkbox}
@@ -1384,7 +1406,7 @@ of the adiabatic slope to the isothermal slope is:}
 {$\gamma-1$}
 {$\gamma$\archans{D}{$(dP/dV)_{\text{adiabatic}}=-\gamma P/V$ and $(dP/dV)_{\text{isothermal}}=-P/V$ at the
 same $(P,V)$, so the ratio is $\gamma>1$. Option (B) inverts it; (C) confuses the exponent of $V$ in
-$TV^{\gamma-1}$ with the slope.}}
+$TV^{\gamma-1}$ with the slope. Option (A) would make the two curves touch with equal slopes, true only if $\gamma=1$.}}
 
 \archq{Molar heat capacity of a given process}
 {``A gas follows $VT=$ constant, or $P\propto V$, or $PV^2=$ constant; find its molar heat capacity, or the heat
@@ -1423,10 +1445,10 @@ $U$.}}
 {Using Celsius temperatures; dividing by the wrong temperature; forgetting the ``$1-$''.}
 {A Carnot engine operates between the boiling point and the freezing point of water. Its efficiency is closest
 to:}
-{26.8 per cent}
-{36.6 per cent}
-{73.2 per cent}
-{100 per cent\archans{A}{$\eta=1-273/373=0.268$. Option (B) divides the temperature difference by the cold
+{$26.8\%$}
+{$36.6\%$}
+{$73.2\%$}
+{$100\%$\archans{A}{$\eta=1-273/373=0.268$. Option (B) divides the temperature difference by the cold
 temperature, $100/273$; (C) is $T_c/T_h$, the ``$1-$'' forgotten; (D) uses Celsius, $1-0/100$.}}
 
 \archq{Carnot engines in series}
@@ -1522,8 +1544,8 @@ Answers, with brief working, follow the list.
 \item An ideal gas is taken \emph{anticlockwise} round a rectangular cycle on a $P$--$V$ diagram between $P = \SI{1e5}{Pa}$ and \SI{3e5}{Pa}, and $V = \SI{1e-3}{m^3}$ and \SI{4e-3}{m^3}. Find the net work done by the gas per cycle and the net heat it absorbs.
 \item A Carnot engine operates between \SI{600}{K} and \SI{300}{K}. Find its efficiency. If it absorbs
       \SI{2000}{J} per cycle, how much work does it deliver?
-\item A Carnot engine has an efficiency of 40 per cent with its cold reservoir at \SI{300}{K}. By how much
-      must the temperature of the hot reservoir be raised to reach 50 per cent, $T_c$ unchanged?
+\item A Carnot engine has an efficiency of $40\%$ with its cold reservoir at \SI{300}{K}. By how much
+      must the temperature of the hot reservoir be raised to reach $50\%$, $T_c$ unchanged?
 \item \emph{Conceptual.} A room cannot be cooled by leaving the refrigerator door open. Explain in two
       sentences using the first and second laws.
 \item Two moles of a monatomic gas are heated at constant volume from \SI{300}{K} to \SI{500}{K}. Find
@@ -1550,7 +1572,7 @@ Answers, with brief working, follow the list.
       \approx\SI{411}{K}$.
 \item $P\propto V$ is $PV^{-1}=$ constant, so $x=-1$ and $C=C_v+R/(1-(-1))=\tfrac32R+\tfrac12R=2R
       \approx\SI{16.6}{J.mol^{-1}.K^{-1}}$.
-\item (a) Claimed $\eta=500/1000=50$ per cent, but $\eta_{\text{Carnot}}=1-300/400=25$ per cent: impossible.
+\item (a) Claimed $\eta=500/1000=50\%$, but $\eta_{\text{Carnot}}=1-300/400=25\%$: impossible.
       (b) Per cycle the engine's entropy returns to its start, while the reservoirs change by
       $-1000/400+500/300=-2.50+1.67=\SI{-0.83}{J/K}$, a decrease of total entropy: impossible.
 \item $T_c=\SI{255}{K}$, $T_h=\SI{303}{K}$; $\text{COP}\le255/48=5.31$, so $W\ge100/5.31\approx\SI{18.8}{W}$.
@@ -1564,8 +1586,8 @@ Answers, with brief working, follow the list.
 \item $TV^{\gamma-1}$ is constant: $T_2 = 300\times8^{0.4} \approx 300\times2.30 = \SI{689}{K}$.
       Adiabatic compression heats the gas, as in a bicycle pump.
 \item The enclosed area is $(\SI{2e5}{Pa})(\SI{3e-3}{m^3}) = \SI{600}{J}$, and the loop runs anticlockwise (with $V$ horizontal), so the gas is compressed at the higher pressure and $W_{\text{net}}=\SI{-600}{J}$ per cycle: net work is done \emph{on} the gas. $\Delta U = 0$ round the loop, so $Q_{\text{net}} = \SI{-600}{J}$: the gas gives out \SI{600}{J} of heat per cycle, as a refrigerator's working substance does.
-\item $\eta = 1 - T_c/T_h = 1-300/600 = 50$ per cent; $W = 0.5\times2000 = \SI{1000}{J}$.
-\item $0.4 = 1 - 300/T_h$ gives $T_h = \SI{500}{K}$. For 50 per cent, $T_h = \SI{600}{K}$. Raise
+\item $\eta = 1 - T_c/T_h = 1-300/600 = 50\%$; $W = 0.5\times2000 = \SI{1000}{J}$.
+\item $0.4 = 1 - 300/T_h$ gives $T_h = \SI{500}{K}$. For $50\%$, $T_h = \SI{600}{K}$. Raise
       $T_h$ by \SI{100}{K}.
 \item The refrigerator extracts $Q_c$ from its interior but exhausts $Q_h=Q_c + W$ into the room from its
       rear coils (first law), so the net effect on the room is heating by $W$, the compressor's work. The
@@ -1583,7 +1605,7 @@ Answers, with brief working, follow the list.
       \emph{absorbed}. The heat capacity is negative because $1<x<\gamma=\tfrac53$: the gas absorbs heat yet
       cools, doing more work than the heat supplied and drawing the balance from $U$ (check:
       $\Delta U=nC_v\Delta T\approx\SI{-565}{J}=Q-W$).
-\item Carnot ceiling: $\eta_{\text{Carnot}} = 1 - 800/2000 = 60$ per cent. Real engines fall short because of
+\item Carnot ceiling: $\eta_{\text{Carnot}} = 1 - 800/2000 = 60\%$. Real engines fall short because of
       friction, rapid (non-quasi-static) combustion and heat leaking through the cylinder walls, all
       irreversible.
 \item First engine: $\eta_1 = 1 - \tfrac{400}{600}=\tfrac13$, so from heat $Q_h$ taken at \SI{600}{K} it
@@ -1623,10 +1645,10 @@ diatomic working gas; (b) find the ratio of the highest to the lowest temperatur
 efficiency between those temperatures; (c) explain why the cycle falls so far short.
 \challengeans{(a) $W_{\text{net}}=\SI{100}{J}$ in both cases. Heat is absorbed on $A\to B$ ($Q=(C_v/R)V\Delta P$)
 and $B\to C$ ($Q=(C_p/R)P\Delta V$). Monatomic: $Q_{\text{in}}=\tfrac32(100)+\tfrac52(200)=\SI{650}{J}$, so
-$\eta=100/650\approx15.4$ per cent. Diatomic: $Q_{\text{in}}=\tfrac52(100)+\tfrac72(200)=\SI{950}{J}$, so
-$\eta\approx10.5$ per cent; more of the heat goes into the extra (rotational) internal energy.
+$\eta=100/650\approx15.4\%$. Diatomic: $Q_{\text{in}}=\tfrac52(100)+\tfrac72(200)=\SI{950}{J}$, so
+$\eta\approx10.5\%$; more of the heat goes into the extra (rotational) internal energy.
 (b) $T\propto PV$: the hottest state is $C$ ($PV=\SI{400}{J}$) and the coldest $A$ ($PV=\SI{100}{J}$), a ratio of
-4. A Carnot engine between them would have $\eta=1-\tfrac14=75$ per cent.
+4. A Carnot engine between them would have $\eta=1-\tfrac14=75\%$.
 (c) Carnot's bound is reached only if all heat is taken in at the highest temperature and given out at the
 lowest. Here most of the heat is absorbed while the gas is far colder than the hottest state $C$ (on $A\to B$ its temperature only rises from
 that of $A$ to twice that), and rejected while it is far hotter than the coldest state $A$. In a real engine those heats would cross
@@ -1656,7 +1678,7 @@ with that of a single Carnot engine between \SI{600}{K} and \SI{300}{K}.
 $W_1=Q_h-Q_m=\Delta S_0(600-T)$ and $W_2=Q_m-Q_c=\Delta S_0(T-300)$. Equal work requires equal temperature drops:
 $T=\tfrac12(600+300)=\SI{450}{K}$, the arithmetic mean. The combined efficiency is
 \[
-\eta=\frac{W_1+W_2}{Q_h}=1-\frac{Q_c}{Q_h}=1-\frac{300}{600}=50\text{ per cent},
+\eta=\frac{W_1+W_2}{Q_h}=1-\frac{Q_c}{Q_h}=1-\frac{300}{600}=50\%,
 \]
 the same as a single Carnot engine across the whole range. Staging neither helps nor hurts: the intermediate
 temperature cancels, and Carnot's theorem forbids beating $1-T_c/T_h$ however the drop is divided.

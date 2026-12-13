@@ -45,7 +45,7 @@ its heat and, through Newton's law of cooling, how a forensic examiner estimates
 \item \textbf{Temperature} is a property of the \emph{state} of a body: a number that decides which
       way heat will flow when two bodies touch. Heat flows from the higher temperature to the lower.
       (\chref{ch:kinetic} will reveal temperature as a measure of the average kinetic energy of the
-      molecules.) We write $T$ for absolute temperature in kelvin and $t_C$ for a Celsius reading.
+      molecules.) The symbol $T$ stands for absolute temperature in kelvin and $t_C$ for a Celsius reading.
 \item \textbf{Heat} $Q$ is \emph{energy in transit} between bodies because of a temperature
       difference, measured in joules. A body does not ``contain'' heat; it contains \emph{internal
       energy}, and heat is the name for that energy while it is flowing.
@@ -59,7 +59,7 @@ answers in calorimetry.}
 
 \subsubsection{Why temperature is well defined: thermal equilibrium}
 
-We just called temperature ``the number that decides which way heat flows.'' For that to be a
+Temperature was just called ``the number that decides which way heat flows.'' For that to be a
 consistent property of a body (one honest number, not a different verdict for every neighbour it
 touches) nature has to cooperate, and it does.
 
@@ -70,7 +70,7 @@ $A$ is in equilibrium with a thermometer, and body $B$ separately is in equilibr
 thermometer, then $A$ and $B$ would be in equilibrium with each other even if they never touch. That is
 why one thermometer can compare a patient in Delhi with a patient in Mumbai. This transitivity is called
 the \textbf{zeroth law of thermodynamics}; it is stated and unpacked with the other laws in
-\chref{ch:thermo}. Here we simply note that it is what makes ``temperature'' a meaningful label at all.
+\chref{ch:thermo}. Here it is enough to note that it is what makes ``temperature'' a meaningful label at all.
 
 \subsection{Temperature scales}
 
@@ -152,7 +152,7 @@ changes: the two definitions agree to within the accuracy of the best measuremen
 \subsection{The ideal-gas equation}\label{sec:gaslaw}
 
 The straight lines of Figure~\ref{fig:gas-thermometer}, and their counterparts at constant pressure and
-at constant temperature, compress three experimental laws into one equation. To write it we need a way
+at constant temperature, compress three experimental laws into one equation. Writing it needs a way
 of counting molecules.
 
 \begin{defbox}{The mole}
@@ -221,7 +221,7 @@ tear itself apart if forbidden to. The same effect runs a thermostat (two bonded
 they heat), loosens the lid of a jar held under hot water and, in reverse, is why a bridge in winter
 must have room to \emph{shrink}. Heat a solid and it grows in length, in area and in volume, each with
 its own coefficient. The three coefficients are not independent, and deriving their relation is the
-heart of this section. First we define them, and then we build the one mathematical habit the whole
+heart of this section. First they are defined, and then the section builds the one mathematical habit the whole
 chapter leans on.
 
 Why should a solid expand at all? Its atoms sit in a lattice, each vibrating about a point where the
@@ -229,7 +229,18 @@ forces from its neighbours balance, like a mass between springs (the picture beh
 \chref{ch:solids}). The ``springs'' are not symmetric: two atoms resist being pushed together much more
 fiercely than being pulled apart. As the temperature rises the vibrations grow, and an atom swinging
 in this lopsided potential spends more time on the far side than the near side, so its \emph{average}
-spacing grows. Expansion is the visible sum of that tiny lopsidedness over every bond in the body.
+spacing grows (Figure~\ref{fig:thermal-anharmonic}). Expansion is the visible sum of that tiny lopsidedness
+over every bond in the body.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{thermal_anharmonic}
+\figcaption{fig:thermal-anharmonic}{Why a solid expands (schematic). The potential energy $U(r)$ of an atom
+rises steeply if it is pushed towards its neighbour and only gently if it is pulled away. At each energy
+(horizontal lines, higher for a hotter solid) the atom swings between the two walls, and the centre of the swing
+(dot) moves to larger $r$ as the energy rises. A perfectly symmetric spring (dashed) would keep the centre at
+$r_0$, and such a solid would not expand at all.}
+\end{figure}
 
 \begin{defbox}{The three expansion coefficients}
 For a temperature rise $\Delta T$, a length $\ell$, an area $A$ and a volume $V$ of the body change by
@@ -266,7 +277,7 @@ Multiplication becomes addition; a power $n$ becomes a multiplier $n$. That is t
 
 The rule rests on the binomial approximation $(1+\varepsilon)^n\approx1+n\varepsilon$ for
 $|\varepsilon|\ll1$, collected with the other approximations in \chref{ch:toolkit}. There it was
-quoted; because this chapter leans on it so heavily, we now see where it comes from and how good it is.
+quoted; because this chapter leans on it so heavily, this section shows where it comes from and how good it is.
 
 \begin{derivbox}{Where the rule comes from: the binomial approximation}
 \stepn{1} \textbf{The exact expansion.} For any power $n$ and any $|\varepsilon|<1$, the quantity
@@ -276,13 +287,13 @@ $(1+\varepsilon)^n$ has an exact infinite-series expansion:
 + \frac{n(n-1)(n-2)}{3!}\varepsilon^3 + \cdots
 \]
 For a \emph{whole-number} $n$ this is the ordinary binomial theorem (multiply $(1+\varepsilon)$ by
-itself $n$ times and collect terms). For \emph{any} $n$, including the fractions and negative powers we
-will need, such as $n=\tfrac12$ for a pendulum or $n=-1$ for a density, the same series is what
+itself $n$ times and collect terms). For \emph{any} $n$, including the fractions and negative powers
+needed later, such as $n=\tfrac12$ for a pendulum or $n=-1$ for a density, the same series is what
 Taylor's theorem produces: each coefficient is the $k$-th derivative of $(1+\varepsilon)^n$ at
 $\varepsilon=0$, divided by $k!$. Check the first two terms: the value at $\varepsilon=0$ is $1$, and
 the first derivative $n(1+\varepsilon)^{n-1}$ at $\varepsilon=0$ is $n$, giving the term $n\varepsilon$.
 
-\stepn{2} \textbf{Why we keep only the first two terms.} Compare the \emph{sizes} of the terms when
+\stepn{2} \textbf{Why only the first two terms are kept.} Compare the \emph{sizes} of the terms when
 $\varepsilon$ is small. For a solid heated by \SI{100}{K}, $\varepsilon = \alpha_\ell\Delta T \sim
 10^{-3}$. Then
 \[
@@ -292,7 +303,7 @@ $\varepsilon$ is small. For a solid heated by \SI{100}{K}, $\varepsilon = \alpha
 \]
 Each term is about a thousand times smaller than the one before. Dropping everything past the linear
 term changes the answer by about one part in a thousand of itself, far below the precision of any
-expansion coefficient we will use. So, to first order,
+expansion coefficient used here. So, to first order,
 \[
 \boxed{\;(1+\varepsilon)^n \approx 1 + n\varepsilon \quad (|\varepsilon| \ll 1)\;}
 \]
@@ -410,7 +421,7 @@ does something dramatic instead: it pushes on whatever holds it, with enormous f
 \textbf{thermal stress}, and it is why a railway line laid with no gaps can buckle on a hot afternoon,
 and why bridges ride on visible expansion joints.
 
-To put numbers on that force we recall three ideas from \chref{ch:solids} (Sections~\ref{sec:solids-stress} and~\ref{sec:solids-moduli}). For a rod of natural length
+Putting numbers on that force calls on three ideas from \chref{ch:solids} (Sections~\ref{sec:solids-stress} and~\ref{sec:solids-moduli}). For a rod of natural length
 $\ell$ and cross-sectional area $A$ pulled (or pushed) along its length by a force $F$ so that its
 length changes by $\Delta\ell$:
 \begin{itemize}
@@ -648,8 +659,8 @@ $m_{\text{Fe}}\,s_{\text{Fe}}\,(90 - T_f)$; the water \emph{warms}, gaining $m_w
 m_{\text{Fe}}s_{\text{Fe}} = (0.5)(450) = \SI{225}{J/K}, \qquad
 m_w s_w = (0.2)(4200) = \SI{840}{J/K}.
 \]
-The water, though lighter, has nearly four times the heat capacity of the iron, so we should expect the
-final temperature to land much closer to the water's \SI{20}{\celsius}.
+The water, though lighter, has nearly four times the heat capacity of the iron, so the
+final temperature should land much closer to the water's \SI{20}{\celsius}.
 
 \stepn{3} \textbf{Solve.} Setting the two heats equal,
 \[
@@ -901,7 +912,7 @@ $T_f \approx \SI{16.0}{\celsius}$. \ans{$\approx\SI{16}{\celsius}$}
 % ================================================================
 \section{Heat Transfer by Conduction}\label{sec:conduction}
 
-So far heat has simply ``flowed'' from hot to cold, and we have counted how much. The next question is
+So far heat has simply ``flowed'' from hot to cold, and its amount has been counted. The next question is
 how fast, and by what route. Why does a woollen blanket keep a sleeper warm, a metal railing feel colder than
 a wooden one at the same temperature, and a sea breeze blow onshore by day but offshore by night? Why
 do saucepans have copper bottoms but plastic handles, and why does a vacuum flask keep coffee hot for
@@ -952,8 +963,8 @@ working principle of every insulator from wool to double glazing.
 \end{keybox}
 
 \begin{derivbox}{Why the conduction law has this form}
-Fourier's law is an experimental law, not a consequence of anything earlier in the book; what we can
-do is see that its form is the only sensible one.
+Fourier's law is an experimental law, not a consequence of anything earlier in the book; what the derivation can
+do is show that its form is the only sensible one.
 
 \stepn{1} Heat flows only when temperatures differ, and faster when they differ \emph{more}. The
 simplest law consistent with this makes the heat current proportional to the temperature
@@ -1078,16 +1089,25 @@ far faster than conduction alone could. This is \textbf{natural} convection, dri
 density differences. Blow the fluid along with a fan or pump (a car radiator, a fan heater) and it is
 \textbf{forced} convection, which is faster still.
 
-\why{Convection runs much of the world. Sea breezes are convection: land heats faster than water by day
-(its specific heat is lower), the air above it rises, and cooler sea air flows in to replace it; at
-night the land cools faster and the breeze reverses. The same physics drives monsoon winds, ocean
+\why{Convection runs much of the world. Sea breezes are convection (Figure~\ref{fig:thermal-seabreeze}):
+land heats faster than water by day (its specific heat is lower), the air above it rises, and cooler sea air
+flows in to replace it; at night the land cools faster and the breeze reverses. The same physics drives monsoon winds, ocean
 currents, the working of a room heater (warm air rises and circulates), and the cooling fins on an
 engine. It is also why the freezer compartment of an old refrigerator sits at the \emph{top}: cold air
 sinks, so it must be made where it can fall through the cabinet. Without gravity there is no natural
 convection, which is why a candle flame in orbit is a dim sphere rather than a tall, bright teardrop.}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{thermal_seabreeze}
+\figcaption{fig:thermal-seabreeze}{Convection on a coast. By day the land, with its smaller specific heat,
+warms faster than the sea; the air above it expands, is buoyed up, and cooler air flows in from the sea to
+replace it, closing a loop aloft. By night the land cools faster and the whole circulation runs the other way.
+Arrows show the motion of the air.}
+\end{figure}
+
 Convection is hard to capture in a single clean formula, because the fluid flow is complicated, so at
-this level we treat it qualitatively. The one quantitative statement we do use, Newton's law of cooling
+this level it is treated qualitatively. The one quantitative statement that is used, Newton's law of cooling
 in Section~\ref{sec:cooling}, is at heart a statement about convective (and radiative) loss from a warm body
 to the air around it.
 
@@ -1097,7 +1117,7 @@ Conduction and convection both need matter. \textbf{Thermal radiation} does not:
 by electromagnetic waves (mostly infrared at everyday temperatures), and it crosses a vacuum freely.
 This is how the Sun's energy reaches Earth across about \SI{1.5e11}{m} of empty space, and how the warmth
 of a fire is felt on the face before any warm air arrives. Every body radiates, all the time;
-what we feel as heating or cooling is the \emph{difference} between what a body emits and what it
+what is felt as heating or cooling is the \emph{difference} between what a body emits and what it
 absorbs from its surroundings.
 
 \begin{keybox}{The Stefan--Boltzmann law}
@@ -1128,7 +1148,18 @@ body radiates most strongly is inversely proportional to its absolute temperatur
 \lambda_{\max}T = \SI{2.90e-3}{m.K}.
 \]
 The Sun's surface, at about \SI{5800}{K}, peaks near \SI{500}{nm}, in the middle of the visible band
-(our eyes evolved to use it); skin at \SI{305}{K} peaks near \SI{9.5}{\micro m}, deep in the infrared.
+(human eyes evolved to use it); skin at \SI{305}{K} peaks near \SI{9.5}{\micro m}, deep in the infrared.
+Figure~\ref{fig:thermal-blackbody} shows both laws at once in the measured spectra of black bodies.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{thermal_blackbody}
+\figcaption{fig:thermal-blackbody}{How a black body shares its radiation among wavelengths, at three
+temperatures (the shape of the curves is quoted from experiment, and from quantum theory). Raising $T$ raises
+the whole curve, so the total power, the area under it, grows as $T^4$ (Stefan); and the peak slides to
+shorter wavelengths along the dashed line, $\lambda_{\max}\propto1/T$ (Wien). Only the hottest bodies put a
+large share of their output into the visible band.}
+\end{figure}
 
 \inwords{The $T^4$ dependence is why very hot things shed heat with astonishing speed. It is why a
 filament lamp glows (raise the temperature enough and, by Wien's law, the radiation shifts into the
@@ -1187,7 +1218,7 @@ T^4 - T_a^4 = T_a^4\Bigl[\bigl(1+\tfrac{\theta}{T_a}\bigr)^4 - 1\Bigr] \approx 4
 \]
 So for a \emph{small} excess the loss rate is proportional to $\theta$ itself, and convective loss to
 the surrounding air behaves roughly the same way. The heat current is $H=bA\theta$ for some constant $b$
-set by the surface and the air (for pure radiation, $b=4e\sigma_{\!s}T_a^3$).
+(\si{W.m^{-2}.K^{-1}}) set by the surface and the air (for pure radiation, $b=4e\sigma_{\!s}T_a^3$).
 
 \stepn{2} \textbf{The rate equation.} A body of mass $m$ and specific heat $s$ (assumed to be at one
 uniform temperature) loses heat $ms\,dT$ as its temperature changes by $dT$, so $ms\,\dfrac{d\theta}{dt}
@@ -1245,7 +1276,7 @@ $e^{-5\kappa}=44/60 = 0.733$.
 $T = 20 + 32.3 \approx \SI{52.3}{\celsius}$.
 
 \medskip
-Note what we did \emph{not} do: subtract another \SI{16}{\celsius}. Cooling is exponential, not
+Note what the solution did \emph{not} do: subtract another \SI{16}{\celsius}. Cooling is exponential, not
 linear: the drops shrink as the body approaches room temperature. \ans{$\approx\SI{52.3}{\celsius}$}
 \end{exbox}
 
@@ -1464,7 +1495,7 @@ gets the effect of a smaller rise backwards, since a smaller $T_f-T_w$ makes $s$
 or the speed needed.''}
 {Mechanical energy becomes heat (\chref{ch:energy}). Equate the stated fraction of kinetic or potential
 energy to $ms\,\Delta T$, plus $mL$ if melting occurs. The mass usually cancels.}
-{Read the fraction carefully (``\SI{40}{\percent} heats the bullet''). If melting occurs, include both
+{Read the fraction carefully (``\num{40}\% heats the bullet''). If melting occurs, include both
 the warming up to the melting point \emph{and} the latent term.}
 {A lead bullet at \SI{127}{\celsius} strikes a target and just melts, $40\%$ of its kinetic energy
 going to heat it. Lead melts at \SI{327}{\celsius}, with $s=\SI{125}{J.kg^{-1}.K^{-1}}$ and
@@ -1873,7 +1904,7 @@ $\sum Q=0$, after checking whether every phase change completes.
 convection by buoyant flow; radiation $e\sigma_{\!s}AT^4$, needing no medium; and, for small excesses,
 Newton's exponential law of cooling.
 \end{itemize}
-\textbf{The thread into Part C:} we can now track heat, but not yet the \emph{rules} that limit turning it
+\textbf{The thread into Part C:} the book can now track heat, but not yet the \emph{rules} that limit turning it
 into work, nor what heat and temperature \emph{are} at the molecular level. \chref{ch:thermo} supplies
 the first: heat and work are two ways of changing a system's internal energy (the first law), and heat
 flows spontaneously only from hot to cold (the second), which caps the efficiency of every engine.

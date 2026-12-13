@@ -1,0 +1,33 @@
+% sys_equivlength: a rod and its equivalent simple pendulum (Vol III Ch 2, fig:sys-equivlength)
+% Uniform rod of length l = 3.6 cm pivoted at its top end: CM at d = l/2 = 1.8 cm,
+% I = m l^2/3, so the equivalent length I/(md) = 2l/3 = 2.4 cm.
+% Middle: the simple pendulum of length 2l/3, which keeps the same time as the rod.
+% Right: the tempting wrong model, a point mass at the CM (length l/2 = 1.8 cm), which swings
+% faster: T ratio sqrt((l/2)/(2l/3)) = sqrt(3/4) = 0.866 (1.42 s against 1.64 s for l = 1 m).
+% Grey guides at depths l/2, 2l/3 and l, all measured from the common support.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\L{3.6}
+  % common support
+  \fill[cRock] (-0.7,0.08) rectangle (7.2,0.28);
+  \draw[outline] (-0.7,0.08) -- (7.2,0.08);
+  % depth guides
+  \draw[guide] (-0.7,{-\L/2}) -- (7.2,{-\L/2});
+  \draw[guide] (-0.7,{-2*\L/3}) -- (7.2,{-2*\L/3});
+  \draw[guide] (-0.7,{-\L}) -- (0.6,{-\L});
+  \node[anchor=east,inner sep=2pt] at (-0.7,{-\L/2}) {$\ell/2$};
+  \node[anchor=east,inner sep=2pt] at (-0.7,{-2*\L/3}) {$2\ell/3$};
+  \node[anchor=east,inner sep=2pt] at (-0.7,{-\L}) {$\ell$};
+  % (a) the rod
+  \draw[body] (-0.11,0.08) rectangle (0.11,{-\L});
+  \pic at (0,0) {out of page};
+  \pic at (0,{-\L/2}) {cm};
+  \node[anchor=north,align=center] at (0,{-\L-0.25}) {(a) uniform rod\\ $T=2\pi\sqrt{2\ell/(3g)}$};
+  % (b) equivalent simple pendulum
+  \draw[cInk,thin line] (3.2,0.08) -- (3.2,{-2*\L/3});
+  \draw[moon] (3.2,{-2*\L/3}) circle (0.16);
+  \node[anchor=north,align=center] at (3.2,{-\L-0.25}) {(b) length $2\ell/3$:\\ same period};
+  % (c) point mass at the CM: the wrong model
+  \draw[cInk,thin line] (6.4,0.08) -- (6.4,{-\L/2});
+  \draw[moon] (6.4,{-\L/2}) circle (0.16);
+  \node[anchor=north,align=center] at (6.4,{-\L-0.25}) {(c) bob at the CM:\\ too fast};
+\end{tikzpicture}

@@ -35,8 +35,8 @@ A slab of glass with parallel faces shifts a ray sideways but returns it to its 
 second face, and the bends no longer cancel. A \emph{prism} is a block of glass whose two refracting
 faces meet at an angle $A$, the \emph{prism angle} (or refracting angle); the line where they meet is the
 \emph{refracting edge}, and the face opposite it the base. A ray crossing a prism is bent at both faces
-in the same sense, towards the base, so it comes out turned through a definite angle. Why should we care
-about that angle? Because, as Section~\ref{sec:dispersion} will show, it depends on the colour of the light,
+in the same sense, towards the base, so it comes out turned through a definite angle. Why does that angle
+matter? Because, as Section~\ref{sec:dispersion} will show, it depends on the colour of the light,
 so a prism is the simplest instrument that sorts light by wavelength. And because measuring it is the most
 accurate way to find a refractive index.
 
@@ -460,16 +460,16 @@ A lens is, ray by ray, a set of thin prisms: near its edge the faces are incline
 centre they are parallel. So a lens disperses too, as Section~\ref{sec:aberrations} noted; here is the size of the effect and its
 cure. By the lens maker's formula (Section~\ref{sec:lens-maker}),
 \[
-\frac1f=(n-1)\left(\frac1{R_1}-\frac1{R_2}\right)=(n-1)K,
+\frac1f=(n-1)\left(\frac1{R_1}-\frac1{R_2}\right)=(n-1)\kappa,
 \]
-where $K$ depends only on the radii of curvature. Violet has the larger $n$ and therefore the shorter focal
+where $\kappa$ depends only on the radii of curvature (a shape factor of the lens, in \si{m^{-1}}). Violet has the larger $n$ and therefore the shorter focal
 length: a single converging lens brings violet to a focus nearer to itself than red
 (Figure~\ref{fig:inst-doublet}(a)). The image of a white point is a blur fringed with colour. This
 \emph{chromatic aberration} is the reason the first telescopes showed coloured haloes round the stars.
 
 Differentiating the lens maker's formula, the change in power between red and violet is
 \[
-\frac1{f_v}-\frac1{f_r}=(n_v-n_r)K=\frac{n_v-n_r}{n-1}\cdot\frac1f=\frac{\omega}{f},
+\frac1{f_v}-\frac1{f_r}=(n_v-n_r)\kappa=\frac{n_v-n_r}{n-1}\cdot\frac1f=\frac{\omega}{f},
 \]
 with $f$ the focal length for the mean colour. The same argument as for prisms now applies to two thin lenses
 in contact, whose powers add (Section~\ref{sec:lens-power}): their focal lengths for red and violet are equal if the
@@ -571,7 +571,7 @@ times as strongly; the steepness of the curve, not any colour of the air, is wha
 scattered towards the observer by the air along the line of sight. Short wavelengths dominate it, so the sky is blue.
 Why not violet, which scatters even more? Three reasons together: sunlight contains less violet than blue;
 some violet is absorbed high in the atmosphere; and the eye is much less sensitive to violet than to blue. The
-mixture, rich in blue with some of every colour, is the pale ``sky blue'' we see.
+mixture, rich in blue with some of every colour, is the pale ``sky blue'' that is seen.
 
 \textbf{The red sunset.} The light that comes straight from the Sun is what is left after the scattering. At
 noon it crosses a short path through the air and loses little, so the Sun looks white. At sunrise and sunset
@@ -820,7 +820,7 @@ retina lies in fluid, not air), but it gets the powers and their change right, a
 problems need.
 \end{exbox}
 
-\why{Our sense of how big something looks is set by the angle it subtends at the eye, which is the size of its
+\why{The human sense of how big something looks is set by the angle it subtends at the eye, which is the size of its
 image on the retina. Bringing an object closer makes that angle larger, but only down to the near point: closer
 than \SI{25}{cm} the image blurs. So the largest angle an unaided normal eye can give a small object of height $h$
 is $h/D$. Every magnifying instrument is a way of beating this limit, and $h/D$ is the standard it is measured
@@ -868,9 +868,18 @@ combined in \emph{bifocal} lenses: the upper half diverging, for distance, the l
 
 \textbf{Astigmatism.} The cornea is not quite a surface of revolution: it is more curved in one plane than in the
 plane at right angles, like the back of a spoon rather than a ball. Lines in one direction are then focused while
-lines at right angles to them are blurred. The cure is a \emph{cylindrical} lens, curved in one plane only, which
+lines at right angles to them are blurred (Figure~\ref{fig:inst-astigmatism}). The cure is a \emph{cylindrical} lens, curved in one plane only, which
 adds power in the plane where the eye is too weak. It is often combined with a spherical correction in the same
 spectacle lens.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{inst_astigmatism}
+\figcaption{fig:inst-astigmatism}{The clock-dial chart used to test for astigmatism. (a) A normal eye sees every line
+equally sharp. (b) An astigmatic eye that spreads each point into a short horizontal streak: a horizontal line is smeared
+only along itself and stays sharp, while a vertical line is smeared across its width and blurs most. Which lines blur
+tells the optician the plane in which a cylindrical lens must add power.}
+\end{figure}
 
 \begin{keybox}{Correcting vision}
 \begin{tabular}{@{}lll@{}}
@@ -925,7 +934,7 @@ reshapes the cornea itself with a laser, changing its curvature and hence the ey
 \section{Magnifiers and Microscopes}\label{sec:microscope}
 
 The unaided eye can make a small object look no bigger than it does at \SI{25}{cm}. To see an insect's eye, a cell
-or a bacterium, we need an instrument that makes the angle bigger. The right measure of its success is the angle,
+or a bacterium, an instrument is needed that makes the angle bigger. The right measure of its success is the angle,
 not the size of an image.
 
 \begin{defbox}{Magnifying power}
@@ -940,7 +949,7 @@ $\alpha=h/D$ for an object of height $h$; for a telescope, at its actual (great)
 
 Magnifying power is not the same as the linear magnification $m=v/u$ of Section~\ref{sec:lens-rays}. A lens can form an
 image at infinity, infinitely large, which still subtends only a finite angle at the eye; what the eye registers is the
-angle. All the angles here are small, so each angle is equal to its tangent.
+angle. All the angles here are small, so each may be replaced by its tangent (Section~\ref{sec:approx}).
 
 \subsection{The simple microscope}
 
@@ -1154,8 +1163,8 @@ An inverted image does not matter for stars but is inconvenient on Earth. Two ol
 \begin{itemize}[itemsep=1pt]
 \item \textbf{The terrestrial telescope} puts an extra converging \emph{erecting lens}, of focal length $f$, between objective
 and eyepiece, at a distance $2f$ beyond the objective's image. It forms an inverted copy of that image, the same size, $2f$
-farther on, which the eyepiece then views. The magnifying power is unchanged, $f_o/f_e$, but the image is upright and the
-tube is longer by $4f$. Prism binoculars do the same job with two totally reflecting prisms (Section~\ref{sec:prism}), which
+farther on, which the eyepiece then views (Figure~\ref{fig:inst-terrestrial}). The magnifying power is unchanged in size,
+$f_o/f_e$, but the image is upright and the tube is longer by $4f$. Prism binoculars do the same job with two totally reflecting prisms (Section~\ref{sec:prism}), which
 erect the image and fold the light path into a short case.
 \item \textbf{The Galilean telescope} uses a \emph{diverging} eyepiece, placed in front of the objective's focal point,
 which intercepts the converging light before the image forms (Figure~\ref{fig:inst-galilean}). The rays leave parallel and
@@ -1163,6 +1172,15 @@ on the same side of the axis as they arrived, so the image is upright, with $M=f
 short and simple but has a narrow field of view; opera glasses are Galilean telescopes. Galileo's own telescopes of 1609--10,
 with which he found the moons of Jupiter, magnified about twenty times.
 \end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{inst_terrestrial}
+\figcaption{fig:inst-terrestrial}{A terrestrial telescope in normal adjustment, drawn for $f_e=f$ and $f_o=3.75f$. The
+objective forms an inverted image in its focal plane; an erecting lens $2f$ beyond it makes a same-size copy $2f$ further on,
+inverted a second time and so upright, in the focal plane of the eyepiece. The light leaves sloping the same way as it
+arrived: the final image is upright, at the cost of $4f$ of extra tube.}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering

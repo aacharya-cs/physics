@@ -1,0 +1,28 @@
+% proj_angles: same launch speed, five angles, level ground (Ch 4, fig:projangles)
+% y = x tan(th) - x^2 / (2 Rm cos^2 th), with Rm = v0^2/g = 6 cm on the page.
+% Ranges Rm sin(2 th): 15 & 75 deg -> 3.0 cm; 30 & 60 deg -> 5.196 cm; 45 deg -> 6.0 cm (greatest).
+% Heights Rm sin^2(th)/2: 75 -> 2.80, 60 -> 2.25, 45 -> 1.50, 30 -> 0.75, 15 -> 0.20 cm.
+% Complementary pairs share a colour (and a landing point); the 45-degree path is drawn heavier.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Rm{6}
+  \fill[cSlope] (-0.3,-0.2) rectangle (6.8,0);
+  \draw[outline] (-0.3,0) -- (6.8,0);
+  \foreach \th/\col in {15/cTeal,75/cTeal,30/cPrim,60/cPrim}{
+    \pgfmathsetmacro\R{\Rm*sin(2*\th)}
+    \draw[construction,\col,domain=0:\R,samples=60] plot (\x,{\x*tan(\th)-\x*\x/(2*\Rm*cos(\th)^2)});
+  }
+  \draw[curve,cAcc,domain=0:6,samples=60] plot (\x,{\x-\x*\x/(2*\Rm*0.5)});
+  % labels
+  \node[cTeal,anchor=east,inner sep=1pt] at (0.32,1.55) {$75^\circ$};
+  \node[cPrim,anchor=south,inner sep=3.5pt] at (2.6,2.25) {$60^\circ$};
+  \node[cAcc,anchor=south,inner sep=3.5pt] at (3.0,1.5) {$45^\circ$};
+  \node[cPrim,anchor=south,inner sep=3.5pt] at (2.6,0.75) {$30^\circ$};
+  \node[cTeal,anchor=south,inner sep=3pt] at (1.5,0.2) {$15^\circ$};
+  % landing points
+  \node[dot,cTeal] at (3.0,0) {};
+  \node[dot,cPrim] at (5.196,0) {};
+  \node[dot,cAcc] at (6,0) {};
+  \node[anchor=north,font=\footnotesize,cTeal] at (3.0,-0.2) {$15^\circ$, $75^\circ$};
+  \node[anchor=north,font=\footnotesize,cPrim] at (5.0,-0.2) {$30^\circ$, $60^\circ$};
+  \node[anchor=north west,font=\footnotesize,cAcc] at (5.85,-0.2) {$45^\circ$};
+\end{tikzpicture}

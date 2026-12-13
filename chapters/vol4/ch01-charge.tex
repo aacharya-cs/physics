@@ -35,7 +35,7 @@ saying exactly where Coulomb's law stops working. The vector tools are those of
 force as a field.
 \end{motivbox}
 
-\section{Electric Charge: What Experiment Tells Us}\label{sec:charge-props}
+\section{Electric Charge: What Experiment Shows}\label{sec:charge-props}
 
 Before writing any formula, it pays to collect what simple experiments show, because every property of
 charge used in this volume is an experimental fact, not a definition chosen for convenience.
@@ -184,7 +184,7 @@ experiment, $V$ is adjusted until a drop hangs still, so that the electric force
 $|q|V/d=mg$, and $|q|=mgd/V$. The mass $m$ is found from the drop's steady speed of fall with the field off, using Stokes'
 law for viscous drag (\chref{ch:fluids}). Millikan measured many drops. Every charge came out
 as a whole multiple of \SI{1.6e-19}{\coulomb}; nobody ever found half of it. His value of $e$ was within
-about one percent of today's.
+about one per cent of today's.
 \end{remarkbox}
 
 \begin{figure}[htbp]
@@ -215,10 +215,11 @@ essential.
 A copper atom ($Z=29$, molar mass \SI{63.5}{g/mol}) is neutral. Find the total charge of all the
 electrons in \SI{1.0}{g} of copper.
 
-\stepn{1} \textbf{Atoms.} $N=(1.0/63.5)\times6.02\times10^{23}=9.5\times10^{21}$ atoms.
+\stepn{1} \textbf{Atoms.} $N_{\text{atoms}}=(1.0/63.5)\times6.02\times10^{23}=9.5\times10^{21}$, using
+Avogadro's number.
 
 \stepn{2} \textbf{Electrons and their charge.} Each atom has $29$ electrons, so there are
-$29N=2.7\times10^{23}$, carrying $2.7\times10^{23}\times1.6\times10^{-19}=\SI{4.4e4}{\coulomb}$ of negative
+$29N_{\text{atoms}}=2.7\times10^{23}$, carrying $2.7\times10^{23}\times1.6\times10^{-19}=\SI{4.4e4}{\coulomb}$ of negative
 charge. The nuclei carry exactly as much positive charge.
 
 \stepn{3} \textbf{Interpret.} Example~\ref{ex:chg-hydrogen} below shows how strong the force between
@@ -281,8 +282,8 @@ Between the two lie the \emph{semiconductors}, such as silicon and germanium, wh
 can be controlled; they are the basis of all electronics. The Earth, being a huge conductor, can accept
 or supply almost any amount of charge without its own state changing noticeably. Connecting a conductor to
 the Earth by a wire, called \emph{earthing} or \emph{grounding}, lets its charge flow away (or lets
-charge flow onto it) until it is at the Earth's potential, which for a conductor with no other charges nearby
-means neutral; this is why a charged body touched by a hand loses its charge,
+charge flow onto it) until it is at the Earth's electric potential (the quantity defined in
+\chref{ch:potential}), which for a conductor with no other charges nearby means neutral; this is why a charged body touched by a hand loses its charge,
 since the body is itself a conductor standing on the ground.
 
 \begin{trapbox}{insulators can be charged; metals can be charged}
@@ -347,8 +348,17 @@ the wrong order, the escaped electrons flow back and the conductor ends neutral.
 
 A second form of induction needs no earth wire. Put two metal spheres in contact on insulating stands,
 bring a charged rod near one of them, separate the spheres while the rod is held in place, and then
-remove the rod: the near sphere carries charge opposite to the rod and the far sphere an equal charge of
-the same sign. The total is still zero, as conservation demands.
+remove the rod (Figure~\ref{fig:chg-two-spheres}): the near sphere carries charge opposite to the rod and
+the far sphere an equal charge of the same sign. The total is still zero, as conservation demands.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_two_spheres}
+\figcaption{fig:chg-two-spheres}{Induction without an earth wire. (a) The rod drives electrons from the
+near sphere into the far one. (b) Pulling the spheres apart with the rod still in place traps the
+separated charge. (c) With the rod gone, each sphere's charge spreads over it: the near sphere is
+opposite to the rod, the far sphere has the rod's sign, and the two charges are equal and opposite.}
+\end{figure}
 
 \begin{trapbox}{conduction gives the same sign, induction the opposite}
 After contact the conductor has the same sign of charge as the charging body, and the charging body loses
@@ -400,10 +410,19 @@ The electroscope responds even to a charged body that only comes near, by induct
 separation puts like charge on both leaves. It can therefore be charged by contact or by induction
 exactly as a sphere can, and once charged it can test the sign of an unknown charge.
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_sign_test}
+\figcaption{fig:chg-sign-test}{Testing a charge with a negatively charged electroscope. The dashed lines
+mark the leaves before the rod arrives. Only a negative rod (a) makes them diverge further; a positive
+rod (b) and an uncharged rod held in the hand (c) both make them collapse, so a collapse cannot tell
+an opposite charge from no charge.}
+\end{figure}
+
 \begin{exbox}{Testing the sign of a charge}\label{ex:chg-sign-test}
 An electroscope has been charged negatively, so its leaves stand apart. A rod of unknown charge is brought
 slowly towards the cap. Explain what happens to the leaves if the rod is (a) negative, (b) positive, (c)
-an uncharged metal rod held in the hand.
+an uncharged metal rod held in the hand. Figure~\ref{fig:chg-sign-test} shows the three outcomes.
 
 \stepn{1} \textbf{Negative rod.} It repels more electrons from the cap down into the leaves. The leaves
 gain negative charge and diverge \emph{further}.
@@ -412,8 +431,10 @@ gain negative charge and diverge \emph{further}.
 some of their negative charge and \emph{collapse} partly; a strongly charged rod can pull up so many
 electrons that the leaves become positive and diverge again.
 
-\stepn{3} \textbf{Neutral rod.} The rod is polarised by the electroscope's charge, its near end becoming
-slightly positive, and so it too draws some electrons up into the cap: the leaves collapse slightly.
+\stepn{3} \textbf{Neutral rod.} The electroscope's negative charge pushes the rod's free electrons away
+from its near end, which becomes positive (held in the hand, the rod is earthed, so those electrons escape
+and it is charged positive by induction). The positive end draws some electrons up into the cap: the leaves
+collapse slightly.
 
 \stepn{4} \textbf{Conclusion.} A collapse can mean either an opposite charge or no charge. Only an
 \emph{increase} in divergence identifies the sign: it happens only for a charge of the same sign as the
@@ -423,7 +444,7 @@ electroscope's. \ans{Only increased divergence is a reliable test}
 \section{Coulomb's Law}\label{sec:coulomb}
 
 The experiments so far say that charges push and pull, and that the force weakens with distance. To
-predict anything, though, we need the force as a number: how does it depend on the two charges and on
+predict anything, though, the force is needed as a number: how does it depend on the two charges and on
 their separation? This is the question Charles-Augustin de Coulomb answered in 1785.
 
 \subsection{Measuring the force}
@@ -489,7 +510,7 @@ distances involved. Three features deserve attention.
       Newton's third law holds for charges at rest.
 \end{itemize}
 
-\subsection{Units, and why the constant is written \texorpdfstring{$1/4\pi\varepsilon_0$}{1/4 pi epsilon0}}
+\subsection{Units, and why the constant is written \texorpdfstring{$1/(4\pi\varepsilon_0)$}{1/4 pi epsilon0}}
 
 The SI unit of charge is the coulomb. Since 2019 the SI fixes the elementary charge at exactly
 $e=\SI{1.602176634e-19}{\coulomb}$, which defines the coulomb as the charge of
@@ -502,7 +523,7 @@ pays off later. The $4\pi$ is the solid angle of a whole sphere (\chref{ch:toolk
 Coulomb's law removes it from Gauss's law (\chref{ch:gauss}), from the formula for a capacitor
 (\chref{ch:capacitance}) and from the laws of electromagnetic waves (\chref{ch:emwaves}), which are used far
 more often. Units with this choice are called \emph{rationalised}. From
-equation~\eqref{eq:coulomb-mag}, $\varepsilon_0=q_1q_2/(4\pi Fr^2)$ has units \si{\coulomb^2.\newton^{-1}.\metre^{-2}}
+Equation~\eqref{eq:coulomb-mag}, $\varepsilon_0=q_1q_2/(4\pi Fr^2)$ has units \si{\coulomb^2.\newton^{-1}.\metre^{-2}}
 and, since $\SI{1}{\coulomb}=\SI{1}{\ampere.s}$ and $\SI{1}{N}=\SI{1}{kg.m.s^{-2}}$, dimensions
 $[\mathsf{M}^{-1}\mathsf{L}^{-3}\mathsf{T}^{4}\mathsf{A}^{2}]$, where $\mathsf{A}$ stands for the dimension of current.
 
@@ -523,7 +544,7 @@ standing still, so the wire stays neutral. \ans{\SI{9.0e9}{N}, the weight of abo
 \subsection{The vector form}
 
 The magnitude and a sentence about direction are enough for two charges, but with several charges in
-different directions we need the force as a vector that carries its own direction and sign. Place the
+different directions the force must be written as a vector that carries its own direction and sign. Place the
 charges at positions $\vr_1$ and $\vr_2$ from an origin (Figure~\ref{fig:chg-coulomb-vec}).
 
 \begin{figure}[htbp]
@@ -539,7 +560,7 @@ cases $\vF_{12}=-\vF_{21}$.}
 Let $\vr_{21}=\vr_2-\vr_1$ be the vector from $q_1$ to $q_2$, of length $r=|\vr_{21}|$, and let
 $\uhat{r}_{21}=\vr_{21}/r$ be the unit vector in that direction (\chref{ch:toolkit}). The force
 $\vF_{21}$ on $q_2$ due to $q_1$ lies along the line joining them, so it is a multiple of
-$\uhat{r}_{21}$. Its magnitude is equation~\eqref{eq:coulomb-mag}. For like charges, $q_1q_2>0$ and the
+$\uhat{r}_{21}$. Its magnitude is Equation~\eqref{eq:coulomb-mag}. For like charges, $q_1q_2>0$ and the
 force on $q_2$ points away from $q_1$, along $+\uhat{r}_{21}$; for unlike charges, $q_1q_2<0$ and it points
 along $-\uhat{r}_{21}$. Both cases are captured by one formula if the signed product $q_1q_2$ is kept:
 \begin{equation}\label{eq:coulomb-vec}
@@ -586,7 +607,7 @@ property of each body. Table~\ref{tab:chg-grav-compare} sets them side by side.
 \begin{tabular}{@{}p{0.27\linewidth}p{0.31\linewidth}p{0.33\linewidth}@{}}\toprule
  & \textbf{Electric} & \textbf{Gravitational}\\\midrule
 Law & $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{|q_1q_2|}{r^2}$ & $F=\dfrac{Gm_1m_2}{r^2}$\\[2mm]
-Constant & $1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$ & $G=\SI{6.67e-11}{N.m^2.kg^{-2}}$\\
+Constant & $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$ & $G=\SI{6.67e-11}{N.m^2.kg^{-2}}$\\
 Source & charge, of either sign & mass, always positive\\
 Direction & attracts or repels & always attracts\\
 Medium & reduced inside matter & unaffected by matter\\
@@ -610,7 +631,7 @@ this radius. ($m_e=\SI{9.1e-31}{kg}$, $m_p=\SI{1.67e-27}{kg}$, $G=\SI{6.67e-11}{
 same at every separation: it is a fixed property of the electron and proton.
 
 \stepn{4} \textbf{Orbital speed.} If the electric attraction supplies the centripetal force
-(\chref{ch:circdyn}), $m_ev^2/r=F_e$, so $v=\sqrt{F_er/m_e}=\SI{2.2e6}{m/s}$, less than one percent of the
+(\chref{ch:circdyn}), $m_ev^2/r=F_e$, so $v=\sqrt{F_er/m_e}=\SI{2.2e6}{m/s}$, less than one per cent of the
 speed of light. \ans{$F_e/F_g\approx2.3\times10^{39}$}
 \end{exbox}
 
@@ -637,7 +658,7 @@ forces to count, the electric force wins completely: it is what makes a table su
 \section{Superposition: The Force Due to Many Charges}\label{sec:superposition}
 
 Coulomb's law describes two charges. Real problems have many: the electrons of a molecule, the charges on
-the plates of a capacitor. To use the law at all, we need to know how the forces from several charges
+the plates of a capacitor. To use the law at all, one must know how the forces from several charges
 combine. The answer is again experimental, and it is the simplest possible.
 
 \begin{keybox}{Principle of superposition}
@@ -668,7 +689,7 @@ the net force is their vector sum. The nearer charge $q_1$ pushes harder, since 
 \begin{methodbox}{The net force on one charge}
 \begin{enumerate}[itemsep=1pt]
 \item Draw all the charges and pick the one on which the force is wanted.
-\item For each other charge, find the \emph{magnitude} from equation~\eqref{eq:coulomb-mag} and the
+\item For each other charge, find the \emph{magnitude} from Equation~\eqref{eq:coulomb-mag} and the
       \emph{direction} from ``like repel, unlike attract''; draw the arrow on the chosen charge.
 \item Look for symmetry: equal forces at equal angles have components that cancel.
 \item Resolve the remaining forces into components along chosen axes, add each component, and recombine
@@ -786,9 +807,10 @@ displacement along the line produces a restoring force: stable along the line, t
 The failure of stability in some direction is not bad luck in the choice of charges. Samuel Earnshaw
 proved in 1842 that \emph{no} arrangement of fixed charges can hold a charge in stable equilibrium by
 electrostatic forces alone: there is always some direction in which it escapes. The theorem is stated here
-without proof, because the proof needs Gauss's law (\chref{ch:gauss}): a stable point would need the field
-to point inwards from every side, so a small closed surface around it would have inward flux with no
-charge inside, which Gauss's law forbids. This is why an atom cannot be a set of charges at rest, and why
+without proof, because the proof needs Gauss's law (\chref{ch:gauss}): at a stable point the force per
+unit charge (the electric field of \chref{ch:efield}) would have to point inwards from every side, so the
+field would flow into a small closed surface around the point with no charge inside, which Gauss's law
+forbids. This is why an atom cannot be a set of charges at rest, and why
 particle traps use magnetic fields, rapidly alternating fields, or feedback.
 \end{remarkbox}
 
@@ -850,7 +872,7 @@ Units: $\si{C^2.m}/(\si{C^2.N^{-1}.m^{-2}}\cdot\si{N})=\si{m^3}$, as required.
 
 Equation~\eqref{eq:chg-threads-small} contains a useful scaling: $r\propto q^{2/3}$. If the charges leak
 away slowly, the balls drift together, and the rate at which they approach measures the rate of leakage
-(a challenge problem at the end of the chapter works this out).
+(the challenge problem ``Leaking charge'' at the end of the chapter works this out).
 
 \begin{exbox}{Weighing charge with threads}\label{ex:chg-threads}
 Two identical balls of mass \SI{0.50}{g} hang from a common point on threads \SI{30}{cm} long. Given equal
@@ -866,13 +888,14 @@ about \SI{32}{\nano\coulomb}.
 
 \stepn{4} \textbf{Check with the small-angle form.} Equation~\eqref{eq:chg-threads-small} with
 $r=\SI{0.104}{m}$ gives $q=\SI{3.20e-8}{\coulomb}$ against the exact \SI{3.23e-8}{\coulomb}: replacing
-$\tan\theta$ by $\sin\theta$ at $10^\circ$ costs under one percent. \ans{$q\approx\SI{32}{\nano\coulomb}$}
+$\tan\theta$ by $\sin\theta$ at $10^\circ$ costs under one per cent. \ans{$q\approx\SI{32}{\nano\coulomb}$}
 \end{exbox}
 
 \section{Where Coulomb's Law Stops Working}\label{sec:coulomb-limits}
 
-Every law in physics has a domain. Coulomb's law is one of the most precisely tested, but it carries four
-conditions in its statement, and each one matters.
+Every law in physics has a domain. Coulomb's law is one of the most precisely tested, but its statement
+carries three conditions (point charges, at rest, in vacuum), and each one matters; a fourth question is
+over what range of distances it has been tested.
 
 \textbf{Point charges.} The law is for charges small compared with their separation. For extended
 bodies, the force is found by superposition, splitting each body into small pieces, which
@@ -883,10 +906,19 @@ $q_1q_2/(4\pi\varepsilon_0r^2)$ with $r$ the distance between centres. Uniformly
 disturb each other's charge behave exactly as point charges at their centres (the shell theorem again,
 proved for charge in \chref{ch:gauss}).
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_metal_spheres}
+\figcaption{fig:chg-metal-spheres}{Two charged metal spheres close together, with $r$ the distance
+between centres. (a) Like charges push each other to the far sides, so the charges are effectively
+farther apart than $r$. (b) Unlike charges pull each other to the near sides, so they are effectively
+closer. The point-charge formula with $r$ therefore overestimates (a) and underestimates (b).}
+\end{figure}
+
 \begin{trapbox}{two charged metal spheres close together}
 For two metal spheres whose separation is not much larger than their radii, Coulomb's law with the
 centre-to-centre distance is only an approximation. Two spheres carrying like charges repel \emph{less}
-than this estimate, because the charges move apart (if one charge is much larger than the other, they can
+than this estimate, because the charges move apart (Figure~\ref{fig:chg-metal-spheres}; if one charge is much larger than the other, they can
 even attract at close range); unlike charges attract \emph{more}. A charged sphere
 even attracts a neutral one (by induction), although the formula gives zero.
 \end{trapbox}
@@ -905,15 +937,25 @@ F=\frac{1}{4\pi\varepsilon_0\varepsilon_r}\frac{|q_1q_2|}{r^2}.
 \]
 For air $\varepsilon_r=1.0006$, so air may be treated as vacuum; for water $\varepsilon_r\approx80$. The
 reason is the polarisation met in Section~\ref{sec:charge-props}: the medium's molecules shift their
-charges so as to partly screen each charge from the other. The formula is stated here without proof,
+charges so as to partly screen each charge from the other (Figure~\ref{fig:chg-screening}). The formula is stated here without proof,
 because the explanation needs the field and Gauss's law; \chref{ch:capacitance} gives it.
 
 \begin{remarkbox}{Why salt dissolves in water}
 In a crystal of common salt, sodium and chloride ions are held by their electric attraction. In water
 that attraction is about eighty times weaker, weak enough for the jostling of thermal motion to pull
-the ions apart. Water's large $\varepsilon_r$, which comes from its strongly polar molecules, makes it the
+the ions apart. Water's large $\varepsilon_r$, which comes from its strongly polar molecules (Figure~\ref{fig:chg-screening}), makes it the
 universal solvent of chemistry and biology.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{chg_screening}
+\figcaption{fig:chg-screening}{How a medium weakens the force. Each water molecule has a slightly
+negative oxygen end and a slightly positive hydrogen end, and turns its oppositely charged end towards
+an ion. Every ion is wrapped in a shell of opposite charge that partly cancels its pull on distant
+charges; in water the force between two ions is about eighty times weaker than in vacuum. (Schematic:
+sizes and the angle of the molecule are not to scale.)}
+\end{figure}
 
 \textbf{Scales.} The inverse-square law has been tested over an enormous range. Rutherford's scattering
 experiments (\chref{ch:nucleus}) confirmed it down to about \SI{e-14}{m}. Below about \SI{e-13}{m} quantum
@@ -945,9 +987,10 @@ it, before any second charge arrives, and so introduces the electric field.
       exchange charge with the Earth.
 \item Conduction (contact) leaves the same sign as the charging body; induction (near, earth, remove
       earth, remove body) leaves the opposite sign and costs the charging body nothing. A charged body
-      attracts a neutral one by induction or polarisation; only repulsion proves a charge.
+      attracts a neutral one by induction or polarisation; only repulsion proves a charge. A charged
+      electroscope tests a sign: only an increased divergence identifies it.
 \item Coulomb's law for point charges at rest in vacuum is $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{|q_1||q_2|}{r^2}$.
-      The constants are $1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$ and $\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$.
+      The constants are $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$ and $\varepsilon_0=\SI{8.85e-12}{C^2.N^{-1}.m^{-2}}$.
 \item In vector form, $\vF_{21}=\dfrac{q_1q_2}{4\pi\varepsilon_0}\dfrac{\vr_2-\vr_1}{|\vr_2-\vr_1|^3}$. The force
       is central and obeys the third law.
 \item In hydrogen the electric force exceeds gravity by $2.3\times10^{39}$; gravity rules large scales only
@@ -1065,7 +1108,7 @@ them is greatest when $q/Q$ is:}
 \section{Practice Problems}\label{sec:practice-charge}
 
 The problems follow the order of the chapter and grow harder towards the end. Use
-$1/4\pi\varepsilon_0=\SI{9.0e9}{N.m^2.C^{-2}}$, $e=\SI{1.6e-19}{\coulomb}$ and $g=\SI{9.8}{m/s^2}$.
+$1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$, $e=\SI{1.6e-19}{\coulomb}$ and $g=\SI{9.8}{m/s^2}$.
 
 \begin{enumerate}[itemsep=3pt]
 \item How many electrons must be removed from a neutral body to give it a charge of
@@ -1203,7 +1246,7 @@ coulomb of charge, directed downwards when the charge is positive. (This force p
 is the Earth's fair-weather electric field, the subject of \chref{ch:efield}.) A dust grain of mass
 \SI{1.0e-12}{kg} floats motionless near the ground. (a) Is the grain's charge positive or negative? (b) Find
 the number of excess electrons on the grain.
-\challengeans{(a) The electric force must be upward, to balance the weight, so the charge is negative:
+\challengeans{(a) The electric force must be upwards, to balance the weight, so the charge is negative:
 excess electrons. (b) $|q|\times130=mg=(1.0\times10^{-12})(9.8)$, so
 $|q|=\SI{7.5e-14}{\coulomb}$, which is $7.5\times10^{-14}/1.6\times10^{-19}=4.7\times10^{5}$ excess electrons.
 The answer must be a whole number; with the data given to two figures, about half a million electrons.}

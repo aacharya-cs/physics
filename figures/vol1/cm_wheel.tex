@@ -1,0 +1,28 @@
+% cm_wheel: one omega for the whole wheel, v = r omega growing with r (Ch 6, fig:cmwheel)
+% Wheel of radius 1.9 cm turning anticlockwise.  On the spoke along +x, points at
+% r = 0.63, 1.27, 1.9 cm carry velocities (up, tangential) of length 0.6 r (so 0.38, 0.76, 1.14 cm):
+% the tips lie on a straight line through the axle, the picture of v proportional to r.
+% A rim point on the spoke at 130 degrees carries the same 1.14 cm, tangential there.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\R{1.9}\def\k{0.6}
+  \fill[cMoon] (0,0) circle[radius=\R];
+  \draw[outline] (0,0) circle[radius=\R];
+  \foreach \a in {0,45,...,315} \draw[cSteel,thin line] (0,0) -- (\a:\R);
+  \fill[cSteel] (0,0) circle[radius=0.12];
+  % omega
+  \draw[rotation,cFor] (-30:0.5) arc[start angle=-30,end angle=60,radius=0.5];
+  \node[cFor] at (78:0.72) {$\omega$};
+  % line through the tips: v proportional to r
+  \draw[guide] (0,0) -- ({\R+0.25},{\k*(\R+0.25)});
+  \foreach \r in {0.633,1.267,1.9} {
+    \draw[velocity] (\r,0) -- ++(0,{\k*\r});
+    \node[dot] at (\r,0) {};
+  }
+  \node[cFor,anchor=west] at (\R+0.05,{\k*\R*0.55}) {$v=r\omega$};
+  % a rim point elsewhere: same speed, tangential
+  \draw[velocity] (130:\R) -- ++(220:{\k*\R});
+  \node[dot] at (130:\R) {};
+  \node[cFor,anchor=south east,inner sep=1pt] at ($(130:\R)+(220:{\k*\R*0.6})$) {$\vv$};
+  % radius label
+  \draw[dim] (0,-0.28) -- (\R,-0.28) node[midway,anchor=north,cSteel] {$r$};
+\end{tikzpicture}

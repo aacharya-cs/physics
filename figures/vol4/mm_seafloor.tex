@@ -1,0 +1,29 @@
+% mm_seafloor: magnetic stripes on the ocean floor (Vol IV Ch 10, fig:mm-seafloor).  Schematic plan view.
+% New crust forms at the ridge (x = 0) and moves away on both sides at the same speed (forest arrows,
+% velocity).  Lava cooling through its Curie temperature at the ridge freezes in the direction of the
+% Earth's field at that time: normal polarity (moment north, pale amber) or reversed (moment south,
+% grey).  Because both sides carry away the same record, the stripes are mirror images about the ridge.
+% Stripe boundaries at |x| = 0.5, 1.1, 1.5, 2.3, 2.8, 3.6 (widths irregular, as the reversals are).
+% Moments ink (`moment').
+\begin{tikzpicture}
+  \def\bnd{{0,0.5,1.1,1.5,2.3,2.8,3.6}}
+  \foreach \k in {0,...,5} {
+    \pgfmathsetmacro\a{\bnd[\k]}\pgfmathsetmacro\b{\bnd[\k+1]}
+    \pgfmathsetmacro\pol{mod(\k,2)==0 ? 1 : -1}
+    \ifodd\k \def\col{cMoon}\else\def\col{cAmber!45}\fi
+    \foreach \sx in {1,-1} {
+      \fill[\col] ({\sx*\a},0) rectangle ({\sx*\b},2.4);
+      \draw[moment] ({\sx*(\a+\b)/2},{1.2-0.35*\pol}) -- ({\sx*(\a+\b)/2},{1.2+0.35*\pol});
+    }
+  }
+  \draw[thin line,cSteel] (-3.6,0) rectangle (3.6,2.4);
+  \draw[thin line,cCrim,dash pattern=on 4pt off 2pt] (0,-0.15) -- (0,2.55);
+  \node[cCrim,anchor=south] at (0,2.9) {ridge: new crust};
+  \draw[velocity] (0.2,2.75) -- (1.3,2.75);
+  \draw[velocity] (-0.2,2.75) -- (-1.3,2.75);
+  \node[anchor=north] at (-2.4,-0.05) {older};
+  \node[anchor=north] at (2.4,-0.05) {older};
+  \draw[->,thin line] (4.2,0.7) -- (4.2,1.6) node[anchor=south] {north};
+  \fill[cAmber!45] (4.0,-0.7) rectangle (4.3,-0.45); \node[anchor=west] at (4.35,-0.575) {\footnotesize normal};
+  \fill[cMoon] (4.0,-1.05) rectangle (4.3,-0.8); \node[anchor=west] at (4.35,-0.925) {\footnotesize reversed};
+\end{tikzpicture}

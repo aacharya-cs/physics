@@ -1,0 +1,38 @@
+% damp_dryfriction: the block of Example ex:damp-dry, x against t (fig:damp-dryfriction)
+% m = 0.50 kg, k = 50 N/m, omega0 = 10 rad/s, F_fr/k = 0.98 cm, released from rest at x = 10.0 cm.
+% Half-swing n (n = 0..4) lasts pi/omega0 = 0.314 s and is SHM about the centre
+%   c_n = +0.98 cm (n even, moving left) or -0.98 cm (n odd, moving right):
+%   x = c_n + (x_n - c_n) cos(omega0 (t - n pi/omega0)),  x_{n+1} = 2 c_n - x_n.
+% Turning points 10.00, -8.04, 6.08, -4.12, 2.16, -0.20 cm; the block stays at -0.20 cm from t = 1.571 s.
+% The turning points lie on two straight lines |x| = 10 - 1.96 n, the equal steps of dry friction.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=10.5cm, height=3.8cm, scale only axis,
+    xmin=0, xmax=2.45, ymin=-10.5, ymax=11.5, samples=60,
+    axis x line=middle, xlabel={$t$ (\si{s})},
+    xlabel style={at={(axis description cs:1,0.5)},anchor=north east},
+    ylabel={$x$ (\si{cm})}, ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-6pt},
+    xtick={0.314,0.628,0.942,1.257,1.571}, xticklabels={$0.31$,$0.63$,$0.94$,$1.26$,$1.57$},
+    xticklabel style={font=\footnotesize,anchor=north,yshift=-1pt},
+    ytick={-8.04,-4.12,2.16,6.08,10}, yticklabels={$-8.04$,$-4.12$,$2.16$,$6.08$,$10$}]
+  % the two shifted centres
+  \draw[guide] (axis cs:0,0.98) -- (axis cs:2.35,0.98);
+  \draw[guide] (axis cs:0,-0.98) -- (axis cs:2.35,-0.98);
+  \draw[leader,cSteel] (axis cs:2.05,1.05) -- (axis cs:2.05,3.0);
+  \node[cSteel,anchor=south,font=\footnotesize,align=center] at (axis cs:2.05,3.0) {centre $+F_{\text{fr}}/k$\\ (moving left)};
+  \draw[leader,cSteel] (axis cs:2.05,-1.05) -- (axis cs:2.05,-4.0);
+  \node[cSteel,anchor=north,font=\footnotesize,align=center] at (axis cs:2.05,-4.0) {centre $-F_{\text{fr}}/k$\\ (moving right)};
+  % straight lines through the turning points: equal steps
+  \draw[cAcc,thin line,dash pattern=on 4pt off 2pt] (axis cs:0,10) -- (axis cs:1.257,2.16);
+  \draw[cAcc,thin line,dash pattern=on 4pt off 2pt] (axis cs:0.314,-8.04) -- (axis cs:1.571,-0.20);
+  % the motion, half-swing by half-swing
+  \addplot[cInk,domain=0:0.31416]       { 0.98 + 9.02*cos(deg(10*x)) };
+  \addplot[cInk,domain=0.31416:0.62832] {-0.98 - 7.06*cos(deg(10*(x-0.31416))) };
+  \addplot[cInk,domain=0.62832:0.94248] { 0.98 + 5.10*cos(deg(10*(x-0.62832))) };
+  \addplot[cInk,domain=0.94248:1.25664] {-0.98 - 3.14*cos(deg(10*(x-0.94248))) };
+  \addplot[cInk,domain=1.25664:1.5708]  { 0.98 + 1.18*cos(deg(10*(x-1.25664))) };
+  \addplot[cInk,domain=1.5708:1.95,samples=2] {-0.20};
+  \node[cAcc,anchor=south west,align=left,font=\footnotesize] at (axis cs:0.70,6.3) {turning points on straight lines:\\ each half-swing loses $2F_{\text{fr}}/k=\SI{1.96}{cm}$};
+  \draw[leader] (axis cs:1.68,-0.3) -- (axis cs:1.50,-5.6);
+  \node[anchor=north,font=\footnotesize] at (axis cs:1.50,-5.6) {stops at $-0.20$};
+\end{axis}
+\end{tikzpicture}

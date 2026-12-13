@@ -1,0 +1,47 @@
+% refr_lens_liquid: the lens of Examples ex:refr-lensmaker and ex:refr-medium (n = 1.5,
+% f = 24 cm in air) in three surroundings (fig:refr-lens-liquid).  Scale: 1 drawing unit = 24 cm.
+% 1/f_m = (n/n_m - 1)(1/R_1 - 1/R_2), with 1/R_1 - 1/R_2 = 1/12 cm^-1:
+%   air  (n_m = 1):    f = +24 cm  -> focus at x = 1.0
+%   water (n_m = 4/3): f = +96 cm  -> focus at x = 4.0
+%   CS2  (n_m = 1.63): f = -150 cm -> rays leave as if from x = -6.25 (virtual focus).
+% Rays at heights +-0.5 parallel to the axis; the medium is shown by a pale tint.
+\begin{tikzpicture}
+  \newcommand{\lensbody}{%
+    \filldraw[glass] (0,0.65) .. controls (0.17,0.25) and (0.17,-0.25) .. (0,-0.65)
+      .. controls (-0.17,-0.25) and (-0.17,0.25) .. (0,0.65);}
+  % (a) air
+  \begin{scope}
+    \draw[optic axis] (-1.6,0) -- (4.7,0);
+    \lensbody
+    \foreach \s in {1,-1}{
+      \draw[ray=0.5] (-1.4,\s*0.5) -- (0,\s*0.5);
+      \draw[ray=0.5] (0,\s*0.5) -- (1.0,0);
+      \draw[thin line,cAcc] (1.0,0) -- (1.8,-\s*0.4);}
+    \fill[cPrim] (1.0,0) circle[radius=0.05];
+    \node[anchor=west,align=left] at (-6.6,0.25) {(a) in air:\\\quad converging, $f=+\SI{24}{cm}$};
+  \end{scope}
+  % (b) water
+  \begin{scope}[yshift=-1.9cm]
+    \fill[cTeal!10] (-6.7,-0.85) rectangle (4.8,0.85);
+    \draw[optic axis] (-1.6,0) -- (4.7,0);
+    \lensbody
+    \foreach \s in {1,-1}{
+      \draw[ray=0.5] (-1.4,\s*0.5) -- (0,\s*0.5);
+      \draw[ray=0.5] (0,\s*0.5) -- (4.0,0);
+      \draw[thin line,cAcc] (4.0,0) -- (4.6,-\s*0.075);}
+    \fill[cPrim] (4.0,0) circle[radius=0.05];
+    \node[anchor=west,align=left] at (-6.6,0.25) {(b) in water, $n_m=4/3$:\\\quad weaker, $f_m=+\SI{96}{cm}$};
+  \end{scope}
+  % (c) carbon disulphide
+  \begin{scope}[yshift=-4.0cm]
+    \fill[cAmber!15] (-6.7,-0.85) rectangle (4.8,1.05);
+    \draw[optic axis] (-6.6,0) -- (4.7,0);
+    \lensbody
+    \foreach \s in {1,-1}{
+      \draw[ray=0.5] (-1.4,\s*0.5) -- (0,\s*0.5);
+      \draw[ray=0.5] (0,\s*0.5) -- (4.6,\s*0.868);
+      \draw[virtual ray] (0,\s*0.5) -- (-6.25,0);}
+    \fill[cPrim] (-6.25,0) circle[radius=0.05];
+    \node[anchor=west,align=left] at (-6.6,0.66) {(c) in carbon disulphide, $n_m=1.63$:\\\quad diverging, $f_m=-\SI{150}{cm}$};
+  \end{scope}
+\end{tikzpicture}

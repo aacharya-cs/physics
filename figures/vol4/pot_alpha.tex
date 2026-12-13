@@ -1,0 +1,25 @@
+% pot_alpha: closest approach of an alpha particle to a gold nucleus (Vol IV Ch 4, fig:pot-alpha).
+% U(r) = (2e)(79e)/(4 pi eps0 r) = 227.5 MeV fm / r  (9.0e9 x 158 x (1.6e-19)^2 / 1.6e-13 = 227.5 MeV fm).
+% Total energy E = K far away = 5.0 MeV (horizontal line).  Turning point where U = 5.0 MeV:
+% d = 227.5/5.0 = 45.5 fm (the 46 fm of the example).  The nucleus (radius about 7 fm) is shaded;
+% the particle never reaches it.  Between d and infinity the gap between the line and the curve is K.
+\begin{tikzpicture}
+\begin{axis}[bookplot,width=9.4cm,height=5.4cm,
+    xmin=0,xmax=150,ymin=0,ymax=16,
+    xlabel={$r$ (\si{fm})},ylabel={energy (\si{MeV})},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90},
+    xtick={7,45.5,100},xticklabels={$7$,$46$,$100$},ytick={5},yticklabels={$5$}]
+  \fill[cAcc!25] (axis cs:0,0) rectangle (axis cs:7,16);
+  \node[anchor=south west,font=\footnotesize] at (axis cs:8,0.4) {nucleus};
+  \addplot[cPlum,domain=14.3:150] {227.5/x};
+  \addplot[cInk,thin line,domain=0:150] {5};
+  \draw[guide] (axis cs:45.5,0) -- (axis cs:45.5,5);
+  \fill[cInk] (axis cs:45.5,5) circle[radius=1.6pt];
+  \draw[{smallhead}-{smallhead},thin line,cAcc] (axis cs:100,2.275) -- (axis cs:100,5)
+     node[midway,anchor=west,text=cAcc,font=\footnotesize] {$K$};
+  \node[cPlum,anchor=west,font=\footnotesize] at (axis cs:17,13) {$U(r)=\dfrac{(2e)(79e)}{4\pi\varepsilon_0 r}$};
+  \node[anchor=south,font=\footnotesize] at (axis cs:120,5) {total energy};
+  \node[anchor=south west,font=\footnotesize,align=left] at (axis cs:47,5.4) {turning point:\\$K=0$, $U=\SI{5.0}{MeV}$};
+\end{axis}
+\end{tikzpicture}

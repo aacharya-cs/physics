@@ -1,0 +1,38 @@
+% chg_two_spheres: induction with two touching spheres, no earth wire (Vol IV Ch 1, fig:chg-two-spheres)
+% (a) Two neutral metal spheres touch on insulating stands; a negative rod held near the
+%     left sphere pushes free electrons across into the right sphere: left +, right -.
+% (b) The spheres are pulled apart while the rod is still near: the separated charge is trapped.
+% (c) The rod is removed: each sphere keeps its charge, which spreads uniformly.  The near
+%     sphere is opposite to the rod, the far sphere has the rod's sign, the sizes are equal
+%     (three charges each here) and the total is still zero.  The rod loses nothing.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \newcommand{\chgstand}[1]{\draw[outline,fill=cAmber!40] (#1-0.08,-0.5) rectangle (#1+0.08,-1.15);
+     \draw[outline] (#1-0.4,-1.15) -- (#1+0.4,-1.15);}
+  \newcommand{\chgrod}{\draw[outline,fill=cGrey!30] (-2.35,-0.1) rectangle (-1.2,0.1);
+     \foreach \x in {-2.05,-1.75,-1.45} \pic[scale=0.5] at (\x,0) {neg charge};}
+  % (a) spheres touching
+  \begin{scope}
+    \draw[conductor] (-0.5,0) circle[radius=0.5]; \draw[conductor] (0.5,0) circle[radius=0.5];
+    \chgstand{-0.5} \chgstand{0.5} \chgrod
+    \foreach \a in {145,180,215} \pic[scale=0.5] at ($(-0.5,0)+(\a:0.33)$) {pos charge};
+    \foreach \a in {-35,0,35} \pic[scale=0.5] at ($(0.5,0)+(\a:0.33)$) {neg charge};
+    \node[anchor=north,align=center] at (-0.6,-1.25) {(a) spheres touching,\\rod near};
+  \end{scope}
+  % (b) spheres separated, rod still near
+  \begin{scope}[xshift=4.9cm]
+    \draw[conductor] (-0.5,0) circle[radius=0.5]; \draw[conductor] (0.85,0) circle[radius=0.5];
+    \chgstand{-0.5} \chgstand{0.85} \chgrod
+    \foreach \a in {145,180,215} \pic[scale=0.5] at ($(-0.5,0)+(\a:0.33)$) {pos charge};
+    \foreach \a in {-35,0,35} \pic[scale=0.5] at ($(0.85,0)+(\a:0.33)$) {neg charge};
+    \draw[{smallhead}-{smallhead},thin line,cInk] (-0.25,0.72) -- (0.6,0.72);
+    \node[anchor=north,align=center] at (-0.45,-1.25) {(b) pull apart,\\rod still near};
+  \end{scope}
+  % (c) rod removed
+  \begin{scope}[xshift=9.6cm]
+    \draw[conductor] (-0.5,0) circle[radius=0.5]; \draw[conductor] (0.85,0) circle[radius=0.5];
+    \chgstand{-0.5} \chgstand{0.85}
+    \foreach \a in {90,210,330} \pic[scale=0.5] at ($(-0.5,0)+(\a:0.3)$) {pos charge};
+    \foreach \a in {90,210,330} \pic[scale=0.5] at ($(0.85,0)+(\a:0.3)$) {neg charge};
+    \node[anchor=north,align=center] at (0.18,-1.25) {(c) remove the rod:\\equal and opposite};
+  \end{scope}
+\end{tikzpicture}

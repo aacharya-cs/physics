@@ -14,8 +14,8 @@ with a pointer to where it is used. The first twelve serve mechanics (Volume~I) 
 the next four, exponentials and logarithms, first-order rate equations, averages over a distribution and
 probability per unit time, are first needed for heat and gases (Volume~II) and for radioactivity
 (Volume~VI), and can be left until then. The last two sections, on fields, flux and circulation and on
-sinusoids, oscillation and phasors, are the mathematical foundations of oscillations and waves (Volume~III)
-and of electricity and magnetism (Volume~IV); they are longer than the others, because there the
+sinusoids, oscillation and phasors, are the mathematical foundations, respectively, of electricity and magnetism
+(Volume~IV) and of oscillations and waves (Volume~III, and the alternating currents of Volume~IV); they are longer than the others, because there the
 mathematics carries much of the physics, and they are best read just before those volumes. Read the chapter once now, quickly, for orientation. Then return
 to it whenever a step in a derivation feels unfamiliar. The test of understanding a
 tool is not stating it but saying what it is \emph{for}: the dot product
@@ -26,7 +26,7 @@ One honest warning. The calculus here is used, not proved. Where a result such a
 $\sin x$ is quoted, a mathematics course will supply the proof; this book supplies the physical
 meaning and the habit of use. That division of labour is deliberate, and it is the standard one.
 
-\section{Angles, Radians and the Trigonometric Ratios}
+\section{Angles, Radians and the Trigonometric Ratios}\label{sec:f-angles}
 
 Two facts about angles are used on almost every page of this book: that calculus requires them to be
 measured in radians, and that trigonometry is mostly used to split one vector into two perpendicular parts.
@@ -144,12 +144,12 @@ questions. Knowing which question a situation asks is more useful than knowing e
 \]
 where $\theta$ is the angle between the vectors drawn tail to tail and $A_x$, $A_y$, $A_z$ are the
 components along three perpendicular axes. It measures how much of one vector lies \emph{along} the
-other, and for non-zero vectors it vanishes exactly when they are perpendicular. \emph{Used in:} work $W=\vF\cdot\vc{d}$ and power $P=\vF\cdot\vv$ (\chref{ch:energy}).
+other (Figure~\ref{fig:tkproducts}, left), and for non-zero vectors it vanishes exactly when they are perpendicular. \emph{Used in:} work $W=\vF\cdot\vc{d}$ and power $P=\vF\cdot\vv$ (\chref{ch:energy}).
 
 \medskip
 \textbf{Vector (cross) product:} returns a \emph{vector} $\vc{A}\ex\vc{B}$ of magnitude $AB\sin\theta$,
 perpendicular to both $\vc{A}$ and $\vc{B}$, its sense fixed by a right-hand rule. Its magnitude is the
-\emph{area} of the parallelogram they span, and it vanishes when the vectors are parallel. (The
+\emph{area} of the parallelogram they span (Figure~\ref{fig:tkproducts}, right), and it vanishes when the vectors are parallel. (The
 component forms, the right-hand rule and worked uses of both products are in \chref{ch:vectors}, Section~\ref{sec:vecprod}.) \emph{Used in:} torque $\vtau=\vr\ex\vF$ and angular
 momentum $\vL=\vr\ex\vp$ (\chref{ch:rotation}).
 
@@ -157,6 +157,16 @@ momentum $\vL=\vr\ex\vp$ (\chref{ch:rotation}).
 \textbf{The memory hook:} the dot product asks ``how much \emph{along}?'', the cross product ``how much
 \emph{across}?''
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{tk_products}
+\figcaption{fig:tkproducts}{The two products of the same pair of vectors. Left: the dot product multiplies $A$
+by the shadow $B\cos\theta$ that $\vc{B}$ casts along $\vc{A}$. Right: the cross product's magnitude is
+the base $A$ times the height $B\sin\theta$, the area of the shaded parallelogram, and its direction is
+perpendicular to both, here out of the page. Turning $\vc{B}$ towards $\vc{A}$ grows the shadow and shrinks
+the area.}
+\end{figure}
 
 \section{Differentiation}
 
@@ -201,7 +211,7 @@ first turns the secant into the red \emph{tangent}, whose slope is $ds/dt$, the 
 That limiting process is the whole content of the derivative.}
 \end{figure}
 
-\begin{methodbox}{The two combination rules we need}
+\begin{methodbox}{The two combination rules needed}
 \textbf{Product rule:}
 \[
 \frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}
@@ -219,7 +229,7 @@ every sinusoid whose argument is not just $t$, and for $a=dv/dt=v\,dv/dx$ (\chre
 \end{methodbox}
 
 \begin{defbox}{Maxima and minima: where the slope is zero}
-At the top of a hill or the bottom of a valley the tangent is horizontal. So a smoothly varying
+At the top of a hill or the bottom of a valley the tangent is horizontal (Figure~\ref{fig:tkmaxmin}). So a smoothly varying
 quantity $y(x)$ is largest or smallest where
 \[
 \frac{dy}{dx}=0.
@@ -233,6 +243,15 @@ confined to a range the largest value may sit at an end of it, where the slope n
 drift in crossing a river (\chref{ch:relative}), the least force to drag a block (\chref{ch:friction}),
 and stable and unstable equilibrium (\chref{ch:energy}).
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{tk_maxmin}
+\figcaption{fig:tkmaxmin}{Left: on the way up the slope of $y=4x-x^{2}$ is positive, on the way down negative,
+so it passes through zero exactly at the top, $x=2$; the slope \emph{falling} through zero is what
+$d^{2}y/dx^{2}<0$ records. Right: $y=x^{3}$ also has a zero slope at $x=0$, but rises on both sides, so a
+zero slope alone does not guarantee a maximum or minimum.}
+\end{figure}
 
 \begin{methodbox}{Logarithmic differentiation: where the error rules come from}
 Taking a logarithm turns products into sums, and \emph{then} differentiating gives a rule for
@@ -317,8 +336,8 @@ For a small angle measured \textbf{in radians},
 \]
 The reason is visible geometrically: for a thin wedge the arc $R\theta$, the opposite side $R\sin\theta$
 and the tangent $R\tan\theta$ all shrink towards one another (Figure~\ref{fig:tksmall}, left). The error in $\sin\theta\approx\theta$
-stays below one percent up to about $14^\circ$, and in $\tan\theta\approx\theta$ up to about $10^\circ$;
-the cruder $\cos\theta\approx1$ is already one percent out at $8^\circ$.
+stays below one per cent up to about $14^\circ$, and in $\tan\theta\approx\theta$ up to about $10^\circ$;
+the cruder $\cos\theta\approx1$ is already one per cent out at $8^\circ$.
 \emph{Used in:} the derivative of a rotating unit vector (\chref{ch:circkin}), the small-angle limit of
 the conical pendulum (\chref{ch:circdyn}), and anywhere a curved arc is replaced by a straight chord.
 \end{defbox}
@@ -326,7 +345,7 @@ the conical pendulum (\chref{ch:circdyn}), and anywhere a curved arc is replaced
 \begin{figure}[htbp]
 \centering
 \tikzfig{tk_smallangle}
-\figcaption{fig:tksmall}{Left: in a wedge of angle $\theta$ the perpendicular $R\sin\theta$, the arc $R\theta$ and the tangent $R\tan\theta$ always come in that order, and they close up on one another as the wedge narrows. Right: the three graphs leave the origin with the same slope, which is exactly why the approximation works. In the shaded band ($\theta<10^\circ$) all three agree to about one percent; beyond it they part, $\tan\theta$ fastest.}
+\figcaption{fig:tksmall}{Left: in a wedge of angle $\theta$ the perpendicular $R\sin\theta$, the arc $R\theta$ and the tangent $R\tan\theta$ always come in that order, and they close up on one another as the wedge narrows. Right: the three graphs leave the origin with the same slope, which is exactly why the approximation works. In the shaded band ($\theta<10^\circ$) all three agree to about one per cent; beyond it they part, $\tan\theta$ fastest.}
 \end{figure}
 
 \begin{defbox}{The binomial approximation}
@@ -337,12 +356,21 @@ For any power $n$ (whole, negative or fractional) and a small number $x$, $|x|\l
 For a whole number $n$ this is the start of the binomial expansion,
 $(1+x)^{n}=1+nx+\tfrac12n(n-1)x^{2}+\cdots$, in which every later term carries a further factor of the
 small $x$ and can be dropped; that the same first two terms hold for any $n$ is quoted from mathematics.
-Geometrically it replaces the curve $(1+x)^{n}$ by its tangent at $x=0$, whose slope is $n$. For example,
+Geometrically it replaces the curve $(1+x)^{n}$ by its tangent at $x=0$, whose slope is $n$
+(Figure~\ref{fig:tkbinomial}). For example,
 $\sqrt{1.02}=(1+0.02)^{1/2}\approx1.01$ (true value $1.00995$), and $1/1.01^{2}\approx1-0.02=0.98$ (true
 value $0.9803$). It is the same idea as the error rule above: $(1+\Delta A/A)^{p}\approx1+p\,\Delta A/A$.
 \emph{Used in:} the fall of $g$ with height, $(1+h/R)^{-2}\approx1-2h/R$ (\chref{ch:gravitation}),
 valid only while $h\ll R$.
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{tk_binomial}
+\figcaption{fig:tkbinomial}{The binomial approximation is a tangent line. For $n=-2$ (the case of $g$ at
+height $h$, with $x=h/R$) the curve $(1+x)^{-2}$ and the line $1-2x$ touch at $x=0$ and agree within about
+$3\%$ in the shaded band. Outside it the gap, the dropped terms in $x^{2}$ and higher, grows quickly.}
+\end{figure}
 
 \begin{keybox}{The quadratic formula}
 \[
@@ -589,7 +617,7 @@ If a quantity $g$ takes the values $g_i$ with probabilities $p_i$, its \textbf{a
 expected value) is the probability-weighted sum $\langle g\rangle=\sum_i p_i\,g_i$. When the quantity
 varies continuously, like a molecular speed $v$, probability is spread out instead: a
 \textbf{distribution} $f(v)$ is defined so that $f(v)\,dv$ is the probability of a speed between $v$ and
-$v+dv$. The sum becomes an integral,
+$v+dv$, the area of a thin slice under its graph (Figure~\ref{fig:found-distribution}). The sum becomes an integral,
 \[
 \int f(v)\,dv=1,\qquad \langle g\rangle=\int g(v)\,f(v)\,dv ,
 \]
@@ -597,6 +625,16 @@ the first saying that the speed is certainly \emph{some} value (\textbf{normalis
 giving the average of any function $g$ of it. The integral is the ``sum of thin slices'' of
 Section~\ref{sec:integration}, each slice being one narrow range of speeds weighted by its probability.
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{found_distribution}
+\figcaption{fig:found-distribution}{A distribution of speeds (the shape of the Maxwell distribution of
+\chref{ch:kinetic}). The probability of a speed in a narrow range is the area of that slice, $f(v)\,dv$, and the
+whole area is $1$. The average speed $\langle v\rangle$ (solid line) lies a little to the right of the peak,
+because the tail of fast molecules pulls it up, and the rms speed $\sqrt{\langle v^{2}\rangle}$ (dashed)
+lies further right still, because squaring weights the fast tail even more.}
+\end{figure}
 
 \begin{trapbox}{the average of a square is not the square of the average}
 For the five speeds $1,2,3,4,5$ (in \si{m/s}) the mean is $\langle v\rangle=\SI{3}{m/s}$, but
@@ -622,7 +660,7 @@ not yet having happened) up to time $t$. To survive to $t+dt$ one must survive t
 survive the next $dt$, with probability $1-\lambda\,dt$. The two are independent, so the probabilities
 multiply:
 \[
-S(t+dt)=S(t)\,(1-\lambda\,dt)\qquad\Longrightarrow\qquad \frac{dS}{dt}=-\lambda S .
+S(t+dt)=S(t)\,(1-\lambda\,dt),\qquad\text{so}\qquad S(t+dt)-S(t)=-\lambda S\,dt,\qquad \frac{dS}{dt}=-\lambda S .
 \]
 \stepn{2} \textbf{Solve.} This is first-order decay (Section~\ref{sec:explog}) with $S(0)=1$, so
 \[
@@ -673,55 +711,55 @@ without proof, because it needs the theory of the binomial distribution), a frac
 negligible for $10^{18}$ nuclei but large for $100$.
 
 The third tool is a pair of definite integrals. The distribution of molecular velocities in a gas,
-derived in \chref{ch:kinetic}, is a bell-shaped curve proportional to $e^{-cv^2}$, where $c$ is a positive
+derived in \chref{ch:kinetic}, is a bell-shaped curve proportional to $e^{-av^2}$, where $a$ is a positive
 constant, and every average over it reduces to one of the two integrals below.
 
 \begin{keybox}{The two Gaussian integrals}
-For any constant $c>0$,
+For any constant $a>0$,
 \[
-\boxed{\;\int_{-\infty}^{\infty}e^{-cv^2}\,dv=\sqrt{\frac{\pi}{c}},\qquad
-\int_{-\infty}^{\infty}v^{2}e^{-cv^2}\,dv=\frac12\sqrt{\frac{\pi}{c^{3}}}\;}
+\boxed{\;\int_{-\infty}^{\infty}e^{-av^2}\,dv=\sqrt{\frac{\pi}{a}},\qquad
+\int_{-\infty}^{\infty}v^{2}e^{-av^2}\,dv=\frac12\sqrt{\frac{\pi}{a^{3}}}\;}
 \]
 The first is quoted without proof, because its standard proof squares the integral and evaluates it as
 an area integral in polar coordinates, which is beyond this book. The second follows from the first by
-differentiating both sides with respect to $c$ (allowed here because the integrand is smooth and dies
-away fast): the left side gives $-\int v^2e^{-cv^2}dv$, the right side gives
-$\sqrt\pi\cdot\big(-\tfrac12c^{-3/2}\big)$, and cancelling the minus signs gives the result. Two
-companions follow from symmetry: $\int_{-\infty}^{\infty}v\,e^{-cv^2}dv=0$, because the integrand is odd
+differentiating both sides with respect to $a$ (allowed here because the integrand is smooth and dies
+away fast): the left side gives $-\int v^2e^{-av^2}dv$, the right side gives
+$\sqrt\pi\cdot\big(-\tfrac12a^{-3/2}\big)$, and cancelling the minus signs gives the result. Two
+companions follow from symmetry: $\int_{-\infty}^{\infty}v\,e^{-av^2}dv=0$, because the integrand is odd
 (the areas for $v<0$ and $v>0$ cancel), and each integral from $0$ to $\infty$ of an even integrand is
 half of the full one.
 
 \textbf{The half-range moments.} Speeds are never negative, so averages over a speed distribution run from
-$0$ to $\infty$. Halving the two results above, and differentiating once more with respect to $c$ for the
+$0$ to $\infty$. Halving the two results above, and differentiating once more with respect to $a$ for the
 fourth power, gives the even moments; the odd ones need no Gaussian integral at all, because
-$\frac{d}{dv}\big[-e^{-cv^2}/(2c)\big]=v\,e^{-cv^2}$ exactly, and differentiating that result with respect to
-$c$ gives the next:
+$\frac{d}{dv}\big[-e^{-av^2}/(2a)\big]=v\,e^{-av^2}$ exactly, and differentiating that result with respect to
+$a$ gives the next:
 \[
-\int_0^{\infty}e^{-cv^2}dv=\frac12\sqrt{\frac{\pi}{c}},\qquad
-\int_0^{\infty}v\,e^{-cv^2}dv=\frac{1}{2c},\qquad
-\int_0^{\infty}v^{2}e^{-cv^2}dv=\frac14\sqrt{\frac{\pi}{c^{3}}},
+\int_0^{\infty}e^{-av^2}dv=\frac12\sqrt{\frac{\pi}{a}},\qquad
+\int_0^{\infty}v\,e^{-av^2}dv=\frac{1}{2a},\qquad
+\int_0^{\infty}v^{2}e^{-av^2}dv=\frac14\sqrt{\frac{\pi}{a^{3}}},
 \]
 \[
-\int_0^{\infty}v^{3}e^{-cv^2}dv=\frac{1}{2c^{2}},\qquad
-\int_0^{\infty}v^{4}e^{-cv^2}dv=\frac38\sqrt{\frac{\pi}{c^{5}}}.
+\int_0^{\infty}v^{3}e^{-av^2}dv=\frac{1}{2a^{2}},\qquad
+\int_0^{\infty}v^{4}e^{-av^2}dv=\frac38\sqrt{\frac{\pi}{a^{5}}}.
 \]
-Each step down the list is $-d/dc$ of the entry two places above it; for example
-$-\frac{d}{dc}\big(\tfrac14\sqrt\pi\,c^{-3/2}\big)=\tfrac38\sqrt\pi\,c^{-5/2}$.
+Each step down the list is $-d/da$ of the entry two places above it; for example
+$-\frac{d}{da}\big(\tfrac14\sqrt\pi\,a^{-3/2}\big)=\tfrac38\sqrt\pi\,a^{-5/2}$.
 \end{keybox}
 
 \begin{exbox}{The average of $v_x^2$ for a bell-shaped distribution}
-A velocity component $v_x$ is distributed as $f(v_x)=A\,e^{-cv_x^2}$. Find $A$ and $\langle v_x^2\rangle$.
+A velocity component $v_x$ is distributed as $f(v_x)=A\,e^{-av_x^2}$. Find $A$ and $\langle v_x^2\rangle$.
 
-\stepn{1} Normalisation: $A\sqrt{\pi/c}=1$, so $A=\sqrt{c/\pi}$.
+\stepn{1} Normalisation: $A\sqrt{\pi/a}=1$, so $A=\sqrt{a/\pi}$.
 
-\stepn{2} The average: $\langle v_x^2\rangle=A\int v_x^2e^{-cv_x^2}dv_x=\sqrt{\dfrac{c}{\pi}}\cdot
-\dfrac12\sqrt{\dfrac{\pi}{c^{3}}}=\dfrac{1}{2c}$.
+\stepn{2} The average: $\langle v_x^2\rangle=A\int v_x^2e^{-av_x^2}dv_x=\sqrt{\dfrac{a}{\pi}}\cdot
+\dfrac12\sqrt{\dfrac{\pi}{a^{3}}}=\dfrac{1}{2a}$.
 
-\stepn{3} In the Maxwell distribution $c=m/(2k_BT)$, where $m$ is the mass of a molecule, $T$ the
+\stepn{3} In the Maxwell distribution $a=m/(2k_BT)$, where $m$ is the mass of a molecule, $T$ the
 absolute temperature and $k_B$ Boltzmann's constant, so $\langle v_x^2\rangle=k_BT/m$ and
 $\tfrac12m\langle v_x^2\rangle=\tfrac12k_BT$: half of $k_BT$ of kinetic energy for each direction of
 motion, the result behind the equipartition of energy.
-\ans{$A=\sqrt{c/\pi}$; $\langle v_x^2\rangle=1/(2c)$}
+\ans{$A=\sqrt{a/\pi}$; $\langle v_x^2\rangle=1/(2a)$}
 \end{exbox}
 
 \medskip\noindent
@@ -737,7 +775,7 @@ charge, they ask what the space around a source is \emph{like}, at every point a
 a charge into it. A quantity given at every point of a region is called a \emph{field}, and three
 mathematical questions about fields recur on almost every page of Volume~IV. How much work does a field
 do along a path? How much of a field streams through a surface? And how can the shape of a source,
-before any calculation, tell us what its field must look like? This section supplies the tools for all
+before any calculation, reveal what its field must look like? This section supplies the tools for all
 three, together with the technique for adding up the contributions of a smoothly spread source. Gravity
 (\chref{ch:gravitation}) has already used each of them once without naming them; here they are named, so
 that Volume~IV can use them constantly.
@@ -1049,7 +1087,7 @@ shape, is the business of the next tool.
 \subsection{Solid angle}\label{sec:f-solidangle}
 
 An ordinary angle measures how wide a thing looks from a point, in a plane: an arc $s$ at distance $r$
-subtends $s/r$ radians (the first section of this chapter). A \textbf{solid angle} measures how large a patch looks from a point in three dimensions.
+subtends $s/r$ radians (Section~\ref{sec:f-angles}). A \textbf{solid angle} measures how large a patch looks from a point in three dimensions.
 
 \begin{defbox}{Solid angle}
 A small patch of area $dA$ at distance $r$ from a point $O$, whose normal makes the angle $\theta$ with the
@@ -1256,9 +1294,10 @@ Using the result above, find where on the axis the total is largest, and its val
 
 \stepn{1} Write $u=z/R$, so $F=(cQ/R^{2})\,u(1+u^{2})^{-3/2}$. By the product and chain rules of
 this chapter's differentiation toolkit,
-\[
-\frac{d}{du}\Big[u(1+u^{2})^{-3/2}\Big]=(1+u^{2})^{-5/2}\big[(1+u^{2})-3u^{2}\big]=\frac{1-2u^{2}}{(1+u^{2})^{5/2}} .
-\]
+\begin{align*}
+\frac{d}{du}\Big[u(1+u^{2})^{-3/2}\Big]&=(1+u^{2})^{-3/2}+u\cdot\big(-\tfrac32\big)(1+u^{2})^{-5/2}\cdot2u\\
+&=(1+u^{2})^{-5/2}\big[(1+u^{2})-3u^{2}\big]=\frac{1-2u^{2}}{(1+u^{2})^{5/2}} .
+\end{align*}
 \stepn{2} This vanishes at $u=1/\sqrt2$, that is, $z=R/\sqrt2=0.707R$; the derivative is positive before
 and negative after, so it is a maximum.
 
@@ -1401,7 +1440,7 @@ whatever the quantity is: a displacement, a charge, a current, a field. This mot
 $\omega A\cos(\omega t+\phi)$ is greatest at $x=0$ and zero at the extremes; the acceleration
 $-\omega^{2}x$ is always directed back towards $x=0$ (Figure~\ref{fig:found-shm}).
 
-\emph{Used in:} LC oscillations, the electrical twin of a mass on a spring (\chref{ch:ac}); the charge
+\emph{Used in:} the mass on a spring and the pendulum (\chsref{ch:shm}{ch:shmsystems}); LC oscillations, the electrical twin of a mass on a spring (\chref{ch:ac}); the charge
 circling in a magnetic field, whose projection on any line in the plane of its circle is simple harmonic (\chref{ch:magforce}).
 \end{keybox}
 
@@ -1496,7 +1535,7 @@ energy stored in a field, the intensity of a wave. It is the steady value that w
 square, and so the same average heating. (The same idea, applied to molecular speeds, gave the rms speed of
 Section~\ref{sec:averages}.)
 
-\emph{Used in:} rms current and voltage, and the average power $\tfrac12V_0I_0\cos\phi$ in an AC circuit
+\emph{Used in:} rms current and voltage, and the average power $\tfrac12V_0I_0\cos\phi$ in an AC circuit, with $V_0$ and $I_0$ the voltage and current amplitudes
 (\chref{ch:ac}); the average energy density and intensity of an electromagnetic wave (\chref{ch:emwaves}).
 \end{defbox}
 
@@ -1654,7 +1693,8 @@ period $T$. The two graphs have the same shape, but one has distance along its a
 \end{figure}
 
 Here $k$ is the wave number, as it is in Part~B of Volume~III and in \chref{ch:emwaves}, not the spring constant of the previous
-subsection; and $\lambda$ is a wavelength, not the linear density of Section~\ref{sec:fields}. The notation
+subsection; and $\lambda$ is a wavelength, not the linear density of Section~\ref{sec:fields} or the probability
+per unit time of Section~\ref{sec:averages}. The notation
 table of each volume says which meaning holds in which chapter.
 
 \begin{exbox}{Reading a wave equation}
@@ -1705,7 +1745,7 @@ and proportional reasoning. The next four handle change that feeds on itself and
 follow one by one: the exponential and its inverse the logarithm, the first-order rate equations
 $dy/dt=-ky$ and $dy/dt=P-ky$, averages over a probability distribution, and the probability per unit time
 of a random event, with the two Gaussian integrals that the Maxwell distribution needs. The two sections
-written for Volume~IV describe fields and oscillations. A field is pictured by field lines; the line
+written for Volumes~III and~IV describe fields and oscillations. A field is pictured by field lines; the line
 integral adds up a field along a path, and a field whose circulation round every loop is zero has a
 potential energy. Flux adds up a field through a surface; through a closed surface it counts the sources
 inside, and for an inverse-square field it is the source constant times the solid angle. Symmetry fixes the
@@ -1739,8 +1779,8 @@ arrows; a travelling wave is a sinusoid in space that moves at $\omega/k$.
       $\langle g\rangle=\int g\,f\,dv$ with $\int f\,dv=1$, and $\langle v^2\rangle\ne\langle v\rangle^2$.
 \item A constant probability per unit time $\lambda$ gives the survival probability $e^{-\lambda t}$ and
       the mean waiting time $1/\lambda$; $\lambda\,\Delta t$ is a probability only when it is small.
-\item $\int_{-\infty}^{\infty}e^{-cv^2}dv=\sqrt{\pi/c}$ and
-      $\int_{-\infty}^{\infty}v^2e^{-cv^2}dv=\tfrac12\sqrt{\pi/c^3}$.
+\item $\int_{-\infty}^{\infty}e^{-av^2}dv=\sqrt{\pi/a}$ and
+      $\int_{-\infty}^{\infty}v^2e^{-av^2}dv=\tfrac12\sqrt{\pi/a^3}$.
 \item Field lines are tangent to the field and crowd where it is strong; they are not paths.
 \item $\int_A^B\vF\cdot d\vl$ adds $F\,d\ell\cos\theta$ along a path. Path independence, zero circulation
       $\oint\vF\cdot d\vl=0$ round every loop, and the existence of a potential energy are one property.
@@ -1782,7 +1822,7 @@ $\omega=\theta/t$.}
 {Substituting the number of degrees directly, which gives an answer about $57$ times too large.}
 {A wheel of radius \SI{0.50}{m} turns through $60^\circ$. The distance moved by a point on its rim is:}
 {\SI{30}{m}}{\SI{0.52}{m}}{\SI{0.26}{m}}{\SI{1.05}{m}\archans{B}{$s=R\theta=(0.50)(\pi/3)=\SI{0.52}{m}$.
-Option (A) uses $\theta=60$ directly; option (D) uses the diameter in place of the radius.}}
+Option (A) uses $\theta=60$ directly; option (D) uses the diameter in place of the radius. Option (C) is half the arc, as for $30^\circ$.}}
 
 \archq{Differentiating to find a rate}
 {A quantity is given as a function of time, such as $x(t)$, and its rate at a particular instant is
@@ -1793,7 +1833,7 @@ $\omega$. Then substitute the instant.}
 {A particle moves along a line with $x=2\sin(3t)$, where $x$ is in metres and $t$ in seconds. Its
 velocity at $t=0$ is:}
 {$0$}{\SI{2}{m/s}}{\SI{6}{m/s}}{\SI{3}{m/s}\archans{C}{$v=dx/dt=6\cos(3t)$, which is \SI{6}{m/s} at
-$t=0$. Option (A) is the position at $t=0$; option (B) omits the chain-rule factor $3$.}}
+$t=0$. Option (A) is the position at $t=0$; option (B) omits the chain-rule factor $3$. Option (D) keeps the factor $3$ but drops the amplitude $2$.}}
 
 \archq{Integrating a varying quantity}
 {The quantity to be summed changes along the way: the area under a curve, or the total of something
@@ -1802,7 +1842,7 @@ whose rate is a given function.}
 {Multiplying the final value of $f$ by the interval, as though $f$ had been constant throughout.}
 {The area under the graph of $y=6x^2$ between $x=0$ and $x=2$ is:}
 {$8$}{$16$}{$24$}{$48$\archans{B}{$\int_0^2 6x^2\,dx=\big[2x^3\big]_0^2=16$. Option (D) is
-$y(2)\times2=24\times2$, the constant-height trap; option (C) is $y(2)$ itself.}}
+$y(2)\times2=24\times2$, the constant-height trap; option (C) is $y(2)$ itself. Option (A), $2^3$, integrates $6x^2$ as $x^3$, losing the factor $2$.}}
 
 \archq{Scaling by proportional reasoning}
 {``By what factor (or what percentage) does $y$ change if $x$ changes by \ldots?'', with a power law
@@ -1813,7 +1853,7 @@ relating them.}
 {The speed of a body of fixed mass is increased by $50\%$. Its kinetic energy increases by:}
 {$50\%$}{$100\%$}{$125\%$}{$225\%$\archans{C}{$K\propto v^2$ and $k=1.5$, so $K$ is multiplied by
 $1.5^2=2.25$, an increase of $125\%$. Option (D) mistakes the factor for the increase; option (B) is
-$n\times50\%$.}}
+$n\times50\%$. Option (A) assumes $K\propto v$.}}
 
 \archq{Exponential decay and the half-life}
 {A quantity falls by the same \emph{fraction} in equal times (a half-life, a cooling time, a decay

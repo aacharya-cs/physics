@@ -1,0 +1,28 @@
+% mm_para_align: alignment of atomic moments in a paramagnet (Vol IV Ch 10, fig:mm-para-align).
+% Schematic, 4 x 3 moments (ink, `moment').  A fixed list of random directions phi_i (degrees,
+% from the field direction, +x) is used in all three panels:
+% (a) no field: directions phi_i, net moment about zero;
+% (b) field B0 with mu B0 << k_B T: directions 0.7 phi_i, a small net moment along B0 (the bias is
+%     hugely exaggerated: at 300 K in 1 T, mu_B B/(k_B T) ~ 0.002);
+% (c) mu B0 >> k_B T (low temperature or very strong field): directions 0.1 phi_i, nearly all aligned,
+%     M close to its saturation value n_mu mu, where Curie's law fails.
+% B teal (book legend).
+\begin{tikzpicture}
+\def\angles{{170,-60,95,-140,30,-110,150,-15,-170,70,-95,125}}
+\newcommand{\parapanel}[3]{% #1 shift, #2 compression factor, #3 caption
+\begin{scope}[shift={#1}]
+  \fill[cMoon!60] (-0.1,-0.1) rectangle (2.9,2.1);
+  \draw[thin line,cSteel] (-0.1,-0.1) rectangle (2.9,2.1);
+  \foreach \i in {0,...,11} {
+    \pgfmathsetmacro\cx{0.35+0.7*mod(\i,4)}\pgfmathsetmacro\cy{0.35+0.65*int(\i/4)}
+    \pgfmathsetmacro\ph{#2*\angles[\i]}
+    \draw[moment] ({\cx-0.24*cos(\ph)},{\cy-0.24*sin(\ph)}) -- ({\cx+0.24*cos(\ph)},{\cy+0.24*sin(\ph)});
+  }
+  \node[anchor=north,align=center] at (1.4,-0.2) {#3};
+\end{scope}}
+\parapanel{(0,0)}{1}{(a) no field:\\$M=0$}
+\parapanel{(3.7,0)}{0.7}{(b) $\mu B_0\ll k_BT$:\\a small net alignment}
+\parapanel{(7.4,0)}{0.1}{(c) $\mu B_0\gg k_BT$:\\nearly all aligned}
+\draw[bfield] (4.5,2.45) -- (5.7,2.45) node[anchor=west] {$\B_0$};
+\draw[bfield] (8.2,2.45) -- (9.4,2.45) node[anchor=west] {$\B_0$};
+\end{tikzpicture}

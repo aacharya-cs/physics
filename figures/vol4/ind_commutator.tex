@@ -1,0 +1,53 @@
+% ind_commutator: slip rings and a split-ring commutator compared (Vol IV Ch 11, fig:ind-commutator)
+% Top: the connections, seen side-on.  (a) Two separate rings on the axle, each joined to
+% one end of the coil, each touched by its own brush.  (b) One ring split into two halves;
+% the brushes touch opposite halves, and every half turn the halves swap brushes.
+% Bottom: the voltage across the load over two turns of the coil, emf = emf0 sin(wt).
+% (a) slip rings pass it on unchanged: alternating.  (b) the commutator reverses the
+% connection as the emf passes through zero, so the load sees |emf0 sin(wt)|: humps of one sign.
+\begin{tikzpicture}
+  % ring: centre x, half-length w, radius r, fill
+  \def\ring#1#2#3{%
+    \fill[cAmber!45] (#1-#2,-0.42) rectangle (#1+#2,0.42);
+    \draw[outline] (#1-#2,-0.42) -- (#1+#2,-0.42) (#1-#2,0.42) -- (#1+#2,0.42);
+    \draw[outline,fill=cAmber!25] (#1+#2,0) ellipse[x radius=0.12,y radius=0.42];
+    \draw[outline] (#1-#2,0.42) arc[start angle=90,end angle=270,x radius=0.12,y radius=0.42];}
+  % ---------------- (a) slip rings
+  \begin{scope}[yshift=3.0cm]
+    \node[note,anchor=west] at (-0.3,1.4) {(a) slip rings};
+    \draw[thin line,cGrey] (-0.2,0) -- (3.4,0);
+    \ring{0.8}{0.28}{}
+    \ring{2.1}{0.28}{}
+    \node[anchor=south west,font=\footnotesize,cSteel] at (2.55,0.0) {axle};
+    \fill[cRock] (0.68,-0.80) rectangle (0.92,-0.43);
+    \fill[cRock] (1.98,-0.80) rectangle (2.22,-0.43);
+    \draw[thin line] (0.8,-0.80) -- (0.8,-1.05) -- (1.05,-1.05);
+    \draw[thin line] (2.1,-0.80) -- (2.1,-1.05) -- (1.85,-1.05);
+    \draw[thin line,fill=white] (1.05,-1.20) rectangle (1.85,-0.90);
+    \node[font=\footnotesize] at (1.45,-1.05) {load};
+  \end{scope}
+  % ---------------- (b) split ring
+  \begin{scope}[xshift=6.2cm,yshift=3.0cm]
+    \node[note,anchor=west] at (-0.3,1.4) {(b) split-ring commutator};
+    \draw[thin line,cGrey] (-0.2,0) -- (3.4,0);
+    \ring{1.45}{0.45}{}
+    \fill[white] (1.0,-0.035) rectangle (1.90,0.035);
+    \draw[hair line] (1.0,-0.035) -- (1.9,-0.035) (1.0,0.035) -- (1.9,0.035);
+    \node[anchor=south west,font=\footnotesize,cSteel] at (2.6,0.0) {axle};
+    \fill[cRock] (1.33,0.43) rectangle (1.57,0.80);
+    \fill[cRock] (1.33,-0.80) rectangle (1.57,-0.43);
+    \draw[thin line] (1.45,0.80) -- (1.45,1.0) -- (2.4,1.0) -- (2.4,-1.05) -- (2.35,-1.05);
+    \draw[thin line] (1.45,-0.80) -- (1.45,-1.05) -- (1.55,-1.05);
+    \draw[thin line,fill=white] (1.55,-1.20) rectangle (2.35,-0.90);
+    \node[font=\footnotesize] at (1.95,-1.05) {load};
+  \end{scope}
+  % ---------------- graphs
+  \foreach \xs/\fn in {0/{sin(\x r)}, 6.2/{abs(sin(\x r))}}{
+    \begin{scope}[xshift=\xs cm]
+      \draw[->,thin line] (0,0) -- (4.6,0) node[anchor=west] {$t$};
+      \draw[->,thin line] (0,-0.95) -- (0,1.1) node[anchor=south] {$V_{\text{load}}$};
+      \draw[curve,cPlum,domain=0:12.566,samples=100,variable=\x] plot ({\x*0.34},{0.75*\fn});
+    \end{scope}}
+  \node[cPlum,anchor=west,font=\footnotesize] at (1.2,-0.95) {alternating};
+  \node[cPlum,anchor=west,font=\footnotesize] at (7.0,-0.55) {one sign only};
+\end{tikzpicture}

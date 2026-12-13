@@ -1,0 +1,35 @@
+% vec_righthand: direction of the cross product (Ch 3, fig:righthand)
+% Left: A and B lie in a horizontal plane (drawn in perspective, pale fill); the fingers
+%   curl from A to B through the smaller angle, the thumb gives A x B, perpendicular to
+%   the plane (up).  B x A is the same length, pointing down (dashed, behind the plane).
+% Right: the cyclic order of the unit vectors: going round i -> j -> k gives +,
+%   e.g. i x j = k; against the arrows gives -, e.g. j x i = -k.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (O) at (0,0);
+  % the plane of A and B
+  \fill[cSlope] (-1.4,-0.55) -- (2.6,-0.55) -- (3.4,0.85) -- (-0.6,0.85) -- cycle;
+  \draw[hair line,cSteel] (-1.4,-0.55) -- (2.6,-0.55) -- (3.4,0.85) -- (-0.6,0.85) -- cycle;
+  % B x A, down (hidden below the plane)
+  \draw[vector,cInk,hidden] (O) -- (0,-1.5);
+  \node[anchor=west,inner sep=2pt] at (0,-1.3) {$\vc{B}\ex\vc{A}=-\vc{A}\ex\vc{B}$};
+  % A and B
+  \draw[vector,cPrim] (O) -- (2.2,-0.35) node[anchor=north west,inner sep=1pt] {$\vc{A}$};
+  \draw[vector,cAcc] (O) -- (1.3,0.7) node[anchor=south west,inner sep=1pt] {$\vc{B}$};
+  % the curl from A to B
+  \draw[rotation,cInk] (1.1,-0.12) to[bend right=40] (0.95,0.45);
+  \node[anchor=west,font=\footnotesize,align=left] at (2.0,0.3) {fingers curl\\[-2pt] from $\vc{A}$ to $\vc{B}$};
+  % A x B up
+  \draw[vector,cInk] (O) -- (0,2.0) node[anchor=south] {$\vc{A}\ex\vc{B}$};
+  \node[anchor=east,font=\footnotesize,align=right] at (-0.1,1.3) {thumb};
+  % --------------------------------------------- cyclic wheel
+  \begin{scope}[shift={(6.6,0.4)}]
+    \def\r{0.85}
+    \draw[thin line,cSteel,-smallhead] (100:\r) arc[start angle=100,end angle=200,radius=\r];
+    \draw[thin line,cSteel,-smallhead] (220:\r) arc[start angle=220,end angle=320,radius=\r];
+    \draw[thin line,cSteel,-smallhead] (340:\r) arc[start angle=-20,end angle=80,radius=\r];
+    \node at (90:\r) {$\ihat$};
+    \node at (210:\r) {$\jhat$};
+    \node at (330:\r) {$\khat$};
+    \node[align=center,font=\footnotesize] at (0,-1.45) {with the arrows: $+$\\[-2pt]$\ihat\ex\jhat=\khat$, $\jhat\ex\khat=\ihat$};
+  \end{scope}
+\end{tikzpicture}

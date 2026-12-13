@@ -31,12 +31,21 @@ Two beliefs about a stone whirled on a string are worth correcting now. The outw
 hand is real, but it is the third-law partner of the string's inward pull on the stone: it acts on
 the \emph{hand}, not on the stone. And if the string snaps, the stone is not flung radially outward. Nothing
 was pushing it outward; the inward pull simply stops, and by the first law (\chref{ch:newton}) the stone
-carries on in a straight line along the \emph{tangent} at the point of release.
+carries on in a straight line along the \emph{tangent} at the point of release (Figure~\ref{fig:cdsnap}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cd_snap}
+\figcaption{fig:cdsnap}{A stone whirled on a string, seen from above. (a) The string pulls the stone
+inwards and the hand outwards: the outward pull felt is on the hand, not on the stone. (b) When the
+string snaps at $P$ no horizontal force remains, so the stone keeps the velocity it had at $P$ and
+leaves along the tangent, at equal spacings in equal times, not radially outwards.}
+\end{figure}
 
 So the method is always the same two steps: \textbf{(1)} list the real forces; \textbf{(2)} resolve them
 along the radius and set the inward total equal to $mv^{2}/r$. If a tangential acceleration is also
 present, resolve along the tangent too and set that total to $ma_t$. Throughout the chapter these
-equations are written in the ground frame, which we treat as inertial; pseudo-forces appear only in
+equations are written in the ground frame, which is treated as inertial; pseudo-forces appear only in
 Section~\ref{sec:noninertial}, where the frame itself accelerates.
 
 \begin{methodbox}{The working equations}
@@ -93,7 +102,7 @@ the bob's path. The circle has radius $r=\ell\sin\theta$, \emph{not} $\ell$.}
 
 \begin{derivbox}{Speed, angular speed and period}
 \stepn{1} \textbf{Identify the real forces.} Exactly two: the tension $T$ along the string, and the
-weight $mg$ downward. (No ``centripetal force'' is drawn; see Section~\ref{sec:centralprinciple}.)
+weight $mg$ downwards. (No ``centripetal force'' is drawn; see Section~\ref{sec:centralprinciple}.)
 
 \stepn{2} \textbf{Vertical: equilibrium.} The bob stays at the same height, so
 \[
@@ -259,7 +268,7 @@ the rider outward unless something compensates. Leaning is that compensation (Fi
 (inward). Their resultant must pass through the centre of gravity $G$, the point at which the weight
 acts (in uniform gravity, the centre of mass of \chref{ch:com}); otherwise there is a net torque
 about $G$ and the cyclist starts to rotate, that is, falls over. (Torque is treated fully in
-\chref{ch:rotation}. Here we need one fact: a body that is not starting to rotate has zero net torque,
+\chref{ch:rotation}. Here one fact is needed: a body that is not starting to rotate has zero net torque,
 or \emph{moment}, about $G$, even while $G$ accelerates. About any other point this fails for an
 accelerating body.)
 
@@ -340,8 +349,9 @@ r=\frac{a}{2}\sec30^\circ=\frac{a}{\sqrt3}
 from each vertex.
 
 \stepn{2} \textbf{Find the net force on one particle.} It is pulled by the other two, each with
-$F=\dfrac{Gm^{2}}{a^{2}}$, where $G$ is the gravitational constant (not the point $G$ of the cyclist; Newton's law of gravitation, developed in \chref{ch:gravitation}; only this
-inverse-square form is needed here), and the angle between those two pulls is $60^\circ$. Their resultant is
+$F=\dfrac{Gm^{2}}{a^{2}}$ by Newton's law of gravitation (developed in \chref{ch:gravitation}; only this
+inverse-square form is needed here), where $G$ is the gravitational constant, not the point $G$ of the
+cyclist. The angle between the two pulls is $60^\circ$, so their resultant is
 \[
 F_{\text{net}}=2F\cos30^\circ=\sqrt3\,\frac{Gm^{2}}{a^{2}},
 \]
@@ -466,7 +476,7 @@ that is why static friction is right for a car on a bend.
 
 \subsection{By friction alone (a flat road)}
 On a level road the normal force is vertical and contributes nothing sideways, so friction between tyre
-and road must do the entire job of turning the car. We ask how fast the car may go before friction runs
+and road must do the entire job of turning the car. The question is how fast the car may go before friction runs
 out.
 
 \begin{derivbox}{The skid speed}
@@ -521,7 +531,7 @@ banking suits cars, lorries and motorcycles alike.
 \subsection{By friction and banking together (the real case)}
 Real roads are banked \emph{and} rough, and vehicles travel them at many speeds. Friction is now the
 awkward force, because both its size and its direction depend on the speed. Rather than a single safe speed there
-is now a \emph{band} of them, and we want its two edges.
+is now a \emph{band} of them, and the task is to find its two edges.
 
 \begin{motivbox}{How friction knows which way to point}
 Friction's direction is decided by the vehicle's speed relative to the design speed
@@ -537,7 +547,7 @@ where it reaches that ceiling in each direction.
 
 \begin{derivbox}{Deriving the limiting speeds}
 \stepn{1} \textbf{Fastest case.} The vehicle tends to slide up and out, so friction acts \emph{down} the
-slope at its limit $\mu N$. Its components are $\mu N\cos\theta$ inward and $\mu N\sin\theta$ downward.
+slope at its limit $\mu N$. Its components are $\mu N\cos\theta$ inward and $\mu N\sin\theta$ downwards.
 \[
 \text{Vertical: } N\cos\theta-\mu N\sin\theta=mg,
 \qquad
@@ -639,14 +649,14 @@ to the outer ones. When the inner wheels carry nothing at all, the vehicle tips.
 \begin{figure}[htbp]
 \centering
 \tikzfig{cd_topple}
-\figcaption{fig:topple}{Seen from behind, with the centre of the bend to the left. Toppling. The wheels are $2a$ apart and the centre of gravity is at height $h$.
+\figcaption{fig:topple}{Toppling, seen from behind with the centre of the bend to the left. The wheels are $2a$ apart and the centre of gravity is at height $h$.
 Friction $f$ at road level has a moment about $G$ that unloads the inner wheel ($N_2$) and loads the
 outer one ($N_1$). When $N_2$ reaches zero, the vehicle overturns.}
 \end{figure}
 
 \begin{derivbox}{The toppling speed}
 Take a vehicle of mass $m$ on a level bend of radius $r$, with $N_1$ and $N_2$ the total normal
-reactions on the outer and inner wheels and $f$ the total friction (Figure~\ref{fig:topple}).
+forces on the outer and inner wheels and $f$ the total friction (Figure~\ref{fig:topple}).
 
 \stepn{1} \textbf{Vertical equilibrium:} $N_1+N_2=mg$.
 
@@ -655,14 +665,14 @@ reactions on the outer and inner wheels and $f$ the total friction (Figure~\ref{
 \stepn{3} \textbf{Rotational equilibrium about $G$.} The vehicle is not rotating, so moments about the
 centre of gravity must balance. (As for the cyclist, take moments about $G$ itself: the vehicle is
 accelerating, and about any other point the balance would need an extra term.) With the wheels $2a$
-apart and $G$ at height $h$, the outer reaction $N_1$ (lever arm $a$) turns the vehicle one way, and the
-inner reaction $N_2$ (arm $a$) and friction (arm $h$) turn it the other:
+apart and $G$ at height $h$, the outer normal force $N_1$ (lever arm $a$) turns the vehicle one way, and the
+inner one $N_2$ (arm $a$) and friction (arm $h$) turn it the other:
 \[
 N_1 a = N_2 a + f h.
 \]
 \textbf{Read this:} friction's moment $fh$ is what forces $N_1$ to exceed $N_2$.
 
-\stepn{4} \textbf{Solve for the inner reaction.} Substituting $N_1=mg-N_2$ and $f=mv^{2}/r$,
+\stepn{4} \textbf{Solve for the inner normal force.} Substituting $N_1=mg-N_2$ and $f=mv^{2}/r$,
 \[
 N_2=\frac{mg}{2}-\frac{mv^{2}}{r}\cdot\frac{h}{2a}.
 \]
@@ -722,8 +732,8 @@ it cannot; it goes \textbf{slack}, and the particle leaves the circle.
 \subsection{The two master equations}
 Consider a small bob of mass $m$ tied to a light inextensible string, swung in a vertical circle and
 given a speed $u$ at the lowest point. Nothing drives it after that; it coasts. While the string is taut
-its length is also the radius of the circle, so in this section's theory we call it $R$ (the worked
-examples use $\ell$). We want the \emph{speed} and the \emph{tension} at an arbitrary position,
+its length is also the radius of the circle, so in this section's theory it is called $R$ (the worked
+examples use $\ell$). The aim is the \emph{speed} and the \emph{tension} at an arbitrary position,
 specified by the angle $\theta$ turned from the bottom (Figure~\ref{fig:vcgen}); every other result in the section follows from
 these two.
 
@@ -801,12 +811,12 @@ conservation gives $v_{\text{bottom}}^{2}-v_{\text{top}}^{2}=4gR$ across the hei
 
 \subsection{The critical condition for completing the circle}
 Give the bob too little speed at the bottom and it will not get round; give it enough and it will.
-We now find the critical launch speed between the two.
+The derivation below finds the critical launch speed between the two.
 
 \begin{derivbox}{$u_{\min}=\sqrt{5gR}$}
 \stepn{1} \textbf{Where is the danger point?} The tension falls steadily as the bob rises, so it is
 smallest at the very top. If the string goes slack anywhere, it goes slack there first, and the top is
-the only point we need to test.
+the only point that needs testing.
 
 \stepn{2} \textbf{Impose the physical constraint.} A string cannot push, so $T\ge0$. At the top:
 \[
@@ -1042,7 +1052,7 @@ F=m\left(g+\frac{v^{2}}{r}\right).
 \[
 F=16000\left(9.8+\frac{250^{2}}{2000}\right)=16000\,(9.8+31.25)=\boxed{\SI{6.57e5}{N}}
 \]
-\ans{\SI{6.57e5}{N}, upward}
+\ans{\SI{6.57e5}{N}, upwards}
 
 \smallskip
 \textbf{The physical point:} this is about $4.2$ times the plane's weight, and the $v^{2}/r$ term, not
@@ -1208,7 +1218,7 @@ An \emph{inertial} frame is one in which the first law holds (\chref{ch:newton})
 accelerates or rotates relative to an inertial frame is \emph{non-inertial}: in it a free body appears
 to accelerate with no real force acting, so Newton's laws fail unless they are corrected.
 No real frame is exactly inertial: the ground shares the Earth's spin, whose centripetal acceleration
-at the equator is about \SI{0.034}{m/s^2}, a third of a percent of $g$. That is negligible in this
+at the equator is about \SI{0.034}{m/s^2}, a third of a per cent of $g$. That is negligible in this
 book's problems, which is why the ground is treated as inertial.
 \end{defbox}
 
@@ -1259,7 +1269,7 @@ second law rather than a balance, and $T\cos\theta=mg$ as before. The equations,
 same; only their interpretation differs.
 
 \begin{keybox}{Effective gravity}
-Inside a lift accelerating up at $a_0$, every body carries an extra pseudo-force $ma_0$ downward, so it
+Inside a lift accelerating up at $a_0$, every body carries an extra pseudo-force $ma_0$ downwards, so it
 behaves as if gravity were $g_{\text{eff}}=g+a_0$. Accelerating down, $g_{\text{eff}}=g-a_0$ (and zero in
 free fall). To solve almost any in-lift problem (apparent weight, pulleys, projectiles, pendulum
 periods), replace $g$ by $g_{\text{eff}}$. In general, in a frame translating with acceleration $\va_0$,
@@ -1270,7 +1280,7 @@ $\sqrt{g^{2}+a_0^{2}}$, and the bob hangs along it.
 \begin{exbox}{Apparent weight in a lift, from inside the lift}
 A person of mass $m$ stands on a scale in a lift accelerating up at $a_0$. \chref{ch:newton} found the
 scale reading in the ground frame: $N-mg=ma_0$. In the lift's frame the person is at rest under $N$, the
-weight $mg$ and the pseudo-force $ma_0$ downward, so $N-mg-ma_0=0$. Either way $N=m(g+a_0)=mg_{\text{eff}}$:
+weight $mg$ and the pseudo-force $ma_0$ downwards, so $N-mg-ma_0=0$. Either way $N=m(g+a_0)=mg_{\text{eff}}$:
 the scale reads the effective weight. Accelerating down, $N=m(g-a_0)$, and in free fall ($a_0=g$)
 $N=0$. \ans{$N=m(g\pm a_0)$}
 \end{exbox}
@@ -1318,19 +1328,20 @@ cut in it, and a particle is gently placed inside the groove at a distance $a$ f
 the particle's speed \emph{relative to the table} when its distance from the centre has grown to $b$.
 
 \stepn{1} \textbf{Choose the frame deliberately.} Work in the frame of the \emph{table}. The particle
-then moves along a straight line (the groove), and we must include the centrifugal pseudo-force.
+then moves along a straight line (the groove), and the centrifugal pseudo-force must be included.
 
 \stepn{2} \textbf{Write the force along the groove.} At distance $x$ from the axis the outward
 centrifugal force is $m\omega^{2}x$. The groove is smooth, and its wall pushes only \emph{sideways}, so
-along the groove this is the only force:
+along the groove this is the only force. With $v$ the speed along the groove,
 \[
-ma = m\omega^{2}x
+m\frac{dv}{dt} = m\omega^{2}x
 \qquad\Longrightarrow\qquad
-a=\omega^{2}x.
+\frac{dv}{dt}=\omega^{2}x.
 \]
+(The acceleration is written $dv/dt$ here because the letter $a$ is the starting distance.)
 
 \stepn{3} \textbf{The acceleration depends on position, not time}, so use the chain-rule form
-$a=\dfrac{dv}{dt}=\dfrac{dv}{dx}\dfrac{dx}{dt}=v\dfrac{dv}{dx}$ rather than any constant-acceleration
+$\dfrac{dv}{dt}=\dfrac{dv}{dx}\dfrac{dx}{dt}=v\dfrac{dv}{dx}$ rather than any constant-acceleration
 formula:
 \[
 v\frac{dv}{dx}=\omega^{2}x.
@@ -1398,7 +1409,7 @@ A rotating frame requires \emph{two} pseudo-forces. The centrifugal force $m\ome
 second correction, the \textbf{Coriolis force} $2m(\vv_{\text{rel}}\ex\vomega)$, where $\vv_{\text{rel}}$ is the
 velocity relative to the frame and $\vomega$ the frame's angular velocity vector, along the axis
 (\chref{ch:circkin}); it is perpendicular to both. In the groove problem it points across the groove, so the wall's normal force
-absorbs it and it never enters the along-groove equation; that is why we could ignore it. On the
+absorbs it and it never enters the along-groove equation; that is why it could be ignored. On the
 rotating Earth the Coriolis force deflects winds, giving cyclones their spin, and bends the paths of
 long-range projectiles. It lies beyond this syllabus.
 \end{remarkbox}
@@ -1429,8 +1440,8 @@ with the same magnitude $m\omega^{2}r$ (Figure~\ref{fig:artgrav}, left).
 
 \stepn{3} \textbf{Compare with standing on Earth.} There the floor pushes up on a person with $N=mg$ and the person
 presses down on it with $mg$. At the point of contact the two situations are mechanically identical: a
-surface pushes on the feet and the skeleton carries that push up through the body. The sensation we
-\emph{call} weight is that compression, so, standing still, the body cannot tell the two apart.
+surface pushes on the feet and the skeleton carries that push up through the body. The sensation
+\emph{called} weight is that compression, so, standing still, the body cannot tell the two apart.
 (Moving, or comparing head with feet, it can, as the remark below shows.) Setting $m\omega^{2}r=mg_{\text{eff}}$,
 the effective gravity is
 \[
@@ -1584,8 +1595,8 @@ Artificial gravity    & $g_{\text{eff}}=\omega^{2}r$\\
 Circular dynamics questions are dominated by two set pieces: the banked road and the vertical circle.
 The five types below cover those and the closely related conical pendulum and rotor, in the order of the
 chapter. Every one is solved
-by the same opening: draw the real forces, choose horizontal (radial) and vertical axes, which put the
-whole acceleration along one axis, and set the inward resultant equal to $mv^2/r$.
+by the same opening: draw the real forces, take one axis along the radius, so that the inward
+acceleration lies along it, and set the inward resultant equal to $mv^2/r$.
 
 \archq{Conical pendulum}
 {``A bob whirls in a horizontal circle on a string making angle $\theta$ with the vertical, find the
@@ -1597,20 +1608,20 @@ than the weight.}
 always tighter than the weight.}
 {A conical pendulum's string makes $60^\circ$ with the vertical. The tension is:}
 {$mg/2$}{$mg$}{$2mg$}{$\sqrt3\,mg$\archans{C}{$T=\dfrac{mg}{\cos60^\circ}=\dfrac{mg}{0.5}=2mg$. (A) multiplies
-by $\cos60^\circ$ instead of dividing; (B) is the trap $T=mg$.}}
+by $\cos60^\circ$ instead of dividing; (B) is the trap $T=mg$. (D), $mg\tan60^\circ$, is the horizontal (centripetal) force, not the tension.}}
 
 \archq{The rotor and death well}
 {``A person is pressed against the inside wall of a rotating cylinder, find the minimum angular speed
 so they do not slide down.''}
 {The \emph{normal} force points inward and supplies the centripetal force, $N=m\omega^2r$; \emph{friction}
-acts \emph{upward} and must support the weight, $\mu N\ge mg$. Combining,
+acts \emph{upwards} and must support the weight, $\mu N\ge mg$. Combining,
 $\boxed{\omega_{\min}=\sqrt{\dfrac{g}{\mu r}}}$, independent of mass.}
 {Taking friction as horizontal. Here the wall is vertical, so the normal force is horizontal and
 friction is \emph{vertical}: the reverse of the usual floor case.}
 {In a rotor of radius \SI{2}{m} with $\mu=0.5$ ($g=\SI{10}{m/s^2}$), the minimum angular speed is:}
 {\SI{3.2}{rad/s}}{\SI{2.2}{rad/s}}{\SI{1}{rad/s}}{\SI{10}{rad/s}\archans{A}{
 $\omega_{\min}=\sqrt{\dfrac{g}{\mu r}}=\sqrt{\dfrac{10}{0.5\times2}}=\sqrt{10}\approx\SI{3.2}{rad/s}$.
-(B) leaves out $\mu$; (D) forgets the square root.}}
+(B) leaves out $\mu$; (D) forgets the square root. (C), $\mu r$, loses both $g$ and the root.}}
 
 \archq{Banked or level road}
 {``Find the angle of banking for a road of radius $r$ at speed $v$,'' or the maximum safe speed on a
@@ -1626,7 +1637,7 @@ $N=mg\cos\theta+\dfrac{mv^2}{r}\sin\theta$.}
 ($g=\SI{10}{m/s^2}$):}
 {$\tan\theta=0.2$}{$\tan\theta=0.4$}{$\tan\theta=2$}{$\tan\theta=4$\archans{B}{
 $\tan\theta=\dfrac{v^2}{rg}=\dfrac{400}{100\times10}=0.4$, that is, $\theta\approx21.8^\circ$.
-(A) is $v/r$, which is not even dimensionless; (D) forgets $g$.}}
+(A) is $v/r$, which is not even dimensionless; (D) forgets $g$. (C), $v/g$, uses $v$ where $v^2/r$ belongs.}}
 
 \archq{Banked road with friction}
 {``Find the maximum (or minimum) safe speed on a banked road when friction is also present.''}
@@ -1657,7 +1668,7 @@ exceed $2\sqrt{gR}$.}
 the highest point is:}
 {\SI{2}{m/s}}{\SI{4}{m/s}}{\SI{8}{m/s}}{\SI{16}{m/s}\archans{B}{$v_t^{\min}=\sqrt{gR}
 =\sqrt{10\times1.6}=\sqrt{16}=\SI{4}{m/s}$. (C) is $2\sqrt{gR}$, the bottom speed for a \emph{rod};
-(D) forgets the square root.}}
+(D) forgets the square root. (A) is too slow: the string would go slack before the top.}}
 
 \section{Practice Problems}\label{sec:practice10}
 
@@ -1808,4 +1819,4 @@ in a vertical circle, where energy conservation must supply the speed. In an acc
 pseudo-force $-m\va_0$ (in a rotating frame, the centrifugal force) and Newton's laws work again.
 \end{itemize}
 \textbf{The thread into Part C:} solving $\vF=m\va$ through every instant is powerful but laborious. Next
-we find shortcuts, conserved quantities that connect a motion's endpoints without the middle.
+come shortcuts, conserved quantities that connect a motion's endpoints without the middle.

@@ -127,8 +127,9 @@ upward displacement) and \textbf{troughs} (greatest downward displacement), as i
 Figure~\ref{fig:wav-transverse}. Waves on strings and ropes, the wobble of a drumhead, seismic S-waves and
 light are all transverse. Because the oscillation lies in the plane perpendicular to the travel, a
 transverse wave has a property no longitudinal wave can have, a \textbf{polarisation}: the oscillation can
-be vertical, horizontal, or anything between. That is what polarising sunglasses exploit: glare reflected
-off a road is mostly horizontally polarised light, and the glasses block that orientation.
+be vertical, horizontal, or anything between, and a slit that passes one direction of oscillation stops the
+one at right angles to it (Figure~\ref{fig:wav-polarisation}). That is what polarising sunglasses exploit: glare
+reflected off a road is mostly horizontally polarised light, and the glasses block that orientation.
 
 \begin{figure}[htbp]
 \centering
@@ -136,6 +137,15 @@ off a road is mostly horizontally polarised light, and the glasses block that or
 \figcaption{fig:wav-transverse}{A transverse wave on a string. The wave travels to the right; each particle
 (the dots, shown at the instant drawn) moves only up and down along its own vertical line, at right angles
 to the travel. Crests and troughs are the points of greatest displacement.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_polarisation}
+\figcaption{fig:wav-polarisation}{Polarisation, which only a transverse wave has. (a) A rope shaken up and
+down passes through a vertical slit unchanged. (b) The same rope shaken side to side is held still by the
+slit, and nothing travels beyond it. A longitudinal wave, whose particles move along the rope, would pass
+through the slit either way, so it has no polarisation.}
 \end{figure}
 
 \textbf{Longitudinal: the particles move along the direction of travel.} Now take a slinky stretched on a
@@ -160,7 +170,7 @@ row is crowded (a compression); where they have moved apart it is thinned (a rar
 
 One slinky carries both: flicked sideways, it carries a transverse pulse; pushed and pulled, a longitudinal one.
 Same medium, same tension, two different waves, distinguished only by the direction of the particle
-motion. In a longitudinal wave we write the displacement of a particle from its home as $s(x,t)$ rather
+motion. In a longitudinal wave the displacement of a particle from its home is written $s(x,t)$ rather
 than $y$, as a reminder that it lies \emph{along} the $x$-axis, the line of travel; the mathematics of
 the two kinds of wave is otherwise identical. How the pressure of the air follows from $s$ is worked out in
 Section~\ref{sec:sound-pressure}, once the tool it needs, the partial derivative, is in hand.
@@ -186,7 +196,7 @@ gravity and surface tension, and the water there moves in small circles, partly 
 Light is transverse but not mechanical, so this table does not apply to it.
 \end{tablebox}
 
-\why{The rule of Table~\ref{tab:wav-media} that fluids carry no transverse waves is how we know what the
+\why{The rule of Table~\ref{tab:wav-media} that fluids carry no transverse waves is how seismologists know what the
 inside of the Earth is made of. An earthquake launches both kinds of wave: longitudinal P-waves and
 transverse S-waves. Seismometers around the globe record P-waves arriving almost everywhere, but the S-waves
 cast a huge \emph{shadow}: beyond about $104^\circ$ of arc from the earthquake they never arrive
@@ -305,8 +315,17 @@ frequency is stamped on the wave by the source and never changes afterwards, eve
 into water or a wall, because each layer of the new medium is shaken at whatever rate its neighbour
 shakes it. But the \emph{speed} belongs to the medium: sound travels at about \SI{343}{m/s} in air at
 \SI{20}{\celsius} and about \SI{1480}{m/s} in water. So when a wave crosses from air into water, with $f$
-fixed and $v$ jumping, the wavelength stretches to match, $\lambda=v/f$. Frequency is the wave's
-fingerprint; wavelength is negotiable.}
+fixed and $v$ jumping, the wavelength stretches to match, $\lambda=v/f$ (Figure~\ref{fig:wav-air-water}).
+Frequency is the wave's fingerprint; wavelength is negotiable.}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_air_water}
+\figcaption{fig:wav-air-water}{A sound wave passing from air into water, drawn as the density of the medium
+(darker is more compressed). Every compression that reaches the boundary crosses it, so the frequency is
+the same on both sides; the water carries each compression away $1480/343\approx4.3$ times faster, so the
+compressions there are $4.3$ times farther apart.}
+\end{figure}
 
 \begin{trapbox}{``a louder sound, or a higher one, travels faster''}
 Neither does. How hard and how often the source shakes the medium set the amplitude and the frequency; the
@@ -443,8 +462,8 @@ eighth of a period later (dashed); the marked crest has moved to the right. Righ
 at the same two instants; the crest has moved to the left by the same distance.}
 \end{figure}
 
-The argument does not need a sinusoid. Any shape $f$ that moves without changing towards $+x$ at speed $v$
-is described by $y=f(x-vt)$, and one moving towards $-x$ by $y=g(x+vt)$ (Foundations,
+The argument does not need a sinusoid. Any shape that moves without changing towards $+x$ at speed $v$
+is described by $y=f(x-vt)$, where $f$ names the shape (a function, not the frequency), and one moving towards $-x$ by $y=g(x+vt)$ (\chref{ch:toolkit},
 Section~\ref{sec:f-wave}): a crest sits wherever the argument has the crest's value, and that place moves
 at $v$. This is how the exams test single pulses.
 
@@ -453,7 +472,7 @@ A wave is described by $y=0.02\sin(200\pi t-4\pi x)$ in SI units, the order in w
 Find $A$, $\lambda$, $f$, $T$, $v$, the direction of travel, and the greatest particle speed.
 
 \emph{Bring it to this book's form.} Since $\sin(-\theta)=-\sin\theta$, and a shift of half a cycle
-reverses the sign, $\sin(\theta+\pi)=-\sin\theta$, we have
+reverses the sign, $\sin(\theta+\pi)=-\sin\theta$, it follows that
 $y=-0.02\sin(4\pi x-200\pi t)=0.02\sin(4\pi x-200\pi t+\pi)$: the same wave as $A\sin(kx-\omega t)$ with a
 phase constant $\phi=\pi$. A phase constant changes where each particle starts, never the speed or the
 wavelength, so match term by term: $A=\SI{0.02}{m}$, $k=4\pi$ \si{rad/m}, $\omega=200\pi$ \si{rad/s}. The
@@ -967,10 +986,6 @@ the last: its tension grows towards the top, so it is not uniformly stretched, a
 What goes wrong when the slopes are not small is described next.
 \end{keybox}
 
-This result is used throughout the rest of the part. \chref{ch:wavespeed} recalls it and asks the same
-question of other media, finding the same pattern each time: the square root of an elastic property over an
-inertial one.
-
 \textbf{Where the wave equation and the string speed stop working.} Both were derived for small slopes. For a large amplitude the
 tension changes as the string stretches, $\sin\theta$ and $\tan\theta$ part company, and pulses change
 shape as they travel. A real string also has some stiffness, which makes short wavelengths travel slightly
@@ -978,6 +993,10 @@ faster than long ones (a piano string's overtones are slightly sharp for this re
 which makes the amplitude decay. And in many media the speed depends on the wavelength (\emph{dispersion}):
 water waves and light in glass are examples, and in them a pulse spreads out because its sinusoidal
 components drift apart.
+
+The string speed is used throughout the rest of the part. \chref{ch:wavespeed} recalls it and asks the same
+question of other media, finding the same pattern each time: the square root of an elastic property over an
+inertial one.
 
 \section{Energy and Intensity}\label{sec:wave-energy}
 
@@ -1006,7 +1025,7 @@ along the axis and rises by $dy=(\partial y/\partial x)\,dx$, so by Pythagoras i
 \sqrt{dx^2+dy^2}=dx\sqrt{1+\Big(\frac{\partial y}{\partial x}\Big)^2}
 \approx dx\left[1+\frac12\Big(\frac{\partial y}{\partial x}\Big)^2\right],
 \]
-using the binomial approximation $\sqrt{1+\epsilon}\approx1+\tfrac12\epsilon$ for small $\epsilon$ (Foundations,
+using the binomial approximation $\sqrt{1+\epsilon}\approx1+\tfrac12\epsilon$ for small $\epsilon$ (\chref{ch:toolkit},
 Section~\ref{sec:approx}). So the piece is longer than $dx$ by $\tfrac12(\partial y/\partial x)^2dx$.
 
 \stepn{3} \textbf{Potential: the work to stretch it.} Lengthening the piece means pulling its ends apart against
@@ -1244,7 +1263,19 @@ large. The cone is the same in both places; only its cross-section grows.}
 the source's size), emission equal in all directions (a loudspeaker is louder in front), no absorption (air
 absorbs high frequencies noticeably over hundreds of metres), and no reflections (indoors, echoes from walls
 keep the level up). A long source such as a busy road or a long fluorescent tube spreads its power over
-cylinders, not spheres, and its intensity falls only as $1/r$ (Challenge~\ref{chal:wav-line}).
+cylinders, not spheres, and its intensity falls only as $1/r$, so each doubling of the distance lowers the
+level by \SI{3}{dB} rather than \SI{6}{dB} (Figure~\ref{fig:wav-point-line} and
+Challenge~\ref{chal:wav-line}; the decibel is defined next).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{wav_point_line}
+\figcaption{fig:wav-point-line}{How fast a sound fades with distance depends on the shape of its source.
+From a point source the power spreads over spheres ($\Inten\propto1/r^2$) and the level falls by
+\SI{6}{dB} for each doubling of the distance; from a long line source it spreads over cylinders
+($\Inten\propto1/r$) and falls by only \SI{3}{dB}. Sixteen times farther away, the car is \SI{24}{dB}
+quieter, the road only \SI{12}{dB}.}
+\end{figure}
 
 \subsection{Loudness and the decibel}
 
@@ -1611,9 +1642,9 @@ energy change if the pulse is made half as wide with the same height? Explain ph
 =v^2f''(u)$ and $\partial^2y/\partial x^2=f''(u)$. (b) Kinetic and potential densities are equal (both
 $\tfrac12F_T(\partial y/\partial x)^2$), so the energy per unit length is $F_T(\partial y/\partial x)^2$, with
 $\partial y/\partial x=-(2u/a^2)y$. Then
-$E=F_T\dfrac{4A^2}{a^4}\displaystyle\int_{-\infty}^{\infty}u^2e^{-2u^2/a^2}\,du$. With the Gaussian integral of
-the Foundations (Section~\ref{sec:averages}), $\int u^2e^{-cu^2}du=\tfrac12\sqrt{\pi/c^3}$ with $c=2/a^2$, the
-integral is $\tfrac12\sqrt\pi\,a^3/(2\sqrt2)$, so $E=F_TA^2\sqrt{\pi/2}\,/a$. (c) $E\propto1/a$: halving the
+$E=F_T\dfrac{4A^2}{a^4}\displaystyle\int_{-\infty}^{\infty}u^2e^{-2u^2/a^2}\,du$. The second Gaussian integral of
+the Foundations (Section~\ref{sec:averages}), $\tfrac12\sqrt{\pi/c^3}$, with its constant (written $a$ there, $c$ here since $a$ is the pulse width)
+equal to $2/a^2$ (in \si{m^{-2}}; not the speed of light), makes the integral $\tfrac12\sqrt\pi\,a^3/(2\sqrt2)$, so $E=F_TA^2\sqrt{\pi/2}\,/a$. (c) $E\propto1/a$: halving the
 width doubles the energy. A narrower pulse of the same height has steeper sides, so the string is more
 stretched and moves faster as it passes; energy depends on slopes and speeds, not on height alone.}
 \end{challengebox}

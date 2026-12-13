@@ -22,9 +22,8 @@ Rotational mechanics reuses a few letters, so fix them now.
 \begin{itemize}
 \item $\vL$ (and its magnitude $L$) is \textbf{angular momentum} throughout this chapter, as is
       universal usage.
-\item Because of that, the \textbf{length of a rod} is written $\ell$ here, not $L$ as in the earlier
-      chapters. In $M\ell^{2}$ it is a length; in $L=I\omega$ it is angular
-      momentum.
+\item Because of that, the \textbf{length of a rod} is written $\ell$, as throughout the book, never $L$:
+      in $M\ell^{2}$ it is a length; in $L=I\omega$ it is angular momentum.
 \item $I$ is always a moment of inertia, with $I_{\text{cm}}$ reserved for the axis through the centre
       of mass.
 \item $\alpha$ remains \textbf{angular acceleration}, never an angle, exactly as in \chsref{ch:circkin}{ch:circdyn}.
@@ -36,21 +35,21 @@ Rotational mechanics reuses a few letters, so fix them now.
 \end{remarkbox}
 
 \section{The Cross Product}
-Rotation forces a new piece of vector algebra on us. Up to now the only product of two vectors we needed was the dot
+Rotation forces a new piece of vector algebra into the subject. Up to now the only product of two vectors needed was the dot
 product, which answers ``how much of one vector lies \emph{along} another''. But turning is about
 sideways-ness: a force pushing straight at a hinge turns nothing, however hard it pushes, while the same
-force applied across the hinge turns it easily. We therefore need a product that measures how much of
+force applied across the hinge turns it easily. What is needed, therefore, is a product that measures how much of
 one vector lies \emph{across} another, and that returns a direction, since a rotation has an axis. That
 product is the cross product, and everything in this chapter is built from it.
 
 \begin{defbox}{Vector (cross) product}
-$\A\ex\B=AB\sin\theta\,\uhat{n}$, where $A$ and $B$ are the magnitudes, $\theta$ ($0\le\theta\le\pi$) is
-the angle between the vectors, and $\uhat{n}$ is a unit vector. The product is a \emph{vector} of magnitude $AB\sin\theta$, perpendicular to both $\A$
-and $\B$, pointing along the direction the right thumb gives when the fingers curl from $\A$ to $\B$ (Figure~\ref{fig:cross}). It
-is anti-commutative ($\A\ex\B=-\B\ex\A$) and vanishes when the vectors are parallel. In components it is
+$\vc{A}\ex\vc{B}=AB\sin\theta\,\uhat{n}$, where $A$ and $B$ are the magnitudes, $\theta$ ($0\le\theta\le\pi$) is
+the angle between the vectors, and $\uhat{n}$ is a unit vector. The product is a \emph{vector} of magnitude $AB\sin\theta$, perpendicular to both $\vc{A}$
+and $\vc{B}$, pointing along the direction the right thumb gives when the fingers curl from $\vc{A}$ to $\vc{B}$ (Figure~\ref{fig:cross}). It
+is anti-commutative ($\vc{A}\ex\vc{B}=-\vc{B}\ex\vc{A}$) and vanishes when the vectors are parallel. In components it is
 the determinant below, with $\ihat,\jhat,\khat$ the unit vectors along the axes (\chref{ch:vectors}):
 \[
-\A\ex\B=\begin{vmatrix}\ihat & \jhat & \khat\\ A_x & A_y & A_z\\ B_x & B_y & B_z\end{vmatrix},
+\vc{A}\ex\vc{B}=\begin{vmatrix}\ihat & \jhat & \khat\\ A_x & A_y & A_z\\ B_x & B_y & B_z\end{vmatrix},
 \qquad\text{with}\quad \ihat\ex\jhat=\khat,\ \ \jhat\ex\khat=\ihat,\ \ \khat\ex\ihat=\jhat.
 \]
 \end{defbox}
@@ -58,14 +57,14 @@ the determinant below, with $\ihat,\jhat,\khat$ the unit vectors along the axes 
 \begin{figure}[htbp]
 \centering
 \tikzfig{cross_product}
-\figcaption{fig:cross}{Where the dot product $\A\cdot\B=AB\cos\theta$ asks how much of $\A$ lies \emph{along} $\B$, the cross product asks how much lies \emph{across}. Left: its magnitude is the area of the parallelogram the two vectors span, base $A$ times height $B\sin\theta$, largest when they are perpendicular and zero when they are parallel. Right: its direction is perpendicular to the plane of $\A$ and $\B$, given by the right thumb when the fingers curl from $\A$ to $\B$; reversing the order reverses it, $\B\ex\A=-\A\ex\B$.}
+\figcaption{fig:cross}{Where the dot product $\vc{A}\cdot\vc{B}=AB\cos\theta$ asks how much of $\vc{A}$ lies \emph{along} $\vc{B}$, the cross product asks how much lies \emph{across}. Left: its magnitude is the area of the parallelogram the two vectors span, base $A$ times height $B\sin\theta$, largest when they are perpendicular and zero when they are parallel. Right: its direction is perpendicular to the plane of $\vc{A}$ and $\vc{B}$, given by the right thumb when the fingers curl from $\vc{A}$ to $\vc{B}$; reversing the order reverses it, $\vc{B}\ex\vc{A}=-\vc{A}\ex\vc{B}$.}
 \end{figure}
 
 \why{\textbf{Why the result is a vector, and a strange one.} A rotation needs an axis, and an axis is
 a direction, so the natural way to encode ``rotation about this line, this fast'' is a vector \emph{along}
 that line. The right-hand rule that fixes which way it points is only a convention: a left-hand rule
 would work just as well if applied consistently. Torque and angular momentum (met below) are vectors of this kind, as is the angular velocity $\vomega$
-of \chref{ch:circkin}, which points along the axis. This also ties off a loose end from \chref{ch:vectors}, where we saw that finite rotations are \emph{not} vectors
+of \chref{ch:circkin}, which points along the axis. This also ties off a loose end from \chref{ch:vectors}, which showed that finite rotations are \emph{not} vectors
 because they do not commute (turning a book $90^\circ$ about two axes in the two orders gives different
 results). The resolution: \emph{infinitesimal} rotations \emph{do} commute to first order, and $\vomega$
 is built from those, which is why $\vomega$ is a legal vector even though ``rotate by $90^\circ$'' is
@@ -76,7 +75,7 @@ A force makes a body accelerate. What makes a body \emph{spin}? Everyday experie
 force alone: pushing a door at its handle swings it open, pushing with identical force right beside the
 hinge does almost nothing, and pushing directly towards the hinge does nothing at all. So the turning
 effect depends on \emph{where} and \emph{in what direction} the force is applied, not merely on its
-size. The quantity that captures all three facts at once is torque. First, though, we must say what kind
+size. The quantity that captures all three facts at once is torque. First, though, it must be said what kind
 of body is doing the turning.
 
 \begin{defbox}{Rigid body and fixed-axis rotation}
@@ -115,7 +114,7 @@ of action, so always name the point before calculating. For a body turning about
 the component of $\vtau$ (taken about any point on the axis) along the axis. In every problem in this
 chapter the forces lie in the plane perpendicular to the axis, and then that component is simply
 $\pm F\,r_\perp$, with $r_\perp$ measured from the axis (Figure~\ref{fig:torque} shows how it shrinks as the push turns towards the hinge): by the right-hand rule, an anticlockwise torque (seen
-from the side the axis points towards) is out of the page, and we take it positive. A force parallel to
+from the side the axis points towards) is out of the page, and is taken positive. A force parallel to
 the axis, or one whose line of action passes through it, has no turning effect about that axis.
 
 \begin{figure}[htbp]
@@ -140,8 +139,16 @@ action do not coincide, separated by a perpendicular distance $d$. Their net for
 mass does not accelerate, yet the body spins up: turning a steering wheel with both hands, or a tap with
 finger and thumb, applies a couple. Taking moments about any point $O$ on the line of one force, the
 other has arm $d$, so $\tau=Fd$; moving $O$ elsewhere adds as much torque from one force as it removes
-from the other, so a couple has the same torque $Fd$ about \emph{every} point. Zero net force is
+from the other, so a couple has the same torque $Fd$ about \emph{every} point (Figure~\ref{fig:couple}). Zero net force is
 therefore not enough for a rigid body to stay at rest.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{torque_couple}
+\figcaption{fig:couple}{A couple: two equal and opposite forces whose lines of action are a distance $d$
+apart. Their net force is zero, yet they turn the body. About any point $O$ the two moment arms differ by
+exactly $d$, so the torques, $F(x+d)$ one way and $Fx$ the other, always leave $Fd$.}
+\end{figure}
 
 \begin{keybox}{Equilibrium of a rigid body and the principle of moments}\label{key:moments}
 A rigid body at rest stays at rest only if \emph{both}
@@ -275,7 +282,7 @@ for thin thread.
 
 \section{Moment of Inertia}
 
-Torque tells us what makes a body's spin \emph{change}; the next question is how strongly the body
+Torque says what makes a body's spin \emph{change}; the next question is how strongly the body
 \emph{resists} that change. For straight-line motion the answer was mass. For rotation it is a new
 quantity: the moment of inertia, and, unlike mass, it depends on where the axis is.
 
@@ -351,7 +358,7 @@ Notice also that $c$ does not involve $M$ or $R$: two discs of different sizes a
 
 \subsection{Deriving the standard moments of inertia}
 
-Each follows the same recipe as the centres of mass in \chref{ch:com}, but now we integrate $r^2\,dm$: the perpendicular
+Each follows the same recipe as the centres of mass in \chref{ch:com}, but now the integrand is $r^2\,dm$: the perpendicular
 distance from the axis, \emph{squared}. Choose slices on which $r$ is constant and the integral collapses
 to one of \chref{ch:com}'s three mass elements: $dm=\lambda\,dx$ along a line, $\sigma\,dA$ over a surface or $\rho\,dV$ through a volume, with $\lambda$, $\sigma$, $\rho$ the mass per unit length, area and volume.
 
@@ -491,10 +498,10 @@ composite bodies, parallel-axis each piece to the common axis and add (cut-outs 
 
 \section{\texorpdfstring{Rotational Dynamics: $\tau=I\alpha$}{Rotational Dynamics: torque = I alpha}}
 
-We now have every ingredient: torque measures the turning effort, and moment of inertia measures the
+Every ingredient is now in place: torque measures the turning effort, and moment of inertia measures the
 resistance to being turned. Newton's second law for rotation connects them, and it is the
-most used equation in this chapter. We recall the rotational kinematics first, then derive the
-dynamics.
+most used equation in this chapter. The rotational kinematics is recalled first, then the
+dynamics is derived.
 
 \begin{keybox}{Angular kinematics at constant $\alpha$ (from \chref{ch:circkin})}
 A rotating body is described by its angular position $\theta$, angular velocity $\omega=d\theta/dt$, and
@@ -629,7 +636,7 @@ constant $I$, $dL/dt=I\,d\omega/dt=I\alpha$, which recovers $\tau=I\alpha$ as a 
 
 \subsection{The direction of angular momentum, and why tops stay up}
 
-So far we have used only the size of $\vL$; its direction carries just as much physics. For a spinning body, $\vL$ points \emph{along the axis of rotation}, in the sense given by the right hand:
+So far only the size of $\vL$ has been used; its direction carries just as much physics. For a spinning body, $\vL$ points \emph{along the axis of rotation}, in the sense given by the right hand:
 with the fingers curled the way the body turns, the thumb points along $\vL$. No particle moves in that
 direction (every particle circles \emph{around} the axis), but it is the one direction the spinning
 singles out.
@@ -639,10 +646,19 @@ To \emph{change} $\vL$ a torque must be applied, and $\Delta\vL$ points along th
 A fast-spinning top has a large $\vL$ along its axis; gravity's torque, trying to topple it, is horizontal
 and \emph{perpendicular} to $\vL$. A perpendicular torque cannot lengthen or shorten $\vL$, only swivel
 it, so instead of falling, the axis slowly sweeps around in a cone. This sideways sweep is
-\textbf{precession}, and it is why a fast top stays up. Spin a wheel fast enough and ordinary torques
+\textbf{precession}, and it is why a fast top stays up (Figure~\ref{fig:precession}). Spin a wheel fast enough and ordinary torques
 barely deflect its large $\vL$, so its axis holds a fixed direction: this is the gyroscope of aircraft and
 spacecraft instruments.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{angmom_precession}
+\figcaption{fig:precession}{A tilted spinning top. The weight $M\vg$, acting at the centre of mass,
+has a torque $\vtau$ about the pivot that is horizontal and perpendicular to $\vL$. Since $d\vL$ points
+along $\vtau$, the tip of $\vL$ moves sideways round a horizontal circle rather than down: the axis
+sweeps out a cone instead of falling.}
+\end{figure}
 
 \subsection{Spin plus orbital: how a system's angular momentum splits}
 A system may move bodily from place to place and rotate about its own centre at the same time: the Earth
@@ -719,7 +735,7 @@ an atom, it does not. Angular momentum comes in indivisible \emph{lumps} of
 $\hbar=h/2\pi=\SI{1.05e-34}{J.s}$, with $h$ Planck's constant: any measured component of an electron's
 orbital angular momentum is a whole-number multiple of $\hbar$, never $1.3\hbar$, and its intrinsic
 \emph{spin} has a component of $\pm\tfrac12\hbar$ along any axis. Nothing in this chapter can express such
-a staircase of values. We never notice it because the step is tiny: a
+a staircase of values. It goes unnoticed because the step is tiny: a
 spinning skater has $L\sim\SI{10}{kg.m^2/s}$, about $10^{35}$ steps, so at human scale $L$ looks
 perfectly continuous, as a beach looks smooth until a handful of sand is picked up.
 
@@ -813,8 +829,8 @@ rule. Always locate each mass's distance \emph{from the stated axis} before summ
 Find the moment of inertia of a uniform disc of mass $M$ and radius $R$ about (a) a tangent lying
 \emph{in} its plane, and (b) a tangent \emph{perpendicular} to its plane.
 
-\stepn{1} \textbf{(a) Tangent in the plane.} This is a shift from a \emph{diameter}, so we need the
-diameter value first. By the perpendicular-axis theorem on the flat disc,
+\stepn{1} \textbf{(a) Tangent in the plane.} This is a shift from a \emph{diameter}, so the
+diameter value is needed first. By the perpendicular-axis theorem on the flat disc,
 $I_z=I_x+I_y$ with $I_z=\tfrac{1}{2}MR^{2}$ and $I_x=I_y$ by symmetry, giving
 $I_{\text{diameter}}=\tfrac{1}{4}MR^{2}$. Now shift by $d=R$ using the parallel-axis theorem:
 \[
@@ -854,9 +870,18 @@ energy gained is $\tfrac{1}{2}I\omega^{2}=\tfrac{1}{2}(5)(576)=\SI{1440}{J}$ \ch
 \ans{\SI{4}{rad/s^2}; \SI{24}{rad/s}; \SI{72}{rad}}
 \end{exbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{rot_cordwheel}
+\figcaption{fig:cordwheel}{A mass unwinding a cord from a wheel on a fixed axle. The free-body diagrams
+(b) give one equation per body: the cord's tension slows the falling mass and, acting at the rim with
+arm $R$, spins the wheel. (The axle's push and the wheel's weight act at the axle and have no torque
+about it.) The no-slip condition $a=\alpha R$ ties the two together.}
+\end{figure}
+
 \begin{exbox}{A mass unwinding a cord from a wheel}
 A uniform disc of mass \SI{10}{kg} and radius \SI{0.2}{m} is free to rotate about a fixed horizontal
-axis. A light cord wound round its rim carries a hanging mass of \SI{2}{kg}. Find the acceleration of
+axis. A light cord wound round its rim carries a hanging mass of \SI{2}{kg} (Figure~\ref{fig:cordwheel}). Find the acceleration of
 the hanging mass and the tension in the cord ($g=\SI{10}{m/s^2}$).
 
 \stepn{1} \textbf{Moment of inertia of the disc.}
@@ -993,6 +1018,8 @@ Rotational KE      & $K=\tfrac{1}{2}I\omega^{2}$\\[2pt]
 Work and power     & $W=\int\tau\,d\theta$ ($=\tau\theta$ for constant $\tau$), \quad $P=\tau\omega$\\[2pt]
 Parallel axis      & $I=I_{\text{cm}}+Md^{2}$ \quad (\emph{any} body)\\[2pt]
 Perpendicular axis & $I_z=I_x+I_y$ \quad (\emph{laminae only})\\[2pt]
+Equilibrium        & $\sum\vF_{\text{ext}}=\vc{0}$ \emph{and} $\sum\vtau_{\text{ext}}=\vc{0}$ (principle of moments)\\[2pt]
+Couple             & torque $Fd$ about every point; zero net force\\[2pt]
 Conservation       & $\vtau_{\text{ext}}=\vc{0}\Rightarrow I_1\omega_1=I_2\omega_2$\\
 \bottomrule
 \end{tabular}
@@ -1038,7 +1065,9 @@ $\alpha$ is not constant.}
 {A wheel starting from rest reaches \SI{20}{rad/s} in \SI{4}{s} under constant angular acceleration. How
 many radians does it turn in that time?}
 {\SI{160}{rad}}{\SI{80}{rad}}{\SI{40}{rad}}{\SI{20}{rad}\archans{C}{$\alpha=20/4=\SI{5}{rad/s^2}$, then
-$\theta=\tfrac{1}{2}\alpha t^2=\tfrac{1}{2}(5)(16)=\SI{40}{rad}$ (or use $\theta=\bar\omega t=10\times4$).}}
+$\theta=\tfrac{1}{2}\alpha t^2=\tfrac{1}{2}(5)(16)=\SI{40}{rad}$ (or use $\theta=\bar\omega t=10\times4$).
+(B) multiplies the \emph{final} angular speed by the time, as if the wheel had turned at \SI{20}{rad/s}
+throughout; (A) doubles that error. (D) is the final angular speed, a rate, not an angle.}}
 
 \archq{One body dropped onto another, angular-momentum conservation}
 {A rotating body has a second body dropped onto it (a disc on a disc, putty on a turntable, a person
@@ -1052,7 +1081,7 @@ to put $I_2$ about the \emph{shared} axis.}
 The common angular speed is:}
 {$\omega$}{$\dfrac{\omega}{2}$}{$\dfrac{2\omega}{3}$}{$\dfrac{\omega}{4}$\archans{B}{Both discs have the
 same $I$, so $I\omega=(I+I)\omega_2\Rightarrow\omega_2=\omega/2$. Half the kinetic energy is lost to
-friction between them. (If the second disc had the same radius but mass $M/2$, the answer would instead be $\tfrac{2}{3}\omega$.)}}
+friction between them. (If the second disc had the same radius but mass $M/2$, the answer would instead be $\tfrac{2}{3}\omega$.) So option (A) ignores the second disc, (C) is that lighter-disc case, and (D) would need the moment of inertia to quadruple, not double.}}
 
 \archq{Something strikes a pivoted rod: angular momentum about the pivot}
 {A particle, bullet, or lump hits a rod (or door, or rod-on-a-table) that can rotate about a pivot, and
@@ -1080,7 +1109,7 @@ $a=\dfrac{g}{1+I/mR^2}=\dfrac{mg}{m+M/2}$.}
 {A mass $m$ hangs from a cord wrapped around a disc pulley of mass $M$. Its downward acceleration is:}
 {$g$}{$\dfrac{mg}{m+M}$}{$\dfrac{mg}{m+M/2}$}{$\dfrac{mg}{m+2M}$\archans{C}{$mg-T=ma$ and
 $T=\tfrac{1}{2}Ma$ (from $TR=\tfrac{1}{2}MR^2\cdot a/R$); adding, $mg=(m+\tfrac{1}{2}M)a$, so
-$a=\dfrac{mg}{m+M/2}$. With $M=0$ this correctly returns $a=g$.}}
+$a=\dfrac{mg}{m+M/2}$. With $M=0$ this correctly returns $a=g$. Option (A) is free fall, true only for a massless pulley; (B) would hold for a ring pulley ($I=MR^2$); (D) needs $I=2MR^2$, more than even a ring.}}
 
 \archq{Moment of inertia about a shifted or in-plane axis}
 {``Find $I$ of a standard body about a tangent, an edge, a diameter, or an axis through the end.''}
@@ -1091,7 +1120,7 @@ $a=\dfrac{mg}{m+M/2}$. With $M=0$ this correctly returns $a=g$.}}
 Also, $d$ is measured from the axis through the \emph{centre of mass}, not from any convenient point.}
 {The moment of inertia of a solid sphere of mass $M$ and radius $R$ about a tangent is:}
 {$\tfrac{2}{5}MR^2$}{$\tfrac{7}{5}MR^2$}{$\tfrac{3}{2}MR^2$}{$\tfrac{2}{3}MR^2$\archans{B}{Parallel axis with
-$I_{\text{cm}}=\tfrac{2}{5}MR^2$ and $d=R$: $I=\tfrac{2}{5}MR^2+MR^2=\tfrac{7}{5}MR^2$.}}
+$I_{\text{cm}}=\tfrac{2}{5}MR^2$ and $d=R$: $I=\tfrac{2}{5}MR^2+MR^2=\tfrac{7}{5}MR^2$. Option (A) is the moment of inertia about a diameter, before the shift; (C) is a disc about a tangent perpendicular to its face; (D) is a thin spherical shell about a diameter.}}
 
 \archq{Weighing with a metre scale}
 {``A metre scale balances on a knife edge with masses hung from it; find an unknown mass, or the mass of the

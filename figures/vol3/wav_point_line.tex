@@ -1,0 +1,25 @@
+% wav_point_line: how the level falls with distance from a point source and from a line source
+% (Vol III Ch 4, fig:wav-point-line).  Point source I = P/(4 pi r^2): change of level
+% 10 log10(I/I_1) = -20 log10(r/r_1), so -6.02 dB per doubling (-24.1 dB at r = 16 r_1).
+% Line source I = P_l/(2 pi r): -10 log10(r/r_1), -3.01 dB per doubling (-12.0 dB at 16 r_1).
+% Horizontal axis log2(r/r_1) from 0 to 4 (ticks 1, 2, 4, 8, 16); 2.2 cm per doubling.
+\begin{tikzpicture}
+\begin{axis}[bookplot,width=10.4cm,height=5.4cm,scale only axis=false,
+    xmin=0,xmax=4.3,ymin=-26,ymax=1.5,
+    axis lines=left,
+    xtick={0,1,2,3,4},xticklabels={$r_1$,$2r_1$,$4r_1$,$8r_1$,$16r_1$},
+    ytick={-24,-18,-12,-6,0},
+    xlabel={distance $r$ from the source},
+    ylabel={change of level (\si{dB})},
+    x axis line style={-},
+    every axis x label/.style={at={(axis description cs:0.5,-0.16)},anchor=north},
+    every axis y label/.style={at={(axis description cs:-0.12,0.5)},rotate=90,anchor=south}]
+  \addplot[cPrim,domain=0:4] {-20*log10(2^x)};
+  \addplot[cTeal,domain=0:4] {-10*log10(2^x)};
+  \addplot[cPrim,only marks,mark=*,mark size=1.6pt,samples at={0,1,2,3,4}] {-20*log10(2^x)};
+  \addplot[cTeal,only marks,mark=*,mark size=1.6pt,samples at={0,1,2,3,4}] {-10*log10(2^x)};
+  \node[cTeal,anchor=south west,align=left] at (axis cs:2.45,-7.2) {line source (a road):\\$\Inten\propto1/r$, \SI{3}{dB} per doubling};
+  \node[cPrim,anchor=north east,align=right] at (axis cs:2.6,-17.0) {point source (one car):\\$\Inten\propto1/r^2$, \SI{6}{dB} per doubling};
+  \draw[guide] (axis cs:0,0) -- (axis cs:4.3,0);
+\end{axis}
+\end{tikzpicture}

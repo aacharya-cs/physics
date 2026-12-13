@@ -57,7 +57,17 @@ while Halley's comet, with $e=0.97$, swings from inside Venus's orbit to beyond 
 An ellipse belongs to the family of \emph{conic sections}, the curves cut from a cone by a plane. Tilting
 the plane steeper gives, in turn, the circle ($e=0$), the ellipse ($0<e<1$), the parabola ($e=1$) and the
 hyperbola ($e>1$); the last two are open curves that never close. Section~\ref{sec:ellipse} shows that a body
-moving under gravity follows one of these four, which one being decided by its energy.
+moving under gravity follows one of these four, which one being decided by its energy
+(Figure~\ref{fig:conics}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{orbit_conics}
+\figcaption{fig:conics}{Four orbits through the same point of closest approach, with the attracting body
+at their common focus. They differ only in the speed at that point, and so in the total energy: the
+bound orbits ($E<0$) close into a circle or an ellipse, while at $E=0$ and above the path opens into a
+parabola or a hyperbola and the body never returns.}
+\end{figure}
 
 \subsection{The second law is angular-momentum conservation}
 
@@ -124,7 +134,7 @@ $85$ minutes, the shortest period any Earth satellite can have.
 \stepn{3} \textbf{Where the 3 comes from.} It is $1+2$: the $2$ from the inverse-square law, the $1$ from
 the circle's geometry. Change gravity to $1/r^3$ and the exponent changes, so the exponent is a
 \emph{fingerprint} of the force law, and finding the same exponent from Mercury out to Neptune is one
-way we know that gravity is inverse-square to high precision.
+piece of evidence that gravity is inverse-square to high precision.
 \stepn{4} \textbf{Two refinements, stated without proof.} For an elliptical orbit the same law holds with
 $r$ replaced by the semi-major axis $a$: $T^2=4\pi^2a^3/GM$. And strictly the Sun is not fixed: both bodies
 circle their common centre of mass (\chref{ch:com}), and $GM$ becomes $G(M+m)$. For the Earth this changes
@@ -132,7 +142,7 @@ $T$ by under two parts in a million; for Jupiter, by about one part in two thous
 \end{derivbox}
 
 The speed fixes the energy too, a result already met in the satellite example of \chref{ch:gravitation};
-here we read what it means.
+here its meaning is drawn out.
 
 \begin{derivbox}{Orbital energy, and the paradox}
 With $v^2=GM/r$ the kinetic energy is $K=\tfrac12 mv^2=\dfrac{GMm}{2r}$, and $U=-\dfrac{GMm}{r}$. Add them:
@@ -277,13 +287,24 @@ So $E<0\Leftrightarrow e<1$ (ellipse), $E=0\Leftrightarrow e=1$ (parabola), $E>0
 
 \begin{remarkbox}{What the proof shows on the way}
 Step~3 says something striking on its own: as the planet goes round, the tip of its velocity vector,
-drawn from a fixed point, traces a \emph{circle} of radius $GMm/L$, centred at $\vc{C}$. Hamilton named
+drawn from a fixed point, traces a \emph{circle} of radius $GMm/L$, centred at $\vc{C}$
+(Figure~\ref{fig:hodograph}). Hamilton named
 the curve traced by a velocity vector the \emph{hodograph}. Step~2 used the inverse-square form; for any
 other power the $r^2$ would not cancel and the method would fail. For a force that departs slightly from
 $1/r^2$, a bound orbit does not quite close: it is an ellipse that slowly turns. That is why the part of
 Mercury's turning ellipse that the other planets could not explain (Section~\ref{sec:beyondnewton}) was such
 strong evidence that something beyond Newton's $1/r^2$ was at work.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{orbit_hodograph}
+\figcaption{fig:hodograph}{The hodograph of an orbit with $e=0.5$. (a) The velocity at six points: long
+and fast at perihelion, short and slow at aphelion. (b) The same six vectors moved to a common tail $O'$:
+their tips lie on a circle of radius $GMm/L$ whose centre is displaced from $O'$ by the constant vector
+$\vc{C}$, exactly as Step~3 of the derivation says. For a circular orbit $\vc{C}=\vc0$ and the
+circle is centred on $O'$.}
+\end{figure}
 
 \section{Summary}\label{sec:summary17}
 Kepler's three laws are consequences of Newton's law of gravitation. The law of areas is the conservation of
@@ -340,7 +361,8 @@ orbit, and for a close orbit $v=\sqrt{gR}\approx\SI{7.9}{km/s}$.}
 {Thinking a higher satellite moves faster because it has more energy. It has more \emph{total} energy but
 \emph{less} speed: the potential energy rises by twice the energy added, and the kinetic energy falls.}
 {A satellite is moved to an orbit of four times the radius. Its orbital speed becomes:}
-{$4v$}{$2v$}{$v/2$}{$v/4$\archans{C}{$v\propto1/\sqrt r$, so quadrupling $r$ halves $v$.}}
+{$4v$}{$2v$}{$v/2$}{$v/4$\archans{C}{$v\propto1/\sqrt r$, so quadrupling $r$ halves $v$. (B) has the
+dependence upside down, as if a higher orbit were faster; (D) uses $v\propto1/r$. (A) has the speed growing in proportion to the radius.}}
 
 \archq{Energy of a satellite in orbit}
 {``Find the kinetic, potential and total energy of an orbiting satellite, or the energy to raise it.''}
@@ -350,7 +372,8 @@ so $U=2E$ and $K=-E$. The energy to move between orbits is the \emph{difference}
 {Forgetting the minus signs. A bound orbit always has $E<0$; $E=0$ is exactly the escape condition.}
 {For a satellite in a circular orbit, the relation between kinetic energy $K$ and total energy $E$ is:}
 {$K=E$}{$K=2E$}{$K=-2E$}{$K=-E$\archans{D}{$K=+\dfrac{GMm}{2r}$ and $E=-\dfrac{GMm}{2r}$, so $K=-E$.
-Equivalently, the total energy is minus the kinetic energy.}}
+Equivalently, the total energy is minus the kinetic energy. (A) drops the sign, which would make $K$
+negative; (C) is $K=-U$, the size of the potential energy, twice too large. (B) also makes $K$ negative, since $E<0$.}}
 
 \archq{Geostationary satellite}
 {``What are the conditions for a satellite to appear fixed above a point on Earth?''}
@@ -363,7 +386,7 @@ the sky, not a fixed point.}
 {over the poles}{in the equatorial plane, west to east}{in any plane with $T=\SI{24}{h}$}{at any height
 above the equator\archans{B}{Only an equatorial, west-to-east, \SI{24}{h} circular orbit keeps the
 satellite above a fixed ground point, which fixes its height at roughly \SI{36000}{km}. Option (D)
-fails because only one radius gives a one-day period.}}
+fails because only one radius gives a one-day period. Option (A), a polar orbit, crosses every latitude, so it cannot stay over one point; (C), an inclined \SI{24}{h} orbit, swings north and south of the equator each day.}}
 
 \archq{Kepler's second law as angular momentum conservation}
 {``Compare a planet's speed at perihelion and aphelion,'' or ``show equal areas are swept in equal
@@ -376,7 +399,8 @@ angular momentum.}
 {A planet's distance from the Sun at perihelion is one third that at aphelion. The ratio of its speeds
 (perihelion: aphelion) is:}
 {$1:3$}{$3:1$}{$1:9$}{$9:1$\archans{B}{$v_1r_1=v_2r_2$, so $\dfrac{v_p}{v_a}=\dfrac{r_a}{r_p}=3$. The
-planet moves three times faster when three times closer.}}
+planet moves three times faster when three times closer. (A) inverts the ratio; (D) squares it, as if
+$vr^2$ were conserved. (C) both inverts and squares it.}}
 
 \section{Challenge Problems}\label{sec:challenge17}
 The three problems below draw on \chsref{ch:gravitation}{ch:kepler}. The first shows how much can be done with Kepler's
@@ -450,8 +474,8 @@ in free fall (\chref{ch:newton}), not because gravity is gone.
 \section*{Looking Back on the Volume}
 \addcontentsline{toc}{section}{Looking Back on the Volume}
 
-\textbf{The volume as a whole.} The five parts form one argument. Part~A built the language: the
-mathematical toolkit of calculus and vectors, measurement with its dimensions and uncertainties, and the
+\textbf{The volume as a whole.} The five parts form one argument. Part~A, with the Foundations' calculus
+before it, built the language: measurement with its dimensions and uncertainties, vectors, and the
 kinematics of a line, a projectile, a moving frame and a circle, all of which describe motion without
 asking its cause. Part~B supplied the cause, $\vF=d\vp/dt$ applied through a free-body diagram, and with
 it solved pulleys and springs, friction and circular motion, adding pseudo-forces for accelerating frames.
@@ -463,3 +487,10 @@ conserved quantity. Part~E then needed only one new ingredient, the law of gravi
 falling apple, the Moon and the planets with those same tools. A sliding block, a spinning skater and a
 planet's orbit are, in the end, one subject: Newton's laws, written in components, and read through the
 quantities they conserve.
+
+\medskip
+\textbf{Ahead to Volume~II.} Every body in this volume was a particle or a perfectly rigid object. Volume~II drops
+that idealisation: a wire stretches (\chref{ch:solids}), a fluid flows (\chref{ch:fluids}), and heat enters as a second
+way of passing energy from one body to another (\chref{ch:thermo}). The tools stay the same. Hooke's law becomes Young's
+modulus, the work--energy theorem grows into the first law of thermodynamics, and Newton's second law, applied to
+molecules striking a wall, gives the pressure of a gas (\chref{ch:kinetic}).

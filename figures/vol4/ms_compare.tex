@@ -1,0 +1,43 @@
+% ms_compare: the field of a charge element and of a current element compared
+% (Vol IV Ch 9, fig:ms-compare).  Eight points on a circle of radius 1.25 round the source.
+% (a) Coulomb: dE along r-hat, outwards, the same size at every point of the circle (1/r^2 only).
+% (b) Biot-Savart for an element I dl pointing up (+y): dB ~ dl x r-hat / r^2.  For a point at
+%     angle phi from +x, r-hat = (cos phi, sin phi), and y x r-hat = -cos(phi) z: into the page on the
+%     right (cos phi > 0), out of it on the left, zero straight above and below (the element's own line).
+%     Size proportional to |cos phi| = sin(theta), theta the angle between dl and r: drawn as the radius of
+%     the symbol, 0.05 + 0.1|cos phi|.
+% E field accent, B field teal, current primary (book legend).
+\begin{tikzpicture}
+  % (a) charge element
+  \begin{scope}
+    \draw[guide] (0,0) circle[radius=1.25];
+    \fill[cCrim] (0,0) circle[radius=0.09];
+    \node[anchor=north east,inner sep=2pt] at (0,0) {$dq$};
+    \foreach \p in {0,45,...,315} \draw[efield] (\p:1.25) -- (\p:1.85);
+    \node[cAcc,anchor=west] at (20:1.9) {$d\vE$};
+    \node[anchor=north,align=center] at (0,-2.1) {(a) charge element:\\$d\vE$ along $\uhat r$};
+  \end{scope}
+  % (b) current element
+  \begin{scope}[shift={(6.0,0)}]
+    \draw[guide] (0,0) circle[radius=1.25];
+    \draw[rotation axis] (0,-1.9) -- (0,1.9);
+    \draw[current] (0,-0.3) -- (0,0.35);
+    \node[cPrim,anchor=east,inner sep=3pt] at (0,0.05) {$I\,d\vl$};
+    \foreach \p in {0,45,135,180,225,315} {
+      \pgfmathsetmacro\rr{0.05+0.1*abs(cos(\p))}
+      \draw[cTeal,thin line,fill=white] (\p:1.25) circle[radius=\rr];
+    }
+    % right-hand side: into the page (crosses); left-hand side: out of the page (dots)
+    \foreach \p in {0,45,315} {
+      \pgfmathsetmacro\rr{0.7*(0.05+0.1*abs(cos(\p)))}
+      \draw[cTeal,thin line] ($(\p:1.25)+(-\rr,-\rr)$) -- ($(\p:1.25)+(\rr,\rr)$) ($(\p:1.25)+(-\rr,\rr)$) -- ($(\p:1.25)+(\rr,-\rr)$);
+    }
+    \foreach \p in {135,180,225} \fill[cTeal] (\p:1.25) circle[radius=0.035];
+    \foreach \p in {90,270} \node[dot,cGrey] at (\p:1.25) {};
+    \node[anchor=west,inner sep=4pt] at (90:1.25) {$d\B=0$};
+    \node[anchor=west,inner sep=4pt] at (270:1.25) {$d\B=0$};
+    \node[cTeal,anchor=west,align=left,inner sep=5pt] at (0:1.4) {into\\the page};
+    \node[cTeal,anchor=east,align=right,inner sep=5pt] at (180:1.4) {out of\\the page};
+    \node[anchor=north,align=center] at (0,-2.1) {(b) current element:\\$d\B$ across $\uhat r$, round its line};
+  \end{scope}
+\end{tikzpicture}

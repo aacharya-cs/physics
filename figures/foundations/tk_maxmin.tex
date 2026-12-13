@@ -1,0 +1,43 @@
+% tk_maxmin: a zero slope marks a maximum or minimum, but not always (Foundations, fig:tkmaxmin)
+% Left: y = 4x - x^2 on 0 <= x <= 4, the example in the text.  Tangents of length
+% 1.3 (in x) at x = 1, 2, 3 have slopes dy/dx = 4 - 2x = +2, 0, -2: the slope falls
+% through zero at the top, so d2y/dx2 = -2 < 0 marks the maximum y(2) = 4.
+% Right: y = x^3 on -1.25 <= x <= 1.25 has dy/dx = 3x^2 = 0 at x = 0, yet rises on
+% both sides: a pause, neither a maximum nor a minimum.
+\begin{tikzpicture}
+  \begin{axis}[bookplot,
+      width=6.2cm, height=3.9cm, scale only axis,
+      xmin=0, xmax=4.4, ymin=0, ymax=5.2,
+      xtick={2}, ytick={4},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(axis description cs:1,0)},anchor=west,xshift=2pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90}]
+    \draw[guide] (axis cs:2,0) -- (axis cs:2,4);
+    \draw[guide] (axis cs:0,4) -- (axis cs:2,4);
+    \addplot[cPrim,domain=0:4] {4*x-x^2};
+    \foreach \xo/\m in {1/2,2/0,3/-2} {
+      \edef\temp{\noexpand\addplot[construction,cAcc,domain={\xo-0.65}:{\xo+0.65},samples=2]
+        {4*\xo-\xo^2+\m*(x-\xo)};}\temp
+      \edef\temp{\noexpand\node[dot,cAcc] at (axis cs:\xo,{4*\xo-\xo^2}) {};}\temp
+    }
+    \node[cAcc,anchor=north west] at (axis cs:0.75,1.75) {slope $>0$};
+    \node[cAcc,anchor=south] at (axis cs:2,4.15) {slope $=0$: maximum};
+    \node[cAcc,anchor=west] at (axis cs:3.3,3.4) {slope $<0$};
+    \node[cPrim,anchor=west] at (axis cs:3.72,1.3) {$y=4x-x^{2}$};
+  \end{axis}
+  \begin{scope}[xshift=8.9cm]
+  \begin{axis}[bookplot,
+      width=4.2cm, height=3.9cm, scale only axis,
+      xmin=-1.3, xmax=1.4, ymin=-2.0, ymax=2.2,
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={anchor=west}, ylabel style={anchor=south}]
+    \addplot[cPrim,domain=-1.25:1.25] {x^3};
+    \addplot[construction,cAcc,domain=-0.75:0.75,samples=2] {0};
+    \node[dot,cAcc] at (axis cs:0,0) {};
+    \node[cPrim,anchor=west] at (axis cs:0.35,1.75) {$y=x^{3}$};
+    \node[cAcc,anchor=north west,align=left,font=\footnotesize] at (axis cs:0.1,-0.25)
+      {slope $=0$, but\\ only a pause};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

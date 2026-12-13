@@ -235,8 +235,8 @@ mathematics of such exponential falls is developed in \chref{ch:decaylaw}.
 
 \textbf{Bending in a magnetic field.} The second of Rutherford's tests uses the magnetic force on a moving
 charge. A charge $q$ moving with velocity $\vv$ through a magnetic field $\B$ feels the force
-$\vF=q\,\vv\times\B$, perpendicular to both (the cross product is defined in \chref{ch:toolkit},
-Section~\ref{sec:vecalg}). This law belongs to electromagnetism and is stated here without proof. Because
+$\vF=q\,\vv\times\B$, perpendicular to both (\chref{ch:magforce}; the cross product is defined in
+\chref{ch:toolkit}, Section~\ref{sec:vecalg}). Because
 the force is always perpendicular to $\vv$, it does no work and changes only the direction of motion. When
 $\vv$ is perpendicular to $\B$ the particle therefore moves on a circle, and the magnetic force of size
 $|q|vB$ supplies the centripetal force $mv^2/r$ of \chref{ch:circdyn}:
@@ -266,7 +266,7 @@ $+2e$) moving perpendicular to a magnetic field of $\SI{1.00}{T}$, and its speed
 \stepn{1} \textbf{Momentum.} The $\alpha$ is non-relativistic ($K\ll mc^2$), so $p=\sqrt{2mK}$ with
 $K=5.30\times\SI{1.602e-13}{J}$:
 $p=\sqrt{2(6.645\times10^{-27})(8.49\times10^{-13})}=\SI{1.06e-19}{\kilo\gram\metre\per\second}$.
-\stepn{2} \textbf{Radius.} From Eq.~\eqref{eq:decay-radius}, $r=p/(2eB)=
+\stepn{2} \textbf{Radius.} From Equation~\eqref{eq:decay-radius}, $r=p/(2eB)=
 \dfrac{1.06\times10^{-19}}{2(1.602\times10^{-19})(1.00)}=\SI{0.332}{m}$.
 \stepn{3} \textbf{Speed.} $v=p/m=\SI{1.60e7}{\metre\per\second}=0.053c$, matching the estimate above.
 \ans{$r\approx\SI{33}{cm}$, $v=0.053c$}
@@ -280,7 +280,7 @@ A \emph{Geiger--M\"uller tube} (Figure~\ref{fig:decay-geiger}) is a gas-filled c
 at high voltage along its axis. A single ionising particle frees a few electrons, which accelerate towards
 the wire and knock out more electrons in an avalanche; each particle produces one sharp pulse, heard as a
 click. A \emph{cloud chamber} contains supersaturated vapour that condenses on ions, so a particle leaves
-a visible trail. The trails mirror Table~\ref{tab:decay-radiation}: $\alpha$ particles make short, thick,
+a visible trail (Figure~\ref{fig:decay-cloudchamber}). The trails mirror Table~\ref{tab:decay-radiation}: $\alpha$ particles make short, thick,
 straight tracks (dense ionisation, heavy, hard to deflect), electrons make long, thin, wandering ones.
 Modern instruments use scintillator crystals, which flash when struck, and semiconductor diodes, which
 measure the energy deposited.
@@ -295,6 +295,15 @@ the avalanche gives a pulse large enough to count. The pulse is the same whateve
 so a Geiger counter counts particles but cannot measure their energies.}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{decay_cloudchamber}
+\figcaption{fig:decay-cloudchamber}{What the tracks look like in a cloud chamber (schematic). (a) $\alpha$ particles leave short,
+thick, straight tracks, all of nearly the same length, because every $\alpha$ from one transition has the same
+energy (Figure~\ref{fig:decay-betaspec}). (b) $\beta^-$ electrons leave thin tracks that wander, because the
+light electron is knocked aside by the atomic electrons it meets; their lengths vary because the electrons
+have every energy from zero to $Q$ (Section~\ref{sec:decay-neutrino}).}
+\end{figure}
 \section{The Rules Every Decay Obeys}\label{sec:decay-rules}
 
 Knowing what comes out is not yet enough to predict a decay. One needs the rules that every decay,
@@ -380,9 +389,9 @@ Find the energy released in $\nuc{226}{88}{Ra}\to\nuc{222}{86}{Rn}+\nuc42{He}$ a
 products, given $M(\iso{226}{Ra})=\SI{226.025410}{\amu}$, $M(\iso{222}{Rn})=\SI{222.017578}{\amu}$ and
 $M(\iso4{He})=\SI{4.002603}{\amu}$.
 
-\stepn{1} \textbf{$Q$-value.} By Eq.~\eqref{eq:decay-Qalpha}, the mass lost is
+\stepn{1} \textbf{$Q$-value.} By Equation~\eqref{eq:decay-Qalpha}, the mass lost is
 $226.025410-222.017578-4.002603=\SI{0.005229}{\amu}$, so $Q=(0.005229)(931.494)=\SI{4.871}{\MeV}$.
-\stepn{2} \textbf{Sharing.} By Eq.~\eqref{eq:decay-Kalpha}, $K_\alpha=4.871\times\tfrac{222}{226}=\SI{4.785}{\MeV}$
+\stepn{2} \textbf{Sharing.} By Equation~\eqref{eq:decay-Kalpha}, $K_\alpha=4.871\times\tfrac{222}{226}=\SI{4.785}{\MeV}$
 and $K_{\mathrm{Rn}}=4.871\times\tfrac{4}{226}=\SI{0.086}{\MeV}$.
 \stepn{3} \textbf{Check.} $4.785+0.086=4.871$, equal to $Q$; the radon recoils with less
 than $2\%$ of the energy. \ans{$Q=\SI{4.871}{\MeV}$; $\SI{4.785}{\MeV}$ and $\SI{0.086}{\MeV}$}
@@ -418,13 +427,24 @@ $1.2(234^{1/3}+4^{1/3})=\SI{9.3}{\fm}$ apart, and the electric potential energy 
 $(2)(90)(\SI{1.44}{\MeV.\fm})/(\SI{9.3}{\fm})\approx\SI{28}{\MeV}$; yet the $\alpha$ from uranium-238
 emerges with only $\SI{4.2}{\MeV}$. Classically it could never have climbed over this \emph{Coulomb
 barrier}. In 1928 George Gamow explained that the $\alpha$ is a quantum wave and \emph{tunnels} through
-the barrier: because a quantum particle is spread out like a wave, there is a small but non-zero
+the barrier (Figure~\ref{fig:decay-tunnel}): because a quantum particle is spread out like a wave, there is a small but non-zero
 probability of finding it on the far side of a barrier it could never climb classically (stated without
 proof; it needs quantum mechanics). The tunnelling probability is exponentially sensitive to energy. That
 explains the Geiger--Nuttall rule: as the $\alpha$ energy rises from $\SI{4.2}{\MeV}$ (uranium-238) to
 $\SI{7.7}{\MeV}$ (polonium-214), the half-life falls from $4.5\times10^{9}$ years to $\SI{164}{\micro\second}$, a
 factor of about $10^{21}$.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{decay_tunnel}
+\figcaption{fig:decay-tunnel}{An $\alpha$ particle escaping from uranium-238 (potential energy to scale outside the nucleus;
+the well inside is schematic). At contact, \SI{9.3}{\fm} from the centre, the Coulomb barrier is
+\SI{28}{\MeV} high, yet the $\alpha$ has only \SI{4.2}{\MeV}, so classically it is trapped: the shaded region,
+out to \SI{62}{\fm}, is forbidden to it. Its wave (blue) leaks through, dying away inside the barrier, and a
+small wave emerges beyond it. The leak is drawn greatly exaggerated; in reality it is so small that a
+uranium-238 nucleus survives, on average, for billions of years.}
+\end{figure}
 
 \section{Beta Decay and Its Relatives}\label{sec:decay-beta}
 
@@ -526,7 +546,7 @@ The atomic masses are $M(\iso{22}{Na})=\SI{21.994437}{\amu}$ and $M(\iso{22}{Ne}
 $Q$ for $\beta^+$ decay and for electron capture.
 
 The atomic mass difference is $\SI{0.003052}{\amu}$, which is $(0.003052)(931.494)=\SI{2.843}{\MeV}$. By
-Eq.~\eqref{eq:decay-Qec}, $Q_{\mathrm{EC}}=\SI{2.843}{\MeV}$; by Eq.~\eqref{eq:decay-Qbplus},
+Equation~\eqref{eq:decay-Qec}, $Q_{\mathrm{EC}}=\SI{2.843}{\MeV}$; by Equation~\eqref{eq:decay-Qbplus},
 $Q_{\beta^+}=2.843-1.022=\SI{1.821}{\MeV}$. Both channels are open, and sodium-22 uses both.
 \ans{$Q_{\beta^+}=\SI{1.821}{\MeV}$, $Q_{\mathrm{EC}}=\SI{2.843}{\MeV}$}
 \end{exbox}
@@ -542,7 +562,7 @@ is followed by the same \SI{1.275}{\MeV} photon, which is how a sodium-22 source
 \figcaption{fig:decay-na22}{Decay scheme of sodium-22 (energy upwards, measured from the ground state of
 the neon-22 \emph{atom}). Electron capture needs only the atomic mass difference, \SI{2.843}{\MeV}, and is
 drawn as a single arrow. Positron emission must first pay $2m_ec^2=\SI{1.022}{\MeV}$, the vertical step,
-so its arrow starts lower. About 90 percent of decays are $\beta^+$ and 10 percent electron capture; both
+so its arrow starts lower. About $90\%$ of decays are $\beta^+$ and $10\%$ electron capture; both
 feed the \SI{1.275}{\MeV} level, which decays by one gamma ray.}
 \end{figure}
 
@@ -569,7 +589,7 @@ supplies the missing energy.
 The neutrino has appeared in every $\beta$ equation so far, yet no detector registers it. Why believe in
 it? The evidence is the energy of the electrons. If $\beta^-$ decay produced only two bodies, daughter plus
 electron, momentum conservation would fix the electron's energy exactly, as it fixes the $\alpha$ energy
-(Eq.~\eqref{eq:decay-Kalpha}). Instead, experiments from 1914 to the late 1920s found a \emph{continuous}
+(Equation~\eqref{eq:decay-Kalpha}). Instead, experiments from 1914 to the late 1920s found a \emph{continuous}
 spread of electron energies, from zero up to a maximum equal to $Q$ (Figure~\ref{fig:decay-betaspec}). On
 average about two-thirds of the energy seemed to vanish. Niels Bohr was prepared to give up energy
 conservation in individual nuclear processes. In 1930 Wolfgang Pauli proposed what he called a desperate
@@ -700,7 +720,7 @@ to $\alpha$-decay with a half-life of about $2\times10^{19}$ years.)}
 
 \textbf{Why $\beta$ decay always heads for the valley.} Fix the mass number $A$ and compare all its
 isobars, the nuclei that differ only in how the $A$ nucleons are split between protons and neutrons. A
-$\beta$ decay turns one isobar into its neighbour, and by Eqs.~\eqref{eq:decay-Qbminus}--\eqref{eq:decay-Qec}
+$\beta$ decay turns one isobar into its neighbour, and by Equations~\eqref{eq:decay-Qbminus}--\eqref{eq:decay-Qec}
 it can happen only if the neighbour's atomic mass is lower. So the question is how the atomic mass varies
 with $Z$ at fixed $A$, and the liquid-drop formula of \chref{ch:nucleus} (Figure~\ref{fig:nuc-semfterms}) answers it.
 
@@ -741,7 +761,7 @@ $\SI{1.022}{\MeV}$ threshold, and decays by electron capture alone.}
 \end{figure}
 
 Table~\ref{tab:decay-moves} summarises how each mode moves a nucleus on the chart of
-Figure~\ref{fig:decay-nzchart}.
+Figure~\ref{fig:decay-nzchart}, and Figure~\ref{fig:decay-moves} draws the moves.
 
 \begin{tablebox}{How each decay moves a nucleus on the chart}
 \centering
@@ -756,6 +776,16 @@ $\gamma$ & $0$ & $0$ & $0$ & no move (energy only)\\
 \bottomrule
 \end{tabular}\label{tab:decay-moves}
 \end{tablebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{decay_moves}
+\figcaption{fig:decay-moves}{How each decay moves a nucleus X on the chart of Figure~\ref{fig:decay-nzchart} (proton number
+across, neutron number up). An $\alpha$ decay jumps two cells left and two down. Notice that the two kinds of
+$\beta$ decay move one cell along the same diagonal of constant $A$ (dashed), in opposite directions:
+$\beta^-$ to the right and down, $\beta^+$ and electron capture to the left and up. A $\gamma$ ray leaves the
+nucleus in its cell.}
+\end{figure}
 
 \section{Decay Series}\label{sec:decay-series}
 
@@ -940,7 +970,7 @@ subtracting it.}}
 \archq{Energy sharing in three-body $\beta$ decay}
 {An electron of stated energy is observed; asked for the antineutrino's energy, the endpoint, or why the
 spectrum is continuous.}
-{Neglecting the heavy daughter's recoil, $K_e+E_\nu=Q$, and the endpoint is $K_{\max}=Q$. Two-body decays
+{Neglecting the heavy daughter's recoil, $K_e+E_{\bar\nu}=Q$, and the endpoint is $K_{\max}=Q$. Two-body decays
 give fixed energies; three-body decays give a spectrum.}
 {Assuming every electron has the endpoint energy, or that the electron always takes a fixed fraction of
 $Q$.}
@@ -1105,14 +1135,14 @@ result with binding energies: show that $Q_\alpha=\Eb(\iso{234}{Th})+\Eb(\iso{4}
 evaluate the three binding energies, and say in words why a bound cluster can escape when a single
 nucleon cannot.\label{chal:decay-whyalpha}
 \challengeans{(a) With atomic masses throughout (the electrons balance in each case, as in
-Eq.~\eqref{eq:decay-Qalpha}):
+Equation~\eqref{eq:decay-Qalpha}):
 $Q_\alpha=(238.050788-234.043601-4.002603)(931.494)=\SI{+4.27}{\MeV}$;
 $Q_n=(238.050788-237.048730-1.008665)(931.494)=\SI{-6.15}{\MeV}$;
 $Q_p=(238.050788-237.051144-1.007825)(931.494)=\SI{-7.62}{\MeV}$, using the hydrogen-atom mass for the
 proton so that the daughter's missing electron is accounted for. Only the $\alpha$ channel is open.
-(b) Write each atomic mass as $ZM(\iso{1}{H})+(A-Z)m_n-\Eb/c^2$ (Eq.~\eqref{eq:nuc-be}). Protons and
+(b) Write each atomic mass as $ZM(\iso{1}{H})+(A-Z)m_n-\Eb/c^2$ (Equation~\eqref{eq:nuc-be}). Protons and
 neutrons are separately conserved in $\alpha$ decay, so all the $M(\iso{1}{H})$ and $m_n$ terms cancel and
-$Q_\alpha=\Eb(\mathrm{Th})+\Eb(\mathrm{He})-\Eb(\mathrm{U})$. With Eq.~\eqref{eq:nuc-be},
+$Q_\alpha=\Eb(\mathrm{Th})+\Eb(\mathrm{He})-\Eb(\mathrm{U})$. With Equation~\eqref{eq:nuc-be},
 $\Eb(\iso{238}{U})=\SI{1801.70}{\MeV}$, $\Eb(\iso{234}{Th})=\SI{1777.67}{\MeV}$ and
 $\Eb(\iso4{He})=\SI{28.30}{\MeV}$, so $Q_\alpha=1777.67+28.30-1801.70=\SI{4.27}{\MeV}$, as in (a). Removing
 four nucleons from uranium costs $\SI{24.03}{\MeV}$, about $\SI{6}{\MeV}$ each, less than the average
@@ -1133,7 +1163,7 @@ of radium (\chref{ch:decaylaw} shows why). The four $\beta^-$ decays together ha
 \SI{5.5}{\MeV}. Estimate the heating power of one gram of radium with its chain, and the limits of the
 estimate.\label{chal:decay-raheat}
 \challengeans{(a) $n_\alpha=(226-206)/4=5$ and $n_\beta=82-88+2(5)=4$. (b) The $\beta^-$ decays need no
-electron correction (Eq.~\eqref{eq:decay-Qbminus}) and the $\alpha$ decays none either, so the whole chain
+electron correction (Equation~\eqref{eq:decay-Qbminus}) and the $\alpha$ decays none either, so the whole chain
 is one bookkeeping of atomic masses: $Q=[M(\iso{226}{Ra})-M(\iso{206}{Pb})-5M(\iso4{He})]c^2
 =(226.025410-205.974465-20.013015)(931.494)=(0.037930)(931.494)=\SI{35.3}{\MeV}$. The intermediate members
 need not be known, because their masses cancel in the sum of the individual $Q$-values. (c) Every gram

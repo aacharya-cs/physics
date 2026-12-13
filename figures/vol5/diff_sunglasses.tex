@@ -1,0 +1,39 @@
+% diff_sunglasses: why polarising sunglasses cut glare from water (fig:diff-sunglasses).
+% Water n = 1.33: Brewster angle i_B = arctan 1.33 = 53.1 deg, so with the Sun 36.9 deg above the
+% horizon the light reflected from the lake is completely polarised with E horizontal, that is,
+% perpendicular to the page here (dots).  The sunglasses' transmission axis is vertical (in the
+% page, along the lens), so they absorb the glare.  Unit = 1 cm; reflection point at the origin.
+\begin{tikzpicture}
+  \def\iB{53.1}
+  % lake
+  \fill[cTeal!14] (-3.6,-0.9) rectangle (4.6,0);
+  \draw[cTeal!70!cInk,thin line] (-3.6,0) -- (4.6,0);
+  \node[anchor=north west,font=\footnotesize] at (-3.5,-0.05) {water, $n=1.33$};
+  % Sun
+  \coordinate (S) at ({90+\iB}:3.6);
+  \fill[cSun] (S) circle[radius=0.32];
+  \draw[cAmber!80!cInk,thin line] (S) circle[radius=0.32];
+  \node[anchor=south,font=\footnotesize] at ($(S)+(0,0.33)$) {Sun};
+  % rays
+  \coordinate (G) at ({90-\iB}:3.3);
+  \draw[guide] (0,0) -- (0,1.9);
+  \draw[ray=0.45] ($(S)!0.1!(0,0)$) -- (0,0);
+  \draw[ray=0.5] (0,0) -- (G);
+  \foreach \t in {0.32,0.68}{
+    \coordinate (P) at ($(S)!\t!(0,0)$);
+    \draw[{smallhead}-{smallhead},thin line,cAcc] ($(P)+({\iB}:0.25)$) -- ($(P)+({\iB+180}:0.25)$);
+    \node[dot,cAcc,minimum size=2.8pt] at ($(S)!{\t+0.13}!(0,0)$) {};}
+  \foreach \t in {0.3,0.5,0.7}{\node[dot,cAcc,minimum size=2.8pt] at ($(0,0)!\t!(G)$) {};}
+  \draw[angle arc] (0,0.8) arc[start angle=90,end angle={90+\iB},radius=0.8];
+  \node at ({90+\iB/2}:1.05) {$i_B$};
+  % sunglasses lens, perpendicular to the reflected ray, axis drawn along it (vertical in the page)
+  \begin{scope}[shift={(G)},rotate={90-\iB}]
+    \fill[cGrey!30] (-0.07,-0.45) rectangle (0.07,0.45);
+    \foreach \y in {-0.36,-0.18,0,0.18,0.36}
+      \draw[hair line,cInk] (-0.07,\y-0.07) -- (0.07,\y+0.07);
+    \draw[thin line,cInk] (-0.07,-0.45) rectangle (0.07,0.45);
+  \end{scope}
+  \draw[{smallhead}-{smallhead},thin line,cInk] ($(G)+({180-\iB}:0.55)+({90-\iB}:0.12)$) -- ($(G)+({-\iB}:0.55)+({90-\iB}:0.12)$);
+  \node[anchor=west,font=\footnotesize,align=left] at ($(G)+(0.25,0.25)$) {polaroid lens,\\axis in the page};
+  \node[anchor=north west,font=\footnotesize,align=left] at ($(G)+(0.15,-0.35)$) {glare (dots only)\\absorbed};
+\end{tikzpicture}

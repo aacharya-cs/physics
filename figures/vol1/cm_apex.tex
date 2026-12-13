@@ -1,0 +1,22 @@
+% cm_apex: the circle of curvature of a projectile at its apex (Ch 6, fig:cmapex)
+% Path y = H - x^2/(2R) with H = 2.6 cm, R = 1.0 cm (exact for a projectile with
+% R = v_x^2/g).  At the apex v is horizontal and g vertical, so all of g is normal:
+% a_n = g and R = v^2/g.  The circle (centre (0, H-R)) touches the path at the apex and
+% lies inside it, peeling away as the path straightens.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\H{2.6}\def\R{1.0}
+  \pgfmathsetmacro\xh{sqrt(2*\R*\H)}
+  \fill[cSlope] ({-\xh-0.4},-0.15) rectangle ({\xh+0.4},0);
+  \draw[outline] ({-\xh-0.4},0) -- ({\xh+0.4},0);
+  \draw[orbitpath] (0,{\H-\R}) circle[radius=\R];
+  \draw[cInk!75,curve] plot[domain={-\xh}:{\xh},samples=80] (\x,{\H-\x*\x/(2*\R)});
+  \node[point mass,fill=cSteel] at (0,{\H-\R}) {};
+  \draw[cSteel,thin line] (0,{\H-\R}) -- ++(205:\R);
+  \node[cSteel,anchor=south] at ($(0,{\H-\R})+(205:0.5*\R)$) {$R$};
+  \draw[velocity] (0,\H) -- (1.5,\H) node[anchor=west,cFor] {$\vv$};
+  \draw[accel] (0,\H) -- (0,{\H-0.75});
+  \node[cPrim,anchor=west] at (0.03,{\H-0.5}) {$g$};
+  \pic at (0,\H) {particle};
+  \node[anchor=south,align=center,font=\footnotesize] at (0,{\H+0.2}) {apex: $\vv$ horizontal, so $a_n=g$};
+  \node[cSteel,anchor=north,font=\footnotesize] at (0,{\H-2*\R-0.05}) {circle of radius $R=v^{2}/g$};
+\end{tikzpicture}

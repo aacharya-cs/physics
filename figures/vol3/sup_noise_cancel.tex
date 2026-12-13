@@ -1,0 +1,37 @@
+% sup_noise_cancel: active noise cancellation as destructive interference (Vol III Ch 6,
+% fig:sup-noise-cancel).  Left: noise (wavy, primary) travels to the ear; a microphone samples it,
+% electronics invert it (x -1), and a small loudspeaker sends the inverted wave (teal) to the ear.
+% Right: excess pressure at the ear against time (4.6 cm of time axis).  The noise is a low hum
+% with an overtone,
+%   p_n(t) = 0.30 sin(2 pi t/2.3) + 0.11 sin(4 pi t/2.3 + 60 deg)   (cm on the page);
+% the anti-noise is -p_n(t), so the sum is zero at every instant (drawn as a flat line).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---- the scheme (left)
+  \draw[thin line,cPrim,decorate,decoration={snake,amplitude=1.2pt,segment length=6pt}]
+    (-0.4,0) -- (2.75,0);
+  \node[anchor=north,text=cPrim] at (0.2,-0.12) {noise};
+  \draw[outline,fill=cSun] (3.05,0.05) ellipse[x radius=0.17,y radius=0.4];
+  \node[anchor=north] at (3.05,-0.42) {ear};
+  \draw[thin line,cInk] (0.4,0.08) -- (0.4,0.36);
+  \draw[thin line,cInk,fill=white] (0.4,0.48) circle[radius=0.12];
+  \node[anchor=south,font=\footnotesize] at (0.4,0.62) {microphone};
+  \node[draw=cInk,thin line,fill=white,inner sep=2pt] (inv) at (1.45,0.48) {$\times(-1)$};
+  \draw[thin line,-smallhead] (0.52,0.48) -- (inv.west);
+  \draw[thin line,cInk,fill=cTeal!25] (2.2,0.4) -- (2.38,0.28) -- (2.38,0.68) -- (2.2,0.56) -- cycle;
+  \draw[thin line,-smallhead] (inv.east) -- (2.2,0.48);
+  \node[anchor=south,font=\footnotesize] at (2.3,0.72) {loudspeaker};
+  \draw[thin line,cTeal,-smallhead] (2.45,0.42) -- (2.85,0.2);
+  % ---- the three traces (right)
+  \foreach \row/\s/\col/\lab in {0/1/cPrim/{noise at the ear},
+                                 1/-1/cTeal/{anti-noise},
+                                 2/0/cInk/{sum: silence}}{
+    \begin{scope}[xshift=4.3cm,yshift={1.0cm-\row*1.15cm}]
+      \draw[thin line,cGrey] (0,0) -- (4.6,0);
+      \draw[curve,\col,domain=0:4.6,samples=160]
+        plot (\x,{\s*(0.30*sin(360*\x/2.3)+0.11*sin(720*\x/2.3+60))});
+      \node[anchor=west,text=\col] at (4.75,0) {\lab};
+    \end{scope}}
+  \node at (4.3+2.3,1.0-0.575) {$+$};
+  \node at (4.3+2.3,1.0-1.725) {$=$};
+  \draw[thin line,-smallhead] (4.3,-1.7) -- (9.1,-1.7) node[anchor=west] {$t$};
+\end{tikzpicture}

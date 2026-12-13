@@ -1,0 +1,34 @@
+% conn_ropetension: tension along a chain of blocks and along a heavy rope (Ch 8, fig:ropetension)
+% Three 2 kg blocks pulled by F = 12 N on a frictionless table (a = 2 m/s^2).  Positions
+% measured from the pulled end, in thirds of the length: the pull F = 12 N at x = 0,
+% the front string 8 N at x = l/3, the rear string 4 N at x = 2l/3, nothing (0) at the free end.
+% The uniform rope: T(x) = F(1 - x/l), the straight line through the same four points.
+% Scale: length l = 6 cm, 12 N = 2.4 cm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\L{6}\def\s{0.2}
+  % the blocks above the graph, pulled to the LEFT end (x = 0 is the pulled end)
+  \begin{scope}[yshift=3.75cm]
+    \fill[cSlope] (-0.4,-0.15) rectangle (\L+0.3,0);
+    \draw[outline] (-0.4,0) -- (\L+0.3,0);
+    \foreach \k in {0,1,2}{
+      \draw[body] ({\k*2+0.25},0) rectangle ({\k*2+1.75},0.6);}
+    \draw[cInk,thin line] (1.75,0.3) -- (2.25,0.3) (3.75,0.3) -- (4.25,0.3);
+    \draw[force] (0.25,0.3) -- ++(-1.0,0) node[anchor=south,pos=0.5] {$F$};
+  \end{scope}
+  % graph
+  \draw[thin line,-smallhead] (0,0) -- (\L+0.6,0) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,0) -- (0,2.9) node[anchor=south] {tension (N)};
+  \foreach \xx/\lab in {0/0,2/{\ell/3},4/{2\ell/3},6/{\ell}}{
+    \draw[thin line] (\xx,0) -- (\xx,-0.07);
+    \node[anchor=north,inner sep=2pt] at (\xx,-0.07) {$\lab$};}
+  \foreach \tt in {4,8,12}{
+    \draw[thin line] (0,{\tt*\s}) -- (-0.07,{\tt*\s});
+    \node[anchor=east,inner sep=2pt] at (-0.07,{\tt*\s}) {$\tt$};}
+  \foreach \xx in {2,4}{\draw[guide] (\xx,0) -- (\xx,3.65);}
+  \draw[curve,cCrim] (0,{12*\s}) -- (\L,0);
+  \foreach \xx/\tt in {0/12,2/8,4/4,6/0}{\node[dot,cCrim] at (\xx,{\tt*\s}) {};}
+  \node[cCrim,anchor=south west] at (4.15,1.6) {rope: $T=F(1-x/\ell)$};
+  \node[cCrim,anchor=south west,font=\footnotesize] at (0.15,{12*\s+0.05}) {pull $F$};
+  \node[cCrim,anchor=south west,font=\footnotesize] at (2.05,{8*\s+0.05}) {front string};
+  \node[cCrim,anchor=south west,font=\footnotesize] at (4.05,{4*\s+0.05}) {rear string};
+\end{tikzpicture}

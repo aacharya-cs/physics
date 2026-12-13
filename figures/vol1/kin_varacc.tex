@@ -1,0 +1,33 @@
+% kin_varacc: a thrust that dies away, a = 6 - 2t (Ch 2, fig:varacc; example in sec:varacc)
+% Left: a-t graph.  The shaded area from t = 0 to 3 s is (1/2)(3)(6) = 9 m/s, the velocity gained.
+% Right: v = 6t - t^2, maximum 9 m/s at t = 3 s, where a = 0 (horizontal tangent).
+%   Grey dashed: the wrong constant-acceleration guess v = 6t, which reaches 18 m/s at t = 3 s.
+\begin{tikzpicture}
+\begin{axis}[bookplot, name=acc,
+    width=4.6cm, height=3.6cm, scale only axis,
+    xmin=0, xmax=4.6, ymin=-2.6, ymax=7.2,
+    xtick={3}, ytick={6},
+    xlabel={$t$ (s)}, ylabel={$a$ (m/s$^2$)},
+    axis x line=middle,
+    xlabel style={at={(axis description cs:1,0.265)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt}]
+  \addplot[area fill,domain=0:3,samples=2] {6-2*x} \closedcycle;
+  \addplot[cPrim,domain=0:4,samples=2] {6-2*x};
+  \node[cPrim,align=center,font=\footnotesize] at (axis cs:1.05,1.9) {area\\[-2pt]$=\SI{9}{m/s}$};
+  \node[cPrim,anchor=south west,font=\footnotesize] at (axis cs:3.05,0.2) {$a=0$};
+\end{axis}
+\begin{axis}[bookplot, at={($(acc.east)+(1.6cm,0)$)}, anchor=west,
+    width=4.6cm, height=3.6cm, scale only axis,
+    xmin=0, xmax=4.6, ymin=0, ymax=20,
+    xtick={3}, ytick={9,18},
+    xlabel={$t$ (s)}, ylabel={$v$ (m/s)},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt}]
+  \addplot[guide,domain=0:3,samples=2] {6*x};
+  \node[cSteel,anchor=west,font=\footnotesize,align=left] at (axis cs:3.15,16.8) {constant-$a$\\[-2pt] guess (wrong)};
+  \addplot[cFor,domain=0:4.4] {6*x-x^2};
+  \draw[guide] (axis cs:3,0) -- (axis cs:3,9);
+  \node[dot,cFor] at (axis cs:3,9) {};
+  \node[cFor,anchor=south,font=\footnotesize] at (axis cs:3.3,9.3) {maximum};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% kin_xtgraph: reading a position-time graph (Ch 2, fig:xtgraph)
+% Body A: x_A = 0.5 + 2.4t - 0.4t^2 (v_A = 2.4 - 0.8t), turning point at t = 3, x = 4.1.
+% Body B: x_B = 1 + 0.8t, constant velocity 0.8.
+% They meet where 0.4t^2 - 1.6t + 0.5 = 0: t = 0.342 (x = 1.27) and t = 3.658 (x = 3.93).
+% Equal velocities where 2.4 - 0.8t = 0.8: t = 2, x_A = 3.7; the tangent there
+% (slope 0.8) is parallel to B's line.  Units arbitrary (no numbers on the axes).
+\begin{tikzpicture}
+\begin{axis}[bookplot,
+    width=8.4cm, height=4.6cm, scale only axis,
+    xmin=0, xmax=6.6, ymin=0, ymax=5.4,
+    xlabel={time $t$}, ylabel={position $x$},
+    xlabel style={at={(axis description cs:1,0)},anchor=north east},
+    ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt}]
+  \pgfmathdeclarefunction{xa}{1}{\pgfmathparse{0.5+2.4*#1-0.4*#1*#1}}
+  % B: constant velocity
+  \addplot[cTeal,domain=0:5.6,samples=2] {1+0.8*x};
+  \node[cTeal,anchor=south east] at (axis cs:5.5,5.45) {B: straight line, constant $v$};
+  % A: speeds up the other way after turning
+  \addplot[cFor,domain=0:6.2] {xa(x)};
+  \node[cFor,anchor=west] at (axis cs:5.75,1.0) {A};
+  % tangent to A at t = 2, parallel to B
+  \addplot[construction,cPrim,domain=1.2:2.8,samples=2] {3.7+0.8*(x-2)};
+  \node[dot,cPrim] at (axis cs:2,3.7) {};
+  \node[cPrim,anchor=south west,align=left,font=\footnotesize] at (axis cs:0.12,3.55)
+    {tangent $\parallel$ B:\\[-2pt] same velocity};
+  % turning point
+  \node[dot,cInk] at (axis cs:3,4.1) {};
+  \draw[guide] (axis cs:2.3,4.1) -- (axis cs:3.7,4.1);
+  \node[anchor=south,font=\footnotesize] at (axis cs:3.0,4.6) {turning point: $v=0$};
+  \draw[leader] (axis cs:3.0,4.62) -- (axis cs:3.0,4.18);
+  % meetings
+  \node[circle,draw=cCrim,thin line,minimum size=6pt,inner sep=0pt] at (axis cs:0.342,1.274) {};
+  \node[circle,draw=cCrim,thin line,minimum size=6pt,inner sep=0pt] at (axis cs:3.658,3.926) {};
+  \node[cCrim,anchor=north west,font=\footnotesize] at (axis cs:0.45,1.15) {curves cross: A and B meet};
+  \draw[leader,cCrim] (axis cs:3.0,0.85) -- (axis cs:3.6,3.75);
+\end{axis}
+\end{tikzpicture}

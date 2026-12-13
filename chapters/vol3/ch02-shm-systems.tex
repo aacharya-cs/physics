@@ -16,7 +16,8 @@ to it, $F=-kx$. Expanding any potential energy about its minimum (\chref{ch:shm}
 everywhere: near a stable equilibrium every smooth system behaves like a mass on a spring. Energy then gives a
 second, often quicker, route to $\omega$. With both routes in hand the chapter works through the systems the
 examinations use: the spring and mass (horizontal, vertical, and with a spring that has mass), the simple
-pendulum (including large swings and accelerating frames, which need the pseudo-forces of \chref{ch:circdyn}),
+pendulum (including large swings, accelerating frames, which need the pseudo-forces of \chref{ch:circdyn}, and the
+laboratory measurement of $g$),
 the physical and torsional pendulums (which need the rotational dynamics of \chref{ch:rotation}), springs in
 series and in parallel, the liquid in a U-tube, a floating body, and a tunnel through the Earth (which needs
 the shell theorem of \chref{ch:gravitation}). The mathematics is that of the Foundations: the solution of
@@ -33,7 +34,7 @@ oscillation never dies away. \chref{ch:damped} removes the second idealisation.
 
 \chref{ch:shm} defined simple harmonic motion by its acceleration, $a=-\omega^2x$: the acceleration is
 proportional to the displacement from a fixed point and always directed back towards it. Acceleration is the
-effect; force is the cause. To predict which systems oscillate, and how fast, we need the force.
+effect; force is the cause. Predicting which systems oscillate, and how fast, requires the force.
 
 \subsection{The force law}
 
@@ -111,18 +112,18 @@ the spring constant would only shorten the period by a factor $\sqrt2$.
 \subsection{Why almost every equilibrium gives SHM}
 
 Springs are not the only things that pull back in proportion to displacement. \chref{ch:shm} derived why
-(Section~\ref{sec:shm-def}): near a stable equilibrium $x_0$ the force graph is close to its tangent line, so \emph{any}
+(Section~\ref{sec:shm-def}): near a stable equilibrium $x_{\text{eq}}$ the force graph is close to its tangent line, so \emph{any}
 system displaced slightly feels a linear restoring force, with $\omega$ given by Equation~\eqref{eq:shm-keff},
 \[
-k_{\text{eff}}=U''(x_0)=\left.\frac{d^2U}{dx^2}\right|_{\text{equilibrium}},\qquad \omega=\sqrt{\frac{U''(x_0)}{m}} ,
+k_{\text{eff}}=U''(x_{\text{eq}})=\left.\frac{d^2U}{dx^2}\right|_{\text{equilibrium}},\qquad \omega=\sqrt{\frac{U''(x_{\text{eq}})}{m}} ,
 \]
-provided $U''(x_0)>0$, which is the condition for the equilibrium to be a minimum of the potential energy, that is, stable. In
+provided $U''(x_{\text{eq}})>0$, which is the condition for the equilibrium to be a minimum of the potential energy, that is, stable. In
 the language of energy, which this chapter uses throughout, the same statement reads
-$U(x)\approx U(x_0)+\tfrac12U''(x_0)(x-x_0)^2$, or, measuring the displacement from the equilibrium as
+$U(x)\approx U(x_{\text{eq}})+\tfrac12U''(x_{\text{eq}})(x-x_{\text{eq}})^2$, or, measuring the displacement from the equilibrium as
 Figure~\ref{fig:sys-well} does, $U\approx U(0)+\tfrac12U''(0)\,x^2$: close to its floor every smooth valley is a parabola, the
 potential energy of a spring. What this chapter adds is the first term that approximation leaves out. The same expansion,
-taken one term further, continues with $\tfrac16U'''(x_0)(x-x_0)^3$, a term odd in the displacement, so it makes the valley
-lopsided: steeper on one side than the other. It is negligible beside the quadratic term only while $|x-x_0|$ is small compared
+taken one term further, continues with $\tfrac16U'''(x_{\text{eq}})(x-x_{\text{eq}})^3$, a term odd in the displacement, so it makes the valley
+lopsided: steeper on one side than the other. It is negligible beside the quadratic term only while $|x-x_{\text{eq}}|$ is small compared
 with $3U''/|U'''|$, and that sets the size of a ``small'' oscillation for each system.
 
 Figure~\ref{fig:sys-well} shows the idea on a realistic well, the energy of a diatomic molecule against the
@@ -142,21 +143,21 @@ turning points are lopsided and the period starts to depend on the amplitude.}
 
 \begin{exbox}{Small oscillations of a molecule}\label{ex:sys-molecule}
 The potential energy of an atom of mass $m$ at distance $x$ from a fixed partner is modelled as
-$U(x)=a/x^2-b/x$, with $a$ and $b$ positive constants. Find the equilibrium separation and the angular frequency
+$U(x)=C_1/x^2-C_2/x$, with $C_1$ and $C_2$ positive constants. Find the equilibrium separation and the angular frequency
 of small oscillations about it.
 
-\emph{Equilibrium.} $U'(x)=-2a/x^3+b/x^2=0$ gives $x_0=2a/b$.
+\emph{Equilibrium.} $U'(x)=-2C_1/x^3+C_2/x^2=0$ gives $x_{\text{eq}}=2C_1/C_2$.
 
-\emph{Curvature.} $U''(x)=6a/x^4-2b/x^3$. At $x_0$, using $1/x_0=b/2a$,
+\emph{Curvature.} $U''(x)=6C_1/x^4-2C_2/x^3$. At $x_{\text{eq}}$, using $1/x_{\text{eq}}=C_2/2C_1$,
 \[
-U''(x_0)=6a\frac{b^4}{16a^4}-2b\frac{b^3}{8a^3}=\frac{b^4}{a^3}\left(\frac38-\frac14\right)=\frac{b^4}{8a^3}>0 ,
+U''(x_{\text{eq}})=6C_1\frac{C_2^4}{16C_1^4}-2C_2\frac{C_2^3}{8C_1^3}=\frac{C_2^4}{C_1^3}\left(\frac38-\frac14\right)=\frac{C_2^4}{8C_1^3}>0 ,
 \]
 so the equilibrium is stable.
 
-\emph{Frequency.} $\omega=\sqrt{U''(x_0)/m}=\sqrt{b^4/(8a^3m)}$. \emph{Check the dimensions:} $a/x^2$ and
-$b/x$ are energies, so $a$ has units \si{J.m^2} and $b$ units \si{J.m}; then $b^4/(a^3m)$ has units
+\emph{Frequency.} $\omega=\sqrt{U''(x_{\text{eq}})/m}=\sqrt{C_2^4/(8C_1^3m)}$. \emph{Check the dimensions:} $C_1/x^2$ and
+$C_2/x$ are energies, so $C_1$ has units \si{J.m^2} and $C_2$ units \si{J.m}; then $C_2^4/(C_1^3m)$ has units
 $\si{J^4.m^4}/(\si{J^3.m^6.kg})=\si{J/(kg.m^2)}=\si{s^{-2}}$, as an $\omega^2$ must.
-\ans{$x_0=2a/b$, $\omega=\sqrt{b^4/(8a^3m)}$}
+\ans{$x_{\text{eq}}=2C_1/C_2$, $\omega=\sqrt{C_2^4/(8C_1^3m)}$}
 \end{exbox}
 
 \textbf{Where the linear law stops working.} The approximation drops the cubic and higher terms of $U$, so it
@@ -167,6 +168,15 @@ two cases met in this chapter. There is also a case where the approximation fail
 $U''(0)=0$, as for $U=c\,x^4$, the restoring force is not proportional to $x$ even for tiny displacements, and
 the motion is never simple harmonic.
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_powerlaw}
+\figcaption{fig:sys-powerlaw}{(a) Three wells $U=c|x|^n$ that agree at $|x|=1$. At the energy $E$ every one has its
+turning points at $\pm1$; at $E/4$ the turning points (dots) move in to $0.25$, $0.5$ and $0.71$. (b) The resulting period
+against amplitude, $T\propto A^{1-n/2}$. Only the parabola ($n=2$, purple) gives a flat line: its period is the same at
+every amplitude.}
+\end{figure}
+
 \begin{remarkbox}{How the period scales for a power-law well}
 Suppose $U=c\,|x|^n$ for some power $n$. The only quantities the period can depend on are $m$, $c$ and the
 amplitude $A$. Energy conservation at a turning point and at the centre gives a typical speed $v$ with
@@ -176,7 +186,10 @@ T\propto A^{\,1-n/2}.
 \]
 For $n=2$ (the spring) the amplitude drops out, which is the special property of SHM. For $n=4$, $T\propto1/A$:
 large swings are faster. For $n=3$, $T\propto A^{-1/2}$. For $n=1$ (a ball bouncing on a floor, with
-$U=mg|x|$), $T\propto\sqrt A$. Only the parabolic well is isochronous.
+$U=mg|x|$), $T\propto\sqrt A$. Only the parabolic well is isochronous. Figure~\ref{fig:sys-powerlaw} shows why. Cutting
+the energy to a quarter halves every typical speed, but it shrinks the range of motion by different factors: to a quarter
+in the V-shaped well, to a half in the parabola, and only to $0.71$ in the flat-bottomed quartic. Only in the parabola do
+distance and speed shrink together, so only there does the crossing time stay the same.
 \end{remarkbox}
 
 \begin{trapbox}{one timing does not prove simple harmonic motion}
@@ -195,8 +208,8 @@ are two forces, the spring force and the weight, and a common first worry is tha
 period. It does not, and the reason is worth seeing once.
 
 \begin{derivbox}{Gravity shifts the equilibrium, not the period}
-\stepn{1} \textbf{The new equilibrium.} At rest the spring is stretched by $x_0$ and pulls up with $kx_0$, which
-balances the weight (Figure~\ref{fig:sys-vertical}, b):
+\stepn{1} \textbf{The new equilibrium.} At rest the spring is stretched by its static extension $x_0$ (so the
+equilibrium sits $x_0$ below the end of the unstretched spring) and pulls up with $kx_0$, which balances the weight (Figure~\ref{fig:sys-vertical}, b):
 \[
 kx_0=mg,\qquad x_0=\frac{mg}{k}.
 \]
@@ -352,7 +365,7 @@ therefore the average of each.}
 \end{figure}
 
 \begin{derivbox}{Cycle averages of the energies}\label{der:sys-averages}
-The average of $\cos^2\omega t$ or $\sin^2\omega t$ over a cycle is $\tfrac12$ (Foundations,
+The average of $\cos^2\omega t$ or $\sin^2\omega t$ over a cycle is $\tfrac12$ (\chref{ch:toolkit},
 Section~\ref{sec:f-average}). Hence
 \[
 \langle K\rangle=\tfrac12E\langle1-\cos2\omega t\rangle=\tfrac12E,\qquad \langle U\rangle=\tfrac12E ,
@@ -451,7 +464,7 @@ $E=\tfrac12\left(m+\tfrac13m_s\right)\dot x^2+\tfrac12kx^2$, so $m_{\text{eff}}=
 \textbf{Where it stops working.} The uniform-stretch assumption is good when $m_s$ is small compared with $m$
 (the frequency it gives is within about one per cent of the exact result for $m_s\le m$). When the spring is heavier
 than the block, waves travelling along the spring itself (\chref{ch:travelling}) make the stretch non-uniform, and
-the error grows: about \SI{2}{\percent} for $m_s=2m$ and \SI{4}{\percent} for $m_s=5m$. As a check on the limiting case, $m_s\to0$ restores $T=2\pi\sqrt{m/k}$.
+the error grows: about \num{2}\% for $m_s=2m$ and \num{4}\% for $m_s=5m$. As a check on the limiting case, $m_s\to0$ restores $T=2\pi\sqrt{m/k}$.
 
 \begin{exbox}{How much does the spring's mass matter?}\label{ex:sys-springmass-mass}
 A \SI{0.40}{kg} block oscillates on a spring with spring constant \SI{125}{N/m} and mass \SI{0.30}{kg}. Find the
@@ -460,12 +473,12 @@ period, and compare it with the value for a massless spring.
 \emph{Effective mass.} $m_{\text{eff}}=0.40+0.30/3=\SI{0.50}{kg}$.
 
 \emph{Period.} $T=2\pi\sqrt{0.50/125}=2\pi(0.0632)=\SI{0.397}{s}$. A massless spring would give
-$2\pi\sqrt{0.40/125}=\SI{0.355}{s}$: ignoring the spring's mass would make the answer \SI{11}{\percent} too small.
+$2\pi\sqrt{0.40/125}=\SI{0.355}{s}$: ignoring the spring's mass would make the answer \num{11}\% too small.
 \ans{\SI{0.397}{s} against \SI{0.355}{s}}
 \end{exbox}
 
 \begin{exbox}{A rolling cylinder on a spring}\label{ex:sys-rolling}
-A solid cylinder of mass $M=\SI{2.0}{kg}$ rolls without slipping on a horizontal floor. Its axle is attached to
+A solid cylinder of mass $M=\SI{2.0}{kg}$ and radius $R$ rolls without slipping on a horizontal floor. Its axle is attached to
 a horizontal spring with spring constant $k=\SI{300}{N/m}$, whose other end is fixed. Find the period of small
 oscillations.
 
@@ -559,11 +572,11 @@ place.
 \subsection{Large swings}
 
 The derivation used $\sin\theta\approx\theta$, and that approximation is doing real work. For $\theta=10^\circ$
-(\SI{0.1745}{rad}) $\sin\theta=0.1736$, half a per cent smaller; for $60^\circ$ it is \SI{17}{\percent} smaller.
+(\SI{0.1745}{rad}) $\sin\theta=0.1736$, half a per cent smaller; for $60^\circ$ it is \num{17}\% smaller.
 Because the true restoring force $mg\sin\theta$ is weaker than $mg\theta$, a wide swing takes longer.
 
 The exact period for an amplitude $\theta_0$ requires an integral that cannot be done in elementary functions (a
-complete elliptic integral). We state the result without proof, because the derivation is beyond this course:
+complete elliptic integral). The result is stated without proof, because the derivation is beyond this course:
 \[
 T=T_0\left(1+\frac{\theta_0^2}{16}+\frac{11\theta_0^4}{3072}+\cdots\right),\qquad T_0=2\pi\sqrt{\frac\ell g},
 \]
@@ -574,13 +587,13 @@ series. The first correction alone is good to better than a per cent up to about
 \centering
 \tikzfig{sys_largeamp}
 \figcaption{fig:sys-largeamp}{The period of a pendulum against its amplitude, relative to the small-angle value
-$T_0$. At $10^\circ$ the period is only \SI{0.2}{\percent} longer; at $60^\circ$ it is \SI{7.3}{\percent} longer; at
-$90^\circ$, \SI{18}{\percent}. The dashed curve is the first correction $1+\theta_0^2/16$, which falls behind the
+$T_0$. At $10^\circ$ the period is only \num{0.2}\% longer; at $60^\circ$ it is \num{7.3}\% longer; at
+$90^\circ$, \num{18}\%. The dashed curve is the first correction $1+\theta_0^2/16$, which falls behind the
 exact curve at large amplitudes.}
 \end{figure}
 
 \begin{trapbox}{the pendulum is simple harmonic only for small swings}
-$T=2\pi\sqrt{\ell/g}$ is not exact. Its error is \SI{0.2}{\percent} at $10^\circ$ and grows roughly as the square
+$T=2\pi\sqrt{\ell/g}$ is not exact. Its error is \num{0.2}\% at $10^\circ$ and grows roughly as the square
 of the amplitude. A clock whose pendulum swings a little wider on some days loses time on those days, which is why
 precision clocks keep their pendulums' swing small and constant.
 \end{trapbox}
@@ -599,21 +612,21 @@ The non-inertial frames of \chref{ch:circdyn} (Section~\ref{sec:noninertial}) ex
 \stepn{1} \textbf{Work in the accelerating frame.} In a frame (a lift, a car) moving with acceleration $\va$
 relative to the ground, Newton's laws hold if a pseudo-force $-m\va$ is added to the real forces on every body.
 
-\stepn{2} \textbf{Combine it with the weight.} The bob then feels the weight $m\vec g$ and the pseudo-force
+\stepn{2} \textbf{Combine it with the weight.} The bob then feels the weight $m\vg$ and the pseudo-force
 $-m\va$, both proportional to $m$ and both uniform. Together they act exactly like the weight in an
 \emph{effective} gravitational field
 \[
-\vec g_{\text{eff}}=\vec g-\va .
+\vg_{\text{eff}}=\vg-\va .
 \]
 \stepn{3} \textbf{Repeat the derivation.} Nothing in the derivation of the period used anything about gravity
 except that it is uniform and proportional to $m$. So in the frame the bob hangs at rest along
-$\vec g_{\text{eff}}$, swings about that direction, and has period
+$\vg_{\text{eff}}$, swings about that direction, and has period
 \[
-\boxed{\;T=2\pi\sqrt{\frac{\ell}{g_{\text{eff}}}},\qquad g_{\text{eff}}=|\vec g-\va|\;}
+\boxed{\;T=2\pi\sqrt{\frac{\ell}{g_{\text{eff}}}},\qquad g_{\text{eff}}=|\vg-\va|\;}
 \]
 \end{derivbox}
 
-The common cases follow from the vector $\vec g-\va$ (Figure~\ref{fig:sys-accelpend}):
+The common cases follow from the vector $\vg-\va$ (Figure~\ref{fig:sys-accelpend}):
 \begin{itemize}[itemsep=1pt]
 \item lift accelerating up at $a$: $g_{\text{eff}}=g+a$, period shorter;
 \item lift accelerating down at $a<g$: $g_{\text{eff}}=g-a$, period longer; in free fall ($a=g$), $g_{\text{eff}}=0$
@@ -627,10 +640,10 @@ $\tan\theta=a/g$ and swings about that tilted line;
 \centering
 \tikzfig{sys_accelpend}
 \figcaption{fig:sys-accelpend}{A pendulum in an accelerating frame swings about the direction of
-$\vec g_{\text{eff}}=\vec g-\va$ (dashed blue), with period $2\pi\sqrt{\ell/g_{\text{eff}}}$. (a) In a lift
-accelerating upwards, $\vec g_{\text{eff}}$ is vertical and larger than $\vec g$. (b) In a car accelerating
-forwards, the bob hangs backwards, opposite to the acceleration, and $\vec g_{\text{eff}}$ is tilted and slightly
-larger than $\vec g$.}
+$\vg_{\text{eff}}=\vg-\va$ (dashed blue), with period $2\pi\sqrt{\ell/g_{\text{eff}}}$. (a) In a lift
+accelerating upwards, $\vg_{\text{eff}}$ is vertical and larger than $\vg$. (b) In a car accelerating
+forwards, the bob hangs backwards, opposite to the acceleration, and $\vg_{\text{eff}}$ is tilted and slightly
+larger than $\vg$.}
 \end{figure}
 
 \begin{exbox}{A pendulum on a freely sliding trolley}\label{ex:sys-incline}
@@ -640,9 +653,9 @@ oscillations.
 
 \emph{The frame's acceleration.} The trolley accelerates down the slope at $a=g\sin30^\circ$.
 
-\emph{Effective gravity.} Resolve $\vec g$ along and perpendicular to the slope: $g\sin30^\circ$ down the slope
+\emph{Effective gravity.} Resolve $\vg$ along and perpendicular to the slope: $g\sin30^\circ$ down the slope
 and $g\cos30^\circ$ into it. Subtracting $\va$ removes the first entirely, leaving
-$\vec g_{\text{eff}}$ perpendicular to the incline with magnitude $g\cos30^\circ=\SI{8.49}{m/s^2}$.
+$\vg_{\text{eff}}$ perpendicular to the incline with magnitude $g\cos30^\circ=\SI{8.49}{m/s^2}$.
 
 \emph{Result.} The bob hangs at rest perpendicular to the incline (tilted $30^\circ$ from the true vertical), and
 $T=2\pi\sqrt{1.0/8.49}=\SI{2.16}{s}$, longer than the \SI{2.01}{s} on level ground.
@@ -650,18 +663,18 @@ $T=2\pi\sqrt{1.0/8.49}=\SI{2.16}{s}$, longer than the \SI{2.01}{s} on level grou
 \end{exbox}
 
 The same reasoning covers any extra uniform force proportional to the bob's mass or added to its weight. A bob of
-density $\rho_b$ swinging in a liquid of density $\rho_\ell$ feels a buoyant force (\chref{ch:fluids}) that reduces
-its effective weight in the ratio $1-\rho_\ell/\rho_b$, so $g_{\text{eff}}=g(1-\rho_\ell/\rho_b)$, though drag in a
-liquid is seldom negligible. A charged bob in a uniform electric field (\chref{ch:efield}) feels an extra constant
-force $q\vec E$, giving $\vec g_{\text{eff}}=\vec g+q\vec E/m$.
+density $\rho_{\text{bob}}$ swinging in a liquid of density $\rho_{\text{liq}}$ feels a buoyant force (\chref{ch:fluids}) that reduces
+its effective weight in the ratio $1-\rho_{\text{liq}}/\rho_{\text{bob}}$, so $g_{\text{eff}}=g(1-\rho_{\text{liq}}/\rho_{\text{bob}})$, though drag in a
+liquid is seldom negligible. A charged bob in a uniform electric field (defined in \chref{ch:efield}, still ahead) feels an extra constant
+force $q\vE$, giving $\vg_{\text{eff}}=\vg+q\vE/m$.
 
 \begin{trapbox}{the bob hangs opposite to the acceleration}
 In a car that accelerates forwards, the bob swings back, not forwards: in the car's frame the pseudo-force
-$-m\va$ points backwards. Only the magnitude $|\vec g-\va|$ sets the period; for a horizontal acceleration it is
+$-m\va$ points backwards. Only the magnitude $|\vg-\va|$ sets the period; for a horizontal acceleration it is
 $\sqrt{g^2+a^2}$, never $g+a$.
 \end{trapbox}
 
-\subsection{The physical pendulum}
+\subsection{The physical pendulum}\label{sec:physical-pendulum}
 
 A real pendulum is not a point on a weightless thread. A rod, a ring, a door swinging on its hinges, or a leg
 swinging from the hip is a rigid body turning about a fixed horizontal axis: a \textbf{physical} (or compound)
@@ -703,8 +716,18 @@ The simple pendulum with the same period has length
 \ell_{\text{eq}}=\frac{I}{md},
 \]
 the \textbf{equivalent length}. By the parallel-axis theorem (\chref{ch:rotation}), $I=I_{\text{cm}}+md^2$, so
-$\ell_{\text{eq}}=d+I_{\text{cm}}/(md)$ is always longer than $d$: the parts of the body near the pivot are
-dragged along by the rest and slow it down less than they would if they swung on their own.
+$\ell_{\text{eq}}=d+I_{\text{cm}}/(md)$ is always longer than $d$. The weight acts at the CM, so the torque is the
+same as for a point mass there; but the spread of the mass about the CM adds $I_{\text{cm}}$ to the inertia without
+adding to the torque, so the body swings more slowly than a point mass at its CM would.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_equivlength}
+\figcaption{fig:sys-equivlength}{(a) A uniform rod pivoted at its top end, with its CM at $\ell/2$. (b) The simple
+pendulum with the same period has length $2\ell/3$, longer than the distance to the CM. (c) Putting all the mass at the
+CM gives a pendulum of length $\ell/2$, whose period is \num{13}\% too short: it misses the inertia of the mass spread
+about the CM.}
+\end{figure}
 
 \begin{exbox}{A swinging rod}\label{ex:sys-rod}
 A uniform rod of length $\ell=\SI{1.0}{m}$ swings about a horizontal axis through one end. Find its period and
@@ -716,7 +739,8 @@ its equivalent length.
 =2\pi\sqrt{\dfrac{2(1.0)}{3(9.8)}}=\SI{1.64}{s}$.
 
 \emph{Equivalent length.} $\ell_{\text{eq}}=I/(md)=2\ell/3=\SI{0.67}{m}$. A common slip is to treat the rod as a
-point mass at its CM, a simple pendulum of length $\ell/2$, which gives \SI{1.42}{s}, too short.
+point mass at its CM, a simple pendulum of length $\ell/2$, which gives \SI{1.42}{s}, too short
+(Figure~\ref{fig:sys-equivlength}).
 \ans{\SI{1.64}{s}; \SI{0.67}{m}}
 \end{exbox}
 
@@ -773,8 +797,8 @@ torsion balances hang from the finest fibres.
 
 \subsection{In the laboratory: \texorpdfstring{$g$}{g} with a simple pendulum}\label{sec:lab-pendulum}
 
-The pendulum was the first instrument that measured the strength of gravity accurately, and it is still the simplest
-way to do it in a school laboratory: a thread, a bob and a stopwatch give $g$ to about one per cent.
+Back to the simple pendulum, now as a measuring instrument. It is still the simplest way to measure the strength of
+gravity in a school laboratory: a thread, a bob and a stopwatch give $g$ to about one per cent.
 
 \emph{Aim and principle.} To find $g$ from the period of a simple pendulum. The key result of
 Section~\ref{sec:pendulum}, $T=2\pi\sqrt{\ell/g}$, squared and rearranged, reads
@@ -819,11 +843,11 @@ slower pendulum.
 \item Measure, with the metre scale, the length from the lower face of the cork to the top of the bob, with the eye
 level with each end to avoid parallax, and add $r$. The result is $\ell$, the length to the bob's centre, because the
 simple pendulum's length is the distance to the centre of mass. (Treating the bob as a sphere instead of a point, a
-physical pendulum of Section~\ref{sec:pendulum}, adds $2r^2/5\ell$ to the equivalent length: \SI{0.008}{cm} for a bob
+physical pendulum, Section~\ref{sec:physical-pendulum}, adds $2r^2/5\ell$ to the equivalent length: \SI{0.008}{cm} for a bob
 of radius \SI{1}{cm} on a \SI{50}{cm} thread, negligible.)
 \item Pull the bob aside by a small amount, about \SI{5}{cm} for a \SI{1}{m} thread (about $3^\circ$), and release it
-without a push. By Figure~\ref{fig:sys-largeamp} this lengthens the period by less than \SI{0.02}{\percent}, while a
-$10^\circ$ swing would lengthen it by \SI{0.2}{\percent}. Check that the bob swings in a plane through the rest position;
+without a push. By Figure~\ref{fig:sys-largeamp} this lengthens the period by less than \num{0.02}\%, while a
+$10^\circ$ swing would lengthen it by \num{0.2}\%. Check that the bob swings in a plane through the rest position;
 an elliptical (conical) swing has a shorter period.
 \item Let two or three swings pass. Start the watch as the bob passes the reference mark, counting ``zero'', and stop it
 at the twentieth passage in the same direction. Time at the mark, not at a turning point: the bob is fastest there, so
@@ -876,15 +900,15 @@ small fraction of the differences.
 
 \stepn{2} \textbf{Intercept.} The line is $\ell=24.80\,T^2-0.50$ (in centimetres), so $\delta=\SI{0.50}{cm}$: the thread
 swings from a point about \SI{5}{mm} inside the cork. Had $g$ been worked out from the \SI{50.0}{cm} reading alone, it
-would have been $4\pi^2(0.500)/2.045=\SI{9.65}{m/s^2}$, about \SI{1.4}{\percent} low; \SI{1}{\percent} of that is the
+would have been $4\pi^2(0.500)/2.045=\SI{9.65}{m/s^2}$, about \num{1.4}\% low; \num{1}\% of that is the
 missed \SI{0.5}{cm} in \SI{50}{cm}.
 
 \stepn{3} \textbf{Uncertainty.} By the rules of \chref{ch:measurement} (Section~\ref{sec:propagation}), take the slope
 between the two end readings, $g/4\pi^2=(\ell_2-\ell_1)/(T_2^2-T_1^2)$. The length difference, $100.0-50.0=\SI{50.0}{cm}$,
-is uncertain by $0.1+0.1=\SI{0.2}{cm}$, which is \SI{0.4}{\percent}. Each period is uncertain by $0.2/20=\SI{0.01}{s}$, so
+is uncertain by $0.1+0.1=\SI{0.2}{cm}$, which is \num{0.4}\%. Each period is uncertain by $0.2/20=\SI{0.01}{s}$, so
 each $T^2$ by $2T\,\Delta T$: $2(2.010)(0.01)=\SI{0.040}{s^2}$ and $2(1.430)(0.01)=\SI{0.029}{s^2}$. The difference
-$4.040-2.045=\SI{1.995}{s^2}$ is uncertain by \SI{0.069}{s^2}, which is \SI{3.5}{\percent}. The fractional
-uncertainties of a quotient add: $0.4+3.5\approx\SI{3.9}{\percent}$ of \SI{9.79}{m/s^2}, so
+$4.040-2.045=\SI{1.995}{s^2}$ is uncertain by \SI{0.069}{s^2}, which is \num{3.5}\%. The fractional
+uncertainties of a quotient add: $0.4+3.5\approx\num{3.9}\%$ of \SI{9.79}{m/s^2}, so
 \[
 g=\SI{9.8 \pm 0.4}{m/s^2}.
 \]
@@ -952,7 +976,7 @@ $k_2x$. Both forces point back, and they add: $k_{\text{eq}}=k_1+k_2$. Geometry 
 the shared quantity does.
 
 \begin{trapbox}{the spring rules are the reverse of the resistor rules}
-For resistors (\chref{ch:circuits}), series adds directly and parallel adds reciprocals. For springs it is the
+For resistors (treated later, in \chref{ch:circuits}), series adds directly and parallel adds reciprocals. For springs it is the
 other way round. Never decide from the picture: ask what is shared. The same displacement (parallel) means add the
 constants; the same force (series) means add the reciprocals $1/k$.
 \end{trapbox}
@@ -968,8 +992,17 @@ $N\ell_1/\ell_s$ coils, so its constant is $k_c\ell_s/(N\ell_1)$:
 \boxed{\;k_{\text{piece}}=k\,\frac{\ell_s}{\ell_1},\qquad\text{that is,}\quad k\,\ell_s=\text{constant}\;}
 \]
 Halving a spring doubles its constant; cutting it into $n$ equal pieces gives $n$ springs of constant $nk$ each.
-Physically, the same force stretches every coil by the same amount, so fewer coils stretch less in total.
+Physically (Figure~\ref{fig:sys-cutspring}), the same force stretches every coil by the same amount, so fewer coils
+stretch less in total.
 \end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{sys_cutspring}
+\figcaption{fig:sys-cutspring}{Why a cut spring is stiffer. The same force $F$ stretches every coil by the same amount
+(dots mark the coil ends; pale: natural length). Half the coils give half the extension for the same force, so the
+constant $F/\text{extension}$ doubles.}
+\end{figure}
 
 \begin{exbox}{Combining springs}\label{ex:sys-combine}
 Springs of \SI{100}{N/m} and \SI{200}{N/m} are attached to the same \SI{1.0}{kg} block. Find $k_{\text{eq}}$ and
@@ -1094,15 +1127,16 @@ the centre.}
 Section~\ref{sec:shell}), at distance $r$ from the centre of a uniform Earth only the mass inside radius $r$
 attracts, as if concentrated at the centre. Compared with the surface, that mass is smaller by the factor
 $(r/R_E)^3$, while the inverse-square law makes its pull per unit mass larger by $(R_E/r)^2$. So the field is
-$g(r)=g\,(r/R_E)^3(R_E/r)^2=g\,r/R_E$, the result of Volume~I, and the force on a body of mass $m$ is
+$g(r)=g\,(r/R_E)^3(R_E/r)^2=g\,r/R_E$, and the force on a body of mass $m$ is
 \[
 F=\frac{mg}{R_E}\,r ,
 \]
 directed towards the centre, where $g$ is the value at the surface.
 
 \stepn{2} \textbf{The component along the tunnel.} Let the tunnel's midpoint be $M$ and the body be at distance
-$x$ from $M$ along the tunnel (Figure~\ref{fig:sys-tunnel}). The force makes an angle with the tunnel whose cosine
-is $x/r$, so its component along the tunnel is
+$x$ from $M$ along the tunnel (Figure~\ref{fig:sys-tunnel}). The centre $O$, the midpoint $M$ and the body form a
+right-angled triangle with hypotenuse $r$ and side $x$ along the tunnel, so the force makes an angle with the tunnel
+whose cosine is $x/r$, and its component along the tunnel is
 \[
 F_x=-\frac{mg}{R_E}r\cdot\frac xr=-\frac{mg}{R_E}\,x .
 \]
@@ -1148,18 +1182,20 @@ towards the centre, which is wrong.
 \begin{itemize}[itemsep=2pt]
 \item A net force $F=-kx$ proportional and opposite to the displacement gives SHM with $\omega=\sqrt{k/m}$,
 $T=2\pi\sqrt{m/k}$; conversely, $a=-\omega^2x$ requires $F=-m\omega^2x$. The period is independent of amplitude.
-\item Near any stable equilibrium $U\approx U_0+\tfrac12U''x^2$, so small oscillations are simple harmonic with
-$k=U''$. Larger oscillations are anharmonic; for $U\propto|x|^n$, $T\propto A^{1-n/2}$.
+\item Near any stable equilibrium $U\approx U(0)+\tfrac12U''(0)\,x^2$ ($x$ measured from the equilibrium), so small
+oscillations are simple harmonic with $k_{\text{eff}}=U''(0)$. Larger oscillations are anharmonic; for $U\propto|x|^n$, $T\propto A^{1-n/2}$.
 \item A vertical spring oscillates about its loaded equilibrium (stretched $x_0=mg/k$) with the same
 $\omega=\sqrt{k/m}$; also $T=2\pi\sqrt{x_0/g}$. A spring of mass $m_s$ adds $m_s/3$ to the mass.
 \item Energy: $K=\tfrac12k(A^2-x^2)$, $U=\tfrac12kx^2$, $E=\tfrac12kA^2$ constant. $K=U$ at $x=\pm A/\sqrt2$.
 Each energy oscillates at $2f$; the time averages are $\langle K\rangle=\langle U\rangle=E/2$.
 \item Energy method: if $E=\tfrac12m_{\text{eff}}\dot x^2+\tfrac12k_{\text{eff}}x^2$, then
 $\omega^2=k_{\text{eff}}/m_{\text{eff}}$. Rolling cylinder on a spring: $m_{\text{eff}}=\tfrac32M$.
-\item Simple pendulum (small swings): $T=2\pi\sqrt{\ell/g}$, independent of the bob's mass; \SI{7.3}{\percent}
-longer at $60^\circ$ amplitude. In an accelerating frame replace $g$ by $|\vec g-\va|$.
+\item Simple pendulum (small swings): $T=2\pi\sqrt{\ell/g}$, independent of the bob's mass; \num{7.3}\%
+longer at $60^\circ$ amplitude. In an accelerating frame replace $g$ by $|\vg-\va|$.
 \item Physical pendulum: $T=2\pi\sqrt{I/(mgd)}$, equivalent length $I/(md)$. Torsional pendulum:
 $T=2\pi\sqrt{I/\kappa}$.
+\item In the laboratory, $g$ comes from the slope $g/4\pi^2$ of the graph of $\ell$ against $T^2$; a constant error in
+every length moves only the intercept.
 \item Springs: parallel (same displacement) $k_1+k_2$; series (same force) $k_1k_2/(k_1+k_2)$; a block between two
 walls is parallel. A piece of length $\ell_1$ cut from a spring of length $\ell_s$ has constant $k\ell_s/\ell_1$.
 \item U-tube: $T=2\pi\sqrt{\ell_c/2g}$. Floating body: $T=2\pi\sqrt{h/g}$. Tunnel through a uniform Earth:
@@ -1224,7 +1260,7 @@ forgets that $\omega$ also changes; (A) inverts the factor; (D) is right only if
 \archq{The pendulum in a lift or a car}
 {``Find the period of a pendulum in a lift accelerating up or down, in an accelerating car, or with a charged bob in a
 field.''}
-{Replace $g$ by $g_{\text{eff}}=|\vec g-\va|$: $g+a$ for a lift accelerating up, $g-a$ down, $\sqrt{g^2+a^2}$ for a
+{Replace $g$ by $g_{\text{eff}}=|\vg-\va|$: $g+a$ for a lift accelerating up, $g-a$ down, $\sqrt{g^2+a^2}$ for a
 horizontal acceleration. Then $T=2\pi\sqrt{\ell/g_{\text{eff}}}$.}
 {Getting the sign wrong (upward acceleration makes the bob ``heavier'' and the period shorter), or adding a horizontal
 acceleration to $g$ directly. In free fall the pendulum does not oscillate at all.}
@@ -1319,7 +1355,7 @@ small oscillations is $T=2\pi\sqrt{x_0/g}$, where $x_0$ is the static extension,
 potential energy and the block's gravitational potential energy equals $\tfrac12ky^2$ plus a constant, where $y$ is the
 displacement from the loaded equilibrium.
 \item\label{pp:sys-potential} A particle of mass $m$ moves along $x$ (with $x>0$) in the potential
-$U=U_0\big[(a/x)^{12}-2(a/x)^6\big]$, with $U_0$ and $a$ positive constants (a model of the bond between two atoms).
+$U=U_0\big[(x_m/x)^{12}-2(x_m/x)^6\big]$, with $U_0$ and $x_m$ positive constants (a model of the bond between two atoms).
 Find the equilibrium position and the angular frequency of small oscillations about it.
 \item\label{pp:sys-ke-pe} At what displacement is the kinetic energy of an oscillator one third of its potential energy?
 \item\label{pp:sys-double-amp} By what factor does the total energy change if the amplitude is doubled while $k$ is
@@ -1366,8 +1402,8 @@ water. Find the period of its small vertical oscillations.
 \item With $y$ down from equilibrium, the spring energy is $\tfrac12k(x_0+y)^2$ and the gravitational energy $-mgy$
 (plus constants). Expanding, $\tfrac12kx_0^2+kx_0y+\tfrac12ky^2-mgy$; since $kx_0=mg$ the linear terms cancel,
 leaving $\tfrac12ky^2+\tfrac12kx_0^2$.
-\item $U'=U_0\big[-12a^{12}/x^{13}+12a^6/x^7\big]=0$ at $x=a$. There $U''=U_0(156-84)/a^2=72U_0/a^2>0$ (stable), so
-$\omega=\sqrt{72U_0/(ma^2)}=(6/a)\sqrt{2U_0/m}$.
+\item $U'=U_0\big[-12x_m^{12}/x^{13}+12x_m^6/x^7\big]=0$ at $x=x_m$. There $U''=U_0(156-84)/x_m^2=72U_0/x_m^2>0$ (stable), so
+$\omega=\sqrt{72U_0/(mx_m^2)}=(6/x_m)\sqrt{2U_0/m}$.
 \item $K=\tfrac13U$ means $K=\tfrac14E$ and $U=\tfrac34E$, so $x^2/A^2=\tfrac34$ and $x=\pm\tfrac{\sqrt3}2A\approx\pm0.87A$.
 \item $E\propto A^2$, so the energy is multiplied by four.
 \item $\langle\sin^2\rangle=\langle\cos^2\rangle=\tfrac12$ over a period, so $\langle K\rangle=\tfrac12kA^2\cdot\tfrac12
@@ -1382,11 +1418,11 @@ $m_s/3=0.25k/4\pi^2-1.0=0.136$, so $m_s=\SI{0.41}{kg}$.
 mass cancels.
 \item The buoyancy reduces the effective weight: $g_{\text{eff}}=g(1-1000/8000)=0.875g$, so the period is longer by
 $1/\sqrt{0.875}=1.07$.
-\item The normal force plays the part of the string tension, so this is a pendulum of length $R$:
+\item The normal force plays the part of the string tension, so this is a pendulum whose length is the bowl's radius:
 $T=2\pi\sqrt{0.40/9.8}=\SI{1.27}{s}$.
 \item $d=\SI{0.30}{m}$ from the centre; $I=m\ell^2/12+md^2=m(0.12+0.09)=0.21m$ (in \si{kg.m^2} per kg);
 $T=2\pi\sqrt{0.21/(9.8\times0.30)}=\SI{1.68}{s}$.
-\item The ring adds $MR^2$, twice the disc's $\tfrac12MR^2$, so $I$ triples and $T=2.0\sqrt3=\SI{3.46}{s}$.
+\item For mass $M$ and radius $R$, the ring adds $MR^2$, twice the disc's $\tfrac12MR^2$, so $I$ triples and $T=2.0\sqrt3=\SI{3.46}{s}$.
 \item $T_1=\SI{1.420}{s}$, $T_2=\SI{2.008}{s}$, so $T_1^2=\SI{2.016}{s^2}$ and $T_2^2=\SI{4.032}{s^2}$. The slope
 $g/4\pi^2=50.0/(4.032-2.016)=\SI{24.8}{cm/s^2}$ gives $g=\SI{9.79}{m/s^2}$; the missing radius cancels from the difference of
 lengths (Section~\ref{sec:lab-pendulum}). The intercept $49.0-24.8\times2.016=\SI{-1.0}{cm}$, so the radius is about
@@ -1408,7 +1444,7 @@ A simple pendulum of length $\ell=\SI{1.0}{m}$ hangs in a vehicle. Find its peri
 accelerating upwards at $a=\SI{2.0}{m/s^2}$, and (b) when it is a car accelerating horizontally at
 $a=\SI{2.0}{m/s^2}$; in (b) find also the angle at which the bob hangs at rest relative to the car
 (Figure~\ref{fig:sys-accelpend}).
-\challengeans{The pendulum responds to $\vec g_{\text{eff}}=\vec g-\va$ in its frame. (a) Upward acceleration adds to
+\challengeans{The pendulum responds to $\vg_{\text{eff}}=\vg-\va$ in its frame. (a) Upward acceleration adds to
 gravity: $g_{\text{eff}}=g+a=\SI{11.8}{m/s^2}$, so $T=2\pi\sqrt{1.0/11.8}=\SI{1.83}{s}$, shorter than the
 \SI{2.01}{s} at rest. (b) The horizontal pseudo-force combines with gravity at right angles:
 $g_{\text{eff}}=\sqrt{9.8^2+2.0^2}=\SI{10.0}{m/s^2}$, giving $T=2\pi\sqrt{1.0/10.0}=\SI{1.99}{s}$, barely changed;
@@ -1442,8 +1478,8 @@ $T=2\pi\sqrt{0.40/19.6}=\SI{0.90}{s}$, whatever the liquid. (b) Move the liquid 
 rising in the vertical arm. That surface rises by $x$; the surface in the sloping arm moves $x$ along its arm and so
 falls by only $x\sin30^\circ$. The unbalanced head is $x(1+\sin30^\circ)$, giving
 $\rho\mathcal{A}\ell_c\ddot x=-\rho\mathcal{A}gx(1+\sin30^\circ)$, so $\omega^2=g(1+\sin30^\circ)/\ell_c=1.5g/\ell_c$ and
-$T=2\pi\sqrt{0.40/14.7}=\SI{1.04}{s}$. The general result for arms at angles $\alpha$ and $\beta$ to the horizontal is
-$\omega^2=g(\sin\alpha+\sin\beta)/\ell_c$; two vertical arms give (a).}
+$T=2\pi\sqrt{0.40/14.7}=\SI{1.04}{s}$. The general result for arms at angles $\theta_1$ and $\theta_2$ to the horizontal is
+$\omega^2=g(\sin\theta_1+\sin\theta_2)/\ell_c$; two vertical arms give (a).}
 \end{challengebox}
 
 \begin{challengebox}{A ring swinging on a nail}
@@ -1488,6 +1524,6 @@ m_{\text{red}}=\frac{m_1m_2}{m_1+m_2},
 \]
 the reduced mass. So the extension oscillates with $\omega=\sqrt{k/m_{\text{red}}}$, and each block, being a fixed fraction of the
 extension away from the fixed CM, oscillates in step with the same $\omega$. Here $m_{\text{red}}=\tfrac23$\,\si{kg},
-$\omega=\sqrt{90}=\SI{9.49}{rad/s}$ and $T=\SI{0.66}{s}$. Limiting case: as $m_2\to\infty$, $m_{\text{red}}\to m_1$ and we recover a
+$\omega=\sqrt{90}=\SI{9.49}{rad/s}$ and $T=\SI{0.66}{s}$. Limiting case: as $m_2\to\infty$, $m_{\text{red}}\to m_1$ and the result reduces to a
 single block on a spring fixed to a wall. This is the model of a vibrating diatomic molecule.}
 \end{challengebox}

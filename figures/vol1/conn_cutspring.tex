@@ -1,0 +1,49 @@
+% conn_cutspring: cutting the string above a spring (Ch 8, fig:cutspring; ex:cutspring)
+% Blocks A and B, each of mass m.  Forces in units of mg (0.6 cm per mg), crimson,
+% drawn on each block separately.
+% Before the cut: on A, string T = 2mg up, weight mg down, spring mg down;
+%                 on B, spring mg up, weight mg down.
+% Just after: the string force is gone, the spring force is unchanged (mg on each block),
+%   so A has 2mg down (a_A = 2g) and B is still balanced (a_B = 0).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\u{0.6}
+  \tikzset{coil/.style={cInk,thin line,decorate,decoration={coil,aspect=0.45,segment length=3.2pt,amplitude=4pt,pre length=2pt,post length=2pt}}}
+  \foreach \panel/\xs in {0/0,1/5.0}{
+  \begin{scope}[xshift=\xs cm]
+    % ceiling
+    \path[ground,draw=none] (-0.8,5.2) rectangle (0.8,5.35);
+    \draw[outline] (-0.8,5.2) -- (0.8,5.2);
+    % string
+    \ifnum\panel=0
+      \draw[cInk,thin line] (0,5.2) -- (0,3.5);
+    \else
+      \draw[cInk,thin line] (0,5.2) -- (0,4.55);
+      \draw[cInk,thin line] (0,4.2) -- (0,3.5);
+      \node[anchor=west,font=\footnotesize,cSteel] at (0.1,4.38) {cut};
+    \fi
+    % block A
+    \draw[body] (-0.35,2.9) rectangle (0.35,3.5);
+    \node at (0,3.2) {A};
+    % spring
+    \draw[coil] (0,2.9) -- (0,1.7);
+    % block B
+    \draw[body] (-0.35,1.1) rectangle (0.35,1.7);
+    \node at (0,1.4) {B};
+    % forces on A
+    \ifnum\panel=0
+      \draw[force] (0.5,3.35) -- ++(0,2*\u) node[anchor=west] {$2mg$};
+    \fi
+    \draw[force] (0.5,3.05) -- ++(0,-\u) node[anchor=west] {$mg$};
+    \draw[force] (-0.5,3.05) -- ++(0,-\u);
+    \node[cCrim,anchor=north east,align=right,font=\footnotesize] at (-0.55,3.15) {spring,\\[-2pt] $mg$};
+    % forces on B
+    \draw[force] (-0.5,1.25) -- ++(0,\u);
+    \node[cCrim,anchor=north east,align=right,font=\footnotesize] at (-0.55,1.5) {spring,\\[-2pt] $mg$};
+    \draw[force] (0.5,1.25) -- ++(0,-\u) node[anchor=west] {$mg$};
+  \end{scope}}
+  \node[font=\footnotesize,cSteel] at (0,-0.1) {before: all at rest};
+  \node[font=\footnotesize,cSteel] at (5.0,-0.1) {just after the cut};
+  \draw[accel] (6.3,3.4) -- ++(0,-0.9) node[anchor=west] {$a_A=2g$};
+  \node[anchor=west,cPrim] at (6.3,1.4) {$a_B=0$};
+  \draw[guide] (2.5,-0.3) -- (2.5,5.3);
+\end{tikzpicture}

@@ -1,0 +1,65 @@
+% shm_ladder: the oscillators of the chapter opening on one logarithmic frequency axis
+% (Vol III Ch 1, fig:shm-ladder).  Axis from 10^-1 to 10^14 Hz, 0.84 cm per decade;
+% the axis coordinate is log10(f) + 1.
+%   pendulum clock: one swing a second, period 2 s, f = 0.5 Hz      (log10 = -0.30)
+%   guitar string: a few hundred hertz, drawn at 330 Hz (top E)      (log10 =  2.52)
+%   quartz watch fork: 32 768 Hz = 2^15 Hz                           (log10 =  4.52)
+%   atom in a crystal: about 10^13 Hz ("ten million million")        (log10 = 13)
+% Icons sit in a row above the axis (the fork is moved right to make room); grey leaders
+% run from each icon to its point on the axis.
+\begin{tikzpicture}[x=0.84cm,y=1cm]
+  % axis
+  \draw[thin line,cInk,-smallhead] (0,0) -- (15.6,0) node[anchor=west] {$f$ (\si{Hz})};
+  \foreach \e in {0,...,15}{\draw[thin line,cInk] (\e,-0.07) -- (\e,0.07);}
+  \foreach \e/\lab in {1/{10^{0}},4/{10^{3}},7/{10^{6}},10/{10^{9}},13/{10^{12}},15/{10^{14}}}{
+    \node[anchor=north,inner sep=2pt] at (\e,-0.1) {$\lab$};}
+  % points on the axis
+  \pgfmathsetmacro{\xa}{-0.30+1}\pgfmathsetmacro{\xb}{2.52+1}
+  \pgfmathsetmacro{\xc}{4.52+1}\pgfmathsetmacro{\xd}{13+1}
+  % ---- pendulum clock, f = 0.5 Hz; icon at x = 0.6
+  \begin{scope}[shift={(0.6,1.75)}]
+    \fill[cSlope] (-0.35,0) rectangle (0.35,0.08);
+    \draw[thin line,cInk] (-0.35,0) -- (0.35,0);
+    \draw[thin line,cGrey,ghost] (0,0) -- (-110:0.95);
+    \draw[body,ghost] (-110:1.05) circle (0.1);
+    \draw[thin line,cInk] (0,0) -- (-70:0.95);
+    \draw[body] (-70:1.05) circle (0.1);
+  \end{scope}
+  \draw[leader,cGrey] (0.6,0.5) -- (\xa,0.05);
+  \node[anchor=south,align=center,inner sep=1pt] at (0.6,2.0) {pendulum clock\\ \SI{0.5}{Hz}};
+  % ---- guitar string, 330 Hz; icon at x = 4.0
+  \begin{scope}[shift={(4.0,1.05)}]
+    \fill[cRock] (-0.75,-0.12) rectangle (-0.68,0.12);
+    \fill[cRock] (0.68,-0.12) rectangle (0.75,0.12);
+    \draw[thin line,cGrey,ghost,domain=-0.68:0.68,samples=40] plot (\x,{0.22*cos(deg(pi*\x/1.36))});
+    \draw[thin line,cGrey,ghost,domain=-0.68:0.68,samples=40] plot (\x,{-0.22*cos(deg(pi*\x/1.36))});
+    \draw[thin line,cInk] (-0.68,0) -- (0.68,0);
+  \end{scope}
+  \draw[leader,cGrey] (4.0,0.75) -- (\xb,0.05);
+  \node[anchor=south,align=center,inner sep=1pt] at (4.0,1.9) {guitar string\\ hundreds of hertz};
+  % ---- quartz tuning fork, 32 768 Hz; icon at x = 7.6
+  \begin{scope}[shift={(7.6,0.65)}]
+    \draw[glass] (-0.06,0) rectangle (0.06,0.3);
+    \draw[glass] (-0.28,0.3) -- (-0.28,1.05) -- (-0.16,1.05) -- (-0.16,0.42) -- (0.16,0.42) -- (0.16,1.05)
+      -- (0.28,1.05) -- (0.28,0.3) -- cycle;
+    \draw[smallhead-smallhead,thin line,cSteel] (-0.5,0.8) -- (-0.34,0.8);
+    \draw[smallhead-smallhead,thin line,cSteel] (0.34,0.8) -- (0.5,0.8);
+  \end{scope}
+  \draw[leader,cGrey] (7.6,0.6) -- (\xc,0.05);
+  \node[anchor=south,align=center,inner sep=1pt] at (7.6,1.9) {quartz watch fork\\ \SI{32768}{Hz}};
+  % ---- atom in a crystal, about 10^13 Hz
+  \begin{scope}[shift={(\xd,1.15)}]
+    \foreach \a in {0,90,180,270}{
+      \draw[thin line,cSteel,decorate,decoration={zigzag,segment length=2.2pt,amplitude=1.4pt}]
+        (\a:0.13) -- (\a:0.43);
+      \draw[neutron] (\a:0.53) circle (0.1);}
+    \draw[proton] (0,0) circle (0.13);
+  \end{scope}
+  \draw[leader,cGrey] (\xd,0.52) -- (\xd,0.05);
+  \node[anchor=south,align=center,inner sep=1pt] at (\xd,1.9) {atom in a crystal\\ about \SI{e13}{Hz}};
+  \foreach \p in {\xa,\xb,\xc,\xd}{\node[dot,cInk] at (\p,0) {};}
+  % the gap
+  \draw[dim] (\xc,-0.75) -- (\xd,-0.75);
+  \node[anchor=north,font=\footnotesize,text=cSteel,inner sep=2pt] at ({(\xc+\xd)/2},-0.78)
+    {nine powers of ten apart, the same law: $a=-\omega^{2}x$};
+\end{tikzpicture}

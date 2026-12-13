@@ -29,7 +29,7 @@ that pulls a slab in.
 Two old friends return. The energy of a charged capacitor, $Q^2/2C$, has exactly the form of the
 energy $\tfrac12kx^2$ of a stretched spring (\chref{ch:energy}), and for the same reason: in both, the
 force to be overcome grows in proportion to how far one has gone. And the integration of
-Section~\ref{sec:integration}, summing thin slices, gives the capacitance of every shape in the
+the Foundations (Section~\ref{sec:integration}), summing thin slices, gives the capacitance of every shape in the
 chapter. Two limits are stated now and recalled as they matter. The plates are treated as ideal
 (fringe fields at the edges are ignored unless stated), and dielectrics are treated as \emph{linear}:
 their polarisation is proportional to the field, which holds for ordinary insulators below the field
@@ -86,7 +86,7 @@ $\SI{1}{F}=\SI{1}{C/V}$. A large capacitance means that much charge raises the p
 little.
 \end{defbox}
 
-The one shape whose potential we already know is the sphere. A conducting sphere of radius $R$ with
+The one shape whose potential is already known is the sphere. A conducting sphere of radius $R$ with
 charge $Q$ has its charge spread uniformly over its surface, and outside it the field and potential are
 those of a point charge at the centre (Section~\ref{sec:gauss-apps}). The potential of the surface is
 therefore $V=Q/(4\pi\varepsilon_0R)$ (Section~\ref{sec:potential-point}), and
@@ -267,7 +267,7 @@ size, the layer of ions at the surface of a porous carbon electrode whose intern
 
 \begin{exbox}{A keyboard key}\label{ex:cap-keyboard}
 Under a key, two plates of area \SI{49}{mm^2} are \SI{0.60}{mm} apart; pressing the key closes the gap
-to \SI{0.15}{mm}. Find the capacitance before and after.
+to \SI{0.15}{mm} (Figure~\ref{fig:cap-keyboard}). Find the capacitance before and after.
 
 \stepn{1} \textbf{Units first.} $A=49\times10^{-6}\ \si{m^2}$.
 Before: $C=\varepsilon_0A/d=(8.85\times10^{-12})(49\times10^{-6})/(0.60\times10^{-3})=\SI{0.72}{\pico\farad}$.
@@ -282,6 +282,14 @@ times wider than the unpressed gap, so the fringe field adds noticeably to these
 adds to both, and the circuit only needs the change.
 \ans{\SI{0.72}{\pico\farad}; \SI{2.9}{\pico\farad}}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_keyboard}
+\figcaption{fig:cap-keyboard}{A capacitive key (gaps exaggerated). Pressing the key against its springs brings the
+upper plate four times closer to the lower one, so the capacitance rises fourfold, from \SI{0.72}{pF} to \SI{2.9}{pF}.
+Nothing touches: the circuit senses the change in $C$.}
+\end{figure}
 
 \subsection{Spherical and cylindrical capacitors}\label{sec:cap-sphcyl}
 
@@ -740,7 +748,8 @@ for a small charge, as a stiff spring needs a large force for a small stretch.
 
 \begin{exbox}{A camera flash}\label{ex:cap-flash}
 A flash unit charges a \SI{100}{\micro\farad} capacitor to \SI{300}{V} and empties it through the flash
-tube in about \SI{1}{ms}. Find the energy stored, the charge, and the average power of the flash.
+tube in about \SI{1}{ms} (Figure~\ref{fig:cap-flash}). Find the energy stored, the charge, and the average power
+of the flash.
 
 \stepn{1} \textbf{Energy.} $U=\tfrac12CV^2=\tfrac12(100\times10^{-6})(300)^2=\SI{4.5}{J}$.
 
@@ -753,6 +762,15 @@ defibrillator does the same with about \SI{100}{\micro\farad} at \SI{2.0}{kV}, w
 $\tfrac12(10^{-4})(2000)^2=\SI{200}{J}$.
 \ans{\SI{4.5}{J}; \SI{0.030}{C}; \SI{4.5}{kW}}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_flash}
+\figcaption{fig:cap-flash}{A camera flash. (a) With the switch at 1 the battery charges $C$ slowly through the
+charging circuit; at 2 the capacitor empties through the flash tube. (b) The same \SI{4.5}{J} delivered two ways: a few
+watts for seconds by the battery, \SI{4.5}{kW} for a millisecond by the capacitor. The capacitor changes the rate, not
+the energy.}
+\end{figure}
 
 \begin{trapbox}{the battery does twice the work the capacitor stores}
 A battery of emf $V$ that charges a capacitor moves charge $Q=CV$ through a potential difference $V$, so it
@@ -1008,7 +1026,7 @@ E=\frac{\sigma-\sigma_b}{\varepsilon_0}=E_0-\frac{P}{\varepsilon_0},
 \]
 where $E_0=\sigma/\varepsilon_0$ is the field the free charge alone would produce. The polarisation always
 \emph{opposes} the applied field, because the bound charge it creates sits next to the free charge of the
-opposite sign. To go further we need to know how $P$ depends on $E$, and for most materials the answer is
+opposite sign. Going further requires knowing how $P$ depends on $E$, and for most materials the answer is
 the simplest possible.
 
 \begin{defbox}{Linear dielectric and relative permittivity}
@@ -1090,7 +1108,7 @@ and the largest voltage the capacitor can stand.
 
 \stepn{1} \textbf{Area.} $A=Cd/(\varepsilon_r\varepsilon_0)=(1.0\times10^{-7})(2.0\times10^{-5})/(3.7\times8.85\times10^{-12})=\SI{0.061}{m^2}$.
 As a strip \SI{2.0}{cm} wide this is \SI{3.1}{m} long, which is why such capacitors are rolled up into a
-cylinder.
+cylinder (Figure~\ref{fig:cap-rolled}).
 
 \stepn{2} \textbf{Maximum voltage.} $V_{\max}=E_{\max}d=(16\times10^{6})(2.0\times10^{-5})=\SI{320}{V}$. A
 manufacturer would rate it lower, perhaps \SI{200}{V}.
@@ -1099,6 +1117,14 @@ manufacturer would rate it lower, perhaps \SI{200}{V}.
 the breakdown voltage about $5$ times smaller, \SI{60}{V}. The dielectric wins on both counts.
 \ans{\SI{0.061}{m^2}; \SI{320}{V}}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cap_rolled}
+\figcaption{fig:cap-rolled}{How a paper capacitor is built. (a) Two aluminium foils, the plates, interleaved with two
+strips of paper, the dielectric. (b) The stack rolled into a cylinder, a lead taken from each foil. The second paper
+strip keeps the foils apart once rolled, and rolling packs metres of plate into a few cubic centimetres.}
+\end{figure}
 
 \begin{trapbox}{a dielectric reduces the field; it does not block it}
 Inside a conductor the field is zero, because free charges move until it is (Section~\ref{sec:conductors-field}).
@@ -1591,9 +1617,9 @@ $\varepsilon_0=\SI{8.85e-12}{F/m}$ and $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C
       and $\varepsilon_r=4$ (a) as two layers each $d/2$ thick, (b) side by side, each filling half the area. Find the
       capacitance in each case.
 \item\label{pp:cap-graded} The dielectric between the plates of a capacitor (area $A$, gap $d$) has a relative
-      permittivity that rises linearly from $\varepsilon_1$ at one plate to $\varepsilon_2$ at the other. Show that
-      $C=\varepsilon_0A(\varepsilon_2-\varepsilon_1)/[d\ln(\varepsilon_2/\varepsilon_1)]$, and check the limit
-      $\varepsilon_2\to\varepsilon_1$.
+      permittivity that rises linearly from $\varepsilon_{r1}$ at one plate to $\varepsilon_{r2}$ at the other. Show that
+      $C=\varepsilon_0A(\varepsilon_{r2}-\varepsilon_{r1})/[d\ln(\varepsilon_{r2}/\varepsilon_{r1})]$, and check the limit
+      $\varepsilon_{r2}\to\varepsilon_{r1}$.
 \item\label{pp:cap-earthed} A conducting sphere of radius $a$ is surrounded by a concentric thin conducting shell of
       radius $b$. The inner sphere is earthed, and charge is given to the outer shell. Show that the capacitance of
       the system (charge on the shell divided by its potential) is $4\pi\varepsilon_0b^2/(b-a)$.
@@ -1636,9 +1662,9 @@ $\varepsilon_0=\SI{8.85e-12}{F/m}$ and $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C
       the field does \SI{0.80}{\micro\joule} of work on the slab.
 \item (a) Layers in series, $4C_0$ and $8C_0$: $\tfrac83C_0\approx2.7C_0$. (b) In parallel, $C_0+2C_0=3C_0$.
 \item Slices of thickness $dx$ are in series: $1/C=\int_0^d dx/[\varepsilon_0A\varepsilon_r(x)]$ with
-      $\varepsilon_r=\varepsilon_1+(\varepsilon_2-\varepsilon_1)x/d$, giving $1/C=d\ln(\varepsilon_2/\varepsilon_1)/[\varepsilon_0A(\varepsilon_2-\varepsilon_1)]$.
-      As $\varepsilon_2\to\varepsilon_1$, the logarithm is approximately
-      $(\varepsilon_2-\varepsilon_1)/\varepsilon_1$, and $C\to\varepsilon_1\varepsilon_0A/d$.
+      $\varepsilon_r=\varepsilon_{r1}+(\varepsilon_{r2}-\varepsilon_{r1})x/d$, giving $1/C=d\ln(\varepsilon_{r2}/\varepsilon_{r1})/[\varepsilon_0A(\varepsilon_{r2}-\varepsilon_{r1})]$.
+      As $\varepsilon_{r2}\to\varepsilon_{r1}$, the logarithm is approximately
+      $(\varepsilon_{r2}-\varepsilon_{r1})/\varepsilon_{r1}$, and $C\to\varepsilon_{r1}\varepsilon_0A/d$.
 \item With charge $Q$ on the shell, the earthed sphere takes the charge $q'$ that makes its potential zero:
       $q'/a+Q/b=0$, so $q'=-Qa/b$. The shell's potential is then
       $(Q+q')/(4\pi\varepsilon_0b)=Q(b-a)/(4\pi\varepsilon_0b^2)$, and $C=Q/V=4\pi\varepsilon_0b^2/(b-a)$. Equivalently, the
@@ -1700,9 +1726,9 @@ A capacitor $C$ is charged to $V$ not by one battery but in $N$ stages: first fr
 from one of $2V/N$, and so on up to $V$, each stage being completed before the next begins. Find the total heat
 produced, and comment on the limit $N\to\infty$.
 
-\challengeans{In stage $k$ the capacitor goes from $(k-1)V/N$ to $kV/N$ while connected to a battery of emf $kV/N$.
-The charge moved is $CV/N$, so the battery does work $(CV/N)(kV/N)=kCV^2/N^2$. The stored energy rises by
-$\tfrac12C(V/N)^2[k^2-(k-1)^2]=(2k-1)CV^2/2N^2$. The heat in stage $k$ is the difference,
+\challengeans{In stage $j$ the capacitor goes from $(j-1)V/N$ to $jV/N$ while connected to a battery of emf $jV/N$.
+The charge moved is $CV/N$, so the battery does work $(CV/N)(jV/N)=jCV^2/N^2$. The stored energy rises by
+$\tfrac12C(V/N)^2[j^2-(j-1)^2]=(2j-1)CV^2/2N^2$. The heat in stage $j$ is the difference,
 $CV^2/2N^2$, the same in every stage (it is the charge-sharing loss for a voltage step $V/N$). Over $N$ stages the
 heat is $N\times CV^2/2N^2=\tfrac12CV^2/N$. One step ($N=1$) wastes half the battery's work, as in
 Section~\ref{sec:cap-energy}; many small steps waste almost nothing, and as $N\to\infty$ the charging becomes

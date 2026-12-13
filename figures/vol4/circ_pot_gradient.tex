@@ -1,0 +1,31 @@
+% circ_pot_gradient: why the potentiometer balances, and when it cannot
+% (Vol IV Ch 7, fig:circ-pot-gradient).
+% Fall of potential from A along the uniform wire: V_A - V_J = k l (k = I rho/A), a straight
+% line through the origin reaching kL at the far end (wire length L).  The test cell, + to A,
+% holds J' at V_A - E when no current flows: a horizontal line at height E.  Balance is where
+% the two meet, l = E/k.  Units: L = 1, k = 1 (solid); a smaller gradient k' = 0.6 k (dashed)
+% balances the same E = 0.45 kL at l' = 0.75 L, a longer length read with the same scale error,
+% so a smaller k is more precise.  An emf above kL (here 1.15 kL) meets neither line: no balance.
+% Potentials plum (book legend); emf levels as grey guides.
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=9.0cm, height=5.4cm, xmin=0, xmax=1.18, ymin=0, ymax=1.42,
+    xlabel={distance from A along the wire},
+    xlabel style={at={(axis description cs:0.5,0)},anchor=north,yshift=-14pt},
+    xtick={0.45,0.75,1}, xticklabels={$\ell$,$\ell'$,$L$},
+    ytick={0.45,1}, yticklabels={$\emf$,$kL$}]
+  \addplot[cPlum,domain=0:1,samples=2] {x};
+  \addplot[cPlum,dash pattern=on 5pt off 2pt,domain=0:1,samples=2] {0.6*x};
+  \addplot[guide,samples=2] coordinates {(0,0.45) (1.0,0.45)};
+  \addplot[guide,samples=2] coordinates {(0,1.15) (1.0,1.15)};
+  \addplot[guide,samples=2] coordinates {(1,0) (1,1)};
+  \addplot[guide,samples=2] coordinates {(0.45,0) (0.45,0.45)};
+  \addplot[guide,samples=2] coordinates {(0.75,0) (0.75,0.45)};
+  \node[dot,cPlum] at (axis cs:0.45,0.45) {};
+  \node[dot,cPlum] at (axis cs:0.75,0.45) {};
+  \node[cPlum,anchor=south east] at (axis cs:0.86,0.88) {$k\ell$};
+  \node[cPlum,anchor=west] at (axis cs:1.01,0.6) {$k'\ell$};
+  \node[anchor=south west,inner sep=1pt] at (axis cs:0.03,1.42) {fall of potential from A, $V_A-V$};
+  \node[anchor=south west,align=left] at (axis cs:0.02,1.15) {an emf above $kL$: no balance point};
+  \node[anchor=south west,inner sep=2pt] at (axis cs:0.03,0.45) {test emf $\emf$};
+\end{axis}
+\end{tikzpicture}

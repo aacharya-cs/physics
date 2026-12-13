@@ -1,0 +1,44 @@
+% damp_qladder: typical quality factors on a logarithmic scale (fig:damp-qladder)
+% Values from the text of sec:damp-Q: car suspension Q ~ 1-2; playground swing ~ 20; radio tuned
+% circuit ~ 100; guitar string or tuning fork 1e3-1e4; good pendulum clock ~ 1e4; quartz crystal
+% of a watch, tens of thousands or more (bar 2e4-1e5, arrow beyond). Critical damping is Q = 1/2.
+% Horizontal position: 2.1 cm per decade, x = 0 at Q = 10^(-0.5).
+% Inset traces: x = e^{-t/2Q} cos(omega' t) with omega0 = 1, omega' = sqrt(1 - 1/4Q^2), for
+% Q = 1.5 (left, omega' = 0.943) and Q = 25 (right, omega' = 1.000), to show "few swings" against
+% "many swings"; the amplitude falls by e in Q/pi cycles.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\qx#1{2.1*(#1+0.5)}
+% axis, decade labels above
+\draw[thin line,cInk,-{Stealth[length=2mm,width=1.5mm]}] (0,0) -- (12.3,0);
+\foreach \e/\lab in {0/1,1/10,2/10^2,3/10^3,4/10^4,5/10^5}{
+  \draw[thin line,cInk] ({\qx{\e}},0) -- ({\qx{\e}},0.12);
+  \node[anchor=south,font=\footnotesize] at ({\qx{\e}},0.12) {$\lab$};
+}
+\node[anchor=west] at (12.35,0) {$\Qf$};
+% markers below the axis; labels in two rows
+\newcommand\qbar[6]{% from, to, colour, label x (log), row y, text
+  \fill[#3!50] ({\qx{#1}},-0.08) rectangle ({\qx{#2}},-0.36);
+  \draw[#3!80!cInk,thin line] ({\qx{(#1+#2)/2}},-0.36) -- ({\qx{#4}},#5);
+  \node[text=#3!60!cInk,anchor=north,align=center] at ({\qx{#4}},#5) {#6};}
+\draw[cSteel,thin line] ({\qx{-0.301}},0) -- ({\qx{-0.301}},-1.6);
+\node[cSteel,anchor=north,align=center] at ({\qx{-0.301}},-1.6) {critical\\ $\Qf=\tfrac12$};
+\qbar{0}{0.301}{cAcc}{0.28}{-0.7}{car\\ suspension}
+\qbar{1.2}{1.4}{cFor}{1.3}{-0.7}{playground\\ swing}
+\qbar{1.9}{2.1}{cPrim}{2}{-1.6}{radio's tuned\\ circuit}
+\qbar{3}{3.9}{cPlum}{3.3}{-0.7}{guitar string,\\ tuning fork}
+\qbar{3.92}{4.08}{cTeal}{4}{-1.6}{pendulum\\ clock}
+\qbar{4.3}{5}{cAmber}{4.75}{-0.7}{quartz\\ crystal}
+\draw[cAmber!80!cInk,thin line,-{Stealth[length=1.6mm,width=1.3mm]}] ({\qx{5}},-0.22) -- ({\qx{5.3}},-0.22);
+% inset traces
+\begin{scope}[shift={(0.2,-3.35)}]
+  \draw[thin line,cGrey] (0,0) -- (3.6,0);
+  \draw[cInk,thin line,domain=0:3.5,samples=120,smooth] plot (\x,{0.45*exp(-(\x/0.2865)/3)*cos(deg(0.9428*\x/0.2865))});
+  \node[anchor=west,font=\footnotesize,align=left] at (3.7,0) {$\Qf=1.5$: one\\ overshoot, then rest};
+\end{scope}
+\begin{scope}[shift={(7.2,-3.35)}]
+  \draw[thin line,cGrey] (0,0) -- (3.6,0);
+  \draw[cInk,thin line,domain=0:3.5,samples=400,smooth] plot (\x,{0.45*exp(-(\x/0.0573)/50)*cos(deg(\x/0.0573))});
+  \node[anchor=west,font=\footnotesize,align=left] at (3.7,0) {$\Qf=25$: many\\ swings};
+\end{scope}
+\node[note,anchor=north] at (6.4,-3.95) {the amplitude falls by the factor $e$ in about $\Qf/\pi$ cycles};
+\end{tikzpicture}

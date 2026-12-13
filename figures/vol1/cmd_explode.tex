@@ -1,0 +1,38 @@
+% cmd_explode: the shell that explodes at the top of its path (Ch 13, fig:cmdexplode;
+% Example ex:explode13).  Unexploded path: y = 4H x (D - x)/D^2, range D, top at (D/2, H).
+% At the top it splits into equal halves: one at rest (falls vertically to D/2), the other
+% with twice the horizontal speed: x = D/2 + 2 s, y = H (1 - (s/(D/2))^2), landing at 3D/2.
+% The CM follows the original parabola (dashed) to D.  Snapshot at a common time (s = D/4
+% after the top): fragments at (D/2, 3H/4) and (D, 3H/4), CM midway at (3D/4, 3H/4).
+% Drawn with D = 5.6 cm, H = 2.0 cm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\D{5.6}\def\H{2.0}
+  \fill[cSlope] (-0.4,-0.25) rectangle (9.1,0);
+  \draw[outline] (-0.4,0) -- (9.1,0);
+  % the shell's path to the top
+  \draw[curve,cInk,domain=0:\D/2,samples=50] plot (\x,{4*\H*\x*(\D-\x)/(\D*\D)});
+  % CM: the rest of the original parabola
+  \draw[thin line,cInk,dash pattern=on 4pt off 2pt,domain=\D/2:\D,samples=50]
+    plot (\x,{4*\H*\x*(\D-\x)/(\D*\D)});
+  % fragment 1: straight down
+  \draw[curve,cPrim] (\D/2,\H) -- (\D/2,0);
+  % fragment 2: twice the horizontal speed
+  \draw[curve,cCrim,domain=0:\D/2,samples=50] plot ({\D/2+2*\x},{\H*(1-(\x/(\D/2))^2)});
+  % explosion
+  \node[star,star points=8,star point ratio=1.9,fill=cAmber!70,draw=cAcc,thin line,
+        inner sep=1.6pt] at (\D/2,\H) {};
+  \node[anchor=south,inner sep=4pt] at (\D/2,\H) {explosion};
+  % snapshot at a common time
+  \draw[guide] (\D/2,{0.75*\H}) -- (\D,{0.75*\H});
+  \node[dot,cPrim] at (\D/2,{0.75*\H}) {};
+  \node[dot,cCrim] at (\D,{0.75*\H}) {};
+  \pic at ({0.75*\D},{0.75*\H}) {cm};
+  % landing marks
+  \foreach \x/\lab in {0/{gun},2.8/{$D/2$},5.6/{$D$ (CM)},8.4/{$3D/2$}}
+    \node[anchor=north,inner sep=3pt] at (\x,-0.25) {\lab};
+  \foreach \x in {2.8,5.6,8.4} \draw[cInk,thin line] (\x,0) -- (\x,-0.12);
+  % labels
+  \node[cPrim,anchor=east] at (\D/2-0.08,0.4) {half at rest};
+  \node[cCrim,anchor=west,align=left] at (7.3,1.35) {half at $2u$};
+  \node[cInk,anchor=east,align=right] at ({0.75*\D-0.2},{0.75*\H-0.45}) {CM (dashed)};
+\end{tikzpicture}

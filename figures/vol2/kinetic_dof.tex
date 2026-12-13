@@ -1,0 +1,43 @@
+% kinetic_dof: counting degrees of freedom (Vol II Ch 5, fig:kinetic-dof)
+% Monatomic: three translations (forest, velocity), f = 3.
+% Rigid diatomic: three translations plus rotations about the two axes perpendicular to the bond
+% (ink arcs); rotation about the bond itself is frozen out (grey, crossed), f = 5.
+% Vibrating diatomic: add the kinetic and potential terms of the bond's vibration (the bond drawn
+% as a spring, accent double arrow), f = 7.  Atoms cAmber discs as in fig:solids-bonds.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    atom/.style={circle,fill=cAmber!45,draw=cAmber!70!cInk,thin line,inner sep=0pt,minimum size=13pt},
+    bondl/.style={outline,draw=cSteel},
+    spr/.style={thin line,cSteel,decorate,decoration={zigzag,segment length=3pt,amplitude=2.6pt,
+       pre length=1pt,post length=1pt}}]
+  % ------------------------------------------------------------ monatomic
+  \begin{scope}
+    \node[atom] (a) at (0,0) {};
+    \draw[velocity] (0.28,0) -- (1.05,0);
+    \draw[velocity] (0,0.28) -- (0,1.05);
+    \draw[velocity] (-0.2,-0.2) -- (-0.72,-0.72);
+    \node[anchor=north,align=center] at (0.1,-1.25) {monatomic\\ 3 translations: $f=3$};
+  \end{scope}
+  % ------------------------------------------------------------ rigid diatomic
+  \begin{scope}[xshift=4.6cm]
+    \draw[bondl] (-0.6,0) -- (0.6,0);
+    \node[atom] at (-0.6,0) {}; \node[atom] at (0.6,0) {};
+    % rotation about the vertical axis (perpendicular to the bond)
+    \draw[rotation axis] (0,-0.9) -- (0,1.0);
+    \draw[-smallhead,thin line,cInk] (0.32,0.78) arc[start angle=-20,end angle=200,x radius=0.34,y radius=0.11];
+    % rotation about the axis out of the page: an arc in the plane
+    \draw[-smallhead,thin line,cInk] (1.05,0.35) arc[start angle=20,end angle=70,radius=1.1];
+    % rotation about the bond: frozen
+    \draw[rotation axis,cGrey] (-1.25,0) -- (-0.95,0) (0.95,0) -- (1.35,0);
+    \draw[-smallhead,thin line,cGrey] (1.25,0.22) arc[start angle=90,end angle=-200,x radius=0.08,y radius=0.22];
+    \node[cGrey!70!cInk,anchor=west,font=\footnotesize,align=left] at (1.45,0) {about the bond:\\ frozen out};
+    \node[anchor=north,align=center] at (0,-1.25) {rigid diatomic\\ 3 translations $+$ 2 rotations: $f=5$};
+  \end{scope}
+  % ------------------------------------------------------------ vibrating diatomic
+  \begin{scope}[xshift=10.0cm]
+    \draw[spr] (-0.48,0) -- (0.48,0);
+    \node[atom] at (-0.72,0) {}; \node[atom] at (0.72,0) {};
+    \draw[{bookhead}-{bookhead},construction,cAcc] (-1.35,0.42) -- (-0.85,0.42);
+    \draw[{bookhead}-{bookhead},construction,cAcc] (0.85,0.42) -- (1.35,0.42);
+    \node[anchor=north,align=center] at (0,-1.25) {vibrating diatomic\\ $+$ 2 vibrational terms: $f=7$};
+  \end{scope}
+\end{tikzpicture}

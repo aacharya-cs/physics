@@ -1,0 +1,21 @@
+% inst_astigmatism: a clock-dial test chart as seen by a normal and an astigmatic eye
+% (fig:inst-astigmatism).  Twelve spokes every 30 deg, length 1.2.
+% (b) The astigmatic eye is modelled as spreading every point into a short horizontal streak
+% of total length 0.36: the image of a spoke is the spoke copied at horizontal shifts
+% -0.18, -0.15, ..., +0.18.  A spoke at angle theta to the horizontal is then widened by
+% 0.36 |sin theta|: horizontal spokes stay sharp, vertical ones are blurred most.
+\begin{tikzpicture}
+  \begin{scope}
+    \foreach \a in {0,30,...,330}
+      \draw[thin line,cInk] (0,0) -- (\a:1.2);
+    \draw[guide] (0,0) circle[radius=1.35];
+    \node[anchor=north,align=center] at (0,-1.5) {(a) normal eye:\\every line equally sharp};
+  \end{scope}
+  \begin{scope}[xshift=5.0cm]
+    \foreach \a in {0,30,...,330}
+      \foreach \s in {-0.18,-0.15,...,0.19}
+        \draw[thin line,cInk,opacity=0.13] (\s,0) -- ++(\a:1.2);
+    \draw[guide] (0,0) circle[radius=1.35];
+    \node[anchor=north,align=center] at (0,-1.5) {(b) astigmatic eye:\\horizontal lines sharp, vertical blurred};
+  \end{scope}
+\end{tikzpicture}

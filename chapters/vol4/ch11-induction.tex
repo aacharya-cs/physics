@@ -373,14 +373,15 @@ $qE=qvB$. The rod is then a source of emf $B\ell v$ with its top as the positive
 \end{figure}
 
 The three vectors matter. If the rod moves along its own length, or parallel to $\B$, then $\vv\times\B$ is
-either zero or perpendicular to the rod, and there is no emf. The general rule is that the emf is $B\ell v$
-times the product of the sines of the relevant angles; in practice, use the component of $\vv$ perpendicular
-to both the rod and $\B$.
+either zero or perpendicular to the rod, and there is no emf. In general only the part of $\vv\times\B$ that lies
+along the rod pushes charge along it, so for a straight rod in a uniform field $\emf=(\vv\times\B)\cdot\vl$, with
+$\vl$ along the rod; when $\vv$ is perpendicular to the rod, as for a rod sliding on rails, this is $v\ell$ times the
+component of $\B$ perpendicular to both the rod and $\vv$.
 
 \subsection*{A rod on rails: current, force and energy}
 
 Now let the rod slide on two parallel conducting rails joined at one end by a resistor $R$
-(Figure~\ref{fig:ind-rails}). This closes the circuit, and it also lets us check the derivation against
+(Figure~\ref{fig:ind-rails}). This closes the circuit, and it also allows the derivation to be checked against
 Faraday's law.
 
 \begin{figure}[htbp]
@@ -449,7 +450,7 @@ speed become infinite and the rod simply accelerates at $F/m$ forever, and with 
 \centering
 \tikzfig{ind_terminal}
 \figcaption{fig:ind-terminal}{Speed of a rod pulled by a constant force on rails joined by a resistor. It starts
-with acceleration $F/m$ and approaches the terminal speed $v_t$ exponentially, reaching $63$ percent of it after one
+with acceleration $F/m$ and approaches the terminal speed $v_t$ exponentially, reaching $63\%$ of it after one
 time constant $\tau_m=mR/B^2\ell^2$.}
 \end{figure}
 
@@ -697,13 +698,21 @@ stops; a friction brake must finish the job and hold it still.\\
 the needle to rest at its reading without oscillating (\chref{ch:magforce}, Section~\ref{sec:galvanometer}).\\
 \textbf{Induction cooking.} A coil under the glass top carries a current alternating at tens of kilohertz. Its
 rapidly changing field induces eddy currents in the base of an iron or steel pan, which heat the pan directly while
-the glass stays cool. An aluminium or copper pan barely warms on many hobs: it is not ferromagnetic and its
+the glass, an insulator, stays cool (Figure~\ref{fig:ind-hob}). An aluminium or copper pan barely warms on many hobs: it is not ferromagnetic and its
 resistivity is very low, and together these make the eddy-current heating small for the field the hob produces.\\
 \textbf{Metal detectors.} A coil carrying a pulsed or alternating current induces eddies in any buried metal; their
 own field induces a small emf back in a receiving coil, which the detector senses. Airport walk-through detectors
 and the loops that detect cars at traffic lights work the same way.\\
 \textbf{Induction furnaces} melt metal by eddy-current heating, with no flame and no contact.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_hob}
+\figcaption{fig:ind-hob}{An induction hob in section, at an instant when the coil's current is growing. The coil's field
+loops up through the steel base of the pan; the growing flux drives eddy currents in the base that circulate the other
+way (Lenz's law), and their $I^2R$ heating cooks the food. The glass carries no current and is warmed only by the pan.}
+\end{figure}
 
 \textbf{Losses, and laminated cores.} In a transformer or motor the iron core sits in an alternating field, and eddy
 currents in it waste energy as heat. The cure is to build the core from thin sheets (laminations) of iron, each
@@ -787,7 +796,7 @@ thousands, which is why practical inductors have iron or ferrite cores; but then
 \end{derivbox}
 
 The derivation ignores the weaker field near the ends, where the field lines spread out; for a solenoid ten times
-longer than its diameter the true inductance is a few percent below $\mu_0n^2A\ell$.
+longer than its diameter the true inductance is a few per cent below $\mu_0n^2A\ell$.
 
 \begin{exbox}{An air-cored solenoid}\label{ex:ind-solenoid-L}
 Take the solenoid of Example~\ref{ex:ms-solenoid}: \SI{50}{cm} long, \SI{2.0}{cm} in radius, $1000$ turns. Find its inductance, the back emf when its
@@ -952,7 +961,7 @@ $L_1=\mu_0n_1^2\pi r_1^2\ell$ and $L_2=\mu_0n_2^2\pi r_2^2\ell$,
 \]
 When the solenoids have the same radius every line of one's flux threads the other and $\kappa=1$; when the inner one is
 thin, most of the outer one's flux misses it. Tightly wound transformers on a closed iron core reach $\kappa\approx0.99$;
-two coils on separate formers a few centimetres apart may have $\kappa$ of a few percent.
+two coils on separate formers a few centimetres apart may have $\kappa$ of a few per cent.
 
 \subsection*{Inductors in series and parallel}
 
@@ -1031,9 +1040,9 @@ exactly the energy that was stored in the inductor.
 \begin{figure}[htbp]
 \centering
 \tikzfig{ind_lr_curves}
-\figcaption{fig:ind-lr-curves}{Current in an LR circuit. (a) Growth: the current rises to $63$ percent of its final
+\figcaption{fig:ind-lr-curves}{Current in an LR circuit. (a) Growth: the current rises to $63\%$ of its final
 value $\emf/R$ in one time constant $\tau=L/R$, while the voltage across the inductor falls from $\emf$ to zero. (b)
-Decay: the current falls to $37$ percent of its initial value in one time constant. The current never jumps; the
+Decay: the current falls to $37\%$ of its initial value in one time constant. The current never jumps; the
 inductor's voltage does, at the instant of switching.}
 \end{figure}
 
@@ -1043,7 +1052,7 @@ In a circuit of resistance $R$ and inductance $L$, the current changes exponenti
 \text{growth: } I=\frac{\emf}{R}\left(1-e^{-t/\tau}\right),\qquad\text{decay: } I=I_0\,e^{-t/\tau}.
 \]
 The current through an inductor cannot change suddenly; the voltage across it can. After about $5\tau$ the current is
-within one percent of its final value.
+within one per cent of its final value.
 \end{keybox}
 
 Table~\ref{tab:ind-rc-lr} sets the LR circuit beside the RC circuit of \chref{ch:circuits}. The two are mirror images:
@@ -1076,7 +1085,7 @@ with the cells replaced by their internal resistances.
 
 \begin{exbox}{Switching on an LR circuit}\label{ex:ind-lr-numbers}
 A coil of inductance \SI{0.50}{H} and resistance \SI{10}{\ohm} is connected to a \SI{5.0}{V} cell of negligible internal
-resistance. Find the time constant, the final current, the time to reach $90$ percent of it, and the energy finally
+resistance. Find the time constant, the final current, the time to reach $90\%$ of it, and the energy finally
 stored.
 
 $\tau=L/R=\SI{0.050}{s}$ and $I_{\max}=\emf/R=\SI{0.50}{A}$. Setting $1-e^{-t/\tau}=0.90$ gives $e^{-t/\tau}=0.10$, so
@@ -1213,8 +1222,8 @@ small current) and keeps the heavy output coils fixed in the stator, so that the
 sliding contacts. Three sets of coils spaced round the stator give three emfs a third of a cycle apart (three-phase
 supply). A two-pole machine on a \SI{50}{Hz} grid turns at $50$ revolutions per second, \SI{3000}{rpm}.\\
 \textbf{DC generators.} Replace the two slip rings by a single split ring (a commutator) that reverses the coil's
-connections every half turn, and the output becomes a series of same-sign humps, smoothed by using many coils at
-different angles: a direct-current dynamo.\\
+connections every half turn, and the output becomes a series of same-sign humps (Figure~\ref{fig:ind-commutator}),
+smoothed by using many coils at different angles: a direct-current dynamo.\\
 \textbf{Motors and back emf.} A motor is a generator run backwards: a current is fed into the coil and the torque on it
 (Section~\ref{sec:loop-torque}) turns it. But a turning coil is a generator, so the motor produces an emf that opposes the
 current supplied, the motor's back emf. When the motor is switched on, the back emf is zero and the current is large; as
@@ -1224,9 +1233,18 @@ work: the source drives the current $I$ against the back emf, doing work at the 
 mechanical power the motor delivers.
 \end{remarkbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{ind_commutator}
+\figcaption{fig:ind-commutator}{Two ways to take the emf off a turning coil. (a) Slip rings: each end of the coil keeps
+its own ring and brush, so the load sees the coil's alternating emf unchanged. (b) A split-ring commutator: the brushes
+swap halves every half turn, just as the emf passes through zero, so the load sees humps of one sign.}
+\end{figure}
+
 \begin{trapbox}{slip rings do not rectify}
 Slip rings simply keep each end of the coil connected to its own brush; the current in the load alternates exactly as
-the emf does. A commutator is a different device, which reverses the connections each half turn.
+the emf does (Figure~\ref{fig:ind-commutator}a). A commutator is a different device, which reverses the connections each
+half turn.
 \end{trapbox}
 
 \section{Summary}\label{sec:summary-induction}
@@ -1284,7 +1302,7 @@ average current $Q/t$ in amperes, mistaken for the charge.}}
 ring while the magnet approaches from above, and while it moves away below, is:}
 {anticlockwise, then clockwise}{clockwise, then anticlockwise}{clockwise both times}{anticlockwise both times\archans{B}{Field lines
 enter a south pole, so below the falling S pole the field through the ring points up, and throughout the fall the flux through the ring is
-upward (inside the magnet the field runs from S up to N). While the magnet approaches, this upward flux grows, the induced field points down,
+upwards (inside the magnet the field runs from S up to N). While the magnet approaches, this upward flux grows, the induced field points down,
 and a downward field means a clockwise current seen from above. While it moves away the upward flux shrinks, the induced field points up, and
 the current is anticlockwise. Option (A) is the answer for a magnet falling north pole first; (C) and (D) miss the reversal as the flux
 stops growing and starts to fall.}}

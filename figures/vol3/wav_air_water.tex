@@ -1,0 +1,30 @@
+% wav_air_water: a sound wave crossing from air into water (Vol III Ch 4, fig:wav-air-water).
+% Same frequency f on both sides; v = 343 m/s in air, 1480 m/s in water, so lambda_water/lambda_air
+% = 1480/343 = 4.31.  Drawn with lambda_air = 0.60 cm, lambda_water = 4.31 x 0.60 = 2.59 cm.
+% Air occupies 0 <= x <= 3.6 (six wavelengths), water 3.6 <= x <= 11.37 (three wavelengths); the
+% phase is continuous at the boundary (a compression sits on it).  Each thin strip is tinted cPrim
+% in proportion to 1 + cos(phase): darkest at compressions, palest at rarefactions.  The amplitude is
+% drawn the same on both sides; only the spacing is to scale.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\la{0.60}\def\lw{2.586}\def\xb{3.6}\def\xe{11.36}
+  \foreach \i in {0,...,143}{
+    \pgfmathsetmacro\xx{\i*0.025}
+    \pgfmathtruncatemacro\pc{round(60*(1+cos(360*\xx/\la))/2)}
+    \fill[cPrim!\pc!white] (\xx,0) rectangle (\xx+0.026,0.9);}
+  \foreach \i in {0,...,310}{
+    \pgfmathsetmacro\xx{\xb+\i*0.025}
+    \pgfmathtruncatemacro\pc{round(60*(1+cos(360*(\xx-\xb)/\lw))/2)}
+    \fill[cPrim!\pc!white] (\xx,0) rectangle (\xx+0.026,0.9);}
+  \draw[cInk,thin line] (0,0) rectangle (\xe,0.9);
+  \draw[cInk,construction] (\xb,-0.35) -- (\xb,1.25);
+  % labels of the two media
+  \node[anchor=south] at (1.8,1.25) {air, $v=\SI{343}{m/s}$};
+  \node[anchor=south] at (7.5,1.25) {water, $v=\SI{1480}{m/s}$};
+  % wavelengths: compression to compression
+  \draw[dimtick] (1.2,0) -- (1.2,-0.45); \draw[dimtick] (1.8,0) -- (1.8,-0.45);
+  \draw[dim] (1.2,-0.4) -- (1.8,-0.4) node[anchor=north,pos=0.5] {$\lambda_{\text{air}}$};
+  \draw[dimtick] (\xb+\lw,0) -- (\xb+\lw,-0.45); \draw[dimtick] (\xb+2*\lw,0) -- (\xb+2*\lw,-0.45);
+  \draw[dim] (\xb+\lw,-0.4) -- (\xb+2*\lw,-0.4) node[anchor=north,pos=0.5] {$\lambda_{\text{water}}=4.3\,\lambda_{\text{air}}$};
+  \node[anchor=north,font=\footnotesize,align=center] at (5.7,-1.05)
+    {the same $f$ on both sides; the wavelength $\lambda=v/f$ grows with the speed};
+\end{tikzpicture}

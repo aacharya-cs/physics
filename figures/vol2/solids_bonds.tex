@@ -1,0 +1,38 @@
+% solids_bonds: the microscopic picture behind stress and strain (Vol II Ch 1, fig:solids-bonds)
+% Schematic: atoms (amber discs) on a square lattice, joined by spring-like bonds (steel coils).
+% Left: natural spacing a.  Right: the same block pulled by equal and opposite forces F
+% (crimson) on its end faces.  Every bond along the pull lengthens by the same fraction, so a row
+% of N bonds stretches N times as much as one bond: extension is proportional to length, and the
+% strain (dl/l) is the fraction by which each bond is stretched.  The rows lie side by side and
+% share the load, so each bond carries F divided by the number of rows, proportional to F/A:
+% the stress.  Sideways bonds shorten slightly (Poisson contraction).  Exaggerated hugely.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    atom/.style={circle,fill=cAmber!45,draw=cAmber!70!cInk,thin line,inner sep=0pt,minimum size=7pt},
+    bond/.style={thin line,cSteel,decorate,decoration={zigzag,segment length=#1,amplitude=2.4pt,
+       pre length=4.5pt,post length=4.5pt}}, bond/.default=3.4pt]
+  % ---------------------------------------------------- natural spacing
+  \def\ax{0.62}\def\ay{0.62}
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+    \ifnum\i<4 \draw[bond] (\i*\ax,\j*\ay) -- ({(\i+1)*\ax},\j*\ay);\fi
+    \ifnum\j<3 \draw[bond] (\i*\ax,\j*\ay) -- (\i*\ax,{(\j+1)*\ay});\fi }}
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{\node[atom] at (\i*\ax,\j*\ay) {};}}
+  \draw[dim] (0,-0.45) -- node[anchor=north,cSteel] {$\ell$} (4*\ax,-0.45);
+  \draw[dim] (0,3*\ay+0.35) -- node[anchor=south,cSteel] {$a$} (\ax,3*\ay+0.35);
+  \node[anchor=north,align=center] at (2*\ax,-1.0) {natural spacing:\\ no force, no stress};
+  % ---------------------------------------------------- stretched
+  \begin{scope}[xshift=5.6cm]
+  \def\bx{0.80}\def\by{0.58}\def\yo{0.06}
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+    \ifnum\i<4 \draw[bond=4.6pt] (\i*\bx,\yo+\j*\by) -- ({(\i+1)*\bx},\yo+\j*\by);\fi
+    \ifnum\j<3 \draw[bond=3.1pt] (\i*\bx,\yo+\j*\by) -- (\i*\bx,{\yo+(\j+1)*\by});\fi }}
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{\node[atom] at (\i*\bx,\yo+\j*\by) {};}}
+  \foreach \j in {0,...,3}{
+    \draw[force] (-0.12,\yo+\j*\by) -- (-0.75,\yo+\j*\by);
+    \draw[force] (4*\bx+0.12,\yo+\j*\by) -- (4*\bx+0.75,\yo+\j*\by);}
+  \node[cCrim,anchor=east] at (-0.8,\yo+1.5*\by) {$F$};
+  \node[cCrim,anchor=west] at (4*\bx+0.8,\yo+1.5*\by) {$F$};
+  \draw[dim] (0,-0.45) -- node[anchor=north,cSteel] {$\ell+\Delta\ell$} (4*\bx,-0.45);
+  \draw[dim] (0,\yo+3*\by+0.35) -- node[anchor=south,cSteel] {$a(1+\epsilon)$} (\bx,\yo+3*\by+0.35);
+  \node[anchor=north,align=center] at (2*\bx,-1.0) {pulled: every bond along the pull\\ longer by the same fraction $\epsilon$};
+  \end{scope}
+\end{tikzpicture}

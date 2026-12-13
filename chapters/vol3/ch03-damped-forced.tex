@@ -22,8 +22,10 @@ and adds two forces. The first is a damping force opposing the velocity; the mod
 \chref{ch:fluids}, and the energy it removes is the work done by a non-conservative force of \chref{ch:energy}. The
 second is a driving force that pushes periodically. Both equations of motion are solved exactly, not guessed: the free one
 with the exponentials of the Foundations (Section~\ref{sec:explog}), which reduce it to the equation of simple harmonic motion
-solved there (Section~\ref{sec:f-shm}); the driven one by substituting a sinusoid and matching its parts. The resonance that
-results is the mechanical twin of the series LCR resonance of \chref{ch:ac}. The chapter closes Part~A; the next part lets many oscillators pass their motion along to one another,
+solved there (Section~\ref{sec:f-shm}); the driven one by substituting a sinusoid and matching its parts. A laboratory
+experiment measures the energy decay of a real pendulum, and a last section follows resonance into devices and structures,
+separating the true stories from the myths. The resonance found here returns, term for term, as the series LCR resonance of
+\chref{ch:ac}. The chapter closes Part~A; the next part lets many oscillators pass their motion along to one another,
 and the result is a wave.
 \end{motivbox}
 
@@ -46,7 +48,7 @@ number of cycles of interest; the damped oscillator is the honest description.
 
 \subsection{A model for the friction: the linear drag force}
 
-To write an equation of motion we need a formula for the damping force, and here the physics offers several, depending on
+Writing an equation of motion needs a formula for the damping force, and here the physics offers several, depending on
 what does the resisting.
 \begin{itemize}
 \item \textbf{Viscous drag at low speed.} A body moving slowly through a fluid feels a drag proportional to its speed. For a
@@ -55,11 +57,11 @@ flow stays smooth (a Reynolds number below about $1$). A piston pushing oil thro
 absorber, behaves the same way.
 \item \textbf{Quadratic drag at higher speed.} A cricket ball, a car or a pendulum bob swinging briskly in air leaves a
 turbulent wake, and the drag grows nearly as $v^2$.
-\item \textbf{Dry sliding friction.} A block sliding on a rough floor feels a kinetic friction $\mu_kN$ of constant size,
+\item \textbf{Dry sliding friction.} A block sliding on a rough floor feels a kinetic friction $\mu_kN$ ($N$ the normal force) of constant size,
 independent of speed, always opposing the motion (\chref{ch:friction}).
-\item \textbf{Electromagnetic damping.} A metal plate or coil moving through a magnetic field carries eddy currents whose
-force on it is proportional to its speed, very accurately at the modest speeds of a damper (\chref{ch:induction},
-Section~\ref{sec:eddy}).
+\item \textbf{Electromagnetic damping.} A metal plate or coil moving through a magnetic field carries induced currents
+(eddy currents) whose force on it is proportional to its speed, very accurately at the modest speeds of a damper (explained in \chref{ch:induction},
+Section~\ref{sec:eddy}, and used here as a preview).
 \end{itemize}
 The first and last cases are described by a force proportional to the velocity and opposite to it,
 \[
@@ -81,7 +83,7 @@ law is at work.
 \begin{figure}[htbp]
 \centering
 \tikzfig{damp_decaylaws}
-\figcaption{fig:damp-decaylaws}{The peak amplitude, cycle by cycle, under three kinds of friction, each losing $20$ percent
+\figcaption{fig:damp-decaylaws}{The peak amplitude, cycle by cycle, under three kinds of friction, each losing $20\%$
 in the first cycle. Linear drag ($-bv$) multiplies the amplitude by the same factor every cycle and never quite reaches zero;
 dry friction subtracts the same amount every cycle and stops the motion after a few swings; quadratic drag bites hard at
 large amplitude and gently at small.}
@@ -111,9 +113,19 @@ pulls with only $k|x|=\SI{0.10}{N}$, less than the \SI{0.49}{N} that static fric
 \emph{Check.} The spring energy lost, $\tfrac12(50)(0.100^2-0.0020^2)=\SI{0.2499}{J}$, equals $F_{\text{fr}}$ times the total path
 $\SI{0.510}{m}$, which is \SI{0.2499}{J}. Notice that dry friction does not change the period at all, only the centre about
 which each half-swing takes place; and the amplitude falls in equal steps, the straight line of
-Figure~\ref{fig:damp-decaylaws}.
+Figure~\ref{fig:damp-decaylaws}. Figure~\ref{fig:damp-dryfriction} draws the whole motion.
 \ans{stops at \SI{-0.20}{cm} after \SI{1.57}{s}}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{damp_dryfriction}
+\figcaption{fig:damp-dryfriction}{The block of Example~\ref{ex:damp-dry}, computed half-swing by half-swing. Each half-swing
+is half a cycle of SHM about a centre shifted by $F_{\text{fr}}/k$ against the motion (dashed grey lines), so every crossing
+time is a multiple of $\pi/\omega_0$, exactly as without friction. The turning points lie on two straight lines (orange): the
+amplitude falls by the same amount each time, and the block stops dead, off centre, where the spring can no longer overcome
+static friction.}
+\end{figure}
 
 \subsection{The equation of motion}\label{sec:damp-eom}
 
@@ -178,12 +190,12 @@ general solution: no other motion is possible.
 
 \subsection{Solving the equation: the characteristic equation}\label{sec:damp-char}
 
-We need a function whose second derivative, first derivative and itself, each multiplied by a constant, add to zero at every
+The solution must be a function whose second derivative, first derivative and itself, each multiplied by a constant, add to zero at every
 instant. That can happen only if all three have the same shape in time, so that their coefficients can cancel. A sinusoid
 almost works: its second derivative is a multiple of itself, which is why it solves the SHM equation. But its first derivative
 is a quarter cycle out of step, and nothing else in the equation can cancel that. The function every derivative of which is a
 multiple of itself is the exponential: $d(e^{st})/dt=s\,e^{st}$ for any constant $s$ (\chref{ch:toolkit}, Section~\ref{sec:explog}).
-So we try it.
+So it is the natural trial.
 
 \begin{derivbox}{The characteristic equation}\label{der:damp-char}
 \emph{Assumptions.} Equation~\eqref{eq:damp-eom} with constant $m$, $b$ and $k$. \emph{Goal.} The exponentials $x=e^{st}$ that
@@ -432,7 +444,7 @@ SHM of the current amplitude, and its kinetic energy averages to half its total 
 \left\langle\frac{dE}{dt}\right\rangle=-b\langle v^2\rangle=-\frac{2b}{m}\Big\langle\tfrac12mv^2\Big\rangle=-\frac bm\,E .
 \]
 
-\stepn{5} \textbf{Solve.} A quantity that falls at a rate proportional to itself decays exponentially (Foundations,
+\stepn{5} \textbf{Solve.} A quantity that falls at a rate proportional to itself decays exponentially (\chref{ch:toolkit},
 Section~\ref{sec:explog}): $E=E_0e^{-bt/m}=E_0e^{-2\beta t}$.
 
 \stepn{6} \textbf{What is approximate.} The smooth exponential is the average of the staircase; within a cycle the true $E$
@@ -475,7 +487,7 @@ amplitude halves, and the fraction of its energy it loses in one cycle.
 \emph{Reasoning.} $\omega_0=\sqrt{80/0.20}=\SI{20}{rad/s}$, so the period is $2\pi/\omega_0=\SI{0.314}{s}$ ($\omega'$ is the same to
 five figures). The time constant is $\tau=m/b=0.20/0.040=\SI{5.0}{s}$. The amplitude halves in $2\tau\ln2=\SI{6.93}{s}$ and the
 energy in $\tau\ln2=\SI{3.47}{s}$. In \SI{6.93}{s} the oscillator completes $6.93/0.314=22$ oscillations. In one period the
-energy falls by the factor $e^{-T/\tau}=e^{-0.0628}=0.939$, so it loses $6.1$ percent of its energy per cycle. That small
+energy falls by the factor $e^{-T/\tau}=e^{-0.0628}=0.939$, so it loses $6.1\%$ of its energy per cycle. That small
 fraction, the same in every cycle, is what makes the decay exponential.
 \ans{$T=\SI{0.314}{s}$, $\tau=\SI{5.0}{s}$; \SI{6.93}{s}, \SI{3.47}{s}; $22$ cycles; $6.1\%$}
 \end{exbox}
@@ -511,7 +523,7 @@ The last two hold for any damping. The third is the definition used for the seri
 a circuit and the $\Qf$ of a pendulum are the same idea.
 
 \begin{derivbox}{Why $\Qf$ counts cycles and energy lost per cycle}\label{der:damp-Q}
-\emph{Assumptions.} Light damping, so that one period is $2\pi/\omega'\approx2\pi/\omega_0$ and $\beta T\ll1$. \emph{Goal.} The first
+\emph{Assumptions.} Light damping, so that one period is $T=2\pi/\omega'\approx2\pi/\omega_0$ and $\beta T\ll1$. \emph{Goal.} The first
 two readings of $\Qf$ in the list above.
 
 \stepn{1} \textbf{Cycles to decay.} The amplitude $A_0e^{-\beta t}$ falls by $e$ in the time $1/\beta=2m/b$. The number of
@@ -532,9 +544,18 @@ $e^{-y}\approx1-y$ (Section~\ref{sec:explog}), so the energy lost per cycle is
 approximation $e^{-y}\approx1-y$ fails, and only the definition $\Qf=m\omega_0/b$ survives.
 \end{derivbox}
 
-Typical orders of magnitude, to give the number a feel: a car on its suspension, $\Qf\approx1$ to $2$; a playground swing,
+Typical orders of magnitude, to give the number a feel (Figure~\ref{fig:damp-qladder}): a car on its suspension, $\Qf\approx1$ to $2$; a playground swing,
 about $20$; a radio's tuned circuit, about $100$; a guitar string or a tuning fork, $10^3$ to $10^4$; a good pendulum clock,
 $10^4$; the quartz crystal of a watch, tens of thousands or more.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{damp_qladder}
+\figcaption{fig:damp-qladder}{Quality factors of familiar oscillators on a logarithmic scale: each step along the axis is a
+factor of ten. A car's suspension sits just above critical damping ($\Qf=\tfrac12$) and settles after one overshoot; a quartz
+crystal rings for tens of thousands of cycles. Below, two oscillators with the same natural frequency show what the number
+means: the amplitude falls by $e$ in about $\Qf/\pi$ cycles.}
+\end{figure}
 
 \begin{exbox}{Measuring the damping from a decay}\label{ex:damp-measure}
 A spring--mass oscillator has period \SI{0.50}{s}. Its amplitude falls from \SI{10.0}{cm} to \SI{5.0}{cm} in $20$ oscillations.
@@ -557,7 +578,7 @@ oscillations in which its amplitude falls by $e$, and the fraction of its energy
 
 \emph{Reasoning.} $e^{-\beta(4.0)}=\tfrac12$ gives $\beta=\ln2/4.0=\SI{0.173}{s^{-1}}$, so $\tau=1/2\beta=\SI{2.89}{s}$ and
 $\Qf=\omega_0\tau=(2\pi\times440)(2.89)=\num{8.0e3}$. The amplitude falls by $e$ in $\Qf/\pi=\num{2.5e3}$ oscillations, about
-\SI{5.8}{s}. The energy lost per cycle is $2\pi/\Qf=\num{7.9e-4}$ of the energy stored, less than a tenth of a percent: the
+\SI{5.8}{s}. The energy lost per cycle is $2\pi/\Qf=\num{7.9e-4}$ of the energy stored, less than a tenth of a per cent: the
 fork's tone is pure and long because so little of its energy leaks away in each cycle (most of it as the sound that is heard and as
 heat in the steel and the handle).
 \ans{$\Qf\approx\num{8.0e3}$; $\num{2.5e3}$ cycles; $\num{7.9e-4}$}
@@ -591,11 +612,11 @@ creeping, and the quickest settling without overshoot. (If a small overshoot is 
 settles to within a given tolerance even sooner.)
 \end{trapbox}
 
-\textbf{Applications.} A moving-coil meter or galvanometer (\chref{ch:magforce}, Section~\ref{sec:galvanometer}) must show a
+\textbf{Applications.} A moving-coil meter or galvanometer (to be met in \chref{ch:magforce}, Section~\ref{sec:galvanometer}) must show a
 reading at once, not swing about it. Its coil is wound on an aluminium frame, and as the frame turns in the magnet's field,
 eddy currents are induced in it whose force is proportional to the angular velocity: linear damping in its purest form,
 set close to critical so that the needle moves to its reading and stops (``dead-beat''). The eddy-current damping of a
-swinging plate in \chref{ch:induction} (Figure~\ref{fig:ind-eddy-pendulum}) is the same effect. A door closer pushes oil
+swinging plate in \chref{ch:induction} (Figure~\ref{fig:ind-eddy-pendulum}) will turn out to be the same effect. A door closer pushes oil
 through a small valve, damped to about critical so that the door neither slams nor hangs open. A car's suspension
 (Figure~\ref{fig:damp-shock}) is the most familiar case, and the most interesting, because there the best choice is
 \emph{not} critical.
@@ -642,7 +663,7 @@ scope note at the start of the chapter mentions.
 \emph{Aim and principle.} To study how a simple pendulum loses its energy, by plotting the square of its amplitude
 against time. For small swings the pendulum is a spring--mass oscillator with $k$ replaced by $mg/\ell$
 (Section~\ref{sec:pendulum}), so its energy is $E=\tfrac12(mg/\ell)A^2$, where $A$ is the amplitude measured along the
-arc (equal to the horizontal displacement of a turning point to within \SI{0.2}{\percent} for swings below $6^\circ$). The
+arc (equal to the horizontal displacement of a turning point to within \num{0.2}\% for swings below $6^\circ$). The
 energy is proportional to $A^2$, and a graph of $A^2$ against $t$ is a graph of the energy. If the drag on the bob is
 the linear drag $-bv$, the pendulum obeys Equation~\eqref{eq:damp-eom} with $k=mg/\ell$, and Equation~\eqref{eq:damp-tau}
 gives, for light damping,
@@ -730,8 +751,8 @@ at \SI{148}{s}.
 \stepn{2} \textbf{Uncertainty.} Take the slope between the first and last readings, $(\ln A_0^2-\ln A^2)/t$. An error
 $\Delta A$ in $A$ changes $\ln A^2=2\ln A$ by $2\,\Delta A/A$ (the power rule of \chref{ch:measurement},
 Section~\ref{sec:propagation}): by $2(0.1)/10.0=0.020$ at the start and by $2(0.1)/2.4=0.083$ at the end. Their
-difference, $4.605-1.751=2.854$, is therefore uncertain by $0.103$, which is \SI{3.6}{\percent}; the time, $\SI{420}{s}$ to
-\SI{1}{s}, adds \SI{0.2}{\percent}. So $\tau$ is uncertain by about \SI{3.9}{\percent}:
+difference, $4.605-1.751=2.854$, is therefore uncertain by $0.103$, which is \num{3.6}\%; the time, $\SI{420}{s}$ to
+\SI{1}{s}, adds \num{0.2}\%. So $\tau$ is uncertain by about \num{3.9}\%:
 \[
 \tau=\SI{148 \pm 6}{s}.
 \]
@@ -739,7 +760,7 @@ The small amplitudes at the end limit the precision, because the same \SI{0.1}{c
 
 \stepn{3} \textbf{What follows.} The energy halves in $\tau\ln2=\SI{102}{s}$ and the amplitude in twice that,
 \SI{205}{s}, about $100$ oscillations. With $m=\SI{0.050}{kg}$, $b=m/\tau=\SI{3.4e-4}{kg/s}$. With
-$\omega_0=2\pi/T=\SI{3.13}{rad/s}$, $\Qf=\omega_0\tau=460$, so the pendulum loses $2\pi/\Qf=\SI{1.4}{\percent}$ of its
+$\omega_0=2\pi/T=\SI{3.13}{rad/s}$, $\Qf=\omega_0\tau=460$, so the pendulum loses $2\pi/\Qf=\num{1.4}\%$ of its
 energy in each oscillation (Derivation~\ref{der:damp-Q}).
 \ans{$\tau=\SI{148 \pm 6}{s}$; \SI{102}{s}; $b=\SI{3.4e-4}{kg/s}$; $\Qf\approx460$}
 \end{exbox}
@@ -752,7 +773,7 @@ it is small (Figure~\ref{fig:damp-decaylaws}). The graph of $\ln A^2$ against $t
 the start and flattens as the amplitude falls, and the $\tau$ read from it is an effective value for the range of
 amplitudes used, which should be quoted with it. The test is to fit the two halves of the data separately. Here the
 first four readings give $\tau=\SI{141}{s}$ and the last four \SI{147}{s}: a hint of flattening, but a difference of
-\SI{4}{\percent}, within the uncertainty of the readings, so over this range of amplitude (\SI{10}{cm} down to
+\num{4}\%, within the uncertainty of the readings, so over this range of amplitude (\SI{10}{cm} down to
 \SI{2.4}{cm}) the exponential describes the data as well as they can test it. Started at \SI{30}{cm}, the curvature would
 be plain to see. So the experiment shows two things at once: that the energy goes as the square of the amplitude, and,
 from the shape of the graph, what kind of friction is taking it.
@@ -821,7 +842,7 @@ Section~\ref{sec:damped} (heavy, critical or light), its two constants set by th
 in critical damping, and at least as fast as $e^{s_1t}$ in heavy damping. After a few of its decay times, $x\approx x_p$.
 
 \stepn{4} \textbf{What remains is unique.} Any two particular solutions differ by a free motion, which dies. So whichever
-$x_p$ we find, the motion settles to the same thing, and the starting values affect only the part that dies.
+$x_p$ is found, the motion settles to the same thing, and the starting values affect only the part that dies.
 \end{derivbox}
 
 \begin{keybox}{Transient and steady state}
@@ -929,8 +950,9 @@ since $k/b\omega_0=m\omega_0/b=\Qf$. The displacement lags the force by a quarte
 the force. Units: $F_0/(b\omega_0)$ is $\si{N}/(\si{kg/s}\cdot\si{s^{-1}})=\si{m}$, as it must be.
 \item \textbf{No damping}, $b\to0$. Then $A\to(F_0/m)/|\omega_0^2-\omega_d^2|$, finite at every driving frequency except
 $\omega_0$, where it diverges. The meaning is not an infinite displacement but the absence of a steady state: with nothing to
-remove energy, a drive in step with the velocity adds energy every cycle without limit. Substituting $x=Ct\sin\omega_0t$ into
-$\ddot x+\omega_0^2x=(F_0/m)\cos\omega_0t$, the terms in $t$ cancel and $2C\omega_0\cos\omega_0t$ is left, so $C=F_0/2m\omega_0$:
+remove energy, a drive in step with the velocity adds energy every cycle without limit. Substituting $x=C_0t\sin\omega_0t$ into
+$\ddot x+\omega_0^2x=(F_0/m)\cos\omega_0t$ (with $\ddot x=2C_0\omega_0\cos\omega_0t-C_0\omega_0^2t\sin\omega_0t$), the terms in $t$
+cancel and $2C_0\omega_0\cos\omega_0t$ is left, so $C_0=F_0/2m\omega_0$:
 the amplitude grows in proportion to the time. Any damping, however small, eventually stops the growth
 (Challenge~\ref{chal:damp-buildup}).
 \end{itemize}
@@ -949,7 +971,7 @@ fastest; well above resonance it is almost opposite ($\delta=172^\circ$).}
 \begin{exbox}{Driving an oscillator at four frequencies}\label{ex:damp-forced}
 A \SI{0.50}{kg} block on a spring of constant \SI{200}{N/m}, with damping constant \SI{2.0}{kg/s}, is driven by a force of amplitude
 \SI{1.0}{N}. Find $\omega_0$ and $\Qf$, then the steady amplitude and phase lag at $\omega_d=0$, $10$, $20$ and \SI{30}{rad/s}. How
-long does the transient take to fall below $1$ percent?
+long does the transient take to fall below $1\%$?
 
 \emph{Reasoning.} $\omega_0=\sqrt{200/0.50}=\SI{20}{rad/s}$, $\beta=b/2m=\SI{2.0}{s^{-1}}$, $\Qf=\omega_0/2\beta=5.0$ and
 $F_0/m=\SI{2.0}{m/s^2}$. Then, by Equation~\eqref{eq:damp-amp}, $A=2.0/\sqrt{(400-\omega_d^2)^2+(4.0\,\omega_d)^2}$:
@@ -1072,7 +1094,7 @@ statement.
 \begin{trapbox}{the amplitude peak is not exactly at $\omega_0$}
 Resonance is \emph{at} $\omega_0$ in three precise senses: the phase lag is $90^\circ$, the velocity amplitude is greatest, and the
 power absorbed is greatest. But the \emph{displacement} amplitude peaks lower, at $\omega_r$ (Derivation~\ref{der:damp-ampres}),
-visibly so for $\Qf=1$ in Figure~\ref{fig:damp-resonance}. For $\Qf=5$ the difference is one percent, and for larger $\Qf$ less, so
+visibly so for $\Qf=1$ in Figure~\ref{fig:damp-resonance}. For $\Qf=5$ the difference is one per cent, and for larger $\Qf$ less, so
 it is usually ignored. And the steady motion is at the driver's $\omega_d$, never at $\omega_0$, $\omega'$ or $\omega_r$, unless the
 driver happens to be set there.
 \end{trapbox}
@@ -1164,7 +1186,7 @@ greatest average power absorbed, the two half-power frequencies, the bandwidth, 
 \emph{Reasoning.} $\bar P_{\max}=F_0^2/2b=1.0/4.0=\SI{0.25}{W}$, at $\omega_d=\SI{20}{rad/s}$. With $\beta=\SI{2.0}{s^{-1}}$,
 $\sqrt{4.0+400}=20.10$, so $\omega_1=\SI{18.10}{rad/s}$ and $\omega_2=\SI{22.10}{rad/s}$. The bandwidth is \SI{4.0}{rad/s}, equal to
 $b/m$, and $\omega_0/\Delta\omega=5.0=\Qf$ as before. At \SI{10}{rad/s} the amplitude was \SI{6.6}{mm}, so
-$\bar P=\tfrac12(2.0)(10)^2(0.0066)^2=\SI{4.4}{mW}$, less than two percent of the peak.
+$\bar P=\tfrac12(2.0)(10)^2(0.0066)^2=\SI{4.4}{mW}$, less than two per cent of the peak.
 
 \emph{Check.} At resonance $\bar P=\tfrac12b\omega_0^2A^2=\tfrac12(2.0)(400)(0.025)^2=\SI{0.25}{W}$. Also $\omega_1\omega_2=400.0=\omega_0^2$.
 \ans{\SI{0.25}{W}; \SI{18.1}{rad/s} and \SI{22.1}{rad/s}; \SI{4.0}{rad/s}; \SI{4.4}{mW}}
@@ -1172,9 +1194,9 @@ $\bar P=\tfrac12(2.0)(10)^2(0.0066)^2=\SI{4.4}{mW}$, less than two percent of th
 
 \subsection{The electrical twin}
 
-Everything in this chapter will return in electricity (\chref{ch:ac}). The charge $q$ on the capacitor of a series LCR circuit
-driven by a source
-$V_0\cos\omega_dt$ obeys
+Everything in this chapter will return in electricity (\chref{ch:ac}). There it is shown, from the voltages across an
+inductor $L$, a resistor $R$ and a capacitor $C$ in series, that the charge $q$ on the capacitor of such a circuit driven by a
+source $V_0\cos\omega_dt$ obeys (quoted here, ahead of its derivation, to show the match)
 \[
 L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{q}{C}=V_0\cos\omega_dt ,
 \]
@@ -1229,7 +1251,7 @@ outside the bandwidth, do not (\chref{ch:ac}, Section~\ref{sec:resonance}). A qu
 of quartz, usually cut to vibrate at $32\,768=2^{15}$ times a second; its $\Qf$ of tens of thousands means it responds to almost
 nothing but its own frequency, which a circuit counts.
 
-\textbf{MRI.} A hydrogen nucleus (a proton) in a magnetic field $B$ behaves like a tiny spinning magnet whose axis precesses
+\textbf{MRI.} A hydrogen nucleus (a proton) in a magnetic field behaves like a tiny spinning magnet whose axis precesses
 about the field, at the Larmor frequency $42.6$ megahertz per tesla of field. A magnetic resonance imaging scanner drives the
 protons with a radio-frequency field at exactly that frequency, about \SI{64}{MHz} in a \SI{1.5}{T} scanner; only protons whose
 precession matches absorb energy, and the field is made to vary across the body so that the matching frequency marks the
@@ -1243,9 +1265,18 @@ chains, which may well have been weak already, but the rhythmic load is thought 
 the British Army has told troops to break step on bridges ever since. Walking out of step removes the
 periodic force, because random phases do not add up cycle after cycle (Example~\ref{ex:damp-bridge}). In 2000 the Millennium
 footbridge in London swayed sideways so much on its opening day that it was closed within two days. Its lateral natural frequency was
-about \SI{1}{Hz}, half the walking pace, and each step pushes slightly sideways, alternately left and right, at that half
-frequency. Once the bridge began to sway, people unconsciously fell into step with it to keep their balance, which drove it harder:
+about \SI{1}{Hz}, half the walking pace, and each step pushes slightly sideways, alternately left and right, so the
+sideways push repeats at that half frequency (Figure~\ref{fig:damp-footsteps}). Once the bridge began to sway, people unconsciously fell into step with it to keep their balance, which drove it harder:
 resonance with a feedback loop. Dampers, some of them tuned masses, cured it.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{damp_footsteps}
+\figcaption{fig:damp-footsteps}{Why a walker at two steps per second drives a bridge sideways at \SI{1}{Hz}. Each foot, while
+it carries the body, pushes the deck slightly outwards, towards its own side. The vertical push repeats with every step
+(\SI{2}{Hz}); the sideways push changes direction with every step, so it repeats only every two steps (\SI{1}{Hz}), which
+matched the lateral natural frequency of the Millennium Bridge.}
+\end{figure}
 
 \begin{exbox}{Why marching in step matters}\label{ex:damp-bridge}
 A footbridge has a vertical natural frequency of \SI{2.0}{Hz} and, being a light steel structure, $\Qf=50$. Compare its response to a
@@ -1258,15 +1289,15 @@ $2\beta/\omega_0=1/\Qf$, gives
 \[
 \frac{A}{F_0/k}=\frac{1}{\sqrt{\left(1-0.80^2\right)^2+\left(0.80/50\right)^2}}=\frac{1}{\sqrt{0.1296+0.0003}}=2.8 .
 \]
-A change of pace of twenty percent reduces the response eighteen-fold. Breaking step does better still: with random phases, the
+A change of pace of twenty per cent reduces the response eighteen-fold. Breaking step does better still: with random phases, the
 pushes no longer add cycle after cycle, and there is no steady periodic force at all. A high-$\Qf$ structure is safe from a periodic
-load only if the load's frequency is well outside its bandwidth $\omega_0/\Qf$, here \SI{0.04}{Hz}.
+load only if the load's frequency is well outside its bandwidth, $\omega_0/\Qf$ in angular frequency, or $f_0/\Qf=\SI{0.04}{Hz}$ here.
 \ans{$50$ times against $2.8$ times}
 \end{exbox}
 
 \textbf{The singer and the wine glass.} A fine crystal glass, tapped, rings with a pure note for a second or more: its $\Qf$ is in the
 thousands. A singer who holds exactly that note, loudly, drives the glass at resonance, and its rim flexes by $\Qf$ times what the
-same sound would do off resonance. It has been done, but only with a flawless glass, a pitch held within a fraction of a percent
+same sound would do off resonance. It has been done, but only with a flawless glass, a pitch held within a fraction of a per cent
 (the bandwidth is $f_0/\Qf$, a fraction of a hertz) and a very loud voice. Ordinary glasses, with lower $\Qf$, survive.
 
 \textbf{Buildings and earthquakes.} A building sways like an inverted pendulum, with a natural period that grows with its height
@@ -1334,6 +1365,8 @@ $b_c=2\sqrt{km}$, $\Qf=\tfrac12$): $[x_0+(v_0+\beta x_0)t]e^{-\beta t}$, the fas
 $A_0e^{-\beta t}\cos(\omega't+\phi)$, $\omega'=\sqrt{\omega_0^2-\beta^2}$, barely below $\omega_0$.
 \item \textbf{Energy:} $dE/dt=-bv^2$ exactly; for light damping $E=E_0e^{-bt/m}$, twice as fast as the amplitude; time constant
 $\tau=m/b=1/2\beta$.
+\item \textbf{Experiment:} for a pendulum $E\propto A^2$, so $\ln A^2$ against $t$ is a straight line of slope $-1/\tau$; a
+curved line reveals a drag that is not linear in $v$.
 \item \textbf{Quality factor:} $\Qf=m\omega_0/b=\omega_0/2\beta=\omega_0\tau\approx2\pi E/\Delta E_{\text{cycle}}$; amplitude falls by $e$ in
 $\Qf/\pi$ cycles.
 \item \textbf{Driven:} $m\ddot x+b\dot x+kx=F_0\cos\omega_dt$; every motion is steady state plus a dying transient; steady state at
@@ -1346,7 +1379,7 @@ Limits: $F_0/k$ in step as $\omega_d\to0$; $F_0/m\omega_d^2$ in antiphase for $\
 resonance at $\omega_r=\sqrt{\omega_0^2-2\beta^2}$ (only if $\beta<\omega_0/\sqrt2$), with $A_{\max}=F_0/b\omega'$.
 \item \textbf{Power:} $\bar P=\tfrac12b(\omega_dA)^2$, greatest ($F_0^2/2b$) exactly at $\omega_0$; bandwidth $\Delta\omega=2\beta=b/m$ exactly;
 $\Qf=\omega_0/\Delta\omega$.
-\item \textbf{Analogy:} $m\leftrightarrow L$, $b\leftrightarrow R$, $k\leftrightarrow1/C$, $F\leftrightarrow V$.
+\item \textbf{Analogy:} $m\leftrightarrow L$, $b\leftrightarrow R$, $k\leftrightarrow1/C$, $F_0\leftrightarrow V_0$.
 \item \textbf{In the world:} tuned circuits, quartz clocks and MRI use resonance; bridges, buildings and machines avoid it; Tacoma Narrows was
 flutter (negative damping), not resonance.
 \end{itemize}
@@ -1470,7 +1503,7 @@ to half its initial value, (b) its energy to fall to half.
 $\omega'$, and find the time for the amplitude to halve. If the mass is \SI{0.30}{kg}, find $b$, $k$ and $\Qf$.
 \item\label{pp:damp-critical-b} A \SI{0.10}{kg} mass hangs on a spring of constant \SI{10}{N/m}. What damping constant makes it critically damped? If
 instead $b=\SI{0.12}{kg/s}$, by what fraction is $\omega'$ below $\omega_0$?
-\item\label{pp:damp-pendulum90} The amplitude of a pendulum falls to $90$ percent of its value in each oscillation. What fraction of the
+\item\label{pp:damp-pendulum90} The amplitude of a pendulum falls to $90\%$ of its value in each oscillation. What fraction of the
 initial amplitude, and of the initial energy, remains after $10$ oscillations? Find $\Qf$.
 \item\label{pp:damp-q200} An oscillator of frequency \SI{50}{Hz} has $\Qf=200$. What fraction of its energy does it lose per cycle? Find the time
 constant $\tau$ and the time for its amplitude to fall by the factor $e$.
@@ -1482,7 +1515,7 @@ $\rho=\SI{1.2}{kg/m^3}$) at up to \SI{0.50}{m/s}. Taking Stokes' law to hold onl
 greatest speed at which it applies. Is the linear drag model a good description of this pendulum, and how should its amplitude
 be expected to decay instead?
 \item\label{pp:damp-car-overshoot} A quarter of a car, \SI{300}{kg}, has an undamped natural frequency of \SI{1.2}{Hz}. Find the spring constant
-and the critical damping constant. After a bump the body overshoots equilibrium by $20$ percent of its initial displacement, half a period
+and the critical damping constant. After a bump the body overshoots equilibrium by $20\%$ of its initial displacement, half a period
 later. Find the damping constant.
 \item\label{pp:damp-lab-pendulum} In the dissipation experiment a pendulum's amplitude is \SI{12.0}{cm} at the start and
 \SI{6.0}{cm} after \SI{200}{s}. Assuming exponential decay, find the time constant $\tau$, the fraction of its energy the
@@ -1517,9 +1550,9 @@ single idealisation is this true, and what limits the amplitude in any real syst
 \item Because $E\propto A^2$: if $A$ carries the factor $e^{-bt/2m}$, then $E$ carries $\left(e^{-bt/2m}\right)^2=e^{-bt/m}$, exactly twice the exponent.
 \item $b/2m=\SI{0.20}{s^{-1}}$, $\omega'=\SI{6.0}{rad/s}$; amplitude halves in $\ln2/0.20=\SI{3.5}{s}$. $b=2m(0.20)=\SI{0.12}{kg/s}$;
 $\omega_0^2=\omega'^2+(b/2m)^2=36.04$, so $k=m\omega_0^2=\SI{10.8}{N/m}$; $\Qf=m\omega_0/b=(0.30)(6.00)/0.12=15$.
-\item $b_c=2\sqrt{km}=\SI{2.0}{kg/s}$. With $b=0.12$: $b/2m=\SI{0.60}{s^{-1}}$, $\omega'=\sqrt{100-0.36}$, which is \SI{9.98}{rad/s}, $0.18$ percent below $\omega_0=\SI{10}{rad/s}$.
+\item $b_c=2\sqrt{km}=\SI{2.0}{kg/s}$. With $b=0.12$: $b/2m=\SI{0.60}{s^{-1}}$, $\omega'=\sqrt{100-0.36}$, which is \SI{9.98}{rad/s}, $0.18\%$ below $\omega_0=\SI{10}{rad/s}$.
 \item The amplitude keeps $0.90^{10}=0.35$ of its first value and the energy $0.81^{10}=0.12$. Per cycle the amplitude ratio is $e^{-bT/2m}=0.90$, so $bT/2m=\ln(1/0.90)=0.105$, and then $\Qf=m\omega_0/b=\pi/(bT/2m)=30$.
-\item $2\pi/\Qf=3.1$ percent per cycle. $\tau=\Qf/\omega_0=200/(100\pi)=\SI{0.64}{s}$; the amplitude falls by $e$ in $2\tau=\SI{1.27}{s}$ ($64$ cycles,
+\item $2\pi/\Qf=3.1\%$ per cycle. $\tau=\Qf/\omega_0=200/(100\pi)=\SI{0.64}{s}$; the amplitude falls by $e$ in $2\tau=\SI{1.27}{s}$ ($64$ cycles,
 which is $\Qf/\pi$).
 \item (a) has equal differences: dry friction. The amplitude falls by $4F_{\text{fr}}/k=\SI{2.0}{cm}$ per cycle, so $F_{\text{fr}}=\SI{0.20}{N}$ and $\mu_k=F_{\text{fr}}/mg=0.020$.
 (b) has equal ratios, $0.80$ per cycle: linear drag. $e^{-bT/2m}=0.80$, so $\Qf=\pi/\ln1.25=14$.
@@ -1531,7 +1564,7 @@ when the swings are very small (where the internal friction of the support may t
 so $\beta/\omega'=\ln5/\pi=0.512$; with $\omega'=\sqrt{\omega_0^2-\beta^2}$ this gives $\beta/\omega_0=0.512/\sqrt{1+0.512^2}=0.456$,
 and since $b/b_c=\beta/\omega_0$, $b=0.456\,b_c=\SI{2.1e3}{kg/s}$.
 \item $A^2$ falls to a quarter in \SI{200}{s}, so $e^{-200/\tau}=\tfrac14$ and $\tau=200/\ln4=\SI{144}{s}$. In a minute the
-energy keeps $e^{-60/144}=0.66$ of itself, losing $34$ percent. At \SI{300}{s} the amplitude should be
+energy keeps $e^{-60/144}=0.66$ of itself, losing $34\%$. At \SI{300}{s} the amplitude should be
 $12.0\,e^{-300/2\tau}=12.0\times2^{-1.5}=\SI{4.2}{cm}$. The measured \SI{4.6}{cm} is larger: the decay has slowed as the
 amplitude fell, so the fraction lost per cycle is smaller for small swings than for large ones. That is the signature of a
 drag that grows faster than the speed, nearly as $v^2$ (Section~\ref{sec:lab-dissipation}), and the single $\tau$ is only an
@@ -1565,7 +1598,7 @@ These need several ideas from the chapter together; full solutions follow each.
 \begin{challengebox}{Critical damping and a dead-beat meter}\label{chal:damp-critical}
 A galvanometer coil, undamped, would swing with period \SI{2.0}{s}; it is released from rest at deflection $x_0$. (a) With critical
 damping, use Equation~\eqref{eq:damp-critical} to find when the coil moves fastest, its greatest speed, and where it is at that
-moment. (b) Find how long the coil takes to come within $1$ percent of its rest position when damped critically, when damped at
+moment. (b) Find how long the coil takes to come within $1\%$ of its rest position when damped critically, when damped at
 twice the critical value, and when damped at a tenth of it.
 \challengeans{$\omega_0=2\pi/2.0=\pi\ \si{rad/s}$. (a) With $v_0=0$ and $\beta=\omega_0$, $x=x_0(1+\omega_0t)e^{-\omega_0t}$, so
 $\dot x=x_0\big[\omega_0-\omega_0(1+\omega_0t)\big]e^{-\omega_0t}=-x_0\omega_0^2t\,e^{-\omega_0t}$. Its size is greatest where
@@ -1585,14 +1618,14 @@ Derivation~\ref{der:damp-structure}, show that
 \[
 x=A\left[\sin\omega_0t-\frac{\omega_0}{\omega'}\,e^{-\beta t}\sin\omega't\right],\qquad A=\frac{F_0}{b\omega_0}.
 \]
-(b) Show that for light damping the amplitude grows as $A(1-e^{-\beta t})$, and find how many cycles it takes to reach $90$ percent
+(b) Show that for light damping the amplitude grows as $A(1-e^{-\beta t})$, and find how many cycles it takes to reach $90\%$
 of its steady value. (c) Show that while $\beta t\ll1$ the amplitude grows as $F_0t/2m\omega_0$, the undamped result found in the
 limits of the steady-state formula, and explain why the growth stops.
 \challengeans{(a) At $\omega_d=\omega_0$, $\delta=90^\circ$ and the steady state is $A\cos(\omega_0t-\tfrac{\pi}{2})=A\sin\omega_0t$, with $A$ from
 Equation~\eqref{eq:damp-magnify}. Add the light-damping transient $e^{-\beta t}(C_1\cos\omega't+C_2\sin\omega't)$. Starting at $x=0$ needs
 $C_1=0$; starting at rest needs $A\omega_0+C_2\omega'=0$ (the transient's velocity at $t=0$ is $C_2\omega'$), so $C_2=-A\omega_0/\omega'$.
 (b) For $\Qf=10$, $\omega'/\omega_0=\sqrt{1-1/4\Qf^2}=0.9988$, so over the build-up $\sin\omega't\approx\sin\omega_0t$ and
-$x\approx A(1-e^{-\beta t})\sin\omega_0t$ (the left panel of Figure~\ref{fig:damp-flutter}). $90$ percent needs $e^{-\beta t}=0.1$, that is,
+$x\approx A(1-e^{-\beta t})\sin\omega_0t$ (the left panel of Figure~\ref{fig:damp-flutter}). $90\%$ needs $e^{-\beta t}=0.1$, that is,
 $t=\ln10/\beta$, which is $(\omega_0/2\pi\beta)\ln10=(\Qf/\pi)\ln10=7.3$ cycles. (c) For $\beta t\ll1$, $1-e^{-\beta t}\approx\beta t$, so the
 amplitude is $A\beta t=(F_0/b\omega_0)(b/2m)t=F_0t/2m\omega_0$, exactly the undamped growth. It stops because the energy supplied per
 cycle, $\pi F_0\times(\text{amplitude})$ (from $\bar P=\tfrac12F_0\omega_0\times\text{amplitude}$ at resonance), grows only in proportion
@@ -1601,14 +1634,14 @@ to the amplitude, while the energy lost per cycle, $2\pi E/\Qf$, grows as its sq
 
 \begin{challengebox}{Pushing a swing}\label{chal:damp-swing}
 A child and swing (total mass \SI{30}{kg}, length \SI{2.5}{m}) form a pendulum with $\Qf=20$. Once per cycle, as the swing passes the lowest point
-going forward, a parent gives it a short push of impulse \SI{6.0}{N.s}. (a) Explain why a steady amplitude is reached. (b) Find the speed at the
+going forward, a parent gives it a short push of impulse $J=\SI{6.0}{N.s}$. (a) Explain why a steady amplitude is reached. (b) Find the speed at the
 lowest point just after each push in the steady state, and the greatest angle of swing. (c) Compare with the estimate $v\approx(J/m)\Qf/\pi$
 and explain where that comes from.
 \challengeans{(a) Each push adds a fixed speed $J/m=\SI{0.20}{m/s}$, while damping removes a fixed \emph{fraction} of the amplitude per cycle; as the
 amplitude grows, the loss per cycle grows until it equals the gain. (b) Between pushes the amplitude, and so the speed at the bottom, falls by
 $e^{-bT/2m}=e^{-\pi/\Qf}=e^{-0.157}=0.855$ per cycle. In the steady state $v=0.855v+0.20$, so $v=0.20/0.145=\SI{1.38}{m/s}$. The swing rises
 $h=v^2/2g=\SI{0.097}{m}$, so $\cos\theta=1-h/\ell=0.961$ and $\theta=16^\circ$, small enough for the pendulum to be nearly simple harmonic (period
-$2\pi\sqrt{\ell/g}=\SI{3.2}{s}$). (c) For large $\Qf$, $1-e^{-\pi/\Qf}\approx\pi/\Qf$, so $v\approx(J/m)\Qf/\pi=\SI{1.27}{m/s}$, seven percent low. It says the
+$2\pi\sqrt{\ell/g}=\SI{3.2}{s}$). (c) For large $\Qf$, $1-e^{-\pi/\Qf}\approx\pi/\Qf$, so $v\approx(J/m)\Qf/\pi=\SI{1.27}{m/s}$, seven per cent low. It says the
 steady swing is $\Qf/\pi$ pushes' worth of speed: the swing ``remembers'' about $\Qf/\pi$ cycles of pushing, the same number of cycles in which a free
 swing loses a factor $e$ of its amplitude.}
 \end{challengebox}

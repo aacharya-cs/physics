@@ -114,7 +114,7 @@ $1^{\circ}$ of the prediction. (Adams' less precise predictions led James Challi
 the planet twice that August without recognising it.)
 
 \smallskip
-\textbf{Why it matters for this chapter.} A theory that merely \emph{accounts for} what we already see can
+\textbf{Why it matters for this chapter.} A theory that merely \emph{accounts for} what is already seen can
 always be patched. A theory that says ``point a telescope at this coordinate on this night and a new
 world will be found'' is risking everything on one number, and $F=Gm_1m_2/r^{2}$ survived that risk. Notice
 also which pieces of this chapter the calculation used: the inverse-square law, the superposition of the
@@ -133,7 +133,7 @@ Einstein's theory of gravity. That story is taken up in Section~\ref{sec:beyondn
 \section{\texorpdfstring{The Shell Theorem, and $g$ Away from the Surface}{The Shell Theorem, and g Away from the Surface}}\label{sec:shell}
 
 The law speaks of particles, yet the Earth is anything but small compared with the distance to an apple
-on its surface, so before the law can be used for planets we must know how a large sphere pulls. Every
+on its surface, so before the law can be used for planets it must be known how a large sphere pulls. Every
 formula in this chapter treats a sphere as a point at its centre. For a spherically symmetric
 body that is not an approximation but an exact result, and it rests on the shell theorem. It is stated
 here and proved in Section~\ref{sec:shellproof}, once the potential has made the proof short.
@@ -148,7 +148,7 @@ it too attracts every outside body as if all its mass were at its centre.
 
 The inside result is the more surprising one, and there is a clean intuition for it. Stand off-centre
 inside a hollow shell and draw a narrow double cone through that position, opening equally in opposite
-directions. The patch it cuts from the near wall is close, so each kilogram of it pulls hard, but the
+directions (Figure~\ref{fig:gravcones}). The patch it cuts from the near wall is close, so each kilogram of it pulls hard, but the
 patch is small. The patch it cuts from the far wall pulls more weakly per kilogram but is larger. The
 area, and hence the mass, of each patch grows as the square of its distance from the observer ($\propto r^2$),
 while the pull per unit mass falls as the inverse square ($\propto 1/r^2$). (Both patches are also tilted
@@ -156,6 +156,15 @@ by the same angle to the cone, because a chord meets a sphere at equal angles at
 $r^2$ factors cancel \emph{exactly}, so the near and far pulls balance, and they do so for every cone
 at once. This precise cancellation
 happens \emph{only} for an inverse-square law; any other power would leave a residual field inside.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{grav_cones}
+\figcaption{fig:gravcones}{Why a uniform shell exerts no force inside. A narrow double cone through $P$
+cuts a small, close patch and a large, distant one from the shell. Their masses grow as the square of
+the distance and their pulls per kilogram fall as the inverse square, so the two pulls $F$ are equal and
+opposite. Every double cone through $P$ balances in the same way.}
+\end{figure}
 
 The theorem's first payoff is the answer to a practical question: how does $g$ change on climbing above
 the surface, or on going down a mine below it?
@@ -237,9 +246,19 @@ are the same quantity.
 \end{defbox}
 
 Picture the field as an arrow attached to every point of space, pointing at the Earth's centre and
-shrinking as $1/r^2$ with distance; lines drawn along these arrows (field lines) all run radially inward
+shrinking as $1/r^2$ with distance (Figure~\ref{fig:gravfield}a); lines drawn along these arrows (field lines) all run radially inward
 and end on the Earth. Because forces superpose, so do fields: the field of several masses is the vector
-sum of their separate fields.
+sum of their separate fields, and between two bodies there is a point where they cancel
+(Figure~\ref{fig:gravfield}b and the example below).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{grav_field}
+\figcaption{fig:gravfield}{(a) The Earth's gravitational field, drawn as an arrow at each point: every
+arrow points at the centre, and doubling the distance quarters its length. (b) Fields superpose. Between
+the Earth and the Moon the two fields point in opposite directions, and nine-tenths of the way to the
+Moon they are equal in size, so the net field is zero there.}
+\end{figure}
 
 \begin{exbox}{Where the Earth and the Moon cancel}
 The Earth's mass $M_E$ is $81$ times the Moon's, and their centres are $d=\SI{3.84e5}{km}$ apart. Find the point
@@ -286,7 +305,7 @@ something in.)
 \[
 U(r)=-W_{\text{grav}}=-\frac{GMm}{r}.
 \]
-It is \emph{negative everywhere}: we set $U=0$ at infinity, and since gravity does positive work drawing
+It is \emph{negative everywhere}: $U=0$ is set at infinity, and since gravity does positive work drawing
 the mass in, $U$ must fall below zero.
 \end{derivbox}
 
@@ -360,7 +379,7 @@ $4\pi R^2$, and hence of its mass, is
 dM=M\,\frac{2\pi R\sin\theta\cdot R\,d\theta}{4\pi R^2}=\frac{M}{2}\sin\theta\,d\theta .
 \]
 \stepn{2} \textbf{Every point of a ring is the same distance $s$ from $P$}, so the ring's potential at $P$
-is simply $-G\,dM/s$. (This is why we use the potential: a vector sum over the ring would need
+is simply $-G\,dM/s$. (This is why the potential is used: a vector sum over the ring would need
 components; a scalar sum needs none.) By the cosine rule,
 \[
 s^2=R^2+r^2-2Rr\cos\theta\quad\Longrightarrow\quad 2s\,ds=2Rr\sin\theta\,d\theta ,
@@ -387,7 +406,7 @@ $E_r=-dV/dr$ the field inside is exactly zero. Both halves of the shell theorem 
 \end{derivbox}
 
 The relation can also be run backwards, $V(r)=V(R)-\int_R^r E_r\,dr$, to find the potential inside a
-uniform \emph{solid} sphere, which tells us, for instance, how fast a body dropped down a shaft would reach
+uniform \emph{solid} sphere, which shows, for instance, how fast a body dropped down a shaft would reach
 the centre. There $E_r=-g\,r/R=-GMr/R^3$ (the linear law of Section~\ref{sec:shell}), and
 starting from $V(R)=-GM/R$ at the surface,
 \[
@@ -398,7 +417,7 @@ at the centre, but the potential is not: zero field means a flat potential, not 
 
 \section{Escape Speed}\label{sec:escape}
 
-A body thrown upward fast enough never returns. Whether it returns is decided by the sign of its total
+A body thrown upwards fast enough never returns. Whether it returns is decided by the sign of its total
 energy $E=K+U$ (a scalar, in joules; the field always carries a subscript, $\vc{E}_g$ or $E_r$, so plain
 $E$ means energy from here on), which is conserved when gravity alone acts. Far from the planet $U\to0$, so any kinetic
 energy the body still has there equals $E$; since $K$ can never be negative, a body with $E<0$ can never
@@ -668,7 +687,7 @@ at exactly the speed of light.
 
 General relativity began with a thought experiment that Einstein later called the happiest thought of his
 life. In a windowless box, a ball is released and falls at \SI{9.8}{m/s^2}. Is the box resting on
-the Earth, or far out in space and accelerating upward at $g$ (Figure~\ref{fig:equiv})? No experiment inside
+the Earth, or far out in space and accelerating upwards at $g$ (Figure~\ref{fig:equiv})? No experiment inside
 the box can tell, and the \emph{equivalence principle} raises this to a law: the effects of gravity and of
 acceleration cannot be told apart.
 
@@ -691,8 +710,8 @@ so far, like most, quietly treated them as one.
 \end{itemize}
 There is no reason in Newtonian physics why these should be equal. Yet experiment finds
 $m_i=m_g$ to about one part in $10^{15}$ (the MICROSCOPE satellite, 2022). In Newton's framework this is an unexplained
-coincidence; it is the reason all bodies fall at the same rate, a fact so familiar we stop noticing how
-odd it is.
+coincidence; it is the reason all bodies fall at the same rate, a fact so familiar that its oddness
+goes unnoticed.
 
 \smallskip
 Einstein took the coincidence as a \emph{clue}. If gravity and acceleration are genuinely
@@ -717,7 +736,7 @@ to describe it as the geometry of spacetime (Figure~\ref{fig:curv}).
 \figcaption{fig:curv}{The standard picture, with the standard warning. A mass distorts the geometry
 around it, and other bodies follow the straightest paths available in that distorted geometry. Note that
 this diagram is only an analogy: it shows curved \emph{space} on a flat page, whereas the real theory
-curves \emph{spacetime}, and it is the time direction that produces most of what we call gravity.}
+curves \emph{spacetime}, and it is the time direction that produces most of what is called gravity.}
 \end{figure}
 
 \begin{remarkbox}{Einstein's field equation, for orientation only}
@@ -910,7 +929,7 @@ $-g$.}
 {At a height equal to the Earth's radius $R$ above the surface, the acceleration due to gravity is:}
 {$g/4$}{$g/2$}{$g/8$}{zero\archans{A}{$g_h=\dfrac{gR^2}{(R+R)^2}=\dfrac{gR^2}{4R^2}=\dfrac{g}{4}$.
 Option (D) comes from wrongly applying the linear depth law $g(1-x/R)$ to a height, and option (B)
-from forgetting to square $R+h$.}}
+from forgetting to square $R+h$. Option (C) uses an inverse cube.}}
 
 \archq{Escape speed and orbital speed}
 {``Find the escape speed, or compare it with the orbital speed of a satellite.''}
@@ -922,7 +941,8 @@ $v_o=\sqrt{gR}\approx\SI{7.9}{km/s}$. Hence $\boxed{v_e=\sqrt2\,v_o}$.}
 {The escape speed from a planet is $v_e$. The orbital speed of a satellite in a close orbit around it
 is:}
 {$\sqrt2\,v_e$}{$v_e$}{$v_e/\sqrt2$}{$v_e/2$\archans{C}{$v_e=\sqrt{2gR}$ and $v_o=\sqrt{gR}$, so
-$v_o=v_e/\sqrt2\approx0.707\,v_e$.}}
+$v_o=v_e/\sqrt2\approx0.707\,v_e$. (A) multiplies by $\sqrt2$ instead of dividing; (D) halves the
+speed instead of the kinetic energy. (B) would let the satellite escape.}}
 
 \archq{Work to raise a body far from the surface}
 {``How much work is needed to lift a body to height $h$, or to put it into orbit?''}
@@ -934,7 +954,7 @@ $\dfrac{GMm}{2(R+h)}$.}
 radius $R$ is:}
 {$mgR$}{$\tfrac12mgR$}{$\tfrac14mgR$}{$2mgR$\archans{B}{$W=GMm\left(\dfrac1R-\dfrac1{2R}\right)
 =\dfrac{GMm}{2R}=\tfrac12mgR$. Option (A) is the $mgh$ answer, which assumes $g$ stays at its surface
-value all the way up.}}
+value all the way up. Option (C) uses $g$ at height $R$, a quarter of its surface value, for the whole climb; (D) exceeds even the constant-$g$ overestimate (A).}}
 
 \archq{Weight and pendulum on another planet}
 {``What is the weight/period on the Moon, where $g$ is one sixth?''}
@@ -944,7 +964,8 @@ spring--mass oscillator, by contrast, is unaffected: its period does not involve
 {Saying the mass changes, or that the spring oscillator also slows. Only the pendulum depends on $g$.}
 {A pendulum with period $T$ on Earth is taken to the Moon, where $g$ is one sixth. Its new period is:}
 {$T/6$}{$T/\sqrt6$}{$\sqrt6\,T$}{$6T$\archans{C}{$T\propto1/\sqrt g$, and $g$ is divided by $6$, so $T$ is
-multiplied by $\sqrt6\approx2.45$.}}
+multiplied by $\sqrt6\approx2.45$. (B) has the dependence upside down; (A) and (D) forget the square
+root.}}
 
 \archq{Escape speed, what it does and does not depend on}
 {``Find the escape speed, or how it changes with the planet's mass, radius or density.''}
@@ -956,7 +977,7 @@ of the energy equation.}
 {The escape speed from the Earth's surface is about ($g=\SI{9.8}{m/s^2}$, $R=\SI{6400}{km}$):}
 {\SI{7.9}{km/s}}{\SI{2.4}{km/s}}{\SI{22.4}{km/s}}{\SI{11.2}{km/s}\archans{D}{
 $v_e=\sqrt{2gR}=\sqrt{2(9.8)(6.4\times10^6)}\approx\SI{11.2}{km/s}$. Option (A) is the \emph{orbital}
-speed, smaller by $\sqrt2$.}}
+speed, smaller by $\sqrt2$. Option (B) is the Moon's escape speed; (C) is double the answer.}}
 
 \section{Practice Problems}\label{sec:practice16}
 

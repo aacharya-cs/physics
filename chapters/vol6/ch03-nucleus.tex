@@ -8,7 +8,7 @@
 states, with energies of a few electron-volts, and jump between them by emitting or absorbing photons of
 energy $hf$ (\chref{ch:dualnature}). Inside, the scattering of $\alpha$ particles by gold foil revealed a
 \emph{nucleus}, tens of thousands of times smaller than the atom, which carries all of its positive charge
-and more than \num{99.9} percent of its mass. That chapter followed the electrons; this one, and the four
+and more than $\num{99.9}\%$ of its mass. That chapter followed the electrons; this one, and the four
 after it, follow the nucleus. Chemistry never sees it: chemical reactions rearrange electrons and leave
 the nucleus untouched. Yet the nucleus holds
 the deepest energy store in ordinary matter. A gram of radium keeps itself warmer than its
@@ -88,7 +88,17 @@ Isotopes are chemically identical, because chemistry depends only on the electro
 electron cloud depends only on $Z$. This is why a radioactive isotope can stand in for a stable one
 inside a living molecule and act as a tracer, one of the applications of \chref{ch:nucapps}. Isobars
 matter because, as \chref{ch:decay} shows, $\beta$ decay changes $Z$ while leaving $A$ fixed, so it
-moves a nucleus along a row of isobars.
+moves a nucleus along a line of isobars. Figure~\ref{fig:nuc-families} shows the three families on a chart of
+$Z$ against $A-Z$, the chart on which \chref{ch:decay} maps the stable nuclei.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{nuc_families}
+\figcaption{fig:nuc-families}{Isotopes, isotones and isobars on a chart of nuclides, with proton number $Z$ across and
+neutron number $A-Z$ up. Notice the three directions: isotopes (same $Z$) stand in a column, isotones (same
+$A-Z$) lie along a row, and isobars (same $A$) lie on a diagonal running down to the right, the line along
+which a $\beta$ decay moves a nucleus.}
+\end{figure}
 
 \section{How Big Is a Nucleus?}\label{sec:nuc-size}
 
@@ -107,8 +117,8 @@ permittivity of free space), and for nuclear work the combination
 \frac{e^2}{4\pi\varepsilon_0}=\SI{1.44}{\MeV.\fm}
 \]
 is the convenient form: two elementary charges $r$ femtometres apart ($\SI{1}{\fm}=\SI{e-15}{m}$) have
-potential energy $1.44/r$ in \si{\MeV}. The electron-volt and its multiples are defined in the
-units table of the volume opening; $\SI{1}{\MeV}=\SI{1.602e-13}{J}$.
+potential energy $1.44/r$ in \si{\MeV}. The electron-volt was defined in \chref{ch:potential}, and its multiples are
+listed in the units table of the volume opening; $\SI{1}{\MeV}=\SI{1.602e-13}{J}$.
 
 \begin{derivbox}{Distance of closest approach}
 An $\alpha$ particle (charge $2e$) of kinetic energy $K$, far from a nucleus of charge $Ze$, moves
@@ -179,7 +189,7 @@ mv_0b=mv\,r_{\min},\qquad
 \tfrac12mv_0^2=\tfrac12mv^2+\frac{2Ze^2}{4\pi\varepsilon_0\,r_{\min}}.
 \]
 Divide the energy equation by $K=\tfrac12mv_0^2$, use $v=v_0b/r_{\min}$, and write $d$ for the head-on
-distance of Eq.~\eqref{eq:nuc-closest}:
+distance of Equation~\eqref{eq:nuc-closest}:
 \[
 1=\frac{b^2}{r_{\min}^2}+\frac{d}{r_{\min}}
 \quad\Longrightarrow\quad
@@ -220,7 +230,7 @@ about \SI{15}{\fm}, so each gold nucleus presents a ``target'' of radius \SI{15}
 A \SI{7.7}{\MeV} $\alpha$ particle approaches a gold nucleus ($Z=79$) with impact parameter
 $b=\SI{16}{\fm}$. Find its distance of closest approach and its deflection.
 
-\emph{Solution.} The head-on distance is $d=2(79)(1.44)/7.7=\SI{29.5}{\fm}$. Then
+The head-on distance is $d=2(79)(1.44)/7.7=\SI{29.5}{\fm}$. Then
 \[
 r_{\min}=\frac{29.5}{2}\left(1+\sqrt{1+\frac{4(16)^2}{29.5^2}}\,\right)=14.8\,(1+1.474)=\SI{36.6}{\fm}.
 \]
@@ -239,7 +249,7 @@ radius $R$ grows as the cube root of the mass number:
 \begin{equation}\label{eq:nuc-radius}
 R = R_0\,A^{1/3},\qquad R_0\approx\SI{1.2}{\fm}.
 \end{equation}
-This is an empirical rule, accurate to about ten percent for $A\gtrsim10$. $R$ is the radius of an
+This is an empirical rule, accurate to about ten per cent for $A\gtrsim10$. $R$ is the radius of an
 equivalent uniform sphere; real nuclei have no sharp edge, and their density falls from its central
 value to near zero over about \SI{2}{\fm}.
 \end{keybox}
@@ -253,15 +263,16 @@ of that constant interior density.
 \tikzfig{nuc_density}
 \figcaption{fig:nuc-density}{How the density of nucleons varies with distance $r$ from the centre, for
 oxygen-16 and lead-208, as fitted to electron-scattering data by the smooth function
-$\rho/\rho_0=1/\big(1+e^{(r-c)/a}\big)$ with $c=1.07A^{1/3}$\,\si{fm} and $a=\SI{0.55}{\fm}$ (a standard
+$\rho/\rho_0=1/\big(1+e^{(r-R_{1/2})/a}\big)$, with half-density radius $R_{1/2}=1.07A^{1/3}$\,\si{fm} and
+$a=\SI{0.55}{\fm}$ (a standard
 fit; light nuclei follow it only roughly). Notice the equal central densities, and the equal skin
-thickness $t\approx\SI{2.4}{\fm}$ over which the density falls from 90 to 10 percent. The ticks mark the
+thickness $t\approx\SI{2.4}{\fm}$ over which the density falls from 90 to $10\%$. The ticks mark the
 equivalent sharp radii $R=1.2A^{1/3}$\,\si{fm}.}
 \end{figure}
 
 \begin{derivbox}{Why \texorpdfstring{$R\propto A^{1/3}$}{R proportional to A to the 1/3} means constant density}
-If every nucleon occupies roughly the same volume $v$ and nucleons pack without overlapping, like marbles
-in a bag, the nuclear volume is $V=Av$. A sphere has $V=\tfrac43\pi R^3$, so $R^3\propto A$ and
+If every nucleon occupies roughly the same volume $V_{\text{nucleon}}$ and nucleons pack without
+overlapping, like marbles in a bag, the nuclear volume is $V=AV_{\text{nucleon}}$. A sphere has $V=\tfrac43\pi R^3$, so $R^3\propto A$ and
 $R\propto A^{1/3}$. Conversely, given $R=R_0A^{1/3}$, the mass density of a nucleus of $A$ nucleons, each
 of mass $m_{\text{nucleon}}$, is
 \[
@@ -285,7 +296,7 @@ Section~\ref{sec:nuc-curve}.
 \begin{exbox}{Radii of helium-4 and uranium-238}\label{ex:nuc-radii}
 Find the radii of $\iso{4}{He}$ and $\iso{238}{U}$, and the ratio of their volumes.
 
-\emph{Solution.} $R_{\text{He}}=1.2\,(4)^{1/3}=\SI{1.90}{\fm}$ and
+$R_{\text{He}}=1.2\,(4)^{1/3}=\SI{1.90}{\fm}$ and
 $R_{\text{U}}=1.2\,(238)^{1/3}=\SI{7.44}{\fm}$. The volume ratio is
 $(7.44/1.90)^3=238/4=59.5$, the ratio of the mass numbers, as constant density requires. Uranium
 contains 59.5 times as many nucleons but is only 3.9 times wider (Figure~\ref{fig:nuc-sizes}).
@@ -317,7 +328,8 @@ sweeping radio beams are observed as pulsars.
 
 \section{Mass, Energy and the Atomic Mass Unit}\label{sec:nuc-massenergy}
 
-The size of a nucleus came from mechanics. Its binding needs one idea that is new to this book. Einstein's
+The size of a nucleus came from mechanics. Its binding needs an idea that earlier chapters touched only in passing
+(the cyclotron's limit in \chref{ch:magforce}, the electron's rest energy in \chref{ch:dualnature}). Einstein's
 mass--energy relation states that mass is a form of energy: a body at rest whose internal energy
 changes by $\Delta E$ changes its mass by
 \[
@@ -376,7 +388,7 @@ binding energy divided by $c^2$; it is the mass--energy version of the negative 
 orbit in \chref{ch:kepler}. A hydrogen atom is lighter than a free proton plus a free electron by
 $\SI{13.6}{\electronvolt}/c^2$, about 1.4 parts in $10^{8}$ of its mass, far too little to weigh. Nuclear
 binding is about a million times stronger per particle, so for nuclei the mass difference approaches one
-percent and is measured routinely.
+per cent and is measured routinely.
 
 \begin{exbox}{Atomic and nuclear energy scales}\label{ex:nuc-scales}
 Ionising a hydrogen atom from its ground state takes \SI{13.6}{\electronvolt} (\chref{ch:atoms}). Splitting
@@ -384,7 +396,7 @@ a deuteron $\iso{2}{H}$ into a proton and a neutron takes \SI{2.22}{\MeV}, its b
 Problem~\ref{pp:nuc-deut} computes it from masses). Find the longest wavelength of a photon that can do
 each, and say what kind of radiation it is.
 
-\emph{Solution.} A photon of energy $E=hf$ has wavelength $c/f=hc/E$ (\chref{ch:dualnature}), with
+A photon of energy $E=hf$ has wavelength $c/f=hc/E$ (\chref{ch:dualnature}), with
 $hc=\SI{1240}{\electronvolt.nm}$. (The letter $\lambda$ is not used for it here, because from this chapter
 to \chref{ch:nucapps} it is reserved for the decay constant.) A longer wavelength means a smaller energy,
 so the longest useful wavelength is the one whose energy just equals the binding energy:
@@ -398,6 +410,18 @@ nuclear binding is measured in MeV, atomic binding in eV, and this factor is why
 the light, heat and chemistry that rearrange its electrons. (The deuteron's recoil takes a little of the
 photon's energy, so the true threshold is slightly higher, by about \SI{1.3}{\keV}.)
 \end{exbox}
+
+Figure~\ref{fig:nuc-energyscale} places these two energies, and others met in this volume, on one scale.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{nuc_energyscale}
+\figcaption{fig:nuc-energyscale}{Atomic and nuclear energies on one logarithmic scale. Everything that involves the electrons of
+an atom, from the thermal energy $k_BT$ to an X-ray photon, lies below about \SI{e4}{eV}; nuclear energies
+(binding energies, $\alpha$ particles, fission) are millions of electron-volts. Notice the gap of about five
+powers of ten between ionising hydrogen and splitting a deuteron: this is why heat, light and chemistry leave
+nuclei untouched.}
+\end{figure}
 
 \begin{defbox}{Mass defect and binding energy}
 For a nuclide $\nuc{A}{Z}{X}$ whose neutral atom has mass $M$, the \emph{mass defect} $\Delta m$ and the
@@ -416,13 +440,13 @@ Mass tables list \emph{atomic} masses, nucleus plus $Z$ electrons. Equation~\eqr
 hydrogen \emph{atom} mass $M(\iso{1}{H})$, not the bare proton mass, so $Z$ electron masses appear on both
 sides and cancel automatically (the electrons' own binding energies, a few \si{\electronvolt} to
 \si{\keV}, are negligible). Mixing a bare proton mass with an atomic mass leaves $Z$ electrons unaccounted
-for. For uranium that is $92\times\SI{0.511}{\MeV}=\SI{47}{\MeV}$, a \num{2.6} percent error in $\Eb$.
+for. For uranium that is $92\times\SI{0.511}{\MeV}=\SI{47}{\MeV}$, a $\num{2.6}\%$ error in $\Eb$.
 \end{trapbox}
 
 \begin{exbox}{Binding energy of oxygen-16}\label{ex:nuc-o16}
 Given $M(\iso{16}{O})=\SI{15.994915}{\amu}$, find $\Eb$ and $\Eb/A$.
 
-\emph{Solution.} $Z=8$ and $A-Z=8$, so
+$Z=8$ and $A-Z=8$, so
 \[
 \Delta m=8(1.007\,825)+8(1.008\,665)-15.994\,915=\SI{0.137005}{\amu}.
 \]
@@ -441,7 +465,7 @@ later nuclear chapter reads its energetics from it.
 \centering
 \tikzfig{nuc_bea}
 \figcaption{fig:nuc-bea}{Binding energy per nucleon. The dots are computed with
-Eq.~\eqref{eq:nuc-be} from measured atomic masses (2020 Atomic Mass Evaluation) for 35 nuclides; the
+Equation~\eqref{eq:nuc-be} from measured atomic masses (2020 Atomic Mass Evaluation) for 35 nuclides; the
 ringed ones are discussed in the text. The dashed curve is the liquid-drop formula of
 Remark~\ref{rem:nuc-semf}. Notice the steep rise, the isolated high point of helium-4, the broad
 maximum of about \SI{8.8}{\MeV} near iron-56 and nickel-62, and the slow decline beyond. Nuclei on either
@@ -453,7 +477,7 @@ Its features, and their explanations, are these.
 \item \textbf{A rough plateau near \SI{8}{\MeV} for $A\gtrsim20$.} If every nucleon attracted every other,
 the total binding would grow as the number of pairs, which is about $A^2/2$, and $\Eb/A$ would grow in
 proportion to $A$. It does not. The nuclear force has a short range, about \SIrange{2}{3}{\fm}, so each
-nucleon binds only to its immediate neighbours. This \emph{saturation} makes $\Eb$ proportional to $A$,
+nucleon binds only to its immediate neighbours. This \emph{saturation} (Figure~\ref{fig:nuc-saturation}(a)) makes $\Eb$ proportional to $A$,
 just as the latent heat of a liquid is proportional to its mass.
 \item \textbf{A steep rise for light nuclei.} A small nucleus is mostly surface, and a surface nucleon
 has fewer neighbours to bind to. The surface area grows as $R^2\propto A^{2/3}$, so the fraction of
@@ -465,9 +489,19 @@ emit it as a ready-made unit: the $\alpha$ particle of \chref{ch:decay}.
 \item \textbf{A maximum near $A\approx56$ to $62$}: $\Eb/A=\SI{8.79}{\MeV}$ for both $\iso{56}{Fe}$ and
 $\iso{62}{Ni}$ (nickel-62 is higher by a few \si{\keV}).
 \item \textbf{A slow decline for heavy nuclei}, to \SI{7.57}{\MeV} for $\iso{238}{U}$. Every proton repels
-every other proton, not just its neighbours, so the electric energy grows as the number of proton pairs
+every other proton, not just its neighbours (Figure~\ref{fig:nuc-saturation}(b)), so the electric energy grows as the number of proton pairs
 divided by the size, $Z^2/R\propto Z^2/A^{1/3}$, faster than the saturated nuclear attraction.
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{nuc_saturation}
+\figcaption{fig:nuc-saturation}{Saturation, in a two-dimensional slice of a nucleus (schematic). (a) The short-range nuclear
+attraction links a nucleon only to the nucleons touching it: six in this slice for one inside (twelve in three
+dimensions), only three for one at the surface. So the binding grows in proportion to $A$, less a deficit for
+the surface. (b) The electric repulsion has no such limit: one proton repels every other proton in the
+nucleus, so the electric energy grows roughly as $Z^2$.}
+\end{figure}
 
 The curve converts at once into a rule for the energy of any nuclear process.
 \begin{keybox}{Energy from rearranging nucleons}
@@ -481,7 +515,7 @@ or as gamma rays. Splitting a heavy nucleus (\emph{fission}) and joining two lig
 (\emph{fusion}) both move nucleons \emph{up} the curve towards the peak, so both release energy. Iron and
 nickel are nuclear ``ash'': neither process can extract energy from them.
 \end{keybox}
-Equation~\eqref{eq:nuc-qb} follows from Eq.~\eqref{eq:nuc-be}: the $Z\,M(\iso{1}{H})$ and $(A-Z)\,m_n$
+Equation~\eqref{eq:nuc-qb} follows from Equation~\eqref{eq:nuc-be}: the $Z\,M(\iso{1}{H})$ and $(A-Z)\,m_n$
 terms are the same on both sides because protons and neutrons are conserved, so the difference of
 binding energies equals the difference of atomic masses times $c^2$, which is the energy released.
 \chref{ch:decay} uses the mass form for decays, and \chref{ch:reactions} uses both forms for fission and
@@ -492,7 +526,7 @@ fusion. (In $\beta$ decay a neutron turns into a proton, so the numbers of proto
 A nucleus with $A=240$ and $\Eb/A=\SI{7.6}{\MeV}$ splits into two equal fragments with
 $\Eb/A=\SI{8.5}{\MeV}$. Estimate the energy released.
 
-\emph{Solution.} By Eq.~\eqref{eq:nuc-qb},
+By Equation~\eqref{eq:nuc-qb},
 $Q=2(120)(8.5)-240(7.6)=2040-1824=\SI{216}{\MeV}$. A gain of only \SI{0.9}{\MeV} per nucleon, over 240
 nucleons, gives about \SI{200}{\MeV} per fission. A typical chemical reaction releases a few
 electron-volts per molecule, some fifty million times less.
@@ -520,7 +554,7 @@ are both even and subtracts it when both are odd.
 
 The dashed curve in Figure~\ref{fig:nuc-bea} is this formula, without the pairing term, with $Z$ at each
 $A$ set to the most stable value. Apart from the lightest nuclei, where shell effects dominate, it
-tracks the measured values to within two or three percent; it misses the helium-4 spike entirely,
+tracks the measured values to within two or three per cent; it misses the helium-4 spike entirely,
 because a five-parameter liquid drop knows nothing of shells. Figure~\ref{fig:nuc-semfterms} shows how
 each term carves the curve. Setting $\partial\Eb/\partial Z=0$ at fixed $A$ predicts the most stable $Z$
 for each $A$, the ``valley of stability'' of \chref{ch:decay}.
@@ -593,8 +627,8 @@ where $M(A,Z)$ is the atomic mass. The \emph{proton separation energy} is
 $S_p=\big[M(A-1,Z-1)+M(\iso{1}{H})-M(A,Z)\big]c^2$; using the hydrogen-atom mass keeps the electrons
 balanced, since the daughter atom has one electron fewer.
 \end{defbox}
-The second form of Eq.~\eqref{eq:nuc-sn} follows by writing both atomic masses with
-Eq.~\eqref{eq:nuc-be}: everything cancels except the two binding energies. A separation energy is to a
+The second form of Equation~\eqref{eq:nuc-sn} follows by writing both atomic masses with
+Equation~\eqref{eq:nuc-be}: everything cancels except the two binding energies. A separation energy is to a
 nucleus what an ionisation energy is to an atom (\chref{ch:atoms}): the cost of removing the most loosely
 held particle. Separation energies are large for nuclei with filled shells, just as ionisation energies are
 large for the noble gases, and they drop sharply for the first nucleon outside a filled shell, just as
@@ -604,9 +638,9 @@ the ionisation energy drops from neon to sodium.
 Given $M(\iso{15}{O})=\SI{15.003066}{\amu}$ and $M(\iso{16}{O})=\SI{15.994915}{\amu}$, find $S_n$ for
 $\iso{16}{O}$ and compare it with $\Eb/A$.
 
-\emph{Solution.} $S_n=[15.003\,066+1.008\,665-15.994\,915](931.494)=\SI{15.66}{\MeV}$, about twice the
+$S_n=[15.003\,066+1.008\,665-15.994\,915](931.494)=\SI{15.66}{\MeV}$, about twice the
 average $\Eb/A=\SI{7.98}{\MeV}$ of Example~\ref{ex:nuc-o16}. Removing a neutron from a filled shell is
-expensive. Check with the second form of Eq.~\eqref{eq:nuc-sn}:
+expensive. Check with the second form of Equation~\eqref{eq:nuc-sn}:
 $\Eb(\iso{16}{O})-\Eb(\iso{15}{O})=127.62-111.96=\SI{15.66}{\MeV}$, the same answer.
 \end{exbox}
 
@@ -620,7 +654,7 @@ tightly than one that starts a pair, which is the pairing term of the liquid-dro
 \centering
 \tikzfig{nuc_sepenergy}
 \figcaption{fig:nuc-sepenergy}{Neutron separation energy $S_n$ of the oxygen isotopes $\iso{15}{O}$ to
-$\iso{20}{O}$, computed with Eq.~\eqref{eq:nuc-sn} from measured atomic masses, against the neutron
+$\iso{20}{O}$, computed with Equation~\eqref{eq:nuc-sn} from measured atomic masses, against the neutron
 number $A-Z$; the grey squares are the average $\Eb/A$. Notice the cliff after $A-Z=8$, where a shell is
 full, and the zigzag beyond it: even neutron numbers (completed pairs) are bound more tightly than odd
 ones. The average hides both.}
@@ -646,8 +680,8 @@ nuclear energy flows.
 \item Notation $\nuc{A}{Z}{X}$: $Z$ protons, $A$ nucleons, $A-Z$ neutrons. Isotopes share $Z$, isobars
 share $A$, isotones share $A-Z$.
 \item Closest approach of an $\alpha$ particle: head-on, $d=2Ze^2/(4\pi\varepsilon_0K)$ with
-$e^2/4\pi\varepsilon_0=\SI{1.44}{\MeV.\fm}$; at impact parameter $b$, energy and angular momentum
-conservation give $r_{\min}=\tfrac{d}{2}\big(1+\sqrt{1+4b^2/d^2}\big)$.
+$e^2/(4\pi\varepsilon_0)=\SI{1.44}{\MeV.\fm}$; at impact parameter $b$, the conservation of energy
+and of angular momentum gives $r_{\min}=\tfrac{d}{2}\big(1+\sqrt{1+4b^2/d^2}\big)$.
 \item $R=R_0A^{1/3}$ with $R_0\approx\SI{1.2}{\fm}$, so nuclear density is the same for all nuclei,
 about \SI{2.3e17}{kg.m^{-3}}.
 \item Mass is energy: $(\SI{1}{\amu})c^2=\SI{931.494}{\MeV}$.
@@ -682,7 +716,7 @@ equal size.}}
 \archq{Distance of closest approach}
 {An $\alpha$ particle or proton of given energy approaches a nucleus; ``how close does it get'', with or
 without an impact parameter.}
-{Head-on: $K=q_1q_2/(4\pi\varepsilon_0 d)$, with $e^2/4\pi\varepsilon_0=\SI{1.44}{\MeV.\fm}$. Off-centre:
+{Head-on: $K=q_1q_2/(4\pi\varepsilon_0 d)$, with $e^2/(4\pi\varepsilon_0)=\SI{1.44}{\MeV.\fm}$. Off-centre:
 conserve energy \emph{and} angular momentum about the nucleus, $v_0b=v\,r_{\min}$, and solve
 $r_{\min}^2-d\,r_{\min}-b^2=0$.}
 {Forgetting that the $\alpha$ particle carries charge $2e$; or, off-centre, assuming the speed is zero
@@ -746,7 +780,7 @@ difference.}}
 
 \archq{Separation energies}
 {The energy to remove \emph{one} neutron or proton, rather than to take the whole nucleus apart.}
-{Write the removal as a reaction and find its mass deficit, Eq.~\eqref{eq:nuc-sn}. For a neutron add
+{Write the removal as a reaction and find its mass deficit, Equation~\eqref{eq:nuc-sn}. For a neutron add
 $m_n$; for a proton add $M(\iso{1}{H})$ and use the atomic mass of the daughter, so the electrons balance.
 Compare with $\Eb/A$ to judge whether the nucleus is especially tightly bound.}
 {Answering with $\Eb/A$, the average, instead of the cost of the one nucleon removed.}
@@ -762,7 +796,7 @@ energy to take the whole nucleus apart.}}
 
 \section{Practice Problems}\label{sec:nuc-practice}
 
-Use $R_0=\SI{1.2}{\fm}$, $e^2/4\pi\varepsilon_0=\SI{1.44}{\MeV.\fm}$, $(\SI{1}{\amu})c^2=\SI{931.494}{\MeV}$,
+Use $R_0=\SI{1.2}{\fm}$, $e^2/(4\pi\varepsilon_0)=\SI{1.44}{\MeV.\fm}$, $(\SI{1}{\amu})c^2=\SI{931.494}{\MeV}$,
 $M(\iso{1}{H})=\SI{1.007825}{\amu}$ and $m_n=\SI{1.008665}{\amu}$ throughout. Answers, with brief working,
 follow the list.
 
@@ -914,7 +948,7 @@ dU=\frac{1}{4\pi\varepsilon_0}\frac{Qr^3}{R^3}\frac{3Qr^2}{R^3}\frac{dr}{r}=\fra
 Dimensions: charge squared over $\varepsilon_0$ times a length is an energy. (b) $Q^2=Z^2e^2$ counts every
 pair of charge elements, including each proton with itself. A proton does not repel itself, and the number
 of genuine pairs is $Z(Z-1)/2$ rather than $Z^2/2$, so $Z^2$ becomes $Z(Z-1)$. (c) With
-Eq.~\eqref{eq:nuc-be}, $\Eb(\iso{15}{N})=\SI{115.49}{\MeV}$ and $\Eb(\iso{15}{O})=\SI{111.96}{\MeV}$; oxygen-15,
+Equation~\eqref{eq:nuc-be}, $\Eb(\iso{15}{N})=\SI{115.49}{\MeV}$ and $\Eb(\iso{15}{O})=\SI{111.96}{\MeV}$; oxygen-15,
 with the extra proton, is less bound by \SI{3.54}{\MeV}. The electric energies differ by
 \[
 \frac35\,\frac{e^2}{4\pi\varepsilon_0R}\big[8(7)-7(6)\big]=\frac{0.6\times1.44\times14}{R}\,\si{\MeV.\fm}

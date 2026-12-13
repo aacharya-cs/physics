@@ -1,0 +1,33 @@
+% rel_strategies: the two river-crossing goals compared (Ch 5, fig:strategies)
+% v_boat = 5, v_current = 3 (current to the right), width d = 2.8 cm on the page.
+% Minimum time: heading straight across; ground velocity (3, 5), so the boat lands
+%   3/5 d = 1.68 cm downstream, in the least time d / v_boat.
+% Zero drift: heading upstream at sin(theta) = 3/5 (theta = 36.9 deg); ground velocity
+%   (0, 4) straight across, so the crossing takes d/4, 5/4 of the minimum time.
+% Heading arrows (accent) 0.2 cm per unit; ground paths forest.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\W{2.8}
+  \fill[cEarth!45] (0,0) rectangle (8.6,\W);
+  \path[ground,draw=none] (0,-0.16) rectangle (8.6,0);
+  \path[ground,draw=none] (0,\W) rectangle (8.6,\W+0.16);
+  \draw[outline] (0,0) -- (8.6,0) (0,\W) -- (8.6,\W);
+  \foreach \y in {1.15,2.25} \draw[vector,cTeal!70] (0.3,\y) -- ++(0.9,0);
+  \node[cTeal,font=\footnotesize] at (0.75,1.7) {current};
+  % ---- minimum time, start at x = 2.4
+  \coordinate (A) at (2.4,0);
+  \draw[velocity] (A) -- ++({1.68},{\W}) coordinate (A2);
+  \draw[guide] (A) -- ++(0,\W);
+  \draw[vector,cAcc] (A) -- ++(0,1.0);
+  \node[cAcc,anchor=east,font=\footnotesize,inner sep=2pt] at ($(A)+(0,0.75)$) {heading};
+  \node[point mass] at (A2) {};
+  \draw[dim] ($(A)+(0,\W+0.38)$) -- ($(A2)+(0,0.38)$) node[midway,anchor=south,cSteel,font=\footnotesize] {drift};
+  \node[anchor=north,font=\footnotesize,align=center] at ($(A)+(0.85,-0.2)$) {least time,\\[-2pt] drifts downstream};
+  % ---- zero drift, start at x = 6.6
+  \coordinate (B) at (6.6,0);
+  \draw[velocity] (B) -- ++(0,\W) coordinate (B2);
+  \draw[vector,cAcc] (B) -- ++({90+36.87}:1.0);
+  \draw[angle arc] ($(B)+(0,0.62)$) arc[start angle=90,end angle=126.87,radius=0.62];
+  \node at ($(B)+(108:0.86)$) {$\theta$};
+  \node[point mass] at (B2) {};
+  \node[anchor=north,font=\footnotesize,align=center] at ($(B)+(0,-0.2)$) {lands opposite,\\[-2pt] takes longer};
+\end{tikzpicture}

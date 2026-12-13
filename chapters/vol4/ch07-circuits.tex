@@ -32,10 +32,21 @@ circuit is constant, so as much charge flows into it per second as flows out. In
 same at every point of a single unbranched wire, and the currents flowing into a junction add up to the currents
 flowing out.
 \item \textbf{The potential is single-valued.} Every point of the circuit has one definite potential. So the
-potential difference between two points is the same whichever path between them we follow, and the changes of
+potential difference between two points is the same whichever path between them is followed, and the changes of
 potential round any closed loop add up to zero. This is energy conservation for a unit charge carried round the
 loop: what the sources give it, the resistors take (\chref{ch:current}).
 \end{itemize}
+Figure~\ref{fig:circ-potential-loop} pictures the second principle as a walk round the circuit, the potential playing the
+part of height: the cell lifts the charge, the resistors let it down, and the walk ends at the height where it began.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_potential_loop}
+\figcaption{fig:circ-potential-loop}{The potential round one loop, taking the $-$ terminal A as zero ($\emf=\SI{12}{V}$,
+$r=\SI{1}{\ohm}$, $R_1=\SI{3}{\ohm}$, $R_2=\SI{2}{\ohm}$, so $I=\SI{2}{A}$). The emf raises it by \SI{12}{V}; the internal
+resistance and the two resistors lower it by \SI{2}{V}, \SI{6}{V} and \SI{4}{V}, steadily along each one; the wires leave it
+unchanged. The rises and falls add to zero, so the walk returns to the potential of A.}
+\end{figure}
 
 \subsection{Series and parallel}
 Two elements are in \emph{series} when the whole of the current through one must pass through the other, with no
@@ -159,7 +170,7 @@ give \SI{2}{\ohm}. At each stage only a group that is purely series or purely pa
 \end{figure}
 
 \subsection{Symmetry and equipotential points}
-Some networks contain no purely series or purely parallel group at all. Often a symmetry rescues us. If the
+Some networks contain no purely series or purely parallel group at all. Often a symmetry comes to the rescue. If the
 network looks the same after a reflection or rotation that keeps the entry and exit points (or swaps them), then
 points that are swapped by that symmetry must be at the same potential. A resistor joining two such points
 carries no current and can be removed; two such points can equally be joined by a wire, since no current would
@@ -242,7 +253,7 @@ corner G splits equally, by symmetry: $I/3$ in each edge at A and at G, and $I/6
 \section{Kirchhoff's Rules}\label{sec:kirchhoff}
 
 Series, parallel and symmetry do not always suffice. A circuit with sources in two different branches, or an
-unbalanced bridge, has no series or parallel group to reduce. For these we use the two principles directly, in the form
+unbalanced bridge, has no series or parallel group to reduce. For these the two principles are used directly, in the form
 Gustav Kirchhoff gave them in 1845, while still a student.
 
 \begin{keybox}{Kirchhoff's rules}
@@ -256,7 +267,7 @@ Both hold for steady currents. The loop rule also holds for slowly varying curre
 links the loop; when it does, the induced emf must be included as an extra term (\chref{ch:induction}).
 \end{keybox}
 
-Figure~\ref{fig:circ-rules}(a) illustrates the junction rule. For the loop rule we need to know the sign of each change
+Figure~\ref{fig:circ-rules}(a) illustrates the junction rule. The loop rule needs the sign of each change
 of potential, and the signs are the whole difficulty; Figure~\ref{fig:circ-rules}(b) collects them.
 
 \begin{figure}[htbp]
@@ -294,7 +305,7 @@ through $R_3$, as drawn. At P: $I_1+I_2=I_3$.
 $-2I_1$; down through $R_3$ with $I_3$, $-6I_3$. So $12-2I_1-6I_3=0$.
 
 \stepn{3} \textbf{Loop 2} (right, clockwise from Q): up through $R_3$ against $I_3$, $+6I_3$; through $R_2$ against
-$I_2$ (which flows up and then left, while we go right and then down), $+3I_2$; down through $\emf_2$ from $+$ to $-$,
+$I_2$ (which flows up and then left, while the loop is traversed right and then down), $+3I_2$; down through $\emf_2$ from $+$ to $-$,
 $-6$. So $6I_3+3I_2-6=0$.
 
 \stepn{4} \textbf{Solve.} From loop 1, $I_1=6-3I_3$; from loop 2, $I_2=2-2I_3$. The junction rule gives
@@ -443,8 +454,8 @@ zero: the bridge would be balanced, as $R_1/R_2=R_3/R_4$ requires. \ans{\SI{32}{
 \subsection{The metre bridge}
 In the laboratory form, the \emph{metre bridge} (Figure~\ref{fig:circ-metrebridge}), two arms of the bridge are the two
 parts of a uniform wire one metre long. A sliding contact, the jockey J, divides the wire into lengths $\ell$ and
-$100-\ell$ (in centimetres), whose resistances are in the ratio $\ell:(100-\ell)$ because $R=\rho\ell/A$ with the same
-$\rho$ and $A$. The known resistance $R$ and the unknown $S$ fill the gaps in a thick copper strip, whose own resistance is
+$100-\ell$ (in centimetres), whose resistances are in the ratio $\ell:(100-\ell)$, because a uniform wire's resistance,
+$\rho\times\text{length}/A$, is proportional to its length when $\rho$ and $A$ are the same. The known resistance $R$ and the unknown $S$ fill the gaps in a thick copper strip, whose own resistance is
 negligible; they take the places of $R_1$ and $R_2$, and the wire's two parts those of $R_3$ and $R_4$.
 
 \begin{figure}[htbp]
@@ -496,8 +507,8 @@ sample whose shape is known. This experiment, in the practical syllabus as ``the
 wire using a metre bridge'', finds it from the resistance, length and diameter of a wire.
 
 \emph{Aim and principle.} The resistance $S$ of the wire is measured with the metre bridge, by the keybox above. A wire
-of length $\ell_{\mathrm w}$ and diameter $d$ has cross-section $A=\pi d^2/4$, so $R=\rho\ell/A$ of
-Section~\ref{sec:ohm}, applied to it, gives
+of length $\ell_{\mathrm w}$ and diameter $d$ has cross-section $A=\pi d^2/4$, so its resistance $S=\rho\ell_{\mathrm w}/A$
+(Section~\ref{sec:ohm}) gives
 \[
 \rho=\frac{\pi d^2S}{4\ell_{\mathrm w}}.
 \]
@@ -681,7 +692,7 @@ loose plugs, and heating of $X$ by the current, kept small by tapping the keys b
 \section{The Potentiometer}\label{sec:potentiometer}
 
 A voltmeter connected across a cell draws a little current, so it reads the terminal voltage $\emf-Ir$, not the emf
-(\chref{ch:current}). To measure the emf itself we need a method that draws \emph{no} current from the cell at the moment
+(\chref{ch:current}). Measuring the emf itself needs a method that draws \emph{no} current from the cell at the moment
 of measurement. The potentiometer does this by balancing the cell against an adjustable, accurately known potential
 difference (Figure~\ref{fig:circ-potentiometer}).
 
@@ -715,11 +726,21 @@ J is at the same potential either way, so
 At that moment the test cell delivers no current, so it is the emf itself, not the terminal voltage, that is measured.
 \end{derivbox}
 
-Two conditions are needed for a balance point to exist: the potential difference across the whole wire must exceed the
+Figure~\ref{fig:circ-pot-gradient} shows the balance as the crossing of two lines, and makes the conditions for it plain.
+Two are needed: the potential difference across the whole wire must exceed the
 emf being measured (so the driver's emf must be larger), and the positive terminals of the two cells must be connected to
 the same end of the wire. Otherwise the galvanometer deflects the same way at every point. The longer the wire, or the
 smaller the current through it, the smaller $k$, and the more precisely a given emf can be located: a potentiometer
 becomes more sensitive as $k$ is reduced, as long as a balance point still exists.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{circ_pot_gradient}
+\figcaption{fig:circ-pot-gradient}{The fall of potential along the wire, $k\ell$, is a straight line; the test cell fixes a
+horizontal level $\emf$. Balance is where they cross, at $\ell=\emf/k$. A smaller gradient $k'$ (dashed) puts the same emf at
+a longer length $\ell'$, so a given error in reading the length matters less. An emf above $kL$, the fall across the whole
+wire, never meets the line: there is no balance point.}
+\end{figure}
 
 \begin{keybox}{Uses of the potentiometer}
 \textbf{Comparing emfs.} Balancing two cells in turn, with the driver current unchanged, gives
@@ -772,7 +793,7 @@ during the experiment, $k$ changes and the comparison is spoiled.
 \section{Ammeters and Voltmeters in a Circuit}\label{sec:meters}
 
 How the moving-coil galvanometer works, and how it is converted into an ammeter or a voltmeter, belongs to
-\chref{ch:magforce}. Here we need only how a meter behaves once it is in a circuit. An \emph{ammeter} measures the current
+\chref{ch:magforce}. Here the only concern is how a meter behaves once it is in a circuit. An \emph{ammeter} measures the current
 through itself, so it is placed \emph{in series} with the element whose current is wanted. A \emph{voltmeter} measures the
 potential difference between its terminals, so it is placed \emph{in parallel} with the element. An \emph{ideal} ammeter
 has zero resistance, so inserting it changes nothing; an ideal voltmeter has infinite resistance, so it draws no current.
@@ -780,25 +801,25 @@ A real ammeter has a small resistance $R_A$, and a real voltmeter a large but fi
 circuit they measure. This disturbance is called \emph{loading}.
 
 \begin{exbox}{A voltmeter that changes what it measures}\label{ex:circ-loading}
-Two \SI{10}{\kilo\ohm} resistors in series are connected across a \SI{12}{V} supply of negligible internal resistance. A
-voltmeter of resistance \SI{10}{\kilo\ohm} is connected across the lower one (Figure~\ref{fig:circ-divider}). What does it
+Two \SI{10}{k\ohm} resistors in series are connected across a \SI{12}{V} supply of negligible internal resistance. A
+voltmeter of resistance \SI{10}{k\ohm} is connected across the lower one (Figure~\ref{fig:circ-divider}). What does it
 read, and what was the voltage before it was connected?
 
 \stepn{1} \textbf{Before.} Equal resistors share the \SI{12}{V} equally: \SI{6.0}{V} each.
 
-\stepn{2} \textbf{With the voltmeter.} The meter and the lower resistor are in parallel: $10\times10/20=\SI{5}{\kilo\ohm}$.
-The divider is now \SI{10}{\kilo\ohm} above \SI{5}{\kilo\ohm}, so the reading is $12\times5/15=\SI{4.0}{V}$.
+\stepn{2} \textbf{With the voltmeter.} The meter and the lower resistor are in parallel: $10\times10/20=\SI{5}{k\ohm}$.
+The divider is now \SI{10}{k\ohm} above \SI{5}{k\ohm}, so the reading is $12\times5/15=\SI{4.0}{V}$.
 
 \stepn{3} \textbf{Lesson.} The meter reads a third less than the voltage it was meant to measure, because its resistance is
 no larger than the resistance it is across. A voltmeter is accurate only when $R_V$ is much larger than the resistance across
-which it is connected; a good digital meter has $R_V\approx\SI{10}{\mega\ohm}$. \ans{\SI{4.0}{V}, not \SI{6.0}{V}}
+which it is connected; a good digital meter has $R_V\approx\SI{10}{M\ohm}$. \ans{\SI{4.0}{V}, not \SI{6.0}{V}}
 \end{exbox}
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{circ_divider}
-\figcaption{fig:circ-divider}{A voltmeter loads a divider. Without it each \SI{10}{\kilo\ohm} resistor has \SI{6}{V} across
-it. A voltmeter of resistance \SI{10}{\kilo\ohm} across the lower one halves that branch's resistance, and it reads
+\figcaption{fig:circ-divider}{A voltmeter loads a divider. Without it each \SI{10}{k\ohm} resistor has \SI{6}{V} across
+it. A voltmeter of resistance \SI{10}{k\ohm} across the lower one halves that branch's resistance, and it reads
 \SI{4}{V}.}
 \end{figure}
 
@@ -821,7 +842,7 @@ $R\ll R_V$.
 the drop across both, so $V/I=R+R_A$, too large. The error is small when $R\gg R_A$.
 \end{itemize}
 For example, with $R_A=\SI{1}{\ohm}$ and $R_V=\SI{1000}{\ohm}$, a \SI{100}{\ohm} resistor measures \SI{90.9}{\ohm} in (a) (a
-\SI{9}{\percent} error) and \SI{101}{\ohm} in (b) (\SI{1}{\percent}). In general (a) is better for small resistances and (b)
+\num{9}\% error) and \SI{101}{\ohm} in (b) (\num{1}\%). In general (a) is better for small resistances and (b)
 for large ones; the two errors are equal near $R=\sqrt{R_AR_V}$, here about \SI{32}{\ohm}.
 
 \begin{trapbox}{an ammeter across a component is a short circuit}
@@ -1001,15 +1022,15 @@ and current (as fractions of $Q_0$ and of the initial current $i_0=Q_0/RC$) both
 \end{figure}
 
 \begin{exbox}{A timing circuit}\label{ex:circ-rc-timing}
-A \SI{100}{\micro\farad} capacitor is charged through a \SI{10}{\kilo\ohm} resistor from a \SI{12}{V} supply. Find the time
-constant, the initial current, the final charge, and the time for the capacitor voltage to reach \SI{90}{\percent} of
+A \SI{100}{\micro\farad} capacitor is charged through a \SI{10}{k\ohm} resistor from a \SI{12}{V} supply. Find the time
+constant, the initial current, the final charge, and the time for the capacitor voltage to reach \num{90}\% of
 \SI{12}{V}.
 
 \stepn{1} \textbf{Time constant.} $\tau=RC=(1.0\times10^4)(1.0\times10^{-4})=\SI{1.0}{s}$.
 
 \stepn{2} \textbf{Start and finish.} $i_0=\emf/R=12/10^4=\SI{1.2}{mA}$; $Q=C\emf=\SI{1.2e-3}{C}$.
 
-\stepn{3} \textbf{90 percent.} $v_C=q/C=\emf(1-e^{-t/\tau})=0.90\,\emf$ requires $e^{-t/\tau}=0.10$, so
+\stepn{3} \textbf{$90\%$.} $v_C=q/C=\emf(1-e^{-t/\tau})=0.90\,\emf$ requires $e^{-t/\tau}=0.10$, so
 $t=\tau\ln10=\SI{2.3}{s}$. A circuit that switches something when $v_C$ crosses a set level is a timer, and the delay is
 adjusted by changing $R$. \ans{\SI{1.0}{s}; \SI{1.2}{mA}; \SI{1.2}{mC}; \SI{2.3}{s}}
 \end{exbox}
@@ -1047,7 +1068,7 @@ when the current is largest.}
 \begin{remarkbox}{The half-lost paradox}
 This confirms the caution of \chref{ch:capacitance} that the battery does twice the work the capacitor stores, now with the
 heat in $R$ computed directly (Figure~\ref{fig:circ-rc-energy}). What about $R\to0$? The time constant then shrinks to
-zero and the current becomes enormous, and our circuit model breaks down: the wires' inductance (\chref{ch:induction}) can no
+zero and the current becomes enormous, and the circuit model breaks down: the wires' inductance (\chref{ch:induction}) can no
 longer be ignored, and the energy that would have been ``lost'' is radiated as electromagnetic waves and dissipated in sparks.
 Half is still lost. The only way to charge a capacitor more efficiently is to raise the source voltage gradually, keeping the
 voltage across $R$ small at every instant (Challenge~\ref{chal:cap-steps} of \chref{ch:capacitance}).
@@ -1256,9 +1277,9 @@ $R(1-\ell_2/\ell_1)$, with the lengths swapped; (C) is $R\ell_1/\ell_2$, the tot
 {``A voltmeter of given resistance is connected across part of a circuit; what does it read?''}
 {Put the voltmeter's resistance in parallel with the part it spans, recompute the circuit, then read the voltage.}
 {Assuming the meter is ideal, or computing the voltage across the wrong part.}
-{Two \SI{10}{\kilo\ohm} resistors in series are across \SI{12}{V}. A voltmeter of resistance \SI{20}{\kilo\ohm} connected across one of
+{Two \SI{10}{k\ohm} resistors in series are across \SI{12}{V}. A voltmeter of resistance \SI{20}{k\ohm} connected across one of
 them reads:}
-{\SI{6.0}{V}}{\SI{3.0}{V}}{\SI{4.8}{V}}{\SI{7.2}{V}\archans{C}{The meter and resistor in parallel make \SI{6.67}{\kilo\ohm}, so the reading
+{\SI{6.0}{V}}{\SI{3.0}{V}}{\SI{4.8}{V}}{\SI{7.2}{V}\archans{C}{The meter and resistor in parallel make \SI{6.67}{k\ohm}, so the reading
 is $12\times6.67/16.67=\SI{4.8}{V}$. (A) ignores the meter's resistance; (B) halves the ideal reading as if the meter took half; (D) is the
 voltage across the \emph{other} resistor.}}
 
@@ -1278,7 +1299,7 @@ resistance is smaller at the lower temperature: $T_1<T_2$. (A) reads the slope a
 {``How long until the charge (or voltage) reaches, or falls to, a given fraction?''}
 {Charging: $1-e^{-t/\tau}=f$ gives $t=-\tau\ln(1-f)$; discharging to $f$: $t=-\tau\ln f$. Half: $t=0.693\tau$.}
 {Taking $t=f\tau$, or using $\tau$ itself for any fraction.}
-{A \SI{5.0}{\micro\farad} capacitor charges through a \SI{2.0}{\mega\ohm} resistor from a battery. The time for its charge to reach half of
+{A \SI{5.0}{\micro\farad} capacitor charges through a \SI{2.0}{M\ohm} resistor from a battery. The time for its charge to reach half of
 its final value is:}
 {\SI{5.0}{s}}{\SI{10}{s}}{\SI{23}{s}}{\SI{6.9}{s}\archans{D}{$\tau=RC=\SI{10}{s}$, and $1-e^{-t/\tau}=\tfrac12$ gives
 $t=\tau\ln2=\SI{6.9}{s}$. (A) takes half of $\tau$, treating the growth as linear; (B) is one time constant, which gives $63\%$;
@@ -1343,13 +1364,13 @@ The problems run from routine to JEE Advanced. Cells have negligible internal re
 \item\label{pp:circ-pot-range} A potentiometer wire \SI{10}{m} long has resistance \SI{20}{\ohm} and is driven by a \SI{4.0}{V} cell
       through a rheostat. What rheostat resistance makes the gradient \SI{0.10}{mV/cm}, and what is then the largest emf that can be
       measured?
-\item\label{pp:circ-two-ways} An ammeter of resistance \SI{0.50}{\ohm} and a voltmeter of resistance \SI{5.0}{\kilo\ohm} are used to measure
+\item\label{pp:circ-two-ways} An ammeter of resistance \SI{0.50}{\ohm} and a voltmeter of resistance \SI{5.0}{k\ohm} are used to measure
       a \SI{20}{\ohm} resistor. Find the measured value in each arrangement of Figure~\ref{fig:circ-meters}, and say which is better.
 \item\label{pp:circ-lab-ohm} In an Ohm's-law experiment the graph of $V$ against $I$ for a wire is a straight line through the origin
       of slope \SI{10.0}{\ohm}. The voltmeter, of resistance \SI{1.00}{k\ohm}, was connected across the wire alone. Find the wire's
       true resistance. What slope would the graph have had with the voltmeter across both the wire and an ammeter of
       resistance \SI{0.50}{\ohm}?
-\item\label{pp:circ-rc-charge} A \SI{10}{\micro\farad} capacitor is charged through \SI{100}{\kilo\ohm} from a \SI{9.0}{V} battery. Find
+\item\label{pp:circ-rc-charge} A \SI{10}{\micro\farad} capacitor is charged through \SI{100}{k\ohm} from a \SI{9.0}{V} battery. Find
       the charge and the current \SI{2.0}{s} after the switch is closed.
 \item\label{pp:circ-rc-discharge} The voltage of a discharging \SI{2.0}{\micro\farad} capacitor falls from \SI{100}{V} to \SI{25}{V} in
       \SI{4.0}{s}. Find the time constant and the resistance.
@@ -1400,7 +1421,7 @@ The problems run from routine to JEE Advanced. Cells have negligible internal re
       $\sqrt{R_AR_V}=\SI{50}{\ohm}$ exceeds \SI{20}{\ohm}.
 \item $1/R=1/10.0-1/1000$, so $R=\SI{10.1}{\ohm}$; with the voltmeter across both, the slope would be $R+R_A=\SI{10.6}{\ohm}$.
 \item $\tau=\SI{1.0}{s}$; $q=90\times(1-e^{-2})=\SI{78}{\micro\coulomb}$; $i=(9.0/10^5)e^{-2}=\SI{12}{\micro A}$.
-\item $e^{-4.0/\tau}=0.25$, so $\tau=4.0/\ln4=\SI{2.9}{s}$; $R=\tau/C=\SI{1.4}{\mega\ohm}$.
+\item $e^{-4.0/\tau}=0.25$, so $\tau=4.0/\ln4=\SI{2.9}{s}$; $R=\tau/C=\SI{1.4}{M\ohm}$.
 \item $I=\SI{1.0}{A}$; $v_C=\SI{6.0}{V}$; $q=\SI{12}{\micro\coulomb}$; $U=\tfrac12CV^2=\SI{36}{\micro J}$.
 \item $P_{\max}=144/12=\SI{12}{W}$ at \SI{3.0}{\ohm}. At \SI{6.0}{\ohm}: $I=12/9=\SI{1.33}{A}$, $P=\SI{10.7}{W}$, efficiency $67\%$.
 \item $\emf^2R_1/(R_1+r)^2=\emf^2R_2/(R_2+r)^2$ gives $R_1(R_2+r)^2=R_2(R_1+r)^2$, which reduces to $(R_1-R_2)(R_1R_2-r^2)=0$; for
@@ -1419,7 +1440,7 @@ symmetry: $I/4$ flows from A to B. \emph{Step 2.} A current $I$ drawn out at B f
 at B: again $I/4$ flows from A to B. \emph{Step 3.} The circuit equations are linear, so solutions add (superposition). The sum has $I$
 entering at A, $I$ leaving at B and nothing at infinity, which is the situation asked about; and the current in AB is $I/4+I/4=I/2$.
 So $V_{AB}=\tfrac12IR$ and $R_{AB}=R/2$. (Any real grid is finite, but the far edges carry so little current that a square grid only eleven
-nodes on a side, fed at its centre, already gives $R/2$ to within one percent, as a numerical solution confirms.)}
+nodes on a side, fed at its centre, already gives $R/2$ to within one per cent, as a numerical solution confirms.)}
 \end{challengebox}
 
 \begin{challengebox}{Charging with a resistor across the capacitor}

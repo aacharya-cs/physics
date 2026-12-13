@@ -19,7 +19,7 @@ becomes Bernoulli's equation.
 The chapter follows that order: fluids at rest (pressure, Pascal's law, buoyancy), then ideal fluids in
 motion (continuity and Bernoulli), and finally the two properties that the ideal model leaves out,
 viscosity and surface tension. Each model has limits, and they are stated where the model is built: liquids
-are treated as incompressible, $g$ as uniform, and flows as steady until we say otherwise.
+are treated as incompressible, $g$ as uniform, and flows as steady until stated otherwise.
 
 \begin{motivbox}{Why fluid mechanics matters}
 Three ideas do most of the work in this chapter.
@@ -115,8 +115,19 @@ one connected body of liquid. The gauge pressure at depth $h$ is $\rho gh$.
 why a dam is built thick at the bottom, where $\rho gh$ is largest; why the ears hurt at the bottom of a
 pool; and why a water tower needs to be \emph{tall}, not large, to deliver pressure to a town.}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{fluids_paradox}
+\figcaption{fig:fluids-paradox}{The hydrostatic paradox. Three vessels with equal bases are filled to the same
+depth $h$, so the pressure on each base is the same and so is the force on it (equal arrows), although they hold
+very different amounts of liquid. A wall pushes on the liquid along its inward normal: sloping outwards, the walls
+push partly up and carry some of the weight; sloping inwards, they push partly down and add to the force on the
+base.}
+\end{figure}
+
 \begin{trapbox}{the paradox of the base force}
-Three vessels of different shapes, with equal base areas $A$, are filled to the same depth $h$. The force
+Three vessels of different shapes, with equal base areas $A$, are filled to the same depth $h$
+(Figure~\ref{fig:fluids-paradox}). The force
 on each base is the same, $\rho ghA$ (plus $P_0A$), even though the vessels hold different weights of
 liquid. There is no contradiction: in a vessel that widens upwards, the sloping walls carry part of the
 liquid's weight; in one that narrows upwards, the walls push \emph{down} on the liquid and add to the force
@@ -147,7 +158,7 @@ Because pressure grows with depth, the force on a large vertical wall is not sim
 the pressure must be added up strip by strip.
 
 \begin{exbox}{The force on a dam}\label{ex:fluids-dam}
-A vertical dam wall of width $w=\SI{100}{m}$ holds back water of depth $H=\SI{20}{m}$. Find the total force
+A vertical dam wall of width $w=\SI{100}{m}$ holds back water of depth $h=\SI{20}{m}$. Find the total force
 of the water on it, beyond what the atmosphere exerts on both faces ($g=\SI{9.8}{m/s^2}$).
 
 \stepn{1} A horizontal strip of the wall at depth $y$, of height $dy$, has area $w\,dy$ and feels gauge
@@ -155,10 +166,10 @@ pressure $\rho gy$, so the force on it is $dF=\rho gy\,w\,dy$.
 
 \stepn{2} Add the strips from the surface to the base:
 \[
-F=\int_0^H\rho g w\,y\,dy=\tfrac12\rho gwH^2=\tfrac12(1000)(9.8)(100)(20)^2\approx\SI{1.96e8}{N}.
+F=\int_0^h\rho g w\,y\,dy=\tfrac12\rho gwh^2=\tfrac12(1000)(9.8)(100)(20)^2\approx\SI{1.96e8}{N}.
 \]
 
-\stepn{3} The result is the \emph{average} gauge pressure $\tfrac12\rho gH$ times the area $wH$, because the
+\stepn{3} The result is the \emph{average} gauge pressure $\tfrac12\rho gh$ times the area $wh$, because the
 pressure rises linearly. Doubling the depth quadruples the force, and the push is concentrated low down:
 it acts, on balance, one third of the way up the wall. That is why dams are thickest at the base.
 \ans{$\approx\SI{2.0e8}{N}$}
@@ -288,8 +299,17 @@ $\rho_{\text{fluid}}$ the submerged fraction is
 A body whose average density is greater than the fluid's cannot displace enough fluid and sinks.
 \end{keybox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{fluids_floating}
+\figcaption{fig:fluids-floating}{The law of floating at work. Each body sinks until it displaces its own weight
+of water, so the fraction below the surface is its average density divided by water's: $60\%$ for this wood,
+$92\%$ for ice. A steel hull floats high, although steel is nearly eight times as dense as water, because the
+air it encloses makes its \emph{average} density small.}
+\end{figure}
+
 \why{Shaped into a hull, a ship's steel encloses so much air that its \emph{average} density is less than
-water's, so it floats. Ice ($\rho\approx\SI{917}{kg/m^3}$) floats with about $92\%$ of its volume below the
+water's, so it floats (Figure~\ref{fig:fluids-floating}). Ice ($\rho\approx\SI{917}{kg/m^3}$) floats with about $92\%$ of its volume below the
 water, which is why the visible part of an iceberg is so misleading. A swimmer floats more easily in sea water
 than in a pool because sea water is denser. A submarine dives and surfaces by flooding and emptying ballast
 tanks, changing its average density; a fish's swim bladder does the same job.}
@@ -338,8 +358,8 @@ floating body floats at the same depth.
 
 \section{Streamline Flow and the Equation of Continuity}\label{sec:continuity}
 
-Now let the fluid move. A real flow can be fiendishly complicated, so we first build an \textbf{ideal
-fluid}, the simplest model that still captures most everyday flows, and say exactly what it assumes.
+Now let the fluid move. A real flow can be fiendishly complicated, so this section first builds an \textbf{ideal
+fluid}, the simplest model that still captures most everyday flows, and says exactly what it assumes.
 
 \begin{defbox}{Steady flow, streamlines and the ideal fluid}
 A flow is \textbf{steady} if the velocity of the fluid at each fixed point does not change with time
@@ -477,7 +497,7 @@ The first application asks how fast water leaves a hole in a tank (Figure~\ref{f
 \figcaption{fig:fluids-torricelli}{Torricelli's law. Point 1 on the free surface and point 2 in the jet just
 outside the hole lie on one streamline (dashed). Both are open to the air, so both are at pressure $P_0$;
 the surface barely moves, so $v_1\approx0$. Bernoulli's equation turns the height $h$ into the jet speed
-$v=\sqrt{2gh}$, after which the water is a projectile and lands a distance $2\sqrt{hH}$ from the tank.}
+$v=\sqrt{2gh}$, after which the water is a projectile and lands a distance $2\sqrt{hh_{\text{f}}}$ from the tank.}
 \end{figure}
 
 \begin{derivbox}{Torricelli's law: the speed of efflux}
@@ -496,7 +516,7 @@ to push it above atmospheric pressure.)
 
 \stepn{3} \textbf{Kinetic terms.} By continuity, the surface falls at a speed smaller than the jet's by the
 ratio of the hole's area to the tank's, so for a wide tank $v_1\approx0$. At the hole the water leaves
-with the speed $v$ we want.
+with the required speed $v$.
 
 \stepn{4} \textbf{Potential terms.} Measuring heights from the hole, $h_1=h$ and $h_2=0$.
 
@@ -511,10 +531,11 @@ in the same proportion.
 \medskip
 This is exactly the speed of a body falling freely from rest through $h$ (\chref{ch:straightline}),
 because the physics is the same: potential energy becoming kinetic energy. After leaving the hole
-horizontally, the jet is a projectile (\chref{ch:projectiles}). From a hole at height $H$ above the floor
-it falls for $t=\sqrt{2H/g}$ and lands a horizontal distance $vt=2\sqrt{hH}$ away. For a tank filled to a
-fixed depth $D=h+H$, this range is largest when $h=H=D/2$ (the product $hH$ of two numbers with a fixed
-sum is largest when they are equal), and the jet then lands a distance $D$ away.
+horizontally, the jet is a projectile (\chref{ch:projectiles}). From a hole at height $h_{\text{f}}$ above
+the floor it falls for $t=\sqrt{2h_{\text{f}}/g}$ and lands a horizontal distance $vt=2\sqrt{hh_{\text{f}}}$
+away. For a tank filled to a fixed total depth $h+h_{\text{f}}$, this range is largest when $h=h_{\text{f}}$
+(the product of two numbers with a fixed sum is largest when they are equal), and the jet then lands a
+distance $h+h_{\text{f}}$ away, equal to the depth of water.
 
 \medskip
 \noindent\textbf{Two ways to see the $\rho gh$.} A natural worry: should the pressure at the hole not be
@@ -544,7 +565,16 @@ So $\sqrt{2gh}$ gives the speed well, but the volume flow rate is usually about 
 \subsection{The Venturi meter}
 
 The second application measures a flow from the pressure drop it causes in a constriction, which is the
-continuity equation and Bernoulli's equation working together.
+continuity equation and Bernoulli's equation working together (Figure~\ref{fig:fluids-venturi}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{fluids_venturi}
+\figcaption{fig:fluids-venturi}{A Venturi meter. The streamlines crowd together in the throat: the same volume
+each second passes through a quarter of the area, so the water moves four times as fast (continuity). Speeding
+up at one height needs a push from behind, so the pressure in the throat is lower (Bernoulli), and the open
+tube above the throat stands lower by $\Delta h=(P_1-P_2)/\rho g$. Reading $\Delta h$ gives the flow.}
+\end{figure}
 
 \begin{exbox}{A Venturi meter}\label{ex:fluids-venturi}
 Water flows through a horizontal pipe of diameter \SI{10}{cm}, which narrows smoothly to a throat of
@@ -1015,7 +1045,7 @@ size.
 \subsection{Excess pressure inside a drop and a bubble}
 
 A curved surface under tension squeezes what is inside it, just as a stretched balloon skin does. So the
-pressure just inside a curved liquid surface exceeds the pressure just outside, by an amount we call the
+pressure just inside a curved liquid surface exceeds the pressure just outside, by an amount called the
 \textbf{excess pressure} $\Delta P=P_{\text{in}}-P_{\text{out}}$ (Figure~\ref{fig:fluids-drop}).
 
 \begin{figure}[htbp]
@@ -1177,7 +1207,7 @@ and the capillary-rise result of this section gives
 S=\frac{\rho grh}{2}.
 \]
 Both $r$ and $h$ are small (a fraction of a millimetre and a few centimetres), so both are measured with a
-travelling microscope, the instrument of \chref{ch:refraction} (Section~\ref{sec:lab-microscope}), which reads
+travelling microscope, the instrument described in \chref{ch:refraction} (Section~\ref{sec:lab-microscope}), which reads
 positions to \SI{0.001}{cm}.
 
 \emph{Apparatus.} A clean capillary tube of bore about \SI{0.8}{mm}; a beaker of water; a stand with clamps; a
@@ -1299,7 +1329,7 @@ the situation it was derived for.
 {``Find the gauge or absolute pressure at a given depth,'' or ``the force on a dam or a submarine
 window.''}
 {Gauge pressure $=\rho gh$; absolute pressure $=P_0+\rho gh$. Force on a small flat surface $=$ pressure
-$\times$ area; for a tall vertical wall, integrate (the average gauge pressure is $\tfrac12\rho gH$).}
+$\times$ area; for a tall vertical wall, integrate (the average gauge pressure over a wall of depth $h$ is $\tfrac12\rho gh$).}
 {Pressure depends only on the \emph{vertical depth}, never on the container's shape or the amount of fluid.
 ``Gauge'' excludes the atmosphere; ``absolute'' includes it.}
 {The gauge pressure at a depth of \SI{10}{m} in a freshwater lake is about ($\rho=\SI{1000}{kg/m^3}$,
@@ -1308,7 +1338,7 @@ $g=\SI{9.8}{m/s^2}$):}
 {\SI{98}{kPa}}
 {\SI{980}{kPa}}
 {\SI{199}{kPa}\archans{B}{$\rho gh=1000\times9.8\times10=\SI{98000}{Pa}=\SI{98}{kPa}$, close to one
-atmosphere. Option (D) is the \emph{absolute} pressure, $98+101$~kPa; (A) and (C) slip a power of ten in
+atmosphere. Option (D) is the \emph{absolute} pressure, $\SI{98}{kPa}+\SI{101}{kPa}$; (A) and (C) slip a power of ten in
 converting pascals to kilopascals.}}
 
 \archq{The hydraulic lift}

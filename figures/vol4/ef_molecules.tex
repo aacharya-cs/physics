@@ -1,0 +1,42 @@
+% ef_molecules: two real dipoles (Vol IV Ch 2, fig:ef-molecules).
+% (a) Water: O at the centre, the two H atoms 0.96 A away at a bond angle of 104.5 deg (drawn
+%     with bond length 1.05 cm).  Oxygen pulls the shared electrons towards itself, so its end
+%     is slightly negative (delta-, primary tint) and the hydrogen ends slightly positive
+%     (delta+, crimson tint).  p points from the negative to the positive end: from O towards
+%     the midpoint of the two H atoms, p = 6.2e-30 C m.
+% (b) Hydrogen chloride: Cl delta-, H delta+, bond 1.27 A; p from Cl to H, p = 3.6e-30 C m.
+% Effective charges are a fraction of e, so p is quoted, not built from +-e.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a) water
+  \node[anchor=north west] at (-1.9,1.25) {(a)};
+  \coordinate (O) at (0,0.35);
+  \coordinate (H1) at ($(O)+({-90-52.25}:1.05)$);
+  \coordinate (H2) at ($(O)+({-90+52.25}:1.05)$);
+  \draw[thin line,cInk] (O) -- (H1) (O) -- (H2);
+  \shade[ball color=cPrim!35] (O) circle[radius=0.42];
+  \shade[ball color=cCrim!25] (H1) circle[radius=0.26];
+  \shade[ball color=cCrim!25] (H2) circle[radius=0.26];
+  \node at (O) {O};
+  \node at (H1) {H}; \node at (H2) {H};
+  \node[text=cPrim,anchor=south] at ($(O)+(0,0.42)$) {$\delta-$};
+  \node[text=cCrim,anchor=north] at ($(H1)+(0,-0.26)$) {$\delta+$};
+  \node[text=cCrim,anchor=north] at ($(H2)+(0,-0.26)$) {$\delta+$};
+  \draw[angle arc] ($(O)+({-90-52.25}:0.6)$) arc[start angle=-142.25,end angle=-37.75,radius=0.6];
+  \node[font=\footnotesize,fill=white,inner sep=0.5pt] at ($(O)+(-90:0.78)$) {$104.5^\circ$};
+  \draw[moment] (1.55,0.55) -- (1.55,-0.65) node[anchor=north,inner sep=2pt] {$\vp$};
+  \node[anchor=west,font=\footnotesize,align=left] at (1.65,-0.05) {from $-$\\to $+$};
+  \node[anchor=north,align=center] at (0,-1.35) {water\\$p=\SI{6.2e-30}{C.m}$};
+  % (b) HCl
+  \begin{scope}[xshift=5.6cm]
+  \node[anchor=north west] at (-1.9,1.25) {(b)};
+  \coordinate (Cl) at (-0.6,0); \coordinate (H) at (0.75,0);
+  \draw[thin line,cInk] (Cl) -- (H);
+  \shade[ball color=cPrim!35] (Cl) circle[radius=0.5];
+  \shade[ball color=cCrim!25] (H) circle[radius=0.26];
+  \node at (Cl) {Cl}; \node at (H) {H};
+  \node[text=cPrim,anchor=south] at ($(Cl)+(0,0.5)$) {$\delta-$};
+  \node[text=cCrim,anchor=south] at ($(H)+(0,0.26)$) {$\delta+$};
+  \draw[moment] (-0.6,-0.8) -- (0.75,-0.8) node[anchor=west,inner sep=2pt] {$\vp$};
+  \node[anchor=north,align=center] at (0,-1.35) {hydrogen chloride\\$p=\SI{3.6e-30}{C.m}$};
+  \end{scope}
+\end{tikzpicture}

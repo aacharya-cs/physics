@@ -1,0 +1,51 @@
+% rolling_frictiondir: which way static friction points on a rolling wheel (Ch 15,
+% fig:rollfricdir; the methodbox "The direction of static friction in rolling").
+% Rule: imagine the surface frictionless; friction opposes the way the contact point would slide.
+%  (a) free, level, steady: no tendency to slip, f = 0.
+%  (b) free, down a slope: gravity would speed the centre without spinning it, so the contact
+%      would slide downhill; f acts up the slope.
+%  (c) driven wheel: the engine torque would spin it too fast, contact would slide back; f forward.
+%  (d) braked wheel: the brake slows the spin, contact would slide forward; f backward.
+% Motion is to the right in every panel (down the slope in (b)).  Friction accent, velocity forest.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\r{0.55}
+  \newcommand\wheel[1]{\draw[body] #1 circle[radius=\r]; \fill[cInk] #1 circle[radius=0.04];}
+  % (a)
+  \fill[cSlope] (-0.9,-0.2) rectangle (0.9,0); \draw[outline] (-0.9,0) -- (0.9,0);
+  \wheel{(0,\r)}
+  \draw[velocity] (0,\r) -- ++(0.7,0) node[anchor=south,inner sep=1.5pt] {$v$};
+  \node[cAcc,anchor=north] at (0,-0.22) {$f=0$};
+  \node[anchor=north,align=center] at (0,-0.65) {(a) free, level,\\ steady speed};
+  % (b) slope down to the right
+  \begin{scope}[xshift=2.9cm]
+    \def\th{-25}
+    \fill[cSlope] (-1.1,0.55) -- (1.1,-0.48) -- (1.1,-0.68) -- (-1.1,0.35) -- cycle;
+    \draw[outline] (-1.1,0.55) -- (1.1,-0.48);
+    \coordinate (P) at (0,0.037);
+    \coordinate (C) at ($(P)+(65:\r)$);
+    \wheel{(C)}
+    \draw[velocity] (C) -- ++(\th:0.7) node[anchor=south west,inner sep=1pt] {$v$};
+    \draw[applied] (P) -- ++(155:0.6) node[anchor=north east,inner sep=1pt] {$f$};
+    \node[anchor=north,align=center] at (0,-0.65) {(b) free, rolling\\ down a slope};
+  \end{scope}
+  % (c) driven
+  \begin{scope}[xshift=5.8cm]
+    \fill[cSlope] (-0.9,-0.2) rectangle (0.9,0); \draw[outline] (-0.9,0) -- (0.9,0);
+    \wheel{(0,\r)}
+    \draw[velocity] (0,\r) -- ++(0.7,0) node[anchor=south,inner sep=1.5pt] {$v$};
+    \draw[rotation] (0,\r) ++(160:0.32) arc[start angle=160,end angle=20,radius=0.32];
+    \node[anchor=south,inner sep=1pt,font=\footnotesize] at (0,\r+0.62) {engine torque};
+    \draw[applied] (0,0) -- (0.62,0) node[anchor=north,inner sep=2pt] {$f$};
+    \node[anchor=north,align=center] at (0,-0.65) {(c) driven:\\ $f$ forwards};
+  \end{scope}
+  % (d) braked
+  \begin{scope}[xshift=8.6cm]
+    \fill[cSlope] (-0.9,-0.2) rectangle (0.9,0); \draw[outline] (-0.9,0) -- (0.9,0);
+    \wheel{(0,\r)}
+    \draw[velocity] (0,\r) -- ++(0.7,0) node[anchor=south,inner sep=1.5pt] {$v$};
+    \draw[rotation] (0,\r) ++(20:0.32) arc[start angle=20,end angle=160,radius=0.32];
+    \node[anchor=south,inner sep=1pt,font=\footnotesize] at (0,\r+0.62) {brake torque};
+    \draw[applied] (0,0) -- (-0.62,0) node[anchor=north,inner sep=2pt] {$f$};
+    \node[anchor=north,align=center] at (0,-0.65) {(d) braked:\\ $f$ backwards};
+  \end{scope}
+\end{tikzpicture}

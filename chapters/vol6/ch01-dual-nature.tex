@@ -180,7 +180,7 @@ key (not shown) swaps the battery's connections, so that $V$ can be positive (ac
 (retarding).}
 \end{figure}
 
-Three things can be varied: the intensity of the light, its frequency $f$ (with filters or a
+Three things can be varied: the intensity $\Inten$ of the light (its power per unit area), its frequency $f$ (with filters or a
 monochromator), and the collector potential $V$. One can also change the emitter metal. Each experiment
 changes one of these and holds the others fixed.
 
@@ -369,7 +369,7 @@ $hf$ minus what it spent. The fastest electrons are those that spent the least, 
 K_{\max}=hf-\phi_0 .
 \]
 
-\stepn{4} \textbf{Measured form.} With $K_{\max}=eV_0$ from equation~\eqref{eq:dual-kmax-v0},
+\stepn{4} \textbf{Measured form.} With $K_{\max}=eV_0$ from Equation~\eqref{eq:dual-kmax-v0},
 $eV_0=hf-\phi_0$, or $V_0=(h/e)f-\phi_0/e$.
 
 \stepn{5} \textbf{Threshold.} Emission needs $K_{\max}\ge0$, that is, $hf\ge\phi_0$. The threshold
@@ -427,6 +427,21 @@ carries $1240/600=\SI{2.07}{eV}<\phi_0$: no emission, at any intensity. The wave
 $\lambda_0$, and that is the test.
 \end{exbox}
 
+Figure~\ref{fig:dual-thresholds} applies the same test to every metal of Table~\ref{tab:dual-work-functions}.
+Only the alkali metals, with the smallest work functions, respond to most of the visible spectrum; aluminium
+and copper need ultraviolet. That is why Hallwachs's zinc plate (Section~\ref{sec:photoelectric-early})
+ignored visible light, and why photocells are made with alkali-metal cathodes.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_thresholds}
+\figcaption{fig:dual-thresholds}{Which metals respond to which light. Each bar starts at a metal's work function $\phi_0$
+(Table~\ref{tab:dual-work-functions}) and covers the photon energies $hf>\phi_0$ that eject electrons from it;
+the shaded column is visible light, with wavelengths marked along its top. Notice that caesium, potassium and
+sodium respond to most visible light, calcium only to the extreme violet, and aluminium and copper only to
+ultraviolet.}
+\end{figure}
+
 \begin{trapbox}{linear is not proportional}
 $K_{\max}$ rises \emph{linearly} with $f$ but is not \emph{proportional} to $f$: doubling the frequency more
 than doubles $K_{\max}$, because the fixed cost $\phi_0$ is subtracted. In Example~\ref{ex:dual-potassium}
@@ -456,7 +471,7 @@ with a knife worked by an electromagnet inside the vacuum, to keep them free of 
 potentials over a wide range of frequencies. In 1916 he reported that the line was straight and that its
 slope, which measures $h/e$, combined with his own value of $e$ from the oil-drop experiment, gave
 $h\approx\SI{6.6e-34}{J.s}$, in agreement with Planck's value from black-body radiation to within the
-accuracy of either measurement, about a percent. He accepted the equation as experimentally confirmed,
+accuracy of either measurement, about a per cent. He accepted the equation as experimentally confirmed,
 though he wrote that he still doubted the physical idea behind it. Einstein's Nobel Prize of 1921 was awarded for this law of the photoelectric effect.
 
 \begin{methodbox}{Finding $h$ and $\phi_0$ from stopping potentials}
@@ -511,12 +526,21 @@ reaches zero slightly uncertain.
 A photocell is a photoelectric tube used as a switch or a meter: the current flows only while light falls on
 it, in proportion to the intensity. Photocells once opened automatic doors, counted objects on conveyor belts
 and read the optical sound track of cinema films. The photomultiplier tube adds a chain of electrodes, each
-of which releases several electrons for every one that strikes it; a single photon can then produce a
-measurable pulse of a million electrons, and such tubes count individual photons in medical scanners and
+of which releases several electrons for every one that strikes it (Figure~\ref{fig:dual-photomultiplier}); a
+single photon can then produce a measurable pulse of a million electrons, and such tubes count individual photons in medical scanners and
 particle detectors (\chref{ch:nucapps}). Most modern light sensors, the camera chip and the solar cell, use
 the same idea inside a semiconductor, where the electron is freed within the material rather than ejected
 from it (\chref{ch:semiconductors}).
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_photomultiplier}
+\figcaption{fig:dual-photomultiplier}{A photomultiplier (schematic). One photon frees one electron from the photocathode. Each
+electrode in the chain (a \emph{dynode}) is held about \SI{100}{V} above the one before, so every electron
+arrives with enough energy to knock out several more (four are drawn). Notice how the numbers multiply: six
+dynodes turn one electron into $4^6=4096$, and the ten of a real tube into about a million.}
+\end{figure}
 
 \section{The Photon}\label{sec:photon}
 
@@ -534,7 +558,7 @@ one photon of energy $hf$.
 \begin{keybox}{Properties of the photon}
 A photon of light of frequency $f$ and wavelength $\lambda$, in vacuum:
 \begin{itemize}
-\item travels at $c=\SI{3.0e8}{m/s}$ in vacuum;
+\item travels at $c=\SI{3.0e8}{m/s}$;
 \item has energy $E=hf=hc/\lambda$;
 \item has momentum of magnitude $p=E/c=hf/c=h/\lambda$, along its direction of travel;
 \item is electrically neutral, so electric and magnetic fields do not deflect it;
@@ -623,8 +647,8 @@ electron. Neither picture can be dropped. This is called \emph{wave--particle du
 The two pictures are reconciled by an experiment that can now be done routinely: Young's double slit with
 light so dim that only one photon is in the apparatus at a time, and a screen that records each arrival
 (a sensitive camera). Each photon arrives at a single point, as a particle. But the points are not
-scattered at random. As they accumulate, they build up the interference fringes of Young's experiment (\chref{ch:interference}, Section~\ref{sec:ydse})
-(Figure~\ref{fig:dual-buildup}). The wave does not describe where any one photon will land; it gives the
+scattered at random. As they accumulate, they build up the interference fringes of Young's experiment (\chref{ch:interference},
+Section~\ref{sec:ydse}; Figure~\ref{fig:dual-buildup}). The wave does not describe where any one photon will land; it gives the
 \emph{probability} of its landing at each point, which is proportional to the intensity the wave theory
 calculates. Bright fringes are where photons are likely to land, dark fringes where they never do.
 
@@ -637,8 +661,8 @@ look random. (b) With 300 the fringes begin to show. (c) With 3000 the pattern i
 intensity curve (shown below). Each photon lands as a particle; the wave fixes where it is likely to land.}
 \end{figure}
 
-\begin{inwords}{Light travels as a wave and arrives as particles. The wave picture tells us where light is
-likely to be found; the photon picture tells us how its energy and momentum are handed over. Which aspect
+\begin{inwords}{Light travels as a wave and arrives as particles. The wave picture says where light is
+likely to be found; the photon picture says how its energy and momentum are handed over. Which aspect
 an experiment shows depends on what it measures: interference shows the wave, emission and absorption show
 the photon.}\end{inwords}
 
@@ -752,7 +776,7 @@ thermal neutrons diffract from crystals as X-rays do. Being neutral, they penetr
 because they carry a magnetic moment they reveal the magnetic order of the atoms too.
 \end{exbox}
 
-\subsection{Why we do not see matter waves}\label{sec:de-broglie-everyday}
+\subsection{Why matter waves are not seen}\label{sec:de-broglie-everyday}
 
 If every moving body has a wavelength, why does a cricket ball not diffract round a batsman? Because the
 wavelength is absurdly small. Wave effects show up only when the wave meets an obstacle or opening not much
@@ -869,7 +893,7 @@ and compare it with the de~Broglie wavelength of electrons accelerated through \
 
 From the grating condition with $n=1$: $\lambda=D\sin\theta=0.215\times\sin50^\circ=0.215\times0.766=
 \SI{0.165}{nm}$. From de~Broglie: $\lambda=1.226/\sqrt{54}=1.226/7.35=\SI{0.167}{nm}$. The two agree to about
-one percent. The small difference is real and understood: inside the crystal the electrons are attracted by
+one per cent. The small difference is real and understood: inside the crystal the electrons are attracted by
 the positive ions, speed up, and their wavelength shortens slightly, which shifts the peak a little.
 \end{exbox}
 
@@ -945,8 +969,18 @@ or NEET syllabi, and nothing later in the book depends on its precise form.}
 
 If a particle is a wave, it cannot have a sharp position and a sharp momentum at once. A wave of a single
 definite wavelength, and so a definite momentum $h/\lambda$, goes on for ever, with no position at all; a
-wave confined to a small region must be built from many wavelengths, and so has a spread of momenta. Werner
-Heisenberg made this precise in 1927.
+wave confined to a small region must be built from many wavelengths, and so has a spread of momenta
+(Figure~\ref{fig:dual-wavepacket}). Werner Heisenberg made this precise in 1927.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dual_wavepacket}
+\figcaption{fig:dual-wavepacket}{Why position and momentum cannot both be sharp. (a) A wave of a single wavelength has one
+momentum, $p=h/\lambda$, but runs on for ever, so it says nothing about where the particle is. (b) A wave
+confined to a region $\Delta x$ can be built only by adding waves of many wavelengths, so its momentum is
+spread over a range $\Delta p$. Notice the trade: the narrower the packet, the wider the spread of wavelengths
+it needs.}
+\end{figure}
 
 Single-slit diffraction (\chref{ch:diffraction}, Section~\ref{sec:single-slit}) shows the idea at work
 (Figure~\ref{fig:dual-slit-uncertainty}). Send particles of momentum $p$ through a slit of width $a$. Passing
@@ -1239,8 +1273,8 @@ $10^{23}$ free electrons: the effect is self-limiting long before the metal is n
 
 \begin{challengebox}{Photoelectrons in a magnetic field}
 Light of wavelength \SI{250}{nm} falls on a plate of work function \SI{2.5}{eV}. A uniform magnetic field
-$B$, parallel to the plate, is applied (\chref{ch:magforce}).\label{chal:dual-magnetic} (a) Find the radius of
-the circular path of the fastest photoelectrons, moving perpendicular to $B$, when $B=\SI{1.0e-4}{T}$.
+$\B$, parallel to the plate, is applied (\chref{ch:magforce}).\label{chal:dual-magnetic} (a) Find the radius of
+the circular path of the fastest photoelectrons, moving perpendicular to $\B$, when $B=\SI{1.0e-4}{T}$.
 (b) Show that this radius can be written $r=\sqrt{2m_eV_0/e}/B$, so that measuring $r$ and $B$ gives the stopping
 potential without a retarding field. (c) How far from the plate can the fastest electrons travel?
 \challengeans{(a) Photon energy $1240/250=\SI{4.96}{eV}$, $K_{\max}=\SI{2.46}{eV}=\SI{3.94e-19}{J}$, so

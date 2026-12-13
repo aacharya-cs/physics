@@ -116,7 +116,18 @@ small slopes, a tension much larger than the string's weight, and a perfectly fl
 the tension or the density varies along the string, as in a rope hanging under its own weight, the formula still
 holds piece by piece, with the local $F_T$ and $\mu$, for a pulse short compared with the distance over which
 they change; the pulse then changes speed as it goes, and the travel time is found by adding up the times
-for the pieces (Problem~type~\ref{arch:spd-rope} and Challenge~\ref{chal:spd-loaded-rope}).
+for the pieces. In a rope hanging from a ceiling the tension grows from nothing at the free end to the
+rope's whole weight at the top, so a pulse sent up from the bottom starts slowly and speeds up as it climbs
+(Figure~\ref{fig:spd-rope}; Problem~type~\ref{arch:spd-rope} and Challenge~\ref{chal:spd-loaded-rope}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_rope}
+\figcaption{fig:spd-rope}{A pulse climbing a rope that hangs under its own weight. At height $z$ above the free
+end the rope carries the weight of the length $z$ below it, so the tension (crimson) grows in proportion to $z$,
+and the pulse speed $v=\sqrt{F_T/\mu}=\sqrt{gz}$ (forest) grows as its square root. Right: $v$ against height on
+the same vertical scale. The pulse is slowest near the free end, where it spends most of its travel time.}
+\end{figure}
 
 \inwords{Tighter string, faster wave; heavier string, slower wave. This is exactly how a guitarist tunes: turning
 the peg raises $F_T$, which raises $v$, which raises every note the string can play (\chref{ch:standing}).
@@ -194,8 +205,8 @@ Three facts from that chapter are all this one needs.
 \item A fluid pushes on any surface at right angles to it, and into it. At a point in a fluid at rest the
       pressure is the same whichever way the surface faces, so the push on a flat face of area $\mathcal{A}$ is
       simply $P\mathcal{A}$, along the face's normal.
-\item The air around us is at atmospheric pressure, $P_0=\SI{1.013e5}{Pa}$: each square metre of every surface
-      carries a push of about \SI{e5}{N}, the weight of ten tonnes. We do not notice it because it pushes
+\item The surrounding air is at atmospheric pressure, $P_0=\SI{1.013e5}{Pa}$: each square metre of every surface
+      carries a push of about \SI{e5}{N}, the weight of ten tonnes. It goes unnoticed because it pushes
       equally on all sides.
 \item That last remark is the key to what follows. A \emph{uniform} pressure pushes a slab of fluid equally
       from both sides and gives it no net force. Only a \emph{difference} of pressure between its two faces can
@@ -243,7 +254,7 @@ shrinkage $\Delta V/V$, and that ratio is $B$.}
 \end{figure}
 
 \begin{exbox}{How squeezable are water and air?}\label{ex:spd-squeeze}
-(a) At a depth of \SI{1.0}{km} in the sea the pressure is greater than at the surface by about
+(a) At a depth $h=\SI{1.0}{km}$ in the sea the pressure is greater than at the surface by about
 $\rho gh=1000\times9.8\times1000=\SI{9.8e6}{Pa}$. By what fraction is water compressed there ($B=\SI{2.2}{GPa}$)?
 (b) A loud sound (about \SI{91}{dB}, Section~\ref{sec:wave-energy}) has an excess pressure of amplitude
 \SI{1.0}{Pa}. By what fraction does it squeeze the air ($B=\SI{1.4e5}{Pa}$)?
@@ -252,7 +263,7 @@ $\rho gh=1000\times9.8\times1000=\SI{9.8e6}{Pa}$. By what fraction is water comp
 the stiffness.
 
 (a) $\Delta V/V=-9.8\times10^6/2.2\times10^9=-4.5\times10^{-3}$: under a kilometre of sea, water loses less than
-half a percent of its volume. This is why water is usually called incompressible.
+half a per cent of its volume. This is why water is usually called incompressible.
 
 (b) $\Delta V/V=-1.0/1.4\times10^5=-7\times10^{-6}$: even a loud sound changes the volume of each layer of air by
 seven parts in a million. ``Small amplitude'' is an excellent approximation for every ordinary sound, which is
@@ -374,7 +385,7 @@ of the wavelength. Each failure is taken up at the end of the section.
 
 A solid can be squeezed, stretched and sheared, so which stiffness sets its speed depends on its shape. In a
 thin rod (thin compared with the wavelength) the sides are free. When a compression passes, the rod bulges
-sideways a little (Poisson's effect, \chref{ch:solids}), so the only stiffness that resists is the lengthwise
+sideways a little (Figure~\ref{fig:spd-rod}, left) (Poisson's effect, \chref{ch:solids}), so the only stiffness that resists is the lengthwise
 one, Young's modulus $Y$: the stress (force per unit area) on a cross-section is $Y$ times the strain
 (Section~\ref{sec:solids-moduli}). The strain of a thin slab of rod is again its fractional change of length,
 $\partial s/\partial x$, so in step~2 of the derivation the compressive stress on each face is $-Y\,\partial
@@ -383,12 +394,13 @@ wave equation with $Y/\rho$ in place of $B/\rho$:
 \[
 \boxed{\;v=\sqrt{\frac{Y}{\rho}}\;}\qquad\text{(longitudinal waves in a thin rod).}
 \]
-In a large block of solid the material round a compressed region stops it bulging, so the solid is stiffer
-than in a rod and the wave faster. The modulus that applies there is $B+\tfrac43G$, where $G$ is the shear
+In a large block of solid the material round a compressed region stops it bulging (Figure~\ref{fig:spd-rod},
+right), so the solid is stiffer than in a rod and the wave faster. The modulus that applies there is $B+\tfrac43G$, where $G$ is the shear
 modulus; this is stated without proof, because the derivation needs the full three-dimensional theory of
 elasticity. (It is why $\sqrt{B/\rho}$ alone, correct for a fluid, underestimates the speed in a bulk solid.)
 A solid also carries transverse waves, at $\sqrt{G/\rho}$, slower than the longitudinal ones because $G$ is
-less than $B+\frac43G$. These are the S-waves and P-waves of seismology (Figure~\ref{fig:spd-rod}).
+less than $B+\frac43G$. The longitudinal waves of a bulk solid are the P-waves of seismology (P for primary,
+because they arrive first) and the transverse ones the S-waves (S for secondary).
 
 \begin{figure}[htbp]
 \centering
@@ -523,7 +535,8 @@ $B_{\text{ad}}=\gamma P$ while $B_{\text{iso}}=P$.}
 to flow, is half right. Heat would have to flow from a compression (warmed) to the neighbouring rarefaction
 (cooled), half a wavelength away, within half a cycle (Figure~\ref{fig:spd-heat}). Lowering the frequency gives
 more time, but it also makes the wavelength longer, and the distance heat can diffuse grows only as the square
-root of the time while the wavelength grows in proportion to it. So the lower the frequency, the more nearly
+root of the time (a result of the theory of heat conduction, quoted in Challenge~\ref{chal:spd-adiabatic}) while
+the wavelength grows in proportion to it. So the lower the frequency, the more nearly
 adiabatic the wave. At \SI{1}{kHz} heat diffuses about \SI{0.1}{mm} in half a cycle, against a half-wavelength
 of \SI{17}{cm}; the process is adiabatic to an excellent approximation at every audible frequency
 (Challenge~\ref{chal:spd-adiabatic}). Air is also a poor conductor of heat, which helps.
@@ -715,14 +728,23 @@ calls and judges the distance of an insect from the delay of the echo.}
 
 \textbf{Seismology.} An earthquake sends out P-waves (longitudinal) and S-waves (transverse) together. In the
 Earth's crust P-waves travel at about \SI{6}{km/s} and S-waves at about \SI{3.5}{km/s}, so at a distant station
-the S-waves arrive later (Figure~\ref{fig:spd-seismogram}). The lag grows with distance, and timing it at three
-stations locates the earthquake.
+the S-waves arrive later (Figure~\ref{fig:spd-seismogram}). The lag grows in proportion to the distance, so
+one station learns how far away the earthquake was but not in which direction: it lies somewhere on a circle
+round the station. Three stations give three circles, which meet at only one point (Figure~\ref{fig:spd-locate}).
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{spd_seismogram}
 \figcaption{fig:spd-seismogram}{A seismogram. The faster P-waves arrive first; the larger, slower S-waves follow.
 The lag $\Delta t$ between the two arrivals grows in proportion to the distance from the earthquake.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{spd_locate}
+\figcaption{fig:spd-locate}{Locating an earthquake. Each station turns its S--P lag into a distance $d$, so the
+earthquake lies somewhere on a circle of that radius about the station. Two circles cross at two points; the
+third circle picks out the one point common to all three, the epicentre.}
 \end{figure}
 
 \begin{exbox}{How far away?}\label{ex:spd-ranging}
@@ -884,16 +906,16 @@ apart. Option (A) forgets to halve; (B) gives only the farther cliff; (C) only t
 \archq{A rope hanging under its own weight}
 {\label{arch:spd-rope}``A uniform rope hangs from a ceiling; a pulse starts at the bottom; find its speed at a height or the time to
 reach the top.''}
-{The tension at height $y$ above the free end supports the rope below: $F_T=\mu gy$, so $v=\sqrt{F_T/\mu}=\sqrt{gy}$.
-Then $dt=dy/\sqrt{gy}$, and adding up the times (an integral, \chref{ch:toolkit}, Section~\ref{sec:integration})
-gives $t=\int_0^\ell dy/\sqrt{gy}=2\sqrt{\ell/g}$.}
+{The tension at height $z$ above the free end supports the rope below: $F_T=\mu gz$, so $v=\sqrt{F_T/\mu}=\sqrt{gz}$.
+Then $dt=dz/\sqrt{gz}$, and adding up the times (an integral, \chref{ch:toolkit}, Section~\ref{sec:integration})
+gives $t=\int_0^\ell dz/\sqrt{gz}=2\sqrt{\ell/g}$ (Figure~\ref{fig:spd-rope}).}
 {Using one speed for the whole rope, or the tension $mg$ of the whole rope everywhere.}
 {A uniform rope of length $\ell$ hangs from a ceiling. The time for a transverse pulse to travel from the bottom
 to the top is:}
 {$\sqrt{\ell/g}$}
 {$\sqrt{2\ell/g}$}
 {$2\sqrt{\ell/g}$}
-{$\tfrac32\sqrt{\ell/g}$\archans{C}{$v=\sqrt{gy}$ grows upwards, and $t=\int_0^\ell dy/\sqrt{gy}=2\sqrt{\ell/g}$. Option (A)
+{$\tfrac32\sqrt{\ell/g}$\archans{C}{$v=\sqrt{gz}$ grows upwards, and $t=\int_0^\ell dz/\sqrt{gz}=2\sqrt{\ell/g}$. Option (A)
 uses the top speed $\sqrt{g\ell}$ throughout; (D) divides $\ell$ by the speed averaged over height, $\tfrac23\sqrt{g\ell}$, rather than adding up the time; (B) treats the pulse like a body
 falling freely the length of the rope, uniform acceleration from rest.}}
 
@@ -988,13 +1010,14 @@ These need several ideas from the chapter together; full solutions follow each.
 
 \begin{challengebox}{A hanging rope with a load}\label{chal:spd-loaded-rope}
 A uniform rope of mass $m$ and length $\ell$ hangs from a ceiling with a block of mass $m_b$ tied to its lower end.
-(a) Find the speed of a transverse pulse at height $y$ above the block. (b) Find the time the pulse takes to
+(a) Find the speed of a transverse pulse at height $z$ above the block. (b) Find the time the pulse takes to
 travel from the block to the ceiling. (c) Check the limits $m_b\to0$ and $m_b\gg m$.
-\challengeans{(a) At height $y$ the rope supports the block and the length $y$ of rope below:
-$F_T=(m_b+my/\ell)g$. With $\mu=m/\ell$, $v=\sqrt{F_T/\mu}=\sqrt{g(y+m_b\ell/m)}$. (b) Write $y_0=m_b\ell/m$. Then
-$t=\int_0^\ell\dfrac{dy}{\sqrt{g(y+y_0)}}=\dfrac{2}{\sqrt g}\left(\sqrt{\ell+y_0}-\sqrt{y_0}\right)$. (c) $m_b\to0$:
-$y_0\to0$ and $t\to2\sqrt{\ell/g}$, the result of Problem type~\ref{arch:spd-rope}. $m_b\gg m$: $y_0\gg\ell$, and
-$\sqrt{\ell+y_0}-\sqrt{y_0}\approx\ell/(2\sqrt{y_0})$ (binomial approximation, \chref{ch:toolkit}, Section~\ref{sec:approx}), so $t\approx\ell/\sqrt{gy_0}
+\challengeans{(a) At height $z$ the rope supports the block and the length $z$ of rope below:
+$F_T=(m_b+mz/\ell)g$. With $\mu=m/\ell$, $v=\sqrt{F_T/\mu}=\sqrt{g(z+m_b\ell/m)}$. (b) Write $z_0=m_b\ell/m$, the length
+of rope that would weigh as much as the block. Then
+$t=\int_0^\ell\dfrac{dz}{\sqrt{g(z+z_0)}}=\dfrac{2}{\sqrt g}\left(\sqrt{\ell+z_0}-\sqrt{z_0}\right)$. (c) $m_b\to0$:
+$z_0\to0$ and $t\to2\sqrt{\ell/g}$, the result of Problem type~\ref{arch:spd-rope}. $m_b\gg m$: $z_0\gg\ell$, and
+$\sqrt{\ell+z_0}-\sqrt{z_0}\approx\ell/(2\sqrt{z_0})$ (binomial approximation, \chref{ch:toolkit}, Section~\ref{sec:approx}), so $t\approx\ell/\sqrt{gz_0}
 =\ell/\sqrt{m_bg/\mu}$: the tension is then essentially $m_bg$ everywhere and the speed uniform, as for the wire of
 Example~\ref{ex:spd-sonometer}.}
 \end{challengebox}
@@ -1046,7 +1069,7 @@ outruns ordinary sound.}
 \end{challengebox}
 
 \begin{challengebox}{Sound in a mixture of gases}\label{chal:spd-mixture}
-A container holds 1 mol of oxygen and 2 mol of helium at \SI{300}{K}. (a) Find the molar mass and $\gamma$ of the
+A container holds \SI{1}{mol} of oxygen and \SI{2}{mol} of helium at \SI{300}{K}. (a) Find the molar mass and $\gamma$ of the
 mixture, given $C_v=\frac52R$ for oxygen and $\frac32R$ for helium (\chref{ch:kinetic}). (b) Find the speed of
 sound in it and compare it with each pure gas at the same temperature.
 \challengeans{(a) The mean molar mass is $(1\times32+2\times4)/3=\SI{13.3}{g/mol}$. Heat capacities add by moles:

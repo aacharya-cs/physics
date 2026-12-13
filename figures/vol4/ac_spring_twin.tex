@@ -1,0 +1,39 @@
+% ac_spring_twin: the mechanical twin of the LC cycle (Vol IV Ch 12, fig:ac-spring-twin)
+% Laid out stage for stage under fig:ac-lc-cycle (same 3.6 cm spacing).  A block on a
+% spring, x = A cos(omega0 t), v = -A omega0 sin(omega0 t):
+%   t = 0     x = +A, v = 0        all energy in the spring (U, plum)  <->  capacitor full
+%   t = T/4   x = 0,  v leftwards  all kinetic (K, accent)             <->  current greatest
+%   t = T/2   x = -A, v = 0        all in the spring again             <->  capacitor reversed
+%   t = 3T/4  x = 0,  v rightwards all kinetic                         <->  current reversed
+% Amplitude drawn 0.45 cm; equilibrium (x = 0) of the block's centre at 1.75 cm from the wall.
+\begin{tikzpicture}
+\foreach \k/\xs/\vel/\lab in {0/0.45/0/{$t=0$},1/0/-1/{$t=T/4$},2/-0.45/0/{$t=T/2$},3/0/1/{$t=3T/4$}}{
+\begin{scope}[xshift=3.6*\k cm]
+  % wall and floor
+  \path[ground,draw=none] (-0.16,0) rectangle (0,0.85);
+  \draw[outline] (0,0) -- (0,0.85);
+  \fill[ground strip] (0,0) rectangle (2.9,-0.12);
+  \draw[outline] (0,0) -- (2.9,0);
+  % spring from the wall to the block's left face, then the block
+  \pgfmathsetmacro\xl{1.45+\xs}
+  \pgfmathsetmacro\p{(\xl-0.3)/9}
+  \draw[cInk,thin line] (0,0.32) -- ++(0.15,0)
+    plot[domain=0:18*pi,samples=200,smooth,variable=\t]
+      ({0.15+\p*\t/(2*pi)+0.03*(1-cos(\t r))},{0.32+0.13*sin(\t r)}) -- (\xl,0.32);
+  \draw[body] (\xl,0) rectangle ({\xl+0.6},0.64);
+  % equilibrium mark
+  \draw[guide] (1.75,-0.12) -- (1.75,0.95);
+  \ifdim\xs pt>0pt \draw[dim] (1.75,0.82) -- ({1.75+\xs},0.82); \node[cSteel,anchor=south west,inner sep=1pt] at ({1.75+\xs},0.75) {$A$}; \fi
+  \ifdim\xs pt<0pt \draw[dim] (1.75,0.82) -- ({1.75+\xs},0.82); \node[cSteel,anchor=south east,inner sep=1pt] at ({1.75+\xs},0.75) {$A$}; \fi
+  \ifnum\vel=-1 \draw[velocity] (1.75,0.9) -- (0.95,0.9); \node[cFor,anchor=south] at (1.35,0.95) {$v$}; \fi
+  \ifnum\vel=1 \draw[velocity] (1.75,0.9) -- (2.55,0.9); \node[cFor,anchor=south] at (2.15,0.95) {$v$}; \fi
+  % energy bars: spring energy (plum, like U_E) and kinetic energy (accent, like U_B)
+  \pgfmathsetmacro\uu{1-abs(\vel)}\pgfmathsetmacro\kk{abs(\vel)}
+  \draw[thin line] (1.0,-1.5) -- (2.2,-1.5);
+  \draw[U bar] (1.15,-1.5) rectangle (1.5,{-1.5+0.75*\uu+0.001});
+  \draw[K bar] (1.7,-1.5) rectangle (2.05,{-1.5+0.75*\kk+0.001});
+  \node[anchor=north,cPlum] at (1.32,-1.52) {$U$};
+  \node[anchor=north,cAcc] at (1.88,-1.52) {$K$};
+  \node[anchor=south] at (1.6,1.35) {\lab};
+\end{scope}}
+\end{tikzpicture}

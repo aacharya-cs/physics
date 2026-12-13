@@ -19,11 +19,17 @@ surfaces over a useful range, not fundamental laws. Leonardo da Vinci recorded t
 in the 1490s, Guillaume Amontons rediscovered and published them in 1699, and Charles-Augustin de Coulomb
 extended them in the 1780s, distinguishing static from kinetic friction. A rough microscopic picture
 explains them. Even polished surfaces are bumpy on a small scale and touch only at the tips of their
-bumps, so the true area of contact is a tiny fraction of the apparent one. Pressing harder flattens the
+bumps, so the true area of contact is a tiny fraction of the apparent one (Figure~\ref{fig:contact}). Pressing harder flattens the
 tips and enlarges the true area roughly in proportion to $N$, which is why friction grows with $N$ and
 ignores the apparent area; a full theory lies beyond this book. What lies
 within it is a careful treatment of the angle of repose and of a genuine optimisation problem: finding
 the direction in which to pull so as to drag a body with the least possible force.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{fric_contact}
+\figcaption{fig:contact}{Two rough surfaces in profile (heights exaggerated). They touch only where bumps meet (circled). A larger normal force presses the bumps flatter and brings more of them into contact, so the true contact area, and with it the friction, grows roughly in proportion to $N$, whatever the apparent area of the faces.}
+\end{figure}
 
 \section{Static and Kinetic Friction}
 
@@ -64,7 +70,7 @@ is no law that $\mu\le1$. That $\mu_k$ is smaller than $\mu_s$ also has a plausi
 at rest have time to settle into each other and bond more firmly at the contact points than surfaces
 that are sliding past.
 
-These rules turn into the procedure promised at the start of the chapter, for deciding whether
+The ceiling on static friction turns into the procedure promised at the start of the chapter, for deciding whether
 surfaces slide at all.
 
 \begin{methodbox}{Does it slide? The assume-and-check procedure}
@@ -118,7 +124,8 @@ $f_{\text{req}}\le\SI{8}{N}$, that is while $a\le 8/2=\SI{4}{m/s^2}$ (which is $
 $F_{\max}=(5)(4)=\SI{20}{N}$.
 
 \stepn{3} \textbf{(b) $F=\SI{30}{N}>F_{\max}$, so the blocks slip.} Kinetic friction
-$\mu_kmg=\SI{6}{N}$ now acts forwards on the upper block and, by the third law, backwards on the lower.
+$\mu_kmg=\SI{6}{N}$ now acts forwards on the upper block and, by the third law, backwards on the lower
+(Figure~\ref{fig:stacked}).
 Upper block: $a_1=6/2=\SI{3}{m/s^2}$. Lower block: $a_2=(30-6)/3=\SI{8}{m/s^2}$.
 
 \stepn{4} \textbf{Check.} $a_2>a_1$, so the lower block does slide forwards relative to the upper one,
@@ -129,10 +136,16 @@ lower block's equation.
 \ans{\SI{20}{N}; \SI{3}{m/s^2} and \SI{8}{m/s^2}}
 \end{exbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{fric_stacked}
+\figcaption{fig:stacked}{The stacked blocks of part~(b), with the upper block lifted off to show the horizontal forces on each. The two friction forces are a third-law pair: forwards on the upper block, which it accelerates, and backwards on the lower block, which it holds back. The lower block still outruns the upper one, so the surfaces slip.}
+\end{figure}
+
 \begin{trapbox}{friction opposes sliding, not motion}
 Friction opposes the \emph{relative} sliding (or tendency to slide) of the two surfaces in contact, and
 that is not the same as opposing the motion. In the example above, friction pushes the upper block
-\emph{forwards}, in the direction it moves. When a person walks, static friction on the shoe points forwards
+\emph{forwards}, in the direction it moves (Figure~\ref{fig:stacked}). When a person walks, static friction on the shoe points forwards
 and is the only horizontal force that accelerates the walker; a car speeds up for the same reason. Ask which
 way the surfaces would slip without friction, and friction points the other way.
 \end{trapbox}
@@ -148,8 +161,14 @@ more than a tilting board.
 When friction is limiting, the resultant of the normal force and friction (the total contact force)
 makes an angle $\lambda$ with the normal, where $\tan\lambda=\dfrac{(f_s)_{\max}}{N}=\mu_s$. Below the
 limit the contact force leans by less than $\lambda$: it can point anywhere inside a cone of half-angle
-$\lambda$ about the normal, and sliding begins when the forces demand that it lean further.
+$\lambda$ about the normal (Figure~\ref{fig:cone}), and sliding begins when the forces demand that it lean further.
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{fric_cone}
+\figcaption{fig:cone}{The cone of friction, seen edge-on. The floor's total force $R$ on the block (normal part $N$ plus friction $f$) can lean from the normal by up to the angle of friction $\lambda$, where $f$ reaches $\mu_sN$. Any direction inside the shaded cone can be supplied by static friction; a direction outside it cannot, and the block slides.}
+\end{figure}
 
 \begin{derivbox}{The angle of repose}
 Tilt a rough incline until a block is just on the verge of sliding; the angle of the incline at that
@@ -191,7 +210,7 @@ contains the level floor as the special case $\theta=0$.
 A body on an incline (angle $\theta$) is pulled by a force $F$ aimed at angle $\beta$ \emph{above the
 incline surface}, and is on the verge of sliding up (so friction $\mu N$ acts \emph{down}-slope,
 opposing the impending motion). Because the body is on the verge of sliding, $\mu$ here means
-$\mu_s$. We want the $\beta$ that makes $F$ smallest.
+$\mu_s$. The goal is the $\beta$ that makes $F$ smallest.
 \stepn{1} \textbf{Resolve into incline axes.} Split the pull into a part along the surface, $F\cos\beta$,
 and a part lifting off it, $F\sin\beta$. \emph{Along} the incline (up positive), the pull must overcome
 both the gravity component and friction:
@@ -294,7 +313,7 @@ $\mu_s$; $\mu_k$ matters only once it moves.}
 needed to just start it moving is:}
 {\SI{50}{N}}{\SI{5}{N}}{\SI{20}{N}}{\SI{100}{N}\archans{A}{$f_{\max}=\mu_s mg=0.5(10)(10)=\SI{50}{N}$.
 Any smaller force is matched by static friction and nothing moves. Option (D) is the block's weight,
-and (B) forgets $g$.}}
+and (B) forgets $g$. Options (B) and (C) are below $f_{\max}$, so static friction simply matches them.}}
 
 \archq{Will it move? The self-adjusting check}
 {``A force $F$ is applied to a block on a rough floor; find the friction, or the acceleration.''}
@@ -307,7 +326,7 @@ a block that is not moving, $f$ is usually less.}
 ($g=\SI{10}{m/s^2}$). Its acceleration is:}
 {zero}{\SI{1}{m/s^2}}{\SI{2}{m/s^2}}{\SI{4}{m/s^2}\archans{C}{$f_{\max}=\mu_s mg=0.3(5)(10)=\SI{15}{N}<\SI{20}{N}$,
 so it slides, with $f=\mu_k mg=\SI{10}{N}$: $a=\dfrac{20-10}{5}=\SI{2}{m/s^2}$. Option (B) wrongly uses
-$\mu_s$ for the sliding block, and (D) ignores friction.}}
+$\mu_s$ for the sliding block, and (D) ignores friction. Option (A) assumes the block stays put, but \SI{20}{N} exceeds the \SI{15}{N} static friction can supply.}}
 
 \archq{Sliding down a rough incline}
 {``A block slides down a rough incline; find its acceleration, or the friction needed to hold it.''}
@@ -320,7 +339,7 @@ about:}
 {zero}{\SI{0.67}{m/s^2}}{\SI{5}{m/s^2}}{\SI{8.7}{m/s^2}\archans{B}{
 $a=g(\sin30^\circ-\mu_k\cos30^\circ)=10(0.5-0.5\times0.866)=10(0.067)\approx\SI{0.67}{m/s^2}$, barely
 sliding, since $\mu_k$ is close to $\tan30^\circ=0.577$. Option (C) ignores friction, and (D) is
-$g\cos30^\circ$, a confusion of components.}}
+$g\cos30^\circ$, a confusion of components. Option (A) would need $\mu_k=\tan30^\circ$ exactly.}}
 
 \archq{Friction as the centripetal force on a level road}
 {``What is the maximum speed a car can round a flat curve without skidding?''}
@@ -334,7 +353,7 @@ $m$, so it cancels exactly.}
 speed is:}
 {\SI{10}{m/s}}{\SI{14.1}{m/s}}{\SI{20}{m/s}}{\SI{200}{m/s}\archans{B}{
 $v_{\max}=\sqrt{\mu_s rg}=\sqrt{0.4(50)(10)}=\sqrt{200}\approx\SI{14.1}{m/s}$. Option (D) forgets the
-square root, and (C) is $\mu_s r$, which forgets $g$ and the root.}}
+square root, and (C) is $\mu_s r$, which forgets $g$ and the root. Option (A) is below the limit: a safe speed, not the maximum.}}
 
 \archq{The least force needed to drag a block}
 {``At what angle should a rope be pulled to move a block with the least force?''}
@@ -346,4 +365,4 @@ friction, and up to the angle of friction the gain outweighs the loss of horizon
 {The least force to drag a block is obtained by pulling at an angle equal to:}
 {$0^\circ$}{$45^\circ$}{the angle of friction $\lambda$}{$90^\circ$\archans{C}{Minimising
 $F=\dfrac{\mu_s mg}{\cos\beta+\mu_s\sin\beta}$ gives $\tan\beta=\mu_s$, that is, $\beta=\lambda$.
-Option (B) is correct only in the special case $\mu_s=1$.}}
+Option (B) is correct only in the special case $\mu_s=1$. Option (A), a horizontal pull, does nothing to reduce the normal force and friction; (D), a vertical pull, has no component along the floor at all.}}

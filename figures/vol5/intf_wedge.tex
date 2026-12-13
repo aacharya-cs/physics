@@ -1,0 +1,35 @@
+% intf_wedge: fringes of an air wedge (fig:intf-wedge).
+% Two flat glass plates touch along a line at x = 0 and are held apart at x = 6 by a thin
+% spacer; the air gap t = alpha x (angle hugely exaggerated in (a)).  Monochromatic light falls
+% from above.  In reflected light one of the two reflections (air to glass, at the lower plate)
+% gains pi, so the reflected intensity is proportional to sin^2(2 pi t/lambda) and is zero where
+% 2t = m lambda, at x_m = m lambda/(2 alpha): equally spaced dark fringes, drawn here with the
+% spacing lambda/(2 alpha) = 1.0 drawing unit, the first one on the line of contact.
+% (b) The fringes seen from above: straight bands parallel to the contact line, I(x) = sin^2(pi x).
+\begin{tikzpicture}
+  % (a) side view
+  \begin{scope}
+    \filldraw[glass] (0,-0.4) rectangle (6.3,0);
+    \filldraw[glass] (0,0) -- (6.3,0.38) -- ++(0.02,0.35) -- (-0.02,0.35) -- cycle;
+    \fill[cInk] (6.0,0.18) circle[radius=0.17];
+    \node[anchor=west,font=\footnotesize] at (6.25,0.12) {spacer};
+    \foreach \x in {2.9,4.2,5.4}
+      \draw[ray=0.55] (\x,1.45) -- (\x,{0.0633*\x+0.35});
+    \node[anchor=east,font=\footnotesize,align=right] at (-0.08,0.05) {line of\\contact};
+    \node[anchor=south east,font=\footnotesize,align=right] at (-0.08,0.42) {air wedge,\\angle $\alpha$};
+    \foreach \m in {0,...,6}
+      \draw[guide] (\m,-0.4) -- (\m,-1.0);
+    \node[anchor=west,font=\footnotesize] at (6.35,-0.75) {dark where $2t=m\lambda$};
+  \end{scope}
+  % (b) top view of the fringes
+  \begin{scope}[yshift=-2.3cm]
+    \foreach \i in {0,...,125}{
+      \pgfmathtruncatemacro{\p}{round(100*sin(9*(\i+0.5))*sin(9*(\i+0.5)))}
+      \fill[cAmber!\p!cInk] ({\i*0.05},-0.6) rectangle ({min(\i*0.05+0.051,6.3)},0.6);}
+    \draw[thin line,cInk] (0,-0.6) rectangle (6.3,0.6);
+    \draw[dim] (2,-1.05) -- node[knockout,text=cSteel] {$\lambda/(2\alpha)$} (3,-1.05);
+    \draw[dimtick] (2,-0.6) -- (2,-1.2);
+    \draw[dimtick] (3,-0.6) -- (3,-1.2);
+    \node[anchor=west,font=\footnotesize,align=left] at (6.35,0) {seen from\\above};
+  \end{scope}
+\end{tikzpicture}

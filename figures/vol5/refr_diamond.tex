@@ -1,0 +1,41 @@
+% refr_diamond: why a diamond sparkles and a glass copy does not (fig:refr-diamond).
+% Section of a round brilliant: girdle half-width 1.6, table half-width 0.9 at height 0.5,
+% pavilion facets at 40.75 deg to the girdle plane (culet at depth 1.6 tan 40.75 = 1.379).
+% A ray enters the table vertically at x = 0.3 (normal incidence, no bending) and meets the
+% right pavilion facet at (0.3,-1.120) with angle of incidence 40.75 deg.
+% (a) Diamond, n = 2.42, i_c = 24.4 deg: totally reflected, direction 171.5 deg; meets the left
+%     facet at (-0.426,-1.012) with i = 57.75 deg > i_c: reflected again, direction 107 deg;
+%     reaches the table at (-0.888,0.5) with i = 17 deg < i_c and leaves at
+%     sin r = 2.42 sin 17 deg, r = 45.0 deg from the vertical (direction 135 deg).
+% (b) Glass, n = 1.5, i_c = 41.8 deg: 40.75 < 41.8, so the ray refracts out of the back,
+%     sin r = 1.5 sin 40.75 deg, r = 78.3 deg from the outward normal (normal at -49.25 deg,
+%     emergent direction -127.5 deg), only 12 deg from the facet itself.
+\begin{tikzpicture}
+  \newcommand{\stone}{%
+    \filldraw[glass] (-0.9,0.5) -- (0.9,0.5) -- (1.6,0) -- (0,-1.379) -- (-1.6,0) -- (-0.9,0.5) -- cycle;
+    \draw[glass,fill=none] (-1.6,0) -- (1.6,0);}
+  % (a) diamond
+  \begin{scope}
+    \stone
+    \draw[ray=0.5] (0.3,1.45) -- (0.3,0.5);
+    \draw[ray=0.5] (0.3,0.5) -- (0.3,-1.120);
+    \draw[ray=0.55] (0.3,-1.120) -- (-0.426,-1.012);
+    \draw[ray=0.5] (-0.426,-1.012) -- (-0.888,0.5);
+    \draw[ray=0.6] (-0.888,0.5) -- ++(135:1.1);
+    \draw[guide] (0.3,-1.120) -- ++(130.75:0.75);
+    \draw[guide] (0.3,-1.120) -- ++(-49.25:0.45);
+    \node[anchor=west,align=left,font=\footnotesize] at (0.72,-1.12) {$41^\circ>i_c$:\\totally reflected};
+    \node[anchor=north,align=center] at (0,-1.55) {(a) diamond, $n=2.42$, $i_c=24.4^\circ$:\\the light returns through the top};
+  \end{scope}
+  % (b) glass
+  \begin{scope}[xshift=6.2cm]
+    \stone
+    \draw[ray=0.5] (0.3,1.45) -- (0.3,0.5);
+    \draw[ray=0.5] (0.3,0.5) -- (0.3,-1.120);
+    \draw[ray=0.6] (0.3,-1.120) -- ++(-127.5:1.25);
+    \draw[guide] (0.3,-1.120) -- ++(130.75:0.75);
+    \draw[guide] (0.3,-1.120) -- ++(-49.25:0.6);
+    \node[anchor=west,align=left,font=\footnotesize] at (0.72,-1.12) {$41^\circ<i_c$:\\leaks out};
+    \node[anchor=north,align=center] at (0,-1.55) {(b) glass, $n=1.5$, $i_c=41.8^\circ$:\\the light escapes at the back};
+  \end{scope}
+\end{tikzpicture}

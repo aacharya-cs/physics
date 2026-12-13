@@ -1,0 +1,30 @@
+% meas_timings: five timings of a pendulum, their mean and mean absolute error (Ch 1, fig:meas-timings)
+% Readings 1.52, 1.48, 1.55, 1.50, 1.45 s; mean 1.50 s; deviations +0.02, -0.02, +0.05, 0, -0.05;
+% mean absolute error (0.02+0.02+0.05+0+0.05)/5 = 0.028 s, so the band is 1.472 to 1.528 s.
+% Scale: 0.01 s = 0.75 cm, so x = 0.75*(100 t - 142).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\X#1{{0.75*(100*#1-142)}}
+  % band of +/- one mean absolute error
+  \fill[cPrim!12] (\X{1.472},0.25) rectangle (\X{1.528},5.55);
+  \draw[cPrim,thin line,dash pattern=on 3pt off 2pt] (\X{1.50},0.0) -- (\X{1.50},5.75);
+  \node[cPrim,anchor=south] at (\X{1.50},5.75) {mean $\bar a=\SI{1.50}{s}$};
+  % axis
+  \draw[outline,-{Stealth[length=2mm,width=1.5mm]}] (\X{1.42},0) -- (\X{1.585},0) node[anchor=west] {$t$ (s)};
+  \foreach \t in {1.44,1.46,1.48,1.50,1.52,1.54,1.56} {
+    \draw[thin line] (\X{\t},0) -- (\X{\t},-0.08) node[anchor=north,font=\footnotesize] {$\t$};
+  }
+  % the five readings, one per row, with their deviations from the mean
+  \foreach \t/\y/\d in {1.52/5/{+0.02},1.48/4/{-0.02},1.55/3/{+0.05},1.50/2/{},1.45/1/{-0.05}} {
+    \pgfmathsetmacro\xt{0.75*(100*\t-142)}
+    \pgfmathsetmacro\xm{(\xt+6)/2}
+    \draw[cSteel,construction] (6,\y) -- (\xt,\y);
+    \node[dot,cInk,minimum size=4pt] at (\xt,\y) {};
+    \node[cSteel,anchor=south,font=\footnotesize,inner sep=2pt] at (\xm,\y) {$\d$};
+  }
+  \node[cSteel,anchor=west,font=\footnotesize] at (6.1,2) {$0$};
+  \foreach \y/\n in {5/1,4/2,3/3,2/4,1/5} \node[anchor=east,font=\footnotesize] at (\X{1.42},\y) {reading \n};
+  % band label
+  \draw[dim,cPrim] (\X{1.472},0.45) -- (\X{1.528},0.45);
+  \node[cPrim,anchor=west,font=\footnotesize,align=left] at (\X{1.56},0.75)
+    {$\bar a\pm\Delta\bar a$\\ $\Delta\bar a=\SI{0.028}{s}$};
+\end{tikzpicture}

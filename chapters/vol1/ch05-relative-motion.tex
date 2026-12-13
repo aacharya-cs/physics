@@ -1,10 +1,10 @@
 \ncertchapter{5}{Relative Motion}\chlabel{ch:relative}
 
-Every velocity is measured relative to something. When we say a car moves at \SI{60}{km/h}, we mean
+Every velocity is measured relative to something. A car said to move at \SI{60}{km/h} moves at that speed
 relative to the road; a passenger walking down the aisle of a train has one speed relative to the train
 and another relative to the platform. The body (or the set of axes fixed to it) from which positions and
-velocities are measured is called a \textbf{frame of reference}. Usually the frame is so obvious that we
-never name it, but in a whole class of problems it is the entire point, and naming it carelessly
+velocities are measured is called a \textbf{frame of reference}. Usually the frame is so obvious that it
+goes unnamed, but in a whole class of problems it is the entire point, and naming it carelessly
 produces nonsense.
 
 Fortunately, the rule connecting two frames is a single line of vector subtraction, and it does not
@@ -50,9 +50,16 @@ The acceleration rule has a useful consequence. If two bodies have the \emph{sam
 their relative acceleration is zero, so each sees the other move in a straight line at constant
 velocity. Two stones thrown at the same instant from the same point, with different velocities, both
 fall at $g$; relative to one another gravity cancels, and their separation simply grows as
-$|\vv_1-\vv_2|\,t$. The parabolas of \chref{ch:projectiles} become straight lines in the right frame.
+$|\vv_1-\vv_2|\,t$. The parabolas of \chref{ch:projectiles} become straight lines in the right frame
+(Figure~\ref{fig:twostones}).
 The same is true, more simply, of two bodies that both move at constant velocity (both accelerations
 zero); Section~\ref{sec:closest} uses this to find how close they come.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{rel_twostones}
+\figcaption{fig:twostones}{Two stones thrown together from one point, with different velocities, shown at three equal intervals. Each follows its own parabola, yet the line joining them keeps the same direction, that of $\vv_1-\vv_2$, and grows in proportion to the time. Seen from either stone, the other moves in a straight line at constant velocity: gravity has cancelled.}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
@@ -78,7 +85,7 @@ Figure~\ref{fig:relative}. Its components are $v_{\text{boat}}\cos\theta$
 across the river and $v_{\text{current}}-v_{\text{boat}}\sin\theta$ downstream.
 \stepn{2} \textbf{Time.} Only the cross-component carries the boat over, so the crossing time is
 $t=d/(v_{\text{boat}}\cos\theta)$. This is least when $\cos\theta=1$, that is $\theta=0$: head straight
-across, and $t_{\min}=d/v_{\text{boat}}$, whatever the current.
+across, and $t_{\min}=d/v_{\text{boat}}$, whatever the current (Figure~\ref{fig:strategies}, left).
 \stepn{3} \textbf{Drift.} The downstream distance travelled in that time is
 \[
 x=\big(v_{\text{current}}-v_{\text{boat}}\sin\theta\big)\frac{d}{v_{\text{boat}}\cos\theta}.
@@ -86,9 +93,9 @@ x=\big(v_{\text{current}}-v_{\text{boat}}\sin\theta\big)\frac{d}{v_{\text{boat}}
 It vanishes when $\sin\theta=v_{\text{current}}/v_{\text{boat}}$, which requires
 $v_{\text{boat}}>v_{\text{current}}$. The cross-speed is then
 $v_{\text{boat}}\cos\theta=\sqrt{v_{\text{boat}}^2-v_{\text{current}}^2}$, smaller than $v_{\text{boat}}$,
-so the crossing takes longer than $t_{\min}$.
+so the crossing takes longer than $t_{\min}$ (Figure~\ref{fig:strategies}, right).
 \stepn{4} \textbf{When the current is faster.} If $v_{\text{current}}\ge v_{\text{boat}}$, zero drift is
-impossible, and we minimise $x$ instead. Writing $x=(d/v_{\text{boat}})\,f(\theta)$ with
+impossible, and the aim becomes minimising $x$ instead. Writing $x=(d/v_{\text{boat}})\,f(\theta)$ with
 $f=(v_{\text{current}}-v_{\text{boat}}\sin\theta)/\cos\theta$ and differentiating by the quotient rule
 (the least drift is where $f'=0$, \chref{ch:toolkit}),
 \[
@@ -100,6 +107,12 @@ $\cos\theta=\sqrt{v_{\text{current}}^2-v_{\text{boat}}^2}\big/v_{\text{current}}
 $(v_{\text{current}}^2-v_{\text{boat}}^2)/v_{\text{current}}$, so $f=\sqrt{v_{\text{current}}^2-v_{\text{boat}}^2}$
 and the least possible drift is $x_{\min}=d\sqrt{v_{\text{current}}^2-v_{\text{boat}}^2}\big/v_{\text{boat}}$.
 \end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{rel_strategies}
+\figcaption{fig:strategies}{The two goals, drawn for a boat five units fast in a three-unit current. Left: heading straight across (orange) puts all the boat's own speed into crossing, so the time is least, but the current carries the boat downstream along the slanted green path. Right: heading upstream at $\theta$ cancels the current and the boat lands opposite, but only $\sqrt{5^2-3^2}=4$ units of its speed are left for crossing, so it takes longer.}
+\end{figure}
 
 \begin{keybox}{Minimum time and minimum drift}
 \textbf{Minimum time:} head straight across. The crossing time is $t=d/v_{\text{boat}}$, independent of the
@@ -171,7 +184,13 @@ The term $-\vv_{\text{walker}}$ points backwards, so the rain seems to arrive fr
 towards the walker. The umbrella should be held along this \emph{apparent} direction, tilted forward. If the
 rain falls vertically at $v_{\text{rain}}$, the two velocities are perpendicular: the tilt from the
 vertical is given by $\tan\theta=v_{\text{walker}}/v_{\text{rain}}$, and the apparent speed is
-$\sqrt{v_{\text{rain}}^2+v_{\text{walker}}^2}$. The faster the walk, the greater the tilt.
+$\sqrt{v_{\text{rain}}^2+v_{\text{walker}}^2}$ (Figure~\ref{fig:rain}). The faster the walk, the greater the tilt.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{rel_rain}
+\figcaption{fig:rain}{Rain falling vertically, seen by a walker. Adding $-\vv_{\text{walker}}$ to $\vv_{\text{rain}}$ tips the apparent rain so that it arrives from in front, at $\theta$ from the vertical with $\tan\theta=v_{\text{walker}}/v_{\text{rain}}$; the umbrella is tilted forward by the same angle, to face it.}
+\end{figure}
 
 \section{Closest Approach}\label{sec:closest}
 
@@ -188,14 +207,14 @@ is at the foot of that perpendicular (Figure~\ref{fig:closest}).
 
 \begin{keybox}{Minimum distance of approach}
 With axes chosen so that $\vr_0=(x_0,y_0)$ and $\vv_{AB}=(v_x,v_y)$, of magnitude $v_{AB}$, the least
-separation and the time at which it occurs are
+separation and the time $t_{\text{c}}$ at which it occurs (the time of closest approach) are
 \[
-d_{\min}=\frac{|x_0v_y-y_0v_x|}{v_{AB}},\qquad t_{\min}=-\frac{x_0v_x+y_0v_y}{v_{AB}^2}.
+d_{\min}=\frac{|x_0v_y-y_0v_x|}{v_{AB}},\qquad t_{\text{c}}=-\frac{x_0v_x+y_0v_y}{v_{AB}^2}.
 \]
 The numerator of $d_{\min}$ is $|\vr_0\ex\vv_{AB}|$ (only the $\khat$ term of the cross product of
 \chref{ch:vectors} survives for vectors in the $xy$-plane), the area of the parallelogram the two vectors span; dividing by the base $v_{AB}$ leaves its height, the perpendicular distance. The
-numerator of $t_{\min}$ is $-\vr_0\cdot\vv_{AB}$, so $t_{\min}$ is the distance $A$ must travel along its
-relative path to the foot of the perpendicular, divided by the relative speed. If $t_{\min}$ comes out
+numerator of $t_{\text{c}}$ is $-\vr_0\cdot\vv_{AB}$, so $t_{\text{c}}$ is the distance $A$ must travel along its
+relative path to the foot of the perpendicular, divided by the relative speed. If $t_{\text{c}}$ comes out
 negative, the bodies are already separating and the closest approach was at $t=0$.
 \end{keybox}
 
@@ -218,7 +237,7 @@ $\vv_{AB}=(6,0)-(0,-8)=(6,8)$~\si{km/h}, of magnitude \SI{10}{km/h}.
 
 \stepn{2} \textbf{Least distance.} $d_{\min}=|0\times8-(-10)\times6|/10=\SI{6}{km}$.
 
-\stepn{3} \textbf{When.} $t_{\min}=-(0\times6+(-10)\times8)/10^2=\SI{0.8}{h}=48$ minutes, that is, at
+\stepn{3} \textbf{When.} $t_{\text{c}}=-(0\times6+(-10)\times8)/10^2=\SI{0.8}{h}=48$ minutes, that is, at
 12:48.
 
 The geometry agrees: as seen from $B$, ship $A$ starts \SI{10}{km} to the south and heads at
@@ -269,7 +288,7 @@ current would leave the boat no speed with which to cross.}
 taken to reach the point \emph{directly opposite} the start is:}
 {\SI{25}{s}}{\SI{20}{s}}{\SI{33}{s}}{impossible\archans{A}{To land opposite, the useful speed is
 $\sqrt{10^2-6^2}=\SI{8}{m/s}$, so $t=200/8=\SI{25}{s}$. Option (B), \SI{20}{s}, is the shortest-time
-route, which drifts \SI{120}{m} downstream; (C) is $200/6$, the current's speed used by mistake.}}
+route, which drifts \SI{120}{m} downstream; (C) is $200/6$, the current's speed used by mistake. Option (D) would be right only if the current were faster than the boat.}}
 
 \archq{Relative velocity of two vehicles}
 {``Two trains (or cars) move with given speeds; find their relative velocity, or the time to pass each
@@ -282,7 +301,7 @@ of itself.}
 {Two trains move towards each other on parallel tracks at \SI{60}{km/h} and \SI{40}{km/h}. Their relative speed is:}
 {\SI{20}{km/h}}{\SI{50}{km/h}}{\SI{100}{km/h}}{\SI{72}{km/h}\archans{C}{Opposite directions:
 $v_{AB}=60-(-40)=\SI{100}{km/h}$. Option (A) is the same-direction answer; (D),
-$\sqrt{60^2+40^2}$, would apply only if the tracks were perpendicular.}}
+$\sqrt{60^2+40^2}$, would apply only if the tracks were perpendicular. Option (B) is the average of the two speeds.}}
 
 \archq{Rain and the tilted umbrella}
 {``Rain falls vertically at $v_{\text{rain}}$ while a man walks at $v_{\text{walker}}$; at what angle
@@ -295,7 +314,7 @@ apparent speed is $\sqrt{v_{\text{rain}}^2+v_{\text{walker}}^2}$.}
 {Rain falls vertically at \SI{4}{m/s}; a man walks at \SI{3}{m/s}. The apparent speed of the rain is:}
 {\SI{1}{m/s}}{\SI{7}{m/s}}{\SI{12}{m/s}}{\SI{5}{m/s}\archans{D}{The two are perpendicular, so
 the apparent speed is $\sqrt{4^2+3^2}=\SI{5}{m/s}$, at $\tan^{-1}(3/4)\approx37^\circ$ from the
-vertical. Options (A) and (B) treat the velocities as parallel.}}
+vertical. Options (A) and (B) treat the velocities as parallel. Option (C) multiplies the speeds.}}
 
 \archq{Boat upstream and downstream}
 {``A boat of still-water speed $v_b$ travels up and down a river flowing at $v_r$; find the times or
@@ -310,7 +329,7 @@ lower.}
 trip downstream and back is:}
 {\SI{8}{km/h}}{\SI{7.5}{km/h}}{\SI{10}{km/h}}{\SI{6}{km/h}\archans{B}{The leg speeds are $8+2=10$ and
 $8-2=\SI{6}{km/h}$. Average speed $=(v_b^2-v_r^2)/v_b=(64-4)/8=\SI{7.5}{km/h}$. Option (A) is the
-arithmetic mean of 10 and 6, which ignores the longer time spent on the slow leg.}}
+arithmetic mean of 10 and 6, which ignores the longer time spent on the slow leg. Options (C) and (D) are the downstream and upstream speeds alone.}}
 
 \archq{River crossing when the current is faster than the boat}
 {``The river flows faster than the boat can move through the water; find the least possible drift, or
@@ -323,20 +342,20 @@ $\sin\theta=v_r/v_b$, which has no solution when $v_r>v_b$.}
 least possible drift downstream is:}
 {zero}{\SI{75}{m}}{\SI{133}{m}}{\SI{167}{m}\archans{C}{Head upstream at $\sin\theta=3/5$. Then
 $x_{\min}=d\sqrt{v_r^2-v_b^2}/v_b=100\times4/3\approx\SI{133}{m}$. Option (D) is the drift when heading
-straight across, $100\times5/3$; (A) would need $v_b>v_r$.}}
+straight across, $100\times5/3$; (A) would need $v_b>v_r$. Option (B), $100\times3/4$, inverts the ratio $4/3$.}}
 
 \archq{Minimum distance between two moving bodies}
 {``Two bodies move with constant velocities along different lines; find their least separation, or
 when it occurs.''}
 {Work in the frame of one body, $B$. There $A$ moves in a straight line from $\vr_0$ with
 $\vv_{AB}=\vv_A-\vv_B$, and the least distance is the perpendicular distance from $B$ to that line:
-$d_{\min}=|x_0v_y-y_0v_x|/v_{AB}$, reached at $t_{\min}=-(x_0v_x+y_0v_y)/v_{AB}^2$.}
+$d_{\min}=|x_0v_y-y_0v_x|/v_{AB}$, reached at $t_{\text{c}}=-(x_0v_x+y_0v_y)/v_{AB}^2$.}
 {Assuming the bodies meet, or come closest, where their paths cross. They reach the crossing point at
 different times, so it says nothing about the least separation; only the relative motion does.}
 {Particle $A$ starts at the origin moving at \SI{3}{m/s} along $+x$; at the same instant particle $B$
 starts at $(\SI{40}{m},0)$ moving at \SI{4}{m/s} along $+y$. Their least separation is:}
 {zero}{\SI{40}{m}}{\SI{24}{m}}{\SI{32}{m}\archans{D}{In $B$'s frame, $\vr_0=(-40,0)$~\si{m} and
 $\vv_{AB}=(3,-4)$~\si{m/s}, of magnitude \SI{5}{m/s}, so $d_{\min}=|(-40)(-4)-0|/5=\SI{32}{m}$, at
-$t_{\min}=120/25=\SI{4.8}{s}$. (A) assumes they meet where the paths cross, at $(40,0)$, which $A$
+$t_{\text{c}}=120/25=\SI{4.8}{s}$. (A) assumes they meet where the paths cross, at $(40,0)$, which $A$
 reaches only at \SI{13.3}{s}, long after $B$ has left; (B) is merely the starting separation; (C) is
 the distance along the relative path to the closest point, not the perpendicular distance.}}

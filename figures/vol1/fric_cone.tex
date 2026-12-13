@@ -1,0 +1,36 @@
+% fric_cone: the cone of friction (Ch 9, fig:cone)
+% Block on a level floor, mu_s = 0.5, so the angle of friction lambda = arctan 0.5 = 26.6 deg.
+% The total contact force R (crimson) from the floor may point anywhere inside the shaded
+% wedge of half-angle lambda about the normal (the cone, seen edge-on).  Drawn: R leaning
+% by 18 deg (inside: static friction holds), |R| = 2.2 cm, with components N = R cos 18 deg
+% = 2.09 cm (normal) and f = R sin 18 deg = 0.68 cm (along the floor), dashed.  A grey
+% dashed direction at 40 deg lies outside the cone: friction cannot supply it, so the
+% block slides.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetmacro\lam{atan(0.5)}
+  \def\L{2.9}
+  \coordinate (O) at (0,0);
+  % cone (edge-on wedge)
+  \fill[cAcc!15] (O) -- (90+\lam:\L) arc[start angle=90+\lam,end angle=90-\lam,radius=\L] -- cycle;
+  \draw[cAcc,thin line] (90+\lam:\L) -- (O) -- (90-\lam:\L);
+  % floor and block (the block is drawn transparent over the wedge's base)
+  \fill[cSlope] (-2.6,-0.25) rectangle (2.6,0);
+  \draw[outline] (-2.6,0) -- (2.6,0);
+  \draw[body,opacity=0.45] (-0.8,0) rectangle (0.8,0.7);
+  \node[anchor=east,font=\footnotesize,cSteel] at (-0.85,0.35) {block};
+  % normal
+  \draw[guide] (O) -- (0,\L+0.25) node[anchor=south,font=\footnotesize,text=cSteel] {normal};
+  \draw[angle arc] (90:2.45) arc[start angle=90,end angle=90-\lam,radius=2.45];
+  \node at ({90-\lam/2}:2.7) {$\lambda$};
+  % a contact force inside the cone, with its components
+  \def\ph{18}
+  \pgfmathsetmacro\Nl{2.2*cos(\ph)}\pgfmathsetmacro\fl{2.2*sin(\ph)}
+  \draw[component,cCrim] (O) -- (0,\Nl) node[anchor=west,pos=0.6] {$N$};
+  \draw[component,cAcc] (O) -- (-\fl,0) node[anchor=north,inner sep=2pt] {$f$};
+  \draw[parallelogram] (0,\Nl) -- (-\fl,\Nl) -- (-\fl,0);
+  \draw[force] (O) -- (90+\ph:2.2) node[anchor=south east,inner sep=1pt] {$R$};
+  % a direction outside the cone
+  \draw[guide,-smallhead] (O) -- (90+40:2.3);
+  \node[anchor=east,font=\footnotesize,cSteel,align=right] at (90+40:2.35) {outside the cone:\\[-2pt] slides};
+  \node[anchor=west,font=\footnotesize,cAcc,align=left] at (1.35,1.9) {$\tan\lambda=\mu_s$};
+\end{tikzpicture}

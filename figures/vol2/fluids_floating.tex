@@ -1,0 +1,33 @@
+% fluids_floating: the law of floating (Vol II Ch 2, fig:fluids-floating)
+% A floating body displaces its own weight of water, so V_sub/V = rho_body/rho_fluid.
+%  wood  rho = 600 kg/m^3: 60% below the surface (block height 1.5 -> 0.90 below)
+%  ice   rho = 917 kg/m^3: 92% below (block height 1.5 -> 1.38 below)
+%  steel hull: steel is 7.8 times as dense as water, but the hull encloses air, so its
+%  average density is small and it floats high (drawn about 45% of its depth submerged).
+% Water cPrim tint; wood amber; ice white with a primary edge; hull steel shell.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    water/.style={fill=cPrim!12,draw=none}]
+  \def\w{0}
+  \fill[water] (-1.2,-1.9) rectangle (9.6,0);
+  \draw[cPrim,thin line] (-1.2,0) -- (9.6,0);
+  % --------------------------------------------------- wood
+  \draw[fill=cAmber!45,draw=cAmber!70!cInk,thin line] (-0.5,-0.90) rectangle (0.5,0.60);
+  \draw[dim] (0.75,-0.90) -- node[anchor=west,cSteel] {$60\%$} (0.75,0);
+  \node[anchor=north,align=center] at (0.1,-2.0) {wood\\ $\rho=\SI{600}{kg/m^3}$};
+  % --------------------------------------------------- ice
+  \begin{scope}[xshift=3.5cm]
+  \draw[fill=white,draw=cPrim!70!cInk,thin line] (-0.55,-1.38) rectangle (0.55,0.12);
+  \draw[dim] (0.8,-1.38) -- node[anchor=west,cSteel] {$92\%$} (0.8,0);
+  \node[anchor=north,align=center] at (0.1,-2.0) {ice\\ $\rho=\SI{917}{kg/m^3}$};
+  \end{scope}
+  % --------------------------------------------------- hull
+  \begin{scope}[xshift=7.4cm]
+  \fill[white] (-1.2,0.75) -- (1.2,0.75) -- (0.9,-0.6) -- (-0.9,-0.6) -- cycle;
+  \draw[fill=cSteel!70,draw=cInk,thin line,even odd rule]
+     (-1.2,0.75) -- (1.2,0.75) -- (0.9,-0.6) -- (-0.9,-0.6) -- cycle
+     (-1.08,0.75) -- (1.08,0.75) -- (0.82,-0.5) -- (-0.82,-0.5) -- cycle;
+  \node[font=\footnotesize] at (0,0.35) {air};
+  \draw[dim] (1.45,-0.6) -- node[anchor=west,cSteel] {$45\%$} (1.45,0);
+  \node[anchor=north,align=center] at (0,-2.0) {steel hull\\ (average $\rho$ small)};
+  \end{scope}
+\end{tikzpicture}

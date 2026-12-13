@@ -1,10 +1,10 @@
 % fluids_torricelli: speed of efflux from a hole (Vol II Ch 2, fig:fluids-torricelli)
 % Surface (point 1) a height h = 1.8 above a small side hole (point 2); hole a
-% height H = 1.5 above the floor.  Both points are at atmospheric pressure P0, and
+% height h_f = 1.5 above the floor (H in the code).  Both points are at atmospheric pressure P0, and
 % v1 ~ 0 for a wide tank, so Bernoulli gives v = sqrt(2 g h).
 % The jet leaves horizontally and falls freely (projectile, Vol I): with
 % x = v t and drop y = g t^2/2, the drop is y = x^2/(4h), independent of g.
-% It reaches the floor at x = 2 sqrt(h H) = 2 sqrt(2.7) = 3.29.
+% It reaches the floor at x = 2 sqrt(h h_f) = 2 sqrt(2.7) = 3.29.
 \begin{tikzpicture}[x=1cm,y=1cm,
     water/.style={fill=cPrim!10,draw=none},
     num/.style={circle,draw=cInk,thin line,inner sep=0.8pt,font=\footnotesize}]
@@ -36,7 +36,7 @@
   % heights
   \draw[dimtick] (0.1,\H+\h) -- (0.75,\H+\h);
   \draw[dim] (0.55,\H) -- (0.55,\H+\h) node[midway,anchor=west,cSteel] {$h$};
-  \draw[dim] (-3.15,0) -- (-3.15,\H) node[midway,anchor=east,cSteel] {$H$};
+  \draw[dim] (-3.15,0) -- (-3.15,\H) node[midway,anchor=east,cSteel] {$h_{\text{f}}$};
   \draw[dimtick] (-3.25,\H) -- (-3,\H);
-  \draw[dim] (0,-0.45) -- ({2*sqrt(\h*\H)},-0.45) node[midway,anchor=north,cSteel] {$2\sqrt{hH}$};
+  \draw[dim] (0,-0.45) -- ({2*sqrt(\h*\H)},-0.45) node[midway,anchor=north,cSteel] {$2\sqrt{hh_{\text{f}}}$};
 \end{tikzpicture}

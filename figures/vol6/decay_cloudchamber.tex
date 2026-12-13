@@ -1,0 +1,34 @@
+% decay_cloudchamber: what alpha and beta tracks look like in a cloud chamber
+% (Vol VI Ch 4, fig:decay-cloudchamber).  Schematic.
+% (a) An alpha source: every alpha from one transition has the same energy (a sharp line,
+%     fig:decay-betaspec), so the tracks are straight, thick (dense ionisation) and all of
+%     nearly the same length (about 4 cm of air at 5 MeV; drawn 2.6 cm).
+% (b) A beta source: the electrons have every energy from 0 to Q and, being light, are
+%     knocked aside by collisions with atomic electrons, so the tracks are thin, wandering
+%     and of every length.
+% Alpha plum, beta-minus primary (book legend).  Chamber floor pale.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ------------------------------------------------------------- (a) alpha
+  \fill[cSlope,rounded corners=6pt] (-0.4,-1.9) rectangle (3.2,1.9);
+  \node[note,anchor=south west] at (-0.4,1.95) {(a) $\alpha$ source};
+  \shade[ball color=cRock] (0,0) circle[radius=0.13];
+  \foreach \a/\l in {-40/2.58,-30/2.62,-20/2.55,-10/2.63,0/2.6,10/2.56,20/2.61,30/2.57,40/2.62}{
+    \draw[cPlum,curve,line cap=round,double=cPlum,double distance=0.6pt] (\a:0.18) -- (\a:\l);}
+  % ------------------------------------------------------------- (b) beta
+  \begin{scope}[xshift=4.6cm]
+  \fill[cSlope,rounded corners=6pt] (-0.4,-1.9) rectangle (5.4,1.9);
+  \node[note,anchor=south west] at (-0.4,1.95) {(b) $\beta^-$ source};
+  \shade[ball color=cRock] (0,0) circle[radius=0.13];
+  \begin{scope}[cPrim,thin line,line cap=round]
+    \draw plot[smooth,tension=0.7] coordinates {(0.15,0.05) (1.0,0.35) (1.9,0.3) (2.6,0.75) (3.5,0.7) (4.3,1.15) (5.0,1.3)};
+    \draw plot[smooth,tension=0.7] coordinates {(0.15,-0.05) (0.9,-0.25) (1.5,-0.15) (2.2,-0.55) (2.6,-0.4)};
+    \draw plot[smooth,tension=0.7] coordinates {(0.1,0.13) (0.4,0.8) (0.9,1.1) (1.1,1.6)};
+    \draw plot[smooth,tension=0.7] coordinates {(0.12,-0.1) (0.7,-0.9) (1.5,-1.1) (2.4,-1.5) (3.1,-1.35) (4.0,-1.65)};
+    \draw plot[smooth,tension=0.7] coordinates {(0.15,0) (0.8,0.0) (1.4,0.12) (1.9,-0.05)};
+    \draw plot[smooth,tension=0.7] coordinates {(-0.12,0.08) (-0.3,0.6) (-0.15,1.0)};
+    \draw plot[smooth,tension=0.7] coordinates {(0.08,-0.13) (0.35,-0.5) (0.3,-0.8)};
+  \end{scope}
+  \node[font=\footnotesize,anchor=north,align=center] at (2.5,-1.95) {thin, wandering, every length};
+  \end{scope}
+  \node[font=\footnotesize,anchor=north,align=center] at (1.8,-1.95) {short, thick, straight, all one length};
+\end{tikzpicture}

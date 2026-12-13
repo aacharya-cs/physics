@@ -1,0 +1,28 @@
+% rolling_skid: a bowling ball launched with no spin (Ch 15, fig:rollskid; Challenge ex:skid15).
+% Solid sphere, c = 2/5.  While it skids, kinetic friction mu_k M g acts backwards:
+%   v(t) = v0 - mu_k g t      (falls),     omega R (t) = (5/2) mu_k g t   (rises).
+% They meet at t* = 2 v0 / (7 mu_k g), where v = omega R = 5 v0 / 7; after that the ball rolls
+% purely, friction vanishes, and both stay at 5 v0/7 (rolling resistance neglected).
+% Units: time in t*, speed in v0.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=8.6cm, height=5.0cm,
+      xmin=0, xmax=2.0, ymin=0, ymax=1.15,
+      xlabel={$t$}, ylabel={speed},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east},
+      ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90},
+      xtick={1}, xticklabels={$t^*=\dfrac{2v_0}{7\mu_kg}$},
+      ytick={0.7142857,1}, yticklabels={$\tfrac57v_0$,$v_0$}]
+    % shaded slip: the gap between the two lines
+    \addplot[draw=none,fill=cAcc!15,domain=0:1,samples=2] {1-(2/7)*x} \closedcycle;
+    \addplot[draw=none,fill=white,domain=0:1,samples=2] {(5/7)*x} \closedcycle;
+    \addplot[cFor,domain=0:1,samples=2] {1-(2/7)*x};
+    \addplot[cTeal,domain=0:1,samples=2] {(5/7)*x};
+    \addplot[cFor,domain=1:2,samples=2] {5/7};
+    \draw[guide] (axis cs:1,0) -- (axis cs:1,0.714);
+    \draw[guide] (axis cs:0,0.714) -- (axis cs:1,0.714);
+    \node[cFor,anchor=south west,inner sep=2pt] at (axis cs:0.12,0.97) {$v_{\text{cm}}$ (slowed by friction)};
+    \node[cTeal,anchor=north west,inner sep=2pt] at (axis cs:0.5,0.33) {$\omega R$ (spun up by its torque)};
+    \node[anchor=center,cAcc] at (axis cs:0.45,0.6) {slip};
+    \node[cInk,anchor=south,align=center] at (axis cs:1.5,0.74) {pure rolling:\\ $v_{\text{cm}}=\omega R$};
+  \end{axis}
+\end{tikzpicture}

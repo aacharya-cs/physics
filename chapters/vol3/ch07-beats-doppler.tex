@@ -65,7 +65,8 @@ this picture into a formula and finds how often the loud moments come.
 Fix attention on one point, say the listener's ear, and let two sound waves of frequencies $f_1$ and $f_2$ arrive
 there. At that point each wave is a sinusoidal history in time (the second of the two views of a travelling
 wave in \chref{ch:travelling}, Section~\ref{sec:progressive}, where the snapshot and the history were compared): the displacement of the air is $A\sin(2\pi f_1 t)$ for the first and $A\sin(2\pi f_2 t)$ for
-the second. The angle $2\pi f_1t$ is the phase, measured in radians (\chref{ch:toolkit}, Section~\ref{sec:f-sinusoid}): it grows
+the second. Since the argument holds for waves of any kind, the displacement is written $y$, as for a string (for sound it is
+the $s$ of \chref{ch:travelling}). The angle $2\pi f_1t$ is the phase, measured in radians (\chref{ch:toolkit}, Section~\ref{sec:f-sinusoid}): it grows
 by $2\pi$, one full turn, in each period $1/f_1$. Take equal amplitudes $A$ first, and start the clock when both are in
 phase.
 
@@ -171,7 +172,7 @@ one beat per turn gained.}
 
 The phasor picture also handles unequal amplitudes, which the identity does not. If the tones have amplitudes $A_1$ and
 $A_2$, the angle between the phasors at time $t$ is $2\pi\,\Delta f\,t$, and the cosine rule that gave the interference of
-two waves in \chref{ch:standing}, now with a phase difference that grows steadily, gives the resultant amplitude
+two waves in \chref{ch:standing} (Figure~\ref{fig:sup-phasor}), now with a phase difference that grows steadily, gives the resultant amplitude
 \[
 A_{\text{res}}^2=A_1^2+A_2^2+2A_1A_2\cos(2\pi\,\Delta f\,t),
 \]
@@ -232,7 +233,7 @@ direction and watch what the beats do.
 \item Know which way the change moves the unknown's frequency:
   \begin{itemize}
   \item \emph{loading} a fork's prongs with wax adds mass and \emph{lowers} its frequency (a heavier oscillator on the
-  same spring is slower, $\omega=\sqrt{k/m}$, \chref{ch:shmsystems});
+  same spring is slower, $\omega=\sqrt{k/m}$ with $k$ the spring constant, \chref{ch:shmsystems});
   \item \emph{filing} the prongs removes mass and \emph{raises} it;
   \item \emph{tightening} a string raises its frequency, since $f\propto\sqrt{F_T}$ (\chref{ch:travelling}, Section~\ref{sec:wave-equation});
   \item warming an air column raises its frequency, since the speed of sound rises (\chref{ch:wavespeed}) while the
@@ -327,6 +328,16 @@ becomes a rough, harsh buzz. This roughness is what a musician calls dissonance 
 \item \emph{Beyond that} (the width of what hearing scientists call a critical band, about \SI{100}{Hz} at the low end of
 the musical range and wider at high pitch): the ear resolves two separate tones, and there are no beats to hear.
 \end{itemize}
+Figure~\ref{fig:dop-beatregimes} lays these stages out on one scale of $\Delta f$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dop_beatregimes}
+\figcaption{fig:dop-beatregimes}{What the ear makes of two tones as their difference $\Delta f$ grows (logarithmic scale),
+with a sketch of each sound above. Notice that only the band from a fraction of a hertz to about \SI{10}{Hz} gives beats that
+can be counted, and that the boundaries are shaded: they belong to the ear, not to the waves, and vary from listener to
+listener.}
+\end{figure}
 The boundaries are properties of the ear, not of the waves, and they vary from listener to listener; the mathematics of
 Figure~\ref{fig:dop-beats} is the same at any $\Delta f$. Beats are also a property of what happens at one place. Two
 sources of slightly different frequency produce beats everywhere in the room, but with the loud moments occurring at
@@ -346,7 +357,7 @@ syllabi and is included for understanding.}
 The effect is familiar by ear. An ambulance races towards a listener with its siren high and urgent; then it passes, and
 the pitch \emph{drops}, sagging as it recedes, though the siren itself never changed. The same physics lets a radar gun
 clock a car, lets an ultrasound scanner measure blood flow in an artery, and lets astronomers find that distant galaxies
-are rushing away from us. The effect is named after Christian Doppler, who proposed it in 1842; it was tested for
+are rushing away from Earth. The effect is named after Christian Doppler, who proposed it in 1842; it was tested for
 sound in 1845 by Buys Ballot, with trumpeters on an open railway carriage and musicians with perfect pitch beside the
 track.
 
@@ -385,7 +396,7 @@ is decided by the source and its motion. Once a crest is in the air, nothing the
 observer, so on the observer's motion.
 \end{itemize}
 A wave train of crests spaced $\lambda$ apart, moving past an observer at a relative speed $u_{\text{rel}}$, delivers in
-one second a length $u_{\text{rel}}$ of itself, which holds $u_{\text{rel}}/\lambda$ crests. So
+a time $t$ a length $u_{\text{rel}}t$ of itself, which holds $u_{\text{rel}}t/\lambda$ crests: $u_{\text{rel}}/\lambda$ crests per second. So
 \[
 f'=\frac{\text{speed of the crests relative to the observer}}{\text{spacing of the crests}}.
 \]
@@ -415,8 +426,8 @@ apart, and on the far side $\lambda''=vT+v_sT=(v+v_s)/f$. Every later pair of cr
 spacing is the same all along the train. The observer cannot alter it.
 
 \stepn{2} \textbf{The observer sets the rate of meeting} (Figure~\ref{fig:dop-count}). The crests move through the air
-towards O at $v$; O moves towards them at $v_o$. Two bodies approaching each other along a line at speeds $a$ and $b$ close
-the gap between them at $a+b$ (relative velocity, \chref{ch:relative}), so the crests reach O at the relative speed
+towards O at $v$; O moves towards them at $v_o$. Two bodies approaching each other along a line close the gap between
+them at the sum of their speeds (relative velocity, \chref{ch:relative}), so the crests reach O at the relative speed
 $v+v_o$, whatever their spacing.
 
 \stepn{3} \textbf{Combine.} By the rule above, the frequency heard is the relative speed divided by the spacing:
@@ -436,8 +447,8 @@ where it fails.
 \centering
 \tikzfig{dop_count}
 \figcaption{fig:dop-count}{How the observer's motion sets the rate of meeting. The crests, a wavelength apart, move right
-at $v$. Notice that a stationary observer meets in one second only the crests within $v$ of him, while one moving towards
-the source at $v_o$ also meets those he runs into, the crests within $v+v_o$. The spacing $\lambda$ is unchanged; only the
+at $v$. Notice that a stationary observer meets in one second only the crests that start within a distance $v\times\SI{1}{s}$ of him,
+while one moving towards the source at $v_o$ also meets those he runs into, the crests within $(v+v_o)\times\SI{1}{s}$. The spacing $\lambda$ is unchanged; only the
 rate of meeting changes.}
 \end{figure}
 
@@ -553,7 +564,17 @@ f\,\frac{v}{v-u}-f\,\frac{v+u}{v}=f\,\frac{v^2-(v+u)(v-u)}{v(v-u)}=f\,\frac{u^2}
 The two shifts agree to first order in $u/v$ and differ only at second order. At the speed of a car, $u/v\approx0.1$, the
 difference is about one per cent of $f$, small but measurable; as $u$ approaches $v$ it becomes enormous, because the
 moving source's frequency grows without limit while the moving observer's tends to $2f$. In the limit $u\ll v$ only the
-relative speed matters, and the shift is $f\,u/v$ whichever moves.
+relative speed matters, and the shift is $f\,u/v$ whichever moves. Figure~\ref{fig:dop-asymcurves} plots both factors
+against $u/v$: they leave the origin along one line and part only as $u$ becomes a sizeable fraction of $v$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{dop_asymcurves}
+\figcaption{fig:dop-asymcurves}{The ratio $f'/f$ for a moving source and for a moving observer approaching at the same
+speed $u$, with the formula for light (Section~\ref{sec:dop-light}) for comparison. Notice that all three start along the
+line $1+u/v$, so at road speeds (shaded) they are nearly indistinguishable, and that the moving-source curve alone grows
+without limit as $u\to v$. The light curve lies between the other two: it is their geometric mean, the square root of their product.}
+\end{figure}
 
 \begin{trapbox}{source motion and observer motion are not symmetric}
 A source approaching at a speed $u$ does \emph{not} produce the same shift as an observer approaching at the same speed.
@@ -685,7 +706,7 @@ chapter.
 \subsection{Motion at an angle: the passing train}\label{sec:dop-angle}
 
 A train does not drive straight at the listener; it passes at some distance. Figure~\ref{fig:dop-angle} shows the geometry: the
-source moves along the track at $v_s$, and the observer stands a distance $d$ from it. The line from source to observer
+source moves along the track at $v_s$, and the observer stands a distance $d$ from the track. The line from source to observer
 makes an angle $\alpha$ with the source's velocity. Only the first step of Derivation~\ref{der:dop-general} needs a second
 look, because only the source's motion now has a direction of its own.
 
@@ -701,7 +722,7 @@ that at C, the point of closest approach, the velocity is perpendicular to the l
 \emph{Model.} As in Derivation~\ref{der:dop-general}, but S moves in a straight line at an angle $\alpha$ to the line from
 S to O, and O is far away: its distance $r$ is large compared with the distance $v_sT$ the source moves in one period.
 
-\stepn{1} \textbf{What sets the spacing.} The gap between two crests reaching O is $vT$ less however much closer to O the
+\stepn{1} \textbf{What sets the spacing.} The gap between two crests reaching O is $vT$, less however much closer to O the
 source has come between emitting them. So the question is how much one period's motion shortens the distance to O.
 
 \stepn{2} \textbf{Split the step.} In one period S moves $v_sT$ along the track. Split this step into a part along the line
@@ -956,7 +977,7 @@ boom}, usually a double bang from the shocks at the nose and the tail. A bullet 
 way, and the crack of a whip is the tip of the lash exceeding the speed of sound.
 
 \begin{exbox}{When the boom arrives}\label{ex:dop-boom}
-A jet flies level at a height of \SI{6.0}{km} at Mach~2.0. How far past an observer on the ground is it, and how long after
+A jet flies level at a height $h=\SI{6.0}{km}$ at Mach~2.0. How far past an observer on the ground is it, and how long after
 it passed directly overhead, when she hears the boom? Take the speed of sound as \SI{343}{m/s} throughout, ignoring the
 colder air aloft.
 
@@ -1013,7 +1034,7 @@ without it. It depends only on $u$, and is symmetric in source and observer, as 
 the binomial approximation gives $f'\approx f(1+u/c)$ (the square root is $(1+u/c)^{1/2}(1-u/c)^{-1/2}\approx
 (1+\tfrac{u}{2c})(1+\tfrac{u}{2c})$, and the product of the two small halves is dropped), the same first-order shift as for sound with $c$ in place of $v$; the
 sound and light formulas part company only at order $(u/c)^2$, just as the moving-source and moving-observer formulas did.
-So for everyday speeds the first-order results of this section carry over: a fractional shift $u/c$, and for an echo
+Figure~\ref{fig:dop-asymcurves} shows the three side by side. So for everyday speeds the first-order results of this section carry over: a fractional shift $u/c$, and for an echo
 $2u/c$. Light from a receding galaxy is shifted to lower frequency, towards the red (a \emph{redshift}): the hydrogen line
 emitted at \SI{656.3}{nm} and observed at \SI{662.9}{nm} gives $u\approx c\times6.6/656.3=\SI{3.0e6}{m/s}$, receding. That
 almost every galaxy is redshifted, the more distant the more so, was the first evidence that the universe is expanding.
@@ -1111,6 +1132,20 @@ heard per second is:}
 $(\omega_2-\omega_1)/\pi$, forgetting the factor $2$ in $2\pi$; (B) is the frequency of the envelope, half the beat
 frequency; (C) is the average frequency, the pitch heard.}}
 
+\archq{The temperature dependence of pitch}
+{``An organ pipe or air column resonates at one temperature; find the frequency at another,'' or ``the gas is changed.''}
+{The speed of sound in a gas is proportional to the square root of the absolute temperature (\chref{ch:wavespeed}); a pipe's
+length fixes the wavelength of each mode, so its frequency is proportional to the speed. So
+$f_2=f_1\sqrt{(\text{kelvin temperature})_2/(\text{kelvin temperature})_1}$. Changing the gas changes the molar mass and
+$\gamma$.}
+{Using Celsius temperatures, or dropping the square root. The wavelength of a given mode does not change; only the speed
+does.}
+{An organ pipe resonates at \SI{400}{Hz} at \SI{27}{\celsius}. When the temperature rises to \SI{90}{\celsius}, the frequency of the
+same mode becomes about:}
+{\SI{730}{Hz}}{\SI{440}{Hz}}{\SI{484}{Hz}}{\SI{400}{Hz}\archans{B}{In kelvin the temperature goes from \SI{300}{K} to \SI{363}{K},
+so $f_2=400\sqrt{363/300}=\SI{440}{Hz}$. Option (A) uses Celsius, $400\sqrt{90/27}$; (C) drops the square root; (D) forgets
+that the speed of sound depends on temperature.}}
+
 \archq{Source or observer approaching or receding}
 {``A source (or an observer) moves towards or away at a given speed. Find the frequency heard.''}
 {$f'=f(v\pm v_o)/(v\mp v_s)$: the source in the denominator, the observer in the numerator, each sign chosen so that closing
@@ -1134,32 +1169,6 @@ heard in cases 1 and 2 are:}
 $600\times340/306=\SI{666.7}{Hz}$; case 2: $600\times374/340=\SI{660}{Hz}$. Option (B) swaps the formulas; (C) and (D) assume
 only the relative speed matters, which is true only for light or to first order in $u/v$.}}
 
-\archq{Reflection from a moving wall: the Doppler effect twice}
-{``Sound (or radar) reflects off a moving wall or car back to the source. Find the returned frequency, or its beats with the
-original.''}
-{The wall is first a moving observer, then a moving source: for a wall approaching at $u$, $f''=f(v+u)/(v-u)$; beats
-$f''-f\approx2uf/v$.}
-{Applying the formula once, which gives only the frequency at the wall.}
-{A stationary source emits sound of frequency \SI{200}{Hz}. A wall approaches the source at \SI{5}{m/s}. Taking the speed of sound
-as \SI{344}{m/s}, the frequency of the echo arriving back at the source is about:}
-{\SI{200}{Hz}}{\SI{202.9}{Hz}}{\SI{194.3}{Hz}}{\SI{205.9}{Hz}\archans{D}{Twice: $f''=200\times349/339=\SI{205.9}{Hz}$. Option (B)
-applies the effect once, $200\times349/344$; (C) has the wall receding; (A) forgets that a moving reflector shifts the
-frequency at all.}}
-
-\archq{The temperature dependence of pitch}
-{``An organ pipe or air column resonates at one temperature; find the frequency at another,'' or ``the gas is changed.''}
-{The speed of sound in a gas is proportional to the square root of the absolute temperature (\chref{ch:wavespeed}); a pipe's
-length fixes the wavelength of each mode, so its frequency is proportional to the speed. So
-$f_2=f_1\sqrt{(\text{kelvin temperature})_2/(\text{kelvin temperature})_1}$. Changing the gas changes the molar mass and
-$\gamma$.}
-{Using Celsius temperatures, or dropping the square root. The wavelength of a given mode does not change; only the speed
-does.}
-{An organ pipe resonates at \SI{400}{Hz} at \SI{27}{\celsius}. When the temperature rises to \SI{90}{\celsius}, the frequency of the
-same mode becomes about:}
-{\SI{730}{Hz}}{\SI{440}{Hz}}{\SI{484}{Hz}}{\SI{400}{Hz}\archans{B}{In kelvin the temperature goes from \SI{300}{K} to \SI{363}{K},
-so $f_2=400\sqrt{363/300}=\SI{440}{Hz}$. Option (A) uses Celsius, $400\sqrt{90/27}$; (C) drops the square root; (D) forgets
-that the speed of sound depends on temperature.}}
-
 \archq{Wind}
 {``A wind blows from the source towards the observer (or the reverse). Find the frequency heard.''}
 {Replace $v$ by $v+w$ everywhere: $f'=f(v+w+v_o)/(v+w-v_s)$, with every speed measured relative to the ground.}
@@ -1179,6 +1188,18 @@ sound as \SI{340}{m/s}, the car's speed is:}
 {\SI{20.4}{m/s}}{\SI{81.6}{m/s}}{\SI{40.8}{m/s}}{\SI{72.9}{m/s}\archans{C}{$u=340\times120/1000=\SI{40.8}{m/s}$. Option (A) is half of
 it, an extra factor of $\tfrac12$; (B) is $340\times120/500$, using $f_a-f_r\approx2uf/v$ with the average \SI{500}{Hz} for
 $f$ but forgetting the $2$; (D) is $340\times120/560$, dividing the difference by the approach frequency alone.}}
+
+\archq{Reflection from a moving wall: the Doppler effect twice}
+{``Sound (or radar) reflects off a moving wall or car back to the source. Find the returned frequency, or its beats with the
+original.''}
+{The wall is first a moving observer, then a moving source: for a wall approaching at $u$, $f''=f(v+u)/(v-u)$; beats
+$f''-f\approx2uf/v$.}
+{Applying the formula once, which gives only the frequency at the wall.}
+{A stationary source emits sound of frequency \SI{200}{Hz}. A wall approaches the source at \SI{5}{m/s}. Taking the speed of sound
+as \SI{344}{m/s}, the frequency of the echo arriving back at the source is about:}
+{\SI{200}{Hz}}{\SI{202.9}{Hz}}{\SI{194.3}{Hz}}{\SI{205.9}{Hz}\archans{D}{Twice: $f''=200\times349/339=\SI{205.9}{Hz}$. Option (B)
+applies the effect once, $200\times349/344$; (C) has the wall receding; (A) forgets that a moving reflector shifts the
+frequency at all.}}
 
 \archq{The Mach cone}
 {``A body moves faster than sound; find the angle of its shock cone, or when its boom is heard.''}
@@ -1246,7 +1267,7 @@ between the direct sound and the echo.
 Mach number and its speed.
 \item\label{pp:dop-radar} A \SI{10.5}{GHz} radar gun detects a beat of \SI{1.40}{kHz} between the outgoing and reflected waves from an
 approaching car. Find the car's speed. Take $c=\SI{3.0e8}{m/s}$.
-\item\label{pp:dop-us} A \SI{2.0}{MHz} ultrasound beam makes $30^\circ$ with an artery, and the Doppler shift is \SI{1.0}{kHz}. Find the
+\item\label{pp:dop-ultrasound} A \SI{2.0}{MHz} ultrasound beam makes $30^\circ$ with an artery, and the Doppler shift is \SI{1.0}{kHz}. Find the
 speed of the blood. Take $v=\SI{1540}{m/s}$ in tissue.
 \item\label{pp:dop-galaxy} A spectral line emitted at \SI{656.3}{nm} is observed at \SI{662.9}{nm} in the light of a galaxy. Is the galaxy
 approaching or receding, and how fast? Take $c=\SI{3.0e8}{m/s}$.
@@ -1302,7 +1323,7 @@ along a diameter's direction, the velocity points at him when the siren is at on
 at the other end. Those two points are equally far from the distant listener, so the travel times are equal and the two
 extremes are heard half a period apart, \SI{0.125}{s}. The line-of-sight speed is sinusoidal, $v_s\cos\omega t$, but the
 frequency $fv/(v-v_s\cos\omega t)$ is not: it spends longer near the low values and rises more sharply to the peak, as the
-asymmetry of the siren example (\SI{62}{Hz} up, \SI{50}{Hz} down) shows. (The variation of travel time round the small circle,
+unequal rise and fall about \SI{500}{Hz} (\SI{62}{Hz} up, \SI{50}{Hz} down, the asymmetry of Example~\ref{ex:dop-siren}) shows. (The variation of travel time round the small circle,
 up to $2r/v\approx\SI{9}{ms}$, distorts the timing further but slightly.)}
 \end{challengebox}
 
@@ -1418,6 +1439,9 @@ kinetic theory of \chref{ch:kinetic} explaining why the speed of sound is close 
 Volume~IV: the LC circuit (\chref{ch:ac}) is an electrical oscillator obeying the same equation as a mass on a
 spring, with resonance and the quality factor in common, and the electromagnetic wave (\chref{ch:emwaves}) is a travelling
 sinusoid like every wave of Part~B, but one that needs no medium, which is why its Doppler effect has no preferred frame.
+Volume~V then applies Part~B to light: the superposition, path difference and phase of \chref{ch:standing} become the
+interference of light (\chref{ch:interference}), and the spreading of a wave through a gap becomes diffraction
+(\chref{ch:diffraction}), with a wavelength about a million times shorter than that of sound.
 
 \begin{methodbox}{Reading an exam problem: what every problem type is really testing}
 Across all the problem types of the volume, a few habits decide the problem before any algebra.

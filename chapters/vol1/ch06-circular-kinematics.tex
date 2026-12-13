@@ -34,8 +34,8 @@ change, so one number suffices. On a circle the direction changes \emph{continuo
 and that second kind of change needs its own accounting. That accounting is the whole of this chapter.
 \end{motivbox}
 
-We build the vocabulary first (Section~\ref{sec:angular}), then prove the central result
-(Section~\ref{sec:twoparts}), then classify what can happen, generalise it to any curved path, and treat
+The chapter builds the vocabulary first (Section~\ref{sec:angular}), then proves the central result
+(Section~\ref{sec:twoparts}), then classifies what can happen, generalises it to any curved path, and treats
 constant angular acceleration (Sections~\ref{sec:angleav}--\ref{sec:constalpha}).
 
 \section{Angular Position, Velocity and Acceleration}\label{sec:angular}
@@ -117,9 +117,18 @@ speedometer reading changes. It is \emph{not} the whole acceleration, and Sectio
 \end{derivbox}
 
 Every point of a rigid wheel turns through the same angle in the same time, so all of them share one
-$\omega$; but $v=r\omega$ grows with distance from the axle. The rim of a spinning wheel moves faster
-than the hub, while every spoke sweeps at the same angular rate. That is why $\omega$, not $v$, is the
-natural label for a rotation as a whole.
+$\omega$; but $v=r\omega$ grows with distance from the axle (Figure~\ref{fig:cmwheel}). The rim of a spinning
+wheel moves faster than the hub, while every spoke sweeps at the same angular rate. That is why $\omega$, not
+$v$, is the natural label for a rotation as a whole.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cm_wheel}
+\figcaption{fig:cmwheel}{One angular velocity, many speeds. Every point of the wheel shares the same $\omega$, but the
+speed $v=r\omega$ is proportional to the distance from the axle, so the velocity arrows along one spoke grow in
+step and their tips lie on a straight line through the axle. A rim point anywhere has the same speed, along the
+tangent there.}
+\end{figure}
 
 When the motion repeats at a steady rate, it is often described by how long one turn takes or how many
 turns occur per second. One revolution is $2\pi$ radians, which gives the following relations.
@@ -148,7 +157,7 @@ direction changes every instant, so any arrow following it would be useless as a
 
 For rotation about a fixed axis, the only direction that is \emph{the same for every particle of the
 rotating body, and constant in time}, is the one perpendicular to the plane of rotation: the
-\textbf{axis}. So that is where we point the arrow. The sense along the axis is fixed by the right-hand
+\textbf{axis}. So that is where the arrow points. The sense along the axis is fixed by the right-hand
 rule of Figure~\ref{fig:omegavec}, a convention chosen so that $\vv=\vomega\ex\vr$ comes out right, where $\vomega$ is the angular velocity vector (magnitude $\omega$, in \si{rad/s}) and $\vr$ is the position vector of the particle (in metres) measured from a point on the axis. The cross product is the one of \chref{ch:vectors}.
 
 
@@ -188,7 +197,7 @@ Write the velocity as \emph{size times direction}:
 \vv \;=\; \underbrace{v}_{\text{how fast}}\;\times\;\underbrace{\uhat{t}}_{\text{which way}}
 \]
 where $\uhat{t}$ is a unit vector pointing along the motion. A vector in a plane is completely
-specified by those two numbers, a size and a direction (an angle), and by nothing else. So when we ask
+specified by those two numbers, a size and a direction (an angle), and by nothing else. So when the question is
 how the velocity can change, there are exactly two answers available.
 
 \smallskip
@@ -441,8 +450,8 @@ Look back at the derivation: Steps 1 and 2 used only that $\vv=v\uhat{t}$ with $
 That is true for \emph{any} motion whatsoever: a projectile, a roller-coaster, a swerving car. So
 every curved path has a tangential acceleration and a component perpendicular to the motion. On a
 general path there is no fixed centre, so this second component is called the \textbf{normal}
-acceleration $a_n$ rather than the radial one. The formula $a_n=v^{2}/R$ survives intact, provided we
-ask: \emph{what is $R$ for a path that is not a circle?}
+acceleration $a_n$ rather than the radial one. The formula $a_n=v^{2}/R$ survives intact, provided one
+asks: \emph{what is $R$ for a path that is not a circle?}
 
 The answer is the natural one. At each point, a curve is locally indistinguishable from \emph{some}
 circle: the one that hugs it most closely there, drawn in Figure~\ref{fig:curvi} with its centre marked. That circle's radius is the \textbf{radius of
@@ -474,13 +483,21 @@ a_n=\sqrt{a^{2}-a_t^{2}},\qquad
 \boxed{\;R=\frac{v^{2}}{a_n}\;}
 \]
 \textbf{Worked instance: a projectile at its apex.} There $\vv$ is horizontal, with $v=v_0\cos\theta$, and
-the acceleration is the free-fall acceleration $g$ of \chref{ch:projectiles}, vertically downward, so they are perpendicular: $a_t=0$ and $a_n=g$. Hence
+the acceleration is the free-fall acceleration $g$ of \chref{ch:projectiles}, vertically downwards, so they are perpendicular: $a_t=0$ and $a_n=g$ (Figure~\ref{fig:cmapex}). Hence
 \[
 R=\frac{v^{2}}{g}=\frac{v_0^{2}\cos^{2}\theta}{g},
 \]
 the radius of the circle that best fits the parabola at the top of its flight. A projectile is
 \emph{not} in circular motion, yet the method applies without change.
 \end{methodbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cm_apex}
+\figcaption{fig:cmapex}{The circle of curvature of a projectile's path at the apex. There the velocity is horizontal
+and $g$ is vertical, so the whole of $g$ is the normal acceleration and $R=v^{2}/g$. The circle matches the
+parabola only near the apex; away from it the path straightens and the fitting circle there is larger.}
+\end{figure}
 
 \section{Equations for Constant Angular Acceleration}\label{sec:constalpha}
 
@@ -529,9 +546,20 @@ $t=\SI{2}{s}$.
 revolutions.
 
 The constant-$\alpha$ formula $\tfrac12\alpha t^2$, with the final $\alpha=\SI{12}{rad/s^2}$, would give
-\SI{24}{rad}, three times too large.
+\SI{24}{rad}, three times too large. Figure~\ref{fig:cmvaralpha} shows why: the angle turned is the area under the
+$\omega$--$t$ graph, and the constant-$\alpha$ formula replaces the true curve by a straight line that lies above it
+all the way.
 \ans{$\omega=\SI{12}{rad/s}$; $\Delta\theta=\SI{8}{rad}$}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{cm_varalpha}
+\figcaption{fig:cmvaralpha}{The angle turned is the area under the $\omega$--$t$ graph. For $\alpha=6t$ from rest,
+$\omega=3t^{2}$ and the shaded area to $t=\SI{2}{s}$ is \SI{8}{rad}. Taking the final $\alpha$ as if it had held
+throughout gives the dashed line, whose triangle has three times the area: the constant-$\alpha$ equations fail
+as soon as the graph of $\omega$ is not straight.}
+\end{figure}
 
 \begin{exbox}{A speeding-up particle}
 A particle moves on a circle of radius \SI{0.5}{m}, its speed rising uniformly from \SI{2.0}{m/s} to
@@ -787,7 +815,7 @@ $a_r=\dfrac{v^2}{r}=\omega^2 r$, directed \emph{towards the centre}.}
 {A particle moves on a circle of radius \SI{2}{m} at a constant \SI{4}{m/s}. Its acceleration is:}
 {zero}{\SI{2}{m/s^2}}{\SI{16}{m/s^2}}{\SI{8}{m/s^2}\archans{D}{$a_r=v^2/r=16/2=\SI{8}{m/s^2}$, directed
 to the centre. Option (A) is the classic error of confusing constant \emph{speed} with constant
-velocity.}}
+velocity. Option (B) is $v/r$, which is $\omega$, not an acceleration; (C) is $v^2$ not yet divided by $r$.}}
 
 \archq{Convert rpm to angular and linear speed}
 {``A wheel or fan rotates at $N$ revolutions per minute; find $\omega$, $v$ or $a_r$.''}
@@ -795,7 +823,7 @@ velocity.}}
 revolution is $2\pi$ radians, never $360$ in a formula.}
 {Leaving $N$ in rpm, or using degrees. Every rotational formula assumes radians per second.}
 {A wheel rotates at \SI{60}{rpm}. Its angular speed is:}
-{$2\pi$~\si{rad/s}}{$\pi$~\si{rad/s}}{\SI{60}{rad/s}}{$120\pi$~\si{rad/s}\archans{A}{$\omega=\dfrac{2\pi(60)}{60}=2\pi$~\si{rad/s}, that is, one revolution per second.}}
+{$2\pi$~\si{rad/s}}{$\pi$~\si{rad/s}}{\SI{60}{rad/s}}{$120\pi$~\si{rad/s}\archans{A}{$\omega=\dfrac{2\pi(60)}{60}=2\pi$~\si{rad/s}, that is, one revolution per second. Option (B) counts only $\pi$ radians per revolution; (C) reads revolutions per minute as radians per second; (D), $2\pi\times60$, is the angle per minute, not yet divided by \SI{60}{s}.}}
 
 \archq{How $a_r$ scales with $v$, $r$, $T$}
 {``If the speed is doubled (or the radius halved), what happens to the centripetal acceleration?''}
@@ -806,7 +834,7 @@ $a_r=\omega^2r$ when $\omega$ is given, $a_r=\dfrac{4\pi^2r}{T^2}$ when the peri
 {Two particles move in circles with the \emph{same speed}, one on a radius twice the other's. The ratio
 of their centripetal accelerations, larger circle to smaller, is:}
 {$2:1$}{$4:1$}{$1:2$}{$1:4$\archans{C}{At constant $v$, $a_r=v^2/r\propto1/r$. Doubling $r$
-\emph{halves} $a_r$, so the ratio is $1:2$.}}
+\emph{halves} $a_r$, so the ratio is $1:2$. Option (A) assumes $a_r\propto r$, true at equal $\omega$, not equal $v$; (B) squares that error; (D) assumes $a_r\propto1/r^2$.}}
 
 \archq{Angular kinematics with constant $\alpha$}
 {``A wheel accelerates from rest to $\omega$ in $t$ seconds; find $\alpha$, the angle turned, or the
@@ -816,7 +844,7 @@ $\omega^2=\omega_0^2+2\alpha\,\Delta\theta$. To convert an angle to revolutions,
 {Reporting $\theta$ in radians when revolutions were asked (or vice versa).}
 {A wheel starts from rest with $\alpha=\SI{2}{rad/s^2}$. The angle turned in \SI{3}{s} is:}
 {\SI{6}{rad}}{\SI{9}{rad}}{\SI{18}{rad}}{\SI{36}{rad}\archans{B}{$\Delta\theta=\tfrac12\alpha t^2
-=\tfrac12(2)(9)=\SI{9}{rad}$. Option (A) is $\omega=\alpha t$, an angular \emph{velocity}.}}
+=\tfrac12(2)(9)=\SI{9}{rad}$. Option (A) is $\omega=\alpha t$, an angular \emph{velocity}. Option (C), $\alpha t^2$, drops the $\tfrac12$; (D) is the angle after \SI{6}{s}, not \SI{3}{s}.}}
 
 \archq{Total acceleration when the speed also changes}
 {``A particle speeds up while moving on a circle; find its total acceleration.'' The tell is that the
@@ -827,7 +855,7 @@ $a=\sqrt{a_t^2+a_r^2}$.}
 {Reporting only $a_r$. That is complete only in \emph{uniform} circular motion, where $a_t=0$.}
 {A particle on a circle has $a_r=\SI{3}{m/s^2}$ and $a_t=\SI{4}{m/s^2}$. Its total acceleration is:}
 {\SI{5}{m/s^2}}{\SI{1}{m/s^2}}{\SI{3.5}{m/s^2}}{\SI{7}{m/s^2}\archans{A}{The components are
-perpendicular, so $a=\sqrt{3^2+4^2}=\SI{5}{m/s^2}$.}}
+perpendicular, so $a=\sqrt{3^2+4^2}=\SI{5}{m/s^2}$. Option (B) subtracts the components and (D) adds them, as if they were parallel; (C) is their plain average.}}
 
 \section{Practice Problems}\label{sec:practice6}
 

@@ -1,0 +1,33 @@
+% nuc_families: isotopes, isotones and isobars on a chart of nuclides
+% (Vol VI Ch 3, fig:nuc-families).  Horizontal: proton number Z (5 to 8, B to O);
+% vertical: neutron number A - Z (5 to 9), the orientation of fig:decay-nzchart.
+% Cell (Z, A-Z) holds the nuclide of mass number A = Z + (A - Z); all twenty exist.
+% Families, matching Table tab:nuc-families:
+%   isotopes (same Z = 6): the carbon column, 11C to 15C        -> primary band
+%   isotones (same A - Z = 7): 12B, 13C, 14N, 15O, one row      -> teal band
+%   isobars (same A = 14): 14B, 14C, 14N, 14O, a diagonal Z + (A-Z) = 14 -> accent band
+\begin{tikzpicture}[x=1.2cm,y=0.95cm]
+  \def\el{{"","","","","","B","C","N","O"}}
+  % family bands (drawn first, under the cells)
+  \fill[cPrim!20,rounded corners=4pt] (5.55,4.55) rectangle (6.45,9.45);
+  \fill[cTeal!22,rounded corners=4pt] (4.55,6.6) rectangle (8.45,7.4);
+  \begin{scope}[shift={(6.5,7.5)},rotate=-38.4]
+    \fill[cAcc!25,rounded corners=4pt] (-2.2,-0.36) rectangle (2.2,0.36);
+  \end{scope}
+  % cells
+  \foreach \z in {5,...,8}{
+    \foreach \n in {5,...,9}{
+      \pgfmathtruncatemacro{\A}{\z+\n}
+      \pgfmathsetmacro{\E}{\el[\z]}
+      \draw[thin line,cSteel,fill=white,fill opacity=0.55] (\z-0.36,\n-0.36) rectangle (\z+0.36,\n+0.36);
+      \node[font=\footnotesize] at (\z,\n) {$\iso{\A}{\E}$};}}
+  % axes
+  \draw[thin line,-bookhead] (4.4,4.4) -- (8.7,4.4) node[anchor=north east,yshift=-12pt] {proton number $Z$};
+  \draw[thin line,-bookhead] (4.4,4.4) -- (4.4,9.75) node[anchor=south] {$A-Z$};
+  \foreach \z in {5,...,8}{\node[anchor=north,font=\footnotesize] at (\z,4.4) {$\z$};}
+  \foreach \n in {5,...,9}{\node[anchor=east,font=\footnotesize] at (4.4,\n) {$\n$};}
+  % family labels
+  \node[cPrim,anchor=south,align=center] at (6,9.5) {isotopes\\(same $Z$)};
+  \node[cTeal,anchor=west,align=left] at (8.5,7) {isotones\\(same $A-Z$)};
+  \node[cAcc!80!cInk,anchor=west,align=left] at (8.45,5.55) {isobars\\(same $A$)};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% ac_crossover: a loudspeaker crossover (Vol IV Ch 12, fig:ac-crossover)
+% The amplifier drives two branches in parallel.  Upper: capacitor C in series with the small
+% treble speaker (tweeter); X_C = 1/(omega C) is small at high frequency, large at low, so
+% this branch passes treble.  Lower: inductor L in series with the large bass speaker
+% (woofer); X_L = omega L is small at low frequency, so this branch passes bass.
+% Speakers are drawn as resistive loads (a speaker coil behaves roughly as a resistance).
+\begin{tikzpicture}
+  \draw[circuit] (0,0) to[sV,l=amplifier] (0,2.4) -- (1.2,2.4) to[C,l=$C$] (3.0,2.4)
+     to[R,l=tweeter] (5.0,2.4) -- (5.0,0) -- (0,0);
+  \draw[circuit] (1.2,2.4) -- (1.2,1.0) to[L,l_=$L$] (3.0,1.0) to[R,l_=woofer] (5.0,1.0);
+  \fill[cInk] (1.2,2.4) circle[radius=0.05] (5.0,1.0) circle[radius=0.05];
+  \node[anchor=west,align=left] at (5.35,2.4) {$X_C=1/\omega C$ small at high $\omega$:\\passes treble};
+  \node[anchor=west,align=left] at (5.35,1.0) {$X_L=\omega L$ small at low $\omega$:\\passes bass};
+\end{tikzpicture}

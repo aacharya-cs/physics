@@ -1,0 +1,33 @@
+% decay_moves: how each decay moves a nucleus on the chart of nuclides
+% (Vol VI Ch 4, fig:decay-moves; Table tab:decay-moves).  Same axes as fig:decay-nzchart:
+% horizontal proton number Z, vertical neutron number A - Z.  Parent X at the centre cell.
+%   alpha:        Z - 2, A - Z - 2   (two cells left, two down: diagonal, A down by 4)
+%   beta-minus:   Z + 1, A - Z - 1   (one right, one down: along a line of constant A)
+%   beta-plus/EC: Z - 1, A - Z + 1   (one left, one up: the same line, the other way)
+%   gamma:        no move.
+% Arrow colours: alpha plum, beta-minus primary, beta-plus crimson, gamma accent wavy
+% (book legend for Volume VI).  The grey dashed line is the isobar A = constant through X.
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+  % grid
+  \foreach \z in {-2,...,2}{
+    \foreach \n in {-2,...,2}{
+      \draw[thin line,cSteel!60,fill=white] (\z-0.42,\n-0.42) rectangle (\z+0.42,\n+0.42);}}
+  \draw[guide] (-2.4,2.4) -- (2.4,-2.4);
+  \node[cSteel,font=\footnotesize,anchor=north,rotate=-45,fill=white,inner sep=1pt] at (1.5,-1.5) {same $A$};
+  % parent
+  \draw[thin line,cInk,fill=cAmber!40] (-0.42,-0.42) rectangle (0.42,0.42);
+  \node at (0,0) {$\mathrm{X}$};
+  % moves
+  \draw[vector,cPlum] (-0.3,-0.3) -- (-1.75,-1.75);
+  \node[cPlum,anchor=east,inner sep=2pt] at (-1.2,-0.95) {$\alpha$};
+  \draw[vector,cPrim] (0.3,-0.3) -- (0.85,-0.85);
+  \node[cPrim,anchor=west,inner sep=2pt] at (0.75,-0.55) {$\beta^-$};
+  \draw[vector,cCrim] (-0.3,0.3) -- (-0.85,0.85);
+  \node[cCrim,anchor=east,inner sep=2pt] at (-0.75,0.55) {$\beta^+$, EC};
+  \draw[photon] (0.35,2.8) -- (0.95,2.8) node[anchor=west,cAcc] {$\gamma$: no move};
+  % axes
+  \draw[thin line,-bookhead] (-2.6,-2.6) -- (2.8,-2.6);
+  \node[anchor=north] at (0.1,-3.0) {proton number $Z$};
+  \draw[thin line,-bookhead] (-2.6,-2.6) -- (-2.6,2.8) node[anchor=south] {neutron number $A-Z$};
+  \foreach \z/\l in {-2/{Z-2},-1/{Z-1},0/{Z},1/{Z+1}}{\node[anchor=north,font=\footnotesize] at (\z,-2.6) {$\l$};}
+\end{tikzpicture}

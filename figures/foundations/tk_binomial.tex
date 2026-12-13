@@ -1,0 +1,29 @@
+% tk_binomial: the binomial approximation is the tangent at x = 0 (Foundations, fig:tkbinomial)
+% Curve (1+x)^n with n = -2, the case of g at height h, x = h/R; its tangent at x = 0 is
+% 1 + nx = 1 - 2x.  The gap is the dropped term (1/2)n(n-1)x^2 = 3x^2 and higher
+% powers: at x = 0.1 true 0.826, approximation 0.800 (3% low); at x = -0.1 true 1.235,
+% approximation 1.200 (3% low); at x = 0.4 true 0.510, approximation 0.200.
+\begin{tikzpicture}
+  \begin{axis}[bookplot,
+      width=8.0cm, height=4.6cm, scale only axis,
+      xmin=-0.32, xmax=0.62, ymin=0, ymax=2.25,
+      axis lines=middle, axis on top,
+      xtick={-0.1,0.1,0.4},
+      xticklabel style={/pgf/number format/fixed,font=\footnotesize,anchor=north},
+      yticklabel style={anchor=east,xshift=-1pt},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={anchor=west}, ylabel style={anchor=south}]
+    \fill[cSlope] (axis cs:-0.1,0) rectangle (axis cs:0.1,2.25);
+    \node[anchor=north west,align=left,font=\footnotesize] at (axis cs:0.11,2.2) {shaded, $|x|<0.1$:\\ within $3\%$};
+    \addplot[cPrim,domain=-0.3:0.6] {(1+x)^(-2)};
+    \addplot[construction,cAcc,domain=-0.3:0.5,samples=2] {1-2*x};
+    \node[dot] at (axis cs:0,1) {};
+    % the gap at x = 0.4
+    \draw[dim] (axis cs:0.4,0.2) -- (axis cs:0.4,0.510);
+    \node[cSteel,anchor=west,font=\footnotesize] at (axis cs:0.415,0.27) {gap $\propto x^{2}$};
+    \node[cPrim,anchor=south west] at (axis cs:0.45,0.47) {$(1+x)^{-2}$};
+    \node[cAcc,anchor=north] at (axis cs:-0.22,1.3) {$1-2x$};
+    \node[cAcc,anchor=north west,font=\footnotesize,align=left] at (axis cs:0.18,1.5)
+      {tangent at $x=0$,\\ slope $n=-2$};
+  \end{axis}
+\end{tikzpicture}

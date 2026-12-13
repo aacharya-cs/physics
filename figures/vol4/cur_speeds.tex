@@ -1,0 +1,19 @@
+% cur_speeds: three speeds in a current-carrying copper wire, on a logarithmic scale
+% (Vol IV Ch 6, fig:cur-speeds).  Values (m/s), log10 in brackets:
+%   drift speed, 5.0 A in 2.5 mm^2 (ex:cur-drift-speed): 1.5e-4  [-3.82]
+%   random speed of the conduction electrons (quantum value): 1.6e6  [6.20]
+%   speed at which the field (the signal) spreads along a wire: about 2e8, a large fraction of c [8.30]
+% Scale: 1 decade = 0.75 cm, axis from 1e-5 to 1e9 m/s (14 decades, 10.5 cm).
+\begin{tikzpicture}[x=0.75cm,y=1cm]
+  \def\b{-5}
+  \draw[thin line,-smallhead] (\b,0) -- (9.6,0) node[anchor=west] {m/s};
+  \foreach \k in {-4,-2,0,2,4,6,8} {
+    \draw[thin line] (\k,0) -- (\k,-0.08);
+    \node[anchor=north,font=\footnotesize] at (\k,-0.08) {$10^{\k}$};}
+  \fill[cFor!70,draw=cFor,thin line] (\b,1.85) rectangle (-3.82,2.15);
+  \node[anchor=west,font=\footnotesize,align=left] at (-3.7,2.0) {drift speed, \SI{1.5e-4}{m/s}: about \SI{2}{h} to drift a metre};
+  \fill[cFor!30,draw=cFor,thin line] (\b,1.15) rectangle (6.20,1.45);
+  \node[anchor=east,font=\footnotesize] at (6.1,1.30) {random speed of the electrons, \SI{1.6e6}{m/s}};
+  \fill[cAcc!45,draw=cAcc,thin line] (\b,0.45) rectangle (8.30,0.75);
+  \node[anchor=east,font=\footnotesize] at (8.2,0.60) {speed of the signal (the field), about \SI{2e8}{m/s}};
+\end{tikzpicture}

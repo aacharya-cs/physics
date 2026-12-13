@@ -1,0 +1,44 @@
+% energy_dropfriction: the "Drop and friction" example (Ch 11, fig:dropfriction).
+% A block released from rest at height h on a SMOOTH curved track reaches the floor with
+% K = mgh (mechanical energy conserved); on the ROUGH level floor kinetic friction mu*m*g
+% removes K at a steady rate per metre, so it stops after d = h/mu.  Drawn with mu = 0.5,
+% so d = 2h.  Energy bars (same scale throughout, total height = mgh): U plum, K accent,
+% the block halfway along the rough floor has half its K left (friction mu*m*g acts only
+% while it slides; at rest it has none).  Heat (energy that has left the mechanical accounts) as a grey bar.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\h{2.0}
+  % floor and track
+  \fill[cSlope] (-0.4,-0.25) rectangle (7.4,0);
+  \fill[cSlope] (-0.4,0) -- (-0.4,\h+0.1) -- (0,\h+0.1) .. controls (0.9,\h+0.1) and (1.0,0) .. (2.2,0) -- cycle;
+  \draw[outline] (-0.4,\h+0.1) -- (0,\h+0.1) .. controls (0.9,\h+0.1) and (1.0,0) .. (2.2,0) -- (7.4,0);
+  % rough part of the floor, marked by short hatching
+  \foreach \x in {2.3,2.5,...,6.3} \draw[cInk,hair line] (\x,0) -- ++(-0.12,-0.12);
+  \node[anchor=north,cSteel] at (1.0,-0.3) {smooth};
+  \node[anchor=north,cSteel] at (4.3,-0.3) {rough, coefficient $\mu$};
+  % blocks: at the top, at the foot of the track, stopped
+  \draw[body] (-0.15,\h+0.1) rectangle ++(0.36,0.3);
+  \draw[body] (2.2,0) rectangle ++(0.36,0.3);
+  \draw[body] (6.2,0) rectangle ++(0.36,0.3);
+  \draw[body] (4.6,0) rectangle ++(0.36,0.3);
+  \draw[velocity] (2.6,0.15) -- ++(0.5,0) node[anchor=west,inner sep=1pt] {$\sqrt{2gh}$};
+  \draw[velocity] (5.0,0.15) -- ++(0.53,0) node[anchor=west,inner sep=1pt] {$v$};
+  \draw[applied] (4.6,0.15) -- ++(-0.55,0) node[midway,anchor=south,inner sep=2pt] {$f$};
+  \node[anchor=west,cFor] at (6.6,0.15) {$v=0$};
+  \draw[dim] (-0.6,0) -- (-0.6,\h+0.1) node[midway,anchor=east,cSteel] {$h$};
+  \draw[dim] (2.38,-0.95) -- (6.38,-0.95) node[midway,anchor=north,cSteel] {$d=h/\mu$};
+  % energy bars, total height 1.2 = mgh
+  \def\bw{0.32}
+  \newcommand\ebar[5]{% x, y0, U fraction, K fraction, label
+    \begin{scope}[shift={(#1,#2)}]
+      \pgfmathsetmacro\u{1.2*#3}\pgfmathsetmacro\k{1.2*#4}
+      \fill[cGrey!45] (0,0) rectangle (\bw,1.2);
+      \ifdim #3pt>0pt \draw[U bar] (0,0) rectangle (\bw,\u); \fi
+      \ifdim #4pt>0pt \draw[K bar] (0,\u) rectangle (\bw,\u+\k); \fi
+      \draw[cInk,thin line] (0,0) rectangle (\bw,1.2);
+      \node[anchor=south,align=center,inner sep=2pt] at (\bw/2,1.2) {#5};
+    \end{scope}}
+  \ebar{0.7}{2.75}{1}{0}{$U=mgh$}
+  \ebar{2.25}{1.4}{0}{1}{$K=mgh$}
+  \ebar{4.62}{1.4}{0}{0.5}{$K=\tfrac12mgh$}
+  \ebar{6.22}{1.4}{0}{0}{heat\\ $\mu mg\,d$}
+\end{tikzpicture}

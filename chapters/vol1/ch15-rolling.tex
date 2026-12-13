@@ -27,9 +27,9 @@ beats a hoop of any size.
 \section{The Rolling Constraint}
 
 All three consequences rest on how the translation and the rotation of a wheel are tied together, so that is
-where we begin. A wheel that rolls without slipping covers, in one turn, a distance equal to its
+where the chapter begins. A wheel that rolls without slipping covers, in one turn, a distance equal to its
 circumference. That observation is the whole of the rolling constraint. If the wheel, of radius $R$, turns
-through an angle $\phi$ (in radians; we write $\phi$ rather than \chref{ch:rotation}'s $\theta$ because
+through an angle $\phi$ (in radians; written $\phi$ rather than \chref{ch:rotation}'s $\theta$ because
 $\theta$ will be the angle of an incline), the arc $R\phi$ of rim that has touched the ground equals the
 distance $s$ the centre has moved: $s=R\phi$. Differentiating once and then again with respect to time gives
 the velocity and acceleration forms below (valid for a round body rolling on a fixed, flat surface).
@@ -40,8 +40,8 @@ When a body of radius $R$ rolls without its contact point sliding,
 v_{\text{cm}}=\omega R,\qquad a_{\text{cm}}=\alpha R,
 \]
 where $v_{\text{cm}}$ and $a_{\text{cm}}$ are the speed and acceleration of the centre of mass (CM), and
-$\omega=d\phi/dt$ and $\alpha=d\omega/dt$ are the angular speed (\SI{}{rad/s}) and angular acceleration
-(\SI{}{rad/s^2}) about it, as in \chref{ch:rotation}. $R$ is the radius of the part that touches the ground (for
+$\omega=d\phi/dt$ and $\alpha=d\omega/dt$ are the angular speed (\si{rad/s}) and angular acceleration
+(\si{rad/s^2}) about it, as in \chref{ch:rotation}. $R$ is the radius of the part that touches the ground (for
 a spool rolling on its inner axle, the axle's radius). This is a \emph{constraint}, not a law; it holds only
 while the contact point does not slip.
 \end{defbox}
@@ -73,10 +73,10 @@ at each instant, as \emph{pivoting} about it, as if hinged to the ground for a f
 through the contact point, parallel to the axle, is the \textbf{instantaneous axis of rotation}: the speed
 of any point is $\omega$ times its distance from it, so the top (distance $2R$) moves at $2v_{\text{cm}}$
 and the centre (distance $R$) at $v_{\text{cm}}$. The axis moves along the ground as the wheel rolls. One
-caution: the contact point has zero velocity but not zero acceleration (it accelerates upward at
+caution: the contact point has zero velocity but not zero acceleration (it accelerates upwards at
 $\omega^2R$), so the pivot picture is safe for velocities but not, in general, for accelerations.}
 
-Knowing how fast every point moves, we can now ask how much energy the rolling body carries.
+With the speed of every point known, the next question is how much energy the rolling body carries.
 
 \begin{keybox}{Kinetic energy of a rolling body}
 For a body of mass $M$ rolling without slipping, the total kinetic energy $K$ splits into translation of the
@@ -106,7 +106,17 @@ rolling; only when a body \emph{skids} does kinetic friction act and dissipate e
 
 Friction may do no work, but it still exerts a force and a torque, so any force equation needs its
 direction. Static friction takes whatever direction and size, up to $\mu_sN$, are needed to stop slipping
-(\chref{ch:friction}). So which way does it point on a wheel?
+(\chref{ch:friction}). So which way does it point on a wheel? Figure~\ref{fig:rollfricdir} shows the four
+cases worked out in the box below.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{rolling_frictiondir}
+\figcaption{fig:rollfricdir}{Which way static friction points on a wheel moving to the right. In each case
+imagine the surface frictionless and ask which way the contact point would slide; friction $f$ points the
+other way. It is zero for steady free rolling, up the slope for free rolling downhill, forwards under
+an engine torque and backwards under a brake.}
+\end{figure}
 
 \begin{methodbox}{The direction of static friction in rolling}
 Friction opposes \emph{slipping}, not motion. Imagine the surface frictionless and ask which way the contact
@@ -136,14 +146,14 @@ than on carpet.
 
 \section{Rolling Down an Incline}
 
-With the friction's direction settled, we can put the pieces together on the standard rolling problem, a
+With the friction's direction settled, the pieces can be put together on the standard rolling problem, a
 body released on a slope. Solving it with forces and torques together gives
 not only the acceleration but also the friction needed, and therefore the condition for rolling to occur at all.
 
 \begin{derivbox}{Acceleration of a rolling body down an incline}
 A body with $I_{\text{cm}}=cMR^2$ rolls without slipping down an incline of angle $\theta$; write $a$ for
-$a_{\text{cm}}$, taken positive down the slope. The friction is static and of unknown size, so we treat it
-as a second unknown and need two equations: one for translation, one for rotation.
+$a_{\text{cm}}$, taken positive down the slope. The friction is static and of unknown size, so it is treated
+as a second unknown, and two equations are needed: one for translation, one for rotation.
 \stepn{1} \textbf{Newton's second law along the incline.} The component $Mg\sin\theta$ of gravity acts down the slope and static friction $f$, assumed
 \emph{up} the slope, opposes it (Step 2 confirms the sign, since it gives $f=cMa>0$):
 $Mg\sin\theta-f=Ma$.
@@ -223,7 +233,7 @@ appears anywhere: a marble beats a hoop of any size, and ties with a boulder of 
 \end{exbox}
 
 \why{Rolling is not a way of going \emph{faster}: the frictionless block wins the race. It is a way of
-going \emph{cheaply}: the block wins only because we granted it zero friction, which no real surface
+going \emph{cheaply}: the block wins only because it was granted zero friction, which no real surface
 provides. Give it a coefficient of kinetic friction above $\tfrac12\tan\theta$ and it loses to every
 roller (its acceleration $g(\sin\theta-\mu_k\cos\theta)$ falls below the ring's $\tfrac12 g\sin\theta$), because it turns energy into heat every metre while the rollers lose almost none.}
 
@@ -244,13 +254,24 @@ of fixed size $\mu_kN$ and directed against the slip. Through its force and its 
 $\omega R$ together, so on level ground the slip shrinks to zero; the friction then becomes static and, with
 nothing left to oppose, vanishes, and the body rolls on purely. During the skid kinetic friction dissipates
 energy, so energy is \emph{not} conserved; use the force and torque equations, or angular
-momentum $L$ about a fixed point on the ground (Challenge~\ref{ex:skid15} works the bowling ball both ways).
+momentum $L$ about a fixed point on the ground (Challenge~\ref{ex:skid15} works the bowling ball both ways,
+and Figure~\ref{fig:rollskid} plots its two speeds).
+
 
 On an incline with $\mu_s<\mu_{\min}$ rolling never becomes pure. Kinetic friction $\mu_kMg\cos\theta$ acts up
 the slope, so Newton's second law gives $a=g(\sin\theta-\mu_k\cos\theta)$, while its torque,
 $\mu_kMg\cos\theta\cdot R=cMR^2\alpha$, gives $\alpha=\mu_kg\cos\theta/(cR)$. Since
 $\mu_k\le\mu_s<\tfrac{c}{1+c}\tan\theta$, a line of algebra shows $a>\alpha R$: the centre gains speed
 faster than the rim, and the slip grows all the way down.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{rolling_skid}
+\figcaption{fig:rollskid}{A bowling ball launched at $v_0$ with no spin. While it skids, kinetic friction
+slows the centre and its torque spins the ball up; the shaded gap is the slip velocity
+$v_{\text{cm}}-\omega R$. The two lines meet at $\tfrac57v_0$, whatever $\mu_k$ is: a smaller $\mu_k$ only
+moves the meeting point later. From then on the ball rolls purely and friction vanishes.}
+\end{figure}
 
 \section{Summary}\label{sec:summary15}
 Rolling without slipping is the constraint $v_{\text{cm}}=\omega R$. Because the contact point is momentarily at
@@ -285,8 +306,8 @@ Then $K_{\text{rot}}/K_{\text{trans}}=c$, so the rotational fraction of the kine
 {For a solid sphere rolling without slipping, the fraction of its total kinetic energy that is
 rotational is:}
 {$\tfrac27$}{$\tfrac25$}{$\tfrac13$}{$\tfrac12$\archans{A}{With $c=\tfrac25$, the rotational
-fraction is $\dfrac{c}{1+c}=\dfrac{2/5}{7/5}=\dfrac27$. (For a disc it is $\tfrac13$, for a ring
-$\tfrac12$.)}}
+fraction is $\dfrac{c}{1+c}=\dfrac{2/5}{7/5}=\dfrac27$. (B) is the ratio $K_{\text{rot}}/K_{\text{trans}}=c$,
+the trap; (C) and (D) are the fractions for a disc and a ring.}}
 
 \archq{Which body wins the race down an incline}
 {``A ring, a disc, a solid sphere and a hollow sphere roll from the same height; which arrives first?'' or ``find the acceleration down an incline''.}
@@ -297,7 +318,7 @@ sphere $(\tfrac25)$ $>$ disc $(\tfrac12)$ $>$ shell $(\tfrac23)$ $>$ ring $(1)$.
 {A ring rolls without slipping down a $30^\circ$ incline ($g=\SI{10}{m/s^2}$). Its acceleration is:}
 {\SI{2.5}{m/s^2}}{\SI{3.3}{m/s^2}}{\SI{5}{m/s^2}}{\SI{10}{m/s^2}\archans{A}{For a ring $c=1$, so
 $a=\dfrac{g\sin30^\circ}{1+1}=\dfrac{10(0.5)}{2}=\SI{2.5}{m/s^2}$, half the frictionless sliding
-value.}}
+value. (B) uses a disc's $c=\tfrac12$; (C) is the frictionless slide, $g\sin30^\circ$; (D) is $g$ itself.}}
 
 \archq{Speed at the bottom from energy conservation}
 {``A body rolls down from height $h$; find its speed at the bottom.''}
@@ -308,7 +329,7 @@ value $\sqrt{2gh}$, because some energy goes into spin.}
 {A disc rolls without slipping from rest through a height of \SI{1.5}{m} ($g=\SI{10}{m/s^2}$). Its speed at the bottom is:}
 {\SI{3.5}{m/s}}{\SI{4.5}{m/s}}{\SI{5.5}{m/s}}{\SI{7.7}{m/s}\archans{B}{
 $v=\sqrt{\dfrac{2(10)(1.5)}{1.5}}=\sqrt{20}\approx\SI{4.5}{m/s}$. A sliding block would reach
-$\sqrt{30}\approx\SI{5.5}{m/s}$.}}
+$\sqrt{30}\approx\SI{5.5}{m/s}$. So (C) is the sliding answer; (A) is slower than even a ring would be ($\sqrt{gh}\approx\SI{3.9}{m/s}$), and (D) faster than free fall.}}
 
 \archq{Minimum friction needed for rolling without slipping}
 {``What is the least $\mu_s$ that lets the body roll rather than slide?''}
@@ -319,7 +340,8 @@ $\tfrac13\tan\theta$ for a disc, $\tfrac12\tan\theta$ for a ring.}
 the body slides without ever starting to spin.}
 {The minimum coefficient of friction for a solid sphere to roll down a $30^\circ$ incline is about:}
 {$0.10$}{$0.29$}{$0.16$}{$0.58$\archans{C}{$\mu_{\min}=\tfrac27\tan30^\circ
-=\tfrac27(0.577)\approx0.16$.}}
+=\tfrac27(0.577)\approx0.16$. (B) forgets the factor $\tan\theta$; (D) is $\tan30^\circ$, the value at
+which a block would just slide. (A) is below the minimum, so the sphere would slip.}}
 
 \archq{Velocity of a point on a rolling wheel}
 {``Find the speed of the top/bottom/side point of a rolling wheel.''}
@@ -330,7 +352,8 @@ side moves at $\sqrt2\,v_{\text{cm}}$.}
 among them) do; the speed of any point is $\omega$ times its distance from the contact point.}
 {For a wheel rolling without slipping at $v$, the speed of its topmost point is:}
 {$0$}{$v$}{$\sqrt2\,v$}{$2v$\archans{D}{At the top, translation $(+v)$ and rotation $(+\omega R=v)$ point
-the same way and add: $2v$. At the contact point they oppose and cancel to zero.}}
+the same way and add: $2v$. At the contact point they oppose and cancel to zero, which is (A); (C) is the
+speed of a point level with the centre, at the side. (B) is the speed of the centre.}}
 
 \section{Challenge Problems}\label{sec:challenge15}
 The three problems below draw on all of Part D. Each contains a result that looks paradoxical at first
@@ -452,5 +475,5 @@ Down an incline, $a=g\sin\theta/(1+c)$, the $(1+c)$ a tax on rotation that decid
 alone. Friction opposes slipping, not motion; when a body does slip, kinetic friction dissipates energy until
 pure rolling takes over.
 \end{itemize}
-\textbf{The thread into Part E.} We now have every tool: force, energy, momentum and angular momentum. The
+\textbf{The thread into Part E.} Every tool is now in hand: force, energy, momentum and angular momentum. The
 final part aims them all at one force reaching across empty space.

@@ -1,0 +1,38 @@
+% decay_tunnel: an alpha particle tunnelling out of uranium-238 (Vol VI Ch 4, fig:decay-tunnel)
+% Potential energy U(r) of an alpha particle at distance r from the centre of the
+% daughter thorium-234 (Z = 90).  Outside contact, R = 1.2 (234^(1/3) + 4^(1/3)) = 9.3 fm,
+% U = 2 (90)(1.44 MeV fm)/r = 259.2/r MeV, which is 27.9 MeV at R.  Inside, the nuclear
+% attraction is drawn as a flat well (schematic depth).  The alpha energy is 4.2 MeV, so
+% classically it could exist only inside R or beyond r = 259.2/4.2 = 62 fm.
+% Wave (primary): oscillates inside, decays through the barrier, emerges as a small wave
+% outside.  The leak is drawn greatly exaggerated: in reality the amplitude outside is
+% smaller by a factor of order 1e19.  U plum, alpha energy plum dashed (book legend).
+\begin{tikzpicture}
+\begin{axis}[bookplot, width=11.5cm, height=6.2cm,
+    xmin=0, xmax=128, ymin=-16, ymax=31,
+    axis lines=left,
+    xtick={9.3,62,100}, xticklabels={$9.3$,$62$,$100$},
+    ytick={0,4.2,27.9}, yticklabels={$0$,$4.2$,$27.9$},
+    xlabel={distance $r$ from the centre (\si{\fm})}, ylabel={$U$ (\si{\MeV})},
+    ylabel style={rotate=-90,at={(axis description cs:0,1)},anchor=south west}]
+  \addplot[zero line,samples=2,domain=0:128] {0};
+  % classically forbidden region
+  \fill[cGrey!30] (axis cs:9.3,4.2) -- plot[domain=9.3:61.7,samples=80] (axis cs:\x,{259.2/\x}) -- cycle;
+  % potential energy
+  \addplot[cPlum,samples=2] coordinates {(0,-10) (9.3,-10) (9.3,27.9)};
+  \addplot[cPlum,domain=9.3:128,samples=120] {259.2/x};
+  % alpha energy
+  \addplot[cPlum,thin line,dash pattern=on 3pt off 2pt,samples=2,domain=0:128] {4.2};
+  % wave: inside, through the barrier, outside
+  \addplot[cPrim,thin line,domain=0:9.3,samples=80] {4.2+2.5*cos(deg(2*pi*(x-9.3)/4.2))};
+  \addplot[cPrim,thin line,domain=9.3:61.7,samples=80] {4.2+2.5*exp(-(x-9.3)/30)};
+  \addplot[cPrim,thin line,domain=61.7:128,samples=160] {4.2+0.44*cos(deg(2*pi*(x-61.7)/7))};
+  % labels
+  \node[cPlum,anchor=west,align=left,font=\footnotesize] at (axis cs:13,26) {Coulomb barrier, $U=259/r$};
+  \node[anchor=south,font=\footnotesize] at (axis cs:30,9) {classically forbidden};
+  \node[cPrim,anchor=south,align=center,font=\footnotesize] at (axis cs:100,5.2) {the $\alpha$ emerges};
+  \node[cPlum,anchor=north,font=\footnotesize] at (axis cs:100,-0.6) {$U$ falls towards zero};
+  \node[cPlum,anchor=south west,font=\footnotesize] at (axis cs:64,4.4) {$\alpha$ energy};
+  \node[anchor=north west,font=\footnotesize] at (axis cs:0.5,-10.6) {nucleus};
+\end{axis}
+\end{tikzpicture}

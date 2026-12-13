@@ -1,0 +1,43 @@
+% nucapp_tracks: why equal energies do unequal harm (Vol VI Ch 7, fig:nucapp-tracks)
+% Schematic, not to scale.  A short stretch of DNA is drawn as a ladder (two strands, steel).
+% Top: an alpha particle (plum) deposits its few MeV in a track tens of micrometres long, so the
+% ionisations (amber dots) are dense, about one every 0.08 cm of drawing here, and both strands
+% are broken close together (crimson crosses): clustered damage, hard to repair.
+% Bottom: the fast electron set free by a gamma ray (primary) spreads the same energy over
+% centimetres; ionisations are sparse (one every 0.55 cm of drawing) and at most one strand is
+% broken at a time, an isolated break that is usually repaired.
+% w_R = 20 for alpha particles, 1 for gamma rays and electrons.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    ion/.style={circle,fill=cAmber,draw=cAcc,hair line,inner sep=0pt,minimum size=2.2pt},
+    brk/.style={cCrim,curve}]
+  \foreach \y/\lab in {0/alpha,-2.9/gamma}{
+    \begin{scope}[yshift=\y cm]
+      \draw[cSteel,thin line] (0,0.18) -- (5.2,0.18);
+      \draw[cSteel,thin line] (0,-0.18) -- (5.2,-0.18);
+      \foreach \x in {0.15,0.35,...,5.1} \draw[cSteel!60,hair line] (\x,0.18) -- (\x,-0.18);
+      \node[cSteel,anchor=east,font=\footnotesize] at (-0.1,0) {DNA};
+    \end{scope}}
+  % alpha track: dense ionisation, both strands broken
+  \draw[cPlum,construction,-bookhead] (1.6,1.05) -- (2.35,-0.95);
+  \foreach \t in {0.04,0.08,...,0.96}
+    \node[ion] at ($(1.6,1.05)!\t!(2.35,-0.95)+({0.07*sin(\t*2300)},0)$) {};
+  \foreach \p in {(1.94,0.18),(2.09,-0.18)}
+    \draw[brk] \p ++(-0.09,-0.09) -- ++(0.18,0.18) \p ++(-0.09,0.09) -- ++(0.18,-0.18);
+  \node[cPlum,anchor=south] at (1.6,1.05) {$\alpha$ particle};
+  \node[anchor=west,align=left] at (5.6,0.25) {$\alpha$: dense track, tens of \si{\micro\metre};\\both strands broken together};
+  % electron from a gamma ray: sparse ionisation, one strand broken
+  \begin{scope}[yshift=-2.9cm]
+    \draw[cPrim,construction,-bookhead] plot[smooth,tension=0.8] coordinates
+      {(0.2,1.1) (1.4,0.75) (2.6,0.05) (3.7,-0.55) (5.0,-0.9)};
+    \foreach \p in {(0.75,0.98),(1.35,0.77),(1.95,0.47),(3.2,-0.29),(4.4,-0.78)}
+      \node[ion] at \p {};
+    \draw[brk] (2.36,0.18) ++(-0.09,-0.09) -- ++(0.18,0.18) (2.36,0.18) ++(-0.09,0.09) -- ++(0.18,-0.18);
+    \node[cPrim,anchor=south west] at (0.0,1.1) {electron freed by a $\gamma$ ray};
+    \node[anchor=west,align=left] at (5.6,0.25) {$\gamma$: sparse track, centimetres;\\one strand broken, usually repaired};
+  \end{scope}
+  % key
+  \node[ion] at (5.75,-1.45) {};
+  \node[anchor=west,font=\footnotesize] at (5.85,-1.45) {ionisation};
+  \draw[brk] (7.55,-1.45) ++(-0.09,-0.09) -- ++(0.18,0.18) (7.55,-1.45) ++(-0.09,0.09) -- ++(0.18,-0.18);
+  \node[anchor=west,font=\footnotesize] at (7.7,-1.45) {strand break};
+\end{tikzpicture}

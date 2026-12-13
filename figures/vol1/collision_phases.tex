@@ -1,0 +1,44 @@
+% collision_phases: the two phases of an impact (Ch 12, fig:collphases; remark
+% "What happens during the impact").  Top: three snapshots of a head-on collision,
+% body 1 (left) catching body 2.  (a) approach, u1 > u2; (b) maximum compression, both
+% moving with the common velocity c; (c) separation, v2 > v1.  Bottom: the contact force
+% on body 2 against time (illustrative shape).  Compression: F = Fm sin(pi t / 2 t_c),
+% restitution: F = Fm cos(pi (t - t_c) / 2 tau) with tau = e t_c, so the areas are
+% J_C = 2 Fm t_c / pi and J_R = e J_C.  Drawn with e = 0.6.
+% Velocities to scale for m1 = m2, u1 = 1, u2 = 0, e = 0.6: c = 0.5, v1 = 0.2, v2 = 0.8.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\tc{3.0}\def\ee{0.6}\def\Fm{1.8}\def\vs{1.3}  % cm per unit velocity
+  % ------------------------------ graph ------------------------------
+  \fill[cPrim!15,domain=0:\tc,samples=40] (0,0) -- plot (\x,{\Fm*sin(90*\x/\tc)}) -- (\tc,0) -- cycle;
+  \fill[cAcc!25,domain=\tc:\tc+\ee*\tc,samples=40] (\tc,0) -- plot (\x,{\Fm*cos(90*(\x-\tc)/(\ee*\tc))}) -- (\tc+\ee*\tc,0) -- cycle;
+  \draw[curve,cPrim,domain=0:\tc,samples=40] plot (\x,{\Fm*sin(90*\x/\tc)});
+  \draw[curve,cPrim,domain=\tc:\tc+\ee*\tc,samples=40] plot (\x,{\Fm*cos(90*(\x-\tc)/(\ee*\tc))});
+  \draw[outline,-{Stealth[length=2mm,width=1.5mm]}] (-0.2,0) -- (5.6,0) node[anchor=north east] {$t$};
+  \draw[outline,-{Stealth[length=2mm,width=1.5mm]}] (0,-0.1) -- (0,2.3) node[anchor=south] {contact force};
+  \draw[guide] (\tc,0) -- (\tc,\Fm);
+  \node at (1.75,0.6) {$J_C$};
+  \node at (3.75,0.6) {$J_R$};
+  \node[anchor=north,cSteel] at (1.5,-0.05) {compression};
+  \node[anchor=north,cSteel] at (3.95,-0.05) {restitution};
+  \node[anchor=west,align=left] at (5.0,1.4) {$e=\dfrac{J_R}{J_C}$};
+  % ------------------------------ snapshots ------------------------------
+  \def\r{0.32}\def\y{4.0}
+  % (a) approach: 1 moves at u1, 2 at rest
+  \draw[body] (-1.05,\y) circle[radius=\r]; \node at (-1.05,\y) {\small 1};
+  \draw[body] (0.35,\y) circle[radius=\r];  \node at (0.35,\y) {\small 2};
+  \draw[velocity] (-1.05,\y+\r+0.12) -- ++(1.0*\vs,0) node[anchor=west,inner sep=1pt] {$u_1$};
+  \node[anchor=north] at (-0.35,\y-\r-0.08) {(a) approach};
+  % (b) maximum compression: one common velocity c
+  \draw[body] (\tc-0.27,\y) ellipse[x radius=0.27,y radius=\r];
+  \draw[body] (\tc+0.27,\y) ellipse[x radius=0.27,y radius=\r];
+  \node at (\tc-0.27,\y) {\small 1}; \node at (\tc+0.27,\y) {\small 2};
+  \draw[velocity] (\tc-0.3,\y+\r+0.12) -- ++(0.5*\vs,0) node[anchor=west,inner sep=1pt] {$c$ (both)};
+  \node[anchor=north] at (\tc,\y-\r-0.08) {(b) most squashed};
+  % (c) separation: v2 > v1
+  \draw[body] (6.0,\y) circle[radius=\r]; \node at (6.0,\y) {\small 1};
+  \draw[body] (7.5,\y) circle[radius=\r]; \node at (7.5,\y) {\small 2};
+  \draw[velocity] (6.0,\y+\r+0.12) -- ++(0.2*\vs,0) node[anchor=west,inner sep=1pt] {$v_1$};
+  \draw[velocity] (7.5,\y+\r+0.12) -- ++(0.8*\vs,0) node[anchor=west,inner sep=1pt] {$v_2$};
+  \node[anchor=north] at (6.75,\y-\r-0.08) {(c) separation};
+  \draw[guide] (\tc,\y-\r-0.55) -- (\tc,\Fm);
+\end{tikzpicture}

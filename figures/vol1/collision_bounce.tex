@@ -1,0 +1,40 @@
+% collision_bounce: a ball dropped on a fixed floor, height against time (Ch 12, fig:bounce).
+% Numbers of Practice Problem 14: h0 = 1.25 m, e = 0.8, g = 10 m/s^2.
+% First fall: y = h0 - 5 t^2 for 0 <= t <= t0 = 0.5 s; it lands at sqrt(2 g h0) = 5 m/s.
+% After bounce n (n = 1, 2, ...) it leaves at v_n = 5 e^n m/s, flies for 2 v_n / g = e^n s
+% and rises to h_n = e^(2n) h0.  Bounce n starts at t = 0.5 + 4(1 - 0.8^(n-1)); drawn
+% for the first 12 bounces; all bouncing ends at t0 (1+e)/(1-e) = 4.5 s.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=11.5cm, height=4.6cm, scale only axis=false,
+      xmin=0, xmax=5.3, ymin=0, ymax=1.45,
+      xlabel={$t$ (s)}, ylabel={height (m)},
+      xlabel style={at={(axis description cs:1,0)},anchor=north east},
+      ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90},
+      xtick={0,1,2,3,4}, ytick={0,0.5,1,1.25},
+      yticklabels={$0$,$0.5$,$1$,$h_0$},
+      xticklabels={$0$,$1$,$2$,$3$,$4$}]
+    % first fall
+    \addplot[cPrim,domain=0:0.5] {1.25-5*x^2};
+    % bounces n = 1..12: arc starting at s_n with launch speed 5 e^n
+    \pgfmathsetmacro\s{0.5}
+    \foreach \n in {1,...,12}{
+      \pgfmathsetmacro\v{5*0.8^\n}
+      \pgfmathsetmacro\d{0.8^\n}
+      \pgfmathsetmacro\st{0.5+4*(1-0.8^(\n-1))}
+      \pgfmathsetmacro\en{\st+\d}
+      \edef\temp{\noexpand\addplot[cPrim,domain=\st:\en,samples=40] {\v*(x-\st)-5*(x-\st)^2};}
+      \temp
+    }
+    % the peak heights h0 e^(2n)
+    \foreach \n/\lab in {1/{e^2h_0},2/{e^4h_0},3/{e^6h_0}}{
+      \pgfmathsetmacro\st{0.5+4*(1-0.8^(\n-1))}
+      \pgfmathsetmacro\tp{\st+0.5*0.8^\n}
+      \pgfmathsetmacro\hp{1.25*0.8^(2*\n)}
+      \edef\temp{\noexpand\draw[guide] (axis cs:0,\hp) -- (axis cs:\tp,\hp);
+        \noexpand\node[anchor=south,inner sep=2pt,cInk] at (axis cs:\tp,\hp) {$\lab$};}
+      \temp
+    }
+    \draw[guide] (axis cs:4.5,0) -- (axis cs:4.5,0.5);
+    \node[anchor=south,align=center,cSteel,font=\footnotesize] at (axis cs:4.5,0.5) {all bouncing\\ over at \SI{4.5}{s}};
+  \end{axis}
+\end{tikzpicture}

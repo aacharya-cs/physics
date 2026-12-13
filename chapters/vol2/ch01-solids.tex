@@ -40,9 +40,22 @@ snapped cable dangerous.
 
 When a rod is pulled, two things compete. The external force tries to stretch it; the bonds between its
 atoms pull back, trying to restore their natural spacing. In equilibrium these balance, and the rod
-settles at a slightly greater length. To describe this in a way that does not depend on the particular
-rod, we need quantities that do not change when the rod is made thicker or longer: force spread over
-area, and stretch relative to length.
+settles at a slightly greater length. Figure~\ref{fig:solids-bonds} pictures the bonds as springs. Every
+bond along the pull stretches by the same fraction, so a rod twice as long stretches twice as far; and the rows
+of bonds side by side share the load, so a rod twice as thick needs twice the force for the same stretch. To
+describe the material in a way that does not depend on the particular rod, the description therefore needs
+quantities that do not change when the rod is made thicker or longer: force spread over area, and stretch
+relative to length.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{solids_bonds}
+\figcaption{fig:solids-bonds}{A solid pictured as atoms joined by spring-like bonds (schematic, stretch hugely
+exaggerated). The end forces, together $F$, are shared among the rows, so each bond feels a force proportional
+to $F/A$; and every bond along the pull lengthens by the same fraction $\epsilon$, so the whole rod lengthens by
+$\epsilon\ell$. Stress and strain are the forces and stretches of single bonds, seen in bulk; the sideways bonds
+shorten slightly, the Poisson contraction met later in the chapter.}
+\end{figure}
 
 \begin{defbox}{Stress and strain}
 Take a rod of natural length $\ell$ and cross-sectional area $A$, pulled at its two ends by equal and
@@ -171,6 +184,21 @@ and shrinks with the area $A$ and the stiffness $Y$. Doubling the length doubles
 radius quarters the area and so \emph{quadruples} the stretch. That last consequence is the most tested
 in examinations.
 \end{derivbox}
+
+Because a wire is a spring, two wires combine as the springs of \chref{ch:connected} do
+(Figure~\ref{fig:solids-compound}). Joined end to end, they carry the same force and their extensions add.
+Hung side by side from a bar kept level, they share one extension, and the load divides between them in
+proportion to their spring constants $YA/\ell$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{solids_compound}
+\figcaption{fig:solids-compound}{Two wires used together. End to end (left), the whole weight $mg$ passes
+through each wire, so the extensions add. Side by side (right), both wires stretch equally, and the stiffer
+wire (larger $k=YA/\ell$) takes the larger share, $F_1/F_2=k_1/k_2$ with $F_1+F_2=mg$; to keep the bar level
+the load must hang nearer the stiffer wire. Deciding which quantity is shared is the first step in every
+compound-wire problem.}
+\end{figure}
 
 \begin{exbox}{How much does a steel wire stretch?}\label{ex:solids-wire}
 A steel wire \SI{1.0}{m} long with cross-sectional area \SI{1.0}{mm^2} carries a \SI{10}{kg} load. How far
@@ -339,7 +367,7 @@ release does net work on the material; that work, equal to the area of the loop,
 car tyre warms up as it rolls.
 \end{remarkbox}
 
-\why{The curve explains why the structures around us do not collapse. Engineers keep the working stress
+\why{The curve explains why the structures all around do not collapse. Engineers keep the working stress
 of a lift cable, a bridge girder or an aircraft spar several times below the yield strength; the ratio
 is the \textbf{factor of safety}, chosen to cover flaws, fatigue and loads nobody foresaw. The plastic
 region is useful knowledge too: it is what a blacksmith exploits to forge a horseshoe, what lets a car's
@@ -353,7 +381,8 @@ A crane must lift loads of up to \SI{1.0e4}{kg}. Its steel rope has a yield stre
 \SI{3.0e8}{Pa}. Find the least radius of rope that would just reach yield, and the radius needed for a
 factor of safety of $10$.
 
-\stepn{1} The weight is $mg=\SI{9.8e4}{N}$. Yield is reached when $mg/(\pi r^{2})=\num{3.0e8}$, so
+\stepn{1} The weight is $mg=\SI{9.8e4}{N}$. Yield is reached when the stress $mg/(\pi r^{2})$ equals the yield
+strength $\sigma_y=\SI{3.0e8}{Pa}$, so
 $r=\sqrt{mg/(\pi\sigma_y)}=\sqrt{\num{9.8e4}/(\pi\times\num{3.0e8})}=\SI{1.0}{cm}$.
 
 \stepn{2} A factor of safety of $10$ means a working stress of one tenth of the yield strength, so the
@@ -466,15 +495,16 @@ Hooke's law the stress there is $\sigma=Yy/R$.
 
 \stepn{2} \textbf{Add up the layers into a bending moment.} The force on a strip of area $dA$ is
 $\sigma\,dA$, at lever arm $y$ about the neutral axis, so its turning effect (its moment, as for the torque
-of \chref{ch:rotation}) is $y\,\sigma\,dA$. Summing over the cross-section,
+of \chref{ch:rotation}) is $y\,\sigma\,dA$. Summing over the cross-section gives the \textbf{bending
+moment} $M_{\text{b}}$, the total turning effect the layers exert about the neutral axis:
 \[
-M=\int y\,\sigma\,dA=\frac{Y}{R}\int y^{2}\,dA=\frac{YI_g}{R}.
+M_{\text{b}}=\int y\,\sigma\,dA=\frac{Y}{R}\int y^{2}\,dA=\frac{YI_g}{R}.
 \]
 Because $y$ is \emph{squared}, material far from the axis counts for far more. Rearranged, this is the
-\textbf{bending equation}, $1/R=M/(YI_g)$.
+\textbf{bending equation}, $1/R=M_{\text{b}}/(YI_g)$.
 
 \stepn{3} \textbf{The moment along a cantilever.} At a distance $x$ from the wall, the part of the beam
-beyond $x$ carries the load $F$ at a further distance $(\ell-x)$, so the moment there is $M(x)=F(\ell-x)$.
+beyond $x$ carries the load $F$ at a further distance $(\ell-x)$, so the moment there is $M_{\text{b}}(x)=F(\ell-x)$.
 For a small sag $y_s(x)$ (measured downwards) the curvature is $1/R=d^{2}y_s/dx^{2}$, a result about
 curves quoted here from mathematics, so
 \[
@@ -502,8 +532,8 @@ the form in which the result usually appears in examinations.
 
 \begin{exbox}{A tube against a solid rod}\label{ex:solids-tube}
 A solid circular rod of radius $r$ and a tube of outer radius $2r$ are made of the same material and have
-the same mass per metre. Compare their resistance to bending. ($I_g=\tfrac14\pi R^{4}$ for a solid disc of
-radius $R$ about a diameter, stated here from the integral $\int y^2\,dA$.)
+the same mass per metre. Compare their resistance to bending. ($I_g=\tfrac14\pi a^{4}$ for a solid disc of
+radius $a$ about a diameter, stated here from the integral $\int y^2\,dA$.)
 
 \stepn{1} Equal areas: $\pi\big((2r)^{2}-r_{\text{in}}^{2}\big)=\pi r^{2}$, so the inner radius is
 $r_{\text{in}}=\sqrt3\,r$.
@@ -520,7 +550,17 @@ and bones are not made arbitrarily thin. \ans{tube $7\times$ stiffer}
 \subsection{Self-weight: how high can a mountain be?}
 
 A structure must carry its own weight, and the stress at its base grows with its height. That sets an
-upper limit on the height of anything built of a given material, including mountains.
+upper limit on the height of anything built of a given material, including mountains
+(Figure~\ref{fig:solids-mountain}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{solids_mountain}
+\figcaption{fig:solids-mountain}{The stress at the foot of a column of rock is $\rho gh$, whatever its width, so
+rock that flows at $\sigma_y$ cannot stand higher than $\sigma_y/\rho g$. Heights are to one scale (widths are
+not): Everest sits just under the Earth's limit, while on Mars, where $g$ is $0.38$ of its value on Earth, the
+limit is about \SI{27}{km} and Olympus Mons rises to about \SI{22}{km}.}
+\end{figure}
 
 \begin{exbox}{The tallest possible mountain}\label{ex:solids-mountain}
 Model a mountain as a column of rock of uniform cross-section and height $h$. The stress at its base is
@@ -715,7 +755,7 @@ volume, but twice the length, carries the same load. Its extension is:}
 {\SI{1.0}{mm}}{\SI{2.0}{mm}}{\SI{4.0}{mm}}{\SI{8.0}{mm}\archans{C}{Same volume with twice the length
 means half the area. Since $\Delta\ell\propto\ell/A$, the extension is multiplied by $2\times2=4$, giving
 \SI{4.0}{mm}. Option (B) forgets the change of area; option (D) treats the area as falling by a factor of
-four, as if the radius (not the area) had halved.}}
+four, as if the radius (not the area) had halved. Option (A) ignores both changes.}}
 
 \archq{The compound wire}
 {Two wires of different materials joined end to end (in series) or side by side (in parallel); the total
@@ -729,7 +769,7 @@ pulled. The ratio of their extensions (first to second) is:}
 {$1:1$}{$2:1$}{$1:2$}{$4:1$\archans{B}{In series the same force acts on both, and with equal areas the
 stresses are equal too. Since $\Delta\ell\propto1/Y$, the stiffer wire stretches half as much: $2:1$.
 Option (C) inverts the dependence on $Y$; option (A) assumes equal extensions, which is the parallel
-case.}}
+case. Option (D) squares the ratio.}}
 
 \archq{Elastic energy stored}
 {``A wire is stretched by $\Delta\ell$ (or to a stress $\sigma$); find the energy stored,'' or ``compare
@@ -742,7 +782,7 @@ as the \emph{square} of the extension.}
 elastic limit, it stores:}
 {$U$}{$2U$}{$U/2$}{$4U$\archans{D}{$U=\tfrac12\dfrac{YA}{\ell}(\Delta\ell)^{2}\propto(\Delta\ell)^{2}$, so
 doubling the extension quadruples the energy. Option (B) treats the energy as proportional to the
-extension, forgetting that the force doubles too.}}
+extension, forgetting that the force doubles too. Option (A) ignores the extension altogether; (C) inverts the dependence.}}
 
 \archq{Breaking load and factor of safety}
 {``Will a wire break? Find the greatest load, or the factor of safety,'' given a breaking stress or yield
@@ -860,15 +900,16 @@ $Y=\SI{2.0e11}{Pa}$ is spun in a horizontal plane about a vertical axis through 
 $\omega=\SI{100}{rad/s}$ (Figure~\ref{fig:solids-spinrod}). Find the greatest tensile stress in the rod
 and its total extension. (Neglect gravity.)
 \challengeans{The tension is not uniform. The part of the rod beyond a distance $x$ from the axis moves
-in circles, and the only horizontal force on it is the tension $T(x)$ at the cut, which must provide its
+in circles, and the only horizontal force on it is the tension $F_T(x)$ at the cut (written $F_T$, since $T$
+is kept for temperature in this volume), which must provide its
 total centripetal force (\chref{ch:circdyn}). A slice of length $dr$ at radius $r$ has mass $\rho A\,dr$
 and needs the force $\rho A\,dr\,\omega^{2}r$, so
 \[
-T(x)=\int_x^{\ell}\rho A\omega^{2}r\,dr=\tfrac12\rho A\omega^{2}(\ell^{2}-x^{2}),
+F_T(x)=\int_x^{\ell}\rho A\omega^{2}r\,dr=\tfrac12\rho A\omega^{2}(\ell^{2}-x^{2}),
 \]
 largest at the axis. The greatest stress is
 \[
-\sigma_{\max}=\frac{T(0)}{A}=\tfrac12\rho\omega^{2}\ell^{2}=\tfrac12(7800)(100)^{2}(1.0)^{2}
+\sigma_{\max}=\frac{F_T(0)}{A}=\tfrac12\rho\omega^{2}\ell^{2}=\tfrac12(7800)(100)^{2}(1.0)^{2}
 \approx\SI{39}{MPa}.
 \]
 The extension adds up the local strains $\sigma(x)/Y$ over the length:
@@ -885,9 +926,9 @@ quadratically along the rod.
 \centering
 \tikzfig{solids_spinrod}
 \figcaption{fig:solids-spinrod}{A rod spun about one end, seen from above. The cut at distance $x$ must
-pull the whole outer part towards the axis, so the tension $T(x)$ is the total centripetal force needed
+pull the whole outer part towards the axis, so the tension $F_T(x)$ is the total centripetal force needed
 beyond $x$: greatest at the axis, which carries the whole rod, and zero at the free end, which carries
-nothing. The graph shows $T\propto\ell^{2}-x^{2}$.}
+nothing. The graph shows $F_T\propto\ell^{2}-x^{2}$.}
 \end{figure}
 
 \begin{challengebox}{A wire stretched by its own weight (builds on stress and strain)}

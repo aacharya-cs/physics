@@ -1,0 +1,33 @@
+% thermo_freeexp: free expansion of a gas into a vacuum (Vol II Ch 4, fig:thermo-freeexp)
+% An insulated rigid box (no heat in or out: Q = 0) is divided by a partition; gas on the left,
+% vacuum on the right.  The partition is removed: the gas rushes into the vacuum, pushing on
+% nothing, so W = 0; hence Delta U = 0, and for an ideal gas T is unchanged.  The process is
+% irreversible (the gas never gathers back on its own) and passes through no equilibrium states.
+% Molecule positions come from a fixed seed, so the drawing is reproducible.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    wall/.style={outline,fill=cRock!45},
+    molecule/.style={circle,fill=cPrim,inner sep=0pt,minimum size=3.4pt}]
+  \foreach \panel/\xs in {0/0,1/7.0}{
+  \begin{scope}[xshift=\xs cm]
+    % insulated walls (thick grey frame)
+    \path[wall,even odd rule] (-0.2,-0.2) rectangle (5.2,2.4) (0,0) rectangle (5,2.2);
+    \ifnum\panel=0
+      \fill[cPrim!10] (0,0) rectangle (2.5,2.2);
+      \fill[cInk] (2.46,0) rectangle (2.54,2.2);
+      \pgfmathsetseed{11}
+      \foreach \i in {1,...,34}{\node[molecule] at ({0.15+2.2*rnd},{0.15+1.9*rnd}) {};}
+      \node[font=\footnotesize] at (3.75,1.1) {vacuum};
+      \node[anchor=north,align=center] at (2.5,-0.35) {before: gas in one half};
+    \else
+      \fill[cPrim!5] (0,0) rectangle (5,2.2);
+      \draw[cInk,thin line,dash pattern=on 2pt off 2pt] (2.5,0) -- (2.5,2.2);
+      \pgfmathsetseed{11}
+      \foreach \i in {1,...,34}{\node[molecule] at ({0.15+4.7*rnd},{0.15+1.9*rnd}) {};}
+      \node[anchor=north,align=center] at (2.5,-0.35) {after: spread through both};
+    \fi
+  \end{scope}}
+  \draw[-bookhead,construction,cInk] (5.45,1.1) -- (6.55,1.1);
+  \node[anchor=south,font=\footnotesize,align=center] at (6.0,1.2) {partition\\ removed};
+  \node[anchor=north,align=center] at (6.0,-1.0) {$Q=0$ (insulated), $W=0$ (pushes on nothing), so $\Delta U=0$:
+    for an ideal gas, $T$ is unchanged};
+\end{tikzpicture}

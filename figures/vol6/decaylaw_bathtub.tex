@@ -1,0 +1,37 @@
+% decaylaw_bathtub: the bathtub picture of a parent-daughter chain (Vol VI Ch 5, fig:decaylaw-bathtub)
+% Left: the daughter population N_Y is the water in a tub.  The parent's decays are the tap,
+% pouring in at lambda_X N_X; the daughter's decays are the drain, emptying at lambda_Y N_Y, a
+% rate proportional to the level.  Right: starting from an empty tub with a steady tap
+% (secular equilibrium, lambda_X N_X constant), N_Y = (lambda_X N_X/lambda_Y)(1 - exp(-lambda_Y t)),
+% plotted with t in units of the daughter's half-life T_Y, so N_Y/N_sat = 1 - 2^(-t/T_Y).
+% The level stops rising when outflow equals inflow: lambda_Y N_Y = lambda_X N_X.
+\begin{tikzpicture}
+  % tub and water
+  \fill[cPrim!15] (0.12,0) -- (3.88,0) -- (3.96,1.35) -- (0.04,1.35) -- cycle;
+  \draw[cPrim!60,thin line] (0.04,1.35) -- (3.96,1.35);
+  \draw[outline] (-0.05,2.2) -- (0.12,0) -- (3.88,0) -- (4.05,2.2);
+  % tap and stream
+  \draw[fill=cRock,draw=cInk,thin line] (-1.0,2.85) rectangle (1.15,3.15);
+  \draw[fill=cRock,draw=cInk,thin line] (0.85,2.55) rectangle (1.15,2.85);
+  \fill[cPrim!40] (0.92,2.55) rectangle (1.08,1.35);
+  \draw[current] (1.45,2.45) -- (1.45,1.55);
+  \node[anchor=south west,align=left] at (-1.0,3.2) {tap: parent X decays,\\inflow $\lambda_XN_X$};
+  % level
+  \node[cPrim,align=center] at (2.4,0.7) {level $N_Y$\\(daughter Y)};
+  % drain
+  \draw[fill=cRock,draw=cInk,thin line] (3.2,-0.45) rectangle (3.5,0);
+  \draw[fill=cRock,draw=cInk,thin line] (3.2,-0.75) rectangle (4.6,-0.45);
+  \draw[current] (4.7,-0.6) -- (5.5,-0.6);
+  \node[anchor=north west,align=left] at (0.0,-0.85) {drain: Y decays, outflow $\lambda_YN_Y$,\\faster the fuller the tub};
+  % graph of the level
+  \begin{scope}[xshift=6.6cm,yshift=0.1cm]
+  \begin{axis}[bookplot, width=5.4cm, height=3.6cm, xmin=0, xmax=6, ymin=0, ymax=1.25,
+      xlabel={$t/T_Y$}, xtick={0,2,4,6}, ytick={1},
+      yticklabels={$\dfrac{\lambda_XN_X}{\lambda_Y}$}]
+    \addplot[curve,cPrim,domain=0:6,samples=121] {1-2^(-x)};
+    \addplot[guide,domain=0:6,samples=2] {1};
+    \node[cPrim,anchor=west] at (axis cs:0.2,0.75) {$N_Y$};
+    \node[anchor=north,align=center,font=\footnotesize] at (axis cs:4.0,0.85) {outflow $=$ inflow:\\level steady};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

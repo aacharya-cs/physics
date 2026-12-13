@@ -1,0 +1,46 @@
+% conn_pulleyforce: the force a string exerts on a pulley (Ch 8, fig:pulleyforce)
+% Left: Atwood pulley, both segments vertical: the string pulls the pulley down with 2T.
+% Right: the pulley at a table's edge; one segment leaves horizontally (to the block),
+%   one vertically (to the hanging mass).  The string pulls the pulley with T towards the
+%   block and T downwards; the resultant is the vector sum, T sqrt2 at 45 degrees below
+%   the horizontal, towards the table.  T = 1.3 cm; resultant 1.84 cm (dashed, crimson).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\T{1.3}\def\r{0.42}
+  % ------------------------------------------------ Atwood pulley
+  \begin{scope}
+    \path[ground,draw=none] (-0.7,1.2) rectangle (0.7,1.35);
+    \draw[outline] (-0.7,1.2) -- (0.7,1.2);
+    \draw[cInk,thin line] (0,1.2) -- (0,0);
+    \draw[cInk,thin line] (-\r,0) -- (-\r,-2.0) (\r,0) -- (\r,-2.0);
+    \draw[cInk,thin line] (-\r,0) arc[start angle=180,end angle=0,radius=\r];
+    \draw[outline,fill=cMoon] (0,0) circle[radius=\r];
+    \node[point mass] at (0,0) {};
+    \draw[force] (-\r-0.25,-0.2) -- ++(0,-\T) node[anchor=north] {$T$};
+    \draw[force] (\r+0.25,-0.2) -- ++(0,-\T) node[anchor=north] {$T$};
+    \node[cCrim,anchor=north,align=center] at (0,-2.15) {total $2T$, down};
+  \end{scope}
+  % ------------------------------------------------ table-edge pulley
+  \begin{scope}[xshift=4.0cm]
+    \def\cx{0.55}
+    \fill[cSlope] (-2.2,-0.6) rectangle (0,-0.1);
+    \draw[outline] (-2.2,-0.1) -- (0,-0.1) -- (0,-0.6);
+    \draw[cInk,thin line,fill=cRock] (0,-0.12) -- (\cx,0.05) -- (\cx,-0.05) -- (0,-0.4) -- cycle;
+    \draw[body] (-1.9,-0.1) rectangle (-1.2,0.55);
+    \draw[cInk,thin line] (-1.2,\r) -- (\cx,\r) arc[start angle=90,end angle=0,radius=\r] -- (\cx+\r,-1.4);
+    \draw[body] (\cx+\r-0.3,-1.95) rectangle (\cx+\r+0.3,-1.4);
+    \draw[outline,fill=cMoon] (\cx,0) circle[radius=\r];
+    \node[point mass] at (\cx,0) {};
+    \draw[leader,cSteel] (\cx+0.2,0.2) -- (1.6,0.9) node[anchor=west,font=\footnotesize] {forces on the pulley:};
+  \end{scope}
+  % ------------------------------------------------ the forces on that pulley
+  \begin{scope}[xshift=7.6cm,yshift=0.2cm]
+    \coordinate (O) at (0,0);
+    \draw[parallelogram] (-\T,0) -- (-\T,-\T) -- (0,-\T);
+    \draw[force] (O) -- (-\T,0) node[anchor=south,pos=0.5] {$T$};
+    \draw[force] (O) -- (0,-\T) node[anchor=west,pos=0.5] {$T$};
+    \draw[force,resultant] (O) -- (-\T,-\T) node[anchor=north east,inner sep=1pt] {$T\sqrt2$};
+    \draw[angle arc] (-0.55,0) arc[start angle=180,end angle=225,radius=0.55];
+    \node[font=\footnotesize] at (202:0.9) {$45^\circ$};
+    \node[point mass] at (O) {};
+  \end{scope}
+\end{tikzpicture}

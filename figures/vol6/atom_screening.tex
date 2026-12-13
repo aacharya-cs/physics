@@ -1,0 +1,31 @@
+% atom_screening: why Moseley's law has Z - 1 (Vol VI Ch 2, fig:atom-screening).  Schematic,
+% shells not to scale.  A fast electron has knocked one of the two K electrons out (open circle,
+% the vacancy, as in atom_klines).  An L electron about to drop into the vacancy lies outside
+% the K shell, so a sphere through it (steel dashed, the Gaussian-surface style of Volume IV)
+% encloses the nucleus (+Ze) and the one remaining K electron (-e): net charge (Z - 1)e.
+% Gauss's law then gives the L electron the field of a point charge (Z - 1)e, so the drop is
+% a hydrogen-like transition with Z replaced by Z - 1.  Other electrons are omitted (the model
+% neglects their screening).  Charges: positive crimson, negative primary (book legend).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % K shell (grey); the L electron sits on the steel sphere
+  \draw[orbitpath] (0,0) circle[radius=0.9];
+  \node[cSteel,font=\footnotesize] at (-0.5,0.95) {K shell};
+  \node[cSteel,font=\footnotesize,anchor=west] at (1.55,1.55) {sphere through the L electron};
+  % Gaussian sphere through the L electron
+  \draw[gaussian] (0,0) circle[radius=2.1];
+  % nucleus
+  \draw[cCrim,thin line,fill=cCrim!22] (0,0) circle[radius=0.42];
+  \node[cCrim] at (0,0) {$+Ze$};
+  % remaining K electron and the vacancy
+  \node[electron,minimum size=5pt] (k1) at (-0.9,0) {};
+  \node[cPrim,anchor=east] at (-0.95,0) {$-e$};
+  \node[hole,draw=cInk,minimum size=6pt] (vac) at (0.9,0) {};
+  \node[anchor=south west,font=\footnotesize,inner sep=1pt] at (0.95,0.08) {vacancy};
+  % the L electron and its drop
+  \node[electron,minimum size=5pt] (l) at (1.6,-1.36) {};
+  \draw[-smallhead,thin line,cInk] (l) to[bend left=10] (vac.south);
+  \draw[photon,->] (1.75,-1.5) -- (2.9,-2.3) node[anchor=north west,cAcc,inner sep=1pt] {$K_\alpha$};
+  % label for the enclosed charge
+  \draw[leader] (-1.5,1.5) -- (-2.5,2.2) node[anchor=south east,align=right]
+     {inside the sphere: $+Ze$ and $-e$,\\so the L electron sees $(Z-1)e$};
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+% refl_corner: a single mirror against a right-angle corner (Vol V Ch 1, fig:refl-corner)
+% (a) A plane mirror (y = 0) returns a ray to its source only at normal incidence: a ray
+%     arriving along (-0.6,-0.8) leaves along (-0.6,+0.8), off to the side.
+% (b) Two mirrors at 90 deg (x = 0 and y = 0).  Each reflection reverses one component of
+%     the direction, so after both the ray leaves along -d_in, whatever its direction.
+%     Ray 1: d = (-0.8,-0.6) from (3.2,2.6): hits x = 0 at (0,0.2), then y = 0 at (0.267,0),
+%            leaves along (0.8,0.6).
+%     Ray 2: d = (-0.5,-0.866) from (2.4,3.0): hits y = 0 at (0.668,0), then x = 0 at
+%            (0,1.157), leaves along (0.5,0.866).
+\begin{tikzpicture}
+  % ---- (a) one mirror
+  \begin{scope}
+    \node[note,anchor=west] at (-0.3,3.7) {(a) one mirror};
+    \fill[mirror back] (-0.2,0) rectangle (3.0,-0.12);
+    \draw[mirror] (-0.2,0) -- (3.0,0);
+    \draw[guide] (1.6,0) -- (1.6,2.4);
+    \draw[ray] (2.95,1.8) -- (1.6,0);
+    \draw[ray] (1.6,0) -- (0.25,1.8);
+    \node[dot] at (2.95,1.8) {};
+    \node[anchor=west,font=\footnotesize] at (3.0,1.75) {source};
+    \node[anchor=south,font=\footnotesize,align=center] at (1.5,2.45) {back to the source only\\at normal incidence};
+  \end{scope}
+  % ---- (b) corner
+  \begin{scope}[xshift=5.6cm]
+    \node[note,anchor=west] at (-0.3,3.7) {(b) two mirrors at $90^\circ$};
+    \fill[mirror back] (0,0) rectangle (3.2,-0.12);
+    \fill[mirror back] (0,-0.12) rectangle (-0.12,3.0);
+    \draw[mirror] (0,3.0) -- (0,0) -- (3.2,0);
+    % ray 1
+    \draw[ray] (3.2,2.6) -- (0,0.2);
+    \draw[ray=0.6] (0,0.2) -- (0.267,0);
+    \draw[ray] (0.267,0) -- (3.0,2.05);
+    % ray 2
+    \draw[ray] (2.4,3.0) -- (0.668,0);
+    \draw[ray=0.6] (0.668,0) -- (0,1.157);
+    \draw[ray] (0,1.157) -- (1.1,3.06);
+    \node[anchor=west,font=\footnotesize,align=left] at (3.1,1.1) {every ray leaves\\antiparallel to\\the way it came};
+  \end{scope}
+\end{tikzpicture}

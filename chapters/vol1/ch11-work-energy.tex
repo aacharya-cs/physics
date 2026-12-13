@@ -24,12 +24,12 @@ times; for those, the second law is still needed.
 
 The first quantity to define is \textbf{work}, which measures how much a force contributes to changing a
 body's motion over a stretch of its path. When a heavy box is pushed across a floor, only the part of the
-force that lies \emph{along} the floor moves it forward; any part directed downward or upward
+force that lies \emph{along} the floor moves it forward; any part directed downwards or upwards
 contributes nothing to the motion along the floor. So work should count only the component of force along
 the displacement, and that is exactly what the dot product of \chref{ch:vectors} extracts: for vectors
-$\A$ and $\B$ of magnitudes $A$ and $B$ with angle $\theta$ between them,
-$\A\cdot\B=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z$, a scalar that reads ``how much of $\A$ lies along $\B$,
-times the length of $\B$.'' The $\cos\theta$ is the projection that discards the perpendicular part.
+$\vc{A}$ and $\vc{B}$ of magnitudes $A$ and $B$ with angle $\theta$ between them,
+$\vc{A}\cdot\vc{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z$, a scalar that reads ``how much of $\vc{A}$ lies along $\vc{B}$,
+times the length of $\vc{B}$.'' The $\cos\theta$ is the projection that discards the perpendicular part.
 
 \begin{defbox}{Work}
 The work done by a constant force $\vF$ over a displacement $\vc{d}$ is
@@ -96,7 +96,7 @@ shows that $K$ is the work needed to bring the body from rest to speed $v$: the 
 speed, $K$ depends on the frame of reference.
 
 \begin{derivbox}{The work--energy theorem}
-We connect the net force to the change in kinetic energy, with no reference to time, keeping everything
+The derivation connects the net force to the change in kinetic energy, with no reference to time, keeping everything
 a vector until the dot product turns it into a scalar.
 
 \stepn{1} \textbf{Start from Newton's second law, as a vector.}
@@ -112,7 +112,7 @@ dW=\vF_{\text{net}}\cdot d\vr=m\,\frac{d\vv}{dt}\cdot\vv\,dt=m\,(\vv\cdot d\vv).
 \]
 
 \stepn{3} \textbf{Recognise the dot product as a perfect differential.} Since
-$\dfrac{d}{dt}(\vv\cdot\vv)=2\,\vv\cdot\dfrac{d\vv}{dt}$, we have $\vv\cdot d\vv=\tfrac12\,d(\vv\cdot\vv)
+$\dfrac{d}{dt}(\vv\cdot\vv)=2\,\vv\cdot\dfrac{d\vv}{dt}$, it follows that $\vv\cdot d\vv=\tfrac12\,d(\vv\cdot\vv)
 =\tfrac12\,d(v^2)$. Therefore
 \[
 dW=\tfrac12 m\,d(v^2)=d\!\left(\tfrac12 m v^2\right)=dK.
@@ -125,7 +125,7 @@ the prime on $v'$ marks the integration variable, which runs from $u$ to $v$:
 W_{\text{net}}=\int \vF_{\text{net}}\cdot d\vr=\int_{u}^{v} d\!\left(\tfrac12 m v'^2\right)
 =\tfrac12 m v^2-\tfrac12 m u^2=\Delta K.
 \]
-The dot product projected force onto motion at every step, so we never had to assume the motion was
+The dot product projected force onto motion at every step, so the motion never had to be assumed to lie
 along the force.
 \end{derivbox}
 
@@ -176,8 +176,8 @@ A cyclist of mass \SI{60}{kg} (bicycle included) rides up a slope at a steady \S
 height at \SI{1.2}{m/s} (the vertical component of her velocity). What power does she supply against
 gravity ($g=\SI{9.8}{m/s^2}$)?
 
-\stepn{1} \textbf{Power of gravity.} We do not know her pedalling force, but we know gravity, and her
-power must balance it. With $y$ upward, gravity is $\vF=-mg\,\uhat{\jmath}$ with
+\stepn{1} \textbf{Power of gravity.} Her pedalling force is unknown, but gravity is known, and her
+power must balance it. With $y$ upwards, gravity is $\vF=-mg\,\uhat{\jmath}$ with
 $mg=60\times9.8=\SI{588}{N}$, so in $P=\vF\cdot\vv$ only the vertical component $v_{\text{vert}}$ of her
 velocity survives: $P_{\text{grav}}=-mg\,v_{\text{vert}}=-588\times1.2\approx\SI{-706}{W}$. Neither the
 slope's angle nor her \SI{4}{m/s} speed along it is needed.
@@ -197,18 +197,29 @@ horsepower (\SI{746}{W}), which a trained rider can sustain only briefly. \ans{$
 The work--energy theorem still needs the work of every force along the actual path. For some forces, though, the work done between two points does not depend on the route taken.
 For such a force the work could be worked out once, from the endpoints alone.
 Gravity near the Earth is the standard example. Take $y$
-upward, so $\vF=-mg\,\uhat{\jmath}$; along any
+upwards, so $\vF=-mg\,\uhat{\jmath}$; along any
 small step $d\vr=dx\,\uhat{\imath}+dy\,\uhat{\jmath}$ the work is $dW=\vF\cdot d\vr=-mg\,dy$, because the
 horizontal part of the step contributes nothing. Adding the steps of \emph{any} path from height $y_1$
-to $y_2$ gives $W=-mg(y_2-y_1)$: a straight drop and a curved slide between the same heights get the same work. Forces like this allow work to be stored and
+to $y_2$ gives $W=-mg(y_2-y_1)$: a straight drop and a curved slide between the same heights get the same work
+(Figure~\ref{fig:energypaths}). Forces like this allow work to be stored and
 recovered, and the stored quantity is potential energy.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{energy_paths}
+\figcaption{fig:energypaths}{Gravity's work depends only on the change of height. Left: a drop and a
+level run, a curved slide, and a detour that first climbs all take a body from $A$ to $B$, and gravity
+does the same work $mg(y_1-y_2)$ on each (on the detour, the climb's negative work is paid back on the
+way down). Right: any small piece of a path can be replaced by steps $dx$ and $dy$; the horizontal
+steps are perpendicular to $m\vg$ and do no work, so only the total drop counts.}
+\end{figure}
 
 \begin{defbox}{Conservative force}
 A force is \emph{conservative} if the work it does depends only on the endpoints, not the path (equivalently,
 the work around any closed loop is zero, since out by one route and back by another gives zero exactly
 when the two routes give equal work).
 Gravity and the spring force are conservative; friction is not.
-For a conservative force we can define a \emph{potential energy} $U$ (a scalar, in joules) by
+For a conservative force, a \emph{potential energy} $U$ (a scalar, in joules) can be defined by
 $W_c=-\Delta U$, where $W_c$ is the work done by the conservative force: that work equals the drop in
 $U$. Equivalently, $\Delta U$ is the work an
 external agent must do to move the body slowly (with no change of kinetic energy) against the force. Over
@@ -330,13 +341,22 @@ $W_{\text{nc}}=0$; kinetic energy alone hardly ever (in a free fall it grows as 
 \figcaption{fig:energycons}{A pendulum trades potential for kinetic energy and back: all potential at the extremes (momentarily at rest), all kinetic at the bottom (maximum speed), and half of each at half the height, with the sum fixed throughout. The same bookkeeping handles roller-coasters, ski-jumps and dropped balls.}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{energy_dropfriction}
+\figcaption{fig:dropfriction}{The energy accounts of the example ``Drop and friction, with bars on one scale. On the smooth
+track potential energy turns wholly into kinetic energy; on the rough floor the friction force
+$f=\mu mg$ drains it at the same rate per metre, until all of $mgh$ has left the mechanical accounts as
+heat. Drawn for $\mu=0.5$, so the block stops after $d=2h$.}
+\end{figure}
+
 \begin{exbox}{Drop and friction}
 A block of mass $m$ is released from rest at height $h$ on a smooth curved track. At the bottom it runs
 onto a rough horizontal floor with coefficient of kinetic friction $\mu$ (the $\mu_k$ of
 \chref{ch:friction}). How far, $d$, does it slide before stopping?
 
 The two stages obey different rules, so treat them separately: on the track only gravity does work; on
-the floor friction does.
+the floor friction does (Figure~\ref{fig:dropfriction}).
 
 \stepn{1} \textbf{Smooth descent (energy conserved).} From top to the bottom of the drop,
 $mgh=\tfrac12 mv^2$, so the block arrives with $v=\sqrt{2gh}$ and kinetic energy $K=mgh$.
@@ -404,7 +424,7 @@ $\vc{d}=(2\uhat{\imath}+1\uhat{\jmath})\,$m. The work done is:}
 {\SI{2}{J}}
 {\SI{14}{J}}
 {\SI{10}{J}\archans{D}{$W=\vF\cdot\vc{d}=(3)(2)+(4)(1)=6+4=\SI{10}{J}$. Option (A) keeps only the
-$x$-terms; multiplying magnitudes, $|\vF||\vc{d}|=5\sqrt5\approx11.2$, ignores the angle.}}
+$x$-terms; multiplying magnitudes, $|\vF||\vc{d}|=5\sqrt5\approx11.2$, ignores the angle. Option (B) subtracts the $y$-product instead of adding it; (C), $(3+4)\times2$, adds the force components before multiplying.}}
 
 \archq{Work--energy theorem for the net force}
 {``A body's speed changes from $u$ to $v$ over a distance, find the net work, or the stopping
@@ -420,7 +440,7 @@ magnitude of the force is:}
 {\SI{18}{N}}
 {\SI{24}{N}\archans{B}{$W_{\text{net}}=\Delta K$: $-Fd=0-\tfrac12 mu^2$, so
 $F=\dfrac{mu^2}{2d}=\dfrac{2\times36}{2\times3}=\SI{12}{N}$. Option (D) drops the $\tfrac12$ in the
-kinetic energy.}}
+kinetic energy. Options (A) and (C) would remove \SI{18}{J} and \SI{54}{J} in \SI{3}{m}, not the \SI{36}{J} of kinetic energy the body has.}}
 
 \archq{Power problems}
 {``Find the power of a pump/engine/person raising a mass, or the power at a given speed against a given
@@ -435,7 +455,7 @@ resistance or gravity, not on accelerating.}
 developed against gravity is:}
 {\SI{30}{W}}{\SI{120}{W}}{\SI{300}{W}}{\SI{3000}{W}\archans{C}{$P=\dfrac{mgh}{t}
 =\dfrac{60(10)(5)}{10}=\SI{300}{W}$. Option (D) is the work, $mgh=\SI{3000}{J}$, not yet divided by
-the time.}}
+the time. Option (A), $mh/t$, leaves out $g$; (B), $mg/h$, does not even have the dimensions of power.}}
 
 \archq{Spring energy and the energy method}
 {``A block compresses a spring / is launched by one, find the compression, or the speed at some
@@ -448,7 +468,7 @@ the height dropped is $(d+x)$, not $d$.}
 {A spring of force constant \SI{500}{N/m} is compressed by \SI{20}{cm}. The energy stored is:}
 {\SI{5}{J}}{\SI{10}{J}}{\SI{20}{J}}{\SI{50}{J}\archans{B}{$U=\tfrac12kx^2
 =\tfrac12(500)(0.2)^2=\tfrac12(500)(0.04)=\SI{10}{J}$. Option (C) drops the $\tfrac12$ and (D) forgets
-to square $x$; leaving $x$ in centimetres gives an absurd \SI{e5}{J}.}}
+to square $x$; leaving $x$ in centimetres gives an absurd \SI{e5}{J}. Option (A) halves the true value.}}
 
 \archq{Potential-energy curve, equilibrium and stability}
 {``Given $U(x)$, find the equilibrium positions and say whether each is stable,'' or ``find the force at
@@ -463,5 +483,5 @@ still be perfectly stable; what matters is the shape, not the value.}
 (unstable)\archans{C}{$\dfrac{dU}{dx}=6x^2-18x+12=6(x-1)(x-2)=0$ at $x=1,2$. Then
 $\dfrac{d^2U}{dx^2}=12x-18$, which is $-6$ at $x=1$ (maximum $\Rightarrow$ unstable) and $+6$ at $x=2$
 (minimum $\Rightarrow$ stable). Option (D) has the stabilities swapped, the error of reading a maximum
-as a resting place.}}
+as a resting place. Options (A) and (B) each miss one root of $dU/dx=0$.}}
 

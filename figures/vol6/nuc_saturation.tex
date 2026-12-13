@@ -1,0 +1,63 @@
+% nuc_saturation: why binding saturates and why the electric repulsion does not
+% (Vol VI Ch 3, fig:nuc-saturation).  A two-dimensional slice of a nucleus, schematic.
+% Nucleons on a close-packed (hexagonal) lattice, spacing s = 0.46 cm, axial coordinates
+% (i, j) with |i|, |j|, |i + j| <= 3: 37 nucleons.  Position x = (i + j/2) s, y = (sqrt3/2) j s.
+% Protons (pale accent) where i + 2j is even, neutrons (cMoon) where it is odd (a pattern,
+% not a real nucleus).
+% (a) The short-range nuclear attraction (crimson, every force) links a nucleon only to its
+%     touching neighbours: an interior one (0,0) has 6 in this slice (12 in three
+%     dimensions); a surface one (3,0) has only 3.  So binding grows as A, less a surface
+%     deficit.
+% (b) The electric repulsion (crimson dashed) reaches every other proton: the rim proton at
+%     (i, j) = (-2, -1) (i + 2j = -4, even) is joined to all the other protons, near or far.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\s{0.46}
+  \foreach \panel/\xs in {a/0,b/5.2}{
+    \begin{scope}[xshift=\xs cm]
+      \foreach \i in {-3,...,3}{
+        \foreach \j in {-3,...,3}{
+          \pgfmathtruncatemacro{\k}{\i+\j}
+          \pgfmathtruncatemacro{\ok}{(abs(\k)<=3)}
+          \ifnum\ok=1
+            \pgfmathtruncatemacro{\pty}{mod(\i+2*\j+20,2)}
+            \pgfmathsetmacro{\px}{(\i+\j/2)*\s}
+            \pgfmathsetmacro{\py}{0.8660*\j*\s}
+            \ifnum\pty=0
+              \draw[proton] (\px,\py) circle[radius=0.21];
+            \else
+              \draw[neutron] (\px,\py) circle[radius=0.21];
+            \fi
+          \fi}}
+    \end{scope}}
+  % (a) bonds
+  \foreach \a in {0,60,...,300}{
+    \draw[cCrim,curve,line cap=round] (0,0) -- ++(\a:0.46);}
+  \draw[cInk,thin line] (0,0) circle[radius=0.21];
+  \foreach \a in {120,180,240}{
+    \draw[cCrim,curve,line cap=round] (1.38,0) -- ++(\a:0.46);}
+  \draw[cInk,thin line] (1.38,0) circle[radius=0.21];
+  \draw[leader] (0.1,-0.15) -- (-0.6,-1.7) node[anchor=north,align=center,font=\footnotesize] {inside: 6 neighbours\\(12 in three dimensions)};
+  \draw[leader] (1.5,-0.15) -- (1.9,-1.7) node[anchor=north,align=center,font=\footnotesize] {surface:\\only 3};
+  \node[note] at (0,2.0) {(a) nuclear force: neighbours only};
+  % (b) repulsion from one rim proton to every other proton
+  \begin{scope}[xshift=5.2cm]
+    \pgfmathsetmacro{\qx}{(-2-1/2)*\s}\pgfmathsetmacro{\qy}{-0.8660*\s}
+    \foreach \i in {-3,...,3}{
+      \foreach \j in {-3,...,3}{
+        \pgfmathtruncatemacro{\k}{\i+\j}
+        \pgfmathtruncatemacro{\ok}{(abs(\k)<=3)}
+        \pgfmathtruncatemacro{\pty}{mod(\i+2*\j+20,2)}
+        \pgfmathtruncatemacro{\self}{(\i==-2)&&(\j==-1)}
+        \ifnum\ok=1\ifnum\pty=0\ifnum\self=0
+          \pgfmathsetmacro{\px}{(\i+\j/2)*\s}
+          \pgfmathsetmacro{\py}{0.8660*\j*\s}
+          \draw[cCrim,thin line,dash pattern=on 2.5pt off 1pt] (\qx,\qy) -- (\px,\py);
+        \fi\fi\fi}}
+    \draw[cInk,thin line] (\qx,\qy) circle[radius=0.21];
+    \node[note] at (0,2.0) {(b) electric force: every proton};
+    \node[align=center,font=\footnotesize,anchor=north] at (0,-1.7) {one proton repels all the others};
+  \end{scope}
+  % legend
+  \draw[proton] (7.95,0.5) circle[radius=0.15]; \node[anchor=west,font=\footnotesize] at (8.15,0.5) {proton};
+  \draw[neutron] (7.95,0.0) circle[radius=0.15]; \node[anchor=west,font=\footnotesize] at (8.15,0.0) {neutron};
+\end{tikzpicture}

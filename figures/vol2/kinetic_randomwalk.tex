@@ -1,0 +1,25 @@
+% kinetic_randomwalk: one molecule's path between collisions (Vol II Ch 5, fig:kinetic-randomwalk)
+% A random walk of 80 free paths.  Directions are uniformly random; lengths are drawn from the
+% exponential distribution of free paths, l = -lambda ln(r) (capped at 3 lambda), with mean lambda.
+% After N steps the typical distance from the start is about lambda sqrt(N) (stated in the text
+% without proof), far less than the length N lambda of the path itself.  Fixed seed: reproducible.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\lam{0.4}
+  \pgfmathsetseed{4}
+  \coordinate (p0) at (0,0);
+  \foreach \i [remember=\i as \j (initially 0)] in {1,...,80}{
+    \pgfmathsetmacro{\ang}{360*rnd}
+    \pgfmathsetmacro{\len}{\lam*min(-ln(rnd+0.0005),3)}
+    \coordinate (p\i) at ($(p\j)+(\ang:\len)$);
+    \draw[thin line,cPrim] (p\j) -- (p\i);
+    \fill[cPrim!60] (p\i) circle (0.9pt);
+  }
+  \draw[-bookhead,construction,cCrim,dash pattern=on 4pt off 2pt] (p0) -- (p80);
+  \node[circle,fill=cFor,inner sep=0pt,minimum size=5pt] at (p0) {};
+  \node[circle,fill=cCrim,inner sep=0pt,minimum size=5pt] at (p80) {};
+  \node[anchor=south east,cFor] at ([xshift=-2pt,yshift=1pt]p0) {start};
+  \node[anchor=south west,cCrim] at (p80) {after 80 collisions};
+  % scale bar: one mean free path
+  \path (current bounding box.south east) coordinate (se);
+  \draw[dim] ([xshift=-1.2cm,yshift=-0.1cm]se) -- node[anchor=north,cSteel] {$\lambda$ (mean free path)} ++(\lam,0);
+\end{tikzpicture}

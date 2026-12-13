@@ -95,6 +95,18 @@ system moving only if $m_2g>\mu_s m_1g$, that is $m_2>\mu_s m_1$. Otherwise the
 system stays at rest with $T=m_2g$, and the formulas above, which assume sliding, do not apply.
 \end{derivbox}
 
+The pulley in this machine also feels the string, and the force on it is easy to get wrong. Each segment
+of string pulls the pulley along itself with the full tension $T$, so the force on the pulley (and on the
+bracket holding it) is the \emph{vector} sum of the two pulls. In the Atwood machine both segments hang
+vertically and the sum is $2T$; at the table's edge one pull is horizontal and one vertical, so the sum is
+$T\sqrt2$, directed at $45^\circ$ between them (Figure~\ref{fig:pulleyforce}).
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{conn_pulleyforce}
+\figcaption{fig:pulleyforce}{The force a string exerts on a pulley is the vector sum of the tensions on its two sides. Parallel segments (left) add to $2T$; segments at right angles (right) add to $T\sqrt2$, along the diagonal. The scalar sum $2T$ is right only when the segments are parallel.}
+\end{figure}
+
 \begin{figure}[htbp]
 \centering
 \tikzfig{incline_pulley}
@@ -204,13 +216,20 @@ spring. Find the acceleration of each just after the string is cut.
 
 \stepn{1} \textbf{Before the cut.} The spring holds B, so its force is $mg$; the string holds both, $T=2mg$.
 
-\stepn{2} \textbf{Just after.} The tension vanishes at once, but the spring force is still $mg$. On B,
+\stepn{2} \textbf{Just after.} The tension vanishes at once, but the spring force is still $mg$
+(Figure~\ref{fig:cutspring}). On B,
 the spring's $mg$ up balances its weight: $a_B=0$. On A, its weight and the spring's pull both act
 downwards: $ma_A=2mg$, so $a_A=2g$ downwards.
 
 \stepn{3} \textbf{Check.} The net external force on the pair is $2mg$, and indeed $ma_A+ma_B=2mg$.
 \ans{$a_A=2g$; $a_B=0$}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{conn_cutspring}
+\figcaption{fig:cutspring}{Cutting the string above a spring. The string's $2mg$ disappears at once, but the spring, not yet shortened, still pulls A down and B up with $mg$ each. B stays balanced for that instant ($a_B=0$), while A now has $2mg$ downwards on mass $m$ ($a_A=2g$).}
+\end{figure}
 
 \section{Pulley and Spring Combinations}
 
@@ -285,8 +304,8 @@ that is needed.
 Wherever a string ends on a spring, the tension \emph{is} the spring force: $T=kx$. For \emph{equilibrium}
 set the net force to zero ($T$ fixed by the weights, stretch $x=T/k$). For \emph{motion}, the spring
 supplies the restoring force: reduce the system to $m\,d^2x/dt^2=-k_e x$, with $x$ measured from
-equilibrium. The motion is then oscillatory with period $2\pi\sqrt{m/k_e}$, a result quoted here because
-simple harmonic motion is studied later in the course.
+equilibrium. The motion is then oscillatory with period $2\pi\sqrt{m/k_e}$, a result quoted here and derived in
+\chref{ch:shm}.
 \end{methodbox}
 
 A fixed pulley leaves the stiffness unchanged, as Figure~\ref{fig:springpulley} shows. A movable
@@ -377,7 +396,7 @@ strictly \emph{less} than the total weight.}
 pulley (from the string) is:}
 {\SI{20}{N}}{\SI{80}{N}}{\SI{37.5}{N}}{\SI{75}{N}\archans{D}{$T=\dfrac{2(5)(3)(10)}{8}=\SI{37.5}{N}$,
 so the pulley carries $2T=\SI{75}{N}$, less than the total weight \SI{80}{N}, because the system
-accelerates. Option (B) is the trap above, and (C) counts only one segment.}}
+accelerates. Option (B) is the trap above, and (C) counts only one segment. Option (A) is the difference of the weights, the net force on the system, not the load on the pulley.}}
 
 \archq{Springs in series and parallel}
 {``Two springs are joined; find the effective force constant, or the extension under a load.''}
@@ -391,7 +410,7 @@ mixed up.}
 is:}
 {\SI{120}{N/m}}{\SI{250}{N/m}}{\SI{500}{N/m}}{\SI{100}{N/m}\archans{A}{
 $\dfrac1{k_e}=\dfrac1{200}+\dfrac1{300}=\dfrac{5}{600}$, so $k_e=\SI{120}{N/m}$, less than both, as series
-always is. Option (C) is the parallel rule, the trap above.}}
+always is. Option (C) is the parallel rule, the trap above. Option (B) is the plain average; (D) would be two \SI{200}{N/m} springs in series.}}
 
 \archq{Masses on an incline joined over a pulley}
 {``One mass lies on an incline, another hangs; find the acceleration.''}
@@ -407,7 +426,7 @@ direction.}
 ($g=\SI{10}{m/s^2}$). The acceleration is:}
 {\SI{2}{m/s^2}}{\SI{4}{m/s^2}}{\SI{6}{m/s^2}}{\SI{10}{m/s^2}\archans{B}{
 $a=\dfrac{3(10)-2(10)(0.5)}{5}=\dfrac{30-10}{5}=\SI{4}{m/s^2}$. Option (A) uses $m_1g$ in place of
-$m_1g\sin\theta$ (the trap above), and (C) ignores the incline mass's weight altogether.}}
+$m_1g\sin\theta$ (the trap above), and (C) ignores the incline mass's weight altogether. Option (D) is free fall, which the string and the incline block prevent.}}
 
 \section{Challenge Problems}\label{sec:challenge8}
 The three problems below extend \chsref{ch:newton}{ch:connected}. They are harder than examination questions, chiefly
@@ -429,11 +448,17 @@ horizontal force on it is the tension $T(x)$ at the cut. Hence
 \[
 T(x)=\frac{M(\ell-x)}{\ell}\cdot\frac{F}{M}=F\left(1-\frac{x}{\ell}\right),
 \]
-falling linearly from $F$ at the pulled end to zero at the free end. The staircase of tensions in (a),
+falling linearly from $F$ at the pulled end to zero at the free end (Figure~\ref{fig:ropetension}). The staircase of tensions in (a),
 $12$, $8$, $4$, $0$ newtons, is the discrete version of this line. A rope with mass does \emph{not} carry
 one tension throughout, which is why the single-tension rule of \chref{ch:newton} requires a light
 string. \ans{\SI{2}{m/s^2}; \SI{8}{N}, \SI{4}{N}; $F(1-x/\ell)$}}
 \end{challengebox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{conn_ropetension}
+\figcaption{fig:ropetension}{Tension along the chain of blocks and along the heavy rope, with $x$ measured from the pulled end. The pull and the two strings (dots: \SI{12}{N}, \SI{8}{N}, \SI{4}{N}) and the free end (zero) all lie on the rope's straight line $T=F(1-x/\ell)$: each point carries just enough force to accelerate everything behind it.}
+\end{figure}
 
 \begin{challengebox}{The double Atwood machine (builds on pulley constraints)}
 A light string over a fixed pulley carries a \SI{3}{kg} mass on its left end. Its right end supports a

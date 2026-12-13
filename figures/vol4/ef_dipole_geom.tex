@@ -2,7 +2,7 @@
 % -q at (-a,0), +q at (+a,0), a = 0.9 cm; p points from -q to +q (along +x).
 % Axial point P at z = 3.2 cm:  E+ ~ 1/(z-a)^2 = 0.189, E- ~ 1/(z+a)^2 = 0.0595 (ratio 3.18).
 %   Drawn E+ = 1.40 cm (right, away from +q), E- = 0.44 cm (left, towards -q); net 0.96 cm right.
-% Equatorial point Q at y = 2.2 cm: each ~ 1/(a^2+y^2) = 0.177, drawn 1.31 cm; E+ along
+% Equatorial point P' (coordinate Q) at y = 2.2 cm: each ~ 1/(a^2+y^2) = 0.177, drawn 1.31 cm; E+ along
 %   (-a, y)/2.377 (away from +q), E- along (-a, -y)/2.377 (towards -q); the y parts cancel,
 %   net 2(1.31)(0.9/2.377) = 0.99 cm along -x, antiparallel to p.
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -24,7 +24,7 @@
   \draw[efield,resultant] ($(P)+(0,-0.45)$) -- ++(0.96,0) node[anchor=west,inner sep=2pt] {$\vE$};
   % equatorial point
   \fill[cInk] (Q) circle[radius=0.04];
-  \node[anchor=south west,inner sep=3pt] at (Q) {$Q$};
+  \node[anchor=south west,inner sep=3pt] at (Q) {$P'$};
   \draw[efield] (Q) -- ++({-1.31*0.9/2.377},{1.31*2.2/2.377}) node[anchor=east,inner sep=2pt] {$\vE_+$};
   \draw[efield] (Q) -- ++({-1.31*0.9/2.377},{-1.31*2.2/2.377}) node[anchor=east,inner sep=2pt] {$\vE_-$};
   \draw[efield,resultant] (Q) -- ++(-0.99,0) node[anchor=east,inner sep=2pt] {$\vE$};

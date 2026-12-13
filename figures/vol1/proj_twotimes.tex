@@ -1,0 +1,28 @@
+% proj_twotimes: a projectile passes a given height twice (Ch 4, fig:twotimes)
+% The football of the example: v0x = 20 m/s, v0y = 15 m/s, g = 10 m/s^2,
+% x = 20t, y = 15t - 5t^2; T = 3 s, apex at t = 1.5 s (x = 30 m, H = 11.25 m).
+% Height h = 10 m is reached at t1 = 1 s (x = 20 m) and t2 = 2 s (x = 40 m):
+% t1 + t2 = 3 s = T and t1 t2 = 2 = 2h/g.  Velocities there: (20, +5) and (20, -5) m/s.
+% Page scale: x 0.11 cm per m, y 0.2 cm per m (vertical stretched for clarity);
+% velocity arrows drawn along the tangent on the page, 0.045 cm per m/s.
+\begin{tikzpicture}[x=0.11cm,y=0.2cm]
+  \fill[cSlope] (-3,-1) rectangle (66,0);
+  \draw[outline] (-3,0) -- (66,0);
+  \draw[construction,cInk,domain=0:3,samples=60] plot ({20*\x},{15*\x-5*\x*\x});
+  % the height h
+  \draw[guide] (-3,10) -- (66,10);
+  \draw[dim] (62,0) -- (62,10) node[midway,anchor=west,cSteel] {$h$};
+  % the apex line, t = T/2
+  \draw[thin line,cGrey,dash pattern=on 1pt off 1.5pt] (30,0) -- (30,11.25);
+  \node[anchor=north,font=\footnotesize] at (30,-1) {$t=T/2$};
+  % the two passes
+  \node[dot,cInk] at (20,10) {};
+  \node[dot,cInk] at (40,10) {};
+  \draw[velocity] (20,10) -- ++({20*0.045/0.11},{5*0.045/0.2});
+  \draw[velocity] (40,10) -- ++({20*0.045/0.11},{-5*0.045/0.2});
+  \node[anchor=south east,inner sep=2pt] at (19,10.2) {$t_1$, going up};
+  \node[anchor=south west,inner sep=2pt] at (42,10.4) {$t_2$, coming down};
+  \node[anchor=south,font=\footnotesize] at (30,11.6) {apex};
+  \node[anchor=north west,font=\footnotesize] at (0,-1) {launch, $t=0$};
+  \node[anchor=north east,font=\footnotesize] at (60,-1) {landing, $t=T$};
+\end{tikzpicture}

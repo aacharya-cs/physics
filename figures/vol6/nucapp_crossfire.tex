@@ -1,0 +1,30 @@
+% nucapp_crossfire: external-beam radiotherapy from several directions (Vol VI Ch 7, fig:nucapp-crossfire)
+% Five beams (gamma rays from cobalt-60, or MeV X-rays from an accelerator) are aimed at the
+% tumour from directions 72 degrees apart, the head rotating on a circle (the gantry, dashed).
+% Each beam is a band of half-width 0.28 (drawn to just past the far side of the patient) with fill opacity 0.2, so where bands overlap the
+% shading deepens: healthy tissue on any one path gets roughly one beam's dose, the tumour,
+% where all five cross, about five times as much.  Schematic: attenuation along each path is ignored.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (T) at (0.25,-0.1);
+  % patient cross-section
+  \draw[fill=cMoon,draw=cSteel,thin line] (0,0) ellipse[x radius=1.9,y radius=1.3];
+  \draw[leader] (-1.6,0.7) -- (-2.9,1.6);
+  \node[cSteel,anchor=south east] at (-2.85,1.55) {patient};
+  % gantry circle
+  \draw[guide] (T) circle[radius=2.75];
+  % five beams
+  \foreach \a in {90,162,234,306,18}{
+    \begin{scope}[shift={(T)},rotate=\a]
+      \fill[cAcc,fill opacity=0.2] (-2.55,-0.28) rectangle (1.7,0.28);
+      \draw[fill=cRock,draw=cInk,thin line] (-3.15,-0.38) rectangle (-2.75,0.38);
+      \draw[photon,thin line,-bookhead] (-2.6,0) -- (-1.0,0);
+    \end{scope}}
+  % tumour
+  \draw[fill=cCrim!45,draw=cCrim,thin line] (T) circle[radius=0.3];
+  \draw[leader] (0.45,-0.3) -- (2.3,-1.85);
+  \node[anchor=north west,align=left] at (2.3,-1.75) {tumour: all five\\beams cross here};
+  \draw[leader] (-0.99,-0.5) -- (-3.05,-2.0);
+  \node[anchor=north east,align=right] at (-3.0,-1.9) {healthy tissue:\\one beam's dose};
+  \node[anchor=west,align=left] at (3.25,1.85) {source on a rotating\\head ($\iso{60}{Co}$ or\\an accelerator)};
+  \draw[leader] (3.25,1.85) -- (2.2,2.05);
+\end{tikzpicture}

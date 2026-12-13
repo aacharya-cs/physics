@@ -1,0 +1,23 @@
+% pot_landscape: the potential of a dipole drawn as a landscape (Vol IV Ch 4, fig:pot-landscape).
+% Charges +q at (0.7, 0) and -q at (-0.7, 0) in the plane z = 0; height = V(x, y) in units of
+% q/(4 pi eps0) per unit length, V = 1/r+ - 1/r-, clipped at +-3.2 so the spikes at the charges stay
+% inside the box.  A hill over +q (crimson), a well under -q (primary), V = 0 along the mid-line
+% x = 0 (white).  A positive charge released on the surface moves "downhill", from the hill towards
+% the well, as the field does.
+\begin{tikzpicture}
+\begin{axis}[width=9.2cm,height=6.4cm,view={-30}{38},
+    xmin=-2,xmax=2,ymin=-1.5,ymax=1.5,zmin=-3.4,zmax=3.4,
+    axis lines=none,clip=false,
+    colormap={dipole}{color=(cPrim) color=(cPrim!35) color=(white) color=(cCrim!35) color=(cCrim)},
+    point meta min=-3.2,point meta max=3.2]
+  \addplot3[surf,shader=interp,samples=45,samples y=35,domain=-2:2,y domain=-1.5:1.5,
+     draw=none]
+     {max(-3.2,min(3.2,1/sqrt((x-0.7)^2+y^2+0.0025)-1/sqrt((x+0.7)^2+y^2+0.0025)))};
+  \addplot3[mesh,samples=17,samples y=13,domain=-2:2,y domain=-1.5:1.5,draw=cInk,opacity=0.25,hair line]
+     {max(-3.2,min(3.2,1/sqrt((x-0.7)^2+y^2+0.0025)-1/sqrt((x+0.7)^2+y^2+0.0025)))};
+  \node[text=cCrim,anchor=south] at (axis cs:0.7,0,3.3) {hill over $+q$};
+  \node[text=cPrim,anchor=north] at (axis cs:-0.7,0,-3.3) {well under $-q$};
+  \node[anchor=west,align=left,font=\footnotesize] at (axis cs:2.05,-1.5,0) {height $=V$};
+  \node[anchor=south,font=\footnotesize,align=center] at (axis cs:0,1.6,0.3) {$V=0$ on\\the mid-plane};
+\end{axis}
+\end{tikzpicture}

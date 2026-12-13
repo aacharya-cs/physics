@@ -1,0 +1,48 @@
+% tk_products: what the dot and cross products measure (Foundations, fig:tkproducts)
+% Two vectors drawn tail to tail: A = 3.4 cm along x, B = 2.6 cm at theta = 40 deg.
+% Left: B cos(theta) = 1.99 cm is the shadow of B on A, so A.B = A (B cos theta),
+%   "how much along".
+% Right: the parallelogram spanned by A and B has base A and height B sin(theta)
+%   = 1.67 cm, so its area is A B sin(theta) = |A x B|, "how much across".  With A
+%   along x and B turned anticlockwise from it, A x B points out of the page.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\A{3.4}\def\B{2.6}\def\th{40}
+  \pgfmathsetmacro\Bx{\B*cos(\th)}
+  \pgfmathsetmacro\By{\B*sin(\th)}
+  % ------------------------------------------------------------ left: dot product
+  \begin{scope}
+    \draw[guide] (\Bx,\By) -- (\Bx,0);
+    \draw[right angle] (\Bx-0.18,0) -- (\Bx-0.18,0.18) -- (\Bx,0.18);
+    \draw[vector,cPrim] (0,0) -- (\A,0);
+    \draw[vector,cAcc] (0,0) -- (\Bx,\By);
+    \draw[construction,cPlum] (0,-0.32) -- (\Bx,-0.32);
+    \draw[cPlum,thin line] (0,-0.22) -- (0,-0.42) (\Bx,-0.22) -- (\Bx,-0.42);
+    \node[cPlum,anchor=north] at (\Bx/2,-0.4) {$B\cos\theta$};
+    \draw[angle arc] (0.7,0) arc[start angle=0,end angle=\th,radius=0.7];
+    \node at (\th/2:0.98) {$\theta$};
+    \node[cPrim,anchor=south] at (\A-0.3,0.04) {$\vc{A}$};
+    \node[cAcc,anchor=south east] at (\Bx*0.55,\By*0.55) {$\vc{B}$};
+    \node[anchor=north,align=center] at (\A/2,-1.05)
+      {$\vc{A}\cdot\vc{B}=A\,(B\cos\theta)$\\[1pt]{\footnotesize how much of $\vc{B}$ lies \emph{along} $\vc{A}$}};
+  \end{scope}
+  % ------------------------------------------------------------ right: cross product
+  \begin{scope}[xshift=6.6cm]
+    \fill[cPrim!12] (0,0) -- (\A,0) -- (\A+\Bx,\By) -- (\Bx,\By) -- cycle;
+    \draw[parallelogram] (\A,0) -- (\A+\Bx,\By) -- (\Bx,\By);
+    \draw[vector,cPrim] (0,0) -- (\A,0);
+    \draw[vector,cAcc] (0,0) -- (\Bx,\By);
+    % the height B sin(theta)
+    \draw[dim] (\Bx+0.55,0) -- (\Bx+0.55,\By);
+    \draw[dimtick] (\Bx,\By) -- (\Bx+0.65,\By);
+    \node[cSteel,anchor=west,fill=cPrim!12,inner sep=1pt] at (\Bx+0.6,\By*0.42) {$B\sin\theta$};
+    \draw[angle arc] (0.7,0) arc[start angle=0,end angle=\th,radius=0.7];
+    \node at (\th/2:0.98) {$\theta$};
+    \node[cPrim,anchor=north] at (\A/2,-0.05) {$\vc{A}$};
+    \node[cAcc,anchor=south east] at (\Bx*0.55,\By*0.55) {$\vc{B}$};
+    % A x B out of the page, beside the parallelogram
+    \pic at (\A+0.95,0.45) {out of page};
+    \node[anchor=west,align=left] at (\A+1.07,0.45) {$\vc{A}\ex\vc{B}$\\[-2pt]{\footnotesize out of page}};
+    \node[anchor=north,align=center] at (\A/2+\Bx/2,-1.05)
+      {$|\vc{A}\ex\vc{B}|=AB\sin\theta=\text{area}$\\[1pt]{\footnotesize how much of $\vc{B}$ lies \emph{across} $\vc{A}$}};
+  \end{scope}
+\end{tikzpicture}

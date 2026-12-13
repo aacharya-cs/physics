@@ -1,0 +1,31 @@
+% nucapp_doseresponse: the two kinds of radiation harm (Vol VI Ch 7, fig:nucapp-doseresponse)
+% Left (stochastic): extra lifetime cancer risk against equivalent dose, on the protection rule of
+% 5% per sievert (0.005% per mSv), a straight line through the origin.  The points with error bars
+% are schematic, standing for high-dose groups (above about 100 mSv) whose excess is measurable;
+% below 100 mSv (shaded) the excess is too small to detect against natural cancer rates, so the
+% line there (dashed) is an assumption, the linear no-threshold extrapolation.
+% Right (deterministic): severity of harm (arbitrary units, schematic) against dose: zero below a
+% threshold of about 0.5-1 Sv (band), then rising steeply; drawn as 1 - exp(-((D-0.7)/1.5)^2)
+% for D > 0.7 Sv.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, name=sto, width=6.2cm, height=4.6cm, xmin=0, xmax=1050, ymin=0, ymax=6.2,
+      xlabel={equivalent dose (\si{\milli\sievert})}, ylabel={extra risk (\%)},
+      xtick={0,500,1000}, xticklabels={0,500,1000}, ytick={0,2,4,6}, title={stochastic: probability grows}]
+    \fill[cGrey!35] (axis cs:0,0) rectangle (axis cs:100,6.2);
+    \addplot[curve,cPlum,dash pattern=on 3pt off 2pt,domain=0:100,samples=2] {0.005*x};
+    \addplot[curve,cPlum,domain=100:1050,samples=2] {0.005*x};
+    \addplot[only marks,mark=*,mark size=1.6pt,cInk,error bars/.cd,y dir=both,y explicit]
+      coordinates {(200,1.1) +- (0,0.7) (400,1.9) +- (0,0.7) (700,3.6) +- (0,0.8) (1000,4.9) +- (0,0.9)};
+    \node[anchor=north west,align=left,font=\footnotesize] at (axis cs:560,2.35) {measured in\\high-dose groups};
+    \node[rotate=90,font=\footnotesize] at (axis cs:50,3.1) {too small to detect};
+    \node[anchor=west,cPlum] at (axis cs:130,3.7) {$5\%$ per \si{\sievert}};
+  \end{axis}
+  \begin{axis}[bookplot, at={(sto.east)}, anchor=west, xshift=1.3cm, width=6.2cm, height=4.6cm,
+      xmin=0, xmax=6, ymin=0, ymax=1.15, xlabel={dose (\si{\sievert})}, ylabel={severity},
+      xtick={0,2,4,6}, ytick=\empty, title={deterministic: severity grows}]
+    \fill[cGrey!35] (axis cs:0.5,0) rectangle (axis cs:1.0,1.15);
+    \addplot[curve,cCrim,domain=0:0.7,samples=2] {0};
+    \addplot[curve,cCrim,domain=0.7:6,samples=80] {1-exp(-((x-0.7)/1.5)^2)};
+    \node[anchor=west,align=left,font=\footnotesize] at (axis cs:1.1,0.15) {threshold\\about \SIrange{0.5}{1}{\sievert}};
+  \end{axis}
+\end{tikzpicture}

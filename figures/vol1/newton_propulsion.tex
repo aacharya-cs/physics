@@ -1,0 +1,32 @@
+% newton_propulsion: propulsion by third-law pairs (Ch 7, fig:propulsion)
+% Left: a walker's foot pushes back on the ground (friction on the ground, accent, dashed
+% outline arrow drawn on the ground) and the ground pushes the foot forwards (accent, solid).
+% Right: a rocket pushes its exhaust down; the gas pushes the rocket up (crimson pair).
+% In each pair the two arrows are equal in length and act on different bodies; only the
+% arrow on the body itself (solid) moves it.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ------------------------------------------------ walker's foot
+  \begin{scope}
+    \fill[cSlope] (-2.4,-0.35) rectangle (2.6,0);
+    \draw[outline] (-2.4,0) -- (2.6,0);
+    % leg and shoe
+    \draw[body] (0.05,0.3) -- (-0.25,1.6) -- (0.15,1.6) -- (0.45,0.3) -- cycle;
+    \draw[body,rounded corners=3pt] (-0.2,0) -- (1.0,0) -- (1.0,0.18) -- (0.6,0.34) -- (-0.2,0.34) -- cycle;
+    \node[anchor=south,font=\footnotesize,cSteel] at (0.4,1.65) {foot};
+    \draw[applied] (0.4,0.5) -- ++(1.3,0) node[anchor=west,align=left,font=\footnotesize] {ground\\[-2pt] on foot};
+    \draw[applied,dash pattern=on 3pt off 1.5pt] (0.4,-0.18) -- ++(-1.3,0) node[pos=0.5,below=0.2,font=\footnotesize] {foot on ground};
+    \draw[accel] (-1.3,1.1) -- ++(0.7,0) node[anchor=south,pos=0.4] {$a$};
+  \end{scope}
+  % ------------------------------------------------ rocket
+  \begin{scope}[xshift=5.6cm]
+    \draw[body] (0,0.6) -- (0,2.2) -- (0.25,2.7) -- (0.5,2.2) -- (0.5,0.6) -- cycle;
+    \draw[body] (0,0.6) -- (-0.22,0.35) -- (0,1.0);
+    \draw[body] (0.5,0.6) -- (0.72,0.35) -- (0.5,1.0);
+    % exhaust
+    \fill[cAmber!45] (0.08,0.58) -- (0.42,0.58) -- (0.6,-0.6) -- (-0.1,-0.6) -- cycle;
+    \node[anchor=west,font=\footnotesize,cSteel] at (0.6,-0.35) {exhaust gas};
+    \draw[force] (0.95,1.0) -- ++(0,1.2) node[anchor=west,align=left,font=\footnotesize] {gas on\\[-2pt] rocket};
+    \draw[force,dash pattern=on 3pt off 1.5pt] (0.25,0.4) -- ++(0,-1.2) node[anchor=north,font=\footnotesize] {rocket on gas};
+    \draw[accel] (-0.55,1.4) -- ++(0,0.7) node[anchor=east,pos=0.6] {$a$};
+  \end{scope}
+\end{tikzpicture}

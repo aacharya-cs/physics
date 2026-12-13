@@ -1,0 +1,48 @@
+% kin_throwup: a ball thrown straight up at 20 m/s, g = 10 m/s^2 (Ch 2, fig:throwup)
+% Left: the ball once a second, s = 20t - 5t^2 = 0, 15, 20, 15, 0 m at t = 0..4 s,
+%   rising column on the left, falling column on the right (offset only for clarity).
+%   Velocity arrows v = 20 - 10t = 20, 10, 0, -10, -20 m/s (forest, 0.04 cm per m/s);
+%   the acceleration arrow (primary) is the same at every instant, a = -g.
+%   Height scale 0.16 cm per metre; the dashed base line is the launch level.
+% Right: v-t graph, v = 20 - 10t, a straight line of slope -g crossing zero at the top
+%   (t = 2 s).  Area above the axis +20 m (the rise), below -20 m (the fall).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\hs{0.16}\def\vs{0.04}
+  % launch level and the top
+  \draw[guide] (-0.5,0) -- (2.6,0);
+  \node[anchor=east,inner sep=2pt,font=\footnotesize] at (-0.5,0) {launch level};
+  \draw[guide] (-0.5,{20*\hs}) -- (2.6,{20*\hs});
+  \node[anchor=south west,inner sep=2pt,font=\footnotesize] at (-0.5,{20*\hs}) {$h=20$\,m};
+  % rising column (x = 0.4), top (x = 1.0), falling column (x = 1.6)
+  \foreach \t/\xc in {0/0.4,1/0.4,2/1.0,3/1.6,4/1.6}{
+    \pgfmathsetmacro\s{20*\t-5*\t*\t}
+    \pgfmathsetmacro\v{20-10*\t}
+    \pic at (\xc,{\s*\hs}) {particle};
+    \ifdim \v pt=0pt \else \draw[velocity] (\xc-0.2,{\s*\hs}) -- ++(0,{\v*\vs}); \fi
+    \draw[accel] (\xc+0.2,{\s*\hs}) -- ++(0,-0.5);
+    \node[anchor=west,font=\footnotesize,inner sep=1pt] at (\xc+0.27,{\s*\hs+0.12}) {$\t$\,s};
+  }
+  \node[cFor,anchor=east] at (0.18,0.55) {$v$};
+  \node[cPrim,font=\footnotesize,align=center] at (1.05,{20*\hs+0.75}) {$a=-g$ at every\\[-2pt] instant, even at the top};
+  % ---------------- v-t graph
+  \begin{scope}[shift={(4.2,1.6)}]
+    \def\ts{0.95}\def\vy{0.065}
+    \fill[cFor!15] (0,0) -- (0,{20*\vy}) -- ({2*\ts},0) -- cycle;
+    \fill[cCrim!12] ({2*\ts},0) -- ({4*\ts},{-20*\vy}) -- ({4*\ts},0) -- cycle;
+    \draw[thin line,cInk,-smallhead] (0,{-23*\vy}) -- (0,{24*\vy}) node[anchor=south] {$v$ (m/s)};
+    \draw[thin line,cInk,-smallhead] (0,0) -- ({4.6*\ts},0) node[anchor=west] {$t$ (s)};
+    \foreach \k in {1,2,3,4}{
+      \draw[thin line] ({\k*\ts},0) -- ({\k*\ts},0.08);}
+    \node[anchor=south,inner sep=2pt] at ({4*\ts},0.04) {$4$};
+    \foreach \u in {20,-20}{
+      \draw[thin line] (-0.06,{\u*\vy}) -- (0.06,{\u*\vy});
+      \node[anchor=east,inner sep=2pt] at (-0.06,{\u*\vy}) {$\u$};}
+    \draw[curve,cFor] (0,{20*\vy}) -- ({4*\ts},{-20*\vy});
+    \node[dot,cFor] at ({2*\ts},0) {};
+    \node[anchor=north east,inner sep=2pt,font=\footnotesize] at ({2*\ts-0.05},-0.12) {top: $v=0$};
+    \node[cFor,font=\footnotesize] at ({0.6*\ts},{5.5*\vy}) {$+20$\,m};
+    \node[cCrim,font=\footnotesize] at ({3.45*\ts},{-5*\vy}) {$-20$\,m};
+    \node[cPrim,anchor=south west,font=\footnotesize,inner sep=1pt] at ({2.3*\ts},{9*\vy}) {slope $=-g$};
+    \draw[leader,cPrim] ({2.45*\ts},{9*\vy}) -- ({2.5*\ts},{-5*\vy});
+  \end{scope}
+\end{tikzpicture}

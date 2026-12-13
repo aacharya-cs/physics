@@ -1,0 +1,39 @@
+% grav_field: the gravitational field as an arrow at every point (Ch 16, fig:gravfield).
+% (a) Field of the Earth: arrows point at the centre, length proportional to 1/r^2
+%     (0.62 cm at r = 1.15 cm, so 0.62 (1.15/r)^2 elsewhere), drawn as accelerations (primary),
+%     since E_g = F/m is the acceleration of free fall.
+% (b) Earth (mass 81 m_M) and Moon on one line, centres d apart.  At N, x = 0.9 d from the
+%     Earth: G M_E / (0.9 d)^2 = G (M_E/81) / (0.1 d)^2, so the two fields (equal arrows,
+%     opposite) cancel.  Drawn with d = 7.0 cm; the two arrows at N are offset vertically only for legibility.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---------------- (a) ----------------
+  \draw[planet] (0,0) circle[radius=0.7];
+  \node at (0,0) {Earth};
+  \foreach \r in {1.15,1.7,2.35}{
+    \pgfmathsetmacro\L{0.62*(1.15/\r)^2}
+    \foreach \a in {0,30,...,330}{
+      \draw[-smallhead,thin line,cPrim] (\a:\r) -- (\a:\r-\L);
+    }
+  }
+  \node[anchor=north,align=center] at (0,-2.55) {(a) $\vc{E}_g$ points at the centre\\ and falls off as $1/r^2$};
+  % ---------------- (b) ----------------
+  \begin{scope}[xshift=3.5cm,yshift=0.2cm]
+    \def\d{7.0}
+    \draw[guide] (0,0) -- (\d,0);
+    \draw[planet] (0,0) circle[radius=0.55]; \node at (0,0) {$M_E$};
+    \draw[moon] (\d,0) circle[radius=0.22];
+    \node[anchor=south,inner sep=4pt] at (\d,0.18) {$M_E/81$};
+    \coordinate (N) at (0.9*\d,0);
+    \node[dot,cInk] at (N) {};
+    \node[anchor=north east,inner sep=2pt] at (N) {$N$};
+    \draw[thin line,cPrim] (N) -- ++(0,0.3) (N) -- ++(0,-0.3);
+    \draw[accel] ($(N)+(0,0.3)$) -- ++(-0.6,0) node[anchor=east,inner sep=2pt] {Earth's field};
+    \draw[accel] ($(N)+(0,-0.3)$) -- ++(0.6,0) node[anchor=north west,inner sep=2pt] {Moon's field};
+    \draw[dim] (0,-1.15) -- (0.9*\d,-1.15) node[midway,anchor=north,cSteel] {$x=0.9\,d$};
+    \draw[dim] (0.9*\d,-1.15) -- (\d,-1.15) node[midway,anchor=north,cSteel] {$0.1\,d$};
+    \draw[dimtick] (0.9*\d,-0.45) -- (0.9*\d,-1.25);
+    \draw[dimtick] (\d,-0.8) -- (\d,-1.25);
+    \draw[dimtick] (0,-0.6) -- (0,-1.25);
+    \node[anchor=north,align=center] at (\d/2,-1.85) {(b) at $N$ the two fields are\\ equal and opposite: $\vc{E}_g=\vc0$};
+  \end{scope}
+\end{tikzpicture}

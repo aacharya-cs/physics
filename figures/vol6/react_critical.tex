@@ -1,0 +1,55 @@
+% react_critical: why there is a critical mass (Vol VI Ch 6, fig:react-critical)
+% Two spheres of the same fuel, radii 0.95 and 1.9 (twice as large).  Neutrons are born at
+% fission sites (amber) throughout the volume and travel about the same distance (here a fixed
+% 0.85) before they are absorbed.  Sites and directions were drawn once with a fixed seed
+% (Python random.seed(7)); a path ending outside the sphere is an escape (dashed).
+% Result: 3 of 6 neutrons escape the small sphere, 2 of 16 the large one.  Production goes as
+% the volume (R^3) and leakage through the surface (R^2), so the escaping fraction falls as 1/R.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    U/.style={circle,ball color=cAmber,minimum size=2.6mm,inner sep=0pt},
+    npath/.style={-smallhead,thin line,cFor},
+    nesc/.style={-smallhead,thin line,cFor,dash pattern=on 2pt off 1.5pt}]
+  % small sphere
+  \draw[fill=cAmber!18,draw=cInk,thin line] (0,0) circle[radius=0.95];
+  \draw[npath] (-0.33,-0.66) -- (0.45,-0.34);
+  \draw[nesc] (-0.33,-0.66) -- (-0.83,-1.36);
+  \draw[nesc] (0.07,-0.26) -- (0.90,-0.44);
+  \draw[npath] (0.07,-0.26) -- (-0.69,0.13);
+  \draw[npath] (-0.14,0.62) -- (0.46,0.02);
+  \draw[nesc] (-0.14,0.62) -- (-0.94,0.33);
+  \node[U] at (-0.33,-0.66) {};
+  \node[U] at (0.07,-0.26) {};
+  \node[U] at (-0.14,0.62) {};
+  \node[align=center] at (0,-2.45) {small: $3$ of $6$ escape\\$k<1$, the chain dies};
+  % large sphere
+  \draw[fill=cAmber!18,draw=cInk,thin line] (4.6,0) circle[radius=1.9];
+  \draw[npath] (4.91,0.53) -- (4.55,-0.24);
+  \draw[npath] (4.91,0.53) -- (4.89,1.38);
+  \draw[npath] (4.12,0.18) -- (4.87,0.57);
+  \draw[npath] (4.12,0.18) -- (3.42,-0.31);
+  \draw[npath] (3.48,0.69) -- (3.01,-0.02);
+  \draw[npath] (3.48,0.69) -- (4.32,0.85);
+  \draw[npath] (4.32,-0.71) -- (4.15,-1.54);
+  \draw[npath] (4.32,-0.71) -- (4.52,0.12);
+  \draw[npath] (4.93,-0.18) -- (4.09,-0.35);
+  \draw[npath] (4.93,-0.18) -- (5.72,0.11);
+  \draw[nesc] (3.84,1.12) -- (2.99,1.06);
+  \draw[npath] (3.84,1.12) -- (4.45,0.52);
+  \draw[nesc] (5.36,-0.97) -- (5.27,-1.82);
+  \draw[npath] (5.36,-0.97) -- (5.04,-0.18);
+  \draw[npath] (3.15,-0.31) -- (3.28,-1.15);
+  \draw[npath] (3.15,-0.31) -- (2.90,0.50);
+  \foreach \p in {(4.91,0.53),(4.12,0.18),(3.48,0.69),(4.32,-0.71),(4.93,-0.18),(3.84,1.12),(5.36,-0.97),(3.15,-0.31)}
+    \node[U] at \p {};
+  \node[align=center] at (4.6,-2.45) {twice the radius: $2$ of $16$ escape\\$k$ can reach $1$};
+  % key
+  \begin{scope}[xshift=7.3cm]
+    \node[U] at (0,1.2) {};
+    \node[anchor=west] at (0.2,1.2) {fission};
+    \draw[npath] (-0.2,0.65) -- (0.25,0.65);
+    \node[anchor=west] at (0.3,0.65) {neutron absorbed};
+    \draw[nesc] (-0.2,0.1) -- (0.25,0.1);
+    \node[anchor=west] at (0.3,0.1) {neutron escapes};
+    \node[anchor=west,align=left] at (-0.25,-0.9) {made in the volume, $\propto r^3$;\\lost through the surface, $\propto r^2$};
+  \end{scope}
+\end{tikzpicture}

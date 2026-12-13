@@ -1,0 +1,38 @@
+% mf_aurora: a charged particle trapped in the Earth's dipole field (Vol IV Ch 8, fig:mf-aurora).
+% Field lines of a dipole with vertical axis: r = c sin^2(theta), theta from the axis (Earth radius = 1).
+% Drawn for c = 1.8, 2.8, 4.0 on both sides.  The trapped particle (electron, primary) gyrates round
+% the c = 4.0 line between mirror points at theta = 45 and 135 degrees.  Schematic but with the right
+% trends:
+%   gyroradius r_g = m v_perp/(qB) with v_perp^2/B constant (the adiabatic invariant), so r_g ~ B^(-1/2),
+%   B ~ sqrt(1 + 3 cos^2 theta)/r^3 along the line; the drawn radius a = a0 (sin^6 theta/sqrt(1+3cos^2 theta))^(1/2),
+%   exaggerated.  Turns bunch near the mirror points because v_parallel -> 0 there: with s the scaled
+%   position along the line, the phase is taken proportional to asin(s) (time spent ~ asin(s)).
+% Unit normal to the line in the x-y plane (y up along the axis): (2cos^2 - sin^2, -3 sin cos)/sqrt(1+3cos^2).
+% Auroral zones (pale forest) where the lines from the outer field meet the atmosphere near the poles.
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+  % field lines, both sides
+  \foreach \c in {1.8,2.8,4.0} {
+    \pgfmathsetmacro\tz{asin(sqrt(1/\c))}
+    \draw[thin line,cTeal] plot[domain=\tz:180-\tz,samples=60,variable=\t] ({\c*sin(\t)^3},{\c*sin(\t)^2*cos(\t)});
+    \draw[thin line,cTeal] plot[domain=\tz:180-\tz,samples=60,variable=\t] ({-\c*sin(\t)^3},{\c*sin(\t)^2*cos(\t)});
+  }
+  % field direction: outside the Earth the lines run from the southern to the northern hemisphere
+  \foreach \sx in {1,-1} \draw[B line=0.5,draw=none] ({\sx*2.8},-0.2) -- ({\sx*2.8},0.2);
+  % Earth
+  \draw[planet] (0,0) circle[radius=1];
+  \draw[rotation axis] (0,-1.35) -- (0,1.35);
+  \node[anchor=south,inner sep=1pt] at (0,1.35) {\footnotesize N};
+  \node[anchor=north,inner sep=1pt] at (0,-1.35) {\footnotesize S};
+  % auroral zones
+  \foreach \a/\b in {62/118,242/298}
+    \fill[cFor!45] (\a:1) -- (\a:1.13) arc[start angle=\a,end angle=\b,radius=1.13] -- (\b:1) arc[start angle=\b,end angle=\a,radius=1] -- cycle;
+  % trapped particle: helix round the c = 3.2 line between the mirror points
+  \def\c{4.0}
+  \draw[thin line,cPrim] plot[domain=-0.985:0.985,samples=1100,variable=\s]
+    ({\c*sin(90+45*\s)^3+0.12*sqrt(sin(90+45*\s)^6/sqrt(1+3*cos(90+45*\s)^2))*cos(40*asin(\s))*(2*cos(90+45*\s)^2-sin(90+45*\s)^2)/sqrt(1+3*cos(90+45*\s)^2)},
+     {\c*sin(90+45*\s)^2*cos(90+45*\s)+0.12*sqrt(sin(90+45*\s)^6/sqrt(1+3*cos(90+45*\s)^2))*cos(40*asin(\s))*(-3*sin(90+45*\s)*cos(90+45*\s))/sqrt(1+3*cos(90+45*\s)^2)});
+  \foreach \t in {45,135} \node[dot,cInk] at ({\c*sin(\t)^3},{\c*sin(\t)^2*cos(\t)}) {};
+  \node[cPrim,anchor=west,align=left] at (4.15,0) {trapped\\particle};
+  \node[cFor!70!cInk,anchor=south east,align=right,inner sep=1pt] at (-0.3,1.75) {aurora};
+  \node[cTeal,anchor=north] at (-2.8,-1.9) {field lines};
+\end{tikzpicture}

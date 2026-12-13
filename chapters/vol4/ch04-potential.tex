@@ -114,10 +114,18 @@ alpha particle is momentarily at rest, all potential.
 d=\frac{(9.0\times10^9)(2)(79)(1.6\times10^{-19})^2}{5.0\times1.6\times10^{-13}}=\SI{4.6e-14}{m}=\SI{46}{fm}.
 \]
 \stepn{3} \textbf{Read it.} The gold nucleus has a radius of about \SI{7}{fm}, so the alpha particle turns back well
-outside it, and Coulomb's law holds all the way in. This is why Rutherford's scattering followed the
+outside it, and Coulomb's law holds all the way in (Figure~\ref{fig:pot-alpha}). This is why Rutherford's scattering followed the
 Coulomb prediction so closely, and why faster particles were needed to probe the nucleus itself.
 \ans{\SI{46}{fm}}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_alpha}
+\figcaption{fig:pot-alpha}{The alpha particle's energy diagram. The total energy, \SI{5.0}{MeV}, is a horizontal line;
+the gap between it and the curve $U(r)$ is the kinetic energy. The particle turns back where the gap closes, at
+\SI{46}{fm}, far outside the nucleus (shaded).}
+\end{figure}
 
 \section{Electric Potential}\label{sec:potential-def}
 
@@ -260,7 +268,7 @@ point; the field depends on how the potential changes \emph{around} it.
 \subsection{The potential of a dipole}
 
 An electric dipole is a pair of charges $+q$ and $-q$ a distance $2a$ apart, with dipole moment $\vp$ of size
-$p=2aq$ pointing from $-q$ to $+q$ (Section~\ref{sec:dipole-field}). Its potential is the sum of two point-charge
+$p=2qa$ pointing from $-q$ to $+q$ (Section~\ref{sec:dipole-field}). Its potential is the sum of two point-charge
 potentials, and far away it takes a simple form.
 
 \begin{derivbox}{Potential of a dipole}
@@ -270,7 +278,7 @@ distances $r_1$ from $+q$ and $r_2$ from $-q$ (Figure~\ref{fig:pot-dipolegeom}).
 \stepn{2} \textbf{Far away} ($r\gg a$) the lines from the two charges to $P$ are nearly parallel, so $r_2-r_1\approx2a\cos\theta$
 (the projection of the separation on the line to $P$) and $r_1r_2\approx r^2$:
 \[
-V\approx\frac{1}{4\pi\varepsilon_0}\,\frac{2aq\cos\theta}{r^2}=\frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2}
+V\approx\frac{1}{4\pi\varepsilon_0}\,\frac{2qa\cos\theta}{r^2}=\frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2}
 =\frac{1}{4\pi\varepsilon_0}\,\frac{\vp\cdot\uhat{r}}{r^2}.
 \]
 \stepn{3} \textbf{Special directions.} On the axis ($\theta=0$) the exact result is
@@ -340,7 +348,7 @@ V_{\text{disc}}(z)=\frac{1}{4\pi\varepsilon_0}\int_0^R\frac{\sigma\,2\pi r\,dr}{
 =\frac{\sigma}{2\varepsilon_0}\Big[\sqrt{r^2+z^2}\Big]_0^R=\frac{\sigma}{2\varepsilon_0}\left(\sqrt{R^2+z^2}-z\right)\quad(z>0).
 \]
 \stepn{3} \textbf{Limits.} Far away ($z\gg R$), $\sqrt{R^2+z^2}-z\approx R^2/(2z)$ (binomial approximation,
-Section~\ref{sec:approx}), so $V_{\text{disc}}\approx\sigma\pi R^2/(4\pi\varepsilon_0z)=Q/(4\pi\varepsilon_0z)$: a point
+\chref{ch:toolkit}, Section~\ref{sec:approx}), so $V_{\text{disc}}\approx\sigma\pi R^2/(4\pi\varepsilon_0z)=Q/(4\pi\varepsilon_0z)$: a point
 charge, as it must be. At the centre, $V_{\text{disc}}(0)=\sigma R/(2\varepsilon_0)$, finite.
 \end{derivbox}
 
@@ -359,7 +367,7 @@ added by integration.}
 \end{figure}
 
 The ring shows how much simpler the potential is than the field, and also how the field can be recovered from
-it. Figure~\ref{fig:pot-ringgraph} plots $V(z)$ and the axial field found in \chref{ch:efield},
+it. Figure~\ref{fig:pot-ringgraph} plots $V(z)$ and the axial field of \chref{ch:efield},
 $E_z=\dfrac{1}{4\pi\varepsilon_0}\dfrac{Qz}{(R^2+z^2)^{3/2}}$. Where $V$ is flattest (at the centre) the field is zero;
 where $V$ falls most steeply (at $z=R/\sqrt2$) the field is largest. In fact $E_z=-dV/dz$ exactly: differentiating
 $(R^2+z^2)^{-1/2}$ gives $-z(R^2+z^2)^{-3/2}$. The same differentiation applied to the disc gives
@@ -451,7 +459,9 @@ Figures~\ref{fig:pot-equidipole} and~\ref{fig:pot-equilike} show computed maps f
 charges, with the field lines on the same drawing. In both, every field line crosses every equipotential at a right
 angle. Near each charge the equipotentials are small near-spheres, because there the nearest charge dominates. Far
 away, the like charges look like a single charge $2q$ and the equipotentials become spheres round both, while for
-the dipole the plane midway between the charges is the equipotential $V=0$.
+the dipole the plane midway between the charges is the equipotential $V=0$. Drawing $V$ as a height over the plane
+(Figure~\ref{fig:pot-landscape}) turns the dipole's map into a hill and a well; the equipotentials are its contour lines,
+and a positive charge set free on it moves downhill, as the field directs.
 
 \begin{figure}[htbp]
 \centering
@@ -465,6 +475,14 @@ equipotential $V=0$; field lines leave $+q$ and end on $-q$, crossing every equi
 \figcaption{fig:pot-equilike}{The same for two equal positive charges. Close in, each has its own equipotentials;
 farther out, one surface encloses both. Midway the field is zero (the dot), a point the equipotentials skirt.}
 \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_landscape}
+\figcaption{fig:pot-landscape}{The potential of a dipole in a plane through its axis, drawn as height: a hill over $+q$,
+a well under $-q$, and level ground ($V=0$) along the mid-plane. The field points straight downhill, so it is strongest
+where the slope is steepest, close to the charges; the spikes are cut off at the top and bottom.}
 \end{figure}
 
 \subsection{The field as the slope of the potential}
@@ -740,13 +758,22 @@ at a modest potential, and the air there glows faintly and conducts, leaking cha
 St Elmo's fire seen on masts and aircraft in stormy weather.
 
 \smallskip
-A lightning conductor is a pointed metal rod on a roof, joined by a thick strip to a plate buried in the ground. Under a
+A lightning conductor is a pointed metal rod on a roof, joined by a thick strip to a plate buried in the ground
+(Figure~\ref{fig:pot-lightning-rod}). Under a
 charged thundercloud the ground and the rod acquire induced charge, which crowds onto the point; the strong field there
 ionises the air, and if a strike comes, the rod offers the easiest path for its current, which the strip carries harmlessly
 into the Earth rather than through the building. Conversely, equipment meant to \emph{hold} high voltage (the dome of a Van de
 Graaff generator, the fittings on power lines) is made large and smooth, with no points or sharp edges, so that the field at
 its surface stays below breakdown.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{pot_lightning_rod}
+\figcaption{fig:pot-lightning-rod}{A lightning conductor (schematic). The negative cloud base induces positive charge on
+the ground and the building; on the rod it crowds to the point, where the field is strongest, so the air ionises there
+first. A strike follows the rod and the thick strip into the earth instead of passing through the building.}
+\end{figure}
 
 \subsection{Earthing}
 
@@ -787,7 +814,7 @@ The key is the second fact from \chref{ch:gauss}: charge delivered to the inside
 outer surface (Figure~\ref{fig:gauss-cavity}), whatever the dome's potential. Inside the dome there is no field to push back,
 so the belt can keep delivering charge however highly the dome is already charged. What finally limits the dome is the air
 outside: its surface field $V/R$ (for a sphere, $E=Q/(4\pi\varepsilon_0R^2)=V/R$) must stay below about \SI{3e6}{V/m}. A dome of
-radius \SI{1.0}{m} can therefore reach about $V=E_{\text{max}}R=\SI{3e6}{V}$, holding $Q=4\pi\varepsilon_0RV=\SI{3.3e-4}{C}$. Larger
+radius \SI{1.0}{m} can therefore reach about $V=E_{\max}R=\SI{3e6}{V}$, holding $Q=4\pi\varepsilon_0RV=\SI{3.3e-4}{C}$. Larger
 machines, enclosed in tanks of pressurised insulating gas, reach more than \SI{10}{MV} and were among the first particle accelerators,
 driving protons and ions into nuclei.
 
@@ -874,7 +901,7 @@ $V\neq0$).}
 {Charges $q$, $-q$, $q$, $-q$ sit in order at the corners of a square. At its centre:}
 {$V\neq0$, $E=0$}{$V\neq0$, $E\neq0$}{$V=0$, $E=0$}{$V=0$, $E\neq0$\archans{C}{The four distances are equal and the charges sum to zero, so
 $V=0$. Opposite corners carry equal charges, whose fields at the centre cancel in pairs, so $E=0$ too. (D) is the answer when
-the two positive charges are adjacent, as in the worked example; check the arrangement.}}
+the two positive charges are adjacent, as in the worked example; check the arrangement. Options (A) and (B) fail on the potential: with equal distances and zero net charge, $V$ vanishes whatever the order.}}
 
 \archq{Dipole potential on the axis and the equator}
 {``Find the potential of a dipole at a point on its axis or its equatorial line.''}

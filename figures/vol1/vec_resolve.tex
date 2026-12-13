@@ -1,0 +1,51 @@
+% vec_resolve: resolving a vector into perpendicular components (Ch 3, fig:vecresolve)
+% Left: A (2.9 cm) at theta = 35 deg from the x-axis; A_x = A cos(theta) = 2.38 cm along x,
+%   A_y = A sin(theta) = 1.66 cm along y.  Components teal dashed (the component style).
+% Right: the same idea with tilted axes on an incline of angle theta = 30 deg.  The weight
+%   mg (1.7 cm, crimson) makes angle theta with the normal to the slope, so its component
+%   along the slope is mg sin(theta) = 0.85 cm and into the slope mg cos(theta) = 1.47 cm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ------------------------------------------------------------ left
+  \def\A{2.9}\def\th{35}
+  \pgfmathsetmacro\Ax{\A*cos(\th)}\pgfmathsetmacro\Ay{\A*sin(\th)}
+  \draw[thin line,-smallhead] (-0.2,0) -- (3.3,0) node[anchor=west] {$x$};
+  \draw[thin line,-smallhead] (0,-0.2) -- (0,2.4) node[anchor=south] {$y$};
+  \draw[guide] (\Ax,0) -- (\Ax,\Ay) -- (0,\Ay);
+  \draw[component,cTeal] (0,0) -- (\Ax,0);
+  \draw[component,cTeal] (0,0) -- (0,\Ay);
+  \node[cTeal,anchor=north] at (\Ax/2,-0.05) {$A_x=A\cos\theta$};
+  \node[cTeal,anchor=east] at (-0.05,\Ay/2+0.15) {$A_y$};
+  \node[cTeal,anchor=east] at (-0.05,\Ay/2-0.3) {$=A\sin\theta$};
+  \draw[vector,cInk] (0,0) -- (\Ax,\Ay) node[anchor=south west,inner sep=1pt] {$\vc{A}$};
+  \draw[angle arc] (0.7,0) arc[start angle=0,end angle=\th,radius=0.7];
+  \node at (\th/2:0.95) {$\theta$};
+  % ------------------------------------------------------------ right
+  \begin{scope}[xshift=5.6cm]
+    \def\t{30}\def\L{5.4}\def\W{1.7}
+    \pgfmathsetmacro\H{\L*tan(\t)}
+    \fill[cSlope] (0,0) -- (\L,0) -- (\L,\H) -- cycle;
+    \draw[outline] (0,0) -- (\L,\H) -- (\L,0) -- cycle;
+    \draw[angle arc] (0.8,0) arc[start angle=0,end angle=\t,radius=0.8];
+    \node at (\t/2:1.08) {$\theta$};
+    \coordinate (P) at (\t:4.1);
+    \begin{scope}[shift={(P)},rotate=\t]
+      \draw[body] (-0.4,0) rectangle (0.4,0.55);
+      \coordinate (C) at (0,0.275);
+      % tilted axes through the block
+      \draw[guide] (-1.4,0.275) -- (1.4,0.275);
+      \draw[guide] (0,0.275) -- (0,1.3) node[cSteel,anchor=south east,font=\footnotesize,inner sep=1pt,rotate=-\t] {normal};
+      \node[cSteel,anchor=south,font=\footnotesize] at (1.15,0.3) {along};
+
+    \end{scope}
+    \pgfmathsetmacro\fs{\W*sin(\t)}
+    \coordinate (T) at ($(C)+(0,-\W)$);
+    \coordinate (K) at ($(C)+(180+\t:\fs)$);
+    \draw[component,cCrim] (C) -- (K);
+    \draw[component,cCrim] (K) -- (T);
+    \node[cCrim,anchor=south east,inner sep=1pt] at ($(C)!0.5!(K)+(-0.05,0.05)$) {$mg\sin\theta$};
+    \node[cCrim,anchor=east,inner sep=2pt] at ($(K)!0.4!(T)+(-0.12,0)$) {$mg\cos\theta$};
+    \draw[force] (C) -- (T) node[anchor=north] {$mg$};
+    \draw[angle arc,cCrim] ($(T)+(90:0.55)$) arc[start angle=90,end angle={90+\t},radius=0.55];
+    \node[cCrim] at ($(T)+({90+\t/2}:0.8)$) {$\theta$};
+  \end{scope}
+\end{tikzpicture}

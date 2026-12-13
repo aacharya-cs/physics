@@ -10,7 +10,7 @@
     width=7.2cm, height=5.0cm]
   % shielding
   \nextgroupplot[xmin=0, xmax=6.3, ymin=0, ymax=1.12, domain=0:6,
-      xlabel={absorber thickness, $x/x_{1/2}$}, ylabel={$I/I_0$},
+      xlabel={absorber thickness, $x/x_{1/2}$}, ylabel={$\Inten/\Inten_0$},
       ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90,yshift=2pt},
       xtick={1,2,3,4,5,6},
       ytick={0.25,0.5,1}, yticklabels={$\frac14$,$\frac12$,$1$}]
@@ -18,7 +18,7 @@
   \foreach \n in {1,2,3,4} {
     \edef\temp{\noexpand\draw[guide] (axis cs:\n,0) -- (axis cs:\n,{2^(-\n)});
                \noexpand\node[dot,cPrim] at (axis cs:\n,{2^(-\n)}) {};}\temp }
-  \node[cPrim,anchor=south west] at (axis cs:1.15,0.55) {$I=I_0\,2^{-x/x_{1/2}}=I_0e^{-\mu x}$};
+  \node[cPrim,anchor=south west] at (axis cs:1.15,0.55) {$\Inten=\Inten_0\,2^{-x/x_{1/2}}=\Inten_0e^{-\mu x}$};
   % distance
   \nextgroupplot[xmin=0.4, xmax=4.3, ymin=0, ymax=4.3, domain=0.5:4,
       xlabel={distance from source, $r$ (\si{m})},

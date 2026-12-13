@@ -1,0 +1,33 @@
+% shm_atest: the a-x test applied to the three accelerations of ex:shm-test (Vol III Ch 1, fig:shm-atest)
+% (a) a = -4x + 8: a straight line of slope -4 crossing a = 0 at x = 2 (SHM about x = 2, omega = 2 rad/s).
+% (b) a = -2x^3: restoring on both sides, but curved; its tangent at x = 0 is flat (k_eff = 0), so no SHM.
+% (c) a = +9x: a straight line of POSITIVE slope; a displaced particle is pushed farther away.
+% Each panel: x from -1 to 4 (a) or -1.6 to 1.6 (b, c) in SI units; curves primary (acceleration),
+% equilibrium points marked as stable (filled) or unstable (open) points.
+\begin{tikzpicture}
+\begin{axis}[bookplot, name=pa, width=3.4cm, height=2.6cm, scale only axis,
+    axis lines=middle, xmin=-1.2, xmax=4.4, ymin=-9.5, ymax=10.5,
+    xlabel={$x$}, ylabel={$a$}, xlabel style={anchor=west}, ylabel style={anchor=south},
+    xtick={2}, xticklabels={$2$}, xticklabel style={anchor=north east,inner sep=1pt}]
+  \addplot[cPrim,domain=-0.5:4.2,samples=2] {-4*x+8};
+  \node[stable point] at (axis cs:2,0) {};
+  \node[cPrim,anchor=south west,inner sep=1pt] at (axis cs:1.0,5.0) {slope $-4$};
+\end{axis}
+\node[anchor=south] at ([yshift=14pt]pa.north) {(a) $a=-4x+8$};
+\begin{axis}[bookplot, name=pb, at={(pa.east)}, anchor=west, xshift=1.2cm, width=3.4cm, height=2.6cm, scale only axis,
+    axis lines=middle, xmin=-1.7, xmax=1.9, ymin=-9.5, ymax=10.5,
+    xlabel={$x$}, ylabel={$a$}, xlabel style={anchor=west}, ylabel style={anchor=south}]
+  \addplot[cPrim,domain=-1.6:1.6,samples=60] {-2*x^3};
+  \node[stable point] at (axis cs:0,0) {};
+  \node[anchor=north west,font=\footnotesize,text=cSteel,align=left,inner sep=1pt] at (axis cs:0.1,-1.0) {flat at O:\\ $k_{\text{eff}}=0$};
+\end{axis}
+\node[anchor=south] at ([yshift=14pt]pb.north) {(b) $a=-2x^{3}$};
+\begin{axis}[bookplot, name=pc, at={(pb.east)}, anchor=west, xshift=1.2cm, width=3.4cm, height=2.6cm, scale only axis,
+    axis lines=middle, xmin=-1.7, xmax=1.9, ymin=-9.5, ymax=10.5,
+    xlabel={$x$}, ylabel={$a$}, xlabel style={anchor=west}, ylabel style={anchor=south}]
+  \addplot[cPrim,domain=-1.05:1.05,samples=2] {9*x};
+  \node[unstable point] at (axis cs:0,0) {};
+  \node[cPrim,anchor=north west,inner sep=1pt] at (axis cs:0.25,-1.0) {slope $+9$};
+\end{axis}
+\node[anchor=south] at ([yshift=14pt]pc.north) {(c) $a=+9x$};
+\end{tikzpicture}

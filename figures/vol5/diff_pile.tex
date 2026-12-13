@@ -1,0 +1,31 @@
+% diff_pile: a pile-of-plates polariser (fig:diff-pile).
+% Glass plates (n = 1.50) set so that the horizontal beam meets each at Brewster's angle,
+% i_B = 56.3 deg: the plate normal is at 123.7 deg, the plate surfaces run at 33.7 deg, and the
+% reflected light leaves at 180 - 2 i_B = 67.4 deg to the beam.  The sideways shift inside
+% each thin plate is ignored.  Every reflection removes only perpendicular (dot) light and no
+% in-plane (double-arrow) light, so the transmitted beam keeps all the in-plane part and loses
+% a little more of the perpendicular part at each plate: drawn as fewer dots.
+\begin{tikzpicture}
+  \def\iB{56.3}
+  \foreach \x in {2.0,3.1,4.2,5.3,6.4}{
+    \begin{scope}[shift={(\x,0)},rotate=33.7]
+      \filldraw[glass] (-0.6,-0.04) rectangle (0.6,0.04);
+    \end{scope}
+    \draw[ray=0.6] (\x,0) -- ++(67.4:1.15);
+    \node[dot,cAcc,minimum size=2.6pt] at ($(\x,0)+(67.4:0.8)$) {};}
+  \draw[ray=0.5] (0,0) -- (2.0,0);
+  \draw[ray=0.5] (6.4,0) -- (8.2,0);
+  \draw[thin line,cAcc] (2.0,0) -- (6.4,0);
+  % polarisation marks along the beam: double arrows everywhere, fewer dots further on
+  \foreach \x/\nd in {0.45/3,1.15/3,2.55/2,3.65/2,4.75/1,5.85/1,7.0/0,7.7/0}{
+    \draw[{smallhead}-{smallhead},thin line,cAcc] (\x,0.25) -- (\x,-0.25);
+    \ifnum\nd>0 \foreach \k in {1,...,\nd} \node[dot,cAcc,minimum size=2.6pt] at ({\x+0.13*\k},0) {};\fi}
+  \node[anchor=north,font=\footnotesize] at (0.85,-0.3) {unpolarised};
+  \node[anchor=north,font=\footnotesize,align=center] at (7.6,-0.3) {nearly polarised\\in the page};
+  \node[anchor=south west,font=\footnotesize,align=left] at (6.9,0.75) {each reflection carries off\\only perpendicular light (dots)};
+  % Brewster angle at the first plate
+  \draw[guide] (2.0,0) -- ++(123.7:0.9);
+  \draw[guide] (2.0,0) -- ++(-56.3:0.6);
+  \draw[angle arc] ($(2.0,0)+(180:0.55)$) arc[start angle=180,end angle=123.7,radius=0.55];
+  \node[font=\footnotesize] at ($(2.0,0)+(152:0.8)$) {$i_B$};
+\end{tikzpicture}

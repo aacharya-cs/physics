@@ -1,0 +1,38 @@
+% wav_polarisation: a slit passes one polarisation of a transverse wave on a rope (Vol III Ch 4,
+% fig:wav-polarisation).  Oblique projection: x to the right, y up, z (out of the page) drawn as
+% (-0.35,-0.30) per cm.  The rope carries y (or z) = 0.5 sin(2 pi x / 1.3) for 0 <= x <= 3.25, so the
+% displacement is zero where the rope meets the slit at x = 3.25 (2.5 wavelengths).  Board: the plane
+% x = 3.25, |y| <= 1.0, |z| <= 1.1; slot |z| <= 0.12, |y| <= 0.8.
+% (a) vertical oscillation (along y, the slot's length): passes, continues for x > 3.25.
+% (b) horizontal oscillation (along z, amplitude 0.75 so that it reads in projection; across the slot): the slot holds the rope still; nothing beyond.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \pn/\ox/\lab/\res in {1/0/{(a) oscillation along the slit}/{passes},
+                                2/7.0/{(b) oscillation across the slit}/{blocked}}{
+  \begin{scope}[shift={(\ox,0)}]
+    % rope beyond the board
+    \ifnum\pn=1
+      \draw[cPrim,curve,domain=3.25:5.6,samples=90,smooth] plot (\x,{0.5*sin(360*\x/1.3)});
+    \else
+      \draw[cPrim,curve] (3.25,0) -- (5.6,0);
+    \fi
+    % the board, in the plane x = 3.25 (z drawn as (-0.35,-0.30) per unit)
+    \filldraw[fill=cRock!45,draw=cSteel,thin line]
+      (3.25+0.385,-1.0+0.33) -- (3.25+0.385,1.0+0.33) -- (3.25-0.385,1.0-0.33) -- (3.25-0.385,-1.0-0.33) -- cycle;
+    \filldraw[fill=white,draw=cSteel,hair line]
+      (3.25+0.042,-0.8+0.036) -- (3.25+0.042,0.8+0.036) -- (3.25-0.042,0.8-0.036) -- (3.25-0.042,-0.8-0.036) -- cycle;
+    % rope before the board
+    \ifnum\pn=1
+      \draw[cPrim,curve,domain=0:3.25,samples=120,smooth] plot (\x,{0.5*sin(360*\x/1.3)});
+      \draw[cFor,thin line,{smallhead}-{smallhead}] (0.325,-0.75) -- (0.325,0.75);
+      \node[cFor,anchor=east,font=\footnotesize] at (0.12,0) {up--down};
+    \else
+      \draw[cPrim,curve,domain=0:3.25,samples=120,smooth]
+        plot ({\x-0.35*0.75*sin(360*\x/1.3)},{-0.30*0.75*sin(360*\x/1.3)});
+      \draw[cFor,thin line,{smallhead}-{smallhead}] (0.325+0.35*0.75,0.30*0.75) -- (0.325-0.35*0.75,-0.30*0.75);
+      \node[cFor,anchor=east,font=\footnotesize,align=right] at (0.0,0.15) {side to\\side};
+    \fi
+    \draw[cSteel,-bookhead,construction] (4.3,-1.15) -- (5.5,-1.15) node[anchor=south,pos=0.5,font=\footnotesize] {wave};
+    \node[anchor=north] at (2.8,-1.55) {\lab};
+    \node[anchor=south,font=\footnotesize] at (3.25,1.4) {slit: \res};
+  \end{scope}}
+\end{tikzpicture}

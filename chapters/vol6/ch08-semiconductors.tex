@@ -50,7 +50,16 @@ back, so the tube passes current one way only: it is a \emph{diode}, the first r
 Fleming, 1904). A wire grid placed between filament and plate controls the electron stream with a small
 voltage, so a weak signal on the grid becomes a strong one at the plate: the \emph{triode} (Lee de
 Forest, 1906) was the first amplifier, and it made radio, long-distance telephony and the first
-electronic computers possible.
+electronic computers possible. Figure~\ref{fig:semi-valve} shows both.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_valve}
+\figcaption{fig:semi-valve}{Valves (schematic). (a) In the vacuum diode a heated filament boils off electrons,
+which the positive plate collects; nothing can carry charge back from the cold plate, so current flows one way only.
+(b) In the triode a wire grid between them, at a small voltage, sets how many electrons get through. Notice that
+everything depends on a filament kept glowing hot, which is where the valve's faults came from.}
+\end{figure}
 
 Valves had three faults that no engineering could cure. The filament had to be kept glowing hot, so a
 valve used watts of power just to be ready. Filaments burnt out, so a machine with thousands of valves
@@ -63,7 +72,7 @@ can be made available without heating anything to incandescence, their number an
 adding impurities, and the whole device can be made almost as small as one likes. The point-contact
 transistor (John Bardeen and Walter Brattain, working in William Shockley's group, 1947) replaced the triode; the integrated circuit (Kilby and
 Noyce, 1958--1959) put many transistors, diodes and resistors on one chip of silicon. To understand why
-silicon can do this, we have to start with what happens to an atom's electrons when atoms crowd
+silicon can do this, the place to start is what happens to an atom's electrons when atoms crowd
 together into a crystal.
 
 \section{Energy Bands: Metals, Insulators and Semiconductors}\label{sec:bands}
@@ -82,7 +91,7 @@ The drift model of \chref{ch:current} wrote the resistivity as $\rho=m/(ne^2\tau
 free carriers and $\tau$ the mean time between collisions. The enormous spread between the classes is a
 spread in $n$: about $10^{29}\,\si{m^{-3}}$ in copper, about $10^{16}\,\si{m^{-3}}$ in pure silicon at room
 temperature, and practically none in quartz. Classifying by resistivity says \emph{that} the classes
-differ. To say \emph{why} some materials have free electrons and others have none, we need to know which
+differ. To say \emph{why} some materials have free electrons and others have none, one needs to know which
 energies an electron in a solid can have.
 
 \subsection{From energy levels to energy bands}
@@ -111,8 +120,8 @@ the one level of the separate atoms becomes two levels, slightly apart.}
 \end{figure}
 
 \paragraph{Many atoms.} The splitting is stated here rather than derived, because finding the shared
-states needs the Schr\"odinger equation of quantum mechanics, which is beyond this book. What we can do
-is follow its consequences. With $N$ atoms in a row, one level of the separate atoms becomes $N$ levels
+states needs the Schr\"odinger equation of quantum mechanics, which is beyond this book. What can be done
+is to follow its consequences. With $N$ atoms in a row, one level of the separate atoms becomes $N$ levels
 of the whole row. A simple model of a row of atoms, in which an electron can hop between neighbouring
 atoms, gives these levels explicitly, and they are plotted in Figure~\ref{fig:semi-levels-split} for
 $N=1$, $2$, $4$ and $8$. Two things are clear. The number of levels grows with $N$, one for each atom.
@@ -190,7 +199,7 @@ below, is about $10^{-46}$.
 \item \textbf{Semiconductors.} Silicon has the same crystal structure as diamond and the same full valence
 band, but its gap is only \SI{1.12}{eV}. At absolute zero it is an insulator. At room temperature a small
 but significant number of electrons gain enough thermal energy to cross into the conduction band, where
-they conduct; and each leaves an empty state behind in the valence band, which, as we shall see, conducts
+they conduct; and each leaves an empty state behind in the valence band, which, as will be seen, conducts
 too.
 \end{itemize}
 
@@ -316,7 +325,7 @@ smaller gap, $n_i\approx\SI{2.4e19}{m^{-3}}$. Silicon has $\SI{5.0e28}{atoms/m^3
 about one bond in $10^{13}$ is broken.
 
 \paragraph{Two kinds of carrier, one conductivity.} Both carriers contribute to the current. The drift model of
-\chref{ch:current} described each kind by its \emph{mobility}, the drift speed per unit field; here we write
+\chref{ch:current} described each kind by its \emph{mobility}, the drift speed per unit field; here it is written
 $\mu_e$ for electrons and $\mu_h$ for holes (unit \si{m^2.V^{-1}.s^{-1}}).
 
 \begin{derivbox}{Conductivity with electrons and holes}
@@ -772,7 +781,8 @@ one of two simple models, chosen to suit the accuracy needed.
 \item \textbf{Choose a model.} \emph{Ideal diode}: a closed switch (zero voltage) when forward biased, an open switch
 (zero current) when reverse biased. \emph{Constant-drop model}: a fixed forward drop $V_\gamma$ (\SI{0.7}{V} for
 silicon, \SI{0.3}{V} for germanium) when conducting, open when not. Use the ideal model when the other voltages
-are many volts; use the constant drop when they are a few volts.
+are many volts; use the constant drop when they are a few volts. Figure~\ref{fig:semi-diode-models} compares the two
+with the real characteristic.
 \item \textbf{Guess} the state of each diode (on or off).
 \item \textbf{Solve} the circuit with Kirchhoff's rules (\chref{ch:circuits}), treating each diode according to the guess.
 \item \textbf{Check}: every diode assumed on must carry forward current (anode to cathode); every diode assumed off
@@ -780,6 +790,16 @@ must have a voltage across it below $V_\gamma$ in the forward direction. If a ch
 solve again.
 \end{enumerate}
 \end{methodbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_diode_models}
+\figcaption{fig:semi-diode-models}{Two circuit models of a diode and the real characteristic, on the same axes.
+(a) The ideal diode is a switch: no current when off, no voltage drop when on. (b) The constant-drop model switches
+on at $V_\gamma=\SI{0.7}{V}$. (c) The Shockley curve of a silicon diode. Notice that the real curve is so steep near
+\SI{0.7}{V} that the vertical line of (b) is an excellent stand-in for it; (a) is good enough only when the other
+voltages in the circuit are many volts.}
+\end{figure}
 
 \begin{exbox}{A diode in series with a resistor}\label{ex:semi-diode-series}
 A \SI{5.0}{V} battery, a \SI{1.0}{k\ohm} resistor and a silicon diode are in series. (a) Find the current when
@@ -802,7 +822,8 @@ the diode, which must be rated to withstand it. \ans{(a) \SI{4.3}{mA}; (c) pract
 \begin{exbox}{Which diode conducts?}\label{ex:semi-two-diodes}
 Two ideal diodes are connected with their anodes to the points P and Q, which are held at \SI{+5}{V} and
 \SI{+2}{V}, and their cathodes joined at a point X, which is connected through a resistor $R=\SI{1.0}{k\ohm}$ to
-ground (\SI{0}{V}). Find the potential of X and the current in each diode.
+ground (\SI{0}{V}); this is the circuit of Figure~\ref{fig:semi-diode-gates}(a), with P and Q as the inputs. Find
+the potential of X and the current in each diode.
 
 \stepn{1} \textbf{Guess both on.} Then X would have to be at \SI{5}{V} (through the first diode) and at \SI{2}{V}
 (through the second) at once: impossible. So at most one conducts.
@@ -931,7 +952,7 @@ right-hand corner is always the positive output.}
 \emph{peak inverse voltage} (PIV). In the half-wave rectifier it is $V_m$. In the centre-tap circuit the off diode has
 the full secondary, $2V_m$, across it (its anode at $-V_m$, its cathode at the output $+V_m$). In the bridge it is $V_m$.
 
-\begin{exbox}{Rectifying a 12 V supply}\label{ex:semi-rectify}
+\begin{exbox}{Rectifying a \SI{12}{V} supply}\label{ex:semi-rectify}
 A transformer gives \SI{12.0}{V} rms (each half of the secondary, for the centre-tap circuit). For an ideal half-wave and an
 ideal full-wave rectifier, find the peak output, the DC (average) output and the rms output, and the frequency of the
 output's fluctuation for \SI{50}{Hz} mains.
@@ -1061,7 +1082,7 @@ The first condition sets the largest allowed $R_s$; choosing the largest standar
 worst-case power as small as possible.
 \end{derivbox}
 
-\begin{exbox}{A 6 V regulator}\label{ex:semi-zener-design}
+\begin{exbox}{A \SI{6}{V} regulator}\label{ex:semi-zener-design}
 A \SI{6.0}{V} Zener diode with $I_{Z,\min}=\SI{5}{mA}$ is to supply a load drawing anything from \SI{0}{mA} to \SI{20}{mA}, from
 an input that varies between \SI{10}{V} and \SI{14}{V}. Choose $R_s$ and find the power rating needed for the Zener and for
 $R_s$.
@@ -1314,7 +1335,7 @@ S & rises from $0$ to OL & rises from $0$ to OL & rises to OL in \SI{0.5}{s} & r
 \begin{exbox}{Which is which?}\label{ex:semi-lab-identify}
 Use Table~\ref{tab:semi-lab-identify} to identify P, Q, R and S, and say which lead of Q and of R is the anode, if the ``one
 way'' readings had the red lead on the lead marked with paint. Then (a) check that P agrees with its colour code, yellow,
-violet, red, gold (\SI{4.7}{k\ohm}, tolerance \SI{5}{\percent}), when the meter's accuracy is $\pm(\SI{0.8}{\percent}+2\text{ digits})$;
+violet, red, gold (\SI{4.7}{k\ohm}, tolerance \num{5}\%), when the meter's accuracy is $\pm(\num{0.8}\%+2\text{ digits})$;
 (b) estimate the band gap and the colour of R; (c) estimate the capacitance of S.
 
 \stepn{1} \textbf{Identify.} P reads the same both ways: a resistor. (On the diode test it reads OL both ways only because
@@ -1326,7 +1347,7 @@ anode is positive, and the red lead is the positive one, so the painted lead is 
 \stepn{2} \textbf{The resistor's tolerance.} The meter's uncertainty is $0.008\times4.68+0.02=\SI{0.06}{k\ohm}$ (two digits of
 the last place, \SI{0.01}{k\ohm} each), so $P=\SI{4.68 \pm 0.06}{k\ohm}$, from \SIrange{4.62}{4.74}{k\ohm}. The colour code
 allows \SIrange{4.47}{4.94}{k\ohm}. The whole range of the measurement lies inside the allowed range, so the resistor is
-within tolerance; the measurement is good to \SI{1.2}{\percent}, four times finer than the tolerance it tests.
+within tolerance; the measurement is good to \num{1.2}\%, four times finer than the tolerance it tests.
 
 \stepn{3} \textbf{The LED.} Its forward drop is roughly $E_g/e$ (Section~\ref{sec:led}), so $E_g\approx\SI{1.8}{eV}$ and
 $\lambda\approx1240/1.79=\SI{690}{nm}$. The rule $eV\approx E_g$ is rough, good to perhaps \SI{0.1}{V}, so
@@ -1394,10 +1415,20 @@ $A$ & $B$ & OR $A+B$ & AND $A\cdot B$ & NAND $\overline{A\cdot B}$ & NOR $\overl
 \end{tabular}\label{tab:semi-truth}
 \end{tablebox}
 
-\paragraph{Gates from diodes.} The two-diode circuit of Example~\ref{ex:semi-two-diodes} is already an OR gate: its output follows the higher
+\paragraph{Gates from diodes.} The two-diode circuit of Example~\ref{ex:semi-two-diodes} is already an OR gate
+(Figure~\ref{fig:semi-diode-gates}a): its output follows the higher
 input, so it is high ($1$) if either input is high. Reversing both diodes and connecting the resistor to the positive supply instead of
-ground gives an AND gate: the output is pulled down to the lower input, so it is high only if both inputs are high. What diodes alone cannot
+ground gives an AND gate (Figure~\ref{fig:semi-diode-gates}b): now a diode conducts whenever its input is \emph{below} the output, so the
+output is pulled down to the lower input, and it is high only if both inputs are high. What diodes alone cannot
 do is invert (NOT), or restore a weakened signal to a full $1$; for that an active device, a transistor, is needed.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{semi_diode_gates}
+\figcaption{fig:semi-diode-gates}{Logic gates from diodes, with inputs at \SI{0}{V} ($0$) or \SI{5}{V} ($1$). (a) OR: any input
+at \SI{5}{V} drives its diode into conduction and lifts $Y$ to \SI{5}{V}. (b) AND: the resistor pulls $Y$ up to \SI{5}{V}, but any
+input at \SI{0}{V} conducts and pulls $Y$ down. Notice that the only change is the direction of the diodes and the end of the resistor.}
+\end{figure}
 
 \begin{remarkbox}{The transistor}
 A transistor is a three-terminal semiconductor device, made of two junctions back to back (the bipolar transistor, n--p--n or p--n--p) or of a
@@ -1836,10 +1867,12 @@ rectifies, regulates, emits and detects light, and switches the logic of every c
 \textbf{The volume and the book.} No new principle of mechanics was needed. Energy conservation (\chref{ch:energy}), extended by $E=mc^2$ to
 include rest energy, gives every $Q$-value and Einstein's photoelectric equation; momentum conservation (\chref{ch:collisions}) shares the
 energy of a decay, fixes the threshold of a reaction and explains the slowing of neutrons in a moderator; the $1/r$ potential energy of
-\chref{ch:gravitation} reappears, with repulsion, between nuclei and, with attraction, in the Bohr atom. From Volume~II came the statistical
+\chref{ch:gravitation}, rebuilt for charges in \chref{ch:potential}, reappears, with repulsion, between nuclei and, with attraction, in the Bohr atom. From Volume~II came the statistical
 view: the Boltzmann factor of \chref{ch:kinetic} decides how often nuclei in the Sun meet fast enough to fuse, how many electrons cross a band
 gap, and how many carriers climb a junction's barrier, and the mean free path of a gas molecule reappears as the mean distance a gamma ray travels
-in lead. From Volume~IV came the circuits that the junction diode now rectifies and the fields that sweep its carriers. What the quantum added is
+in lead. From Volume~IV came the circuits that the junction diode now rectifies and the fields that sweep its carriers; from
+Volumes~III and~V came the waves, standing waves that fit a whole number of wavelengths round a Bohr orbit and the
+interference and diffraction that revealed the electron's de~Broglie wave. What the quantum added is
 discreteness, of energy in photons, atoms and bands, and the idea that a law of nature can be exact about populations while saying nothing about
 individuals. The exponential that began, in \chref{ch:toolkit}, as a mathematical function has become the signature of pure chance in decay and
 of thermal activation in every semiconductor.

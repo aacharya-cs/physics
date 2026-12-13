@@ -1,0 +1,45 @@
+% thermal_seabreeze: convection on a coast, day and night (Vol II Ch 3, fig:thermal-seabreeze)
+% Day: land (low specific heat) warms faster than the sea; air over the land warms, expands,
+% becomes less dense and is pushed up by buoyancy; cooler air from over the sea flows in to
+% replace it (the sea breeze, onshore); the loop closes aloft, seawards.  Night: the land cools
+% faster, and the circulation reverses (land breeze, offshore).
+% Air motion is drawn as velocity (forest); warm and cool air are marked by pale amber / pale
+% primary washes.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    loop/.style={construction,cFor,-bookhead}]
+  \foreach \day/\xs in {1/0,0/7.6}{
+  \begin{scope}[xshift=\xs cm]
+    % sea (left) and land (right)
+    \fill[cPrim!22] (0,-0.5) rectangle (3.0,0);
+    \fill[cFor!22] (3.0,-0.5) -- (3.0,0.08) -- (6.4,0.18) -- (6.4,-0.5) -- cycle;
+    \draw[outline] (3.0,0.08) -- (6.4,0.18);
+    \draw[cPrim,thin line] (0,0) -- (3.0,0);
+    \node[font=\footnotesize] at (1.5,-0.27) {sea};
+    \node[font=\footnotesize] at (4.7,-0.2) {land};
+    \ifnum\day=1
+      \fill[cAmber!25] (3.4,0.25) rectangle (6.0,2.1);
+      \fill[cPrim!8] (0.4,0.12) rectangle (2.6,2.1);
+      \draw[loop] (4.7,0.55) -- (4.7,1.85);
+      \draw[loop] (4.4,2.25) -- (1.8,2.25);
+      \draw[loop] (1.5,1.85) -- (1.5,0.55);
+      \draw[loop] (1.8,0.3) -- (4.4,0.4);
+      \node[anchor=south,font=\footnotesize,align=center] at (3.1,0.42) {\textcolor{cFor}{sea breeze}};
+      \node[anchor=west,font=\footnotesize,align=left] at (4.8,1.2) {warm air\\ rises};
+      \node[anchor=east,font=\footnotesize,align=right] at (1.4,1.2) {cool air\\ sinks};
+      \fill[cSun] (5.9,2.75) circle (0.26);
+      \node[anchor=north] at (3.2,-0.6) {by day: land warmer};
+    \else
+      \fill[cPrim!8] (3.4,0.25) rectangle (6.0,2.1);
+      \fill[cAmber!25] (0.4,0.12) rectangle (2.6,2.1);
+      \draw[loop] (1.5,0.55) -- (1.5,1.85);
+      \draw[loop] (1.8,2.25) -- (4.4,2.25);
+      \draw[loop] (4.7,1.85) -- (4.7,0.55);
+      \draw[loop] (4.4,0.4) -- (1.8,0.3);
+      \node[anchor=south,font=\footnotesize,align=center] at (3.1,0.42) {\textcolor{cFor}{land breeze}};
+      \node[anchor=west,font=\footnotesize,align=left] at (4.8,1.2) {cool air\\ sinks};
+      \node[anchor=east,font=\footnotesize,align=right] at (1.4,1.2) {warm air\\ rises};
+      \fill[cMoon,draw=cSteel,thin line] (5.9,2.75) circle (0.22);
+      \node[anchor=north] at (3.2,-0.6) {by night: sea warmer};
+    \fi
+  \end{scope}}
+\end{tikzpicture}

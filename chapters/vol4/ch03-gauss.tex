@@ -148,7 +148,7 @@ The line-counting picture suggests that the flux out of a closed surface measure
 That needs proof, not a picture, because field lines are only a drawing convention. The proof starts from
 Coulomb's law and builds up in four steps: a sphere around a point charge, any closed surface around it,
 a charge outside, and finally many charges. The Foundations (Section~\ref{sec:f-solidangle})
-already proved the first three for any inverse-square field; they are repeated briefly here with $c=1/(4\pi\varepsilon_0)$,
+already proved the first three for any inverse-square field; they are repeated briefly here for Coulomb's field,
 because they are the physics of the law, and the fourth step is new.
 
 \begin{derivbox}{Gauss's law from Coulomb's law}
@@ -678,10 +678,18 @@ amber or dry glass, anything from seconds to days: that is why insulators can ho
 \subsection{Excess charge lives on the surface}
 
 Take a Gaussian surface lying wholly inside the material of a charged conductor, as close to its surface as
-desired. On it $\vE=0$, so the flux is zero and the enclosed charge is zero. This holds for every such
+desired (Figure~\ref{fig:gauss-surface-charge}). On it $\vE=0$, so the flux is zero and the enclosed charge is zero. This holds for every such
 surface, so there can be no net charge anywhere inside the material: any excess charge given to a conductor
 sits on its outer surface (within an atomic layer or so). The free electrons repel one another and spread
 as far apart as the metal allows.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_surface_charge}
+\figcaption{fig:gauss-surface-charge}{Why excess charge sits on a conductor's surface. The dashed Gaussian surface
+lies wholly in the metal, where $\vE=0$, so it encloses no net charge, however close to the surface it is drawn.
+The excess charge ($+$) can only be on the surface itself, and just outside, the field leaves at right angles to it.}
+\end{figure}
 
 \subsection{Just outside, the field is perpendicular and equal to \texorpdfstring{$\sigma/\varepsilon_0$}{sigma/epsilon0}}
 
@@ -768,7 +776,7 @@ Michael Faraday demonstrated shielding in 1836 by sitting inside a large metal-f
 sparks from a powerful generator struck its outside; his electroscopes inside showed nothing. The same
 principle protects sensitive measurements (screened rooms), signals (the braided outer conductor of a coaxial
 cable) and people. A car's metal body carries the current of a lightning strike round its occupants, which is
-why a closed car is a relatively safe place in a thunderstorm. (Not, as often said, because of its rubber
+why a closed car is a relatively safe place in a thunderstorm (Figure~\ref{fig:gauss-car}). (Not, as often said, because of its rubber
 tyres: an arc that has crossed a kilometre of air is not stopped by a centimetre of rubber.)
 
 \smallskip
@@ -777,6 +785,14 @@ skin. A mesh shields as well as a solid wall only if its holes are much smaller 
 changing field: the metal grid in a microwave oven's door, with holes of a few millimetres, stops waves
 \SI{12}{cm} long but lets light through. And thin metal does not screen steady or slowly changing magnetic fields, which is a different matter.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_car}
+\figcaption{fig:gauss-car}{A car struck by lightning. The current runs through the metal skin of the body, round
+the occupants, and arcs to the ground; the closed metal shell keeps the field inside small. The rubber tyres play no
+part: the arc simply jumps past them.}
+\end{figure}
 
 \subsection{A charge inside a cavity}
 
@@ -815,9 +831,19 @@ $E=(9.0\times10^9)(3.0\times10^{-9})/(0.50)^2=\SI{108}{N/C}$, radially outwards.
 \stepn{4} \textbf{Touching.} The $-\SI{2.0}{nC}$ joins the conductor and neutralises the $+\SI{2.0}{nC}$ on
 the inner wall. The outer surface still carries $+\SI{3.0}{nC}$ and nothing outside changes. Touching the
 inside of a hollow conductor transfers \emph{all} of a body's charge to it, the principle of Faraday's
-ice-pail experiment (charge lowered into a metal can and touched to its inside gives the can all of it) and of the Van de Graaff generator (\chref{ch:potential}).
+ice-pail experiment (charge lowered into a metal can and touched to its inside gives the can all of it;
+Figure~\ref{fig:gauss-icepail}) and of the Van de Graaff generator (\chref{ch:potential}).
 \ans{$+2.0$ and $+\SI{3.0}{nC}$; \SI{108}{N/C}; nothing outside}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{gauss_icepail}
+\figcaption{fig:gauss-icepail}{Faraday's ice-pail experiment. (a) A charged ball above a neutral metal can.
+(b) Lowered inside, it induces $-q$ on the inner wall and $+q$ on the outer surface, wherever it hangs. (c) When
+it touches the inside, its charge cancels the inner wall's: the ball comes out neutral, and the can keeps $+q$ on
+its outside. Touching the inside hands over all of the charge.}
+\end{figure}
 
 \begin{trapbox}{shielding works one way}
 A closed conductor screens its cavity from charges outside. It does \emph{not} screen the outside from a
@@ -1028,14 +1054,14 @@ $1/(4\pi\varepsilon_0)=\SI{9.0e9}{N.m^2.C^{-2}}$. Answers, with brief working, f
 \subsection*{Answers}
 {\small
 \begin{enumerate}[itemsep=2pt]
-\item $\Phi=EA\cos\theta=500\times0.040\times0.5=\SI{10}{N.m^2/C}$.
-\item The square's normal is $\ihat$, so only $E_x$ crosses: $\Phi=3.0\times10^3\times0.010=\SI{30}{N.m^2/C}$ (taking the
+\item $\Phi_E=EA\cos\theta=500\times0.040\times0.5=\SI{10}{N.m^2/C}$.
+\item The square's normal is $\ihat$, so only $E_x$ crosses: $\Phi_E=3.0\times10^3\times0.010=\SI{30}{N.m^2/C}$ (taking the
       normal along $+\ihat$). Through the closed cube: zero, as there is no charge inside.
 \item $q/\varepsilon_0=8.85\times10^{-9}/8.85\times10^{-12}=\SI{1000}{N.m^2/C}$ through the cube, \SI{167}{N.m^2/C} per face.
       Off-centre the total is unchanged, but the faces no longer share it equally.
 \item Place an identical cube on the other side of that face: the two cubes enclose $q$ at the centre of their common
       face, symmetrically, so each takes half: $q/(2\varepsilon_0)$.
-\item $q=\varepsilon_0\Phi=8.85\times10^{-12}\times(-4.5\times10^3)=\SI{-4.0e-8}{C}=\SI{-40}{nC}$.
+\item $q=\varepsilon_0\Phi_E=8.85\times10^{-12}\times(-4.5\times10^3)=\SI{-4.0e-8}{C}=\SI{-40}{nC}$.
 \item $r=\lambda/(2\pi\varepsilon_0E)=2\times9.0\times10^9\times5.0\times10^{-9}/450=\SI{0.20}{m}$.
 \item Coaxial Gaussian cylinder of radius $r$, length $\ell$. Inside: $E\cdot2\pi r\ell=\rho\pi r^2\ell/\varepsilon_0$, so
       $E=\rho r/(2\varepsilon_0)$. Outside: $E=\rho R^2/(2\varepsilon_0r)$, which is $\lambda/(2\pi\varepsilon_0r)$ with
@@ -1109,8 +1135,8 @@ through the disc using the solid angle of the cone from $q$ to the disc's rim, $
 $\tan\alpha=R/d$. (b) Check the limits $d\to0$ and $d\gg R$. (c) For what $R/d$ does the disc catch a quarter of the charge's
 total flux?
 \challengeans{(a) The flux through any surface depends only on the solid angle it subtends:
-$\Phi=\dfrac{q}{4\pi\varepsilon_0}\Omega=\dfrac{q}{2\varepsilon_0}\left(1-\dfrac{d}{\sqrt{d^2+R^2}}\right)$. (b) As $d\to0$ the disc
-fills half the sky, and $\Phi\to q/(2\varepsilon_0)$, half the total; for $d\gg R$, $1-d/\sqrt{d^2+R^2}\approx R^2/(2d^2)$, so
-$\Phi\approx\dfrac{q}{4\pi\varepsilon_0}\dfrac{\pi R^2}{d^2}$, the point-charge field times the disc's area, as expected far away.
+$\Phi_E=\dfrac{q}{4\pi\varepsilon_0}\Omega=\dfrac{q}{2\varepsilon_0}\left(1-\dfrac{d}{\sqrt{d^2+R^2}}\right)$. (b) As $d\to0$ the disc
+fills half the sky, and $\Phi_E\to q/(2\varepsilon_0)$, half the total; for $d\gg R$, $1-d/\sqrt{d^2+R^2}\approx R^2/(2d^2)$, so
+$\Phi_E\approx\dfrac{q}{4\pi\varepsilon_0}\dfrac{\pi R^2}{d^2}$, the point-charge field times the disc's area, as expected far away.
 (c) A quarter of $q/\varepsilon_0$ needs $1-\cos\alpha=\tfrac12$, so $\alpha=60^\circ$ and $R/d=\tan60^\circ=\sqrt3$.}
 \end{challengebox}

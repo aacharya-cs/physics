@@ -1,0 +1,37 @@
+% semi_valve: the vacuum diode and triode (Vol VI Ch 8, fig:semi-valve)
+% Schematic.  An evacuated glass bulb holds a filament heated by its own small battery (glowing,
+% amber), which boils electrons off its surface (thermionic emission, Vol VI Ch 1), and a metal
+% plate held positive by a battery.  Electrons (primary dots) cross only from the hot filament to
+% the cold plate, so current flows one way only: a diode.  In the triode (right) a wire grid
+% (steel, dashed) between them, at a small voltage, controls the size of the electron stream.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \xs/\grid in {0/0,5.2/1}{
+  \begin{scope}[xshift=\xs cm]
+    % bulb
+    \draw[glass,rounded corners=12pt] (0,0) rectangle (2.4,3.3);
+    % plate
+    \draw[fill=cRock,draw=cInk,thin line] (0.45,2.55) rectangle (1.95,2.75);
+    \draw[circuit] (1.2,2.75) -- (1.2,3.7);
+    % filament (glowing)
+    \draw[cAcc,curve] (0.6,0.55) -- (0.8,0.75) -- (1.0,0.55) -- (1.2,0.75) -- (1.4,0.55) -- (1.6,0.75) -- (1.8,0.55);
+    \fill[cAmber,opacity=0.35] (1.2,0.65) ellipse[x radius=0.75,y radius=0.28];
+    \draw[circuit] (0.6,0.55) -- (0.6,-0.4);
+    \draw[circuit] (1.8,0.55) -- (1.8,-0.4);
+    % electrons rising
+    \foreach \x/\y in {0.75/1.05,1.25/1.25,1.65/1.0,0.95/1.85,1.5/2.0,1.15/2.3}
+      \node[electron] at (\x,\y) {};
+    \foreach \x in {0.85,1.55}
+      \draw[-smallhead,thin line,cPrim] (\x,1.35) -- (\x,1.75);
+    \ifnum\grid=1
+      \draw[cSteel,thin line,dash pattern=on 2pt off 1.5pt] (0.3,1.55) -- (2.1,1.55);
+      \draw[circuit] (2.1,1.55) -- (2.8,1.55);
+      \node[anchor=west,cSteel] at (2.8,1.55) {grid};
+    \fi
+  \end{scope}}
+  % labels, diode
+  \node[anchor=east] at (-0.1,2.65) {plate ($+$)};
+  \node[anchor=east,align=right] at (-0.1,0.6) {hot filament};
+  \node[cPrim,anchor=east] at (-0.1,1.6) {electrons};
+  \node[align=center] at (1.2,-0.85) {(a) diode: one way only};
+  \node[align=center] at (6.4,-0.85) {(b) triode: the grid controls the stream};
+\end{tikzpicture}

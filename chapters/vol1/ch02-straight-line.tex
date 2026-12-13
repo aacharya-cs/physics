@@ -2,7 +2,7 @@
 
 Kinematics is the description of motion without asking what causes it. That restriction can seem
 artificial, since the interesting question is surely \emph{why} a thing moves, but it is the right
-place to start: before a law of motion can be stated, we need a precise language in which to state it,
+place to start: before a law of motion can be stated, a precise language is needed in which to state it,
 and that language is position, velocity and acceleration, together with the relations between them.
 
 This chapter develops that language in one dimension, where every idea appears in its simplest form.
@@ -54,8 +54,8 @@ in the simplest possible setting.}
 \section{Velocity and Acceleration}
 
 Displacement says how far a particle moved, but not how quickly, and a sprinter and a snail can share the
-same displacement. To compare them we need a rate: displacement per unit time. And because velocity
-itself changes (a car pulling away, a ball slowing as it rises) we need a second rate, the change in
+same displacement. Comparing them needs a rate: displacement per unit time. And because velocity
+itself changes (a car pulling away, a ball slowing as it rises) a second rate is needed, the change in
 velocity per unit time. Velocity and acceleration are both rates, and each comes in two forms: an average
 over an interval, and an instantaneous value obtained as that interval shrinks to nothing, the derivative
 of \chref{ch:toolkit}.
@@ -102,9 +102,9 @@ $\to$ acceleration by slope; the reverse by area.
 
 Why an area? Over a short interval $\Delta t$ the velocity barely changes, so the displacement is
 $v\,\Delta t$, the area of a thin strip under the $v$--$t$ graph; adding the strips gives the whole area,
-exactly the Toolkit's picture of an integral. The signed area is displacement; the \emph{unsigned} area is path length (area below the axis counts as
-negative for displacement but positive for distance, exactly the walk-back case). Several things can
-then be read off a graph with no formula at all:
+which is the picture of an integral in \chref{ch:toolkit}. The signed area is displacement; the \emph{unsigned} area is path length (area below the axis counts as
+negative for displacement but positive for distance, as in the out-and-back trip of Figure~\ref{fig:displacement}). Several things can
+then be read off a position--time graph with no formula at all (Figure~\ref{fig:xtgraph}):
 
 \begin{itemize}
 \item \textbf{Meeting:} two position--time curves crossing means the bodies are at the same place at the
@@ -117,9 +117,15 @@ where $v=0$ and is about to change sign.
 with one is wrong.
 \end{itemize}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{kin_xtgraph}
+\figcaption{fig:xtgraph}{Reading a position--time graph. Body~B moves at constant velocity, so its graph is a straight line. Body~A slows, stops momentarily at the turning point (horizontal tangent, $v=0$) and comes back. Where the tangent to A is parallel to B's line the two have the same velocity, although they are at different places; where the curves cross they are at the same place, with different velocities.}
+\end{figure}
+
 \section{The Kinematic Equations}
 
-Graphs show the relations between $x$, $v$ and $a$, but to get numbers we need equations. The simplest case,
+Graphs show the relations between $x$, $v$ and $a$, but numbers require equations. The simplest case,
 and a surprisingly common one (free fall, a car braking steadily), is constant acceleration. Then the
 definitions of velocity and acceleration can be integrated once and for
 all, and the result is the three equations used in almost every problem of this chapter. They are derived
@@ -149,8 +155,7 @@ There is a further result worth knowing: the distance covered in the $n$th \emph
 s_n=s(n)-s(n-1)=\big[un+\tfrac12an^2\big]-\big[u(n-1)+\tfrac12a(n-1)^2\big]=u+\tfrac{a}{2}(2n-1),
 \]
 where the right-hand side is understood to be multiplied by the one-second interval, which is why it
-looks like a velocity yet is a distance. Derived once, it never needs to be trusted as a memorised
-version. And
+looks like a velocity yet is a distance. Derived once, it need not be memorised. And
 note the third equation earns its place by containing no $t$: when a question mentions no time and asks
 for none, $v^2=u^2+2as$ is the equation, and reaching for the others forces finding $t$ only to throw
 it away.
@@ -161,7 +166,7 @@ $\tfrac12mv^2=\tfrac12mu^2+mas=\tfrac12mu^2+Fs$. \chref{ch:energy} derives this 
 force, but it was hiding in the kinematics all along.}
 
 \begin{trapbox}{they hold only for constant acceleration}
-The three equations assume $a$ is constant. They do \emph{not} apply when acceleration varies (as with\
+The three equations assume $a$ is constant. They do \emph{not} apply when acceleration varies (as with
 air resistance, or a spring force). For those, return to $a=dv/dt$ and integrate, as in
 Section~\ref{sec:varacc}. Note also that $s$ is the \emph{displacement}, not the distance: if the body
 reverses within the interval, split the motion at the turning point ($v=0$) and add the magnitudes.
@@ -171,10 +176,10 @@ The commonest constant acceleration is \textbf{free fall}. Near the Earth's surf
 resistance negligible, every body, whatever its mass, accelerates downwards at the same
 $g\approx\SI{9.8}{m/s^2}$ (often rounded to $10$), as Galileo found; why mass drops out is explained in
 \chref{ch:newton} and \chref{ch:gravitation}. With upwards taken as positive, $a=-g$ throughout the
-flight: going up, at the top and coming down.
+flight: going up, at the top and coming down (Figure~\ref{fig:throwup}).
 
 \begin{exbox}{A ball thrown up}
-A ball is thrown straight up at \SI{20}{m/s}. Take $g=\SI{10}{m/s^2}$ downward and neglect air
+A ball is thrown straight up at \SI{20}{m/s}. Take $g=\SI{10}{m/s^2}$ downwards and neglect air
 resistance. How high does it rise, and when does it return? Take upwards as positive, so $a=-g$. At the top $v=0$, and the time-free equation with $s=h$ gives
 $v^2=u^2-2gh$: $0=20^2-2(10)h\Rightarrow h=\SI{20}{m}$.
 Time up: $v=u-gt\Rightarrow0=20-10t\Rightarrow t=\SI{2}{s}$; by symmetry it returns \SI{2}{s} later, a
@@ -184,13 +189,19 @@ $s=20(3)-\tfrac12(10)(3)^2=\SI{15}{m}$, but the distance travelled is $20+5=\SI{
 round at $t=\SI{2}{s}$ and fell $\tfrac12(10)(1)^2=\SI{5}{m}$ in the third second. \ans{\SI{20}{m}; \SI{4}{s}}
 \end{exbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{kin_throwup}
+\figcaption{fig:throwup}{The ball of the example, shown once a second (rising on the left, falling on the right; the sideways offset is only for clarity). The velocity (green) shrinks by \SI{10}{m/s} each second, passes through zero at the top and grows downwards, but the acceleration (blue) is the same $-g$ at every instant. On the $v$--$t$ graph this is a single straight line of slope $-g$; the area above the axis (the rise, $+\SI{20}{m}$) cancels the area below (the fall), so the displacement after \SI{4}{s} is zero.}
+\end{figure}
+
 \section{When the Acceleration Is Not Constant}\label{sec:varacc}
 
 Free fall and steady braking are idealisations. A rocket whose thrust changes, a body in air whose drag
 grows with speed, or a mass on a spring all have an acceleration that varies, and for them the three
 equations give wrong answers. Fortunately the definitions $v=dx/dt$ and $a=dv/dt$ assumed nothing about
 the acceleration; only the three equations
-did. When $a$ varies, we go back to the definitions and integrate them directly, using the Toolkit's
+did. When $a$ varies, the method returns to the definitions and integrates them directly, using the
 picture of an integral as a sum of thin slices (\chref{ch:toolkit}). Which integral to write depends on
 what the acceleration is given as a function of.
 
@@ -215,16 +226,23 @@ becomes $v^2=u^2+2as$, as it must.
 A particle starts from rest at the origin with acceleration $a=6-2t$ (in \si{m/s^2}, with $t$ in
 seconds). Find its maximum velocity and its position at that moment.
 
-\stepn{1} \textbf{Velocity.} $v=\int_0^t(6-2t')\,dt'=6t-t^2$.
+\stepn{1} \textbf{Velocity.} $v=\int_0^t(6-2t')\,dt'=6t-t^2$, the area under the $a$--$t$ line of
+Figure~\ref{fig:varacc}.
 \stepn{2} \textbf{Maximum.} $v$ is greatest where $dv/dt=a=0$, that is at $t=\SI{3}{s}$, giving
 $v=18-9=\SI{9}{m/s}$. After that the acceleration is negative and the particle slows.
 \stepn{3} \textbf{Position.} $x=\int_0^t(6t'-t'^2)\,dt'=3t^2-\tfrac13t^3$, so at $t=\SI{3}{s}$,
 $x=27-9=\SI{18}{m}$.
 
-Had we used the initial acceleration $a=\SI{6}{m/s^2}$ in the constant-acceleration equations, we would
-have found \SI{18}{m/s} and \SI{27}{m}: wrong by a factor of two in the velocity. \ans{\SI{9}{m/s} at
+Using the initial acceleration $a=\SI{6}{m/s^2}$ in the constant-acceleration equations would
+have given \SI{18}{m/s} and \SI{27}{m}: wrong by a factor of two in the velocity. \ans{\SI{9}{m/s} at
 $x=\SI{18}{m}$}
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{kin_varacc}
+\figcaption{fig:varacc}{The thrust that dies away. Left: the shaded area under the $a$--$t$ line up to $t=\SI{3}{s}$ is the velocity gained, \SI{9}{m/s}. Right: the velocity peaks exactly where $a$ reaches zero, then falls. The dashed line keeps the initial acceleration for ever, which is what the constant-acceleration equations silently assume, and overshoots by a factor of two.}
+\end{figure}
 
 \section{Summary}\label{sec:summary2}
 Displacement is a signed change in position; distance is the total ground covered and is never smaller
@@ -259,7 +277,7 @@ throughout, including at the top where $v=0$ but $a\ne0$.}
 {A car brakes uniformly from \SI{30}{m/s} to rest in \SI{5}{s}. Its stopping distance is:}
 {\SI{37.5}{m}}{\SI{75}{m}}{\SI{150}{m}}{\SI{225}{m}\archans{B}{No acceleration is given or asked, so
 use $s=\tfrac12(u+v)t=\tfrac12(30+0)(5)=\SI{75}{m}$. Option (C) is $ut$, as though the car never slowed;
-option (D) adds $\tfrac12at^2$ with the wrong sign of $a$.}}
+option (D) adds $\tfrac12at^2$ with the wrong sign of $a$. Option (A) takes the average speed as \SI{7.5}{m/s}, half its true value.}}
 
 \archq{Distance travelled in the $n$th second}
 {``How far does the body travel in the 5th second?''; note: \emph{in} the $n$th second, not \emph{in}
@@ -271,7 +289,7 @@ a much larger number.}
 {A body starts from rest with $a=\SI{2}{m/s^2}$. The distance covered in the 5th second is:}
 {\SI{9}{m}}{\SI{4}{m}}{\SI{25}{m}}{\SI{50}{m}\archans{A}{$s_5=0+\tfrac22(2\times5-1)
 =1\times9=\SI{9}{m}$. Option (C) is $s(5)=\tfrac12(2)(25)$, the distance in five seconds, the classic
-misread.}}
+misread. Option (D), $at^2$, is that distance with the $\tfrac12$ dropped; (B) is too small, since the body already moves at \SI{8}{m/s} when the fifth second begins.}}
 
 \archq{Stopping distance and its scaling}
 {``A vehicle braking with the same retardation from double the speed, how does the stopping distance
@@ -283,7 +301,7 @@ point of the question.}
 {A car travelling at \SI{20}{m/s} stops in \SI{20}{m}. Under the same braking, its stopping distance
 from \SI{40}{m/s} is:}
 {\SI{40}{m}}{\SI{60}{m}}{\SI{160}{m}}{\SI{80}{m}\archans{D}{$s\propto u^2$, and the speed is doubled,
-so $s$ is multiplied by $2^2=4$: $4\times20=\SI{80}{m}$. Option (A) is the linear guess.}}
+so $s$ is multiplied by $2^2=4$: $4\times20=\SI{80}{m}$. Option (A) is the linear guess. Option (C) multiplies by $2^3$, as if $s\propto u^3$; (B), \SI{60}{m}, follows neither the linear nor the square law.}}
 
 \archq{Reading a motion graph}
 {``From the given $x$--$t$ or $v$--$t$ graph, find the velocity, acceleration or displacement.''}
@@ -296,7 +314,7 @@ graph as though constant velocity.}
 falls linearly back to $0$ in another \SI{5}{s}. The total displacement is:}
 {\SI{50}{m}}{\SI{100}{m}}{\SI{200}{m}}{\SI{400}{m}\archans{B}{Displacement is the area of the triangle:
 $\tfrac12\times\text{base}\times\text{height}=\tfrac12(10)(20)=\SI{100}{m}$. Option (C) forgets the
-$\tfrac12$, treating the area as a rectangle.}}
+$\tfrac12$, treating the area as a rectangle. Option (A), $\tfrac12(5)(20)$, counts only the rising half; (D) is twice even the rectangle.}}
 
 \archq{Free fall and vertical throw}
 {``A body is dropped/thrown up, find the time to fall, the maximum height, or the speed on
@@ -309,7 +327,7 @@ $h=\tfrac12gt^2$.}
 through a problem.}
 {A stone is dropped from rest. The distance it falls in \SI{3}{s} is ($g=\SI{10}{m/s^2}$):}
 {\SI{15}{m}}{\SI{30}{m}}{\SI{45}{m}}{\SI{90}{m}\archans{C}{$h=\tfrac12gt^2=\tfrac12(10)(9)=\SI{45}{m}$.
-Option (B) is the trap of computing $gt$, a velocity, not a distance.}}
+Option (B) is the trap of computing $gt$, a velocity, not a distance. Option (A), $\tfrac12gt$, drops a factor of $t$; (D), $gt^2$, drops the $\tfrac12$.}}
 
 \archq{Non-uniform acceleration, integrate instead}
 {``Given $v(t)$ or $a(t)$ as a \emph{function}, find the displacement or velocity.'' The tell is that
@@ -322,4 +340,4 @@ $a=\dfrac{dv}{dt}=\dfrac{dv}{dx}\dfrac{dx}{dt}=v\dfrac{dv}{dx}$.}
 acceleration and are invalid here.}
 {A particle moves with $v=3t^2$ (with $v$ in \si{m/s} and $t$ in \si{s}) starting from $x=0$. Its displacement in the first \SI{2}{s} is:}
 {\SI{4}{m}}{\SI{6}{m}}{\SI{8}{m}}{\SI{12}{m}\archans{C}{$s=\int_0^2 3t^2\,dt=\big[t^3\big]_0^2
-=\SI{8}{m}$. Note $a=6t$ is \emph{not} constant, so no constant-acceleration formula applies.}}
+=\SI{8}{m}$. Note $a=6t$ is \emph{not} constant, so no constant-acceleration formula applies. Option (D) is what the constant-acceleration formula $s=\tfrac12(u+v)t=\tfrac12(0+12)(2)$ would give, wrongly here; (A) and (B) are too small, since the second second alone gives $\int_1^2 3t^2\,dt=\SI{7}{m}$.}}

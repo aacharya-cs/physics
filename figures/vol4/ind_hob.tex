@@ -1,0 +1,44 @@
+% ind_hob: an induction hob in section (Vol IV Ch 11, fig:ind-hob)
+% A flat spiral coil under a glass top carries an alternating current (tens of kHz).
+% Drawn at an instant when the coil current is growing, circulating out of the page on
+% the left half of the section and into it on the right.  Its field (teal) then points up
+% through the middle, is gathered sideways by the ferromagnetic steel base, and returns
+% down outside the coil.  The growing upward flux through the base drives eddy currents
+% that circulate the opposite way (Lenz): into the page on the left, out on the right.
+% The glass is an insulator, so no current flows in it and it is warmed only by the pan.
+\begin{tikzpicture}
+  % pan: steel base and walls, water
+  \fill[cPrim!12] (-2.3,0.98) rectangle (2.3,1.85);
+  \draw[conductor,fill=cRock!55] (-2.5,0.55) rectangle (2.5,0.98);
+  \draw[conductor,fill=cRock!55] (-2.5,0.98) rectangle (-2.3,2.25);
+  \draw[conductor,fill=cRock!55] (2.3,0.98) rectangle (2.5,2.25);
+  \draw[thin line,cPrim!60] (-2.3,1.85) -- (2.3,1.85);
+  \node[cPrim!70!cInk,small label] at (0,1.55) {water};
+  % glass top
+  \draw[glass] (-3.1,0.30) rectangle (3.1,0.48);
+  % field lines: up through the middle, along the base, down outside the coil
+  \foreach \s in {1,-1}{
+    \draw[construction,cTeal,postaction={decorate},decoration={markings,
+        mark=at position 0.03 with {\arrow{bookhead}},mark=at position 0.53 with {\arrow{bookhead}}}]
+      (\s*0.42,-0.45) .. controls (\s*0.40,0.1) and (\s*0.45,0.70) .. (\s*1.0,0.70)
+      -- (\s*1.9,0.70) .. controls (\s*2.6,0.70) and (\s*2.9,0.4) .. (\s*2.85,-0.05)
+      .. controls (\s*2.8,-0.75) and (\s*1.9,-0.9) .. (\s*1.4,-0.88)
+      .. controls (\s*0.8,-0.86) and (\s*0.44,-0.75) .. cycle;
+  }
+  \node[cTeal] at (0,-0.6) {$\B$};
+  % coil in section: out of the page on the left, into it on the right
+  \foreach \x in {0.75,1.15,1.55,1.95}{
+    \pic at (-\x,0) {out of page};
+    \pic at (\x,0) {into page};
+  }
+  % eddy currents in the steel base, opposite to the coil's
+  \foreach \x in {0.9,1.5,2.05}{
+    \pic[scale=0.8] at (-\x,0.86) {into page};
+    \pic[scale=0.8] at (\x,0.86) {out of page};
+  }
+  % labels
+  \draw[leader] (2.17,0.86) -- (3.35,1.30) node[anchor=west,align=left,font=\footnotesize] {eddy currents\\heat the steel base};
+  \draw[leader] (2.9,0.40) -- (3.35,0.45) node[anchor=west,align=left,font=\footnotesize] {glass top\\(an insulator)};
+  \draw[leader] (1.95,-0.12) -- (3.35,-0.45) node[anchor=west,align=left,font=\footnotesize] {flat coil fed with\\AC at tens of kHz};
+  \node[anchor=west,font=\footnotesize] at (-2.5,2.45) {steel pan};
+\end{tikzpicture}

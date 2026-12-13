@@ -4,7 +4,7 @@
 % (units of H arbitrary); the small linear term is mu0 H (plus the remaining alignment)
 % that keeps B rising slowly after saturation.  Initial magnetisation curve from the
 % unmagnetised state: tanh(H/1.1) + 0.03 H.  Then
-%   retentivity B_r = tanh(1/0.7) = 0.89 B_s (at H = 0);   coercivity H_c = 1 (at B = 0,
+%   retentivity B_R = tanh(1/0.7) = 0.89 B_s (at H = 0);   coercivity H_c = 1 (at B = 0,
 %   to within 0.03 of a unit).  The shaded area is the energy lost per unit volume per cycle.
 \begin{tikzpicture}
 \begin{axis}[bookplot, width=9.6cm, height=6.4cm, scale only axis=false,
@@ -20,13 +20,13 @@
   \node[cPrim,anchor=north west,font=\footnotesize,align=left] at (axis cs:1.55,0.62) {initial\\magnetisation};
   % retentivity and coercivity
   \node[dot] at (axis cs:0,0.891) {};
-  \node[anchor=east] at (axis cs:-0.06,1.0) {$B_r$};
+  \node[anchor=east] at (axis cs:-0.06,1.0) {$B_R$};
   \node[dot] at (axis cs:-0.97,0) {};
   \node[anchor=north west] at (axis cs:-0.93,-0.02) {$-H_c$};
   \node[dot] at (axis cs:0.97,0) {};
   \node[anchor=south east] at (axis cs:0.93,0.02) {$H_c$};
   \node[dot] at (axis cs:0,-0.891) {};
-  \node[anchor=west] at (axis cs:0.06,-1.0) {$-B_r$};
+  \node[anchor=west] at (axis cs:0.06,-1.0) {$-B_R$};
   \node[anchor=south,font=\footnotesize] at (axis cs:2.7,1.1) {saturation};
   \node[font=\footnotesize,align=center] at (axis cs:-2.2,0.55) {area = energy\\lost per cycle\\per unit volume};
   \draw[leader] (axis cs:-1.5,0.3) -- (axis cs:-0.55,0.15);

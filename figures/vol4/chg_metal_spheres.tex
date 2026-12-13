@@ -1,0 +1,32 @@
+% chg_metal_spheres: two charged metal spheres close together (Vol IV Ch 1, fig:chg-metal-spheres)
+% Free charge on each conductor is pushed or pulled by the other sphere's charge.
+% (a) Like charges repel each other to the far sides: the charge clusters (upper dimension)
+%     are farther apart than the centres r, so the repulsion is LESS than q1 q2/(4 pi eps0 r^2).
+% (b) Unlike charges attract each other to the near sides: the charge clusters are
+%     closer than r, so the attraction is MORE than the point-charge estimate.
+% Schematic: the charge is drawn only where it is densest.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \newcommand{\pair}{%
+    \draw[conductor] (-0.85,0) circle[radius=0.6]; \draw[conductor] (0.85,0) circle[radius=0.6];
+    \fill[cInk] (-0.85,0) circle[radius=0.035]; \fill[cInk] (0.85,0) circle[radius=0.035];
+    \draw[dim] (-0.85,-0.95) -- node[below] {$r$} (0.85,-0.95);
+    \draw[dimtick] (-0.85,-0.08) -- (-0.85,-1.05); \draw[dimtick] (0.85,-0.08) -- (0.85,-1.05);}
+  % (a) like charges
+  \begin{scope}
+    \pair
+    \foreach \a in {110,145,180,215,250} \pic[scale=0.48] at ($(-0.85,0)+(\a:0.43)$) {pos charge};
+    \foreach \a in {-70,-35,0,35,70} \pic[scale=0.48] at ($(0.85,0)+(\a:0.43)$) {pos charge};
+    \draw[dim] (-1.15,0.85) -- node[above] {more than $r$} (1.15,0.85);
+    \draw[dimtick] (-1.15,0.5) -- (-1.15,0.85); \draw[dimtick] (1.15,0.5) -- (1.15,0.85);
+    \node[anchor=north,align=center] at (0,-1.4) {(a) like charges crowd to the\\far sides: repulsion \emph{less}};
+  \end{scope}
+  % (b) unlike charges
+  \begin{scope}[xshift=5.6cm]
+    \pair
+    \foreach \a in {-70,-35,0,35,70} \pic[scale=0.48] at ($(-0.85,0)+(\a:0.43)$) {pos charge};
+    \foreach \a in {110,145,180,215,250} \pic[scale=0.48] at ($(0.85,0)+(\a:0.43)$) {neg charge};
+    \draw[dim] (-0.55,0.85) -- node[above] {less than $r$} (0.55,0.85);
+    \draw[dimtick] (-0.55,0.5) -- (-0.55,0.85); \draw[dimtick] (0.55,0.5) -- (0.55,0.85);
+    \node[anchor=north,align=center] at (0,-1.4) {(b) unlike charges crowd to the\\near sides: attraction \emph{more}};
+  \end{scope}
+\end{tikzpicture}

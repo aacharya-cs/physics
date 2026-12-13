@@ -1,0 +1,43 @@
+% dual_wavepacket: a wave of one wavelength has no position; a localised wave needs a
+% spread of wavelengths (Vol VI Ch 1, fig:dual-wavepacket).  Schematic.
+% (a) y = cos(2 pi x / lambda0), lambda0 = 0.8 cm, over the whole width: one wavelength,
+%     so one momentum p = h/lambda0, and no position.
+% (b) y = exp(-x^2/(2 s^2)) cos(2 pi x/lambda0), s = 0.75 cm: a packet of width about
+%     Delta x ~ 2s.  Its make-up in 1/lambda is a Gaussian of width 1/(2 pi s) about
+%     1/lambda0 (Fourier pair), so p = h/lambda is spread by Delta p ~ h/(2 pi s).
+% Right-hand panels: how much of each 1/lambda (so each p) the wave contains.
+% Waves primary (main plot curve), envelope grey, widths steel.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\lam{0.8}\def\s{0.75}
+  % ---------------------------------------------------------------- (a)
+  \begin{scope}[yshift=2.6cm]
+    \node[note,anchor=west] at (-4.6,1.05) {(a) one wavelength};
+    \node[note] at (7.9,1.5) {wavelengths it contains};
+    \draw[thin line,cGrey] (-4.6,0) -- (4.6,0);
+    \draw[cPrim,curve,domain=-4.5:4.5,samples=300] plot (\x,{0.6*cos(deg(2*pi*\x/\lam))});
+    \draw[dim] (0,0.85) -- (\lam,0.85) node[midway,above,cSteel] {$\lambda$};
+    \node[small label,anchor=north,align=center] at (0,-0.7) {definite $p=h/\lambda$, but the wave is everywhere: no position};
+    % make-up
+    \begin{scope}[xshift=6.6cm,yshift=-0.55cm]
+      \draw[-bookhead,thin line] (0,0) -- (2.6,0) node[anchor=north east,font=\footnotesize] {$1/\lambda$, so $p$};
+      \draw[-bookhead,thin line] (0,0) -- (0,1.5);
+      \draw[cPrim,curve] (1.25,0) -- (1.25,1.2);
+      \node[font=\footnotesize,anchor=south,align=center] at (1.25,1.25) {one value};
+    \end{scope}
+  \end{scope}
+  % ---------------------------------------------------------------- (b)
+  \node[note,anchor=west] at (-4.6,1.05) {(b) a wave packet};
+  \draw[thin line,cGrey] (-4.6,0) -- (4.6,0);
+  \draw[guide,domain=-3:3,samples=80] plot (\x,{0.6*exp(-\x*\x/(2*\s*\s))});
+  \draw[guide,domain=-3:3,samples=80] plot (\x,{-0.6*exp(-\x*\x/(2*\s*\s))});
+  \draw[cPrim,curve,domain=-4.5:4.5,samples=300] plot (\x,{0.6*exp(-\x*\x/(2*\s*\s))*cos(deg(2*pi*\x/\lam))});
+  \draw[dim] (-\s,-0.85) -- (\s,-0.85) node[midway,below,cSteel] {$\Delta x$};
+  \node[small label,anchor=north,align=center] at (0,-1.3) {confined to $\Delta x$, but built from a spread of wavelengths};
+  \begin{scope}[xshift=6.6cm,yshift=-0.55cm]
+    \draw[-bookhead,thin line] (0,0) -- (2.6,0) node[anchor=north east,font=\footnotesize] {$1/\lambda$, so $p$};
+    \draw[-bookhead,thin line] (0,0) -- (0,1.5);
+    \draw[cPrim,curve,domain=0.15:2.35,samples=60] plot (\x,{1.2*exp(-(\x-1.25)^2/(2*0.3^2))});
+    \draw[dim] (0.95,0.5) -- (1.55,0.5);
+    \node[cSteel,font=\footnotesize,anchor=west] at (1.6,0.62) {$\Delta p$};
+  \end{scope}
+\end{tikzpicture}

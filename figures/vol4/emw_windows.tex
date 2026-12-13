@@ -1,0 +1,50 @@
+% emw_windows: windows in the atmosphere (Vol IV Ch 13, fig:emw-windows)
+% Schematic fraction of radiation from space absorbed (or reflected) before reaching the
+% ground, against wavelength on a log scale: x = 0.72 (12 + log10(lambda/m)) cm, from 1 pm
+% (x = 0) to 1 km (x = 10.8).  Shape only, not data.  Opaque below about 0.3 um (ozone and
+% air absorb UV, X-rays and gamma rays); clear through the visible and near infrared
+% (0.3 to about 1 um) apart from narrow water bands; patchy infrared with a partial window
+% near 8 to 13 um; opaque from about 20 um to 1 mm (water vapour, CO2); clearing through
+% the millimetre band to the radio window from about 1 cm to some tens of metres; above
+% that the ionosphere reflects long waves back into space.
+\begin{tikzpicture}
+  \def\u{0.72}
+  \def\h{1.5}
+  % visible band marked under the curve
+  \fill[cAmber!80] ({\u*(12-6.398)},0) rectangle ({\u*(12-6.155)},\h);
+  % absorbed fraction (shaded up to the curve), clipped to the frame
+  \begin{scope}
+  \clip (0,0) rectangle ({\u*15},\h);
+  \fill[cSteel!35] plot[smooth,tension=0.2] coordinates {
+    (0,\h) ({\u*5.45},\h) ({\u*5.55},{0.5*\h}) ({\u*5.62},{0.12*\h}) ({\u*6.0},{0.05*\h})
+    ({\u*6.12},{0.45*\h}) ({\u*6.2},{0.12*\h}) ({\u*6.3},{0.15*\h}) ({\u*6.45},{0.75*\h})
+    ({\u*6.55},{0.25*\h}) ({\u*6.68},{0.35*\h}) ({\u*6.78},{0.95*\h}) ({\u*6.9},{\h})
+    ({\u*6.95},{0.3*\h}) ({\u*7.05},{0.22*\h}) ({\u*7.12},{0.6*\h}) ({\u*7.25},{\h})
+    ({\u*9.0},{\h}) ({\u*9.3},{0.7*\h}) ({\u*9.6},{0.4*\h}) ({\u*9.85},{0.1*\h})
+    ({\u*10.0},{0.05*\h}) ({\u*13.2},{0.05*\h}) ({\u*13.35},{0.6*\h}) ({\u*13.5},{\h}) ({\u*15},\h)}
+    -- ({\u*15},0) -- (0,0) -- cycle;
+  \draw[thin line,cSteel] plot[smooth,tension=0.2] coordinates {
+    (0,\h) ({\u*5.45},\h) ({\u*5.55},{0.5*\h}) ({\u*5.62},{0.12*\h}) ({\u*6.0},{0.05*\h})
+    ({\u*6.12},{0.45*\h}) ({\u*6.2},{0.12*\h}) ({\u*6.3},{0.15*\h}) ({\u*6.45},{0.75*\h})
+    ({\u*6.55},{0.25*\h}) ({\u*6.68},{0.35*\h}) ({\u*6.78},{0.95*\h}) ({\u*6.9},{\h})
+    ({\u*6.95},{0.3*\h}) ({\u*7.05},{0.22*\h}) ({\u*7.12},{0.6*\h}) ({\u*7.25},{\h})
+    ({\u*9.0},{\h}) ({\u*9.3},{0.7*\h}) ({\u*9.6},{0.4*\h}) ({\u*9.85},{0.1*\h})
+    ({\u*10.0},{0.05*\h}) ({\u*13.2},{0.05*\h}) ({\u*13.35},{0.6*\h}) ({\u*13.5},{\h}) ({\u*15},\h)};
+  \end{scope}
+  \draw[outline] (0,0) rectangle ({\u*15},\h);
+  % labels inside
+  \node[font=\footnotesize,align=center] at ({\u*2.7},{0.5*\h}) {$\gamma$, X-rays, UV\\absorbed high up};
+  \node[font=\footnotesize,align=center,anchor=south] at ({\u*9.3},{\h+0.05}) {infrared: absorbed by water\\vapour and carbon dioxide};
+  \draw[leader] ({\u*8.6},{\h+0.07}) -- ({\u*8.1},{0.7*\h});
+  \node[font=\footnotesize,align=left,anchor=west] at ({\u*15+0.1},{0.5*\h}) {long waves\\reflected by\\the ionosphere};
+  \node[font=\footnotesize,align=center] at ({\u*11.6},{0.4*\h}) {radio window};
+  \node[font=\footnotesize,anchor=south,align=center] at ({\u*5.5},{\h+0.05}) {visible\\window};
+  \draw[leader] ({\u*5.6},{\h+0.07}) -- ({\u*5.72},{0.75*\h});
+  % wavelength scale
+  \foreach \L/\lab in {-12/{1 pm},-9/{1 nm},-6/{1 \si{\micro m}},-3/{1 mm},0/{1 m},3/{1 km}}{
+    \draw[thin line] ({\u*(12+\L)},0) -- ({\u*(12+\L)},-0.12);
+    \node[anchor=north,font=\footnotesize] at ({\u*(12+\L)},-0.12) {\lab};}
+  \node[anchor=north,font=\footnotesize] at ({\u*7.5},-0.5) {wavelength $\lambda$ (logarithmic scale)};
+  \node[anchor=east,font=\footnotesize,align=right] at (-0.1,{\h-0.18}) {opaque};
+  \node[anchor=east,font=\footnotesize,align=right] at (-0.1,0.18) {clear};
+\end{tikzpicture}

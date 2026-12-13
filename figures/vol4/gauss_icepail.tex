@@ -1,0 +1,44 @@
+% gauss_icepail: Faraday's ice-pail experiment in three stages (Vol IV Ch 3, fig:gauss-icepail).
+% A metal can (conductor, open at the top, initially neutral) on an insulating stand.
+% (a) A ball carrying +q (5 marks) hangs above it on an insulating thread: the can is still neutral
+%     (the small induced separation is not drawn).
+% (b) The ball is inside, not touching: the inner wall carries -q (5 marks, near the ball), the outer
+%     surface +q (5 marks).  This does not depend on where the ball is inside.
+% (c) The ball touches the inside: its +q cancels the inner wall's -q.  The ball comes out neutral and
+%     the outer surface still carries +q: all of the ball's charge has gone to the can.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{can/.pic={
+     \draw[conductor] (-0.8,1.6) -- (-0.8,0) -- (0.8,0) -- (0.8,1.6) -- (0.68,1.6) -- (0.68,0.12)
+        -- (-0.68,0.12) -- (-0.68,1.6) -- cycle;
+     \fill[cRock] (-0.12,0) rectangle (0.12,-0.45);
+     \draw[ground] (-0.6,-0.45) -- (0.6,-0.45);}}
+  \tikzset{plus/.style={text=cCrim,inner sep=0pt,font=\footnotesize},
+           minus/.style={text=cPrim,inner sep=0pt,font=\footnotesize}}
+  % (a)
+  \node[anchor=north west] at (-1.2,3.05) {(a)};
+  \pic at (0,0) {can};
+  \draw[thin line,cGrey] (0,3.0) -- (0,2.35);
+  \shade[ball color=cCrim!30] (0,2.15) circle[radius=0.2];
+  \node[plus,anchor=west] at (0.28,2.15) {$+q$};
+  \node[anchor=north,align=center,font=\footnotesize] at (0,-0.6) {ball outside:\\can neutral};
+  % (b)
+  \begin{scope}[xshift=3.3cm]
+  \node[anchor=north west] at (-1.2,3.05) {(b)};
+  \pic at (0,0) {can};
+  \draw[thin line,cGrey] (0,3.0) -- (0,1.0);
+  \shade[ball color=cCrim!30] (0,0.8) circle[radius=0.2];
+  \node[plus,anchor=west] at (0.06,1.2) {$+q$};
+  \foreach \y in {0.35,0.65,0.95} {\node[minus] at (-0.58,\y) {$-$}; \node[minus] at (0.58,\y) {$-$};}
+  \foreach \y in {0.3,0.8,1.3} {\node[plus] at (-0.99,\y) {$+$}; \node[plus] at (0.99,\y) {$+$};}
+  \node[anchor=north,align=center,font=\footnotesize] at (0,-0.6) {inside, not touching:\\$-q$ on inner wall,\\$+q$ on outer surface};
+  \end{scope}
+  % (c)
+  \begin{scope}[xshift=6.6cm]
+  \node[anchor=north west] at (-1.2,3.05) {(c)};
+  \pic at (0,0) {can};
+  \draw[thin line,cGrey] (0,3.0) -- (0,0.52);
+  \shade[ball color=cMoon] (0,0.32) circle[radius=0.2];
+  \foreach \y in {0.3,0.8,1.3} {\node[plus] at (-0.99,\y) {$+$}; \node[plus] at (0.99,\y) {$+$};}
+  \node[anchor=north,align=center,font=\footnotesize] at (0,-0.6) {after touching:\\ball neutral,\\$+q$ stays outside};
+  \end{scope}
+\end{tikzpicture}

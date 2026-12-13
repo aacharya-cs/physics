@@ -1,0 +1,30 @@
+% thermo_microstates: counting arrangements (Vol II Ch 4, fig:thermo-microstates)
+% N molecules, each equally likely to be in the left or right half of a box.  The number of
+% arrangements with k molecules on the left is Omega(k) = C(N,k).
+% Left: N = 4, Omega = 1, 4, 6, 4, 1 (bars), total 2^4 = 16.  All four on the left: 1 way.
+% Right: N = 100, the fraction of arrangements with k on the left, C(100,k)/2^100, drawn with the
+% de Moivre-Laplace (Gaussian) form exp(-(k-50)^2/50)/sqrt(50 pi), accurate to a few per cent
+% near the peak.  "All 100 on the left" has probability 2^-100 ~ 8e-31: invisible.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, name=small, width=5.2cm, height=3.8cm, scale only axis,
+      ybar, bar width=14pt, xmin=-0.7, xmax=4.7, ymin=0, ymax=7.4, axis lines=left,
+      xtick={0,1,2,3,4}, ytick={1,4,6},
+      xlabel={molecules in the left half}, ylabel={$\Omega$},
+      xlabel style={at={(axis description cs:0.5,0)},anchor=north,yshift=-14pt},
+      ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+      nodes near coords, every node near coord/.style={font=\footnotesize,text=cInk}]
+    \addplot[fill=cPrim!35,draw=cPrim] coordinates {(0,1) (1,4) (2,6) (3,4) (4,1)};
+  \end{axis}
+  \node[anchor=south,align=center] at ([yshift=4pt]small.north) {$N=4$: 16 arrangements in all};
+  \begin{axis}[bookplot, at={(small.east)}, anchor=west, xshift=1.6cm, name=big,
+      width=5.2cm, height=3.8cm, scale only axis,
+      xmin=0, xmax=100, ymin=0, ymax=0.095, axis lines=left,
+      xtick={0,50,100}, ytick=\empty,
+      xlabel={molecules in the left half}, ylabel={share of arrangements},
+      xlabel style={at={(axis description cs:0.5,0)},anchor=north,yshift=-14pt},
+      ylabel style={at={(axis description cs:0,0.5)},anchor=south}]
+    \addplot[cPrim,curve,domain=0:100,samples=201] {exp(-(x-50)^2/50)/sqrt(50*pi)};
+    \node[anchor=west,align=left,font=\footnotesize] at (axis cs:62,0.065) {nearly all\\ arrangements\\ are close to\\ half and half};
+  \end{axis}
+  \node[anchor=south,align=center] at ([yshift=4pt]big.north) {$N=100$};
+\end{tikzpicture}

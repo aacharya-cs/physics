@@ -1,0 +1,38 @@
+% gauss_car: a car struck by lightning (Vol IV Ch 3, fig:gauss-car).  The strike (amber zigzag) hits
+% the roof; the current (primary arrows) runs through the metal skin of the body, round the
+% occupants, and jumps from the underside to the ground.  The closed metal shell keeps the field
+% inside small.  Schematic: body outline from straight segments and a rounded roof; tyres drawn as
+% insulating rubber (cGrey) for the point made in the text, that they are not what saves the occupants.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[cSlope] (-3.2,-0.75) rectangle (3.4,-0.55);
+  \draw[ground] (-3.2,-0.55) -- (3.4,-0.55);
+  % body
+  \draw[conductor,fill=cMoon] (-2.6,0.0) -- (-2.6,0.55) -- (-1.5,0.75) -- (-0.9,1.45) -- (0.9,1.45)
+     -- (1.6,0.75) -- (2.7,0.6) -- (2.7,0.0) -- cycle;
+  % windows
+  \fill[white,draw=cInk,thin line] (-1.35,0.8) -- (-0.82,1.32) -- (-0.05,1.32) -- (-0.05,0.8) -- cycle;
+  \fill[white,draw=cInk,thin line] (0.1,0.8) -- (0.1,1.32) -- (0.82,1.32) -- (1.4,0.8) -- cycle;
+  % occupant
+  \fill[cBlock] (-0.55,1.05) circle[radius=0.13];
+  \fill[cBlock] (-0.72,0.8) rectangle (-0.38,0.92);
+  % wheels
+  \foreach \x in {-1.7,1.8} {\fill[cGrey,draw=cInk,thin line] (\x,-0.12) circle[radius=0.38];
+                             \fill[cMoon,draw=cInk,thin line] (\x,-0.12) circle[radius=0.15];}
+  % lightning
+  \draw[cAmber,curve,line join=bevel] (0.6,3.2) -- (0.25,2.6) -- (0.55,2.45) -- (0.1,1.8) -- (0.35,1.7) -- (0.05,1.47);
+  \node[anchor=west,font=\footnotesize] at (0.7,2.9) {lightning};
+  % current along the skin
+  \draw[current] (-0.15,1.55) -- (-0.85,1.55);
+  \draw[current] (-1.0,1.5) -- (-1.55,0.88);
+  \draw[current] (-1.75,0.78) -- (-2.55,0.62);
+  \draw[current] (-2.72,0.5) -- (-2.72,0.05);
+  \draw[current] (0.25,1.55) -- (0.85,1.55);
+  \draw[current] (1.0,1.5) -- (1.65,0.88);
+  \draw[current] (1.85,0.8) -- (2.65,0.68);
+  \draw[current] (2.82,0.55) -- (2.82,0.05);
+  % jump to ground
+  \draw[cAmber,construction] (2.7,0.0) -- (2.85,-0.2) -- (2.72,-0.35) -- (2.88,-0.55);
+  \draw[cAmber,construction] (-2.6,0.0) -- (-2.75,-0.2) -- (-2.62,-0.35) -- (-2.78,-0.55);
+  \node[anchor=west,font=\footnotesize,text=cPrim,align=left] at (3.0,0.9) {current flows\\in the metal skin};
+  \node[font=\footnotesize] at (0.0,0.35) {field inside small};
+\end{tikzpicture}

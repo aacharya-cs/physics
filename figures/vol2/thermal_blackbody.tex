@@ -1,0 +1,27 @@
+% thermal_blackbody: spectra of black bodies (Vol II Ch 3, fig:thermal-blackbody)
+% Power radiated per unit wavelength, B ~ lambda^-5 / (exp(c2/(lambda T)) - 1), c2 = hc/k_B =
+% 14388 um K (Planck's law; the shape is quoted, not derived).  Curves for 4000, 5000, 6000 K,
+% normalised to the peak of the 6000 K curve (B = 0.2669 at 0.483 um).
+%  * Wien: the peak sits at lambda_max = 2898/T um: 0.72, 0.58, 0.48 um.  The dashed line
+%    joins the peaks (B_max ~ T^5).
+%  * Stefan: the area under each curve ~ T^4.
+% The visible band 0.38-0.75 um is shaded.
+\begin{tikzpicture}
+  \begin{axis}[bookplot, width=8.6cm, height=5.0cm, scale only axis,
+      xmin=0, xmax=2.5, ymin=0, ymax=1.12, axis lines=left,
+      xtick={0.5,1,1.5,2,2.5}, ytick=\empty,
+      xlabel={wavelength (\si{\micro m})}, ylabel={power per unit wavelength},
+      xlabel style={at={(axis description cs:0.5,0)},anchor=north,yshift=-14pt},
+      ylabel style={at={(axis description cs:0,0.5)},anchor=south,rotate=0,yshift=2pt}]
+    \fill[cAmber!22] (axis cs:0.38,0) rectangle (axis cs:0.75,1.12);
+    \node[anchor=north,font=\footnotesize] at (axis cs:0.565,1.1) {visible};
+    \addplot[cCrim,curve,domain=0.12:2.5,samples=200] {x^(-5)/(exp(14388/(x*6000))-1)/0.2669};
+    \addplot[cAcc,curve,domain=0.12:2.5,samples=200] {x^(-5)/(exp(14388/(x*5000))-1)/0.2669};
+    \addplot[cAmber!85!cInk,curve,domain=0.12:2.5,samples=200] {x^(-5)/(exp(14388/(x*4000))-1)/0.2669};
+    \addplot[guide,domain=0.483:0.76,samples=40] {(2898/x/6000)^5};
+    \foreach \T/\c/\y in {6000/cCrim/1.0,5000/cAcc/0.9,4000/cAmber!85!cInk/0.8}{
+      \edef\tmp{\noexpand\draw[\c,curve] (axis cs:1.62,\y) -- (axis cs:1.8,\y)
+        node[anchor=west,text=\c] {\noexpand\SI{\T}{K}};}\tmp}
+    \node[anchor=west,align=left,font=\footnotesize] at (axis cs:1.35,0.55) {hotter: far more power\\ (area $\propto T^4$), and the\\ peak moves to shorter wavelength};
+  \end{axis}
+\end{tikzpicture}

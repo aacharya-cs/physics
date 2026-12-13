@@ -22,13 +22,13 @@ finds that the momentum of a system is its total mass times the velocity of its 
 
 \section{Locating the Centre of Mass}
 
-We want one point that stands for the whole system. A plain average of positions will not do, because a
+The aim is one point that stands for the whole system. A plain average of positions will not do, because a
 heavy part should count for more than a light one, so the centre of mass is a weighted average position, with
 each part of the system weighted by its mass.
 
 \begin{defbox}{The centre of mass}
-For a collection of particles, labelled $i=1,2,\dots$, with masses $m_i$ (scalars, in \SI{}{kg}) at
-position vectors $\vr_i$ (in \SI{}{m}), the centre of mass is the mass-weighted average position:
+For a collection of particles, labelled $i=1,2,\dots$, with masses $m_i$ (scalars, in \si{kg}) at
+position vectors $\vr_i$ (in \si{m}), the centre of mass is the mass-weighted average position:
 \[
 \vr_{\text{cm}}=\frac{\sum_i m_i\vr_i}{\sum_i m_i}=\frac{1}{M}\sum_i m_i\vr_i,
 \qquad\text{or for a continuous body}\quad \vr_{\text{cm}}=\frac{1}{M}\int \vr\,dm,
@@ -41,7 +41,7 @@ coordinate is handled separately: $x_{\text{cm}}=\frac{1}{M}\sum m_i x_i$, and l
 For masses $m_1$ and $m_2$ a distance $d$ apart, with the origin at $m_1$, it gives
 $x_{\text{cm}}=m_2d/(m_1+m_2)$: the midpoint for equal masses, and otherwise nearer the heavier one, at the point where the pair would balance (Figure~\ref{fig:cmbalance}). Moving
 the origin shifts every $\vr_i$, and $\vr_{\text{cm}}$, by the same vector, so the point itself does not
-depend on where we put the axes.
+depend on where the axes are put.
 
 \begin{figure}[htbp]
 \centering
@@ -51,19 +51,27 @@ depend on where we put the axes.
 
 \subsection{Where the centre of mass actually is}
 
-The definition tells us how to compute the point; before computing, it pays to know where to expect it.
+The definition says how to compute the point; before computing, it pays to know where to expect it.
 Symmetry does most of the work: for a uniform body with a centre of symmetry the CM sits at that geometric centre, and if the body
 has a line or plane of symmetry the CM must lie on it (the average of a symmetric distribution cannot prefer one side).
 Two facts routinely surprise people:
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{cmd_outside}
+\figcaption{fig:cmdoutside}{Three bodies whose centre of mass lies in empty space. Each sits on the
+body's line of symmetry, as it must, but the average of the mass falls where there is no material:
+the centre of a ring, below the crown of an arch, in the corner of a thin L-bracket.}
+\end{figure}
+
 \begin{trapbox}{two things that catch people out}
 \textbf{The CM need not be inside the body.} A ring's CM is at its centre, which is air. A horseshoe's
-is outside the metal. Nothing sits at the centre of mass; it is a computed average, not a place where
+is outside the metal (Figure~\ref{fig:cmdoutside}). Nothing sits at the centre of mass; it is a computed average, not a place where
 stuff lives. \\[3pt]
 \textbf{The CM is not the centre of gravity (CG) in general.} The CM is where mass averages; the CG is where
 gravity effectively acts. They coincide in a \emph{uniform} field, which covers every problem in this book, so
-we use them interchangeably. For a body large enough that gravity varies across it (the Moon, say) they
-separate slightly, and the resulting torque is what keeps the Moon showing us one face.
+the two terms are used interchangeably. For a body large enough that gravity varies across it (the Moon, say) they
+separate slightly, and the resulting torque is what keeps the Moon showing Earth one face.
 \end{trapbox}
 
 \begin{tablebox}{Standard centres of mass}
@@ -83,7 +91,7 @@ along the axis of symmetry. Each entry is derived below.
 
 \subsection{Interlude: how to set up a mass integral}
 
-The table lists results; to \emph{derive} them we need the integral form of the definition, and every such
+The table lists results; \emph{deriving} them requires the integral form of the definition, and every such
 derivation is the same three moves. The same moves will also give the \emph{moment of inertia} of
 \chref{ch:rotation} (a measure of how hard a body is to spin, built from $r^2\,dm$ with $r$ the distance
 from an axis), so this interlude collects them once for both.
@@ -97,14 +105,14 @@ inertia) over the whole body, and divide by $M$ for a CM.
 \end{methodbox}
 
 \textbf{Densities and the mass element.} Everything hinges on writing $dm$ (a scalar, in kilograms) in
-terms of a coordinate we can integrate over, and which density is used depends on the body's dimension:
+terms of a coordinate that can be integrated over, and which density is used depends on the body's dimension:
 \begin{itemize}
-\item \textbf{A wire or rod} (1-D): linear density $\lambda=\dfrac{dm}{d\ell}$ (units \SI{}{kg/m}), where
+\item \textbf{A wire or rod} (1-D): linear density $\lambda=\dfrac{dm}{d\ell}$ (units \si{kg/m}), where
 $d\ell$ is the length of the piece, so $dm=\lambda\,d\ell$. Uniform $\Rightarrow\lambda=M/\ell$, with
 $\ell$ the total length.
-\item \textbf{A sheet or lamina} (2-D): surface density $\sigma=\dfrac{dm}{dA}$ (units \SI{}{kg/m^2}), so
+\item \textbf{A sheet or lamina} (2-D): surface density $\sigma=\dfrac{dm}{dA}$ (units \si{kg/m^2}), so
 $dm=\sigma\,dA$ for a piece of area $dA$. Uniform $\Rightarrow\sigma=M/A$, with $A$ the total area.
-\item \textbf{A solid} (3-D): volume density $\rho=\dfrac{dm}{dV}$ (units \SI{}{kg/m^3}), so
+\item \textbf{A solid} (3-D): volume density $\rho=\dfrac{dm}{dV}$ (units \si{kg/m^3}), so
 $dm=\rho\,dV$ for a piece of volume $dV$. Uniform $\Rightarrow\rho=M/V$, with $V$ the total volume.
 \end{itemize}
 A density need not be constant: a rod made thicker towards one end has a $\lambda$ that varies along it,
@@ -133,8 +141,8 @@ Every CM and moment of inertia in this volume reduces to one of these.
 
 \begin{exbox}{A rod whose density grows along it}\label{ex:nonuniformrod}
 A rod of length $\ell$ lies along the $x$-axis from $0$ to $\ell$, and its linear density rises steadily from
-zero: $\lambda=kx$, with $k$ a constant (units \SI{}{kg/m^2}). Where is its CM? Symmetry is no help, since one
-end is heavier, so we follow the recipe: slice into lengths $dx$, write $dm=\lambda\,dx=kx\,dx$, and integrate:
+zero: $\lambda=kx$, with $k$ a constant (units \si{kg/m^2}). Where is its CM? Symmetry is no help, since one
+end is heavier, so the recipe applies: slice into lengths $dx$, write $dm=\lambda\,dx=kx\,dx$, and integrate:
 \[
 M=\int_0^\ell kx\,dx=\frac{k\ell^2}{2},\qquad
 x_{\text{cm}}=\frac{1}{M}\int_0^\ell x\,(kx\,dx)=\frac{k\ell^3/3}{k\ell^2/2}=\frac{2\ell}{3}.
@@ -145,9 +153,9 @@ the density varies matters, not its overall size. \ans{$x_{\text{cm}}=2\ell/3$}
 
 \subsection{Deriving the standard centres of mass}
 
-With the recipe tested on the rod, we can now derive each entry in the table. In every case symmetry fixes
-all but one coordinate, so only a single integral remains. We measure each from the natural origin and quote the
-result as a fraction of the size.
+With the recipe tested on the rod, each entry in the table can now be derived. In every case symmetry fixes
+all but one coordinate, so only a single integral remains. Each is measured from the natural origin, with the
+result quoted as a fraction of the size.
 
 \begin{derivbox}{Triangular lamina (centroid at $h/3$)}
 Take a triangle of height $h$ with its base at $y=0$ and apex at $y=h$. Slice it into thin strips
@@ -175,7 +183,7 @@ height $y$ enters the average.}
 
 \begin{derivbox}{Semicircular wire (ring), CM at $2R/\pi$}
 A uniform semicircular \emph{wire} of radius $R$ sits with its diameter along the $x$-axis, curving up
-into $y>0$. By symmetry $x_{\text{cm}}=0$; we need $y_{\text{cm}}$. Parametrise a point on the wire by the
+into $y>0$. By symmetry $x_{\text{cm}}=0$; only $y_{\text{cm}}$ is needed. Parametrise a point on the wire by the
 angle $\theta$ from the $x$-axis (Figure~\ref{fig:cmdwire}): its height is $y=R\sin\theta$, and a small arc subtends
 $d\ell=R\,d\theta$, so with linear density $\lambda=M/(\pi R)$ the element is $dm=\lambda R\,d\theta$
 (the same for every $\theta$). Then
@@ -206,14 +214,14 @@ y_{\text{cm}}=\frac{\int_0^R \frac{2r}{\pi}\,(\sigma\pi r\,dr)}{\int_0^R \sigma\
 =\frac{2\int_0^R r^2\,dr}{\pi\int_0^R r\,dr}
 =\frac{2\cdot R^3/3}{\pi\cdot R^2/2}=\frac{4R}{3\pi}\approx0.424R.
 \]
-Building the disc out of arcs we already understand is quicker than a fresh double integral.
+Building the disc out of arcs already understood is quicker than a fresh double integral.
 \end{derivbox}
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{cmd_semidisc}
 \figcaption{fig:cmddisc}{The slice for the semicircular disc: nested semicircular arcs. Each arc of radius
-$r$ is itself the wire we just solved, with its own centre of mass at $2r/\pi$, so we integrate those
+$r$ is itself the wire just solved, with its own centre of mass at $2r/\pi$, so the integral sums those
 known heights, weighted by each arc's mass, rather than starting over.}
 \end{figure}
 
@@ -279,7 +287,7 @@ A uniform disc of radius $R$ has a circular hole of radius $R/2$ cut out, the ho
 the centre (Figure~\ref{fig:cmhole}). Where is the CM of what remains?
 \stepn{1} \textbf{The trick: a hole is negative mass.} A complete disc $=$ (disc with hole) $+$ (the
 removed plug). Rearranged, \emph{disc with hole $=$ whole disc $-$ plug}, and the CM formula, being a
-sum, lets us enter the plug's mass with a \emph{minus} sign. This is arithmetic, not new physics.
+sum, allows the plug's mass to enter with a \emph{minus} sign. This is arithmetic, not new physics.
 \stepn{2} \textbf{Set up coordinates and masses.} Put the origin at the big disc's centre; the hole's
 centre is then at $x=-R/2$. The disc is uniform, so mass goes as area: if the full disc has mass $M$, the
 plug (radius $R/2$, hence one-quarter the area) has mass $M/4$, and the remaining piece has mass $3M/4$.
@@ -300,7 +308,7 @@ right: remove mass from the left and the average moves right. A vanishing hole w
 
 \section{The Motion of the Centre of Mass}
 
-We can now locate the CM of almost anything, but the chapter's opening question is still open: why should
+The CM of almost anything can now be located, but the chapter's opening question is still open: why should
 that point move like a particle? The theorem proved here answers it, whatever the parts of the system are doing.
 
 \begin{derivbox}{The centre-of-mass theorem}
@@ -350,8 +358,18 @@ drawn as a dot in the earlier chapters.}
 
 A thrown hammer shows the theorem at its plainest: however the head and handle tumble, the CM alone
 traces a clean parabola (Figure~\ref{fig:cmhammer}). The exploding shell of the chapter's opening is the same theorem, and it shows how much work the theorem
-saves: the fragments fly everywhere, but tracking the CM alone locates them.
+saves: the fragments fly everywhere, but tracking the CM alone locates them (Figure~\ref{fig:cmdexplode}).
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{cmd_explode}
+\figcaption{fig:cmdexplode}{The shell of Example~\ref{ex:explode13}. After the explosion one half falls
+straight down and the other flies on at twice the speed, but at every instant (one is marked) the
+centre of mass lies midway between them, on the parabola the unexploded shell would have followed. So
+the far half must land as far beyond $D$ as the near half lands short of it.}
+\end{figure}
+
+\Needspace*{8\baselineskip}
 \begin{exbox}{A shell that explodes at the top of its path}\label{ex:explode13}
 A shell fired over level ground would land a distance $D$ from the gun. At the top of its path it explodes
 into two equal fragments, one of which is left momentarily at rest and drops vertically. Where does the
@@ -369,7 +387,7 @@ lands at $D$: $\tfrac{M}{2}\cdot\tfrac{D}{2}+\tfrac{M}{2}x_2=MD$, so $x_2=\tfrac
 
 \section{The Momentum of a System}
 
-In the explosion we used the CM theorem and momentum conservation side by side, and they agreed: the
+The explosion used the CM theorem and momentum conservation side by side, and they agreed: the
 fragment's $v_2=2u$ carries it twice as far as the shell would have travelled from the top, from $D/2$ to $3D/2$. That is no accident. The centre-of-mass theorem has an immediate corollary for the total
 momentum of a system, and with it a second route to momentum conservation.
 
@@ -395,7 +413,7 @@ at rest, so horizontally $\vc{P}=0$ throughout: $\vv_{\text{cm}}=0$, and \emph{t
 $s_{\text{p}}$ relative to the water (both taken as positive distances). Relative to the boat they walked its full length, so
 $s_{\text{p}}+s_{\text{b}}=\SI{3}{m}$.
 \stepn{3} \textbf{Use the fixed CM.} Since the CM does not move, the mass-weighted displacements must
-cancel; the two move in opposite directions, so $m_{\text{person}}\,s_{\text{p}}=m_{\text{boat}}\,s_{\text{b}}$, that is, $60\,s_{\text{p}}=120\,s_{\text{b}}$,
+cancel; the two move in opposite directions, so $m_{\text{p}}\,s_{\text{p}}=m_{\text{b}}\,s_{\text{b}}$ with $m_{\text{p}}$, $m_{\text{b}}$ the masses of person and boat, that is, $60\,s_{\text{p}}=120\,s_{\text{b}}$,
 so $s_{\text{p}}=2s_{\text{b}}$.
 \stepn{4} \textbf{Solve.} Substituting into $s_{\text{p}}+s_{\text{b}}=\SI{3}{m}$ gives $3s_{\text{b}}=\SI{3}{m}$, so
 $s_{\text{b}}=\SI{1}{m}$ and $s_{\text{p}}=\SI{2}{m}$. The
@@ -466,7 +484,7 @@ before adding.}
 {Masses \SI{300}{g}, \SI{500}{g}, \SI{400}{g} sit at $x=0$, \SI{40}{cm}, \SI{70}{cm}. The CM is at:}
 {\SI{30}{cm}}{\SI{40}{cm}}{\SI{45}{cm}}{\SI{50}{cm}\archans{B}{$x_{\text{cm}}=\dfrac{300(0)+500(40)+400(70)}{300+500+400}=\dfrac{0+20000+28000}{1200}=\dfrac{48000}{1200}=\SI{40}{cm}$.
 Note the \SI{300}{g} at the origin still counts in the denominator even though it adds nothing to the
-numerator.}}
+numerator. A check without arithmetic: about the \SI{500}{g} mass at \SI{40}{cm}, the \SI{300}{g} mass \SI{40}{cm} to the left balances the \SI{400}{g} mass \SI{30}{cm} to the right ($300\times40=400\times30$), so (A), (C) and (D) all leave an unbalanced moment.}}
 
 \archq{Centre of mass of point masses in a plane}
 {``Find the CM of three or more masses at given coordinates in a plane.''}
@@ -478,7 +496,8 @@ origin on the line of symmetry, which fixes one coordinate without calculation.}
 mass is at:}
 {$(0.67,1.0)$}{$(1.0,0.67)$}{$(0.67,0.67)$}{$(1.0,1.0)$\archans{A}{
 $x_{\text{cm}}=\dfrac{1(0)+2(2)+3(0)}{6}=\dfrac46=0.67$;
-$y_{\text{cm}}=\dfrac{1(0)+2(0)+3(2)}{6}=\dfrac66=1.0$.}}
+$y_{\text{cm}}=\dfrac{1(0)+2(0)+3(2)}{6}=\dfrac66=1.0$. (B) swaps the masses at $(2,0)$ and $(0,2)$;
+(C) is the plain average of the positions, with no weighting by mass. (D) is the midpoint of $(2,0)$ and $(0,2)$, which ignores both the mass at the origin and the unequal masses.}}
 
 \archq{Motion of the CM under internal forces only}
 {Two bodies interact (mutual attraction, explosion, a spring, one throwing another) with \emph{no}
@@ -493,18 +512,18 @@ external force does that.}
 speeds are $v$ and $2v$, the speed of their centre of mass is:}
 {$2v$}{$1.5v$}{$v$}{$0$\archans{D}{The system started at rest with no external force, so its total momentum
 is zero at every instant, and $\vv_{\text{cm}}=\vc{P}/M=0$ throughout, whatever the individual
-speeds. (The speeds $v,2v$ only give the mass ratio, $m_1=2m_2$.)}}
+speeds. (The speeds $v,2v$ only give the mass ratio, $m_1=2m_2$.) Options (A) and (C) are the speeds of the individual particles and (B) their average; none is the CM speed, because the momenta $m_1v$ and $m_2(2v)$ are equal and opposite.}}
 
 \archq{The CM cannot move: man walking on a boat}
 {``A man walks along a boat or plank floating on still water; how far does the boat move?''}
-{Treat the water as exerting no horizontal force (no drag); then the CM stays fixed. If the man of mass $m$ walks a distance $\ell$
+{Treat the water as exerting no horizontal force (no drag); then the CM stays fixed. If the man of mass $m_{\text{p}}$ walks a distance $\ell$
 relative to the boat of mass $m_{\text{b}}$, the boat slides back by
-$\boxed{d=\dfrac{m\ell}{m_{\text{b}}+m}}$, and the man's ground displacement is $\ell-d$.}
+$\boxed{d=\dfrac{m_{\text{p}}\ell}{m_{\text{b}}+m_{\text{p}}}}$, and the man's ground displacement is $\ell-d$.}
 {Using the man's displacement relative to the \emph{boat} as his displacement relative to the
 \emph{ground}. They differ by exactly the boat's own motion.}
 {A \SI{50}{kg} man walks \SI{5}{m} along a \SI{200}{kg} boat on still water. The boat moves:}
-{\SI{1}{m}}{\SI{1.25}{m}}{\SI{4}{m}}{\SI{5}{m}\archans{A}{$d=\dfrac{m\ell}{m_{\text{b}}+m}=\dfrac{50(5)}{250}
-=\SI{1}{m}$, opposite to the man. (B) sets $m\ell=m_{\text{b}}d$, wrongly taking the full \SI{5}{m} as the man's ground
+{\SI{1}{m}}{\SI{1.25}{m}}{\SI{4}{m}}{\SI{5}{m}\archans{A}{$d=\dfrac{m_{\text{p}}\ell}{m_{\text{b}}+m_{\text{p}}}=\dfrac{50(5)}{250}
+=\SI{1}{m}$, opposite to the man. (B) sets $m_{\text{p}}\ell=m_{\text{b}}d$, wrongly taking the full \SI{5}{m} as the man's ground
 displacement; (C) is the man's ground displacement, $\ell-d$; (D) is the distance walked relative to the boat.}}
 
 \archq{CM of a body with a portion removed}
@@ -518,4 +537,4 @@ half the radius removes a quarter of the mass, not half.}
 centre. The new CM shifts from the centre by:}
 {$R/6$ towards the hole}{$R/4$ away from the hole}{$R/6$ away from the hole}{$R/3$ away from the hole\archans{C}{Taking the hole's
 mass as $M/4$ with its centre at $x=+R/2$: $x=\dfrac{M(0)-\frac M4\cdot\frac R2}{M-\frac M4}
-=\dfrac{-MR/8}{3M/4}=-\dfrac R6$, that is, $R/6$ \emph{away} from the hole.}}
+=\dfrac{-MR/8}{3M/4}=-\dfrac R6$, that is, $R/6$ \emph{away} from the hole. Option (A) has the right size but the wrong side; (B) and (D) do not balance moments about the centre, where $\tfrac34M\,d=\tfrac14M\cdot\tfrac R2$ allows only $d=R/6$.}}

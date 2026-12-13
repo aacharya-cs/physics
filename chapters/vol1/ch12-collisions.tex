@@ -17,7 +17,7 @@ by a coefficient of restitution. It closes with glancing collisions in two dimen
 
 The claim that momentum is conserved in every collision between free bodies, whatever the materials and
 however violent the impact, needs only two ingredients: the third law, and the brevity of the collision.
-(\chref{ch:newton} met the same argument; here we see exactly where each ingredient enters.)
+(\chref{ch:newton} met the same argument; here it shows exactly where each ingredient enters.)
 
 \begin{derivbox}{Momentum conservation in a collision}
 Two bodies collide. Body~1 has momentum $\vp_1=m_1\vv_1$ and body~2 has $\vp_2=m_2\vv_2$ (momentum, a
@@ -102,8 +102,18 @@ Use signed velocities, not speeds. A ball at \SI{4}{m/s} hitting a block at rest
 $(2-1)/4=0.25$.
 \end{trapbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{collision_phases}
+\figcaption{fig:collphases}{The two phases of an impact, for equal masses with $e=0.6$ (velocities to
+scale). While the bodies close in, the contact force builds up the compression impulse $J_C$ (blue
+area) until both move at the common velocity $c$; as the deformation springs back it delivers the
+smaller restitution impulse $J_R$ (orange area). The ratio of the two areas is the coefficient of
+restitution.}
+\end{figure}
+
 \begin{remarkbox}{What happens during the impact}
-Why does $e$ lie between 0 and 1? A collision has two phases.
+Why does $e$ lie between 0 and 1? A collision has two phases (Figure~\ref{fig:collphases}).
  In the \emph{compression} phase the
 bodies squash until, for an instant, they move with a common velocity $c$; in the \emph{restitution}
 phase the deformation partly springs back and pushes them apart. Let the contact force deliver an
@@ -119,13 +129,13 @@ $e=J_R/J_C$. A perfectly elastic pair springs back fully ($J_R=J_C$); putty does
 \section{Elastic Collisions in One Dimension}
 
 Begin with the case in which kinetic energy itself supplies the second equation. In a \textbf{head-on}
-(one-dimensional) collision all velocities lie along the line of impact, so we can drop the vector arrows
-and work with the signed scalars $u_1,u_2,v_1,v_2$ defined above. (Momentum is still a vector law; in 1-D
+(one-dimensional) collision all velocities lie along the line of impact, so the vector arrows can be dropped
+in favour of the signed scalars $u_1,u_2,v_1,v_2$ defined above. (Momentum is still a vector law; in 1-D
 it just becomes a statement about these signed numbers.)
 
 \begin{derivbox}{One-dimensional elastic collision}
 Masses $m_1,m_2$ with initial velocities $u_1,u_2$ collide head-on and elastically, leaving with
-velocities $v_1,v_2$. ``Elastic'' gives us two conservation laws to work with:
+velocities $v_1,v_2$. ``Elastic'' supplies two conservation laws to work with:
 \[
 \underbrace{m_1u_1+m_2u_2=m_1v_1+m_2v_2}_{\text{momentum}},\qquad
 \underbrace{\tfrac12m_1u_1^2+\tfrac12m_2u_2^2=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2}_{\text{kinetic energy}}.
@@ -251,7 +261,7 @@ A \SI{4000}{kg} wagon moving at \SI{3}{m/s} couples onto a stationary \SI{2000}{
 common speed and the fraction of kinetic energy lost.
 \stepn{1} \textbf{Momentum.} $v=\dfrac{4000\times3+0}{4000+2000}=\dfrac{12000}{6000}=\SI{2}{m/s}$.
 \stepn{2} \textbf{Fraction lost.} $\dfrac{K_{\text{lost}}}{K_i}=\dfrac{m_2}{m_1+m_2}=\dfrac{2000}{6000}
-=\tfrac13\approx\SI{33}{\percent}$.
+=\tfrac13\approx\num{33}\%$.
 \stepn{3} \textbf{Check directly.} $K_i=\tfrac12(4000)(3^2)=\SI{18000}{J}$;
 $K_f=\tfrac12(6000)(2^2)=\SI{12000}{J}$; lost $=\SI{6000}{J}$, which is indeed $\tfrac13$ of $K_i$.
 \ans{\SI{2}{m/s}; $\tfrac13$ lost}
@@ -284,8 +294,17 @@ centre-of-mass term $\tfrac12(m_1+m_2)V^2$ does not change, while the relative v
 \boxed{\;K_{\text{lost}}=\tfrac12\,\frac{m_1m_2}{m_1+m_2}\,(1-e^2)\,(u_1-u_2)^2\;}
 \]
 This is zero for $e=1$ and greatest for $e=0$: a fraction $1-e^2$ of the kinetic energy of
-\emph{relative} motion is lost.
+\emph{relative} motion is lost (Figure~\ref{fig:kesplit}).
 \end{derivbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{collision_kesplit}
+\figcaption{fig:kesplit}{Where the kinetic energy goes, for the \SI{2}{kg} ball at \SI{6}{m/s} striking
+the \SI{1}{kg} ball at rest. The centre-of-mass part (\SI{24}{J}) is fixed by momentum and survives
+every collision; only the relative part (\SI{12}{J}) is at stake, and a fraction $e^2$ of it is kept.
+Even sticking ($e=0$) leaves two-thirds of the energy in place.}
+\end{figure}
 
 \textbf{Collision with a fixed surface.} An important special case is a ball hitting the floor. When
 body~2 is a floor or wall attached to the Earth, it does not move measurably, and the restitution law
@@ -293,8 +312,18 @@ alone gives the rebound: with $u_2=v_2=0$, $v_1=-e\,u_1$. (The ball's momentum i
 the floor supplies the impulse that reverses it. The momentum of ball plus Earth is conserved, but with
 $K=p^2/2M$ and the Earth's mass $M$ enormous, the Earth's share of kinetic energy is negligible.) A ball
 dropped from height $h$ reaches the floor at $\sqrt{2gh}$ (from $mgh=\tfrac12mv^2$) and leaves at
-$e\sqrt{2gh}$, so it rises to $e^2h$; after $n$ bounces the height is $e^{2n}h$. Measuring the first
+$e\sqrt{2gh}$, so it rises to $e^2h$; after $n$ bounces the height is $e^{2n}h$
+(Figure~\ref{fig:bounce}). Measuring the first
 rebound height is therefore the simplest way to find $e$: $e=\sqrt{h_1/h}$.
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{collision_bounce}
+\figcaption{fig:bounce}{Height against time for a ball dropped from $h_0=\SI{1.25}{m}$ on to a floor with
+$e=0.8$. Each rebound leaves at $e$ times the landing speed, so each peak is $e^2$ times the one before
+and each flight lasts $e$ times as long. The flight times form a geometric series, so infinitely many
+bounces end in a finite time, here \SI{4.5}{s}.}
+\end{figure}
 
 \section{Collisions in Two Dimensions}
 
@@ -359,6 +388,8 @@ only in an elastic one, and the coefficient of restitution measures where a coll
       kinetic energy consistent with momentum conservation.
 \item A ball dropped from height $h$ onto a fixed floor with restitution $e$ rebounds to $e^2h$; the ball's
       momentum is not conserved, because the floor supplies an external impulse.
+\item In two dimensions momentum is conserved component by component; for smooth spheres $e$ applies along
+      the line of centres only. Equal masses colliding elastically, one at rest, leave at $90^\circ$.
 \end{itemize}
 
 \section{Problem Types}\label{sec:types12}
@@ -375,7 +406,7 @@ $\tfrac12\dfrac{m_1m_2}{m_1+m_2}(u_1-u_2)^2$.}
 {\SI{2}{m/s}}
 {\SI{8}{m/s}}
 {\SI{40}{m/s}\archans{A}{$v=\dfrac{0.02\times400}{0.02+1.98}=\dfrac{8}{2}=\SI{4}{m/s}$. Option (C) is
-the momentum, \SI{8}{kg.m/s}, not yet divided by the total mass.}}
+the momentum, \SI{8}{kg.m/s}, not yet divided by the total mass. Options (B) and (D) break momentum conservation: \SI{2}{kg} at \SI{2}{m/s} or \SI{40}{m/s} carries \SI{4}{} or \SI{80}{kg.m/s}, not \SI{8}{kg.m/s}.}}
 
 \archq{Elastic, equal masses: the velocity swap}
 {``An elastic head-on collision between equal masses, find the final velocities.''}
@@ -389,19 +420,20 @@ otherwise.}
 {first rebounds at \SI{6}{m/s}}
 {both move at \SI{6}{m/s}\archans{B}{Equal-mass elastic collision swaps velocities: the first stops
 ($v_1=0$) and the second leaves with \SI{6}{m/s}. Option (A) conserves momentum but is the sticking
-(perfectly inelastic) result, which loses half the kinetic energy.}}
+(perfectly inelastic) result, which loses half the kinetic energy. Option (C) is the rebound from a wall, an infinitely heavy target, and breaks momentum conservation here; (D) doubles both momentum and kinetic energy.}}
 
 \archq{Coefficient of restitution: the bouncing ball}
 {``A ball dropped from $h_0$ rebounds to $h_1$, find $e$,'' or ``find the height after $n$ bounces,''
 or ``find the total distance or time.''}
 {Speeds relate to heights by $v=\sqrt{2gh}$, so
-$\boxed{e=\sqrt{h_1/h_0}}$ and after $n$ bounces $h_n=h_0e^{2n}$. Total distance
-$=h_0\dfrac{1+e^2}{1-e^2}$; total time $=\sqrt{\dfrac{2h_0}{g}}\cdot\dfrac{1+e}{1-e}$.}
+$\boxed{e=\sqrt{h_1/h_0}}$ and after $n$ bounces $h_n=h_0e^{2n}$. Each rise and fall covers $e^2$ times the
+distance of the one before and lasts $e$ times as long, so geometric series give the total distance
+$=h_0\dfrac{1+e^2}{1-e^2}$ and the total time $=\sqrt{\dfrac{2h_0}{g}}\cdot\dfrac{1+e}{1-e}$.}
 {Writing $e=h_1/h_0$. The coefficient of restitution is a ratio of \emph{speeds}, and heights go as the
 \emph{square} of speed, hence the square root.}
 {A ball dropped from \SI{10}{m} rebounds to \SI{2.5}{m}. Its coefficient of restitution is:}
 {$1$}{$0.75$}{$0.5$}{$0.25$\archans{C}{$e=\sqrt{h_1/h_0}=\sqrt{2.5/10}=\sqrt{0.25}=0.5$. Option
-(D) is the trap of taking the ratio of heights directly.}}
+(D) is the trap of taking the ratio of heights directly. Option (A) is a perfectly elastic ball, which would return to \SI{10}{m}; (B), $1-0.25$, is the fraction of height lost.}}
 
 \archq{Fraction of energy lost in a perfectly inelastic collision}
 {``Two bodies stick together, what fraction of the kinetic energy is lost?''}
@@ -414,7 +446,7 @@ the mass ratio, with the \emph{target's} mass in the numerator.}
 kinetic energy lost is:}
 {$\tfrac13$}{$\tfrac12$}{$\tfrac23$}{$\tfrac34$\archans{C}{Fraction lost
 $=\dfrac{m_2}{m_1+m_2}=\dfrac46=\dfrac23$. (Check: $K_i=\SI{9}{J}$, $v=\SI{1}{m/s}$,
-$K_f=\SI{3}{J}$.) Option (A) puts the striker's mass on top; (B) is the ``always half'' guess.}}
+$K_f=\SI{3}{J}$.) Option (A) puts the striker's mass on top; (B) is the ``always half'' guess. Option (D) would leave only \SI{2.25}{J}, but the pair moves off at \SI{1}{m/s} with \SI{3}{J}.}}
 
 \archq{Partially elastic collision using $e$}
 {``Two bodies collide with coefficient of restitution $e$, find the final velocities.''}
@@ -429,7 +461,7 @@ are:}
 {$0$ and $u$}{$3u/4$ and $u/4$}{$u/2$ and $u/2$}{$u/4$ and $3u/4$\archans{D}{
 $v_1=\dfrac{(1-0.5)u}{2}=\dfrac u4$ and $v_2=\dfrac{(1+0.5)u}{2}=\dfrac{3u}{4}$. Momentum checks:
 $\tfrac u4+\tfrac{3u}4=u$.\ \checkmark\ Option (B) swaps them, which would have the striker pass
-through the ball ahead of it.}}
+through the ball ahead of it. Option (A) is the elastic result ($e=1$) and (C) the perfectly inelastic one ($e=0$).}}
 
 
 \section{Practice Problems}\label{sec:practice12}
@@ -596,8 +628,8 @@ $v=\dfrac{mu}{3m}=\dfrac u3$. Surviving fraction $=\dfrac{\tfrac12(3m)(u/3)^2}{\
 \item The total momentum is zero ($mu-mu$), so they leave with equal and opposite velocities, of size
 $v$. Separation
 $=e\times$approach: $2v=0.5(2u)\Rightarrow v=u/2$ each, reversed. Energy lost
-$=1-e^2=\SI{75}{\percent}$ (all the kinetic energy here is relative motion, since the centre of mass is
-at rest). \ans{$u/2$ each, reversed; \SI{75}{\percent}}
+$=1-e^2=\num{75}\%$ (all the kinetic energy here is relative motion, since the centre of mass is
+at rest). \ans{$u/2$ each, reversed; \num{75}\%}
 
 \item Stage 1 (energy): the bob falls through $\ell$, so $v=\sqrt{2g\ell}=\sqrt{20}=2\sqrt5\,\si{m/s}$ at
 the bottom. Stage 2 (equal-mass
@@ -615,8 +647,8 @@ law). Average force $\bar F=J/\Delta t=9/0.01=\SI{900}{N}$.
 \ans{\SI{9}{N.s}; \SI{900}{N}}
 
 \item At top speed $P=Fv=(cv^2)v=cv^3$, so $v\propto P^{1/3}$. Doubling $P$ multiplies $v$ by
-$2^{1/3}\approx1.26$: about a \SI{26}{\percent} rise. \emph{Eight times the power for double the
-speed, read backwards.} \ans{$\approx\SI{26}{\percent}$}
+$2^{1/3}\approx1.26$: about a \num{26}\% rise. \emph{Eight times the power for double the
+speed, read backwards.} \ans{$\approx\num{26}\%$}
 \end{enumerate}
 
 \section{Challenge Problems}\label{sec:challenge12}
@@ -682,7 +714,7 @@ circle as a projectile.
 \textbf{(c) Energy dissipated.} Before the collision there is $\tfrac12(0.020)(350)^2=\SI{1225}{J}$; just
 after it, the bullet keeps $\tfrac12(0.020)(105)^2=\SI{110.25}{J}$ and the block has
 $\tfrac12(1.0)(4.9)^2\approx\SI{12.0}{J}$. The difference, about \SI{1103}{J}, is a fraction
-$1102.7/1225\approx\SI{90}{\percent}$, which goes into heat and deformation. Only about \SI{1}{\percent}
+$1102.7/1225\approx\num{90}\%$, which goes into heat and deformation. Only about \num{1}\%
 of the bullet's energy reaches the block as kinetic energy, so the energy method could not have been
 used through the collision.}
 \end{challengebox}
@@ -695,7 +727,7 @@ are negligible compared with $h$. How high does the small ball rise, and what do
 region at speed $v=\sqrt{2gh}$. Because of the gap, the large
 ball bounces off the floor first and is moving \emph{up} at $v$ (elastic, fixed floor: rebound with
 $e=1$) while the small ball is still moving \emph{down} at $v$. Now apply the two-body elastic formulas,
-with the small ball as body~1, upward positive,
+with the small ball as body~1, upwards positive,
 $u_{\text{small}}=-v$ and $u_{\text{large}}=+v$:
 \[
 v_{\text{small}}=\frac{m-M}{m+M}(-v)+\frac{2M}{m+M}(+v)=\frac{3M-m}{M+m}\,v=2v,
@@ -718,7 +750,7 @@ ball dropped on a basketball shoots so high.}
 \item \textbf{Work and energy (\chref{ch:energy}).} Work is $\vF\cdot\vc{d}$: only the component along the motion
 counts, so a perpendicular force does none. The work--energy theorem $W_{\text{net}}=\Delta K$ holds for
 \emph{any} force and trades the whole history of a motion for its endpoints; power $P=\vF\cdot\vv$ is the
-rate of that work. For conservative forces we define a potential energy with $F=-dU/dx$, so a minimum of $U$
+rate of that work. For conservative forces a potential energy is defined with $F=-dU/dx$, so a minimum of $U$
 is a stable equilibrium and a maximum an unstable one. When only conservative forces do work, $K+U$ is
 conserved; in general $\Delta(K+U)=W_{\text{nc}}$, and friction from a fixed surface drains mechanical energy
 to heat.
@@ -728,6 +760,6 @@ an elastic one}. The coefficient of restitution $e$ supplies the second equation
 collision; a fraction $1-e^2$ of the kinetic energy of relative motion is lost, the most when the bodies
 stick.
 \end{itemize}
-\textbf{The thread into Part D:} energy and momentum were built for particles. Now we give bodies size and
+\textbf{The thread into Part D:} energy and momentum were built for particles. Now bodies gain size and
 spin: momentum gains a rotational twin, angular momentum, conserved when there is no external torque, and
 kinetic energy gains a rotational part.

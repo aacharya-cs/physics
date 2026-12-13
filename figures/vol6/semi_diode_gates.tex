@@ -1,0 +1,26 @@
+% semi_diode_gates: OR and AND gates from diodes (Vol VI Ch 8, fig:semi-diode-gates)
+% Ideal diodes; inputs A and B are each 0 V (logic 0) or +5 V (logic 1).
+% (a) OR: anodes at the inputs, cathodes joined at Y, resistor R from Y to ground.  A diode
+%     conducts whenever its input is above Y, so Y follows the HIGHER input (Example
+%     ex:semi-two-diodes): Y = 1 if A or B is 1.
+% (b) AND: diodes reversed (cathodes at the inputs), resistor R from Y up to the +5 V supply.
+%     A diode conducts whenever its input is below Y, so Y is pulled down to the LOWER input:
+%     Y = 1 only if A and B are both 1.
+\begin{tikzpicture}
+  % (a) OR
+  \draw[circuit] (0,1.6) node[ocirc] {} node[anchor=east] {$A$} to[D] (2.2,1.6) -- (2.2,0.8);
+  \draw[circuit] (0,0) node[ocirc] {} node[anchor=east] {$B$} to[D] (2.2,0) -- (2.2,0.8);
+  \draw[circuit] (2.2,0.8) -- (3.2,0.8) node[ocirc] {} node[anchor=west] {$Y$};
+  \draw[circuit] (2.8,0.8) to[R,l=$R$] (2.8,-1.2) node[tlground] {};
+  \node[dot] at (2.2,0.8) {}; \node[dot] at (2.8,0.8) {};
+  \node[align=center] at (1.5,-2.0) {(a) OR: $Y$ follows\\the higher input};
+  % (b) AND
+  \begin{scope}[xshift=6.6cm]
+  \draw[circuit] (0,1.6) node[ocirc] {} node[anchor=east] {$A$} to[D,invert] (2.2,1.6) -- (2.2,0.8);
+  \draw[circuit] (0,0) node[ocirc] {} node[anchor=east] {$B$} to[D,invert] (2.2,0) -- (2.2,0.8);
+  \draw[circuit] (2.2,0.8) -- (3.2,0.8) node[ocirc] {} node[anchor=west] {$Y$};
+  \draw[circuit] (2.8,0.8) to[R,l_=$R$] (2.8,2.8) node[ocirc] {} node[anchor=south] {$+\SI{5}{V}$};
+  \node[dot] at (2.2,0.8) {}; \node[dot] at (2.8,0.8) {};
+  \node[align=center] at (1.5,-2.0) {(b) AND: $Y$ is pulled\\down to the lower input};
+  \end{scope}
+\end{tikzpicture}

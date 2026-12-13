@@ -1,0 +1,46 @@
+% solids_mountain: the height limit set by the strength of rock (Vol II Ch 1, fig:solids-mountain)
+% A column of rock of height h presses on its base with stress rho g h.  Rock flows when this
+% reaches sigma_y ~ 3e8 Pa; with rho ~ 3e3 kg/m^3 the limit is h_max = sigma_y/(rho g):
+%   Earth (g = 9.8):  3e8/(3e3*9.8)  = 10.2 km     Everest 8.8 km
+%   Mars (g = 3.7):   3e8/(3e3*3.72) = 26.9 km     Olympus Mons about 22 km above its plains
+% Vertical scale 0.15 cm per km, the same in both panels; horizontal not to scale (Olympus Mons is
+% about 600 km wide, a broad shield volcano).
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\s{0.15}
+  % --------------------------------------------------- the column, left
+  \begin{scope}[xshift=-1.2cm]
+    \draw[body,fill=cRock] (-0.35,0) rectangle (0.35,2.4);
+    \draw[dim] (-0.65,0) -- node[anchor=east,cSteel] {$h$} (-0.65,2.4);
+    \draw[force] (0,1.5) -- (0,0.45);
+    \node[cCrim,anchor=west] at (0.38,0.95) {$\rho Ahg$};
+    \draw[outline] (-0.7,0) -- (0.7,0);
+    \node[anchor=north,align=center] at (0,-0.15) {stress at\\ the base\\ $\rho gh$};
+  \end{scope}
+  % --------------------------------------------------- height scale
+  \begin{scope}[xshift=0.6cm]
+    \draw[thin line,cInk] (0,0) -- (0,4.3);
+    \foreach \k in {0,10,20}{\draw[thin line,cInk] (0,\k*\s) -- (-0.08,\k*\s) node[anchor=east,font=\footnotesize] {\k\,km};}
+  \end{scope}
+  % --------------------------------------------------- Earth
+  \begin{scope}[xshift=1.3cm]
+    \fill[cEarth] (0,0) rectangle (3.4,-0.18);
+    \draw[outline] (0,0) -- (3.4,0);
+    \filldraw[fill=cRock,draw=cInk,thin line] (0.2,0) -- (1.0,0.55) -- (1.35,0.75) -- (1.7,8.8*\s)
+       -- (2.1,0.95) -- (2.5,0.5) -- (3.2,0) -- cycle;
+    \node[anchor=west,font=\footnotesize] at (2.2,1.22) {Everest, 8.8\,km};
+    \draw[cCrim,thin line,dash pattern=on 3pt off 2pt] (0,10.2*\s) -- (3.4,10.2*\s);
+    \node[cCrim,anchor=south,font=\footnotesize] at (1.7,10.2*\s+0.28) {limit $\sigma_y/\rho g\approx10$\,km};
+    \node[anchor=north] at (1.7,-0.25) {Earth};
+  \end{scope}
+  % --------------------------------------------------- Mars
+  \begin{scope}[xshift=5.2cm]
+    \fill[cSun!60] (0,0) rectangle (4.6,-0.18);
+    \draw[outline] (0,0) -- (4.6,0);
+    \filldraw[fill=cRock,draw=cInk,thin line] (0.15,0) .. controls (1.2,0.6) and (1.6,22*\s-0.15)
+       .. (2.0,22*\s) -- (2.6,22*\s) .. controls (3.0,22*\s-0.15) and (3.4,0.6) .. (4.45,0) -- cycle;
+    \node[anchor=south,font=\footnotesize] at (2.3,22*\s) {Olympus Mons, 22\,km};
+    \draw[cCrim,thin line,dash pattern=on 3pt off 2pt] (0,26.9*\s) -- (4.6,26.9*\s);
+    \node[cCrim,anchor=south,font=\footnotesize] at (2.3,26.9*\s) {limit $\approx27$\,km ($g$ is $0.38$ as large)};
+    \node[anchor=north] at (2.3,-0.25) {Mars};
+  \end{scope}
+\end{tikzpicture}

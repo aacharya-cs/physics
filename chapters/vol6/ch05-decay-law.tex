@@ -49,7 +49,7 @@ approximation, discussed below) not on temperature, pressure or chemical state.
 
 The constancy of $\lambda$ is stated here without proof, because the reason lies in quantum
 mechanics, beyond this book: it is an experimental fact, checked for many isotopes over many orders of
-magnitude of time. \chref{ch:toolkit} (Section~\ref{sec:averages}) showed what such a rule implies for a
+magnitude of time. The Foundations (Section~\ref{sec:averages}) showed what such a rule implies for a
 single system: the probability of surviving to time $t$ is $e^{-\lambda t}$, and the average waiting
 time is $1/\lambda$. For one nucleus that is all that can be said. A sample, however, contains an
 enormous number of nuclei (about \num{2.7e21} in a gram of radium), and Figure~\ref{fig:decaylaw-randomgrid}
@@ -119,7 +119,7 @@ First, a large number of nuclei, as the caution above explains. Second, a closed
 produced and nothing removed except by decay. When nuclei are fed in, by a parent's decay or by a
 reactor, the equation gains a source term; Sections~\ref{sec:decaylaw-chains}
 and~\ref{sec:decaylaw-activation} treat exactly that. Third, a $\lambda$ that is truly constant. Heat,
-pressure and chemistry change nuclear decay rates by at most a fraction of a percent, because nuclear
+pressure and chemistry change nuclear decay rates by at most a fraction of a per cent, because nuclear
 energies (MeV) exceed thermal and chemical energies (a few eV at most) by a factor of about a million;
 the one measurable effect is in electron capture, whose rate depends on how many electrons sit at the
 nucleus. Strip an atom of \emph{all} its electrons and the change can be dramatic: a bare
@@ -138,7 +138,7 @@ remember. A clock is more vivid when it is stated as a time, and two times are i
 
 \begin{defbox}{Half-life}
 The \textbf{half-life} $\Thalf$ of an isotope is the time in which half of any sample of it decays.
-Setting $N=N_0/2$ in Eq.~\eqref{eq:decaylaw-exp} gives $e^{-\lambda\Thalf}=\tfrac12$, so
+Setting $N=N_0/2$ in Equation~\eqref{eq:decaylaw-exp} gives $e^{-\lambda\Thalf}=\tfrac12$, so
 \begin{equation}\label{eq:decaylaw-half}
 \Thalf=\frac{\ln2}{\lambda}=\frac{0.693}{\lambda}.
 \end{equation}
@@ -316,6 +316,7 @@ replacing, and $\alpha$ particles cannot pass through the plastic case.
 The activity is defined as decays per second, but no detector registers every decay, and some of what
 it registers is not from the sample at all. Four corrections separate the true activity from the raw
 count rate, and they matter as soon as a problem gives a detector reading rather than an activity.
+Figure~\ref{fig:decaylaw-detector} shows where the first three come from.
 
 \begin{enumerate}[label=\textbf{(\arabic*)}]
 \item \textbf{Geometry.} A small source emits equally in all directions. A detector whose window
@@ -332,6 +333,17 @@ count of $n$ events has an uncertainty of about $\sqrt n$ (stated here without p
 the statistics of independent random events, and \chref{ch:nucapps} demonstrates it by simulation).
 Counting $100$ events gives a precision of $10\%$; $10\,000$ events give $1\%$.
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{decaylaw_detector}
+\figcaption{fig:decaylaw-detector}{Why a counter records fewer decays than happen. The source radiates
+equally in all directions, and only the shaded cone, the fraction $\Omega/4\pi$, reaches the detector
+window; of the radiation that enters, some passes straight through without interacting, so only the
+fraction $\varepsilon$ is counted. Notice that the background arrives whether or not the source is there,
+which is why it is measured separately and subtracted. (The cone is drawn far wider than in a real
+measurement.)}
+\end{figure}
 
 \begin{keybox}{From count rate to activity}
 \[
@@ -550,12 +562,12 @@ N_Y(t)=\frac{\lambda_X N_0}{\lambda_Y-\lambda_X}\big(e^{-\lambda_Xt}-e^{-\lambda
 \Act_Y(t)=\lambda_YN_Y=\Act_X(0)\,\frac{\lambda_Y}{\lambda_Y-\lambda_X}\big(e^{-\lambda_Xt}-e^{-\lambda_Yt}\big).
 \end{equation}
 $N_Y$ starts at zero, rises and eventually falls. At its maximum $dN_Y/dt=0$; differentiating
-Eq.~\eqref{eq:decaylaw-bateman} gives $-\lambda_Xe^{-\lambda_Xt}+\lambda_Ye^{-\lambda_Yt}=0$, so
+Equation~\eqref{eq:decaylaw-bateman} gives $-\lambda_Xe^{-\lambda_Xt}+\lambda_Ye^{-\lambda_Yt}=0$, so
 $e^{(\lambda_Y-\lambda_X)t}=\lambda_Y/\lambda_X$ and the maximum occurs at
 \begin{equation}\label{eq:decaylaw-tmax}
 t_{\max}=\frac{\ln(\lambda_Y/\lambda_X)}{\lambda_Y-\lambda_X}.
 \end{equation}
-At that instant the second of Eqs.~\eqref{eq:decaylaw-chain} reads $0=\lambda_XN_X-\lambda_YN_Y$: the
+At that instant the second of Equations~\eqref{eq:decaylaw-chain} reads $0=\lambda_XN_X-\lambda_YN_Y$: the
 parent and daughter activities are momentarily equal.
 \end{derivbox}
 
@@ -563,7 +575,7 @@ The formula looks as if it fails when $\lambda_Y=\lambda_X$, where both numerato
 vanish, so it is worth checking that limit. Write $\lambda_Y=\lambda_X+\delta$ with $\delta$ small:
 $e^{-\lambda_Xt}-e^{-\lambda_Yt}=e^{-\lambda_Xt}\big(1-e^{-\delta t}\big)\approx e^{-\lambda_Xt}\,\delta t$, so
 $N_Y\to\lambda N_0\,t\,e^{-\lambda t}$, a perfectly finite curve with its maximum at $t_{\max}=1/\lambda$
-(which is also the limit of Eq.~\eqref{eq:decaylaw-tmax}). The opposite limit, a very short-lived
+(which is also the limit of Equation~\eqref{eq:decaylaw-tmax}). The opposite limit, a very short-lived
 daughter ($\lambda_Y\gg\lambda_X$), gives $N_Y\approx(\lambda_X/\lambda_Y)N_X$ once $e^{-\lambda_Yt}$ has
 died away: the daughter decays as fast as it is made. Which of these behaviours appears depends on which
 nucleus lives longer, and three regimes follow (Figure~\ref{fig:decaylaw-successive}).
@@ -579,8 +591,8 @@ activity settles \emph{above} the parent's, at $\tfrac43$ of it.}
 \end{figure}
 
 \subsection{Secular equilibrium (\texorpdfstring{$T_X\gg T_Y$}{TX much longer than TY})}
-After a few daughter half-lives the daughter decays as
-fast as it is produced. Over any practical time $N_X$ is constant, so $dN_Y/dt=0$ and
+Over any practical time the parent hardly decays, so the daughter is fed at a constant rate. After a few
+daughter half-lives it decays as fast as it is produced, so $dN_Y/dt=0$ and
 \begin{equation}\label{eq:decaylaw-secular}
 \lambda_XN_X=\lambda_YN_Y\qquad\Longleftrightarrow\qquad\frac{N_Y}{N_X}=\frac{T_Y}{T_X}.
 \end{equation}
@@ -602,7 +614,7 @@ is the same all the way down.}
 
 \subsection{Transient equilibrium (\texorpdfstring{$T_X>T_Y$}{TX longer than TY}, but not hugely)}
 Since $\lambda_Y>\lambda_X$, the term
-$e^{-\lambda_Yt}$ in Eq.~\eqref{eq:decaylaw-bateman} dies away first, leaving
+$e^{-\lambda_Yt}$ in Equation~\eqref{eq:decaylaw-bateman} dies away first, leaving
 $N_Y\approx\dfrac{\lambda_X}{\lambda_Y-\lambda_X}N_0e^{-\lambda_Xt}=\dfrac{\lambda_X}{\lambda_Y-\lambda_X}N_X$.
 Multiplying by $\lambda_Y$ and dividing by $\Act_X=\lambda_XN_X$,
 \begin{equation}\label{eq:decaylaw-transient}
@@ -614,7 +626,7 @@ to $1$. In the other direction, as $T_X$ approaches $T_Y$ from above the ratio g
 the time to reach the equilibrium grows too, and at $T_X=T_Y$ there is no equilibrium at all.
 
 \subsection{No equilibrium (\texorpdfstring{$T_X<T_Y$}{TX shorter than TY})}
-Now Eq.~\eqref{eq:decaylaw-transient} would give a negative
+Now Equation~\eqref{eq:decaylaw-transient} would give a negative
 ratio, a sign that there is no steady ratio. The parent dies out first, leaving the daughter to decay
 with its own half-life.
 
@@ -634,8 +646,19 @@ because more nuclei mean more decays. Start with an empty tub: the level rises u
 inflow, and then holds steady. That steady state, $\lambda_YN_Y=\lambda_XN_X$, is secular equilibrium.
 If the tap itself slowly weakens (transient equilibrium), the level follows it down, lagging slightly,
 which is why the outflow then slightly exceeds the inflow. A reactor making an isotope at a constant
-rate (Section~\ref{sec:decaylaw-activation}) is a tap that never weakens.
+rate (Section~\ref{sec:decaylaw-activation}) is a tap that never weakens. Figure~\ref{fig:decaylaw-bathtub}
+draws the picture.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{decaylaw_bathtub}
+\figcaption{fig:decaylaw-bathtub}{The bathtub picture of a parent--daughter chain. The parent's decays fill
+the tub at the rate $\lambda_XN_X$; the daughter's decays drain it at $\lambda_YN_Y$, which grows with the
+level. Right: from an empty tub with a steady tap, the level rises as $1-2^{-t/T_Y}$ of its final value
+and levels off where outflow equals inflow, $N_Y=\lambda_XN_X/\lambda_Y$: secular equilibrium. Notice
+that after five daughter half-lives it is only about $3\%$ short of that level.}
+\end{figure}
 
 \begin{exbox}{Time of the daughter maximum}
 A parent of half-life \SI{2.0}{h} decays to a daughter of half-life \SI{1.0}{h}. Starting with pure
@@ -732,7 +755,8 @@ $[\mathrm R]$ is the reactant concentration and $k$ is the chemical rate constan
 only, $k$ is chemistry's rate constant; elsewhere in the nuclear chapters $k$ is the neutron
 multiplication factor of \chref{ch:reactions}.) It is the same equation with different symbols, and everything in
 Sections~\ref{sec:decaylaw-memory} and~\ref{sec:decaylaw-halflife} carries over;
-Table~\ref{tab:decaylaw-kinetics} sets the two side by side.
+Table~\ref{tab:decaylaw-kinetics} sets the two side by side ($k_B$ is Boltzmann's constant, \chref{ch:kinetic},
+and $E_a$ the activation energy of the reaction).
 
 \begin{tablebox}{Radioactive decay and first-order reactions compared}
 \centering
@@ -750,7 +774,7 @@ Microscopic picture & one nucleus, intrinsic probability & molecule must gain ac
 
 The last two rows explain the difference. A chemical reaction needs a thermal kick over an energy
 barrier $E_a$ of order \SI{1}{eV} per molecule, not far above molecular thermal energies
-($k_BT\approx\SI{0.03}{eV}$ at room temperature, with $k_B$ Boltzmann's constant), so the factor
+($k_BT\approx\SI{0.03}{eV}$ at room temperature), so the factor
 $e^{-E_a/k_BT}$ changes enormously when the temperature is raised. The energies that govern nuclear
 decay are millions of electron-volts, more than a million times $k_BT$ even in the hottest laboratory
 furnace, so heat and chemistry cannot reach the nucleus. That is the physical reason $\lambda$ is a
@@ -905,7 +929,7 @@ them; (C) keeps only the faster channel.}}
 \archq{Successive decay and equilibrium}
 {Parent--daughter chains; ``time of maximum daughter''; abundance or mass ratios in old ores;
 transient-equilibrium ratios.}
-{Time of maximum: Eq.~\eqref{eq:decaylaw-tmax}. Secular equilibrium ($T_X\gg T_Y$):
+{Time of maximum: Equation~\eqref{eq:decaylaw-tmax}. Secular equilibrium ($T_X\gg T_Y$):
 $N_Y/N_X=T_Y/T_X$, then multiply by the ratio of molar masses for a mass ratio. Transient:
 $\Act_Y/\Act_X=T_X/(T_X-T_Y)$.}
 {Inverting the ratio (the short-lived daughter is the \emph{rare} one), or forgetting the molar masses
@@ -1045,7 +1069,7 @@ Answers, with brief working, follow the list.
       $\Act_0=e^{10.0}=\num{2.2e4}$ (in the plot's activity units).
 \item $\lambda_1e^{-\lambda_1t}=\lambda_2e^{-\lambda_2t}$ gives
       $t=\ln(\lambda_1/\lambda_2)/(\lambda_1-\lambda_2)=\ln4/(0.693\times0.75)=\SI{2.67}{h}$. (This is the
-      same expression as $t_{\max}$ in a chain: compare Eq.~\eqref{eq:decaylaw-tmax}.)
+      same expression as $t_{\max}$ in a chain: compare Equation~\eqref{eq:decaylaw-tmax}.)
 \item $1000\times2^{-5}+1000\times2^{-0.5}=31+707=\SI{738}{\becquerel}$, dominated by the \SI{10}{h}
       isotope.
 \item At late times the short-lived component is negligible, so the straight tail gives the long
@@ -1108,13 +1132,13 @@ $\Act_Y=0.88\,\Act_0\,\dfrac{\lambda_Y}{\lambda_Y-\lambda_X}\big(e^{-\lambda_Xt}
 evaluate it at $t=\SI{6}{h}$, at $t_{\max}$ and at \SI{24}{h}. (b) Hospitals elute once a day rather than
 at $t_{\max}$. How much do they lose? (c) Why is eluting every \SI{6}{h} not four times better?
 \label{chal:decaylaw-cow}
-\challengeans{(a) This is Eq.~\eqref{eq:decaylaw-bateman} with a parent activity $\Act_X(0)=\Act_0$ and only
+\challengeans{(a) This is Equation~\eqref{eq:decaylaw-bateman} with a parent activity $\Act_X(0)=\Act_0$ and only
 the fraction $0.88$ of decays feeding the daughter, so the source term is $0.88\lambda_XN_X$ and every
 daughter population is multiplied by $0.88$. With $\lambda_X=0.693/66=\SI{0.01050}{\per\hour}$ and
 $\lambda_Y=0.693/6.0=\SI{0.1155}{\per\hour}$, $\lambda_Y/(\lambda_Y-\lambda_X)=1.100$, so
 $\Act_Y=0.968\,\Act_0(e^{-0.0105t}-e^{-0.1155t})$. At \SI{6}{h}: $0.968(0.939-0.500)=0.425\,\Act_0$. The maximum
 is at $t_{\max}=\ln(\lambda_Y/\lambda_X)/(\lambda_Y-\lambda_X)=\ln11/\SI{0.1050}{\per\hour}=\SI{22.8}{h}$
-(Eq.~\eqref{eq:decaylaw-tmax}), where $\Act_Y=0.6924\,\Act_0$. At \SI{24}{h}: $0.6918\,\Act_0$.
+(Equation~\eqref{eq:decaylaw-tmax}), where $\Act_Y=0.6924\,\Act_0$. At \SI{24}{h}: $0.6918\,\Act_0$.
 (b) Almost nothing: $0.6918/0.6924$ is $0.1\%$ less. Near a maximum a curve is flat, so the timing hardly
 matters, and a fixed morning routine costs nothing. (c) After \SI{6}{h} the technetium has reached $0.425/0.692=61\%$
 of what a full day would give, because regrowth is fastest just after elution. Four elutions a day do yield

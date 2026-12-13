@@ -7,7 +7,7 @@
   \foreach \sh/\sg/\lab in {0/1/{$y=A\sin(kx-\omega t)$}, 8.3/-1/{$y=A\sin(kx+\omega t)$}}{
     \begin{scope}[xshift=\sh cm]
       \draw[thin line,-smallhead] (0,0) -- (7.4,0) node[anchor=west] {$x$};
-      \draw[cGrey,thin line,dash pattern=on 3pt off 2pt,domain=0:7,samples=140,smooth] plot (\x,{0.6*sin(112.5*(\x-\sg*0.4))});
+      \draw[guide,domain=0:7,samples=140,smooth] plot (\x,{0.6*sin(112.5*(\x-\sg*0.4))});
       \draw[cPrim,curve,domain=0:7,samples=140,smooth] plot (\x,{0.6*sin(112.5*\x)});
       \node[dot,cPrim,minimum size=4pt] at (4.0,0.6) {};
       \node[dot,cGrey,minimum size=4pt] at (4.0+\sg*0.4,0.6) {};

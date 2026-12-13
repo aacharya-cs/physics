@@ -2,7 +2,7 @@
 
 One dimension is enough to define velocity and acceleration, but it is not enough to describe almost
 any real motion. A thrown ball moves sideways and up at once; a car turns a corner; a planet sweeps
-round the Sun. To handle these we need quantities that carry a direction as well as a size, and rules
+round the Sun. Handling these needs quantities that carry a direction as well as a size, and rules
 for combining them that respect the direction. Those quantities are vectors, and this chapter is about
 the arithmetic they obey.
 
@@ -22,7 +22,7 @@ A \textbf{scalar} (mass, time, temperature, energy) is fully specified by a numb
 \textbf{vector} (displacement, velocity, force) also needs a \emph{direction}, and, crucially, it
 must add by the triangle rule (Section~\ref{sec:vecadd}): two walks, \SI{3}{m} east then \SI{4}{m} north, end
 \SI{5}{m} from the start, not \SI{7}{m}. In print a vector is written in
-bold with an arrow, $\vc{A}$; its magnitude, a positive scalar with the same units, is written $|\vc{A}|$
+bold with an arrow, $\vc{A}$; its magnitude, a non-negative scalar with the same units, is written $|\vc{A}|$
 or simply $A$.
 
 \subsection{The vocabulary: types of vectors}
@@ -133,8 +133,8 @@ meets first tail), their sum is the null vector.
 The \textbf{equilibrant} of a set of vectors is the single vector that restores equilibrium: equal in
 magnitude to their resultant $\vc{R}$, but \emph{opposite} in direction. Adding it makes the total zero.
 This is the entire basis of force equilibrium: a particle is in equilibrium precisely when the forces on
-it form a closed polygon, so their resultant, and the force needed to balance them, is zero. We
-use exactly this in \chref{ch:newton} (Lami's theorem and the triangle of forces).
+it form a closed polygon, so their resultant, and the force needed to balance them, is zero.
+\chref{ch:newton} uses exactly this (Lami's theorem and the triangle of forces).
 \end{defbox}
 
 \subsection{Components: the master technique}
@@ -147,7 +147,7 @@ Any vector $\vc{A}$ in a plane equals the sum of its projections on two perpendi
 \[
 \vc{A} = A_x\,\ihat + A_y\,\jhat,\qquad A_x=A\cos\theta,\quad A_y=A\sin\theta,
 \]
-where $\theta$ is the angle from the positive $x$-axis to $\vc{A}$.
+where $\theta$ is the angle from the positive $x$-axis to $\vc{A}$ (Figure~\ref{fig:vecresolve}, left).
 The magnitude is $A=\sqrt{A_x^2+A_y^2}$ and direction $\tan\theta=A_y/A_x$; the signs of $A_x$ and $A_y$
 decide the quadrant, since $\tan\theta$ alone cannot tell $(1,1)$ from $(-1,-1)$. In three dimensions a
 third component is added: $\vc{A}=A_x\ihat+A_y\jhat+A_z\khat$ and $A=\sqrt{A_x^2+A_y^2+A_z^2}$. The
@@ -156,6 +156,12 @@ the angles $\vc{A}$ makes with the three axes, then $A_x=A\cos\alpha$, $A_y=A\co
 and these \textbf{direction cosines} obey $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$ (divide
 $A^2=A_x^2+A_y^2+A_z^2$ by $A^2$).
 \end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{vec_resolve}
+\figcaption{fig:vecresolve}{Resolution. Left: $\vc{A}$ is the sum of a part along $x$ and a part along $y$, and the cosine goes with the axis the angle is measured from. Right: the axes may be turned to suit the problem. On a slope of angle $\theta$ the weight $mg$ makes the same angle $\theta$ with the normal to the slope, so its part along the slope is $mg\sin\theta$ and its part into the slope $mg\cos\theta$.}
+\end{figure}
 
 \begin{methodbox}{Adding vectors by components}
 \stepn{1} Resolve every vector along the same pair of perpendicular axes, taking care over signs.
@@ -170,7 +176,7 @@ from the signs of $R_x$ and $R_y$.
 A walker goes \SI{4.0}{km} east, then \SI{6.0}{km} in a direction $60^\circ$ north of east, then
 \SI{3.0}{km} west. Find the resultant displacement.
 
-Take $x$ east and $y$ north. The components are $(4.0,\,0)$, $(6.0\cos60^\circ,\,6.0\sin60^\circ)=(3.0,\,5.2)$
+Take $x$ east and $y$ north (Figure~\ref{fig:threewalks}). The components are $(4.0,\,0)$, $(6.0\cos60^\circ,\,6.0\sin60^\circ)=(3.0,\,5.2)$
 and $(-3.0,\,0)$, in kilometres. Adding, $R_x=4.0+3.0-3.0=\SI{4.0}{km}$ and $R_y=\SI{5.2}{km}$, so
 \[
 R=\sqrt{4.0^2+5.2^2}=\SI{6.6}{km},\qquad \phi=\tan^{-1}\frac{5.2}{4.0}=52^\circ\ \text{north of east}.
@@ -179,26 +185,34 @@ The triangle construction would need the resultant formula twice; components nee
 \ans{\SI{6.6}{km} at $52^\circ$ north of east}
 \end{exbox}
 
+\begin{figure}[htbp]
+\centering
+\tikzfig{vec_threewalks}
+\figcaption{fig:threewalks}{The three walks of the example, head to tail. The resultant closes the polygon from the start to the last head; the east and west legs cancel except for \SI{4.0}{km}, and all the northward travel comes from the slanted leg, $6.0\sin60^\circ=\SI{5.2}{km}$ (dashed).}
+\end{figure}
+
 \inwords{Resolving a vector splits one slanted quantity into a horizontal part and a vertical part that
 can be handled separately. Whenever the acceleration along $x$ does not depend on the motion along $y$
 (as for a projectile without air resistance), one two-dimensional problem becomes two one-dimensional
-problems, and one-dimensional problems we can already solve.}
+problems, and one-dimensional problems are already within reach.}
 
 \begin{trapbox}{$\cos$ goes with the line the angle is measured from}
 $A\cos\theta$ is the component \emph{along} the axis from which $\theta$ is measured, and $A\sin\theta$
 is the component perpendicular to it. Swapping them is the single most common vector error. Always ask:
-``which axis is my angle measured from?''
+``which axis is my angle measured from?'' On an incline of angle $\theta$ the angle between the weight
+and the normal to the slope is $\theta$, so the weight's component along the slope is $mg\sin\theta$, not
+$mg\cos\theta$ (Figure~\ref{fig:vecresolve}, right).
 \end{trapbox}
 
 \section{Multiplying Vectors}\label{sec:vecprod}
 
 Addition combines like with like, but some quantities depend on two directions at once: the work done
 by a force depends on how much of it lies \emph{along} the motion, the turning effect of a force on how
-much lies \emph{across} the line to the pivot. The two products previewed in Section~\ref{sec:vecalg}
-answer these questions: the \textbf{dot product} $\vc{A}\cdot\vc{B}=AB\cos\theta$, a scalar, and the
+much lies \emph{across} the line to the pivot. The two products previewed in \chref{ch:toolkit}
+(Section~\ref{sec:vecalg} and Figure~\ref{fig:tkproducts}) answer these questions: the \textbf{dot product} $\vc{A}\cdot\vc{B}=AB\cos\theta$, a scalar, and the
 \textbf{cross product} $\vc{A}\ex\vc{B}$, a vector of magnitude $AB\sin\theta$, where $\theta$
 ($0\le\theta\le180^\circ$) is the angle between them drawn tail to tail. Now that vectors can be
-written in components, we can find each product's component form and see why it is right.
+written in components, each product's component form can be found and seen to be right.
 
 \begin{keybox}{Properties of the dot product}
 $B\cos\theta$ is the component of $\vc{B}$ along $\vc{A}$, so $\vc{A}\cdot\vc{B}=A\times$(component of
@@ -230,9 +244,15 @@ reverse order $-$). Multiplying out the nine terms as for the dot product gives
 =\begin{vmatrix}\ihat&\jhat&\khat\\ A_x&A_y&A_z\\ B_x&B_y&B_z\end{vmatrix},
 \]
 the determinant being a compact way to remember it (expand along the top row; the $\jhat$ term takes a
-minus sign). The rule is drawn in Figure~\ref{fig:cross}, where
-torque first needs it.
+minus sign). The rule and the cyclic order are drawn in Figure~\ref{fig:righthand}; Figure~\ref{fig:cross}
+shows it again where torque first needs it.
 \end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{vec_righthand}
+\figcaption{fig:righthand}{The right-hand rule. With $\vc{A}$ and $\vc{B}$ in a horizontal plane, fingers curling from $\vc{A}$ to $\vc{B}$ through the smaller angle leave the thumb pointing up along $\vc{A}\ex\vc{B}$; curling the other way, from $\vc{B}$ to $\vc{A}$, points it down. Right: a product of two unit vectors taken round the circle in the arrows' sense is $+$ the third, against the arrows $-$ the third.}
+\end{figure}
 
 \begin{exbox}{Angle, projection and area for one pair}
 Take $\vc{A}=3\ihat+4\jhat$ and $\vc{B}=4\ihat+3\jhat$, so $A=B=5$. The dot product is
@@ -293,7 +313,7 @@ does \emph{not} mean the vectors are equal; for non-zero vectors it means they a
 resultant is:}
 {\SI{2}{N}}{\SI{10}{N}}{\SI{14}{N}}{\SI{48}{N}\archans{B}{Perpendicular, so
 $R=\sqrt{6^2+8^2}=\sqrt{100}=\SI{10}{N}$. Option (C) is the trap of adding magnitudes; (A) is their
-difference.}}
+difference. Option (D) multiplies the magnitudes, which gives no force at all.}}
 
 \archq{Angle between two vectors from the dot product}
 {``Find the angle between $\vc A$ and $\vc B$,'' or ``show they are perpendicular.''}
@@ -304,7 +324,7 @@ product means \textbf{parallel} or antiparallel.}
 means only that the angle is obtuse.}
 {The angle between $\vc A=\ihat+\jhat$ and $\vc B=\ihat-\jhat$ is:}
 {$0^\circ$}{$45^\circ$}{$90^\circ$}{$180^\circ$\archans{C}{$\vc A\cdot\vc B=(1)(1)+(1)(-1)=0$, and
-neither vector is zero, so they are perpendicular.}}
+neither vector is zero, so they are perpendicular. Options (A), (B) and (D) would need $\vc A\cdot\vc B=|\vc A||\vc B|\cos\theta$ to be $2$, $\sqrt2$ and $-2$, not zero.}}
 
 \archq{Maximum, minimum and possible resultants}
 {``Two forces of given magnitudes act at an unknown angle, which resultant is possible/impossible?''}
@@ -313,7 +333,7 @@ antiparallel ($\theta=180^\circ$). Anything outside that band is impossible, wha
 {Assuming any value is achievable by choosing the angle. The band is fixed by the two magnitudes alone.}
 {Two forces of \SI{5}{N} and \SI{3}{N} act at a point. Which resultant is \emph{impossible}?}
 {\SI{2}{N}}{\SI{5}{N}}{\SI{8}{N}}{\SI{9}{N}\archans{D}{The resultant must lie between $|5-3|=2$ and
-$5+3=8$. \SI{9}{N} lies outside, so it cannot occur for any angle.}}
+$5+3=8$. \SI{9}{N} lies outside, so it cannot occur for any angle. Options (A) and (C) are the two extremes, reached with the forces opposed and together; (B), between them, occurs at an intermediate angle.}}
 
 \archq{Cross product, area and the determinant}
 {``Find $\vc A\ex\vc B$,'' or ``find the area of the parallelogram/triangle formed by two vectors.''}
@@ -325,7 +345,7 @@ result is perpendicular to both by dotting it with each.}
 is \emph{anti}-commutative: $\vc A\ex\vc B=-\vc B\ex\vc A$.}
 {The area of the triangle formed by $\vc A=2\ihat$ and $\vc B=3\jhat$ is:}
 {$3$}{$6$}{$12$}{$\sqrt{13}$\archans{A}{$\vc A\ex\vc B=6\khat$, so the parallelogram area is $6$ and the
-triangle is half of that: $3$ square units.}}
+triangle is half of that: $3$ square units. Option (B) is the parallelogram, not the triangle; (C) doubles instead of halving; (D), $\sqrt{13}$, is the length of $\vc A+\vc B$, not an area.}}
 
 \archq{Resolving a vector, and the equilibrium of three forces}
 {``Find the components of a vector,'' or ``three forces keep a body in equilibrium, find one of
@@ -338,4 +358,4 @@ $x$-axis; on an incline the along-slope component is $mg\sin\theta$.}
 {Three forces in equilibrium: $\vc F_1=3\ihat+4\jhat$ and $\vc F_2=-\ihat+2\jhat$ (in newtons). The
 third force $\vc F_3$ is:}
 {$2\ihat+6\jhat$}{$-2\ihat-6\jhat$}{$4\ihat+2\jhat$}{$-4\ihat-2\jhat$\archans{B}{Equilibrium means
-$\vc F_1+\vc F_2+\vc F_3=\vc0$, so $\vc F_3=-(\vc F_1+\vc F_2)=-(2\ihat+6\jhat)=-2\ihat-6\jhat$.}}
+$\vc F_1+\vc F_2+\vc F_3=\vc0$, so $\vc F_3=-(\vc F_1+\vc F_2)=-(2\ihat+6\jhat)=-2\ihat-6\jhat$. Option (A) is $\vc F_1+\vc F_2$ itself, the sign forgotten; (C) and (D) are $\pm(\vc F_1-\vc F_2)$, a subtraction where the sum belongs.}}

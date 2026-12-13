@@ -1,0 +1,40 @@
+% newton_horsecart: the horse-and-cart puzzle resolved body by body (Ch 7, fig:horsecart)
+% Horizontal forces only (weights and normal forces balance and are omitted).
+% Third-law pair: the horse pulls the cart forwards with T, the cart pulls the horse
+% back with T' = T (both 1.6 cm, crimson).  Ground friction forward on the hooves,
+% 2.3 cm (accent), exceeds T, so the horse accelerates; the horse's pull T exceeds the
+% resistance at the cart's wheels, 0.9 cm (accent), so the cart accelerates too.
+% Each diagram is drawn separately: the pair T, T' never appears on one body.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ------------------------------------------------ cart (left)
+  \begin{scope}
+    \fill[cSlope] (-1.6,-0.2) rectangle (3.4,0);
+    \draw[outline] (-1.6,0) -- (3.4,0);
+    \draw[body] (0,0.38) rectangle (1.8,1.25);
+    \node at (0.9,0.82) {cart};
+    \foreach \x in {0.4,1.4}{
+      \draw[outline,fill=cMoon] (\x,0.19) circle[radius=0.19];}
+    \draw[force] (1.8,0.82) -- ++(1.6,0) node[anchor=south,pos=0.5] {$T$};
+    \node[cCrim,anchor=north west,font=\footnotesize] at (1.85,0.72) {horse on cart};
+    \draw[applied] (0,0.6) -- ++(-0.9,0) node[anchor=east,inner sep=2pt] {$R$};
+    \node[cAcc,anchor=south,font=\footnotesize,align=center] at (-0.6,0.7) {resistance\\[-2pt] at wheels};
+    \draw[accel] (0.5,1.55) -- ++(0.8,0) node[anchor=west] {$a$};
+    \node[anchor=north,font=\footnotesize,cSteel] at (0.9,-0.25) {on the cart: $T>R$, so it accelerates};
+  \end{scope}
+  % ------------------------------------------------ horse (right)
+  \begin{scope}[xshift=7.4cm]
+    \fill[cSlope] (-2.0,-0.2) rectangle (2.6,0);
+    \draw[outline] (-2.0,0) -- (2.6,0);
+    \draw[body,rounded corners=4pt] (-0.2,0.55) rectangle (1.5,1.3);
+    \node at (0.65,0.92) {horse};
+    \foreach \x in {0.0,0.3,1.0,1.3}{
+      \draw[cSteel,line width=2pt] (\x,0.55) -- (\x,0.02);}
+    \draw[force] (-0.2,0.92) -- ++(-1.6,0) node[anchor=south,pos=0.5] {$T'$};
+    \node[cCrim,anchor=north east,font=\footnotesize] at (-0.3,0.82) {cart on horse};
+    \draw[applied] (0.3,0.08) -- ++(2.3,0) node[anchor=west,inner sep=2pt] {$f$};
+    \node[cAcc,anchor=south west,font=\footnotesize,align=left] at (1.55,0.2) {ground\\[-2pt] on hooves};
+    \draw[accel] (0.25,1.6) -- ++(0.8,0) node[anchor=west] {$a$};
+    \node[anchor=north,font=\footnotesize,cSteel] at (0.3,-0.25) {on the horse: $f>T'$, so it accelerates};
+  \end{scope}
+  \draw[guide] (4.3,-0.6) -- (4.3,1.9);
+\end{tikzpicture}

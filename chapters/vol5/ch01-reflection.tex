@@ -33,7 +33,7 @@ length. The sign convention and the method of ray diagrams set up here are used 
 
 \section{Light Rays}\label{sec:light-rays}
 
-Before any mirror, we need a language for where light goes. A full description of light as an
+Before any mirror, a language is needed for where light goes. A full description of light as an
 electromagnetic wave (Volume~IV) is far more than is needed to say where the image in a bathroom mirror
 is. What is needed is a simpler model that keeps only the direction in which the light's energy travels.
 
@@ -140,7 +140,7 @@ this, and find the diameter of the patches cast by gaps \SI{6.0}{m} above the gr
 is \SI{1.39e9}{m} and its distance \SI{1.50e11}{m}.)
 
 \emph{Reasoning.} Each small gap acts as a pinhole, and each bright patch is an image of the Sun, not of the
-gap. The Sun is round, so the images are round. With $h=\SI{1.39e9}{m}$, $s=\SI{1.50e11}{m}$ and
+gap (Figure~\ref{fig:refl-sun-patches}). The Sun is round, so the images are round. With $h=\SI{1.39e9}{m}$, $s=\SI{1.50e11}{m}$ and
 $s'=\SI{6.0}{m}$,
 \[
 h'=h\frac{s'}{s}=\SI{1.39e9}{m}\times\frac{6.0}{1.50\times10^{11}}=\SI{0.056}{m},
@@ -150,6 +150,14 @@ degree, so the patches are always about $1/108$ of the height of the leaves. Whe
 are ellipses, because the round cone of light meets the ground obliquely. During a partial eclipse every
 patch becomes a crescent.
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_sun_patches}
+\figcaption{fig:refl-sun-patches}{Sun patches under a tree. Each small gap in the leaves is a pinhole: light from opposite edges
+of the Sun crosses there and spreads into a cone whose angle is the Sun's own, so the patch on the ground is a picture of the Sun.
+Gaps of any shape give round patches, and in a partial eclipse every patch becomes a crescent.}
+\end{figure}
 
 \subsection{When the ray model holds}
 
@@ -181,7 +189,7 @@ in one medium throughout, so the time along any path is its length divided by on
 
 Rays are straight until they meet a surface. At a surface, some light is reflected, some is transmitted
 and some is absorbed. A polished metal or a silvered glass surface reflects most of the light falling on
-it (about 90 to 95 per cent for silver and aluminium), and the reflected light leaves in a single,
+it (about 90 to $95\%$ for silver and aluminium), and the reflected light leaves in a single,
 well-defined direction. What decides that direction?
 
 \subsection{The laws}
@@ -218,8 +226,8 @@ easy to analyse (Section~\ref{sec:spherical-mirrors}).
 A mirror gives a clear image because its surface is smooth on the scale of the wavelength, so parallel
 rays stay parallel after reflection. Paper, cloth and painted walls are rough on that scale: each tiny
 facet obeys the law of reflection, but the facets face in all directions, so a parallel beam is sent off in
-all directions (Figure~\ref{fig:refl-laws}b). This \emph{diffuse reflection} is how we see nearly every
-object around us: it sends light from each point of the object towards every eye in the room.
+all directions (Figure~\ref{fig:refl-laws}b). This \emph{diffuse reflection} is how nearly every
+surrounding object is seen: it sends light from each point of the object towards every eye in the room.
 
 \begin{trapbox}{diffuse reflection does not break the law}
 A rough wall seems to send light ``everywhere'', and students sometimes conclude that the law of
@@ -270,11 +278,21 @@ as the key result says.
 
 (b) Each mirror reverses one component and keeps the other two. The mirror in the plane $x=0$ reverses
 $d_x$, the one in $y=0$ reverses $d_y$ and the one in $z=0$ reverses $d_z$, in whatever order the ray meets
-them. After all three, $\uhat{d}'=-\uhat{d}$, for every incoming direction. Such \emph{corner reflectors}
+them. After all three, $\uhat{d}'=-\uhat{d}$, for every incoming direction (Figure~\ref{fig:refl-corner} shows the two-mirror
+version in a plane). Such \emph{corner reflectors}
 are used in bicycle reflectors and road signs, and arrays of them left on the Moon by the Apollo
 astronauts send laser pulses back to the telescope that fired them, giving the Earth--Moon distance to a
 few millimetres.
 \end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_corner}
+\figcaption{fig:refl-corner}{Why corners send light back. (a) A single mirror returns a ray to its source only when the ray
+arrives along the normal. (b) Two mirrors at $90^\circ$ each reverse one component of the direction, so every ray in the plane
+leaves antiparallel to the way it came, slightly displaced, whatever its angle. A third mirror does the same in three
+dimensions.}
+\end{figure}
 
 \subsection{Why the law holds: the path of least time}
 
@@ -342,15 +360,15 @@ The simplest mirror is flat. It already shows the idea on which every optical in
 \subsection{The image of a point}
 
 \begin{derivbox}{Where a plane mirror puts the image}
-Let a point object $O$ be a distance $s$ in front of a plane mirror, and let $N$ be the foot of the
+Let a point object $O$ be a distance $s$ in front of a plane mirror, and let $K$ be the foot of the
 perpendicular from $O$ to the mirror (Figure~\ref{fig:refl-plane-image}). Take any ray from $O$ that strikes
 the mirror at a point $M$. The reflected ray makes the same angle with the normal at $M$ as the incident
-ray. Extend the reflected ray backwards, behind the mirror, until it meets the line $ON$ extended, at a
+ray. Extend the reflected ray backwards, behind the mirror, until it meets the line $OK$ extended, at a
 point $I$.
 
-The triangles $OMN$ and $IMN$ share the side $MN$ and both have a right angle at $N$. The angle $OMN$
-equals $90^\circ-i$, and the angle $IMN$ equals $90^\circ-r$ (it is vertically opposite the angle the
-reflected ray makes with the mirror surface). Since $r=i$, the triangles are congruent, and $IN=ON=s$.
+The triangles $OMK$ and $IMK$ share the side $MK$ and both have a right angle at $K$. The angle $OMK$
+equals $90^\circ-i$, and the angle $IMK$ equals $90^\circ-r$ (it is vertically opposite the angle the
+reflected ray makes with the mirror surface). Since $r=i$, the triangles are congruent, and $IK=OK=s$.
 
 The position of $I$ does not depend on which ray was chosen. Every ray from $O$, after reflection, travels
 as if it came from the single point $I$, as far behind the mirror as $O$ is in front of it, on the same
@@ -361,7 +379,7 @@ normal.
 \centering
 \tikzfig{refl_plane_image}
 \figcaption{fig:refl-plane-image}{The image in a plane mirror. Every ray from $O$ leaves the mirror as if
-it came from $I$ (dashed extensions), the point on the normal $ON$ as far behind the mirror as $O$ is in
+it came from $I$ (dashed extensions), the point on the normal $OK$ as far behind the mirror as $O$ is in
 front. No light actually reaches $I$: the image is virtual. Because this holds for every ray, not just
 rays near the normal, the plane mirror's image is perfect.}
 \end{figure}
@@ -395,8 +413,8 @@ People often say a mirror ``swaps left and right''. It does not: the image's hea
 the image of the viewer's left hand is still on the viewer's left. What a mirror reverses is the direction perpendicular to it.
 Each point keeps its position along the mirror and has its distance from the mirror reversed, so a
 right-handed set of directions (up, side, front) becomes left-handed
-(Figure~\ref{fig:refl-lateral}b). We describe the result as left--right reversal, \emph{lateral
-inversion}, because to face our image we imagine ourselves turned round about a vertical axis, which
+(Figure~\ref{fig:refl-lateral}b). The result is described as left--right reversal, \emph{lateral
+inversion}, because to face a mirror image an observer imagines turning round about a vertical axis, which
 would swap left and right; the mirror has instead swapped front and back.
 
 \begin{figure}[htbp]
@@ -603,13 +621,21 @@ point $Z$ outside it is not.}
 
 \begin{remarkbox}{Plane mirrors at work}
 A \emph{periscope} uses two parallel mirrors at $45^\circ$ to raise the line of sight, each turning the
-light through $90^\circ$. A \emph{kaleidoscope} is two or three mirrors at $60^\circ$ inside a tube, with
+light through $90^\circ$ (Figure~\ref{fig:refl-periscope}). A \emph{kaleidoscope} is two or three mirrors at $60^\circ$ inside a tube, with
 coloured chips at one end, so the five images of Figure~\ref{fig:refl-inclined}b fill a hexagon. The
 optical lever of Example~\ref{ex:refl-lever} reads the turning of galvanometers and of torsion balances,
 such as those used since the 1890s to repeat Cavendish's measurement of the gravitational constant
 (\chref{ch:gravitation}). The barber's facing
 mirrors, almost parallel, give the long line of ever fainter images.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{refl_periscope}
+\figcaption{fig:refl-periscope}{A periscope. Each mirror, at $45^\circ$ to the light, turns it through $90^\circ$, so light from
+the object leaves the tube travelling as it came in, only lower. Follow the two rays: the upper one stays the upper one, so the
+image is upright, because the second reflection undoes the reversal made by the first.}
+\end{figure}
 
 \section{Spherical Mirrors}\label{sec:spherical-mirrors}
 
@@ -685,7 +711,7 @@ puts the point from which they appear to diverge halfway between $P$ and $C$, be
 \figcaption{fig:refl-focus-geom}{Why $f=R/2$. A ray parallel to the axis meets the mirror at $M$, where
 the normal is the radius $CM$. The three angles marked $\theta$ are equal (reflection, then alternate
 angles), so the triangle $MFC$ is isosceles and $CF=R/(2\cos\theta)$. For small $\theta$ this tends to
-$R/2$. The angle here is exaggerated, $\theta=17.5^\circ$, and $F$ lies $0.024R$ (about 5~per cent of
+$R/2$. The angle here is exaggerated, $\theta=17.5^\circ$, and $F$ lies $0.024R$ (about $5\%$ of
 $f$) closer to the mirror than $R/2$.}
 \end{figure}
 
@@ -1043,7 +1069,7 @@ longitudinal magnification.
 $u=-40$ has $1/v=-1/20+1/40=-1/40$, $v=\SI{-40}{cm}$. The image runs from $-60$ to $-40$: it is
 \SI{20}{cm} long, and reversed end for end (the near end of the rod gives the far end of the image). With
 $m$ at the midpoint, $u=-35$: $v=-46.7$, $m=-1.33$, $m^2=1.78$, giving \SI{17.8}{cm}. The estimate is
-11~per cent low because $m$ changes a lot along this rod; $\Delta v\approx-m^2\Delta u$ is reliable only
+$11\%$ low because $m$ changes a lot along this rod; $\Delta v\approx-m^2\Delta u$ is reliable only
 for objects short compared with their distance from $F$.
 \end{exbox}
 
@@ -1078,8 +1104,8 @@ exaggerated to show the effect.}
 
 \paragraph{Other limits.} Even a perfect mirror forms a sharp image only of points near the axis; off-axis
 points suffer further aberrations (astigmatism and coma) whose theory is beyond this book. A real mirror
-reflects 90 to 95~per cent of the light, not all of it. An ordinary looking-glass is silvered
-on the back, so light is also reflected weakly (about 4~per cent) from the front glass surface, which
+reflects 90 to $95\%$ of the light, not all of it. An ordinary looking-glass is silvered
+on the back, so light is also reflected weakly (about $4\%$) from the front glass surface, which
 gives a faint second image, and refraction in the glass displaces the main image slightly
 (\chref{ch:refraction}). Finally, the mirror's finite size means that light spreads by diffraction, so no
 image point can be smaller than about $\lambda|f|/a$ for a mirror of aperture $a$ (\chref{ch:diffraction});
@@ -1419,10 +1445,12 @@ Each of these goes a step beyond the examples of the chapter.
 Two plane mirrors meet at an angle $\theta$. A ray in the plane perpendicular to both reflects once from each.
 Show that its total deviation (the angle through which its direction turns) is $360^\circ-2\theta$, whatever the
 angle of incidence. What does this give for $\theta=90^\circ$, and why is the result useful?
-\challengeans{Measure directions as angles in the plane. Reflection in a mirror lying along the direction $\psi$
-sends a direction $\phi$ to $2\psi-\phi$ (the component along the mirror is kept and the normal component
-reversed; this is the angle form of the vector law). With the first mirror along $\psi_1$ and the second along
-$\psi_2=\psi_1+\theta$, the ray's direction goes $\phi\to2\psi_1-\phi\to2\psi_2-(2\psi_1-\phi)=\phi+2\theta$.
+\challengeans{Measure directions as angles in the plane. Reflection in a mirror whose surface lies along the direction
+$\gamma$ sends a ray travelling in the direction $\phi$ to $2\gamma-\phi$ (the component along the mirror is kept and the
+normal component reversed; this is the angle form of the vector law, and the result $2\psi-\beta$ of
+Section~\ref{sec:plane-mirror} written with the mirror's own direction $\gamma=\psi\pm90^\circ$ in place of its normal).
+With the first mirror along $\gamma_1$ and the second along $\gamma_2=\gamma_1+\theta$, the ray's direction goes
+$\phi\to2\gamma_1-\phi\to2\gamma_2-(2\gamma_1-\phi)=\phi+2\theta$.
 So two reflections turn the direction through $2\theta$ in one sense, which is the same as $360^\circ-2\theta$ in the
 other, and the angle of incidence has dropped out. For $\theta=90^\circ$ the deviation is $180^\circ$: the ray
 returns parallel to itself (Practice Problem~\ref{pp:refl-right-angle}), the two-dimensional version of the corner reflector of

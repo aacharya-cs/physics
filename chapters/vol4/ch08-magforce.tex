@@ -104,7 +104,7 @@ Table~\ref{tab:mf-fields} gives a sense of scale.
 \begin{tabular}{@{}p{0.55\linewidth}p{0.38\linewidth}@{}}\toprule
 Source & $B$ (tesla)\\\midrule
 Human brain, measured outside the skull & about $10^{-12}$\\
-Interstellar space in our galaxy & about $10^{-10}$\\
+Interstellar space in the Milky Way & about $10^{-10}$\\
 Earth's surface & $(2.5\text{ to }6.5)\times10^{-5}$ (about \SI{0.5}{\gauss})\\
 Refrigerator magnet & about $5\times10^{-3}$\\
 Strong neodymium magnet, at its face & about $0.5$\\
@@ -360,9 +360,18 @@ the helix is drawn out, not tightly coiled; only for angles close to $90^\circ$ 
 Charged particles from the Sun that reach the Earth spiral along the Earth's field lines. Where the lines
 crowd together near the poles the field grows stronger, and a spiralling particle is pushed back (the
 reason needs a non-uniform field and is beyond this chapter). Particles bounce between the polar regions,
-trapped in the Van Allen radiation belts, and those that reach the upper atmosphere near the poles make it
-glow: the aurora.
+trapped in the Van Allen radiation belts (Figure~\ref{fig:mf-aurora}), and those that reach the upper atmosphere
+near the poles make it glow: the aurora.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_aurora}
+\figcaption{fig:mf-aurora}{A charged particle trapped in the Earth's field (schematic, the helix much enlarged). It spirals
+along a field line; where the lines crowd together near the poles the field is stronger, the circles of its helix shrink and
+its turns bunch up, and it is turned back at the mirror points (dots). Particles whose path reaches the atmosphere at high
+latitudes light up the auroral zones (green).}
+\end{figure}
 
 \subsection{Entering a region of field}
 
@@ -381,9 +390,9 @@ because the velocity stays perpendicular to the radius. Its speed on leaving equ
 \end{figure}
 
 The geometry gives the result. The velocity is always perpendicular to the radius, so the angle the
-velocity turns through equals the angle the radius sweeps at $C$. In the triangle formed by $C$, the exit
-point and the foot of the perpendicular from the exit point to $C$'s line, the side opposite $\theta$ is
-$d$ and the hypotenuse is $r$. Hence
+velocity turns through equals the angle the radius sweeps at $C$. In the right triangle formed by $C$, the exit
+point and the foot of the perpendicular from the exit point to the entry edge (the line through $C$), the side
+opposite $\theta$ is $d$ and the hypotenuse is $r$. Hence
 \[
 \sin\theta=\frac dr=\frac{qBd}{mv}\qquad(d<r),\qquad t_{\text{field}}=\frac{\theta}{\omega}=\frac{\theta m}{qB}.
 \]
@@ -493,7 +502,7 @@ between them is \SI{1.33e4}{V/m} and the magnetic field is \SI{1.0}{\milli\tesla
 electrons, and the potential difference across the plates.
 
 \emph{Reasoning.} $e/m=E^2/(2VB^2)=(\num{1.33e4})^2/[2(500)(\num{1.0e-3})^2]=\SI{1.77e11}{C/kg}$, within one
-percent of the accepted \SI{1.76e11}{C/kg} (the difference comes from rounding $E$). The speed is
+per cent of the accepted \SI{1.76e11}{C/kg} (the difference comes from rounding $E$). The speed is
 $v=E/B=\SI{1.33e7}{m/s}$, about $4\%$ of the speed of light, so the non-relativistic kinetic energy is
 adequate. The plate potential difference is $Ed=(\num{1.33e4})(0.010)=\SI{133}{V}$.
 \emph{Sense check.} Dividing $e/m$ into $e=\SI{1.6e-19}{C}$ gives $m\approx\SI{9.0e-31}{kg}$ (accepted value \SI{9.109e-31}{kg}), once Millikan had
@@ -875,7 +884,18 @@ a DC motor reverses the current in the loop every half turn, just as $\vmu$ swin
 \emph{commutator}: a split ring on the axle, with fixed carbon brushes pressing on its two halves. Each
 reversal flips $\vmu$, so the torque always acts in the same rotational sense. Practical motors use many coils
 at different angles, so that the torque hardly varies through a turn, and iron cores to strengthen the field.
+Figure~\ref{fig:mf-motor} follows one coil through half a turn.
 \end{remarkbox}
+
+\begin{figure}[htbp]
+\centering
+\tikzfig{mf_motor}
+\figcaption{fig:mf-motor}{The commutator of a DC motor, looking along the axle; the coil is seen edge-on, with its long sides
+1 and 2. (a) The split ring feeds the current into side 2, on the left, so it flows into the page there and out of the page in
+side 1: the forces turn the coil anticlockwise. (b) Half a turn later the halves of the ring have swapped brushes, so the side
+now on the left again carries current into the page, and the forces still turn the coil anticlockwise. The swap happens as the
+coil's plane passes through the position perpendicular to $\B$, where the torque is zero anyway.}
+\end{figure}
 
 \section{The Moving-Coil Galvanometer}\label{sec:galvanometer}
 
@@ -1436,7 +1456,7 @@ rails. (c) If the current is doubled, find the rod's initial acceleration.
 it must point into the slope (towards the uphill side). Resolve along and perpendicular to the incline (as in
 \chref{ch:newton}). (a) Along the slope, $I\ell B\cos30^\circ=mg\sin30^\circ$, so
 $I=mg\tan30^\circ/(\ell B)=(0.10)(9.8)(0.577)/[(0.50)(0.40)]=\SI{2.8}{A}$. (b) Perpendicular to the slope,
-$N=mg\cos30^\circ+I\ell B\sin30^\circ=0.849+0.283=\SI{1.13}{N}$, which equals $mg/\cos30^\circ$. (c) With $2I$ the
+the normal force is $mg\cos30^\circ+I\ell B\sin30^\circ=0.849+0.283=\SI{1.13}{N}$, which equals $mg/\cos30^\circ$. (c) With $2I$ the
 force along the slope is $2I\ell B\cos30^\circ-mg\sin30^\circ=mg\sin30^\circ$, up the slope, so
 $a=g\sin30^\circ=\SI{4.9}{m/s^2}$ (as long as motional emf, \chref{ch:induction}, is neglected).}
 \end{challengebox}

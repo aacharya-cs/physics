@@ -1,0 +1,27 @@
+% orbit_conics: the four orbits through one point, sorted by energy (Ch 17, fig:conics).
+% All share the focus F (the attracting body) and the closest-approach point at distance
+% r_p = 0.9 cm along +x; r = p/(1 + e cos th) with p = r_p (1 + e).
+%   circle e = 0, ellipse e = 0.6, parabola e = 1, hyperbola e = 1.6.
+% E < 0 for e < 1, E = 0 for e = 1, E > 0 for e > 1 (Section sec:ellipse, step 6).
+% At the common point a larger e means a larger speed: v_p^2 = GM (1 + e)/r_p.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\rp{0.9}
+  \begin{scope}
+    \clip (-4.7,-2.3) rectangle (1.6,2.3);
+    \draw[cTeal,construction] (0,0) circle[radius=\rp];
+    \draw[cPrim,construction] plot[domain=0:360,samples=120,smooth]
+      ({\rp*1.6*cos(\x)/(1+0.6*cos(\x))},{\rp*1.6*sin(\x)/(1+0.6*cos(\x))});
+    \draw[cAcc,construction] plot[domain=-138:138,samples=120,smooth]
+      ({\rp*2*cos(\x)/(1+cos(\x))},{\rp*2*sin(\x)/(1+cos(\x))});
+    \draw[cCrim,construction] plot[domain=-118:118,samples=120,smooth]
+      ({\rp*2.6*cos(\x)/(1+1.6*cos(\x))},{\rp*2.6*sin(\x)/(1+1.6*cos(\x))});
+  \end{scope}
+  \fill[cSun] (0,0) circle[radius=0.13]; \draw[cInk,hair line] (0,0) circle[radius=0.13];
+  \node[dot,cInk] at (\rp,0) {};
+  % labels
+  \node[cTeal,anchor=north,inner sep=2pt] at (-0.2,-0.9) {circle};
+  \node[cPrim,anchor=east] at (-3.65,0.55) {ellipse};
+  \node[cAcc,anchor=east] at (-0.6,2.1) {parabola};
+  \node[cCrim,anchor=west] at (0.15,2.1) {hyperbola};
+  \node[anchor=west,align=left] at (2.0,-0.7) {$E<0$: circle, ellipse (bound)\\ $E=0$: parabola\\ $E>0$: hyperbola};
+\end{tikzpicture}
