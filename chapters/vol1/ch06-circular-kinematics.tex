@@ -21,7 +21,7 @@ replaced by the local radius of curvature.
 \section{The Problem Circular Motion Creates}
 
 Everything so far has been handled by reducing motion to straight lines: even the projectile was split
-into two fixed perpendicular directions, along each of which ``how fast'' told you nearly everything. On a
+into two fixed perpendicular directions, along each of which ``how fast'' told nearly everything. On a
 circle that strategy is awkward, because the direction of motion never stays fixed. A car going round a roundabout at a steady \SI{30}{km/h} has a
 speedometer reading that never flickers, yet the passengers find themselves pressed against the doors,
 the tyres are working hard, and something is happening that a straight-line description cannot capture.
@@ -34,9 +34,9 @@ change, so one number suffices. On a circle the direction changes \emph{continuo
 and that second kind of change needs its own accounting. That accounting is the whole of this chapter.
 \end{motivbox}
 
-We build the vocabulary first (\S\ref{sec:angular}), then prove the central result
-(\S\ref{sec:twoparts}), then classify what can happen, generalise it to any curved path, and treat
-constant angular acceleration (\S\S\ref{sec:angleav}--\ref{sec:constalpha}).
+We build the vocabulary first (Section~\ref{sec:angular}), then prove the central result
+(Section~\ref{sec:twoparts}), then classify what can happen, generalise it to any curved path, and treat
+constant angular acceleration (Sections~\ref{sec:angleav}--\ref{sec:constalpha}).
 
 \section{Angular Position, Velocity and Acceleration}\label{sec:angular}
 A body moving on a circle is most naturally described by the angle it has turned through rather than by its
@@ -50,7 +50,7 @@ Three different lengths appear in circular-motion problems and they must not be 
       the relations $v=r\omega$ and $v^{2}/r$ derived below, always measured perpendicularly from the \emph{axis of rotation}
       to the particle.
 \item $R$ marks two special contexts, each stated where it arises: the \textbf{radius of curvature} of
-      a general non-circular path in \S\ref{sec:curvature}, and the radius of the \textbf{vertical circle} in
+      a general non-circular path in Section~\ref{sec:curvature}, and the radius of the \textbf{vertical circle} in
       \chref{ch:circdyn}. In both it is still a path radius; the separate letter only flags the context.
       (In \chref{ch:projectiles} $R$ denoted the range; the context always makes clear which is meant.)
 \item $\ell$ is the \textbf{length of a string or rod}, which is \emph{not} in general the radius of the
@@ -59,12 +59,14 @@ Three different lengths appear in circular-motion problems and they must not be 
 \end{itemize}
 For angles, $\theta$ is the general position or inclination angle, $\phi$ the angle the total
 acceleration makes with the tangent, and, in later chapters, $\lambda$ the angle of friction and
-$\beta$ the angle at which a force is applied. The symbol $\alpha$ is reserved \emph{throughout} for \textbf{angular acceleration}
-and is never used for an angle.
+$\beta$ the angle at which a force is applied. The symbol $\alpha$ is reserved for \textbf{angular acceleration}
+and is not used for a general angle; elsewhere it is only a conventional label for a fixed angle (the
+direction cosines of \chref{ch:vectors}, Lami's theorem in \chref{ch:newton}, a cone's half-angle in
+\chref{ch:circdyn}).
 \end{remarkbox}
 
-A particle on a circle of fixed radius has only \emph{one} degree of freedom: once you know the angle,
-you know where it is. So it is wasteful to track $x$ and $y$ separately; one angle does the job.
+A particle on a circle of fixed radius has only \emph{one} degree of freedom: once the angle is known,
+so is its position. So it is wasteful to track $x$ and $y$ separately; one angle does the job.
 
 \begin{defbox}{The three angular quantities}
 \begin{itemize}
@@ -79,7 +81,7 @@ you know where it is. So it is wasteful to track $x$ and $y$ separately; one ang
 \end{defbox}
 
 \why{\textbf{Why radians, and not degrees?} Because the radian is \emph{defined} by $\theta=s/r$, with $s$ the length of arc swept out (\chref{ch:toolkit}), so it
-converts an angle into a length the instant you multiply by $r$: $s=r\theta$. Degrees carry an arbitrary
+converts an angle into a length on multiplication by $r$: $s=r\theta$. Degrees carry an arbitrary
 factor of $\pi/180$ that would then appear in every formula. Above all,
 $\dfrac{d}{d\theta}\sin\theta=\cos\theta$ holds only when $\theta$ is in radians (\chref{ch:toolkit}), so every formula below that contains $\theta$, $\omega$ or $\alpha$ requires
 radians. Degrees remain fine for \emph{naming} an angle, as in $\sin90^\circ$.}
@@ -110,8 +112,8 @@ quantity on the circle beside its linear partner.
 \qquad\Longrightarrow\qquad
 \boxed{\;a_t=r\alpha\;}
 \]
-\textbf{Read this carefully:} $a_t$ is the rate of change of \emph{speed}, the rate at which your
-speedometer reading changes. It is \emph{not} the whole acceleration, and \S\ref{sec:twoparts} explains what is missing.
+\textbf{Read this carefully:} $a_t$ is the rate of change of \emph{speed}, the rate at which a
+speedometer reading changes. It is \emph{not} the whole acceleration, and Section~\ref{sec:twoparts} explains what is missing.
 \end{derivbox}
 
 Every point of a rigid wheel turns through the same angle in the same time, so all of them share one
@@ -126,15 +128,15 @@ turns occur per second. One revolution is $2\pi$ radians, which gives the follow
 For uniform circular motion, with $T$ the \textbf{period} (time for one revolution, in seconds; not
 the time of flight that $T$ denoted in \chref{ch:projectiles}),
 \[
-T=\frac{2\pi}{\omega}=\frac{1}{\nu},
+T=\frac{2\pi}{\omega}=\frac{1}{f},
 \qquad
-\omega=2\pi\nu,
+\omega=2\pi f,
 \qquad
 T=\frac{2\pi r}{v},
 \]
-where $\nu$ is the frequency in hertz (revolutions per second); the middle relation follows because one
+where $f$ is the frequency in hertz (revolutions per second); the middle relation follows because one
 revolution, $2\pi$ radians, takes time $T$. For a rate quoted as $N$ revolutions per minute (\textbf{rpm}),
-divide by $60$ first: $\nu=\dfrac{N}{60}$ and $\omega=\dfrac{2\pi N}{60}$.
+divide by $60$ first: $f=\dfrac{N}{60}$ and $\omega=\dfrac{2\pi N}{60}$.
 \end{keybox}
 
 \subsection{Angular velocity is a vector, and it points the strange way}
@@ -155,7 +157,7 @@ rule of Figure~\ref{fig:omegavec}, a convention chosen so that $\vv=\vomega\ex\v
 \tikzfig{cm_omegavec}
 \figcaption{fig:omegavec}{Curl the fingers of the right hand in the sense of rotation; the thumb gives
 $\vomega$. Drawn on the page, it is either into the page ($\otimes$, clockwise) or out of it ($\odot$,
-anticlockwise). Quantities lying \emph{in} the plane are $\vv$, $\va$ and the two components of $\va$ found in \S\ref{sec:twoparts};
+anticlockwise). Quantities lying \emph{in} the plane are $\vv$, $\va$ and the two components of $\va$ found in Section~\ref{sec:twoparts};
 those perpendicular to it are $\vomega$ and $\vc{\alpha}$.}
 \end{figure}
 
@@ -191,9 +193,9 @@ how the velocity can change, there are exactly two answers available.
 
 \smallskip
 \textbf{A familiar version of the same statement.} A driver has two kinds of control that alter the
-car's velocity. The accelerator and brake change \emph{how fast} you are going. The steering
-wheel changes \emph{which way} you are going. They are independent: you may use either alone, or both
-together, and between them they exhaust what you can do to the car's velocity. The two components of
+car's velocity. The accelerator and brake change \emph{how fast} the car is going. The steering
+wheel changes \emph{which way} it is going. They are independent: either may be used alone, or both
+together, and between them they exhaust what a driver can do to the car's velocity. The two components of
 acceleration are nothing more than the physicist's names for those two controls.
 
 
@@ -212,7 +214,7 @@ arrow. So the tip moves \emph{across} the arrow.
 
 \smallskip
 One motion along, one across. They are perpendicular not by assumption or by convenient choice, but
-because that is the only way the tip of a vector can move. Add them and you have the general case, in
+because that is the only way the tip of a vector can move. Adding them gives the general case, in
 which the acceleration has a component that changes the speed and a component that bends the path.
 \end{motivbox}
 
@@ -352,7 +354,7 @@ body is moving ($v\neq0$) a zero $a_r$ would require $d\uhat{t}/dt=\vc0$: the di
 frozen, and the body would be moving in a \emph{straight line}. A body on a circle, by definition, is not. So the moment a path curves at all, there
 \emph{must} be an inward acceleration, and the sharper the curve (smaller $r$) or the faster the
 travel (larger $v$), the larger it must be. This is why $a_r=v^{2}/r$ grows with $v^{2}$ and with $1/r$:
-you are asking the velocity vector to swing round faster on both counts.
+the velocity vector is being asked to swing round faster on both counts.
 
 Turned round, this becomes the most useful sentence in the dynamics of circular motion
 (\chref{ch:circdyn}): \emph{curving is not something that happens to a body; it is something that must
@@ -396,7 +398,7 @@ $\vv$ ($0\le\phi\le180^\circ$), with $a_t=a\cos\phi$ and $a_r=a\sin\phi$.
 
 The previous section split the acceleration into two perpendicular parts and gave their sizes. The
 angle between the total acceleration and the velocity therefore encodes how the two parts compare, and
-reading it is a quick way to classify a motion. You can diagnose any circular motion from a single picture, without a formula, by looking at where the
+reading it is a quick way to classify a motion. Any circular motion can be diagnosed from a single picture, without a formula, by looking at where the
 acceleration arrow points relative to the velocity arrow, as in the three panels of
 Figure~\ref{fig:threetypes}. Since $a_t=a\cos\phi$:
 \begin{itemize}
@@ -500,7 +502,7 @@ turned (in radians).
 \end{keybox}
 
 \begin{methodbox}{When $\alpha$ is not constant, go back to the definitions}
-The formulas above are then invalid, and you integrate instead:
+The formulas above are then invalid, and one integrates instead:
 \[
 \omega=\frac{d\theta}{dt},\qquad
 \alpha=\frac{d\omega}{dt},\qquad
@@ -587,7 +589,7 @@ circular motion is unaccelerated.
 \medskip
 \subsection{A conceptual test: which products can be negative?}
 
-Nothing here needs a calculator, yet it checks whether you have absorbed \emph{which vectors lie in the
+Nothing here needs a calculator, yet it checks an understanding of \emph{which vectors lie in the
 plane of the circle and which stand perpendicular to it}; Figure~\ref{fig:signs} draws the vectors in
 each product. Students who can compute $v^{2}/r$ fluently
 often cannot answer it, a sign that the geometry has not yet been understood.
@@ -612,7 +614,7 @@ vectors have zero dot product, and this holds at every instant, in every kind of
 \]
 
 \stepn{2} \textbf{$\vv\cdot\va$, can be any of the three.} Both lie in the plane, so the angle
-between them is unconstrained. From \S\ref{sec:angleav}:
+between them is unconstrained. From Section~\ref{sec:angleav}:
 \begin{itemize}
 \item \emph{positive} when the angle is acute: the particle is speeding up;
 \item \emph{zero} when it is $90^\circ$ (uniform circular motion), or at an instant when $v=0$;
@@ -698,7 +700,7 @@ v=\sqrt{a_r r}=\sqrt{21.65\times2.5}=\sqrt{54.1}\approx\SI{7.36}{m/s}.
 \ans{$a_r\approx\SI{21.7}{m/s^2}$; $v\approx\SI{7.36}{m/s}$; $a_t=\SI{12.5}{m/s^2}$}
 
 \smallskip
-\textbf{Read the angle before you resolve.} Had the $30^\circ$ been measured from the \emph{tangent}
+\textbf{Read the angle before resolving.} Had the $30^\circ$ been measured from the \emph{tangent}
 instead, the sine and cosine would swap and every answer would change. Always check which line the
 angle is drawn from: this is the commonest error in this type of problem.
 \end{exbox}
@@ -750,7 +752,7 @@ Tangential accel.  & $a_t=\dfrac{dv}{dt}=r\alpha$                  & changes the
 Radial accel.      & $a_r=\dfrac{v^{2}}{r}=\omega^{2}r$            & changes the \emph{direction}; $0$ only if $v=0$\\
 Total              & $a=\sqrt{a_t^{2}+a_r^{2}}$, \; $\tan\phi=\dfrac{a_r}{a_t}$ & $\phi$ from the tangent\\
 Radius of curvature& $R=\dfrac{v^{2}}{a_n}$                        & works on \emph{any} curved path\\
-Period / frequency & $T=\dfrac{2\pi}{\omega}=\dfrac1\nu$, \; $\omega=\dfrac{2\pi N}{60}$ & $N$ in rpm\\
+Period / frequency & $T=\dfrac{2\pi}{\omega}=\dfrac1f$, \; $\omega=\dfrac{2\pi N}{60}$ & $N$ in rpm\\
 Constant $\alpha$  & $\omega=\omega_0+\alpha t$,\; $\Delta\theta=\omega_0t+\tfrac12\alpha t^{2}$ & only if $\alpha$ is constant\\
                    & $\omega^{2}=\omega_0^{2}+2\alpha\,\Delta\theta$ & \\
 Varying $\alpha$   & $\displaystyle\int\omega\,d\omega=\int\alpha\,d\theta$ & the $v\,dv/dx$ twin\\
@@ -777,8 +779,8 @@ and keep the tangential and radial components separate until the very last step.
 
 \archq{Find the centripetal acceleration}
 {``A particle moves in a circle of radius $r$ at constant speed $v$ (or period $T$, or frequency
-$\nu$); find its acceleration.''}
-{Convert whatever is given into $v$ or $\omega$ first ($v=\omega r$, $\omega=2\pi/T=2\pi\nu$), then
+$f$); find its acceleration.''}
+{Convert whatever is given into $v$ or $\omega$ first ($v=\omega r$, $\omega=2\pi/T=2\pi f$), then
 $a_r=\dfrac{v^2}{r}=\omega^2 r$, directed \emph{towards the centre}.}
 {Saying the acceleration is zero because the speed is constant. The speed is constant, but the
 \emph{velocity} is not, because its direction turns; there is an acceleration, perpendicular to $\vv$.}
@@ -803,7 +805,7 @@ $a_r=\omega^2r$ when $\omega$ is given, $a_r=\dfrac{4\pi^2r}{T^2}$ when the peri
 {Using the wrong form, then getting the direction of the dependence on $r$ backwards.}
 {Two particles move in circles with the \emph{same speed}, one on a radius twice the other's. The ratio
 of their centripetal accelerations, larger circle to smaller, is:}
-{$2:1$}{$4:1$}{$1:4$}{$1:2$\archans{D}{At constant $v$, $a_r=v^2/r\propto1/r$. Doubling $r$
+{$2:1$}{$4:1$}{$1:2$}{$1:4$\archans{C}{At constant $v$, $a_r=v^2/r\propto1/r$. Doubling $r$
 \emph{halves} $a_r$, so the ratio is $1:2$.}}
 
 \archq{Angular kinematics with constant $\alpha$}

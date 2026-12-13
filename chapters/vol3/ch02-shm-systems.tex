@@ -12,7 +12,7 @@ to predict $\omega$ for a given system. This chapter does both.
 \begin{motivbox}{What this chapter does, and what it builds on}
 Newton's second law (\chref{ch:newton}) turns the kinematic statement $a=-\omega^2x$ into a statement about
 force: simple harmonic motion happens whenever the net force is proportional to the displacement and opposite
-to it, $F=-kx$. Expanding any potential energy about its minimum (\chref{ch:energy}) shows why such forces are
+to it, $F=-kx$. Expanding any potential energy about its minimum (\chref{ch:shm}) shows why such forces are
 everywhere: near a stable equilibrium every smooth system behaves like a mass on a spring. Energy then gives a
 second, often quicker, route to $\omega$. With both routes in hand the chapter works through the systems the
 examinations use: the spring and mass (horizontal, vertical, and with a spring that has mass), the simple
@@ -21,7 +21,7 @@ the physical and torsional pendulums (which need the rotational dynamics of \chr
 series and in parallel, the liquid in a U-tube, a floating body, and a tunnel through the Earth (which needs
 the shell theorem of \chref{ch:gravitation}). The mathematics is that of the Foundations: the solution of
 $d^2x/dt^2=-\omega^2x$ (Section~\ref{sec:f-shm}), cycle averages (Section~\ref{sec:f-average}) and the
-small-angle and Taylor approximations (Section~\ref{sec:approx}).
+small-angle and binomial approximations (Section~\ref{sec:approx}).
 \end{motivbox}
 
 Every system in this chapter is idealised in the same two ways, and each section says where the idealisation
@@ -96,7 +96,7 @@ simple harmonic.}
 \end{figure}
 
 \begin{exbox}{Spring--mass period}\label{ex:sys-springmass}
-A \SI{200}{g} block on a spring of force constant \SI{80}{N/m} oscillates on a frictionless table. Find
+A \SI{200}{g} block on a spring with spring constant \SI{80}{N/m} oscillates on a frictionless table. Find
 $\omega$, $T$ and $f$. By what factor must the mass change to halve the period?
 
 \emph{Angular frequency.} With $m=\SI{0.200}{kg}$, $\omega=\sqrt{k/m}=\sqrt{80/0.200}=\sqrt{400}=\SI{20}{rad/s}$.
@@ -120,8 +120,8 @@ provided $U''(x_0)>0$, which is the condition for the equilibrium to be a minimu
 the language of energy, which this chapter uses throughout, the same statement reads
 $U(x)\approx U(x_0)+\tfrac12U''(x_0)(x-x_0)^2$, or, measuring the displacement from the equilibrium as
 Figure~\ref{fig:sys-well} does, $U\approx U(0)+\tfrac12U''(0)\,x^2$: close to its floor every smooth valley is a parabola, the
-potential energy of a spring. What this chapter adds is the first term that approximation leaves out. The Taylor expansion of the Foundations
-(Section~\ref{sec:approx}) continues with $\tfrac16U'''(x_0)(x-x_0)^3$, a term odd in the displacement, so it makes the valley
+potential energy of a spring. What this chapter adds is the first term that approximation leaves out. The same expansion,
+taken one term further, continues with $\tfrac16U'''(x_0)(x-x_0)^3$, a term odd in the displacement, so it makes the valley
 lopsided: steeper on one side than the other. It is negligible beside the quadratic term only while $|x-x_0|$ is small compared
 with $3U''/|U'''|$, and that sets the size of a ``small'' oscillation for each system.
 
@@ -225,8 +225,8 @@ $ky$ while the weight is unchanged, so the net force is $ky$ upwards, back towar
 
 The same cancellation happens for any constant force added to a linear restoring force: it moves the equilibrium
 by $F_{\text{const}}/k$ and leaves $\omega$ alone. The energy picture agrees: measured from the new equilibrium,
-the spring and gravitational potential energies together are $\tfrac12ky^2$ plus a constant (practice
-problem~\ref{pp:sys-vertical-energy}).
+the spring and gravitational potential energies together are $\tfrac12ky^2$ plus a constant (Practice
+Problem~\ref{pp:sys-vertical-energy}).
 
 \begin{trapbox}{measure the displacement from the right place}
 For a vertical spring, $x$ in $F=-kx$ is the displacement from the \emph{loaded} equilibrium, not from the natural
@@ -317,7 +317,7 @@ kinetic energy, and $\sqrt3/2=87\%$ of its greatest speed (green arrows, drawn f
 \end{figure}
 
 \begin{exbox}{Energy bookkeeping}\label{ex:sys-energy}
-A block on a spring of force constant \SI{50}{N/m} oscillates with amplitude \SI{10}{cm}. Find the total
+A block on a spring with spring constant \SI{50}{N/m} oscillates with amplitude \SI{10}{cm}. Find the total
 energy, and its split between $K$ and $U$ at $x=\SI{5}{cm}$.
 
 \emph{Total.} $E=\tfrac12kA^2=\tfrac12(50)(0.10)^2=\SI{0.25}{J}$.
@@ -412,7 +412,7 @@ $\sin\theta\approx\theta$ for small angles.
 $\tfrac12m_{\text{eff}}\dot x^2+\tfrac12k_{\text{eff}}x^2$.
 \item \textbf{Read off} $\omega^2=k_{\text{eff}}/m_{\text{eff}}$ (for rotation, $\omega^2=\kappa/I$), then
 $T=2\pi/\omega$.
-\item \textbf{Check} the dimensions, and a limiting case you can judge by common sense.
+\item \textbf{Check} the dimensions, and a limiting case that common sense can judge.
 \end{enumerate}
 \end{methodbox}
 
@@ -436,7 +436,7 @@ when it is stretched slowly. Then a coil at distance $s$ from the fixed end move
 $v$ is the speed of the block.
 
 \stepn{2} \textbf{Kinetic energy of the spring.} The element between $s$ and $s+ds$ has mass $(m_s/\ell_s)\,ds$,
-so, integrating (Foundations, Section~\ref{sec:integration}),
+so, integrating (\chref{ch:toolkit}, Section~\ref{sec:integration}),
 \[
 K_{\text{spring}}=\int_0^{\ell_s}\tfrac12\,\frac{m_s}{\ell_s}\,ds\left(\frac{vs}{\ell_s}\right)^2
 =\frac{m_sv^2}{2\ell_s^3}\int_0^{\ell_s}s^2\,ds=\tfrac12\left(\frac{m_s}{3}\right)v^2 .
@@ -454,7 +454,7 @@ than the block, waves travelling along the spring itself (\chref{ch:travelling})
 the error grows: about \SI{2}{\percent} for $m_s=2m$ and \SI{4}{\percent} for $m_s=5m$. As a check on the limiting case, $m_s\to0$ restores $T=2\pi\sqrt{m/k}$.
 
 \begin{exbox}{How much does the spring's mass matter?}\label{ex:sys-springmass-mass}
-A \SI{0.40}{kg} block oscillates on a spring of force constant \SI{125}{N/m} and mass \SI{0.30}{kg}. Find the
+A \SI{0.40}{kg} block oscillates on a spring with spring constant \SI{125}{N/m} and mass \SI{0.30}{kg}. Find the
 period, and compare it with the value for a massless spring.
 
 \emph{Effective mass.} $m_{\text{eff}}=0.40+0.30/3=\SI{0.50}{kg}$.
@@ -466,7 +466,7 @@ $2\pi\sqrt{0.40/125}=\SI{0.355}{s}$: ignoring the spring's mass would make the a
 
 \begin{exbox}{A rolling cylinder on a spring}\label{ex:sys-rolling}
 A solid cylinder of mass $M=\SI{2.0}{kg}$ rolls without slipping on a horizontal floor. Its axle is attached to
-a horizontal spring of force constant $k=\SI{300}{N/m}$, whose other end is fixed. Find the period of small
+a horizontal spring with spring constant $k=\SI{300}{N/m}$, whose other end is fixed. Find the period of small
 oscillations.
 
 \emph{Why energy.} The friction at the contact point does no work in rolling without slipping
@@ -515,7 +515,7 @@ F=-mg\sin\theta .
 exact motion is not simple harmonic.
 
 \stepn{3} \textbf{The small-angle approximation.} For $\theta$ in radians and small,
-$\sin\theta\approx\theta$ (Foundations, Section~\ref{sec:approx}). With $\theta=x/\ell$,
+$\sin\theta\approx\theta$ (\chref{ch:toolkit}, Section~\ref{sec:approx}). With $\theta=x/\ell$,
 \[
 F\approx-mg\theta=-\frac{mg}{\ell}\,x .
 \]
@@ -559,7 +559,7 @@ place.
 \subsection{Large swings}
 
 The derivation used $\sin\theta\approx\theta$, and that approximation is doing real work. For $\theta=10^\circ$
-($0.1745$ rad) $\sin\theta=0.1736$, half a per cent smaller; for $60^\circ$ it is \SI{17}{\percent} smaller.
+(\SI{0.1745}{rad}) $\sin\theta=0.1736$, half a per cent smaller; for $60^\circ$ it is \SI{17}{\percent} smaller.
 Because the true restoring force $mg\sin\theta$ is weaker than $mg\theta$, a wide swing takes longer.
 
 The exact period for an amplitude $\theta_0$ requires an integral that cannot be done in elementary functions (a
@@ -588,7 +588,7 @@ precision clocks keep their pendulums' swing small and constant.
 \textbf{The other idealisations.} Besides small angles, the formula assumes a point bob (a bob of finite size is a
 physical pendulum, below), a massless and inextensible string, no air drag (which makes the swings die away,
 \chref{ch:damped}), and a uniform gravitational field. The last fails for an enormously long pendulum, whose bob
-moves far enough for the direction of gravity to change (challenge problem~\ref{chal:sys-longpendulum}).
+moves far enough for the direction of gravity to change (Challenge~\ref{chal:sys-longpendulum}).
 
 \subsection{A pendulum in an accelerating frame}
 
@@ -796,7 +796,7 @@ $g=4\pi^2\ell_m/T^2$ keeps the whole error, a fraction $\delta/\ell_m$ of the re
 
 \emph{Apparatus} (Figure~\ref{fig:sys-lab-pendulum}). A rigid clamp stand with a split cork; a light, inextensible
 thread about \SI{1.2}{m} long; a small heavy bob (a metal sphere with a hook); a stopwatch reading to \SI{0.01}{s}; a
-metre scale (least count \SI{0.1}{cm}); vernier callipers (least count \SI{0.01}{cm}, Section~\ref{sec:lab-vernier});
+metre scale (least count \SI{0.1}{cm}); vernier callipers (least count \SI{0.01}{cm}, \chref{ch:measurement}, Section~\ref{sec:lab-vernier});
 and a vertical reference mark, such as a line on a card, placed just behind or below the bob's rest position.
 
 \begin{figure}[htbp]
@@ -819,8 +819,8 @@ slower pendulum.
 \item Measure, with the metre scale, the length from the lower face of the cork to the top of the bob, with the eye
 level with each end to avoid parallax, and add $r$. The result is $\ell$, the length to the bob's centre, because the
 simple pendulum's length is the distance to the centre of mass. (Treating the bob as a sphere instead of a point, a
-physical pendulum of Section~\ref{sec:pendulum}, adds $2r^2/5\ell$ to the equivalent length: \SI{0.009}{cm} for a
-\SI{1}{cm} bob on a \SI{50}{cm} thread, negligible.)
+physical pendulum of Section~\ref{sec:pendulum}, adds $2r^2/5\ell$ to the equivalent length: \SI{0.008}{cm} for a bob
+of radius \SI{1}{cm} on a \SI{50}{cm} thread, negligible.)
 \item Pull the bob aside by a small amount, about \SI{5}{cm} for a \SI{1}{m} thread (about $3^\circ$), and release it
 without a push. By Figure~\ref{fig:sys-largeamp} this lengthens the period by less than \SI{0.02}{\percent}, while a
 $10^\circ$ swing would lengthen it by \SI{0.2}{\percent}. Check that the bob swings in a plane through the rest position;
@@ -828,7 +828,7 @@ an elliptical (conical) swing has a shorter period.
 \item Let two or three swings pass. Start the watch as the bob passes the reference mark, counting ``zero'', and stop it
 at the twentieth passage in the same direction. Time at the mark, not at a turning point: the bob is fastest there, so
 the instant it passes is sharpest, while at the turning points it lingers (Figure~\ref{fig:shm-timing}). Time twenty
-oscillations, not one: your reaction time, about \SIrange{0.1}{0.2}{s} at the start and again at the stop, is the same
+oscillations, not one: the timer's reaction time, about \SIrange{0.1}{0.2}{s} at the start and again at the stop, is the same
 however many oscillations are timed, so its fractional effect falls in proportion to their number.
 \item Repeat the timing, and take the mean. Repeat the whole for five or six lengths from about \SI{50}{cm} to
 \SI{100}{cm}; a wide range of lengths fixes the slope better.
@@ -1029,7 +1029,7 @@ the restoring weight and the inertia scale with $\rho\mathcal{A}$.
 \textbf{Limits.} The derivation neglects viscous drag on the tube walls (\chref{ch:fluids}), which damps the
 motion within a few swings for water in a narrow tube, and surface tension; and it needs both surfaces to stay in
 the vertical arms. If the arms are not vertical, only the vertical rise of each surface counts in the unbalanced
-weight (challenge problem~\ref{chal:sys-utube}).
+weight (Challenge~\ref{chal:sys-utube}).
 
 \subsection{A floating body}
 
@@ -1311,7 +1311,7 @@ for $n=2$; (B) is the $n=1$ case (a bouncing ball); (C) would need $n=0$, which 
 The problems follow the order of the chapter and rise from routine to demanding. Take $g=\SI{9.8}{m/s^2}$.
 
 \begin{enumerate}[itemsep=3pt]
-\item\label{pp:sys-vertical-period} A \SI{2.0}{kg} block hangs from a spring of force constant \SI{200}{N/m}. Find
+\item\label{pp:sys-vertical-period} A \SI{2.0}{kg} block hangs from a spring with spring constant \SI{200}{N/m}. Find
 the period of small vertical oscillations.
 \item\label{pp:sys-static} A block hung from a vertical spring stretches it by \SI{5.0}{cm}. Show that the period of
 small oscillations is $T=2\pi\sqrt{x_0/g}$, where $x_0$ is the static extension, and evaluate it.
@@ -1487,7 +1487,7 @@ mass, at rest initially, stays at rest (\chref{ch:com}). Subtracting the equatio
 m_{\text{red}}=\frac{m_1m_2}{m_1+m_2},
 \]
 the reduced mass. So the extension oscillates with $\omega=\sqrt{k/m_{\text{red}}}$, and each block, being a fixed fraction of the
-extension away from the fixed CM, oscillates in step with the same $\omega$. Here $m_{\text{red}}=\tfrac23$\,kg,
+extension away from the fixed CM, oscillates in step with the same $\omega$. Here $m_{\text{red}}=\tfrac23$\,\si{kg},
 $\omega=\sqrt{90}=\SI{9.49}{rad/s}$ and $T=\SI{0.66}{s}$. Limiting case: as $m_2\to\infty$, $m_{\text{red}}\to m_1$ and we recover a
 single block on a spring fixed to a wall. This is the model of a vibrating diatomic molecule.}
 \end{challengebox}

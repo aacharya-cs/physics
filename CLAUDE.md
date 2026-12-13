@@ -17,7 +17,7 @@ grep -c "undefined" main.log               # expect 0 undefined references
 grep "Overfull" main.log                   # nothing over ~3pt is acceptable
 ```
 
-Baseline (2026-12-10, six volumes, after adding the missing syllabus experiments): 1330 pages (Foundations and Vol I to p. 260, Vol II pp. 261-406,
+Baseline (2026-12-13, six volumes, after the two-pass correctness and consistency audit): 1330 pages (Foundations and Vol I to p. 260, Vol II pp. 261-406,
 Vol III Oscillations and Waves pp. 407-610, Vol IV pp. 611-946, Vol V Optics pp. 947-1098, Vol VI Modern Physics
 pp. 1099-1330), 0 errors, 0 undefined references, no overfull boxes, 760 figures (all native, all cited in the text),
 about 545,000 words, 2467 labels; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
@@ -38,7 +38,7 @@ CI: `.github/workflows/build.yml` builds every push (latexmk with shell-escape, 
 undefined references, attaches `Physics.pdf` as the run's artifact, and on `main` replaces the PDF on the
 "Latest build" release (tag `latest-build`; link `releases/latest/download/Physics.pdf`). Deploying `main` to GitHub
 Pages (https://aacharya-cs.github.io/physics/Physics.pdf, opens in the browser) is on: the repository variable `DEPLOY_PAGES` is `true`. The first run passed (2026-11-16).
-Every Experimental Skills item of JEE Main, NEET and JEE Advanced has an "In the laboratory" subsection (`sec:lab-*`) in the chapter that teaches its theory (vernier and screw gauge in Vol I Ch 1, cited from later labs); uncertainties print as (82 \pm 2) via `\sisetup{uncertainty-mode=separate}`.
+Every Experimental Skills item of JEE Main, NEET and JEE Advanced has an "In the laboratory" subsection (`sec:lab-*`) in the chapter that teaches its theory (vernier and screw gauge in Vol I Ch 1, cited from later labs); uncertainties print as (82 \pm 2) and an explicit plus is kept (sign conventions need it) via `\sisetup{uncertainty-mode=separate, retain-explicit-plus}`. Terms fixed by the audit: escape speed and terminal speed (each glossed once as "velocity"), electron-volt, metre scale, callipers, spring constant for real springs; `Section~\ref`, never `\S\ref`; the Foundations cited as `\chref{ch:toolkit}`.
 `python3 tools/stylecheck.py [path]` checks the house style (em dashes, spelling, hard-coded numbers,
 duplicate labels); it should report 0 issues. Mark a deliberate exception with `% stylecheck: ok`.
 
@@ -82,8 +82,11 @@ duplicate labels); it should report 0 issues. Mark a deliberate exception with `
 
 Within a volume one symbol means one quantity. Across volumes a letter may be reused only when each
 volume's notation table says so (e.g. `\lambda` is the mean free path in Volume II and the decay
-constant in Volume V; `k` is the spring constant in Volume I and the neutron multiplication factor in
-Volume V). When a quantity from an earlier volume reappears, it keeps its earlier symbol (kinetic
+constant in Volume VI; `k` is the spring constant in Volume I and the neutron multiplication factor in
+Volume VI). Frequency is `f` in the Foundations and Volumes I, III, IV and VI, and `\nu` in Volume V only (where `f` is
+the focal length); a chapter that mentions NCERT's `\nu` says so once and then writes `f`. Volume I has no notation
+table: `k` is its spring constant, and also NCERT's radius of gyration (`I=Mk^2`, one paragraph of Ch 14) and a named
+constant in two worked examples (Ch 10, 13), never in a chapter where a spring appears. When a quantity from an earlier volume reappears, it keeps its earlier symbol (kinetic
 energy `K`, period `T_{\text{per}}` where `T` is taken, length `\ell`, spring constant `k`, CM).
 Volume II: temperature `T` (kelvin), Celsius `t_C`; `\alpha_\ell, \alpha_A, \alpha_V` expansion
 coefficients; `\gamma = C_p/C_v` only; specific heat `s`, molar heat capacity `C`; conductivity `K`;
@@ -122,7 +125,17 @@ magnetisation `\vM`, intensity `\vH`, susceptibility `\chi`; Earth's field `B_H,
 `\delta`; turns `N`; self and mutual inductance `L, M`, coupling coefficient `\kappa`, torsion constant `k` (Ch 8), helix pitch `h`, surface current density `J_s`; Curie constant `\mathcal{C}`, moment of inertia `I_{\text{rot}}`, mass density `\rho_m`, pole strength `q_m`
 (scopebox only); galvanometer resistance `R_G`, full-scale current `I_G`, figure of merit `\mathcal{F}` (Ch 8 lab; manuals write `k`), bridge and post-office-box arms `R_1, R_2, R_3`, unknown `X`, wire under test `\ell_{\mathrm w}`, `d` (Ch 7 labs), refractive index `n` (Ch 13 only), radiation pressure `P_{\text{rad}}`, Poynting vector `\vc{S}`; in Ch 7 `n` cells in series and `m` rows in parallel
 (carrier density is not used there), potential gradient `k` (Ch 7); stretch factor `k` (Ch 6); also tension `T` (Ch 1), resistivity `\rho` in Ch 11, spring constant `k`
-(Volume I meaning) where a real spring appears (Ch 5, 12), Planck's `h` (Ch 13). The opening's notation tables are the full
+(Volume I meaning) where a real spring appears (Ch 5, 12), Planck's `h` (Ch 13); electron mass `m_e` (never bare `m`),
+magnetic latitude `\lambda_m` (Ch 10), polygon sides `k` (one Ch 9 challenge problem), `\alpha` the temperature
+coefficient (Ch 6) and elsewhere a generic angle. AC instantaneous `v(t), i(t)`, amplitudes `V_0, I_0`,
+`V_{\text{rms}}, I_{\text{rms}}`, reactances `X_L, X_C`, impedance `Z`, phase `\phi`, resonance `\omega_0`, quality
+factor `\Qf`; wave intensity `\Inten`, wave number `k`, displacement current `I_d`; temperature `T`, Celsius
+`t_C`. Declared double uses (never two meanings in one chapter): `\rho` volume charge density (Ch 2-5),
+resistivity (Ch 6-7); `\sigma` surface charge density (Ch 2-5), conductivity (Ch 6); `\lambda` linear charge
+density (Ch 1-9), wavelength (Ch 13); `n` carrier density (Ch 6-8), turns per unit length (Ch 9, 11); `\tau`
+torque (Ch 2, 4, 8, 10), relaxation time (Ch 6), time constant (Ch 7, 11); `M` magnetisation (Ch 10),
+mutual inductance (Ch 11-12); `T` temperature (Ch 6, 10), period (Ch 8, 12, 13); `L` angular momentum (only
+the orbital moment of Ch 10), inductance (Ch 11-12); `\vp` dipole moment (Ch 2-5), momentum (Ch 13). The opening's notation tables are the full
 list; keep them in step with the chapters.
 Volume III (Oscillations and Waves): displacement `x` (oscillations), `y(x,t)` (waves); amplitude `A`; angular frequency `\omega`, frequency `f`
 (NCERT writes `\nu`; say so once), period `T` (the period only, except temperature `T` in Ch 5's sound section, where no
@@ -134,20 +147,16 @@ mode number `n`, mode frequency `f_n`; beat frequency `f_b`; Doppler observer an
 (`v_o` is orbital speed in Volume I); bulk and Young's moduli `B, Y`, adiabatic index `\gamma`, density `\rho`
 (Volume II symbols); moment of inertia `I` (Volume I). Ch 3: damping rate `\beta=b/2m` (sound level `\beta` in Ch 4), roots `s_1, s_2` of the characteristic equation
 (`s(x,t)` is sound displacement in Ch 4-6), amplitude-resonance frequency `\omega_r`, damping time constant `\tau=m/b` (torque `\tau`
-only in Ch 2), phase lag `\delta`, critical damping constant `b_c`, driving amplitude `F_0`, average power `\bar P`. Ch 2: torsion constant `\kappa`, spring length `\ell_s`, liquid column `\ell_c`, Earth radius `R_E`, pivot-to-CM distance `d`. Ch 4-6: longitudinal (sound) displacement `s(x,t)`, cross-section area `\mathcal{A}` (Ch 2, 4-6; `A` is the amplitude), reduced mass `m_{\text{red}}` (Ch 2), sound displacement amplitude `s_0`, pressure change `\Delta p` with amplitude `\Delta p_0`, power `P` (Ch 4), ambient pressure `P_0` (Ch 4-5). Part B (enriched 2026-12-08) also: gas or slab volume `V` and any pressure change `\Delta P` (Ch 4-5; `\Delta p` is the wave's excess pressure), average energy per length `\bar u`, hanging block mass `m_b`, radius of curvature `R_c` (Ch 5; `R` is the gas constant), half-sum and half-difference angles `\theta_\pm` (Ch 6 sum-to-product, `eq:sum-to-product`), resultant amplitude `A_{\text{res}}`, wind speed `w`, speed of approach or of a reflector `u`, Doppler-shifted wavelength `\lambda'`, heard and echo frequencies `f'`, `f''` (Ch 7). The string speed is derived once, in Ch 4 (`key:string-speed`); Ch 5 owns the speed of sound, Ch 6 the sum-to-product identity and the fitting rule for modes, Ch 7 one general Doppler derivation. AC instantaneous `v(t), i(t)`, amplitudes `V_0, I_0`,
-`V_{\text{rms}}, I_{\text{rms}}`, reactances `X_L, X_C`, impedance `Z`, phase `\phi`, resonance `\omega_0`, quality
-factor `\Qf`; wave intensity `\Inten`, wave number `k`, displacement current `I_d`; temperature `T`, Celsius
-`t_C`. Declared double uses (never two meanings in one chapter): `\rho` volume charge density (Ch 2-5),
-resistivity (Ch 6-7); `\sigma` surface charge density (Ch 2-5), conductivity (Ch 6); `\lambda` linear charge
-density (Ch 1-9), wavelength (Ch 13); `n` carrier density (Ch 6-8), turns per unit length (Ch 9, 11); `\tau`
-torque (Ch 2, 4, 8, 10), relaxation time (Ch 6), time constant (Ch 7, 11); `M` magnetisation (Ch 10),
-mutual inductance (Ch 11-12); `T` temperature (Ch 6, 10), period (Ch 8, 12, 13); `L` angular momentum (only
-the orbital moment of Ch 10), inductance (Ch 11-12); `\vp` dipole moment (Ch 2-5), momentum (Ch 13).
+only in Ch 2), phase lag `\delta`, critical damping constant `b_c`, driving amplitude `F_0`, average power `\bar P`. Ch 2: torsion constant `\kappa`, spring length `\ell_s`, liquid column `\ell_c`, Earth radius `R_E`, pivot-to-CM distance `d`. Ch 4-6: longitudinal (sound) displacement `s(x,t)`, cross-section area `\mathcal{A}` (Ch 2, 4-6; `A` is the amplitude), reduced mass `m_{\text{red}}` (Ch 2), sound displacement amplitude `s_0`, pressure change `\Delta p` with amplitude `\Delta p_0`, power `P` (Ch 4, 6), ambient pressure `P_0` (Ch 4-5), distance along a spring `s` (Ch 2 effective-mass derivation only), observer and source angles `\beta`, `\alpha` to the line of sight (Ch 7). Part B (enriched 2026-12-08) also: gas or slab volume `V` and any pressure change `\Delta P` (Ch 4-5; `\Delta p` is the wave's excess pressure), average energy per length `\bar u`, hanging block mass `m_b`, radius of curvature `R_c` (Ch 5; `R` is the gas constant), half-sum and half-difference angles `\theta_\pm` (Ch 6 sum-to-product, `eq:sum-to-product`), resultant amplitude `A_{\text{res}}`, wind speed `w`, speed of approach or of a reflector `u`, Doppler-shifted wavelength `\lambda'`, heard and echo frequencies `f'`, `f''` (Ch 7). The string speed is derived once, in Ch 4 (`key:string-speed`); Ch 5 owns the speed of sound, Ch 6 the sum-to-product identity and the fitting rule for modes, Ch 7 one general Doppler derivation.
 
 ## Style conventions (keep these consistent)
 
 - **A formal book, not a slide deck.** Text is black. Colour lives in the figures, not the prose;
   boxes are hairline rules, never filled panels.
+- **Impersonal voice; no "you".** Write objectively ("the ball falls", "a listener hears", "this shows"), never
+  "you/your" (owner, 2026-12-13); a direct quotation is marked `% stylecheck: ok`. **No comparisons with school
+  classes** ("Class 9 said...", "Class 10 trigonometry"): state what is needed and point to the Foundations instead.
+  `tools/stylecheck.py` checks both.
 - **No em dashes.** Use a comma, colon, semicolon, parentheses or a new sentence. En dashes (`--`)
   only for ranges and named pairs (work--energy).
 - **British spelling** (centre, metre, colour, behaviour, modelling).
@@ -237,7 +246,7 @@ The owner wants the book as close to native LaTeX as practical. Status and rules
   vectors in Ch 3, third-law pairs, Lami's three forces, cross product, paths coloured by category.
   Volume II: heat Q and heat current accent, work W plum; isotherms primary (hot/cold isotherms of a
   cycle crimson/primary), adiabats teal, isobars forest, isochores accent (they exchange only heat);
-  hot reservoir `cAmber!55` fill, cold `cEarth`. Volume V (Nuclei): proton pale accent disc, neutron `cMoon`
+  hot reservoir `cAmber!55` fill, cold `cEarth`. Volume VI (Nuclei): proton pale accent disc, neutron `cMoon`
   disc, alpha plum, electron and beta-minus primary, positron and beta-plus crimson, neutrino teal
   dashed, gamma and photon accent and always wavy (so never confused with a proton disc).
   Volume IV: E field accent (`efield`, `E line`), B field teal (`bfield`, `B line`), forces crimson,

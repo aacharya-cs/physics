@@ -7,7 +7,8 @@
 Reports, with file:line, anything the house style forbids in prose:
 em dashes, "i.e."/"e.g.", hard-coded chapter/section/figure numbers,
 colour or raw boxes in chapters, non-native figures, American spellings,
-"toward", and labels defined more than once anywhere in the book.
+"toward", the second person ("you"), comparisons with Class 9/10, and labels
+defined more than once anywhere in the book.
 Comments are ignored.
 """
 import re
@@ -35,7 +36,10 @@ CHECKS = [
         r'recognize|recognized|organize|organized|minimize|minimized|maximize|maximized|'
         r'ionize|ionized|ionization|polarize|polarized|vaporize|vaporization|crystallize|'
         r'normalize|normalized|summarize|summarized|emphasize|characterize|characterized|'
-        r'neighbor|favor|favorable|labor|vapor|sulfur|aluminum|program|counterclockwise|counter-clockwise)\b')),
+        r'neighbor|favor|favorable|labor|vapor|sulfur|aluminum|program|counterclockwise|counter-clockwise)\b')),    # impersonal voice (owner, 2026-12-13): no "you"; a quotation may be marked `% stylecheck: ok`
+    ('second person', re.compile(r"\b(?i:you|your|yours|yourself|yourselves)\b")),
+    # no comparisons with school classes below the syllabus (owner, 2026-12-13)
+    ('school-class comparison', re.compile(r'\bClass[~ ]?(?:9|10)\b|\bClass (?:IX|X)\b')),
 ]
 LABEL = re.compile(r'\\(?:ch)?label\{([^}]+)\}|\\figcaption\{([^}]+)\}')
 

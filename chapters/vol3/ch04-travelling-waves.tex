@@ -11,7 +11,7 @@ concepts in science. Let one oscillator nudge its neighbour, that neighbour nudg
 line. The \emph{motion} stays local, since each particle only jiggles about its own home, but the
 \emph{pattern} of that jiggling marches forward, carrying energy across a room, across an ocean, or across
 the vacuum of space. This travelling pattern is a \textbf{wave}, and it is how nearly all information
-reaches you: the sound of a voice, the light from a screen, the signal to a phone, the tremor of an
+arrives: the sound of a voice, the light from a screen, the signal to a phone, the tremor of an
 earthquake, the sonar ping that finds a shipwreck. The payoff of this part is that all of these, despite
 their very different media and scales, obey \emph{the same equation}. But first one has to be clear about
 the counter-intuitive fact at the heart of all wave motion: what actually travels, and what does not.
@@ -31,19 +31,19 @@ wave in this volume, and with it the speed of a wave on a string; the work done 
 \chref{ch:standing} lets waves meet.
 \end{motivbox}
 
-\begin{remarkbox}{What Class~9 said about waves, and what this chapter adds}
-The Class~9 chapter on sound gave the descriptive picture. Sound needs a medium and travels through it as a
-longitudinal wave of compressions and rarefactions. A wave has a wavelength, a frequency (written $\nu$
-there, $f$ in this book), an amplitude and a period, and its speed is $v=\nu\lambda$. Loudness goes with the
+\begin{remarkbox}{The descriptive picture of waves, and what this chapter adds}
+The usual first account of sound is descriptive. Sound needs a medium and travels through it as a
+longitudinal wave of compressions and rarefactions. A wave has a wavelength, a frequency (often written $\nu$;
+$f$ in this book), an amplitude and a period, and its speed is $v=f\lambda$. Loudness goes with the
 amplitude and pitch with the frequency; an echo returns after a delay fixed by the speed of sound, which is
 how SONAR measures the depth of the sea. All of that is right, and it is the starting point here. What it
 left loose is what this chapter tightens.
 \begin{itemize}
-\item \emph{What travels?} ``The sound travels to your ear'' does not say whether the air travels. It does
+\item \emph{What travels?} ``The sound travels to the ear'' does not say whether the air travels. It does
       not; only a pattern and its energy do (Section~\ref{sec:wave-types}).
-\item \emph{A picture, not a formula.} Class~9 drew the wave. Here one formula gives the displacement of
+\item \emph{A picture, not a formula.} The descriptive account draws the wave. Here one formula gives the displacement of
       every particle at every instant (Section~\ref{sec:progressive}).
-\item \emph{Why $v=\nu\lambda$, and who decides each quantity.} The source fixes the frequency, the medium
+\item \emph{Why $v=f\lambda$, and who decides each quantity.} The source fixes the frequency, the medium
       fixes the speed, and the wavelength follows (Section~\ref{sec:progressive}).
 \item \emph{Why the medium sets the speed.} Newton's second law applied to a piece of string gives the speed
       of a wave on it (Section~\ref{sec:wave-equation}).
@@ -63,7 +63,7 @@ matters is flagged.
 travelling wave are named in the 2026 syllabi of JEE (Main), NEET (UG) and JEE (Advanced), so
 Sections~\ref{sec:wave-types} to \ref{sec:wave-equation} are examinable in all three. The energy and intensity
 of a wave and the decibel are not named in any of them; they are kept because loudness, the inverse-square
-law and the intensity of light in Volume~V all rest on them, and because problems on sound use them freely.
+law and the intensity of light (\chref{ch:interference}) all rest on them, and because problems on sound use them freely.
 Examining bodies revise their lists, so check the current information bulletin.}
 
 \section{Wave Motion and Its Types}\label{sec:wave-types}
@@ -84,7 +84,7 @@ rises and falls as the hump passes over it, and is back where it started once th
 \begin{figure}[htbp]
 \centering
 \tikzfig{wav_pulse}
-\figcaption{fig:wav-pulse}{A pulse on a rope at three instants, a fixed time apart. The hump moves steadily
+\figcaption{fig:wav-pulse}{A pulse on a rope at four instants, a fixed time apart. The hump moves steadily
 to the right, but the marked particle (the dot) only moves up and then down along its own vertical line:
 the disturbance travels, the rope does not.}
 \end{figure}
@@ -120,7 +120,7 @@ direction in which the wave travels there are two possibilities, and the distinc
 everything from music to earthquakes to the design of polarising sunglasses.
 
 \textbf{Transverse: the particles move across the direction of travel.} Tie a rope to a doorknob, pull it
-taut, and flick your wrist up and down. A hump races along the rope towards the door, while every piece of
+taut, and flick the free end up and down. A hump races along the rope towards the door, while every piece of
 rope moves only up and down, at right angles to the hump's travel. That is a transverse wave: particle
 motion perpendicular to wave motion. A sinusoidal transverse wave has visible \textbf{crests} (greatest
 upward displacement) and \textbf{troughs} (greatest downward displacement), as in
@@ -146,7 +146,7 @@ Instead of crests and troughs it has \textbf{compressions} (particles crowded, p
 \textbf{rarefactions} (particles spread out, pressure below normal), as in
 Figure~\ref{fig:wav-longitudinal}. Sound is the great example: a loudspeaker cone pushes forward,
 squeezing the air ahead of it, then pulls back, rarefying it, and this pressure pattern, not any sideways
-wiggle, is what travels to your ear at about \SI{343}{m/s}. Seismic P-waves and compression pulses in
+wiggle, is what travels to the ear at about \SI{343}{m/s}. Seismic P-waves and compression pulses in
 liquids are longitudinal too.
 
 \begin{figure}[htbp]
@@ -158,7 +158,7 @@ short arrows join each particle's home to where it is). Where neighbours have mo
 row is crowded (a compression); where they have moved apart it is thinned (a rarefaction).}
 \end{figure}
 
-Try both on one slinky: flick it sideways for a transverse pulse, push and pull it for a longitudinal one.
+One slinky carries both: flicked sideways, it carries a transverse pulse; pushed and pulled, a longitudinal one.
 Same medium, same tension, two different waves, distinguished only by the direction of the particle
 motion. In a longitudinal wave we write the displacement of a particle from its home as $s(x,t)$ rather
 than $y$, as a reminder that it lies \emph{along} the $x$-axis, the line of travel; the mathematics of
@@ -228,7 +228,7 @@ travelling) wave.
 
 Before any algebra, meet the quantities one at a time, because everything in this part is built from
 them. A wave repeats in \emph{two} distinct ways: in space (photograph a water wave and the crests are
-evenly spaced) and in time (float at one spot and you bob up and down at a steady rhythm). Each kind of
+evenly spaced) and in time (a float at one spot bobs up and down at a steady rhythm). Each kind of
 repetition has its own measuring stick, and each stick comes in two versions, an everyday one and a
 mathematician's one. That is why there seem to be so many symbols; really there are two ideas, each in two
 forms (Figure~\ref{fig:wav-vocab}).
@@ -246,8 +246,8 @@ forms (Figure~\ref{fig:wav-vocab}).
 \end{itemize}
 Why keep both? $\lambda$ is what one measures; $k$ is what the mathematics wants. Recall that an angle in
 \textbf{radians} is arc length divided by radius, so a full turn, $360^\circ$, is $2\pi$ radians, and
-$1\ \text{rad}\approx57.3^\circ$ (the Foundations open with this). The sine of physics takes its angle in
-radians (Foundations, Section~\ref{sec:f-sinusoid}), so a position $x$ can enter a sine only after being
+$\SI{1}{rad}\approx57.3^\circ$ (the Foundations open with this). The sine of physics takes its angle in
+radians (\chref{ch:toolkit}, Section~\ref{sec:f-sinusoid}), so a position $x$ can enter a sine only after being
 converted to an angle, and $kx$ is exactly ``metres converted to radians'': one wavelength, $x=\lambda$, gives
 $kx=2\pi$, one full cycle.
 \end{defbox}
@@ -329,9 +329,9 @@ problem, read the units.
 
 The Foundations (Section~\ref{sec:f-wave}) wrote down $y=A\sin(kx-\omega t)$ by sliding a fixed shape
 along the $x$-axis, as mathematics. Here the same formula is built from the physics of a medium, which shows
-\emph{why} the shape slides. The one idea needed is a delay, and it is familiar: a friend \SI{343}{m} away
-claps at noon, and you hear the clap one second after noon, because sound covers \SI{343}{m} each second.
-Turn that round: what you hear at any moment is what your friend did one second \emph{earlier}.
+\emph{why} the shape slides. The one idea needed is a delay, and it is familiar: a person \SI{343}{m} away
+claps at noon, and a listener hears the clap one second after noon, because sound covers \SI{343}{m} each second.
+Turn that round: what the listener hears at any moment is what the clapper did one second \emph{earlier}.
 
 \begin{derivbox}{The displacement relation from a delayed oscillation}\label{der:wav-delay}
 \emph{Assumptions.} A long string lies along the $x$-axis. Its end at $x=0$ is moved up and down in simple
@@ -349,7 +349,7 @@ so that the answer comes out in the standard form, as Step~3 shows.)
 
 \stepn{2} \textbf{Delay the motion.} The disturbance needs a time $x/v$ to travel from the end to the particle
 at $x$. So that particle does at time $t$ exactly what the end did at the earlier time $t-x/v$
-(Figure~\ref{fig:wav-delay}), just as you hear at noon plus one second what your friend did at noon. In
+(Figure~\ref{fig:wav-delay}), just as the listener hears at noon plus one second what the clapper did at noon. In
 symbols, replace $t$ by $t-x/v$ in the motion of the end:
 \[
 y(x,t)=y\Big(0,\;t-\frac{x}{v}\Big)=A\sin\Big[-\omega\Big(t-\frac{x}{v}\Big)\Big].
@@ -841,7 +841,7 @@ the pull $F_T$ has a transverse (upward) component $F_T\sin\theta$ and a compone
 (Figure~\ref{fig:wav-components}). The slope of the string is rise over run, which for the small right
 triangle of the figure is $\tan\theta$, so $\tan\theta=\partial y/\partial x$. For a small angle,
 $\sin\theta\approx\tan\theta\approx\theta$ (in radians) and $\cos\theta\approx1$ (the small-angle
-approximation, Foundations Section~\ref{sec:approx}). So
+approximation, \chref{ch:toolkit}, Section~\ref{sec:approx}). So
 \[
 \text{transverse component}\approx F_T\,\frac{\partial y}{\partial x},\qquad
 \text{component along }x\approx F_T .
@@ -963,7 +963,7 @@ frequency: the source chooses those, and the string chooses $v$. \emph{Check.} T
 speed, as shown above; and with no tension ($F_T\to0$) the speed falls to zero, since a slack string passes
 nothing on. \emph{Limits.} Those of the derivation: small slopes, so that the tension stays $F_T$; a
 perfectly flexible, uniform string; and a tension much larger than the string's weight. (A hanging rope breaks
-the last two: its tension grows towards the top, and so does the speed of a pulse on it, \chref{ch:wavespeed}.)
+the last: its tension grows towards the top, so it is not uniformly stretched, and so does the speed of a pulse on it, \chref{ch:wavespeed}.)
 What goes wrong when the slopes are not small is described next.
 \end{keybox}
 
@@ -981,7 +981,7 @@ components drift apart.
 
 \section{Energy and Intensity}\label{sec:wave-energy}
 
-A wave transports energy without transporting matter. How much? The sunlight on your face, the sound that
+A wave transports energy without transporting matter. How much? The sunlight on a face, the sound that
 damages hearing, the ocean swell that erodes a cliff and the seismic wave that topples a building are all
 questions about how much energy a wave carries per second, and how that depends on its amplitude and
 frequency.
@@ -1006,7 +1006,7 @@ along the axis and rises by $dy=(\partial y/\partial x)\,dx$, so by Pythagoras i
 \sqrt{dx^2+dy^2}=dx\sqrt{1+\Big(\frac{\partial y}{\partial x}\Big)^2}
 \approx dx\left[1+\frac12\Big(\frac{\partial y}{\partial x}\Big)^2\right],
 \]
-using the binomial approximation $\sqrt{1+\epsilon}\approx1+\tfrac12\epsilon$ for small $\epsilon$ (Foundations
+using the binomial approximation $\sqrt{1+\epsilon}\approx1+\tfrac12\epsilon$ for small $\epsilon$ (Foundations,
 Section~\ref{sec:approx}). So the piece is longer than $dx$ by $\tfrac12(\partial y/\partial x)^2dx$.
 
 \stepn{3} \textbf{Potential: the work to stretch it.} Lengthening the piece means pulling its ends apart against
@@ -1027,7 +1027,7 @@ is $\mu(\partial y/\partial t)^2$.
 \stepn{5} \textbf{For the sinusoid} $y=A\sin(kx-\omega t)$, $\partial y/\partial t=-\omega A\cos(kx-\omega t)$, so
 the energy per unit length is $\mu\omega^2A^2\cos^2(kx-\omega t)$. The average of $\cos^2$ over a cycle is
 $\tfrac12$: since $\sin^2+\cos^2=1$ at every instant, and $\sin^2$ and $\cos^2$ are the same curve shifted by a
-quarter cycle, each must average to one half (Foundations Section~\ref{sec:f-average}). So the average energy
+quarter cycle, each must average to one half (\chref{ch:toolkit}, Section~\ref{sec:f-average}). So the average energy
 per unit length is
 \[
 \bar u=\tfrac12\mu\omega^2A^2 .
@@ -1222,7 +1222,7 @@ disproportionate punch, and why intensity, not amplitude, is what the ear and th
 A small source radiating equally in all directions (a \emph{point source}) sends its power out through
 spheres of ever larger area (Figure~\ref{fig:wav-sphere}). If no energy is absorbed on the way, the same
 power $\bar P$ crosses every sphere centred on the source, and a sphere of radius $r$ has surface area
-$4\pi r^2$ (Class~10 mensuration), so
+$4\pi r^2$, so
 \[
 \boxed{\;\Inten=\frac{\bar P}{4\pi r^2}\;}\qquad\Longrightarrow\qquad\Inten\propto\frac1{r^2},
 \qquad s_0\propto\frac1r .
@@ -1257,7 +1257,7 @@ carries $10^{12}$ times as much power per square metre. Because the ear spans so
 because it judges loudness roughly by ratios (a tenfold rise in intensity sounds about ``twice as loud''
 whatever the starting level), loudness is measured on a logarithmic scale.
 
-A one-line recall of the logarithm (Foundations, Section~\ref{sec:explog}): $\log_{10}N$ is the power to which
+A one-line recall of the logarithm (\chref{ch:toolkit}, Section~\ref{sec:explog}): $\log_{10}N$ is the power to which
 $10$ must be raised to give $N$, so $\log_{10}1000=3$ and $\log_{10}10^{-12}=-12$. It turns multiplying into
 adding, $\log_{10}(ab)=\log_{10}a+\log_{10}b$, which is exactly what a scale of ratios needs. One value is worth
 remembering: $\log_{10}2\approx0.301$.

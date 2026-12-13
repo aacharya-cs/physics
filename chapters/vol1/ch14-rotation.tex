@@ -11,7 +11,7 @@ a short one cannot. \emph{Moment of inertia} measures a body's resistance to ang
 why a figure skater spins faster with her arms drawn in. \emph{Angular momentum} is the rotational partner of
 linear momentum and is conserved when no external torque acts; it is the reason a gyroscope holds its orientation and a collapsing
 star core spins up to tens of revolutions per second, and the way a torque changes it explains why a spinning top precesses instead of falling over. (It is not,
-despite a popular myth, what keeps a moving bicycle upright: steering geometry matters far more.)
+despite a popular myth, what keeps a moving bicycle upright: steering, not spin, is what matters.)
 
 The central equation is $\tau=I\alpha$, the rotational form of Newton's second law, and the chapter is careful
 about where it holds. It also derives the standard moments of inertia rather than quoting them, and proves
@@ -23,7 +23,7 @@ Rotational mechanics reuses a few letters, so fix them now.
 \item $\vL$ (and its magnitude $L$) is \textbf{angular momentum} throughout this chapter, as is
       universal usage.
 \item Because of that, the \textbf{length of a rod} is written $\ell$ here, not $L$ as in the earlier
-      chapters. Where you see $M\ell^{2}$ it is a length; where you see $L=I\omega$ it is angular
+      chapters. In $M\ell^{2}$ it is a length; in $L=I\omega$ it is angular
       momentum.
 \item $I$ is always a moment of inertia, with $I_{\text{cm}}$ reserved for the axis through the centre
       of mass.
@@ -46,7 +46,7 @@ product is the cross product, and everything in this chapter is built from it.
 \begin{defbox}{Vector (cross) product}
 $\A\ex\B=AB\sin\theta\,\uhat{n}$, where $A$ and $B$ are the magnitudes, $\theta$ ($0\le\theta\le\pi$) is
 the angle between the vectors, and $\uhat{n}$ is a unit vector. The product is a \emph{vector} of magnitude $AB\sin\theta$, perpendicular to both $\A$
-and $\B$, pointing along the direction your right thumb gives when the fingers curl from $\A$ to $\B$. It
+and $\B$, pointing along the direction the right thumb gives when the fingers curl from $\A$ to $\B$ (Figure~\ref{fig:cross}). It
 is anti-commutative ($\A\ex\B=-\B\ex\A$) and vanishes when the vectors are parallel. In components it is
 the determinant below, with $\ihat,\jhat,\khat$ the unit vectors along the axes (\chref{ch:vectors}):
 \[
@@ -162,7 +162,8 @@ $d_{\text{effort}}/d_{\text{load}}$: a small effort raises a large load, at the 
 \begin{trapbox}{the freedom to choose any point is an equilibrium privilege}
 For a body that is \emph{accelerating}, the net force is not zero, and torques about different points
 differ. Moments may then be taken only about a fixed axis or about the centre of mass (see the scope of
-$\tau=I\alpha$ below), which is why \chref{ch:circdyn} took moments about $G$ for the cornering cyclist.
+$\tau=I\alpha$ below), or, with care, about the contact point of a body rolling without slipping
+(\chref{ch:rolling}), which is why \chref{ch:circdyn} took moments about $G$ for the cornering cyclist.
 \end{trapbox}
 
 \subsection{In the laboratory: the mass of a body with a metre scale}\label{sec:lab-metre-scale}
@@ -441,8 +442,8 @@ The two agreeing is a good check that the theorem does what it claims.
 \end{derivbox}
 
 \section{The Two Theorems}
-Integration is laborious, and for most examination problems unnecessary. The two theorems below let you take a standard result you
-already know and transport it to a new axis in a single line. One handles a shift to a parallel axis and
+Integration is laborious, and for most examination problems unnecessary. The two theorems below take a standard result that is
+already known and transport it to a new axis in a single line. One handles a shift to a parallel axis and
 works for any body at all; the other relates three mutually perpendicular axes but works only for flat
 bodies. Figure~\ref{fig:theorems} sets the two side by side.
 
@@ -511,8 +512,8 @@ which is how the rotation of the whole body connects to the motion of its parts.
 \end{keybox}
 
 Before deriving $\tau=I\alpha$ it is worth seeing how completely rotation mirrors translation,
-because that mapping turns a subject which looks new into one you already know. The angular-momentum rows are previewed
-here and derived in \S\ref{sec:angmom14}.
+because that mapping turns a subject which looks new into one already known. The angular-momentum rows are previewed
+here and derived in Section~\ref{sec:angmom14}.
 
 \begin{tablebox}{The translation--rotation dictionary}
 \centering
@@ -575,7 +576,7 @@ The law $\tau=I\alpha$ has two blind spots. It cannot handle a body whose $I$ ch
 drawing in her arms, and it says nothing about a lone particle that is not part of a rigid body, such as a
 planet. Both are covered by the rotational partner of momentum, just as $\vF=d\vp/dt$ is more general than
 $\vF=m\va$. Its conservation needs only that no external \emph{torque} acts, and a force aimed through the
-axis exerts none, however large; so it lets you predict the end of a spinning process without following
+axis exerts none, however large; so it predicts the end of a spinning process without following
 the middle.
 
 \begin{motivbox}{Why angular momentum matters}
@@ -594,7 +595,7 @@ For a particle with linear momentum $\vp=m\vv$ at position $\vr$ from a chosen p
 $\vL=\vr\ex\vp=m(\vr\ex\vv)$, a vector of magnitude $L=mvr_\perp$. Units: \si{kg.m^2/s} (equivalently
 \si{J.s}). For a rigid body rotating about a
 fixed axis, the component of angular momentum along that axis is $L=I\omega$; the full vector $\vL=I\vomega$
-holds when the axis is an axis of symmetry, which covers every case in this book. The rotational form of
+holds when the axis is a principal axis (an axis of symmetry is one), which covers every case in this book. The rotational form of
 Newton's second law (derived below) is
 \[
 \vtau_{\text{ext}}=\frac{d\vL}{dt},\qquad\text{so}\qquad \vtau_{\text{ext}}=0\ \Rightarrow\ \vL=\text{constant}.
@@ -602,7 +603,7 @@ Newton's second law (derived below) is
 \end{defbox}
 
 In words, $L=mvr_\perp$ is momentum times its ``miss distance'' $r_\perp$ from the chosen point. A car
-driving straight past you has angular momentum about you, although it never rotates: angular momentum
+driving straight past an observer has angular momentum about the observer, although it never rotates: angular momentum
 measures circulation about a point, and a body need not be turning to have it.
 
 \begin{derivbox}{Why $L=I\omega$ for a rigid body}
@@ -629,12 +630,12 @@ constant $I$, $dL/dt=I\,d\omega/dt=I\alpha$, which recovers $\tau=I\alpha$ as a 
 \subsection{The direction of angular momentum, and why tops stay up}
 
 So far we have used only the size of $\vL$; its direction carries just as much physics. For a spinning body, $\vL$ points \emph{along the axis of rotation}, in the sense given by the right hand:
-curl your fingers the way the body turns, and your thumb points along $\vL$. No particle moves in that
+with the fingers curled the way the body turns, the thumb points along $\vL$. No particle moves in that
 direction (every particle circles \emph{around} the axis), but it is the one direction the spinning
 singles out.
 
 \begin{remarkbox}{Why a spinning body resists tipping}
-To \emph{change} $\vL$ you must apply a torque, and $\Delta\vL$ points along the torque, not along $\vL$.
+To \emph{change} $\vL$ a torque must be applied, and $\Delta\vL$ points along the torque, not along $\vL$.
 A fast-spinning top has a large $\vL$ along its axis; gravity's torque, trying to topple it, is horizontal
 and \emph{perpendicular} to $\vL$. A perpendicular torque cannot lengthen or shorten $\vL$, only swivel
 it, so instead of falling, the axis slowly sweeps around in a cone. This sideways sweep is
@@ -706,7 +707,7 @@ front and rear halves in opposite senses, with different $I$; the total stays ze
 Angular momentum is conserved when the net external \emph{torque} is zero, a condition independent of
 whether the net force is zero. Gravity acts on the skater, the diver, and the falling cat the whole time,
 but in a uniform field it acts \emph{at the centre of mass}, so its torque about the CM is zero, and $L$
-about the CM is conserved regardless. Always check torque about your chosen axis, not whether forces are
+about the CM is conserved regardless. Always check the torque about the chosen axis, not whether forces are
 present.
 \end{trapbox}
 
@@ -720,7 +721,7 @@ orbital angular momentum is a whole-number multiple of $\hbar$, never $1.3\hbar$
 \emph{spin} has a component of $\pm\tfrac12\hbar$ along any axis. Nothing in this chapter can express such
 a staircase of values. We never notice it because the step is tiny: a
 spinning skater has $L\sim\SI{10}{kg.m^2/s}$, about $10^{35}$ steps, so at human scale $L$ looks
-perfectly continuous, as a beach looks smooth until you pick up a handful of sand.
+perfectly continuous, as a beach looks smooth until a handful of sand is picked up.
 
 \why{Notice \emph{which half survives}. Conservation of $\vL$ holds \emph{exactly} in quantum mechanics. What fails is only the unspoken assumption that
 $L$ is \emph{continuous}. The deep conservation law outlives the picture that produced it. In Bohr's model the quantisation of $L$ is the single new rule that, added to
@@ -828,7 +829,7 @@ I=\tfrac{1}{2}MR^{2}+MR^{2}=\tfrac{3}{2}MR^{2}.
 
 \stepn{3} \textbf{The lesson.} Both parts used the parallel-axis theorem, but part (a) needed the
 perpendicular-axis theorem \emph{first} to obtain a starting value. Identify the axis through the centre
-of mass that is \emph{parallel} to your target axis before you shift.
+of mass that is \emph{parallel} to the target axis before shifting.
 \ans{$\tfrac{5}{4}MR^{2}$ and $\tfrac{3}{2}MR^{2}$}
 \end{exbox}
 
@@ -1032,7 +1033,7 @@ rotational twin of \chref{ch:straightline}.}
 {Use the exact analogues of the straight-line equations: $\omega=\omega_0+\alpha t$,
 $\theta=\omega_0 t+\tfrac{1}{2}\alpha t^2$, and $\omega^2=\omega_0^2+2\alpha\theta$. If $\alpha$ varies with
 time, integrate instead ($\omega=\int\alpha\,dt$, $\theta=\int\omega\,dt$).}
-{Mixing revolutions with radians ($1$ rev $=2\pi$ rad), or using the constant-$\alpha$ formulas when
+{Mixing revolutions with radians ($1$ rev $=2\pi$\,\si{rad}), or using the constant-$\alpha$ formulas when
 $\alpha$ is not constant.}
 {A wheel starting from rest reaches \SI{20}{rad/s} in \SI{4}{s} under constant angular acceleration. How
 many radians does it turn in that time?}

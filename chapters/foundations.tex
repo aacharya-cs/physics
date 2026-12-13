@@ -6,8 +6,8 @@
 Physics is stated in mathematics, and a derivation that keeps stopping to justify its algebra is
 hard to follow. This chapter collects, in one place, the mathematical tools the rest of the book
 relies on, so that later arguments need not break off to explain a technique. Nothing here is examined
-for its own sake. What is examined, constantly, is whether you can reach for the right tool at the
-right moment, and that is a skill best built before the physics arrives to distract you.
+for its own sake. What is examined, constantly, is the ability to reach for the right tool at the
+right moment, and that is a skill best built before the physics arrives to distract from it.
 
 The first seven sections hold sixteen tools, and each one earns its place by appearing in a later chapter; each entry ends
 with a pointer to where it is used. The first twelve serve mechanics (Volume~I) and everything after it;
@@ -17,8 +17,8 @@ probability per unit time, are first needed for heat and gases (Volume~II) and f
 sinusoids, oscillation and phasors, are the mathematical foundations of oscillations and waves (Volume~III)
 and of electricity and magnetism (Volume~IV); they are longer than the others, because there the
 mathematics carries much of the physics, and they are best read just before those volumes. Read the chapter once now, quickly, for orientation. Then return
-to it whenever a step in a derivation feels unfamiliar. The test of whether you have understood a
-tool is not whether you can state it but whether you can say what it is \emph{for}: the dot product
+to it whenever a step in a derivation feels unfamiliar. The test of understanding a
+tool is not stating it but saying what it is \emph{for}: the dot product
 answers ``how much along?'', the derivative answers ``how fast, right now?'', the integral answers
 ``how much, in total?''.
 
@@ -43,7 +43,7 @@ measure fit for calculus is that, in radians and only in radians, $\sin\theta\ap
 $\theta$ and $\frac{d}{d\theta}\sin\theta=\cos\theta$; in degrees every such result carries an extra
 factor $\pi/180$. A full turn is $2\pi$ radians, so
 \[
-180^\circ=\pi\ \text{rad},\qquad 1\ \text{rad}\approx57.3^\circ.
+180^\circ=\pi\,\si{rad},\qquad \SI{1}{rad}\approx57.3^\circ.
 \]
 \emph{Used in:} arc length and angular displacement (\chref{ch:circkin}), $v=\omega r$ (\chref{ch:circkin}), and every
 rotational formula in \chsref{ch:rotation}{ch:rolling}. \textbf{An angle that stands on its own in a
@@ -91,7 +91,7 @@ slope itself, so the component along the slope is the one opposite $\theta$: $mg
 ``adjacent or opposite to the angle I have marked?'' rather than reciting a formula.
 \end{trapbox}
 
-Class~10 trigonometry stops at a single angle. Oscillations and waves need one more step: the sine and cosine of
+Elementary trigonometry deals with a single angle. Oscillations and waves need one more step: the sine and cosine of
 a \emph{sum} of two angles, because adding two sinusoids, or shifting one by a phase, produces exactly such
 sums. Resolution, done twice, gives them.
 
@@ -150,7 +150,7 @@ other, and for non-zero vectors it vanishes exactly when they are perpendicular.
 \textbf{Vector (cross) product:} returns a \emph{vector} $\vc{A}\ex\vc{B}$ of magnitude $AB\sin\theta$,
 perpendicular to both $\vc{A}$ and $\vc{B}$, its sense fixed by a right-hand rule. Its magnitude is the
 \emph{area} of the parallelogram they span, and it vanishes when the vectors are parallel. (The
-component forms, the right-hand rule and worked uses of both products are in \S\ref{sec:vecprod}.) \emph{Used in:} torque $\vtau=\vr\ex\vF$ and angular
+component forms, the right-hand rule and worked uses of both products are in \chref{ch:vectors}, Section~\ref{sec:vecprod}.) \emph{Used in:} torque $\vtau=\vr\ex\vF$ and angular
 momentum $\vL=\vr\ex\vp$ (\chref{ch:rotation}).
 
 \medskip
@@ -289,7 +289,7 @@ moment-of-inertia calculation, where the ``slices'' are literal pieces of the bo
 \tikzfig{tk_integral}
 \figcaption{fig:tkint}{Why an integral is an area. Coarse strips (left) already approximate the region;
 making them finer (right) makes the approximation exact in the limit. This is the picture to hold when a
-derivation says ``take an element $dm$ and integrate''; you are adding up slices.}
+derivation says ``take an element $dm$ and integrate''; it means adding up slices.}
 \end{figure}
 
 \begin{methodbox}{The pattern behind every $\int r^2\,dm$}
@@ -326,7 +326,7 @@ the conical pendulum (\chref{ch:circdyn}), and anywhere a curved arc is replaced
 \begin{figure}[htbp]
 \centering
 \tikzfig{tk_smallangle}
-\figcaption{fig:tksmall}{Left: in a wedge of angle $\theta$ the perpendicular $R\sin\theta$, the arc $R\theta$ and the tangent $R\tan\theta$ always come in that order, and they close up on one another as the wedge narrows. Right: the three graphs leave the origin with the same slope, which is exactly why the approximation works. In the shaded band ($\theta<10^\circ$) all three agree within one percent; beyond it they part, $\tan\theta$ fastest.}
+\figcaption{fig:tksmall}{Left: in a wedge of angle $\theta$ the perpendicular $R\sin\theta$, the arc $R\theta$ and the tangent $R\tan\theta$ always come in that order, and they close up on one another as the wedge narrows. Right: the three graphs leave the origin with the same slope, which is exactly why the approximation works. In the shaded band ($\theta<10^\circ$) all three agree to about one percent; beyond it they part, $\tan\theta$ fastest.}
 \end{figure}
 
 \begin{defbox}{The binomial approximation}
@@ -354,7 +354,7 @@ reason. Deciding which to keep is part of the physics. \emph{Used in:} finding t
 $y=ut-\tfrac12gt^{2}$ (\chref{ch:projectiles}), where one root is the launch instant and the other the landing.
 \end{keybox}
 
-\begin{methodbox}{Simultaneous equations, and eliminating the unknown you do not want}
+\begin{methodbox}{Simultaneous equations, and eliminating an unwanted unknown}
 Connected-body problems produce one equation per body sharing a common unknown. The usual technique:
 \textbf{add or subtract the equations so that the unwanted unknown cancels.} For the Atwood machine
 (two masses hung over a pulley, $m_1>m_2$, joined by a string of tension $T$),
@@ -655,7 +655,7 @@ Each member of a large collection of independent unstable nuclei has $\lambda=\S
 the probability that a given nucleus (a) decays within the next \SI{1.0}{s}, (b) survives the next
 \SI{10}{s}, (c) decays within the next \SI{10}{s}.
 
-\stepn{1} (a) $1-e^{-0.10}=0.095$. The shortcut $\lambda\,\Delta t=0.10$ is within $5\%$, because
+\stepn{1} (a) $1-e^{-0.10}=0.095$. The shortcut $\lambda\,\Delta t=0.10$ is about $5\%$ high, because
 $\lambda\,\Delta t$ is small.
 
 \stepn{2} (b) $S=e^{-\lambda t}=e^{-1}=0.37$.
@@ -896,8 +896,8 @@ conservative, with $U=-\tfrac12cr^{2}$. The swirl is not: carried round the circ
 gains $2\pi ca^{2}$ of work every lap, so no single value of $U$ could be attached to its starting point.
 \end{derivbox}
 
-\inwords{A field is conservative when the work it does depends only on where you start and where you
-finish. Then, and only then, can the work be stored as potential energy and recovered.}
+\inwords{A field is conservative when the work it does depends only on where the path starts and where it
+finishes. Then, and only then, can the work be stored as potential energy and recovered.}
 
 \begin{trapbox}{a few zero loops do not make a field conservative}
 A field can have zero circulation round many loops and still not be conservative. The swirl whose
@@ -1131,7 +1131,7 @@ a patch seen edge-on subtends none. Also, $2\pi(1-\cos\alpha)$ uses the \emph{ha
 \subsection{Symmetry arguments}\label{sec:f-symmetry}
 
 The third question is what the shape of a source says about its field before any calculation. The tool is
-a simple principle: \emph{if you move a source in a way that leaves it looking exactly the same, its field
+a simple principle: \emph{if a source is moved in a way that leaves it looking exactly the same, its field
 must look exactly the same too}. The field is produced by the source and by nothing else, so it cannot
 pick out a direction that the source does not pick out.
 
@@ -1297,7 +1297,7 @@ whose solution it is, its averages over a cycle, a picture (the phasor) that tur
 differentiating sinusoids into geometry, and the travelling wave. This section is the mathematics only:
 it assumes just the derivatives of $\sin$ and $\cos$ and the idea of a rate, and the physics of
 oscillations and waves (why a restoring force gives this equation, what sets a wave's speed) is built in
-Volume~III (\chref{ch:shm}, \chref{ch:travelling}).
+Volume~III (\chref{ch:shm}, \chref{ch:travelling}, \chref{ch:wavespeed}).
 
 \textbf{A note on symbols.} Angular frequency is $\omega$ (in \si{rad/s}) and frequency $f$ (in hertz,
 \si{Hz}, cycles per second). The period, the time for one cycle, is written $T$, as it is throughout Volume~III and in the Volume~IV
@@ -1351,7 +1351,7 @@ the same frequency, and $\omega$ is in radians per second, so $\omega=2\pi f$, n
 \subsection{The equation \texorpdfstring{$d^2x/dt^2=-\omega^2x$}{d2x/dt2 = -omega2 x}}\label{sec:f-shm}
 
 Why do sinusoids appear so often? Because a whole family of physical systems obey the same equation, and
-the sinusoid is its solution. Pull a mass $m$ on a spring of spring constant $k$ (here $k$ has its Volume~I
+the sinusoid is its solution. Pull a mass $m$ on a spring with spring constant $k$ (here $k$ has its Volume~I
 meaning) a distance $x$ from equilibrium and the spring pulls back with force $-kx$, so Newton's second law
 gives $m\,d^{2}x/dt^{2}=-kx$. The charge $q$ on a capacitor of capacitance $C$ discharging through a coil of
 inductance $L$ obeys $d^{2}q/dt^{2}=-q/(LC)$ (\chref{ch:ac}). In both, the acceleration is proportional to
@@ -1423,11 +1423,11 @@ and $dx/dt=\SI{8.0}{cm/s}$. Find the period, the amplitude and the initial phase
 \stepn{2} $A=\sqrt{x_0^{2}+(v_0/\omega)^{2}}=\sqrt{3.0^{2}+4.0^{2}}=\SI{5.0}{cm}$.
 
 \stepn{3} $\sin\phi=x_0/A=0.60$ and $\cos\phi=v_0/(\omega A)=8.0/10=0.80$, both positive, so $\phi$ is
-in the first quadrant: $\phi=0.64$ rad ($36.9^\circ$). Checking both sine and cosine matters, because
+in the first quadrant: $\phi=\SI{0.64}{rad}$ ($36.9^\circ$). Checking both sine and cosine matters, because
 $\tan\phi=0.75$ alone would also allow $\phi+\pi$.
 
 \stepn{4} $x=5.0\sin(2.0\,t+0.64)$ in centimetres, with $t$ in seconds.
-\ans{$T=\SI{3.1}{s}$, $A=\SI{5.0}{cm}$, $\phi=0.64$ rad}
+\ans{$T=\SI{3.1}{s}$, $A=\SI{5.0}{cm}$, $\phi=\SI{0.64}{rad}$}
 \end{exbox}
 
 \textbf{Where the model stops working.} The equation $\ddot x=-\omega^{2}x$ is an idealisation in two ways.
@@ -1653,7 +1653,7 @@ whole pattern has shifted towards $+x$. Right: the history at one place, $y$ aga
 period $T$. The two graphs have the same shape, but one has distance along its axis and the other time.}
 \end{figure}
 
-Here $k$ is the wave number, as it is throughout Volume~IV, not the spring constant of the previous
+Here $k$ is the wave number, as it is in Part~B of Volume~III and in \chref{ch:emwaves}, not the spring constant of the previous
 subsection; and $\lambda$ is a wavelength, not the linear density of Section~\ref{sec:fields}. The notation
 table of each volume says which meaning holds in which chapter.
 

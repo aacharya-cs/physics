@@ -111,7 +111,7 @@ charge, not an energy. \ans{$\SI{1.1e4}{C}$; $6.8\times10^{22}$ electrons}
 \begin{trapbox}{current has a direction but is not a vector}
 Currents meeting at a junction add as numbers, whatever the angles between the wires: \SI{2}{A} and
 \SI{3}{A} arriving along wires at $90^\circ$ to each other leave as \SI{5}{A}, not as
-$\sqrt{2^2+3^2}$\,A. The arrow on a current only says which way along the wire the charge goes. The
+$\sqrt{2^2+3^2}$\,\si{A}. The arrow on a current only says which way along the wire the charge goes. The
 quantity that is a vector is the current density, defined next.
 \end{trapbox}
 
@@ -192,7 +192,7 @@ real wire it would be invisible on this scale.}
 \end{figure}
 
 Now switch on a field $\vE$. Between collisions every electron feels the force $-e\vE$ and accelerates with
-$\va=-e\vE/m$, where $m$ is the electron's mass. Its path is bent, as in
+$\va=-e\vE/m_e$, where $m_e$ is the electron's mass. Its path is bent, as in
 Figure~\ref{fig:cur-drift-path}(b), and it gains a little velocity against the field before the next
 collision randomises its direction again. The gain is lost at each collision, but it is regained during
 each flight, so on average the electrons acquire a small steady velocity against the field, superposed on
@@ -203,23 +203,23 @@ speed.
 Look at all the electrons at one instant. Electron $i$ last collided a time $s_i$ ago and left that
 collision with a random velocity $\vc{u}_i$. Since then it has accelerated, so its velocity now is
 \[
-\vv_i=\vc{u}_i+\va s_i=\vc{u}_i-\frac{e\vE}{m}\,s_i .
+\vv_i=\vc{u}_i+\va s_i=\vc{u}_i-\frac{e\vE}{m_e}\,s_i .
 \]
 Average over all the electrons. The velocities just after collisions point in random directions, so
 their average is zero. The times since the last collision average to $\tau$, as argued above. Hence
 \begin{equation}\label{eq:cur-drift}
-\vv_d=\langle\vv_i\rangle=-\frac{e\tau}{m}\,\vE,\qquad v_d=\frac{eE\tau}{m}.
+\vv_d=\langle\vv_i\rangle=-\frac{e\tau}{m_e}\,\vE,\qquad v_d=\frac{eE\tau}{m_e}.
 \end{equation}
 The drift velocity is proportional to the field and opposite to it. Figure~\ref{fig:cur-velocity-time}
 shows the same result for one electron followed in time: the velocity it gains from the field rises at
-the rate $a=eE/m$ between collisions and falls back at each one, and its time average is $a\tau$.
+the rate $a=eE/m_e$ between collisions and falls back at each one, and its time average is $a\tau$.
 \end{derivbox}
 
 \begin{figure}[htbp]
 \centering
 \tikzfig{cur_velocity_time}
 \figcaption{fig:cur-velocity-time}{The velocity one electron gains from the field, plotted against time
-(computed, with random collision times). It rises at the constant rate $a=eE/m$ between collisions and is
+(computed, with random collision times). It rises at the constant rate $a=eE/m_e$ between collisions and is
 lost at each collision. Long free flights contribute most, and over many collisions the time average
 approaches $a\tau$, the drift speed $v_d$ (a short stretch, like this one, scatters about it).}
 \end{figure}
@@ -227,9 +227,9 @@ approaches $a\tau$, the drift speed $v_d$ (a short stretch, like this one, scatt
 \begin{defbox}{Mobility}
 The drift speed per unit field is the \emph{mobility} $\mu_{\mathrm d}$ of the carriers:
 \[
-\mu_{\mathrm d}=\frac{v_d}{E}=\frac{e\tau}{m}\qquad(\text{unit } \si{m^2.V^{-1}.s^{-1}}).
+\mu_{\mathrm d}=\frac{v_d}{E}=\frac{e\tau}{m_e}\qquad(\text{unit } \si{m^2.V^{-1}.s^{-1}}).
 \]
-A large mobility means long free flights (large $\tau$) or light carriers (small $m$).
+A large mobility means long free flights (large $\tau$) or light carriers (small $m_e$).
 \end{defbox}
 
 \subsection{Current from drift}
@@ -269,7 +269,7 @@ v_d=\frac{I}{neA}=\frac{5.0}{(8.5\times10^{28})(1.6\times10^{-19})(2.5\times10^{
 \]
 about \SI{0.15}{mm/s}, slower than a snail.
 
-\stepn{3} \textbf{Time for a metre.} $1/(1.5\times10^{-4})=\SI{6.8e3}{s}$, nearly two hours. The drift is slow
+\stepn{3} \textbf{Time for a metre.} $1/(1.47\times10^{-4})=\SI{6.8e3}{s}$, nearly two hours. The drift is slow
 because $n$ is enormous: so many electrons share the job of carrying the charge that each need move only a
 little. \ans{$v_d\approx\SI{0.15}{mm/s}$; about \SI{2}{h} per metre}
 \end{exbox}
@@ -284,7 +284,7 @@ the tap is opened. What travels fast is the field, not the charge.
 \end{trapbox}
 
 \scopebox{The random speed of the electrons is not needed in any formula above, which is fortunate, because the
-classical estimate of it, $\sqrt{3k_BT/m}\approx\SI{1.2e5}{m/s}$ at room temperature (from
+classical estimate of it, $\sqrt{3k_BT/m_e}\approx\SI{1.2e5}{m/s}$ at room temperature (from
 \chref{ch:kinetic}), is wrong for a metal. Quantum mechanics (the Pauli exclusion principle) forces the
 conduction electrons to move at about \SI{1.6e6}{m/s} even at absolute zero. The relaxation time, which is
 what Ohm's law depends on, is unaffected; only the distance between collisions, the mean free path, comes
@@ -299,12 +299,12 @@ the current density is proportional to the drift velocity; so the current densit
 the field.
 
 \begin{derivbox}{Ohm's law from the drift model}
-From $\vJ=-ne\vv_d$ and $\vv_d=-e\tau\vE/m$,
+From $\vJ=-ne\vv_d$ and $\vv_d=-e\tau\vE/m_e$,
 \begin{equation}\label{eq:cur-ohm-micro}
-\vJ=\frac{ne^2\tau}{m}\,\vE=\sigma\vE,\qquad
-\sigma=\frac{ne^2\tau}{m},\qquad\rho=\frac1\sigma=\frac{m}{ne^2\tau}.
+\vJ=\frac{ne^2\tau}{m_e}\,\vE=\sigma\vE,\qquad
+\sigma=\frac{ne^2\tau}{m_e},\qquad\rho=\frac1\sigma=\frac{m_e}{ne^2\tau}.
 \end{equation}
-Nothing on the right depends on $E$: $n$ and $m$ are fixed properties of the metal, and $\tau$ is set by
+Nothing on the right depends on $E$: $n$ and $m_e$ are fixed properties of the metal, and $\tau$ is set by
 the thermal motion of the lattice, which a modest field does not change (the drift speed is some $10^{10}$ times
 smaller than the random speed, so the field hardly alters how often electrons collide). So at a fixed
 temperature $\sigma$ is a constant of the material, and $J$ is proportional to $E$.
@@ -349,7 +349,7 @@ R=\frac{\rho\ell}{A}.
 \]
 \emph{Ohm's law} is the statement that $R$ does not depend on $V$ or $I$, so that $I\propto V$. It holds for
 metals at a fixed temperature, and microscopically it is $\vJ=\sigma\vE$ with
-$\rho=1/\sigma=m/(ne^2\tau)$.
+$\rho=1/\sigma=m_e/(ne^2\tau)$.
 \end{keybox}
 
 The formula $R=\rho\ell/A$ says what intuition expects: a longer wire offers a longer obstacle course, and
@@ -360,14 +360,14 @@ Copper has resistivity $\rho=\SI{1.7e-8}{\ohm.m}$ at room temperature and $n=\SI
 relaxation time, the mobility, and the field in the wire of Example~\ref{ex:cur-drift-speed}
 (\SI{5.0}{A} in \SI{2.5}{mm^2}). Check that the drift speed comes out the same.
 
-\stepn{1} \textbf{Relaxation time.} Invert $\rho=m/(ne^2\tau)$:
+\stepn{1} \textbf{Relaxation time.} Invert $\rho=m_e/(ne^2\tau)$:
 \[
-\tau=\frac{m}{ne^2\rho}=\frac{9.1\times10^{-31}}{(8.5\times10^{28})(1.6\times10^{-19})^2(1.7\times10^{-8})}
+\tau=\frac{m_e}{ne^2\rho}=\frac{9.1\times10^{-31}}{(8.5\times10^{28})(1.6\times10^{-19})^2(1.7\times10^{-8})}
 =\SI{2.5e-14}{s}.
 \]
 An electron collides some forty million million times a second.
 
-\stepn{2} \textbf{Mobility.} $\mu_{\mathrm d}=e\tau/m=(1.6\times10^{-19})(2.46\times10^{-14})/(9.1\times10^{-31})
+\stepn{2} \textbf{Mobility.} $\mu_{\mathrm d}=e\tau/m_e=(1.6\times10^{-19})(2.46\times10^{-14})/(9.1\times10^{-31})
 =\SI{4.3e-3}{m^2.V^{-1}.s^{-1}}$.
 
 \stepn{3} \textbf{Field and drift.} $J=I/A=5.0/(2.5\times10^{-6})=\SI{2.0e6}{A/m^2}$, so
@@ -444,7 +444,7 @@ the current falls as the voltage rises; an electrolyte decomposes; a gas conduct
 
 Ohm's law is therefore not a law of nature like the conservation of charge. It is a property of certain
 materials, chiefly metals, under certain conditions, chiefly fixed temperature and moderate fields. The drift
-model shows why it holds where it does: $\sigma=ne^2\tau/m$ is a constant only as long as neither $n$ nor $\tau$
+model shows why it holds where it does: $\sigma=ne^2\tau/m_e$ is a constant only as long as neither $n$ nor $\tau$
 changes with the field. In a lamp $\tau$ changes (through the temperature); in a diode $n$ changes (the field
 sweeps carriers in or out of the junction).
 
@@ -496,7 +496,7 @@ capacitor left on the shelf (a Challenge Problem at the end of this chapter esti
 
 \subsection{How resistivity changes with temperature}
 A resistor in a heater, a lamp, or a motor winding gets hot, so we need to know how $\rho$ changes. The
-drift model, $\rho=m/(ne^2\tau)$, tells us where to look: at $n$ and at $\tau$.
+drift model, $\rho=m_e/(ne^2\tau)$, tells us where to look: at $n$ and at $\tau$.
 
 \begin{itemize}
 \item \textbf{In a metal} $n$ is fixed (one or two electrons per atom, whatever the temperature), but the ions
@@ -844,9 +844,9 @@ circuits.
 \begin{itemize}
 \item Current $I=dQ/dt$ (ampere, \si{C/s}); conventional direction is that of positive-charge motion. Current
       density $\vJ$: $I=\iint\vJ\cdot d\A$; for a uniform wire $J=I/A$.
-\item Drift: $\vv_d=-e\tau\vE/m$; mobility $\mu_{\mathrm d}=v_d/E=e\tau/m$; $I=neAv_d$, $\vJ=nq\vv_d$. Drift speeds are a
+\item Drift: $\vv_d=-e\tau\vE/m_e$; mobility $\mu_{\mathrm d}=v_d/E=e\tau/m_e$; $I=neAv_d$, $\vJ=nq\vv_d$. Drift speeds are a
       fraction of a millimetre per second; the field, not the electrons, travels fast.
-\item Ohm's law: $\vJ=\sigma\vE$, $\rho=1/\sigma=m/(ne^2\tau)$; $V=IR$ with $R=\rho\ell/A$. Ohmic means $R$ independent
+\item Ohm's law: $\vJ=\sigma\vE$, $\rho=1/\sigma=m_e/(ne^2\tau)$; $V=IR$ with $R=\rho\ell/A$. Ohmic means $R$ independent
       of $V$; lamps (heating) and diodes (one-way) are non-ohmic. Stretching at fixed volume: $R\propto\ell^2$.
 \item $\rho=\rho_0[1+\alpha(T-T_0)]$ over a limited range; metals $\alpha>0$ ($\tau$ falls), semiconductors $\alpha<0$
       ($n$ rises); superconductors have $\rho=0$ below $T_c$.
@@ -956,7 +956,7 @@ current; (B) applies $P=V^2/R$ to the line with the full transmission voltage; (
 
 \section{Practice Problems}\label{sec:practice-current}
 
-The problems run from routine to JEE Advanced. Take $e=\SI{1.6e-19}{C}$, $m=\SI{9.1e-31}{kg}$, and for copper
+The problems run from routine to JEE Advanced. Take $e=\SI{1.6e-19}{C}$, $m_e=\SI{9.1e-31}{kg}$, and for copper
 $n=\SI{8.5e28}{m^{-3}}$, $\rho=\SI{1.7e-8}{\ohm.m}$, $\alpha=\SI{3.9e-3}{K^{-1}}$.
 
 \begin{enumerate}[itemsep=3pt]
@@ -1023,7 +1023,7 @@ $n=\SI{8.5e28}{m^{-3}}$, $\rho=\SI{1.7e-8}{\ohm.m}$, $\alpha=\SI{3.9e-3}{K^{-1}}
       $\rho\,dx/(\pi r^2)$. With $dr=(b-a)\,dx/\ell$, $R=\dfrac{\rho\ell}{\pi(b-a)}\displaystyle\int_a^b\frac{dr}{r^2}=
       \dfrac{\rho\ell}{\pi(b-a)}\Bigl(\dfrac1a-\dfrac1b\Bigr)=\dfrac{\rho\ell}{\pi ab}$. For $a=b$ this is $\rho\ell/(\pi a^2)$,
       the uniform wire.
-\item $\rho=m/(ne^2\tau)\propto1/\tau\propto T$, so $\rho=\rho_0T/T_0$ and $\alpha=(1/\rho_0)\,d\rho/dT=1/T_0$. At
+\item $\rho=m_e/(ne^2\tau)\propto1/\tau\propto T$, so $\rho=\rho_0T/T_0$ and $\alpha=(1/\rho_0)\,d\rho/dT=1/T_0$. At
       $T_0=\SI{293}{K}$, $\alpha=\SI{3.4e-3}{K^{-1}}$, close to the measured $\SI{3.9e-3}{K^{-1}}$ for copper.
 \item Per metre $R=1.7\times10^{-8}/10^{-6}=\SI{0.017}{\ohm}$, so $P=I^2R=\SI{1.7}{W/m}$. The thinner wire has ten times
       the resistance and dissipates \SI{17}{W/m}: same current, so $P=I^2R$ favours the larger resistance. This is why

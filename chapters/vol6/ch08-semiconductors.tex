@@ -145,7 +145,7 @@ filled with states, about one state per atom for each atomic level (two electron
 Ranges of energy with no states are \emph{band gaps}. The highest band that is completely filled at
 absolute zero is the \emph{valence band}; the next band above it is the \emph{conduction band}. The width
 of the gap between the top of the valence band, $E_v$, and the bottom of the conduction band, $E_c$, is
-the \emph{band gap} $E_g=E_c-E_v$, measured in electronvolts.
+the \emph{band gap} $E_g=E_c-E_v$, measured in electron-volts.
 \end{defbox}
 
 \subsection{Why a full band carries no current}
@@ -714,7 +714,7 @@ increase of $(k_BT/e)\ln10=\SI{60}{mV}$ multiplies the current by ten.
 \centering
 \tikzfig{semi_diode_iv}
 \figcaption{fig:semi-diode-iv}{The diode characteristic. (a) Forward bias, computed from the Shockley model
-($\eta=1$; $I_0=10^{-14}$\,A for silicon, $10^{-7}$\,A for germanium): almost no current until the knee, then a
+($\eta=1$; $I_0=10^{-14}$\,\si{A} for silicon, $10^{-7}$\,\si{A} for germanium): almost no current until the knee, then a
 steep rise. (b) The whole characteristic, drawn as data sheets draw it, with different scales in the two
 quadrants: milliamperes forward, microamperes reverse (schematic), where a small, nearly constant reverse current
 flows until breakdown at $-V_{\mathrm{br}}$.}
@@ -880,7 +880,7 @@ V_{\mathrm{dc}}=\frac1{T_{\text{per}}}\int_0^{T_{\text{per}}/2}V_m\sin\omega t\,
 \]
 
 \stepn{2} \textbf{Half-wave rms.} The mean of $\sin^2$ over a whole cycle is $\tfrac12$ (\chref{ch:ac}); over the half cycle
-in which it is nonzero it is the same, and the other half contributes nothing, so the mean square is
+in which it is non-zero it is the same, and the other half contributes nothing, so the mean square is
 $\tfrac12\cdot\tfrac12V_m^2=V_m^2/4$, and $V_{\mathrm{rms}}=V_m/2$.
 
 \stepn{3} \textbf{Full wave.} The full-wave output $|V_m\sin\omega t|$ (next subsection) repeats the positive half cycle in
@@ -996,7 +996,7 @@ capacitance would make the ripple \SI{0.10}{V}?
 \stepn{2} \textbf{Ripple.} Full wave, so $V_r=V_p/(2fR_LC)=15.6/(2\times50\times500\times1000\times10^{-6})=15.6/50=\SI{0.31}{V}$.
 The condition $R_LC\gg1/(2f)$ holds: $R_LC=\SI{0.5}{s}$ against \SI{0.01}{s}.
 
-\stepn{3} \textbf{Average.} The output swings between $15.6$ and $15.3$\,V with a roughly sawtooth shape, so its average is
+\stepn{3} \textbf{Average.} The output swings between $15.6$ and \SI{15.3}{V} with a roughly sawtooth shape, so its average is
 about $V_p-V_r/2=\SI{15.4}{V}$.
 
 \stepn{4} \textbf{Smaller ripple.} $C=V_p/(2fR_LV_r)=15.6/(2\times50\times500\times0.10)=\SI{3.1e-3}{F}$, about
@@ -1181,7 +1181,7 @@ transparent to this light. Equivalently, silicon's cut-off wavelength is $1240/1
 \stepn{3} \textbf{What works.} A material with $E_g<\SI{0.80}{eV}$: germanium (\SI{0.67}{eV}), or indium gallium arsenide, whose gap of about
 \SI{0.75}{eV} gives a cut-off near \SI{1650}{nm}; fibre receivers use the latter. Note that no amount of intensity helps silicon here,
 exactly as no intensity below the threshold frequency produces photoelectrons (\chref{ch:dualnature}).
-\ans{no ($0.80<1.12$\,eV); need $E_g<\SI{0.80}{eV}$}
+\ans{no ($0.80<1.12$\,\si{eV}); need $E_g<\SI{0.80}{eV}$}
 \end{exbox}
 
 \subsection{The solar cell}
@@ -1285,7 +1285,7 @@ a capacitor's body is often marked in microfarads. Use these as hints only, and 
 meter, which gives a false reading and can damage it.
 \item Set a resistance range (\SI{20}{k\ohm}, say). Touch the red lead to one end of the component and the black to the
 other; read the display. Reverse the leads and read again. Hold each lead by its insulation, never both metal tips with
-your fingers, because your body, some \SI{100}{k\ohm} or more between the hands, would then be in parallel with the component.
+the fingers, because the body, some \SI{100}{k\ohm} or more between the hands, would then be in parallel with the component.
 \item Repeat both ways on the diode-test setting, watching the component for light. This setting is needed for the LED: on
 a resistance range many meters apply less than \SI{1}{V}, too little to make an LED conduct, and it then reads OL both
 ways, like a broken lead. The diode test's \SI{3}{V} is enough to light it faintly, yet below the LED's reverse breakdown of
@@ -1503,7 +1503,7 @@ NOR, which is $1$ only when both its inputs are $0$, gives $Y=0,0,0,1$: the AND 
 
 In a crystal, the levels of single atoms spread into bands, and the exclusion principle fills them from the bottom. A
 partly filled band conducts; a full band does not. A semiconductor has a full valence band separated from an empty
-conduction band by a gap of about an electronvolt, so its carriers, conduction electrons and holes, are made by heat, by
+conduction band by a gap of about an electron-volt, so its carriers, conduction electrons and holes, are made by heat, by
 light or by doping, and their number can be controlled. A p--n junction builds a potential barrier that makes current flow
 one way only; from that come the rectifier, the Zener regulator, the LED, the photodiode and the solar cell. Two-valued
 signals combined by logic gates are the basis of digital electronics, and NAND or NOR gates alone can build any of them.
@@ -1544,7 +1544,7 @@ is biased, which average a meter reads, or which row of a truth table applies.
 \archq{Band gap and wavelength}
 {``An LED (or photodiode) works at a given wavelength; find the band gap, or the reverse.''}
 {Use $E_g\approx hc/\lambda$ with $hc=\SI{1240}{eV.nm}$; for a detector the condition is $\lambda<hc/E_g$.}
-{Leaving the energy in joules and reading the mantissa as electronvolts, or inverting the ratio.}
+{Leaving the energy in joules and reading the mantissa as electron-volts, or inverting the ratio.}
 {A red LED emits light of wavelength \SI{620}{nm}. The band gap of its semiconductor is about:}
 {\SI{0.5}{eV}}{\SI{2.0}{eV}}{\SI{1.0}{eV}}{\SI{3.2}{eV}\archans{B}{$E_g=1240/620=\SI{2.0}{eV}$. (A) is $\lambda/hc$, the
 ratio upside down; (C) halves the gap, borrowing the $E_g/2$ from the formula for $n_i$; (D) is $hc/\lambda=\SI{3.2e-19}{J}$
@@ -1588,7 +1588,7 @@ forward-biased diode as off; (D) adds the drop to the emf, as if the diode were 
 {Quoting the rms or the peak where the average is asked for, or doubling the frequency for the four diodes of a bridge.}
 {A bridge rectifier with ideal diodes and no filter is fed with \SI{10}{V} rms at \SI{50}{Hz}. A DC voltmeter across the load reads,
 and the output repeats at:}
-{\SI{9.0}{V}, \SI{100}{Hz}}{\SI{4.5}{V}, \SI{50}{Hz}}{\SI{10}{V}, \SI{100}{Hz}}{\SI{14.1}{V}, \SI{200}{Hz}\archans{A}{$V_m=14.1$\,V, and a
+{\SI{9.0}{V}, \SI{100}{Hz}}{\SI{4.5}{V}, \SI{50}{Hz}}{\SI{10}{V}, \SI{100}{Hz}}{\SI{14.1}{V}, \SI{200}{Hz}\archans{A}{$V_m=\SI{14.1}{V}$, and a
 bridge is full wave: $2V_m/\pi=\SI{9.0}{V}$ at twice the mains frequency. (B) is the half-wave answer; (C) is the rms value, which a DC meter
 does not read; (D) gives the peak, and doubles the frequency again for the extra diodes.}}
 
@@ -1626,7 +1626,7 @@ but keeps the OR (it equals NAND); (B) drops the inversion altogether; (D) is NA
 photocurrent is produced by:}
 {neither wavelength}{the \SI{700}{nm} light only}{both wavelengths, if bright enough}{the \SI{500}{nm} light only\archans{D}{Photon
 energies are $1240/500=\SI{2.48}{eV}$ (above the gap) and $1240/700=\SI{1.77}{eV}$ (below). (A) follows from computing $hc/\lambda$ in joules
-(about $10^{-19}$) and comparing it with $E_g$ in electronvolts; (B) reverses the relation between wavelength and energy; (C) forgets that each photon must cross the gap on its own, as in the
+(about $10^{-19}$) and comparing it with $E_g$ in electron-volts; (B) reverses the relation between wavelength and energy; (C) forgets that each photon must cross the gap on its own, as in the
 photoelectric threshold.}}
 
 \archq{Why reverse bias for a photodiode}
@@ -1705,7 +1705,7 @@ $\mu_h=\SI{0.048}{m^2.V^{-1}.s^{-1}}$.
 \item Metal; semiconductor; insulator. The semiconductor conducts better when hot (more carriers); the metal worse; the insulator stays
       an insulator at ordinary temperatures.
 \item $\lambda_g=1240/0.67=\SI{1850}{nm}$, in the infrared.
-\item $\sigma=1.6\times10^{-19}\times2.4\times10^{19}\times(0.39+0.19)=\SI{2.2}{S/m}$, $\rho=\SI{0.45}{\ohm.m}$ (compare Table~\ref{tab:cur-resistivity}).
+\item $\sigma=1.6\times10^{-19}\times2.4\times10^{19}\times(0.39+0.19)=\SI{2.2}{S/m}$, $\rho=\SI{0.45}{\ohm.m}$ (compare Table~\ref{tab:cur-resistivity} of \chref{ch:current}).
 \item p-type: $n_h\approx\SI{1.0e21}{m^{-3}}$, $n_e=(1.5\times10^{16})^2/10^{21}=\SI{2.3e11}{m^{-3}}$;
       $\sigma\approx en_h\mu_h=1.6\times10^{-19}\times10^{21}\times0.048=\SI{7.7}{S/m}$, $\rho=\SI{0.13}{\ohm.m}$.
 \item $(310/300)^{3/2}\exp[(0.67/2k_B)(1/300-1/310)]=1.05\times1.52=1.6$. Germanium's smaller gap makes $n_i$ less sensitive to temperature
@@ -1829,7 +1829,7 @@ solar cell and the logic gates (\chref{ch:semiconductors}).
 a de~Broglie wavelength. In atoms, quantisation gives discrete energy levels, whose differences are the spectral lines and X-rays. In the
 nucleus, the binding energy per nucleon peaks near iron, so heavy nuclei release energy by splitting and light ones by fusing, and unstable
 nuclei decay at random with a fixed probability per unit time, which makes populations decay exponentially. In crystals, the levels of many
-atoms merge into bands, and a gap of about an electronvolt, with carriers whose number is controlled by doping, makes the semiconductor. The p--n junction built from it
+atoms merge into bands, and a gap of about an electron-volt, with carriers whose number is controlled by doping, makes the semiconductor. The p--n junction built from it
 rectifies, regulates, emits and detects light, and switches the logic of every computer.
 
 \medskip
