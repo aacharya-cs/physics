@@ -17,9 +17,9 @@ grep -c "undefined" main.log               # expect 0 undefined references
 grep "Overfull" main.log                   # nothing over ~3pt is acceptable
 ```
 
-Baseline (2026-12-13, after the deep coherence/notation passes and about 150 new figures): 1379 pages (Foundations and Vol I to p. 274, Vol II pp. 275-424,
-Vol III Oscillations and Waves pp. 425-636, Vol IV pp. 637-982, Vol V Optics pp. 983-1140, Vol VI Modern Physics
-pp. 1141-1379), 0 errors, 0 undefined references, no overfull boxes, 908 figures (all native, all cited in the text),
+Baseline (2026-12-13, after the deep coherence/notation passes and about 150 new figures): 1381 pages (Foundations and Vol I to p. 274, Vol II pp. 275-426,
+Vol III Oscillations and Waves pp. 427-638, Vol IV pp. 639-984, Vol V Optics pp. 985-1142, Vol VI Modern Physics
+pp. 1143-1381), 0 errors, 0 undefined references, no overfull boxes, 908 figures (all native, all cited in the text),
 about 560,000 words; every chapter of Volumes III-VI passes `tools/qualitygate.py`. Building from an
 empty figures-cache through main.tex is very slow (each figure re-reads the whole book); fill the cache first
 with parallel single-chapter builds (`tools/chapter.sh`), which write the same cache files, then run latexmk. Every source label should appear in
