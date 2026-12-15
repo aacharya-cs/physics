@@ -84,3 +84,9 @@ Each workflow run also attaches the PDF as a downloadable artifact, and pull req
 (but not deployed) so a broken change is caught before it reaches the live link.
 
 Pages from a private repository need a paid GitHub plan; on the free plan, make the repository public.
+
+## Copyright
+
+Copyright © 2026 Ayan Acharya. All rights reserved. No part of this book may be reproduced, stored or
+transmitted in any form without the author's prior written permission, except for brief quotations in reviews and for
+private study.
